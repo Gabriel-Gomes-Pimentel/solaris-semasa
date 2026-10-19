@@ -225,16 +225,34 @@ A revisão deverá incluir comentários sobre cada ponto levantado, mostrando co
 
 _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo com o disposto nas subseções._
 
-### 3.4.1.Protótipo Inicial do Projeto usando o Simulador Wokwi (sprint 1)
+### 3.4.1. Protótipo Inicial do Projeto usando o Simulador Wokwi (sprint 1)
 
-_Preencha aqui o link para o protótipo inicial no Wokwi_
+**Projeto no Wokwi:** [Protótipo inicial — monitoramento do refúgio climático](https://wokwi.com/projects/477858848242661377)
 
-_Abaixo você deve registrar diversas situações de teste, indicando exemplos de leitura (entrada) e escrita (saída) apresentadas pelo seu sistema no simulador. Estes registros serão utilizados para testar seus componentes, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de possíveis falhas nas leituras de entradas e saídas. <br>
-Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do simulador e descreva os testes realizados para ilustrar o funcionamento do protótipo simulado. A tabela a seguir serve como exemplo._
+O protótipo simula um ponto de sombra/refúgio climático com ESP32-S3, sensor DHT22, display LCD 20×4 por I²C, três LEDs de estado, buzzer e dois botões. O DHT22 fornece temperatura e umidade relativa; o botão de silenciar reconhece o alarme grave ativo e o botão de falha permite simular indisponibilidade do sensor. O LCD e o Monitor Serial apresentam as leituras e o estado atual. A leitura é atualizada a cada 2 s.
 
-**CT#** | **Bloco** | **Componente de entrada** | **Leitura da entrada** | **Componente de saída** | **Leitura da saída** | **Descrição**
+No circuito, o DHT22 está no GPIO 13; os botões de silenciar e de falha, nos GPIOs 2 e 4; o buzzer, no GPIO 15; os LEDs verde, amarelo e vermelho, nos GPIOs 14, 26 e 33. O LCD usa I²C nos GPIOs SDA 32 e SCL 25, endereço 0x27. O firmware tem `setup()` e `loop()`, define as classes `Botao` e `MonitorClima` e usa a instância global `monitor`: `setup()` inicia o monitor e `loop()` atualiza botões, leituras e saídas. Métodos auxiliares tratam leitura do sensor, botões, classificação do estado e atualização do LCD/LEDs/buzzer.
+
+Os limites usados nesta versão demonstrativa são: **confortável** abaixo de 29 °C e com umidade a partir de 40%; **atenção** a partir de 29 °C ou com umidade abaixo de 40%; **grave** a partir de 32 °C ou com umidade abaixo de 30%. O estado grave prevalece sobre atenção. No estado grave, o LED vermelho fica aceso e o buzzer soa continuamente até ser silenciado ou o ciclo grave terminar. O silenciamento vale apenas para o ciclo em andamento; após a recuperação e um novo evento grave, o buzzer volta a tocar. Na falha de leitura, o sistema não usa valores inválidos para gerar alarme de calor: mostra a falha, pisca o LED amarelo e mantém o buzzer desligado. Esses limites são parâmetros de demonstração do protótipo, não critérios clínicos ou alertas meteorológicos oficiais.
+
+**Figura 1 — Circuito do protótipo no simulador.** A imagem do circuito, os componentes e a execução interativa estão disponíveis no [projeto Wokwi](https://wokwi.com/projects/477858848242661377).
+
+Os casos abaixo usam os controles de temperatura e umidade do DHT22 no Wokwi. Para cada leitura, aguarde até 2 s pela atualização. Quando indicado, pressione e solte o botão correspondente. As saídas descritas podem ser conferidas nos LEDs, no buzzer, nas quatro linhas do LCD e no Monitor Serial (115200 baud).
+
+| **CT#** | **Bloco** | **Componente de entrada** | **Leitura da entrada** | **Componente de saída** | **Leitura da saída** | **Descrição** |
 |----------|----------|----------|----------|----------|----------|----------|
-|CT01|ex. medidor de umidade relativa do ar|ex. “sensor de umidade XPTO”| < 100 | ex. led amarelo | piscante em intervalo de 1s | quando a umidade está baixa, o led amarelo pisca
+| CT01 | Monitoramento em condição confortável | DHT22 | 25 °C e 50% UR | LED verde, LEDs amarelo/vermelho e buzzer; LCD e Serial | Verde aceso; amarelo/vermelho apagados; buzzer desligado; LCD e Serial mostram 25 °C, 50% e `CONFORTAVEL` | Confirma a leitura nominal e a indicação de condição confortável para a pessoa usuária do refúgio. |
+| CT02 | Limite de entrada para atenção por temperatura | DHT22 | 29 °C e 50% UR | LED amarelo e buzzer; LCD e Serial | Amarelo aceso; buzzer desligado; estado `ATENCAO` | Verifica a transição no limite de 29 °C, sem disparar o alarme sonoro reservado ao estado grave. |
+| CT03 | Limite de entrada para estado grave por temperatura | DHT22 | 32 °C e 50% UR | LED vermelho, buzzer; LCD e Serial | Vermelho aceso; buzzer contínuo a 2 kHz; estado `GRAVE` | Verifica o acionamento do alerta grave quando a temperatura atinge 32 °C. |
+| CT04 | Baixa umidade em nível de atenção | DHT22 | 25 °C e 30% UR | LED amarelo e buzzer; LCD e Serial | Amarelo aceso; buzzer desligado; estado `ATENCAO` | Confirma que 30% de umidade ainda é atenção: a condição grave de umidade ocorre abaixo de 30%. |
+| CT05 | Baixa umidade em nível grave | DHT22 | 25 °C e 29% UR | LED vermelho, buzzer; LCD e Serial | Vermelho aceso; buzzer contínuo a 2 kHz; estado `GRAVE` | Verifica que a umidade muito baixa, mesmo sem temperatura alta, é suficiente para gerar alerta grave. |
+| CT06 | Duas condições graves simultâneas | DHT22 | 33 °C e 25% UR | LED vermelho, buzzer; LCD e Serial | Vermelho aceso; buzzer contínuo; um único estado `GRAVE` | Confirma que temperatura alta e umidade muito baixa produzem a mesma sinalização grave, sem estados contraditórios. |
+| CT07 | Reconhecimento do alarme grave | DHT22 e botão de silenciar | Manter uma condição grave e pressionar uma vez o botão de silenciar | Buzzer, LED vermelho, LCD e Serial | Buzzer para; vermelho permanece aceso; LCD/Serial indicam alarme grave silenciado | Valida que a pessoa usuária consegue reconhecer o aviso sonoro sem apagar a indicação visual do risco. |
+| CT08 | Encerramento e novo ciclo grave | DHT22 e botão de silenciar | Após CT07, retornar a 25 °C/50% e depois elevar para 32 °C/50% | LED verde e depois LED vermelho/buzzer; LCD e Serial | Na recuperação, verde aceso e buzzer desligado; no novo evento grave, vermelho e buzzer contínuo | Verifica que o silenciamento não fica permanente: a recuperação encerra o ciclo e um novo evento grave rearma o buzzer. |
+| CT09 | Falha simulada do sensor | Botão de falha do sensor | Pressionar uma vez para ativar a simulação de falha | LED amarelo, buzzer, LCD e Serial | Amarelo piscante; buzzer desligado; LCD mostra `--` nas leituras e `FALHA SIMULADA`; Serial registra a falha | Representa uma entrada indisponível e confirma que leituras inválidas não são apresentadas como medições nem acionam alarme de calor. |
+| CT10 | Recuperação após falha simulada | Botão de falha e DHT22 | Pressionar novamente o botão de falha; manter 25 °C/50% | LEDs, buzzer, LCD e Serial | Amarelo deixa de piscar; verde aceso; buzzer desligado; leituras e `CONFORTAVEL` voltam a ser exibidos | Confirma que, ao encerrar a falha simulada, o protótipo retoma a leitura e a sinalização normal. |
+
+**Observação sobre falhas de saída:** nesta versão, o código comanda LEDs, buzzer e LCD, mas não mede eletricamente o retorno desses componentes. Portanto, os casos verificam as saídas observáveis no simulador e o comportamento seguro quando a entrada do sensor falha; a detecção automática de LED, buzzer ou LCD desconectado não faz parte do protótipo atual.
 
 ### 3.4.2. Protótipo Físico do Projeto (offline) (sprint 2)	
 
