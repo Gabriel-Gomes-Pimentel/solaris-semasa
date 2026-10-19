@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 820" width="1300" height="820" font-family="Arial, Helvetica, sans-serif">
+<rect width="1300" height="820" fill="#ffffff"/>
+<text x="650" y="45" text-anchor="middle" font-size="26" font-weight="bold" fill="#1f2937">Matriz de Riscos do projeto (dispositivo IoT dos refúgios climáticos)</text>
+<text x="158" y="156.0" text-anchor="end" font-size="15" fill="#374151">Muito alta (5)</text>
+<rect x="170" y="90" width="120" height="120" fill="#fde68a" stroke="#ffffff" stroke-width="3"/>
+<rect x="290" y="90" width="120" height="120" fill="#fdba74" stroke="#ffffff" stroke-width="3"/>
+<rect x="410" y="90" width="120" height="120" fill="#fca5a5" stroke="#ffffff" stroke-width="3"/>
+<rect x="530" y="90" width="120" height="120" fill="#fca5a5" stroke="#ffffff" stroke-width="3"/>
+<rect x="650" y="90" width="120" height="120" fill="#fca5a5" stroke="#ffffff" stroke-width="3"/>
+<text x="158" y="276.0" text-anchor="end" font-size="15" fill="#374151">Alta (4)</text>
+<rect x="170" y="210" width="120" height="120" fill="#fde68a" stroke="#ffffff" stroke-width="3"/>
+<rect x="290" y="210" width="120" height="120" fill="#fdba74" stroke="#ffffff" stroke-width="3"/>
+<rect x="410" y="210" width="120" height="120" fill="#fdba74" stroke="#ffffff" stroke-width="3"/>
+<circle cx="470.0" cy="270.0" r="16" fill="#1f2937"/>
+<text x="470.0" y="275.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">R10</text>
+<rect x="530" y="210" width="120" height="120" fill="#fca5a5" stroke="#ffffff" stroke-width="3"/>
+<circle cx="590.0" cy="253.0" r="16" fill="#1f2937"/>
+<text x="590.0" y="258.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">R3</text>
+<circle cx="590.0" cy="287.0" r="16" fill="#1f2937"/>
+<text x="590.0" y="292.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">R5</text>
+<rect x="650" y="210" width="120" height="120" fill="#fca5a5" stroke="#ffffff" stroke-width="3"/>
+<circle cx="710.0" cy="270.0" r="16" fill="#1f2937"/>
+<text x="710.0" y="275.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">R1</text>
+<text x="158" y="396.0" text-anchor="end" font-size="15" fill="#374151">Média (3)</text>
+<rect x="170" y="330" width="120" height="120" fill="#bbf7d0" stroke="#ffffff" stroke-width="3"/>
+<rect x="290" y="330" width="120" height="120" fill="#fde68a" stroke="#ffffff" stroke-width="3"/>
+<rect x="410" y="330" width="120" height="120" fill="#fdba74" stroke="#ffffff" stroke-width="3"/>
+<circle cx="470.0" cy="390.0" r="16" fill="#1f2937"/>
+<text x="470.0" y="395.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">R9</text>
+<rect x="530" y="330" width="120" height="120" fill="#fdba74" stroke="#ffffff" stroke-width="3"/>
+<circle cx="590.0" cy="373.0" r="16" fill="#1f2937"/>
+<text x="590.0" y="378.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">R4</text>
+<circle cx="590.0" cy="407.0" r="16" fill="#1f2937"/>
+<text x="590.0" y="412.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">R6</text>
+<rect x="650" y="330" width="120" height="120" fill="#fca5a5" stroke="#ffffff" stroke-width="3"/>
+<circle cx="710.0" cy="390.0" r="16" fill="#1f2937"/>
+<text x="710.0" y="395.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">R2</text>
+<text x="158" y="516.0" text-anchor="end" font-size="15" fill="#374151">Baixa (2)</text>
+<rect x="170" y="450" width="120" height="120" fill="#bbf7d0" stroke="#ffffff" stroke-width="3"/>
+<rect x="290" y="450" width="120" height="120" fill="#fde68a" stroke="#ffffff" stroke-width="3"/>
+<rect x="410" y="450" width="120" height="120" fill="#fde68a" stroke="#ffffff" stroke-width="3"/>
+<rect x="530" y="450" width="120" height="120" fill="#fdba74" stroke="#ffffff" stroke-width="3"/>
+<circle cx="590.0" cy="510.0" r="16" fill="#1f2937"/>
+<text x="590.0" y="515.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">R7</text>
+<rect x="650" y="450" width="120" height="120" fill="#fdba74" stroke="#ffffff" stroke-width="3"/>
+<circle cx="710.0" cy="510.0" r="16" fill="#1f2937"/>
+<text x="710.0" y="515.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">R8</text>
+<text x="158" y="636.0" text-anchor="end" font-size="15" fill="#374151">Muito baixa (1)</text>
+<rect x="170" y="570" width="120" height="120" fill="#bbf7d0" stroke="#ffffff" stroke-width="3"/>
+<rect x="290" y="570" width="120" height="120" fill="#bbf7d0" stroke="#ffffff" stroke-width="3"/>
+<rect x="410" y="570" width="120" height="120" fill="#bbf7d0" stroke="#ffffff" stroke-width="3"/>
+<rect x="530" y="570" width="120" height="120" fill="#fde68a" stroke="#ffffff" stroke-width="3"/>
+<rect x="650" y="570" width="120" height="120" fill="#fde68a" stroke="#ffffff" stroke-width="3"/>
+<text x="230.0" y="715" text-anchor="middle" font-size="15" fill="#374151">Muito baixo (1)</text>
+<text x="350.0" y="715" text-anchor="middle" font-size="15" fill="#374151">Baixo (2)</text>
+<text x="470.0" y="715" text-anchor="middle" font-size="15" fill="#374151">Médio (3)</text>
+<text x="590.0" y="715" text-anchor="middle" font-size="15" fill="#374151">Alto (4)</text>
+<text x="710.0" y="715" text-anchor="middle" font-size="15" fill="#374151">Muito alto (5)</text>
+<text x="470.0" y="745" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2937">IMPACTO</text>
+<text x="40" y="390.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2937" transform="rotate(-90 40 390.0)">PROBABILIDADE</text>
+<text x="820" y="100" font-size="18" font-weight="bold" fill="#1f2937">Riscos (exposição = P × I)</text>
+<rect x="820" y="120" width="14" height="14" fill="#fca5a5" stroke="#9ca3af"/>
+<text x="842" y="132" font-size="15" fill="#1f2937"><tspan font-weight="bold">R1</tspan> Furto ou depredação do dispositivo (20)</text>
+<rect x="820" y="154" width="14" height="14" fill="#fca5a5" stroke="#9ca3af"/>
+<text x="842" y="166" font-size="15" fill="#1f2937"><tspan font-weight="bold">R2</tspan> Interrupção da série de dados (15)</text>
+<rect x="820" y="188" width="14" height="14" fill="#fca5a5" stroke="#9ca3af"/>
+<text x="842" y="200" font-size="15" fill="#1f2937"><tspan font-weight="bold">R3</tspan> Falta de energia no ponto externo (16)</text>
+<rect x="820" y="222" width="14" height="14" fill="#fdba74" stroke="#9ca3af"/>
+<text x="842" y="234" font-size="15" fill="#1f2937"><tspan font-weight="bold">R4</tspan> Perda de conectividade (12)</text>
+<rect x="820" y="256" width="14" height="14" fill="#fca5a5" stroke="#9ca3af"/>
+<text x="842" y="268" font-size="15" fill="#1f2937"><tspan font-weight="bold">R5</tspan> Leitura distorcida pelo sol (16)</text>
+<rect x="820" y="290" width="14" height="14" fill="#fdba74" stroke="#9ca3af"/>
+<text x="842" y="302" font-size="15" fill="#1f2937"><tspan font-weight="bold">R6</tspan> Interface difícil para a população (12)</text>
+<rect x="820" y="324" width="14" height="14" fill="#fdba74" stroke="#9ca3af"/>
+<text x="842" y="336" font-size="15" fill="#1f2937"><tspan font-weight="bold">R7</tspan> Informação tomada como alerta oficial (8)</text>
+<rect x="820" y="358" width="14" height="14" fill="#fdba74" stroke="#9ca3af"/>
+<text x="842" y="370" font-size="15" fill="#1f2937"><tspan font-weight="bold">R8</tspan> Coleta indevida de dado pessoal (10)</text>
+<rect x="820" y="392" width="14" height="14" fill="#fdba74" stroke="#9ca3af"/>
+<text x="842" y="404" font-size="15" fill="#1f2937"><tspan font-weight="bold">R9</tspan> Locais de instalação indefinidos (9)</text>
+<rect x="820" y="426" width="14" height="14" fill="#fdba74" stroke="#9ca3af"/>
+<text x="842" y="438" font-size="15" fill="#1f2937"><tspan font-weight="bold">R10</tspan> Aumento de escopo (12)</text>
+<rect x="820" y="487" width="14" height="14" fill="#fca5a5" stroke="#9ca3af"/>
+<text x="842" y="500" font-size="14" fill="#374151">Alta (15 a 25)</text>
+<rect x="1030" y="487" width="14" height="14" fill="#fdba74" stroke="#9ca3af"/>
+<text x="1052" y="500" font-size="14" fill="#374151">Média-alta (8 a 14)</text>
+<rect x="820" y="515" width="14" height="14" fill="#fde68a" stroke="#9ca3af"/>
+<text x="842" y="528" font-size="14" fill="#374151">Média (4 a 7)</text>
+<rect x="1030" y="515" width="14" height="14" fill="#bbf7d0" stroke="#9ca3af"/>
+<text x="1052" y="528" font-size="14" fill="#374151">Baixa (1 a 3)</text>
+</svg>
