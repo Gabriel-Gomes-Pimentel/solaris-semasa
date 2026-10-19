@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Template de persona — Pontos de Sombra · SEMASA</title>
+  <style>
+    :root {
+      --papel: #f5f2eb;
+      --tinta: #262824;
+      --suave: #555b53;
+      --linha: #c9cdc2;
+      --calor: #a44830;
+      --sombra: #687464;
+      --retrato: #e3e6dd;
+      --serifa: Georgia, "Times New Roman", serif;
+      --corpo: Arial, Helvetica, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #e4e2dc;
+      color: var(--tinta);
+      font-family: var(--corpo);
+    }
+
+    h1, h2, h3, p, figure, blockquote, dl, dd, ol { margin: 0; }
+
+    .persona {
+      width: 1600px;
+      height: 900px;
+      padding: 40px 56px 42px;
+      background: var(--papel);
+    }
+
+    .rotulo {
+      font-size: 16px;
+      line-height: 1.35;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+    }
+
+    .cabecalho {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .projeto {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .projeto::before {
+      content: "";
+      width: 30px;
+      height: 4px;
+      background: var(--calor);
+    }
+
+    .contexto {
+      color: var(--suave);
+      font-size: 16px;
+      letter-spacing: .5px;
+    }
+
+    .abertura {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      align-items: end;
+      gap: 36px;
+      margin-top: 30px;
+      padding-bottom: 25px;
+      border-bottom: 1px solid var(--tinta);
+    }
+
+    .nome-rotulo {
+      color: var(--suave);
+      margin-bottom: 7px;
+    }
+
+    h1 {
+      font-family: var(--serifa);
+      font-weight: 400;
+      font-size: 64px;
+      line-height: 1.05;
+      letter-spacing: -2px;
+    }
+
+    .papel { padding-bottom: 4px; }
+
+    .papel p {
+      margin-top: 8px;
+      font-size: 21px;
+      line-height: 1.3;
+    }
+
+    .conteudo {
+      display: grid;
+      grid-template-columns: 320px 604px 476px;
+      gap: 44px;
+      margin-top: 28px;
+    }
+
+    .retrato {
+      margin-top: 12px;
+      height: 170px;
+      background: var(--retrato);
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .retrato::before {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      border: 1px solid #aeb7a5;
+    }
+
+    .retrato p {
+      max-width: 240px;
+      text-align: center;
+      font-size: 22px;
+      line-height: 1.4;
+      position: relative;
+    }
+
+    .demografia { margin-top: 25px; }
+
+    .demografia h2 {
+      margin-bottom: 12px;
+      font-size: 15px;
+      letter-spacing: 1px;
+    }
+
+    .dados > div {
+      padding: 6px 0;
+      border-top: 1px solid var(--linha);
+    }
+
+    .dados dt {
+      font-size: 16px;
+      line-height: 1.2;
+      color: var(--suave);
+    }
+
+    .dados dd {
+      font-size: 21px;
+      line-height: 1.25;
+    }
+
+    .citacoes h2 { color: var(--suave); }
+
+    .principal {
+      margin-top: 12px;
+      padding-left: 23px;
+      border-left: 3px solid var(--calor);
+    }
+
+    .principal p {
+      font: 32px/1.18 var(--serifa);
+      letter-spacing: -.4px;
+    }
+
+    .secundaria {
+      margin-top: 12px;
+      font: italic 23px/1.3 var(--serifa);
+      color: var(--suave);
+    }
+
+    .prioridades { margin-top: 27px; }
+
+    .prioridades h2 {
+      max-width: 570px;
+      margin-bottom: 13px;
+    }
+
+    .prioridades ol {
+      padding: 0;
+      list-style: none;
+    }
+
+    .prioridade {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 12px;
+      padding: 9px 0;
+      border-top: 1px solid var(--linha);
+    }
+
+    .numero {
+      font: 29px/1.1 var(--serifa);
+      color: var(--sombra);
+    }
+
+    .prioridade h3 {
+      font-size: 17px;
+      line-height: 1.2;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 7px;
+    }
+
+    .prioridade p {
+      font-size: 21px;
+      line-height: 1.35;
+    }
+
+    .prioridade p strong {
+      font-size: 17px;
+      font-weight: 400;
+      color: var(--suave);
+    }
+
+    .critica {
+      border-top: 3px solid var(--calor);
+      padding-top: 8px;
+    }
+
+    .critica .numero {
+      font-size: 38px;
+      color: var(--calor);
+    }
+
+    .critica h3 { color: var(--calor); }
+    .importante { border-top-color: var(--sombra); }
+    .desejavel .numero { color: var(--suave); }
+
+    .cotidiano {
+      border-left: 1px solid var(--linha);
+      padding-left: 28px;
+    }
+
+    .bloco + .bloco {
+      margin-top: 22px;
+      padding-top: 17px;
+      border-top: 1px solid var(--linha);
+    }
+
+    .bloco > p {
+      margin-top: 10px;
+      font-size: 21px;
+      line-height: 1.4;
+    }
+
+    .cenario {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      column-gap: 12px;
+      row-gap: 7px;
+      margin-top: 11px;
+    }
+
+    .cenario dt {
+      font-size: 17px;
+      line-height: 1.4;
+      color: var(--suave);
+    }
+
+    .cenario dd {
+      font-size: 21px;
+      line-height: 1.3;
+    }
+
+    .escala {
+      display: flex;
+      gap: 7px;
+      margin-top: 12px;
+    }
+
+    .escala span {
+      height: 7px;
+      flex: 1;
+      background: #d4d8ce;
+    }
+
+    .escala .ativo { background: var(--sombra); }
+
+    .legenda {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 6px;
+      font-size: 16px;
+      color: var(--suave);
+    }
+
+    .nivel {
+      margin-top: 9px;
+      font-size: 20px;
+      line-height: 1.3;
+    }
+
+    @page {
+      size: 1600px 900px;
+      margin: 0;
+    }
+
+    @media print {
+      body { background: var(--papel); }
+
+      .persona {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!--
+    Duplique este arquivo para as três personas.
+    O quadro tem 1600 × 900 px.
+
+    Substitua os exemplos entre colchetes por dados da pesquisa.
+    As falas são exemplos: use citações reais quando disponíveis.
+
+    Para inserir uma foto, substitua o conteúdo de .retrato por:
+    <img src="data:image/..." alt="Descrição da pessoa"
+         style="width:100%;height:100%;object-fit:cover">
+  -->
+
+  <main class="persona" aria-labelledby="nome-persona">
+    <header class="cabecalho">
+      <p class="projeto rotulo">Pontos de Sombra · SEMASA</p>
+      <p class="contexto">
+        Pesquisa de experiência · Santo André / SP
+      </p>
+    </header>
+
+    <section class="abertura" aria-labelledby="nome-persona">
+      <div>
+        <p class="nome-rotulo rotulo">Nome fictício</p>
+        <h1 id="nome-persona">[Ex.: Helena Martins]</h1>
+      </div>
+
+      <div class="papel">
+        <p class="rotulo">Perfil da persona</p>
+        <p>
+          [Usuário do Ponto de Sombra /<br>
+          gestora ambiental / técnico]
+        </p>
+      </div>
+    </section>
+
+    <div class="conteudo">
+      <aside class="identidade" aria-label="Retrato e dados da persona">
+        <figure aria-labelledby="titulo-retrato">
+          <figcaption id="titulo-retrato" class="rotulo">
+            Foto ou ilustração representativa
+          </figcaption>
+
+          <div class="retrato">
+            <p>[Inserir foto ou<br>ilustração da persona]</p>
+          </div>
+        </figure>
+
+        <section class="demografia" aria-labelledby="titulo-demografia">
+          <h2 id="titulo-demografia" class="rotulo">
+            Informações demográficas
+          </h2>
+
+          <dl class="dados">
+            <div>
+              <dt>Idade</dt>
+              <dd>[Ex.: 67 anos]</dd>
+            </div>
+            <div>
+              <dt>Profissão</dt>
+              <dd>[Ex.: aposentada]</dd>
+            </div>
+            <div>
+              <dt>Localização</dt>
+              <dd>[Ex.: Vila Luzita, Santo André]</dd>
+            </div>
+            <div>
+              <dt>Perfil socioeconômico</dt>
+              <dd>[Ex.: renda de 2 salários mínimos]</dd>
+            </div>
+            <div>
+              <dt>Formação acadêmica</dt>
+              <dd>[Ex.: ensino fundamental]</dd>
+            </div>
+          </dl>
+        </section>
+      </aside>
+
+      <div class="motivacoes">
+        <section class="citacoes" aria-labelledby="titulo-citacoes">
+          <h2 id="titulo-citacoes" class="rotulo">Citações diretas</h2>
+
+          <blockquote class="principal">
+            <p>
+              “[Quero saber onde posso parar<br>
+              e me refrescar no caminho.]”
+            </p>
+          </blockquote>
+
+          <blockquote class="secundaria">
+            <p>“[Se a informação for simples, eu uso.]”</p>
+          </blockquote>
+        </section>
+
+        <section class="prioridades" aria-labelledby="titulo-prioridades">
+          <h2 id="titulo-prioridades" class="rotulo">
+            Dores, necessidades e desejos
+          </h2>
+
+          <!-- Ordene pela importância para enfrentar o calor extremo. -->
+          <ol>
+            <li class="prioridade critica">
+              <span class="numero" aria-hidden="true">01</span>
+              <div>
+                <h3>Crítica · proteção no calor extremo</h3>
+                <p>
+                  <strong>Dor</strong>
+                  [Ex.: mal-estar ao caminhar no calor.]
+                </p>
+                <p>
+                  <strong>Necessidade</strong>
+                  [Ex.: localizar um refúgio fresco.]
+                </p>
+                <p>
+                  <strong>Desejo</strong>
+                  [Ex.: sair de casa com segurança.]
+                </p>
+              </div>
+            </li>
+
+            <li class="prioridade importante">
+              <span class="numero" aria-hidden="true">02</span>
+              <div>
+                <h3>Importante · compreender e decidir</h3>
+                <p>
+                  <strong>Dor</strong>
+                  [Ex.: números sem explicação clara.]
+                </p>
+                <p>
+                  <strong>Necessidade</strong>
+                  [Ex.: ler o conforto térmico.]
+                </p>
+                <p>
+                  <strong>Desejo</strong>
+                  [Ex.: decidir quando fazer uma pausa.]
+                </p>
+              </div>
+            </li>
+
+            <li class="prioridade desejavel">
+              <span class="numero" aria-hidden="true">03</span>
+              <div>
+                <h3>Desejável · incorporar à rotina</h3>
+                <p>
+                  <strong>Dor</strong>
+                  [Ex.: descobrir o ponto por acaso.]
+                </p>
+                <p>
+                  <strong>Necessidade</strong>
+                  [Ex.: reconhecer a sinalização.]
+                </p>
+                <p>
+                  <strong>Desejo</strong>
+                  [Ex.: planejar trajetos com sombra.]
+                </p>
+              </div>
+            </li>
+          </ol>
+        </section>
+      </div>
+
+      <div class="cotidiano">
+        <section class="bloco" aria-labelledby="titulo-background">
+          <h2 id="titulo-background" class="rotulo">
+            Background: vida, carreira,<br>família e hobbies
+          </h2>
+          <p>
+            [Ex.: ex-comerciária; vive com a filha.
+            Cultiva plantas e vai à feira.]
+          </p>
+        </section>
+
+        <section class="bloco" aria-labelledby="titulo-cenarios">
+          <h2 id="titulo-cenarios" class="rotulo">
+            Cenários de interação
+          </h2>
+
+          <dl class="cenario">
+            <dt>Onde</dt>
+            <dd>[Ex.: dispositivo na praça.]</dd>
+
+            <dt>Quando</dt>
+            <dd>[Ex.: às 13h, em dias de calor.]</dd>
+
+            <dt>Ação</dt>
+            <dd>
+              [Ex.: lê temperatura e umidade antes de fazer uma pausa.]
+            </dd>
+          </dl>
+        </section>
+
+        <section class="bloco" aria-labelledby="titulo-habitos">
+          <h2 id="titulo-habitos" class="rotulo">
+            Interesses e hábitos<br>relacionados ao produto
+          </h2>
+          <p>
+            [Ex.: vê o clima no celular;
+            usa o ponto 3 vezes por semana.]
+          </p>
+        </section>
+
+        <section class="bloco" aria-labelledby="titulo-letramento">
+          <h2 id="titulo-letramento" class="rotulo">
+            Nível de letramento digital
+          </h2>
+
+          <!-- Ajuste os segmentos ativos e o texto juntos. -->
+          <div
+            class="escala"
+            role="img"
+            aria-label="Exemplo: letramento digital básico, nível 2 de 5"
+          >
+            <span class="ativo"></span>
+            <span class="ativo"></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+
+          <div class="legenda" aria-hidden="true">
+            <span>Inicial</span>
+            <span>Avançado</span>
+          </div>
+
+          <p class="nivel">
+            [Ex.: básico · 2/5; prefere leitura direta.]
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
