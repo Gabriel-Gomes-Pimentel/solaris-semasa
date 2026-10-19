@@ -6,13 +6,17 @@
   <title>Template de persona — Pontos de Sombra · SEMASA</title>
   <style>
     :root {
-      --papel: #f5f2eb;
-      --tinta: #262824;
-      --suave: #555b53;
-      --linha: #c9cdc2;
-      --calor: #a44830;
-      --sombra: #687464;
-      --retrato: #e3e6dd;
+      --papel: #ffffff;
+      --tinta: #14213d;
+      --suave: #5b6478;
+      --linha: #d6dce8;
+      --azul: #0d3b8c;
+      --azul-fundo: #eef2f9;
+      --verde: #23774a;
+      --amarelo: #f2b705;
+      --calor: #d4542a;
+      --sombra: #23774a;
+      --retrato: #eef2f9;
       --serifa: Georgia, "Times New Roman", serif;
       --corpo: Arial, Helvetica, sans-serif;
     }
@@ -21,7 +25,7 @@
 
     body {
       margin: 0;
-      background: #e4e2dc;
+      background: #dfe4ee;
       color: var(--tinta);
       font-family: var(--corpo);
     }
@@ -31,9 +35,41 @@
     .persona {
       width: 1600px;
       height: 900px;
-      padding: 40px 56px 42px;
       background: var(--papel);
+      overflow: hidden;
     }
+
+    .topo {
+      position: relative;
+      padding: 40px 56px 26px;
+      background: var(--azul);
+      color: #ffffff;
+      overflow: hidden;
+    }
+
+    /* Cruz de Santo André, do brasão da cidade */
+    .topo::before,
+    .topo::after {
+      content: "";
+      position: absolute;
+      right: 470px;
+      top: -40px;
+      width: 14px;
+      height: 300px;
+      background: var(--amarelo);
+      opacity: .18;
+      transform: rotate(35deg);
+    }
+
+    .topo::after { transform: rotate(-35deg); }
+
+    .faixa {
+      height: 6px;
+      background: linear-gradient(90deg, var(--verde) 0 33.3%, var(--amarelo) 33.3% 66.6%, #ffffff 66.6%);
+      border-bottom: 1px solid var(--linha);
+    }
+
+    .miolo { padding: 0 56px; }
 
     .rotulo {
       font-size: 16px;
@@ -59,11 +95,11 @@
       content: "";
       width: 30px;
       height: 4px;
-      background: var(--calor);
+      background: var(--amarelo);
     }
 
     .contexto {
-      color: var(--suave);
+      color: #c9d5ee;
       font-size: 16px;
       letter-spacing: .5px;
     }
@@ -74,12 +110,11 @@
       align-items: end;
       gap: 36px;
       margin-top: 30px;
-      padding-bottom: 25px;
-      border-bottom: 1px solid var(--tinta);
+      position: relative;
     }
 
     .nome-rotulo {
-      color: var(--suave);
+      color: #c9d5ee;
       margin-bottom: 7px;
     }
 
@@ -92,6 +127,7 @@
     }
 
     .papel { padding-bottom: 4px; }
+    .papel .rotulo { color: var(--amarelo); }
 
     .papel p {
       margin-top: 8px;
@@ -103,7 +139,7 @@
       display: grid;
       grid-template-columns: 320px 604px 476px;
       gap: 44px;
-      margin-top: 28px;
+      margin-top: 26px;
     }
 
     .retrato {
@@ -119,7 +155,7 @@
       content: "";
       position: absolute;
       inset: 16px;
-      border: 1px solid #aeb7a5;
+      border: 1px dashed #9fb0d3;
     }
 
     .retrato p {
@@ -134,6 +170,7 @@
 
     .demografia h2 {
       margin-bottom: 12px;
+      color: var(--azul);
       font-size: 15px;
       letter-spacing: 1px;
     }
@@ -154,12 +191,12 @@
       line-height: 1.25;
     }
 
-    .citacoes h2 { color: var(--suave); }
+    .citacoes h2, .prioridades h2, .cotidiano h2, figcaption { color: var(--azul); }
 
     .principal {
       margin-top: 12px;
       padding-left: 23px;
-      border-left: 3px solid var(--calor);
+      border-left: 4px solid var(--amarelo);
     }
 
     .principal p {
@@ -228,8 +265,10 @@
     }
 
     .critica h3 { color: var(--calor); }
-    .importante { border-top-color: var(--sombra); }
-    .desejavel .numero { color: var(--suave); }
+    .importante { border-top: 3px solid var(--verde); padding-top: 8px; }
+    .importante .numero, .importante h3 { color: var(--verde); }
+    .desejavel { border-top: 3px solid var(--azul); padding-top: 8px; }
+    .desejavel .numero, .desejavel h3 { color: var(--azul); }
 
     .cotidiano {
       border-left: 1px solid var(--linha);
@@ -279,7 +318,7 @@
       background: #d4d8ce;
     }
 
-    .escala .ativo { background: var(--sombra); }
+    .escala .ativo { background: var(--azul); }
 
     .legenda {
       display: flex;
@@ -325,6 +364,7 @@
   -->
 
   <main class="persona" aria-labelledby="nome-persona">
+    <div class="topo">
     <header class="cabecalho">
       <p class="projeto rotulo">Pontos de Sombra · SEMASA</p>
       <p class="contexto">
@@ -346,7 +386,10 @@
         </p>
       </div>
     </section>
+    </div>
+    <div class="faixa" aria-hidden="true"></div>
 
+    <div class="miolo">
     <div class="conteudo">
       <aside class="identidade" aria-label="Retrato e dados da persona">
         <figure aria-labelledby="titulo-retrato">
@@ -375,7 +418,7 @@
             </div>
             <div>
               <dt>Localização</dt>
-              <dd>[Ex.: Vila Luzita, Santo André]</dd>
+              <dd>[Ex.: Centro, Santo André]</dd>
             </div>
             <div>
               <dt>Perfil socioeconômico</dt>
@@ -540,6 +583,7 @@
           </p>
         </section>
       </div>
+    </div>
     </div>
   </main>
 </body>
