@@ -294,3 +294,29 @@ LUCK, Heloisa. Liderança em gestão escolar. 4. ed. Petrópolis: Vozes, 2010. <
 SOBRENOME, Nome. Título do livro: subtítulo do livro. Edição. Cidade de publicação: Nome da editora, Ano de publicação. <br>
 Disponível em: https://adalove.inteli.edu.br/feed. Acesso em: 1 out. 2023 <br>
 Disponível em: LINK DO SITE. Acesso em: Dia Mês Ano_
+
+ABC AGORA. Santo André lança Plano Operação Chuvas de Verão 2026/2027 com foco em ações de prevenção do El Niño. **ABC Agora**, 14 out. 2026. Disponível em: https://abcagora.com.br/2026/10/14/santo-andre-operacao-chuvas-de-verao/. Acesso em: 15 out. 2026.
+
+ABC DO ABC. Sabesp assume gestão dos serviços de água e esgoto de Santo André. **ABC do ABC**, 1 ago. 2019. Disponível em: https://abcdoabc.com.br/sabesp-assume-gestao-dos-servicos-de-agua-e-esgoto-de-santo-andre/. Acesso em: 15 out. 2026.
+
+ABC DO ABC. Santo André atinge 50 pontos de Wi-Fi gratuito. **ABC do ABC**, 22 jan. 2026. Disponível em: https://abcdoabc.com.br/santo-andre-oferece-de-wi-fi-gratuito/. Acesso em: 19 out. 2026.
+
+BELO HORIZONTE (Município). Secretaria Municipal de Meio Ambiente. **Refúgios climáticos**. Belo Horizonte: PBH, 2025. Disponível em: https://prefeitura.pbh.gov.br/meio-ambiente/refugios-climaticos. Acesso em: 19 out. 2026.
+
+BETEVÉ. 500 refugis climàtics a Barcelona: el 99 % de la població en té un a menys de 10 minuts de casa. **Betevé**, Barcelona, 2026. Disponível em: https://beteve.cat/medi-ambient/500-refugis-climatics-barcelona-estiu-2026/. Acesso em: 19 out. 2026.
+
+DEVIENNE, Mariangela. **Gestão ambiental no município de Santo André**: 25 anos. Santo André: SEMASA; Prefeitura de Santo André, 2023. ISBN 978-85-89090-04-9. Disponível em: https://portais.santoandre.sp.gov.br/semasa/wp-content/uploads/sites/13/2024/12/Livro-25-Anos-da-Gestao-Ambiental-DGA-2024.pdf. Acesso em: 19 out. 2026.
+
+DIÁRIO DO GRANDE ABC. Grande ABC registra queda de 42% em furtos de cabos, mas ainda soma 440 casos. **Diário do Grande ABC**, Santo André, 1 ago. 2025. Disponível em: https://www.dgabc.com.br/Noticia/4249009/grande-abc-registra-queda-de-42-em-furtos-de-cabos-mas-ainda-soma-440-casos. Acesso em: 19 out. 2026.
+
+DIÁRIO DO GRANDE ABC. Santo André integra saneamento ambiental com gestão de drenagem. **Diário do Grande ABC**, Santo André, 14 jan. 2026a. Disponível em: https://www.dgabc.com.br/Noticia/4279429/santo-andre-integra-saneamento-ambiental-com-gestao-de-drenagem. Acesso em: 15 out. 2026.
+
+DIÁRIO DO GRANDE ABC. Santo André amplia práticas de Soluções Baseadas na Natureza na região central. **Diário do Grande ABC**, Santo André, 10 out. 2026b. Disponível em: https://www.dgabc.com.br/Noticia/4352019/santo-andre-amplia-praticas-de-solucoes-baseadas-na-natureza-na-regiao-central. Acesso em: 15 out. 2026.
+
+DIÁRIO DO GRANDE ABC. Santo André tem diferença de 7,5 °C de temperatura. **Diário do Grande ABC**, Santo André, 29 ago. 2026c. Disponível em: https://www.dgabc.com.br/Noticia/4343965/santo-andre-tem-diferenca-de-7-5%C2%B0c-de-temperatura. Acesso em: 19 out. 2026.
+
+ISC/UFBA. Estudo inédito estima que ondas de calor estiveram associadas a 120 mil mortes no Brasil em duas décadas. **Instituto de Saúde Coletiva da UFBA**, Salvador, 19 jun. 2026. Disponível em: https://isc.ufba.br/estudo-inedito-estima-que-ondas-de-calor-estiveram-associadas-a-120-mil-mortes-no-brasil-em-duas-decadas/. Acesso em: 19 out. 2026. Divulga o relatório *Saúde e Ondas de Calor no Brasil* (MCTI; Fiocruz; ISC/UFBA).
+
+SANTO ANDRÉ (Município). Serviço Municipal de Saneamento Ambiental. Santo André se junta a 185 cidades no Mutirão Global Contra o Calor Extremo. **Portal SEMASA**, Santo André, 21 nov. 2025. Disponível em: https://portais.santoandre.sp.gov.br/semasa/2025/11/21/santo-andre-se-junta-a-185-cidades-no-mutirao-global-contra-o-calor-extremo/. Acesso em: 15 out. 2026.
+
+SEMASA. **Reunião de kickoff do projeto de refúgios climáticos com o Inteli**. São Paulo, out. 2026c. Informação verbal.
