@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1040" width="1600" height="1040" font-family="Segoe UI, Arial, sans-serif">
+  <title>Template de persona — Refúgios climáticos SEMASA</title>
+  <defs>
+    <style>
+      .card { fill: #FFFFFF; stroke: #E3D5C8; stroke-width: 2; }
+      .titulo { font-size: 22px; font-weight: 700; fill: #B4441F; letter-spacing: .5px; }
+      .rotulo { font-size: 17px; font-weight: 600; fill: #3A3A3A; }
+      .texto { font-size: 17px; fill: #5A5A5A; }
+      .marcador { font-size: 16px; fill: #9A8F86; font-style: italic; }
+      .num { font-size: 18px; font-weight: 700; fill: #FFFFFF; }
+    </style>
+  </defs>
+
+  <!-- Fundo -->
+  <rect width="1600" height="1040" fill="#FBF6F1"/>
+
+  <!-- 1. Cabecalho: foto ou ilustracao + nome ficticio -->
+  <rect x="0" y="0" width="1600" height="230" fill="#E8743B"/>
+  <circle cx="150" cy="115" r="85" fill="#FBF6F1" stroke="#FFFFFF" stroke-width="6"/>
+  <text x="150" y="108" text-anchor="middle" class="marcador">[Foto ou</text>
+  <text x="150" y="130" text-anchor="middle" class="marcador">ilustração]</text>
+  <text x="270" y="95" font-size="44" font-weight="700" fill="#FFFFFF">[Nome fictício]</text>
+  <text x="270" y="140" font-size="22" fill="#FFF3EA">[Idade] anos · [Profissão] · [Bairro], Santo André</text>
+  <text x="270" y="185" font-size="20" font-style="italic" fill="#FFF3EA">“[Frase que resume a relação da persona com o calor extremo]”</text>
+  <text x="1560" y="40" text-anchor="end" font-size="16" fill="#FFF3EA">Persona · Seção 3.2.1</text>
+
+  <!-- 2. Informacoes demograficas -->
+  <rect x="40" y="260" width="490" height="330" rx="14" class="card"/>
+  <text x="65" y="300" class="titulo">INFORMAÇÕES DEMOGRÁFICAS</text>
+  <text x="65" y="345" class="rotulo">Idade:</text><text x="215" y="345" class="marcador">[anos]</text>
+  <text x="65" y="390" class="rotulo">Profissão:</text><text x="215" y="390" class="marcador">[ocupação]</text>
+  <text x="65" y="435" class="rotulo">Localização:</text><text x="215" y="435" class="marcador">[bairro do piloto]</text>
+  <text x="65" y="480" class="rotulo">Socioeconômico:</text><text x="215" y="480" class="marcador">[renda / classe]</text>
+  <text x="65" y="525" class="rotulo">Formação:</text><text x="215" y="525" class="marcador">[escolaridade]</text>
+  <text x="65" y="570" class="marcador">Fonte dos dados: levantamento-personas.md</text>
+
+  <!-- 3. Background -->
+  <rect x="40" y="615" width="490" height="235" rx="14" class="card"/>
+  <text x="65" y="655" class="titulo">BACKGROUND</text>
+  <text x="65" y="700" class="marcador">[Breve histórico: vida, carreira,</text>
+  <text x="65" y="728" class="marcador">família e hobbies, em 3 a 4 linhas,</text>
+  <text x="65" y="756" class="marcador">ligado à rotina de exposição ao calor]</text>
+
+  <!-- 4. Dores, necessidades e desejos hierarquizados -->
+  <rect x="555" y="260" width="490" height="590" rx="14" class="card"/>
+  <text x="580" y="300" class="titulo">DORES, NECESSIDADES E DESEJOS</text>
+  <text x="580" y="328" class="marcador">Em ordem de importância para o problema (1 = mais importante)</text>
+
+  <text x="580" y="372" class="rotulo">Dores</text>
+  <circle cx="595" cy="400" r="14" fill="#B4441F"/><text x="595" y="406" text-anchor="middle" class="num">1</text>
+  <text x="620" y="406" class="marcador">[dor principal]</text>
+  <circle cx="595" cy="438" r="14" fill="#D06A3E"/><text x="595" y="444" text-anchor="middle" class="num">2</text>
+  <text x="620" y="444" class="marcador">[dor]</text>
+  <circle cx="595" cy="476" r="14" fill="#E39A72"/><text x="595" y="482" text-anchor="middle" class="num">3</text>
+  <text x="620" y="482" class="marcador">[dor]</text>
+
+  <text x="580" y="540" class="rotulo">Necessidades</text>
+  <circle cx="595" cy="568" r="14" fill="#1F7A72"/><text x="595" y="574" text-anchor="middle" class="num">1</text>
+  <text x="620" y="574" class="marcador">[necessidade principal]</text>
+  <circle cx="595" cy="606" r="14" fill="#3E9A90"/><text x="595" y="612" text-anchor="middle" class="num">2</text>
+  <text x="620" y="612" class="marcador">[necessidade]</text>
+  <circle cx="595" cy="644" r="14" fill="#72BDB3"/><text x="595" y="650" text-anchor="middle" class="num">3</text>
+  <text x="620" y="650" class="marcador">[necessidade]</text>
+
+  <text x="580" y="708" class="rotulo">Desejos</text>
+  <circle cx="595" cy="736" r="14" fill="#5B5FA8"/><text x="595" y="742" text-anchor="middle" class="num">1</text>
+  <text x="620" y="742" class="marcador">[desejo principal]</text>
+  <circle cx="595" cy="774" r="14" fill="#7E82C2"/><text x="595" y="780" text-anchor="middle" class="num">2</text>
+  <text x="620" y="780" class="marcador">[desejo]</text>
+  <circle cx="595" cy="812" r="14" fill="#A8ABDA"/><text x="595" y="818" text-anchor="middle" class="num">3</text>
+  <text x="620" y="818" class="marcador">[desejo]</text>
+
+  <!-- 5. Cenarios de interacao -->
+  <rect x="1070" y="260" width="490" height="215" rx="14" class="card"/>
+  <text x="1095" y="300" class="titulo">CENÁRIOS DE INTERAÇÃO</text>
+  <text x="1095" y="345" class="rotulo">Onde:</text><text x="1170" y="345" class="marcador">[Ponto de Sombra, terminal, UBS…]</text>
+  <text x="1095" y="390" class="rotulo">Quando:</text><text x="1185" y="390" class="marcador">[horário, onda de calor]</text>
+  <text x="1095" y="435" class="rotulo">Com:</text><text x="1155" y="435" class="marcador">[interface local / painel / aviso]</text>
+
+  <!-- 6. Interesses e habitos -->
+  <rect x="1070" y="500" width="490" height="190" rx="14" class="card"/>
+  <text x="1095" y="540" class="titulo">INTERESSES E HÁBITOS</text>
+  <text x="1095" y="585" class="marcador">[Tecnologias que usa no dia a dia]</text>
+  <text x="1095" y="620" class="marcador">[Frequência de uso do refúgio]</text>
+  <text x="1095" y="655" class="marcador">[Como se informa sobre o tempo]</text>
+
+  <!-- 7. Nivel de letramento digital -->
+  <rect x="1070" y="715" width="490" height="135" rx="14" class="card"/>
+  <text x="1095" y="755" class="titulo">LETRAMENTO DIGITAL</text>
+  <circle cx="1110" cy="800" r="16" fill="#E8743B"/>
+  <circle cx="1155" cy="800" r="16" fill="#E8743B"/>
+  <circle cx="1200" cy="800" r="16" fill="none" stroke="#E8743B" stroke-width="3"/>
+  <circle cx="1245" cy="800" r="16" fill="none" stroke="#E8743B" stroke-width="3"/>
+  <circle cx="1290" cy="800" r="16" fill="none" stroke="#E8743B" stroke-width="3"/>
+  <text x="1325" y="806" class="marcador">[nível 1 a 5: pinte os círculos]</text>
+  <text x="1095" y="836" class="marcador">1 = não usa tecnologia · 5 = usa com autonomia</text>
+
+  <!-- 8. Citacoes diretas -->
+  <rect x="40" y="875" width="1520" height="135" rx="14" fill="#FFF0E5" stroke="#E8743B" stroke-width="2"/>
+  <text x="65" y="915" class="titulo">CITAÇÕES DIRETAS</text>
+  <text x="65" y="958" class="marcador">“[Frase que a persona diria sobre o calor ou sobre o refúgio]”</text>
+  <text x="820" y="958" class="marcador">“[Frase sobre o que espera da informação no local]”</text>
+  <text x="65" y="993" class="marcador">“[Frase sobre uma dificuldade concreta da rotina]”</text>
+</svg>
