@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 860" width="1200" height="860" font-family="Arial, Helvetica, sans-serif">
+  <rect width="1200" height="860" fill="#ffffff"/>
+  <text x="600" y="40" text-anchor="middle" font-size="26" font-weight="bold" fill="#1f2937">Análise SWOT do SEMASA (Santo André)</text>
+
+  <!-- rótulos dos eixos -->
+  <text x="370" y="80" text-anchor="middle" font-size="16" font-weight="bold" fill="#4b5563">AJUDA</text>
+  <text x="830" y="80" text-anchor="middle" font-size="16" font-weight="bold" fill="#4b5563">ATRAPALHA</text>
+  <text x="50" y="290" text-anchor="middle" font-size="16" font-weight="bold" fill="#4b5563" transform="rotate(-90 50 290)">INTERNO</text>
+  <text x="50" y="630" text-anchor="middle" font-size="16" font-weight="bold" fill="#4b5563" transform="rotate(-90 50 630)">EXTERNO</text>
+
+  <!-- Forças -->
+  <rect x="80" y="95" width="560" height="365" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/>
+  <text x="100" y="135" font-size="24" font-weight="bold" fill="#166534">S · Forças</text>
+  <g font-size="17" fill="#1f2937">
+    <text x="100" y="180">• Gestão integrada: drenagem, resíduos e meio ambiente</text>
+    <text x="100" y="225">• Obras de Soluções Baseadas na Natureza em curso</text>
+    <text x="100" y="270">• Diagnóstico próprio das ilhas de calor</text>
+    <text x="100" y="315">• Rede de dados: estações, câmeras e SIGA</text>
+    <text x="100" y="360">• 61,9% do território em proteção ambiental</text>
+  </g>
+
+  <!-- Fraquezas -->
+  <rect x="660" y="95" width="460" height="365" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
+  <text x="680" y="135" font-size="24" font-weight="bold" fill="#92400e">W · Fraquezas</text>
+  <g font-size="17" fill="#1f2937">
+    <text x="680" y="180">• Não mede o microclima dos refúgios</text>
+    <text x="680" y="225">• Sem indicadores de efetividade</text>
+    <text x="680" y="270">• Ferramentas pouco usáveis pela</text>
+    <text x="696" y="292">população (SIGA)</text>
+    <text x="680" y="337">• Competência de drenagem instável</text>
+    <text x="680" y="382">• Água e esgoto delegados à Sabesp</text>
+  </g>
+
+  <!-- Oportunidades -->
+  <rect x="80" y="480" width="560" height="350" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+  <text x="100" y="520" font-size="24" font-weight="bold" fill="#1e40af">O · Oportunidades</text>
+  <g font-size="17" fill="#1f2937">
+    <text x="100" y="565">• Mutirão Global contra o Calor Extremo (COP30)</text>
+    <text x="100" y="610">• Programa Santo André pelo Clima</text>
+    <text x="100" y="655">• Wi-Fi público gratuito em 50+ pontos</text>
+    <text x="100" y="700">• Refúgios já adotados em Barcelona e BH</text>
+    <text x="100" y="745">• Dados abertos (UrbVerde) e escuta (Colab)</text>
+  </g>
+
+  <!-- Ameaças -->
+  <rect x="660" y="480" width="460" height="350" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>
+  <text x="680" y="520" font-size="24" font-weight="bold" fill="#991b1b">T · Ameaças</text>
+  <g font-size="17" fill="#1f2937">
+    <text x="680" y="565">• Calor: ~120 mil mortes no Brasil</text>
+    <text x="696" y="587">(2000–2019)</text>
+    <text x="680" y="632">• Verão 2026/2027 sob El Niño</text>
+    <text x="680" y="677">• Até 7,5 °C de diferença na cidade</text>
+    <text x="680" y="722">• Furto e depredação de equipamentos</text>
+    <text x="680" y="767">• Conectividade irregular na periferia</text>
+  </g>
+</svg>
