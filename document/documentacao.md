@@ -57,7 +57,25 @@ A análise de 5 forças deve ser feita considerando também o parceiro, o aluno 
 
 ### 3.1.2. Análise SWOT (sprint 1)	
 
-_A entrega deve ser realizada no formato de quadrante (template), semelhante ao template disponibilizado. Em forças e fraquezas considerar aspectos internos e em oportunidades e ameaças, aspectos externos. Essa análise deve ser feita com relação ao parceiro, por exemplo a Rede Gazeta._   
+&emsp;A análise SWOT organiza o que favorece e o que limita o SEMASA no enfrentamento do calor extremo. Para o parceiro, ela mostra em que a solução pode se apoiar e qual lacuna precisa preencher. A **Figura 1** resume a análise: forças e fraquezas são internas à autarquia; oportunidades e ameaças, externas.
+
+<div align="center">
+
+**Figura 1 — Análise SWOT do SEMASA.**
+
+<img src="../assets/swot-semasa.svg" alt="Quadrante SWOT do SEMASA com forças, fraquezas, oportunidades e ameaças" width="100%">
+
+<sup>Fonte: Autoria própria, com base nas referências citadas nesta seção.</sup>
+
+</div>
+
+&emsp;Entre as forças, o SEMASA reúne drenagem, resíduos e gestão ambiental numa só autarquia (DIÁRIO DO GRANDE ABC, 2026a), já executa Soluções Baseadas na Natureza no Centro (DIÁRIO DO GRANDE ABC, 2026b) e tem 61,9% do território em macrozona de proteção ambiental (DEVIENNE, 2023). Conta ainda com diagnóstico próprio das ilhas de calor e com a rede municipal de dados, formada por estações meteorológicas, câmeras e o SIGA (SEMASA, 2026c).
+
+&emsp;A principal fraqueza é que essa rede não mede o microclima dos refúgios: as estações ficam em outros pontos, e a própria Defesa Civil reconhece que uma estação não capta microclimas (DIÁRIO DO GRANDE ABC, 2026c). Sem essa medição, o SEMASA não tem indicadores que comprovem a efetividade dos refúgios, e as ferramentas que já oferece à população, como o SIGA, são pouco usáveis (SEMASA, 2026c). Pesam também a instabilidade da competência de drenagem, que saiu da autarquia em 2021 e voltou em 2025 (DIÁRIO DO GRANDE ABC, 2026a), e a delegação de água e esgoto à Sabesp (ABC DO ABC, 2019).
+
+&emsp;No ambiente externo, as oportunidades são institucionais e de infraestrutura: a adesão ao Mutirão Global contra o Calor Extremo (SANTO ANDRÉ, 2025), o programa Santo André pelo Clima (DIÁRIO DO GRANDE ABC, 2026b), o Wi-Fi público em mais de 50 pontos (ABC DO ABC, 2026) e refúgios já adotados em Barcelona e Belo Horizonte (BETEVÉ, 2026; BELO HORIZONTE, 2025). As ameaças combinam clima e operação: ondas de calor associadas a cerca de 120 mil mortes no Brasil entre 2000 e 2019 (ISC/UFBA, 2026), o verão 2026/2027 sob El Niño (ABC AGORA, 2026), diferença de até 7,5 °C entre pontos da cidade (DIÁRIO DO GRANDE ABC, 2026c), furto de equipamentos públicos (DIÁRIO DO GRANDE ABC, 2025) e conectividade irregular na periferia (SEMASA, 2026c).
+
+&emsp;Como ganho, a SWOT mostrou que o SEMASA tem mandato, diagnóstico e rede de dados, mas não mede o que acontece dentro dos refúgios nem comprova a efetividade deles. Essa lacuna define o foco do dispositivo, e as ameaças de furto e de conectividade passam a ser tratadas na Matriz de Riscos (Seção 3.1.5).
 
 ### 3.1.3. Descrição da Solução a ser Desenvolvida (sprint 1)	
 
