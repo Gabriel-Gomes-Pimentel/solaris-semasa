@@ -268,16 +268,16 @@ Os níveis e avisos do dispositivo (RF004 a RF007) são orientativos e não subs
 
 ### 3.3.2. Regras de Negócio (sprint 1, refinar até sprint 5)
 
-As regras propostas a seguir traduzem as diretrizes do TAPI para o tratamento das leituras ambientais e para a comunicação local com os usuários do refúgio climático e ainda deverão ser validadas com o Semasa. Os limites que determinarão cada nível de conforto térmico não são definidos nesta etapa: eles deverão ser documentados e aprovados pelo parceiro antes de serem incorporados ao protótipo. A associação aos requisitos funcionais será preenchida quando os IDs da Seção 3.3.1 forem consolidados nos cards #32 a #35.
+As regras propostas a seguir traduzem as diretrizes do TAPI para o tratamento das leituras ambientais e para a comunicação local com os usuários do refúgio climático e ainda deverão ser validadas com o Semasa. Os limites que determinarão cada nível de conforto térmico não são definidos nesta etapa: eles deverão ser documentados e aprovados pelo parceiro antes de serem incorporados ao protótipo.
 
 | ID   | Descrição | RF associado |
 |------|-----------|--------------|
-| RN01 | O sistema deve utilizar apenas leituras válidas de temperatura e umidade para determinar o nível de conforto térmico. Se qualquer uma dessas leituras for inválida ou estiver indisponível, o sistema não deve calcular nem apresentar uma classificação de conforto como se fosse atual. | Pendente — cards #32 a #35 |
-| RN02 | O nível de conforto térmico deve ser determinado pela combinação das medições válidas de temperatura e umidade, conforme faixas documentadas e previamente validadas com o Semasa. | Pendente — cards #32 a #35 |
-| RN03 | Para cada ciclo de medição válido, a interface local deve comunicar, em linguagem simples, a temperatura, a umidade relativa e o respectivo nível de conforto térmico, sem depender da leitura exclusiva dos valores numéricos pelo usuário. | Pendente — cards #32 a #35 |
-| RN04 | Quando o nível calculado indicar desconforto por calor, a interface local deve apresentar orientações preventivas relacionadas à busca por sombra, à hidratação e à redução da exposição prolongada ao calor. | Pendente — cards #32 a #35 |
-| RN05 | Quando a leitura mais recente ultrapassar o intervalo de atualização que vier a ser validado com o Semasa, a interface deve identificá-la como desatualizada ou indisponível, em vez de comunicá-la como condição atual do refúgio. | Pendente — cards #32 a #35 |
-| RN06 | As medições do protótipo podem orientar a comunicação de conforto térmico, mas não podem ser apresentadas como alerta meteorológico ou de emergência oficial. Quando houver integração com um alerta oficial, a interface deve identificar explicitamente a fonte responsável, como a Defesa Civil. | Pendente — cards #32 a #35 |
+| RN01 | O sistema deve utilizar apenas leituras válidas de temperatura e umidade para determinar o nível de conforto térmico. Se qualquer uma dessas leituras for inválida ou estiver indisponível, o sistema não deve calcular nem apresentar uma classificação de conforto como se fosse atual. | — |
+| RN02 | O nível de conforto térmico deve ser determinado pela combinação das medições válidas de temperatura e umidade, conforme faixas documentadas e previamente validadas com o Semasa. | — |
+| RN03 | Para cada ciclo de medição válido, a interface local deve comunicar, em linguagem simples, a temperatura, a umidade relativa e o respectivo nível de conforto térmico, sem depender da leitura exclusiva dos valores numéricos pelo usuário. | — |
+| RN04 | Quando o nível calculado indicar desconforto por calor, a interface local deve apresentar orientações preventivas relacionadas à busca por sombra, à hidratação e à redução da exposição prolongada ao calor. | — |
+| RN05 | Quando a leitura mais recente ultrapassar o intervalo de atualização que vier a ser validado com o Semasa, a interface deve identificá-la como desatualizada ou indisponível, em vez de comunicá-la como condição atual do refúgio. | — |
+| RN06 | As medições do protótipo podem orientar a comunicação de conforto térmico, mas não podem ser apresentadas como alerta meteorológico ou de emergência oficial. Quando houver integração com um alerta oficial, a interface deve identificar explicitamente a fonte responsável, como a Defesa Civil. | — |
 
 ### 3.3.3. Requisitos Não Funcionais — 8 Eixos ISO/IEC 25010 (sprints 2 a 5)
 
