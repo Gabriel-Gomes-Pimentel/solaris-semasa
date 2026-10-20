@@ -285,12 +285,6 @@ _Escreva, de forma resumida, sobre os principais resultados do seu projeto e fa�
 
 ## <a name="c5"></a>5. Referências
 
-_Incluir as principais referências de seu projeto, para que seu parceiro possa consultar caso ele se interessar em aprofundar. Um exemplo de referência de livro e de site: <br>
-LUCK, Heloisa. Liderança em gestão escolar. 4. ed. Petrópolis: Vozes, 2010. <br>
-SOBRENOME, Nome. Título do livro: subtítulo do livro. Edição. Cidade de publicação: Nome da editora, Ano de publicação. <br>
-Disponível em: https://adalove.inteli.edu.br/feed. Acesso em: 1 out. 2023 <br>
-Disponível em: LINK DO SITE. Acesso em: Dia Mês Ano_
-
 ABC AGORA. Santo André lança Plano Operação Chuvas de Verão 2026/2027 com foco em ações de prevenção do El Niño. **ABC Agora**, 14 out. 2026. Disponível em: https://abcagora.com.br/2026/10/14/santo-andre-operacao-chuvas-de-verao/. Acesso em: 15 out. 2026.
 
 ABC DO ABC. Sabesp assume gestão dos serviços de água e esgoto de Santo André. **ABC do ABC**, 1 ago. 2019. Disponível em: https://abcdoabc.com.br/sabesp-assume-gestao-dos-servicos-de-agua-e-esgoto-de-santo-andre/. Acesso em: 15 out. 2026.
