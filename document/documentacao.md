@@ -151,6 +151,18 @@ O status **Implementado (Wokwi)** indica que o comportamento já funciona no pro
 | RF007 | **Emitir e silenciar o aviso sonoro:** No nível grave, o dispositivo deve acionar o buzzer, e o botão de silenciar deve desligá-lo apenas para a ocorrência atual, mantendo o LED vermelho aceso. | Média | Implementado (Wokwi) |
 | RF008 | **Conectar à rede WiFi:** O dispositivo deve conectar-se a uma rede WiFi configurada, indicar o estado da conexão e tentar reconectar automaticamente em caso de queda, sem interromper as leituras e a exibição local. | Alta | Planejado |
 
+**Transmissão dos dados e devices na plataforma**
+
+| ID    | Descrição | Prioridade | Status |
+|-------|-----------|------------|--------|
+| RF009 | **Formatar as leituras para MQTT:** O dispositivo deve montar cada leitura em uma mensagem para o protocolo MQTT, com tópico próprio do device e payload contendo o identificador do device, a data e hora da coleta, a temperatura, a umidade e o estado operacional. A mensagem não deve conter dados pessoais. | Alta | Planejado |
+| RF010 | **Publicar as leituras no broker:** O dispositivo deve publicar as mensagens no broker MQTT em intervalo regular (broker e intervalo **a definir**). | Alta | Planejado |
+| RF011 | **Cadastrar devices na plataforma:** A plataforma deve permitir cadastrar cada dispositivo físico como um *device*, vinculado a um único refúgio climático, com nome, localização descritiva e status (ativo, inativo ou em manutenção). | Alta | Planejado |
+| RF012 | **Identificar o device por chave:** Cada device cadastrado deve receber um identificador e uma chave (token) únicos, que o dispositivo usa ao enviar dados. A plataforma deve reconhecer por eles de qual refúgio a leitura veio e recusar envios de dispositivos não cadastrados. | Alta | Planejado |
+| RF013 | **Informar o estado operacional do device:** O dispositivo deve enviar, junto com as leituras, o seu estado operacional (em operação ou com falha de sensor). | Média | Planejado |
+
+Um *device* é o registro do dispositivo físico dentro da plataforma, vinculado ao refúgio climático onde ele está instalado (RF011). O identificador e a chave do device (RF012) funcionam como usuário e senha do aparelho: toda leitura enviada leva essa chave, assim a plataforma sabe de qual refúgio veio o dado e recusa envios de dispositivos não cadastrados.
+
 Os níveis e avisos do dispositivo (RF004 a RF007) são orientativos e não substituem os alertas oficiais da Defesa Civil. Valores marcados como "a definir" (sensores, broker, intervalos e limites) serão decididos nas próximas sprints.
 
 ### 3.3.2. Regras de Negócio (sprint 1, refinar até sprint 5)
