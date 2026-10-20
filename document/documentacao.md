@@ -229,20 +229,40 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 
 **Projeto no Wokwi:** [Protótipo inicial — monitoramento do refúgio climático](https://wokwi.com/projects/477858848242661377)
 
-O protótipo simula um ponto de sombra/refúgio climático com ESP32-S3, sensor DHT22, display LCD 20×4 por I²C, três LEDs de estado, buzzer e dois botões. O DHT22 fornece temperatura e umidade relativa; o botão de silenciar reconhece o alarme grave ativo e o botão de falha permite simular indisponibilidade do sensor. O LCD e o Monitor Serial apresentam as leituras e o estado atual. A leitura é atualizada a cada 2 s.
+O protótipo simula um ponto de sombra/refúgio climático com ESP32-S3, sensor DHT22, display LCD 20×4 por I2C, três LEDs de estado, buzzer e dois botões. O DHT22 fornece temperatura e umidade relativa; o botão de silenciar reconhece o alarme grave ativo e o botão de falha permite simular indisponibilidade do sensor. O LCD e o Monitor Serial apresentam as leituras e o estado atual. A leitura é atualizada a cada 2 s.
 
-No circuito, o DHT22 está no GPIO 13; os botões de silenciar e de falha, nos GPIOs 2 e 4; o buzzer, no GPIO 15; os LEDs verde, amarelo e vermelho, nos GPIOs 14, 26 e 33. O LCD usa I²C nos GPIOs SDA 32 e SCL 25, endereço 0x27. O firmware tem `setup()` e `loop()`, define as classes `Botao` e `MonitorClima` e usa a instância global `monitor`: `setup()` inicia o monitor e `loop()` atualiza botões, leituras e saídas. Métodos auxiliares tratam leitura do sensor, botões, classificação do estado e atualização do LCD/LEDs/buzzer.
+No circuito, o DHT22 está no GPIO 13; os botões de silenciar e de falha, nos GPIOs 2 e 4; o buzzer, no GPIO 15; os LEDs verde, amarelo e vermelho, nos GPIOs 14, 26 e 33. O LCD usa I2C nos GPIOs SDA 32 e SCL 25, endereço 0x27. O firmware tem `setup()` e `loop()`, define as classes `Botao` e `MonitorClima` e usa a instância global `monitor`: `setup()` inicia o monitor e `loop()` atualiza botões, leituras e saídas. Métodos auxiliares tratam leitura do sensor, botões, classificação do estado e atualização do LCD/LEDs/buzzer.
 
-Os limites usados nesta versão demonstrativa são: **confortável** abaixo de 29 °C e com umidade a partir de 40%; **atenção** a partir de 29 °C ou com umidade abaixo de 40%; **grave** a partir de 32 °C ou com umidade abaixo de 30%. O estado grave prevalece sobre atenção. No estado grave, o LED vermelho fica aceso e o buzzer soa continuamente até ser silenciado ou o ciclo grave terminar. O silenciamento vale apenas para o ciclo em andamento; após a recuperação e um novo evento grave, o buzzer volta a tocar. Na falha de leitura, o sistema não usa valores inválidos para gerar alarme de calor: mostra a falha, pisca o LED amarelo e mantém o buzzer desligado. Esses limites são parâmetros de demonstração do protótipo, não critérios clínicos ou alertas meteorológicos oficiais.
+Os limites usados nesta versão demonstrativa são: **confortável** quando a temperatura é inferior a 29 °C e a umidade é de pelo menos 40%; **atenção** quando, sem condição grave, a temperatura é de pelo menos 29 °C ou a umidade fica abaixo de 40%; **grave** quando a temperatura é de pelo menos 32 °C ou a umidade fica abaixo de 30%. Assim, uma temperatura de 30 °C até abaixo de 32 °C corresponde a atenção se a umidade não atingir o critério grave; exatamente 32 °C já corresponde a grave. O estado grave prevalece sobre atenção. No estado grave, o LED vermelho fica aceso e o buzzer soa continuamente até ser silenciado ou o ciclo grave terminar. O silenciamento vale apenas para o ciclo em andamento; após a recuperação e um novo evento grave, o buzzer volta a tocar. Na falha de leitura, o sistema não usa valores inválidos para gerar alarme de calor: mostra a falha, pisca o LED amarelo e mantém o buzzer desligado. Esses limites são parâmetros de demonstração do protótipo, não critérios clínicos ou alertas meteorológicos oficiais.
 
-**Figura 1 — Circuito do protótipo no simulador.** A imagem do circuito, os componentes e a execução interativa estão disponíveis no [projeto Wokwi](https://wokwi.com/projects/477858848242661377).
+<p align="center">Figura 1 — Circuito do protótipo inicial simulado no Wokwi.</p>
+
+<p align="center">
+  <img src="assets/esquema_eletrico_wokwi.png" width="100%" alt="Circuito do protótipo inicial no simulador Wokwi, com ESP32-S3, DHT22, LCD 20x4, LEDs, buzzer e botões">
+</p>
+
+<p align="center">Fonte: Elaborado pelos autores (2026).</p>
+
+#### Esquema elétrico completo da solução
+
+Além do circuito funcional demonstrado no Wokwi, o projeto possui um esquema elétrico completo para orientar a montagem física. Ele detalha a alimentação e os componentes da solução. Na alimentação pela rede, a fonte chaveada recebe 220 V~ da tomada e fornece 12 V; um conversor step-down LM2596 reduz essa tensão para 5 V. Como alternativa, uma bateria de 9 V alimenta um segundo step-down, também ajustado para 5 V. Uma chave seleciona entre as duas fontes, e uma chave geral liga ou desliga o circuito após essa seleção.
+
+A parte de monitoramento mostra a ESP32-S3, o buzzer, três LEDs com resistores e o sensor DHT22. O esquema também representa um display LCD TFT de 2,8 polegadas. Sua inclusão na montagem deverá ser decidida após avaliar a viabilidade de alimentação, interface, disponibilidade de pinos e integração com o firmware. Esse display TFT é uma possibilidade do esquema completo; o protótipo Wokwi documentado acima usa um LCD 20×4 por I²C. A etapa de alimentação por rede/bateria e as chaves do esquema completo não são simuladas no Wokwi.
+
+<p align="center">Figura 2 — Esquema elétrico completo previsto para a solução física.</p>
+
+<p align="center">
+  <img src="assets/esquema_eletrico_completo.png" width="100%" alt="Esquema elétrico completo da solução, com alimentação selecionável pela rede ou bateria, conversores step-down, chave geral e circuito de monitoramento">
+</p>
+
+<p align="center">Fonte: Elaborado pelos autores (2026).</p>
 
 Os casos abaixo usam os controles de temperatura e umidade do DHT22 no Wokwi. Para cada leitura, aguarde até 2 s pela atualização. Quando indicado, pressione e solte o botão correspondente. As saídas descritas podem ser conferidas nos LEDs, no buzzer, nas quatro linhas do LCD e no Monitor Serial (115200 baud).
 
 | **CT#** | **Bloco** | **Componente de entrada** | **Leitura da entrada** | **Componente de saída** | **Leitura da saída** | **Descrição** |
 |----------|----------|----------|----------|----------|----------|----------|
 | CT01 | Monitoramento em condição confortável | DHT22 | 25 °C e 50% UR | LED verde, LEDs amarelo/vermelho e buzzer; LCD e Serial | Verde aceso; amarelo/vermelho apagados; buzzer desligado; LCD e Serial mostram 25 °C, 50% e `CONFORTAVEL` | Confirma a leitura nominal e a indicação de condição confortável para a pessoa usuária do refúgio. |
-| CT02 | Limite de entrada para atenção por temperatura | DHT22 | 29 °C e 50% UR | LED amarelo e buzzer; LCD e Serial | Amarelo aceso; buzzer desligado; estado `ATENCAO` | Verifica a transição no limite de 29 °C, sem disparar o alarme sonoro reservado ao estado grave. |
+| CT02 | Atenção na faixa de temperatura | DHT22 | 29 °C e, em leitura separada, 31 °C; 50% UR | LED amarelo e buzzer; LCD e Serial | Nas duas leituras, amarelo aceso; buzzer desligado; estado `ATENCAO` | Verifica o início da atenção em 29 °C e confirma que 31 °C, entre 30 °C e abaixo de 32 °C, também permanece em atenção. |
 | CT03 | Limite de entrada para estado grave por temperatura | DHT22 | 32 °C e 50% UR | LED vermelho, buzzer; LCD e Serial | Vermelho aceso; buzzer contínuo a 2 kHz; estado `GRAVE` | Verifica o acionamento do alerta grave quando a temperatura atinge 32 °C. |
 | CT04 | Baixa umidade em nível de atenção | DHT22 | 25 °C e 30% UR | LED amarelo e buzzer; LCD e Serial | Amarelo aceso; buzzer desligado; estado `ATENCAO` | Confirma que 30% de umidade ainda é atenção: a condição grave de umidade ocorre abaixo de 30%. |
 | CT05 | Baixa umidade em nível grave | DHT22 | 25 °C e 29% UR | LED vermelho, buzzer; LCD e Serial | Vermelho aceso; buzzer contínuo a 2 kHz; estado `GRAVE` | Verifica que a umidade muito baixa, mesmo sem temperatura alta, é suficiente para gerar alerta grave. |
