@@ -61,7 +61,7 @@ A análise de 5 forças deve ser feita considerando também o parceiro, o aluno 
 
 <div align="center">
   <sub>Figura 1 – Análise SWOT do SEMASA</sub><br>
-  <img src="../assets/swot-semasa.svg" width="100%" alt="Quadrante SWOT do SEMASA com forças, fraquezas, oportunidades e ameaças"><br>
+  <img src="../assets/swot-semasa.png" width="100%" alt="Quadrante SWOT do SEMASA com forças, fraquezas, oportunidades e ameaças"><br>
   <sup>Fonte: Autoria própria, com base nas referências citadas nesta seção.</sup>
 </div>
 
