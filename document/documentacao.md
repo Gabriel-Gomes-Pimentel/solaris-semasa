@@ -136,6 +136,19 @@ _A Política de privacidade para o projeto de acordo com a LGPD deve ser escrita
 #### 3.1.6.2 Informações sobre o tratamento de dados
 
 #### 3.1.6.3 Quais são os dados coletados
+&emsp;A solução foi desenhada para não coletar dado pessoal no dispositivo, como pede o TAPI (SEMASA, 2026a). A **Tabela 3** mapeia os dados de cada parte da solução. Os únicos dados pessoais, ou seja, informações ligadas a uma pessoa identificada ou identificável (BRASIL, 2018), ficam nas bordas do sistema: o endereço IP de quem acessa a interface e o login dos servidores no painel.
+
+<div align="center"><sub>Tabela 3 – Mapa dos dados tratados pela solução</sub></div>
+
+| Parte da solução | Dado | Dado pessoal? | Origem | Finalidade | Armazenamento | Retenção |
+|---|---|:---:|---|---|---|---|
+| Dispositivo | Temperatura, umidade, data e hora, identificador do dispositivo e local do refúgio | Não | Sensor | Informar o conforto térmico e formar o histórico do refúgio | Servidor em nuvem da solução | Enquanto durar o programa (dado ambiental) |
+| Interface da população | Endereço IP e dados técnicos do acesso | Sim | Navegador do munícipe | Funcionamento e segurança do acesso | Servidor em nuvem da solução | 6 meses, prazo de referência do Marco Civil da Internet (BRASIL, 2014) |
+| Painel de gestão | Nome, e-mail institucional, senha cifrada e registros de acesso | Sim | Cadastro feito pelo SEMASA | Controle de acesso e auditoria | Servidor em nuvem da solução | Enquanto durar o vínculo do servidor; registros de acesso por 6 meses (BRASIL, 2014) |
+
+<div align="center"><sup>Fonte: Autoria própria.</sup></div>
+
+&emsp;Com esse mapa, a política se limita a dois tratamentos de dado pessoal, ambos sob controle do SEMASA, e as subseções seguintes partem da **Tabela 3**.
 
 #### 3.1.6.4 Onde os dados são coletados 
 
@@ -328,6 +341,8 @@ ABC DO ABC. Santo André atinge 50 pontos de Wi-Fi gratuito. **ABC do ABC**, 22 
 BELO HORIZONTE (Município). Secretaria Municipal de Meio Ambiente. **Refúgios climáticos**. Belo Horizonte: PBH, 2025. Disponível em: https://prefeitura.pbh.gov.br/meio-ambiente/refugios-climaticos. Acesso em: 19 out. 2026.
 
 BETEVÉ. 500 refugis climàtics a Barcelona: el 99 % de la població en té un a menys de 10 minuts de casa. **Betevé**, Barcelona, 2026. Disponível em: https://beteve.cat/medi-ambient/500-refugis-climatics-barcelona-estiu-2026/. Acesso em: 19 out. 2026.
+
+BRASIL. **Lei nº 12.965, de 23 de abril de 2014**. Estabelece princípios, garantias, direitos e deveres para o uso da Internet no Brasil (Marco Civil da Internet). Brasília, DF: Presidência da República, 2014. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm. Acesso em: 20 out. 2026.
 
 BRASIL. **Lei nº 13.709, de 14 de agosto de 2018**. Lei Geral de Proteção de Dados Pessoais (LGPD). Brasília, DF: Presidência da República, 2018. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm. Acesso em: 19 out. 2026.
 
