@@ -161,9 +161,31 @@ O status **Implementado (Wokwi)** indica que o comportamento já funciona no pro
 | RF012 | **Identificar o device por chave:** Cada device cadastrado deve receber um identificador e uma chave (token) únicos, que o dispositivo usa ao enviar dados. A plataforma deve reconhecer por eles de qual refúgio a leitura veio e recusar envios de dispositivos não cadastrados. | Alta | Planejado |
 | RF013 | **Informar o estado operacional do device:** O dispositivo deve enviar, junto com as leituras, o seu estado operacional (em operação ou com falha de sensor). | Média | Planejado |
 
-Um *device* é o registro do dispositivo físico dentro da plataforma, vinculado ao refúgio climático onde ele está instalado (RF011). O identificador e a chave do device (RF012) funcionam como usuário e senha do aparelho: toda leitura enviada leva essa chave, assim a plataforma sabe de qual refúgio veio o dado e recusa envios de dispositivos não cadastrados.
+**Dashboard em nuvem**
 
-Os níveis e avisos do dispositivo (RF004 a RF007) são orientativos e não substituem os alertas oficiais da Defesa Civil. Valores marcados como "a definir" (sensores, broker, intervalos e limites) serão decididos nas próximas sprints.
+| ID    | Descrição | Prioridade | Status |
+|-------|-----------|------------|--------|
+| RF014 | **Controlar o acesso por chave de usuário:** O dashboard deve exigir uma chave de identificação de usuário (login e senha) para acesso e liberar as informações apenas a usuários cadastrados da gestão da SEMASA. | Alta | Planejado |
+| RF015 | **Exibir a última leitura por refúgio:** O dashboard deve mostrar, para cada refúgio, a última leitura de temperatura e umidade com data e hora, e identificá-la como desatualizada quando não chegarem novos dados no intervalo esperado. | Alta | Planejado |
+| RF016 | **Exibir o histórico em gráficos:** O dashboard deve apresentar gráficos de série temporal de temperatura e umidade por refúgio, com filtro de período. | Alta | Planejado |
+| RF017 | **Armazenar o histórico de leituras:** A plataforma deve armazenar as leituras recebidas de cada refúgio para consulta posterior (período de retenção **a definir**). | Alta | Planejado |
+| RF018 | **Indicar o status de cada device:** O dashboard deve indicar se cada device está online, sem comunicação ou com falha de sensor, com base no horário da última mensagem e no estado operacional recebido. | Média | Planejado |
+| RF019 | **Sinalizar a necessidade de manutenção:** O dashboard deve destacar os devices com falha de sensor ou sem comunicação, para que a equipe de manutenção saiba quais pontos verificar. | Média | Planejado |
+
+**Ponto de hidratação (funcionalidade complementar)**
+
+| ID    | Descrição | Prioridade | Status |
+|-------|-----------|------------|--------|
+| RF020 | **Indicar disponibilidade de água:** O dispositivo deve indicar se há água no ponto de hidratação e sinalizar a necessidade de reabastecimento, sem acionar reposição automática. | Baixa | Planejado |
+| RF021 | **Detectar consumo de água:** O dispositivo deve detectar quando a água do ponto de hidratação está sendo retirada (ex.: por sensor de fluxo; modelo **a definir**). | Baixa | Planejado |
+| RF022 | **Indicar localmente o consumo de água:** Enquanto houver consumo detectado, o dispositivo deve sinalizá-lo na interface local (ex.: LED específico aceso). | Baixa | Planejado |
+| RF023 | **Registrar e enviar o consumo:** O dispositivo deve registrar cada evento de consumo (início, fim e, se o sensor permitir, volume estimado) e enviá-lo à plataforma junto às demais leituras. | Baixa | Planejado |
+| RF024 | **Exibir o consumo de água no dashboard:** O dashboard deve mostrar, por refúgio, se a água está em uso no momento e o histórico de consumo por período (ex.: eventos por hora ou volume por dia). | Baixa | Planejado |
+| RF025 | **Sinalizar consumo anormal:** O sistema deve sinalizar para manutenção quando houver consumo contínuo por tempo acima do esperado (possível vazamento) ou nenhum consumo por um período longo em dia de uso (possível defeito); limites **a definir**. | Baixa | Planejado |
+
+Um *device* é o registro do dispositivo físico dentro da plataforma, vinculado ao refúgio climático onde ele está instalado (RF011). O identificador e a chave do device (RF012) funcionam como usuário e senha do aparelho: toda leitura enviada leva essa chave, assim a plataforma sabe de qual refúgio veio o dado e recusa envios de dispositivos não cadastrados. Já a chave de usuário do dashboard (RF014) identifica as pessoas da gestão da SEMASA; nenhum RF identifica ou acompanha quem usa o refúgio.
+
+Os níveis e avisos do dispositivo (RF004 a RF007) são orientativos e não substituem os alertas oficiais da Defesa Civil. Os requisitos RF020 a RF025 tratam da água no ponto de hidratação: o TAPI os coloca como funcionalidade complementar, sujeita a estudo de viabilidade, e o sistema nunca aciona reposição automática de água. Valores marcados como "a definir" (sensores, broker, intervalos e limites) serão decididos nas próximas sprints.
 
 ### 3.3.2. Regras de Negócio (sprint 1, refinar até sprint 5)
 
