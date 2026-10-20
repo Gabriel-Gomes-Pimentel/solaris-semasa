@@ -120,7 +120,17 @@ _BOM (Bill of Material) pode ser definido como uma lista completa de materiais, 
 
 ### 3.2.1. Personas (sprint 1)	
 
-_Coloque aqui suas Personas (seguindo as instruções na descrição do artefato)_
+&emsp;A primeira persona representa quem usa o refúgio climático. O perfil saiu dos grupos que o projeto-piloto aponta como os mais expostos ao calor extremo, idosos, crianças e pessoas com comorbidades (SEMASA, 2026b), e a persona mora no Centro, um dos cinco bairros com maior estresse térmico no diagnóstico do município. Os dados que sustentam o perfil estão em [`document/outros/levantamento-personas.md`](outros/levantamento-personas.md). A **Figura 4** apresenta a persona.
+
+<div align="center">
+  <sub>Figura 4 – Persona 1: Dona Cida, usuária do Ponto de Sombra</sub><br>
+  <img src="../assets/persona-usuario.png" width="100%" alt="Ficha da persona Maria Aparecida, a Dona Cida, aposentada de 68 anos do Centro de Santo André"><br>
+  <sup>Fonte: Autoria própria, com base em SEMASA (2026a; 2026b).</sup>
+</div>
+
+&emsp;A ordem das dores de Dona Cida indica o que o dispositivo precisa resolver primeiro. A mais grave é física: o mal-estar no trajeto a pé até a UBS, que só diminui se houver sombra e água no caminho. A segunda é de leitura, porque valores de umidade relativa e de índice de calor não dizem nada a ela; a interface local precisa traduzir a medição em poucos estados, como bom, atenção e perigo. A terceira é de descoberta e depende mais da sinalização do ponto do que do dispositivo.
+
+&emsp;O letramento digital básico tem duas consequências para a solução. A informação precisa estar no próprio ponto, legível sem nenhuma interação, e o uso não pode depender de aplicativo, cadastro ou login. Essa segunda condição coincide com uma restrição do TAPI, que exclui do escopo a coleta de dados pessoais e a identificação de usuários (SEMASA, 2026a).
 
 ### 3.2.2. Jornada do Usuário e Storyboard (sprint 2)	
 
@@ -276,3 +286,7 @@ LUCK, Heloisa. Liderança em gestão escolar. 4. ed. Petrópolis: Vozes, 2010. <
 SOBRENOME, Nome. Título do livro: subtítulo do livro. Edição. Cidade de publicação: Nome da editora, Ano de publicação. <br>
 Disponível em: https://adalove.inteli.edu.br/feed. Acesso em: 1 out. 2023 <br>
 Disponível em: LINK DO SITE. Acesso em: Dia Mês Ano_
+
+SEMASA. **Dispositivo IoT para refúgios climáticos**: Termo de Abertura do Projeto Inteli (TAPI), 1AMD4 – Solução para IoT. Santo André: SEMASA, 2026a.
+
+SEMASA. **Santo André contra o calor extremo**: estratégia de adaptação climática e mitigação de ilhas de calor urbanas. Santo André: Serviço Municipal de Saneamento Ambiental de Santo André; Secretaria de Meio Ambiente e Mudanças Climáticas, 2026b.
