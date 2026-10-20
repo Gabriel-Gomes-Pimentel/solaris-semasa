@@ -91,7 +91,41 @@ _O Canvas da proposta de valor deve ser feito considerando a solução que você
 
 ### 3.1.5. Matriz de Riscos (sprint 1)	
 
-_A Matriz de Risco deve ser desenhada considerando o projeto que os alunos estão criando. Deve ser entregue no template disponível no drive da turma. Os alunos devem enumerar os riscos, distribuí-los na matriz e justificar suas decisões._     
+&emsp;A Matriz de Riscos antecipa o que pode impedir o dispositivo de funcionar nos refúgios e define como o grupo vai responder. Para o SEMASA, ela mostra quais falhas ameaçam a medição contínua que a autarquia ainda não tem e quais oportunidades a solução abre. A **Figura 2** posiciona dez ameaças (R1 a R10) e duas oportunidades (OP1 e OP2) no template da turma, e as **Tabelas 1 e 2** justificam cada posição.
+
+<div align="center">
+  <sub>Figura 2 – Matriz de Riscos do projeto</sub><br>
+  <img src="../assets/matriz-riscos.png" width="100%" alt="Matriz de Riscos com as ameaças R1 a R10 e as oportunidades OP1 e OP2 posicionadas por probabilidade e impacto"><br>
+  <sup>Fonte: Autoria própria, no template da turma.</sup>
+</div>
+
+<div align="center"><sub>Tabela 1 – Ameaças ao projeto</sub></div>
+
+| # | Ameaça | Probabilidade | Impacto | Justificativa | Plano de resposta |
+|---|---|:---:|:---:|---|---|
+| R1 | Furto ou depredação do dispositivo | 70% | Muito alto | Santo André lidera o ABC em furto de cabos (DIÁRIO DO GRANDE ABC, 2025), e as estações de coleta sofrem invasões noturnas (SEMASA, 2026c) | Mitigar: instalar em próprios públicos com servidor presente, como já faz a Defesa Civil, em invólucro fechado e fixado |
+| R2 | Interrupção da série de temperatura e umidade | 50% | Muito alto | É o que o parceiro pediu para não parar; sem série não há indicador (SEMASA, 2026c) | Mitigar: guardar as leituras no dispositivo e avisar no painel quando o ponto parar de enviar |
+| R3 | Falta de energia no ponto externo | 70% | Alto | Refúgios em área aberta podem não ter tomada (SEMASA, 2026c) | Mitigar: priorizar área coberta com tomada e avaliar bateria com painel solar |
+| R4 | Perda de conectividade | 50% | Alto | A cobertura é irregular em áreas periféricas (SEMASA, 2026c) | Mitigar: reenviar as leituras ao reconectar e usar o Wi-Fi público, já presente em 50 pontos (ABC DO ABC, 2026) |
+| R5 | Leitura distorcida pelo sol | 70% | Alto | Sensor sem abrigo mede a radiação, e não a temperatura do ar (WORLD METEOROLOGICAL ORGANIZATION, 2024) | Mitigar: abrigo ventilado e calibração contra uma estação de referência |
+| R6 | Interface difícil para a população | 50% | Alto | A população tem dificuldade com o SIGA (SEMASA, 2026c) | Mitigar: cor acompanhada de palavra e teste com a persona do munícipe |
+| R7 | Informação tomada como alerta oficial | 30% | Alto | Alerta é atribuição da Defesa Civil e está fora do escopo (SEMASA, 2026a) | Evitar: aviso explícito na interface, remetendo à Defesa Civil |
+| R8 | Coleta indevida de dado pessoal | 30% | Muito alto | O TAPI veda identificar usuários (SEMASA, 2026a), e a LGPD se aplica ao poder público (BRASIL, 2018) | Evitar: não coletar identificação (Seção 3.1.6) |
+| R9 | Locais de instalação indefinidos | 50% | Moderado | O SEMASA ainda vai enviar os parques e os três pontos com hidratação (SEMASA, 2026c) | Aceitar: projetar para área aberta e fechada e confirmar os locais na Sprint 2 |
+| R10 | Aumento de escopo | 70% | Moderado | O kickoff trouxe pedidos novos, como jardim de chuva, integração com a Defesa Civil e refúgios noturnos (SEMASA, 2026c) | Aceitar: registrar como evolução fora do MVP, acordada com o parceiro |
+
+<div align="center"><sup>Fonte: Autoria própria.</sup></div>
+
+<div align="center"><sub>Tabela 2 – Oportunidades do projeto</sub></div>
+
+| # | Oportunidade | Probabilidade | Impacto | Justificativa | Plano de aproveitamento |
+|---|---|:---:|:---:|---|---|
+| OP1 | Medir a efetividade dos refúgios comparando sua temperatura com a rede de monitoramento da Defesa Civil | 70% | Alto | A Defesa Civil reconhece que uma estação não capta microclimas (DIÁRIO DO GRANDE ABC, 2026c), e o SEMASA não tem indicador de efetividade (SEMASA, 2026c) | Prever no painel a comparação entre o refúgio e a estação mais próxima |
+| OP2 | Usar os dados no selo Ponto de Sombra e na expansão pelo Mutirão contra o Calor Extremo | 50% | Moderado | O selo foi anunciado no kickoff (SEMASA, 2026c), e o Mutirão oferece assistência técnica e financiamento (SANTO ANDRÉ, 2025) | Manter o histórico de cada refúgio exportável |
+
+<div align="center"><sup>Fonte: Autoria própria.</sup></div>
+
+&emsp;Como ganho, a matriz mostrou que as maiores ameaças são físicas e de continuidade dos dados (R1, R2, R3 e R5), e não de software. Isso orienta as próximas sprints: instalar onde há servidor e tomada, proteger o sensor do sol e não perder leituras quando a internet cair.
 
 ### 3.1.6. Política de Privacidade de acordo com a LGPD (sprint 1)	
 
@@ -295,6 +329,8 @@ BELO HORIZONTE (Município). Secretaria Municipal de Meio Ambiente. **Refúgios 
 
 BETEVÉ. 500 refugis climàtics a Barcelona: el 99 % de la població en té un a menys de 10 minuts de casa. **Betevé**, Barcelona, 2026. Disponível em: https://beteve.cat/medi-ambient/500-refugis-climatics-barcelona-estiu-2026/. Acesso em: 19 out. 2026.
 
+BRASIL. **Lei nº 13.709, de 14 de agosto de 2018**. Lei Geral de Proteção de Dados Pessoais (LGPD). Brasília, DF: Presidência da República, 2018. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm. Acesso em: 19 out. 2026.
+
 DEVIENNE, Mariangela. **Gestão ambiental no município de Santo André**: 25 anos. Santo André: SEMASA; Prefeitura de Santo André, 2023. ISBN 978-85-89090-04-9. Disponível em: https://portais.santoandre.sp.gov.br/semasa/wp-content/uploads/sites/13/2024/12/Livro-25-Anos-da-Gestao-Ambiental-DGA-2024.pdf. Acesso em: 19 out. 2026.
 
 DIÁRIO DO GRANDE ABC. Grande ABC registra queda de 42% em furtos de cabos, mas ainda soma 440 casos. **Diário do Grande ABC**, Santo André, 1 ago. 2025. Disponível em: https://www.dgabc.com.br/Noticia/4249009/grande-abc-registra-queda-de-42-em-furtos-de-cabos-mas-ainda-soma-440-casos. Acesso em: 19 out. 2026.
@@ -309,4 +345,8 @@ ISC/UFBA. Estudo inédito estima que ondas de calor estiveram associadas a 120 m
 
 SANTO ANDRÉ (Município). Serviço Municipal de Saneamento Ambiental. Santo André se junta a 185 cidades no Mutirão Global Contra o Calor Extremo. **Portal SEMASA**, Santo André, 21 nov. 2025. Disponível em: https://portais.santoandre.sp.gov.br/semasa/2025/11/21/santo-andre-se-junta-a-185-cidades-no-mutirao-global-contra-o-calor-extremo/. Acesso em: 15 out. 2026.
 
+SEMASA. **Dispositivo IoT para refúgios climáticos**: Termo de Abertura do Projeto Inteli (TAPI), 1AMD4 – Solução para IoT. Santo André: SEMASA, 2026a.
+
 SEMASA. **Reunião de kickoff do projeto de refúgios climáticos com o Inteli**. São Paulo, out. 2026c. Informação verbal.
+
+WORLD METEOROLOGICAL ORGANIZATION. **Guide to Instruments and Methods of Observation**: volume I, measurement of meteorological variables. Geneva: WMO, 2024. (WMO-No. 8). Disponível em: https://community.wmo.int/node/37733. Acesso em: 19 out. 2026.
