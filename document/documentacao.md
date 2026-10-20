@@ -60,13 +60,9 @@ A análise de 5 forças deve ser feita considerando também o parceiro, o aluno 
 &emsp;A análise SWOT organiza o que favorece e o que limita o SEMASA no enfrentamento do calor extremo. Para o parceiro, ela mostra em que a solução pode se apoiar e qual lacuna precisa preencher. A **Figura 1** resume a análise: forças e fraquezas são internas à autarquia; oportunidades e ameaças, externas.
 
 <div align="center">
-
-**Figura 1 — Análise SWOT do SEMASA.**
-
-<img src="../assets/swot-semasa.svg" alt="Quadrante SWOT do SEMASA com forças, fraquezas, oportunidades e ameaças" width="100%">
-
-<sup>Fonte: Autoria própria, com base nas referências citadas nesta seção.</sup>
-
+  <sub>Figura 1 – Análise SWOT do SEMASA</sub><br>
+  <img src="../assets/swot-semasa.svg" width="100%" alt="Quadrante SWOT do SEMASA com forças, fraquezas, oportunidades e ameaças"><br>
+  <sup>Fonte: Autoria própria, com base nas referências citadas nesta seção.</sup>
 </div>
 
 &emsp;Entre as forças, o SEMASA reúne drenagem, resíduos e gestão ambiental numa só autarquia (DIÁRIO DO GRANDE ABC, 2026a), já executa Soluções Baseadas na Natureza no Centro (DIÁRIO DO GRANDE ABC, 2026b) e tem 61,9% do território em macrozona de proteção ambiental (DEVIENNE, 2023). Conta ainda com diagnóstico próprio das ilhas de calor e com a rede municipal de dados, formada por estações meteorológicas, câmeras e o SIGA (SEMASA, 2026c).
