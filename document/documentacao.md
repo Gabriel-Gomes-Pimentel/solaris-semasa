@@ -134,12 +134,24 @@ _Nesta seção, detalhe a especificação da solução, de acordo com o disposto
 
 ### 3.3.1. Requisitos Funcionais (sprint 1, refinar e atualizar até sprint 5)
 
-*Liste os RF numerados de forma objetiva e verificável. Cada RF deve poder ser convertido em caso de teste.*
+Os requisitos funcionais (RF) descrevem **o que** a solução deve fazer para monitorar o conforto térmico dos refúgios climáticos da SEMASA. Eles foram definidos a partir do Termo de Abertura do Projeto (TAPI), dos itens cobrados no artefato (coleta via sensor, formatação para MQTT, conexão WiFi, chave de identificação de usuário e acesso ao dashboard, definição de devices na plataforma e representação gráfica dos dados) e do protótipo simulado no Wokwi (Seção 3.4.1). Os RF estão numerados em sequência (RF001, RF002…) e agrupados por parte da solução: dispositivo no refúgio, transmissão e devices, dashboard em nuvem e ponto de hidratação. Limites numéricos, como as faixas de conforto térmico, são regras de negócio e ficam na Seção 3.3.2.
 
-| ID    | Descrição | Prioridade | Status       |
-|-------|-----------|------------|--------------|
-| RF001 | ...       | Alta       | Implementado |
-| RF002 | ...       | Média      | Planejado    |
+O status **Implementado (Wokwi)** indica que o comportamento já funciona no protótipo simulado; **Planejado** indica que será desenvolvido nas próximas sprints.
+
+**Dispositivo no refúgio climático**
+
+| ID    | Descrição | Prioridade | Status |
+|-------|-----------|------------|--------|
+| RF001 | **Medir temperatura:** O dispositivo deve ler a temperatura do ar no refúgio climático a cada ciclo de leitura, usando o sensor de temperatura e umidade (DHT22 no protótipo). | Alta | Implementado (Wokwi) |
+| RF002 | **Medir umidade relativa:** O dispositivo deve ler a umidade relativa do ar no mesmo ciclo de leitura da temperatura. | Alta | Implementado (Wokwi) |
+| RF003 | **Detectar falha de leitura do sensor:** Quando o sensor não retornar uma leitura válida, o dispositivo deve exibir a falha no display (com `--` no lugar dos valores), sinalizá-la por LED e não usar a leitura inválida para classificar o conforto térmico nem acionar o aviso sonoro. | Alta | Implementado (Wokwi) |
+| RF004 | **Classificar o conforto térmico:** A cada leitura válida, o dispositivo deve classificar a condição do refúgio em um de três níveis (confortável, atenção ou grave), conforme as faixas da Seção 3.3.2. | Alta | Implementado (Wokwi) |
+| RF005 | **Exibir as leituras e o nível no local:** O dispositivo deve mostrar continuamente no display a temperatura, a umidade e o nível de conforto atual, e acender o LED correspondente ao nível (verde, amarelo ou vermelho), sem exigir interação do munícipe. | Alta | Implementado (Wokwi) |
+| RF006 | **Exibir orientações sobre o calor:** Nos níveis de atenção e grave, o display deve apresentar orientações curtas de proteção, como procurar sombra e se hidratar. | Média | Planejado |
+| RF007 | **Emitir e silenciar o aviso sonoro:** No nível grave, o dispositivo deve acionar o buzzer, e o botão de silenciar deve desligá-lo apenas para a ocorrência atual, mantendo o LED vermelho aceso. | Média | Implementado (Wokwi) |
+| RF008 | **Conectar à rede WiFi:** O dispositivo deve conectar-se a uma rede WiFi configurada, indicar o estado da conexão e tentar reconectar automaticamente em caso de queda, sem interromper as leituras e a exibição local. | Alta | Planejado |
+
+Os níveis e avisos do dispositivo (RF004 a RF007) são orientativos e não substituem os alertas oficiais da Defesa Civil. Valores marcados como "a definir" (sensores, broker, intervalos e limites) serão decididos nas próximas sprints.
 
 ### 3.3.2. Regras de Negócio (sprint 1, refinar até sprint 5)
 
