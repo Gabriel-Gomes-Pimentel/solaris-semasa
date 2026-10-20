@@ -153,6 +153,15 @@ As regras propostas a seguir traduzem as diretrizes do TAPI para o tratamento da
 | RN04 | Quando o nível calculado indicar desconforto por calor, a interface local deve apresentar orientações preventivas relacionadas à busca por sombra, à hidratação e à redução da exposição prolongada ao calor. | — |
 | RN05 | Quando a leitura mais recente ultrapassar o intervalo de atualização que vier a ser validado com o Semasa, a interface deve identificá-la como desatualizada ou indisponível, em vez de comunicá-la como condição atual do refúgio. | — |
 | RN06 | As medições do protótipo podem orientar a comunicação de conforto térmico, mas não podem ser apresentadas como alerta meteorológico ou de emergência oficial. Quando houver integração com um alerta oficial, a interface deve identificar explicitamente a fonte responsável, como a Defesa Civil. | — |
+| RN07 | Cada dispositivo deve possuir um identificador único e estar vinculado a apenas um refúgio climático. | — |
+| RN08 | Cada registro transmitido deve conter o identificador do dispositivo, o momento da coleta, os valores de temperatura e umidade e o estado operacional do dispositivo. | — |
+| RN09 | Uma leitura inválida não deve ser armazenada como medição ambiental válida; nessa situação, o sistema deve registrar a falha do sensor no estado operacional do dispositivo. | — |
+| RN10 | As medições devem ser armazenadas em ordem cronológica e separadas de acordo com o refúgio climático que as originou. | — |
+| RN11 | Quando um dispositivo reportar falha ou permanecer sem comunicação além do intervalo operacional definido, o dashboard deve sinalizar a necessidade de verificação pela equipe de manutenção. | — |
+| RN12 | O acesso às informações administrativas do dashboard deve ser restrito aos usuários autorizados da gestão municipal. | — |
+| RN13 | A disponibilidade de água somente deve ser apresentada quando houver um mecanismo compatível de medição instalado no ponto de hidratação. | — |
+| RN14 | O sistema não deve acionar automaticamente bombas, reposição de água ou qualquer outro mecanismo de reabastecimento. | — |
+| RN15 | Quando o nível de conforto atingir a categoria mais crítica validada, o dispositivo deve ativar o aviso sonoro. O silenciamento deve valer apenas para a ocorrência atual, permitindo novo acionamento quando o sistema sair dessa categoria e voltar a identificá-la. | — |
 
 ### 3.3.3. Requisitos Não Funcionais — 8 Eixos ISO/IEC 25010 (sprints 2 a 5)
 
