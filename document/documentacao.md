@@ -143,7 +143,7 @@ _Nesta seção, detalhe a especificação da solução, de acordo com o disposto
 
 ### 3.3.2. Regras de Negócio (sprint 1, refinar até sprint 5)
 
-As regras propostas a seguir traduzem as diretrizes do TAPI para o tratamento das leituras ambientais e para a comunicação local com os usuários do refúgio climático e ainda deverão ser validadas com o Semasa. Os limites que determinarão cada nível de conforto térmico não são definidos nesta etapa: eles deverão ser documentados e aprovados pelo parceiro antes de serem incorporados ao protótipo.
+As regras propostas a seguir traduzem as diretrizes do TAPI para o tratamento das leituras ambientais, a operação do dispositivo, a transmissão e o armazenamento dos dados, a visualização no dashboard e a comunicação local com os usuários do refúgio climático. Essas regras ainda deverão ser validadas com o Semasa. Os limites que determinarão cada nível de conforto térmico não são definidos nesta etapa: eles deverão ser documentados e aprovados pelo parceiro antes de serem incorporados ao protótipo.
 
 | ID   | Descrição | RF associado |
 |------|-----------|--------------|
@@ -162,6 +162,9 @@ As regras propostas a seguir traduzem as diretrizes do TAPI para o tratamento da
 | RN13 | A disponibilidade de água somente deve ser apresentada quando houver um mecanismo compatível de medição instalado no ponto de hidratação. | — |
 | RN14 | O sistema não deve acionar automaticamente bombas, reposição de água ou qualquer outro mecanismo de reabastecimento. | — |
 | RN15 | Quando o nível de conforto atingir a categoria mais crítica validada, o dispositivo deve ativar o aviso sonoro. O silenciamento deve valer apenas para a ocorrência atual, permitindo novo acionamento quando o sistema sair dessa categoria e voltar a identificá-la. | — |
+| RN16 | Um registro que não contenha o identificador do dispositivo, o momento da coleta ou as medições ambientais obrigatórias não deve ser incorporado ao histórico como medição válida. | — |
+| RN17 | O dashboard deve diferenciar a última leitura válida armazenada da condição atual do refúgio. Quando houver falha ou ausência de comunicação, o histórico deve ser preservado, mas a última leitura não pode ser apresentada como informação atual. | — |
+| RN18 | O dispositivo e suas interfaces não devem coletar, armazenar ou transmitir dados pessoais nem informações destinadas a identificar ou acompanhar individualmente os usuários dos refúgios climáticos. | — |
 
 ### 3.3.3. Requisitos Não Funcionais — 8 Eixos ISO/IEC 25010 (sprints 2 a 5)
 
