@@ -24,17 +24,17 @@ públicos de alta permanência e circulação: Unidades de Saúde, escolas, CRAS
 
 | Stakeholder (SEMASA, 2026a) | Relação com o refúgio climático | Parte da solução que usa | Vira persona? |
 |---|---|---|---|
-| Munícipes e usuários dos espaços públicos (pedestres, idosos, crianças, trabalhadores externos) | Beneficiários das estruturas e das informações | Interface local do dispositivo | **Sim**: persona principal (card #3) |
-| SEMASA | Gestão dos dados ambientais e acompanhamento das condições microclimáticas | Painel (dashboard) em nuvem e histórico | **Sim**: gestora ambiental (card #4) |
-| Equipes de manutenção urbana | Manutenção das estruturas, equipamentos e pontos de hidratação | Acompanhamento da situação dos pontos | **Sim**: técnico de manutenção (card #5) |
+| Munícipes e usuários dos espaços públicos (pedestres, idosos, crianças, trabalhadores externos) | Beneficiários das estruturas e das informações | Interface local do dispositivo | Sim: persona 1, Dona Cida |
+| SEMASA | Gestão dos dados ambientais e acompanhamento das condições microclimáticas | Painel (dashboard) em nuvem e histórico | Sim: persona 2, Alice Nunes |
+| Equipes de manutenção urbana | Manutenção das estruturas, equipamentos e pontos de hidratação | Acompanhamento da situação dos pontos | Sim: persona 3, Thalles Mendes |
 | Defesa Civil Municipal | Fonte de alertas e condições meteorológicas oficiais | Integração de informações oficiais, quando aplicável | Não: fornece dados ao sistema, mas não o opera no dia a dia |
 | Secretaria de Saúde | Contribuição técnica para as orientações sobre o calor | Conteúdo das orientações da interface | Não: define conteúdo, não usa o sistema |
 | Equipe técnica e estudantes | Desenvolvimento e manutenção da solução | Todo o sistema | Não: é quem constrói a solução |
 
 ## 3. Grupos vulneráveis ao calor
 
-O projeto-piloto prioriza **idosos, crianças e pessoas com comorbidades** como os mais afetados pela
-exposição ao calor extremo (SEMASA, 2026b). O TAPI acrescenta os **trabalhadores externos** que
+O projeto-piloto prioriza idosos, crianças e pessoas com comorbidades como os mais afetados pela
+exposição ao calor extremo (SEMASA, 2026b). O TAPI acrescenta os trabalhadores externos que
 permanecem ou circulam em espaços públicos (SEMASA, 2026a). A persona principal deve sair de um
 desses grupos.
 
@@ -47,18 +47,18 @@ hidratação ganham relevância nesses períodos (SEMASA, 2026a).
 Santo André tem cerca de 748.919 habitantes e integra a Região Metropolitana de São Paulo
 (SEMASA, 2026b).
 
-> **A completar:** faixa etária, renda média e ocupação da população, com fonte. Sugestão:
+> A completar: faixa etária, renda média e ocupação da população, com fonte. Sugestão:
 > IBGE Cidades (Censo 2022), página de Santo André. Registrar cada número com a fonte em ABNT,
 > porque eles vão para a ficha das personas.
 
 ## 5. Restrições do TAPI que valem para todas as personas
 
-- **Sem dados pessoais:** o projeto não contempla monitoramento individual de pessoas, identificação
+- Sem dados pessoais: o projeto não contempla monitoramento individual de pessoas, identificação
   de usuários nem coleta de dados pessoais. Nenhuma persona pode depender de cadastro ou login para
   usar o refúgio.
-- **Sem alerta oficial:** os dados do dispositivo não são sistema oficial de alerta meteorológico ou
+- Sem alerta oficial: os dados do dispositivo não são sistema oficial de alerta meteorológico ou
   de emergência; os alertas continuam com a Defesa Civil.
-- **Sem reposição automática de água:** a solução pode indicar a necessidade de reabastecimento, mas
+- Sem reposição automática de água: a solução pode indicar a necessidade de reabastecimento, mas
   não aciona bomba nem atuador.
 
 ## Referências
