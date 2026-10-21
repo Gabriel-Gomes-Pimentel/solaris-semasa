@@ -71,21 +71,23 @@ _Link para os templates de negócios: https://drive.google.com/drive/folders/1lT
 
 ### 3.1.2. Análise SWOT (sprint 1)	
 
-&emsp;A análise SWOT organiza o que favorece e o que limita o SEMASA no enfrentamento do calor extremo. Para o parceiro, ela mostra em que a solução pode se apoiar e qual lacuna precisa preencher. A **Figura 1** resume a análise: forças e fraquezas são internas à autarquia; oportunidades e ameaças, externas.
+&emsp;A análise SWOT organiza o que favorece e o que limita o SEMASA no enfrentamento do calor extremo. Para o parceiro, ela mostra em que a solução pode se apoiar e qual lacuna precisa preencher. A **Figura 2** resume a análise: forças e fraquezas são internas à autarquia; oportunidades e ameaças, externas.
 
 <div align="center">
-  <sub>Figura 1 – Análise SWOT do SEMASA</sub><br>
+  <sub>Figura 2 – Análise SWOT do SEMASA</sub><br>
   <img src="../assets/swot-semasa.png" width="100%" alt="Quadrante SWOT do SEMASA com forças, fraquezas, oportunidades e ameaças"><br>
   <sup>Fonte: Autoria própria, com base nas referências citadas nesta seção.</sup>
 </div>
 
-&emsp;Entre as forças, o SEMASA reúne drenagem, resíduos e gestão ambiental numa só autarquia (DIÁRIO DO GRANDE ABC, 2026b), já executa Soluções Baseadas na Natureza no Centro (DIÁRIO DO GRANDE ABC, 2026a) e tem 61,9% do território em macrozona de proteção ambiental (DEVIENNE, 2023). Conta ainda com diagnóstico próprio das ilhas de calor e com a rede municipal de dados, formada por estações meteorológicas, câmeras e o SIGA (SEMASA, 2026c).
+&emsp;Entre as forças, o SEMASA reúne drenagem, resíduos e gestão ambiental numa só autarquia (DIÁRIO DO GRANDE ABC, 2026b), já executa Soluções Baseadas na Natureza no Centro (DIÁRIO DO GRANDE ABC, 2026a) e tem 61,9% do território em macrozona de proteção ambiental (DEVIENNE, 2023). Conta ainda com diagnóstico próprio das ilhas de calor, que cruzou dados da Defesa Civil e da plataforma UrbVerde (SEMASA, 2026b), e com a rede municipal de dados, formada por estações meteorológicas, câmeras e o SIGA (informação verbal)[^kickoff].
 
-&emsp;A principal fraqueza é que essa rede não mede o microclima dos refúgios: as estações ficam em outros pontos, e a própria Defesa Civil reconhece que uma estação não capta microclimas (DIÁRIO DO GRANDE ABC, 2026c). Sem essa medição, o SEMASA não tem indicadores que comprovem a efetividade dos refúgios, e as ferramentas que já oferece à população, como o SIGA, são pouco usáveis (SEMASA, 2026c). Pesam também a instabilidade da competência de drenagem, que saiu da autarquia em 2021 e voltou em 2025 (DIÁRIO DO GRANDE ABC, 2026b), e a delegação de água e esgoto à Sabesp (ABC DO ABC, 2019).
+&emsp;A principal fraqueza é que essa rede não mede o microclima dos refúgios: as estações ficam em outros pontos, e a própria Defesa Civil reconhece que uma estação não capta microclimas (DIÁRIO DO GRANDE ABC, 2026c). Sem essa medição, o SEMASA não tem indicadores que comprovem a efetividade dos refúgios, e as ferramentas que já oferece à população, como o SIGA, são pouco usáveis (informação verbal)[^kickoff]. Duas fraquezas atingem os refúgios diretamente: a drenagem, responsável pelos jardins de chuva que acompanham os refúgios (DIÁRIO DO GRANDE ABC, 2026a), saiu da autarquia em 2021 e só voltou em dezembro de 2025 (DIÁRIO DO GRANDE ABC, 2026b); e a água dos pontos de hidratação depende da Sabesp, que opera o abastecimento desde 2019 (ABC DO ABC, 2019).
 
-&emsp;No ambiente externo, as oportunidades são institucionais e de infraestrutura: a adesão ao Mutirão Global contra o Calor Extremo (SANTO ANDRÉ, 2025), o programa Santo André pelo Clima (DIÁRIO DO GRANDE ABC, 2026a), o Wi-Fi público em mais de 50 pontos (ABC DO ABC, 2026) e refúgios já adotados em Barcelona e Belo Horizonte (BETEVÉ, 2026; BELO HORIZONTE, 2025). As ameaças combinam clima e operação: ondas de calor associadas a cerca de 120 mil mortes no Brasil entre 2000 e 2019 (ISC/UFBA, 2026), o verão 2026/2027 sob El Niño (ABC AGORA, 2026), diferença de até 7,5 °C entre pontos da cidade (DIÁRIO DO GRANDE ABC, 2026c), furto de equipamentos públicos (DIÁRIO DO GRANDE ABC, 2025) e conectividade irregular na periferia (SEMASA, 2026c).
+&emsp;No ambiente externo, as oportunidades são institucionais e de infraestrutura: a adesão ao Mutirão Global contra o Calor Extremo (SANTO ANDRÉ, 2025), o programa Santo André pelo Clima (DIÁRIO DO GRANDE ABC, 2026a), o Wi-Fi público em 50 pontos (ABC DO ABC, 2026), refúgios já adotados em Barcelona e Belo Horizonte (AJUNTAMENT DE BARCELONA, 2026; BELO HORIZONTE, 2025) e canais de dados abertos e de escuta da população, como a plataforma UrbVerde, da USP (JORNAL DA USP, 2025), e o aplicativo Colab, já usado pela Prefeitura em consulta sobre os parques (DIÁRIO DO GRANDE ABC, 2025b). As ameaças combinam clima e operação: ondas de calor associadas a cerca de 120 mil mortes no Brasil entre 2000 e 2019 (ISC/UFBA, 2026), o verão 2026/2027 sob El Niño (ABC AGORA, 2026), diferença de até 7,5 °C entre pontos da cidade (DIÁRIO DO GRANDE ABC, 2026c), furto de equipamentos públicos (DIÁRIO DO GRANDE ABC, 2025a) e conectividade irregular na periferia (informação verbal)[^kickoff].
 
 &emsp;Como ganho, a SWOT mostrou que o SEMASA tem mandato, diagnóstico e rede de dados, mas não mede o que acontece dentro dos refúgios nem comprova a efetividade deles. Essa lacuna define o foco do dispositivo, e as ameaças de furto e de conectividade passam a ser tratadas na Matriz de Riscos (Seção 3.1.5).
+
+[^kickoff]: Informação fornecida pela equipe do SEMASA na reunião de kickoff do projeto com o Inteli, em São Paulo, em outubro de 2026.
 
 ### 3.1.3. Descrição da Solução a ser Desenvolvida (sprint 1)	
 
@@ -311,8 +313,6 @@ AJUNTAMENT DE BARCELONA. **Climate Shelters Network**. Barcelona: Ajuntament de 
 
 BELO HORIZONTE (Município). Secretaria Municipal de Meio Ambiente. **Refúgios climáticos**. Belo Horizonte: PBH, 2025. Disponível em: https://prefeitura.pbh.gov.br/meio-ambiente/refugios-climaticos. Acesso em: 19 out. 2026.
 
-BETEVÉ. 500 refugis climàtics a Barcelona: el 99 % de la població en té un a menys de 10 minuts de casa. **Betevé**, Barcelona, 2026. Disponível em: https://beteve.cat/medi-ambient/500-refugis-climatics-barcelona-estiu-2026/. Acesso em: 19 out. 2026.
-
 BNDES. **Fundo Clima – Desenvolvimento Urbano Resiliente e Sustentável**. Rio de Janeiro: BNDES, [s.d.]. Disponível em: https://www.bndes.gov.br/wps/portal/site/home/financiamento/produto/fundo-clima/fundo-clima-desenvolvimento-urbano-resiliente-sustentavel. Acesso em: 21 out. 2026.
 
 BRASIL. Ministério do Meio Ambiente e Mudança do Clima. **AdaptaCidades**. Brasília: MMA, [s.d.]a. Disponível em: https://www.gov.br/mma/pt-br/composicao/smc/adaptacidades-1. Acesso em: 21 out. 2026.
@@ -329,7 +329,9 @@ DEFESA CIVIL DE SANTO ANDRÉ. **Rede Cidadã de Monitoramento Climático**: dado
 
 DEVIENNE, Mariangela. **Gestão ambiental no município de Santo André**: 25 anos. Santo André: SEMASA; Prefeitura de Santo André, 2023. ISBN 978-85-89090-04-9. Disponível em: https://portais.santoandre.sp.gov.br/semasa/wp-content/uploads/sites/13/2024/12/Livro-25-Anos-da-Gestao-Ambiental-DGA-2024.pdf. Acesso em: 19 out. 2026.
 
-DIÁRIO DO GRANDE ABC. Grande ABC registra queda de 42% em furtos de cabos, mas ainda soma 440 casos. **Diário do Grande ABC**, Santo André, 1 ago. 2025. Disponível em: https://www.dgabc.com.br/Noticia/4249009/grande-abc-registra-queda-de-42-em-furtos-de-cabos-mas-ainda-soma-440-casos. Acesso em: 19 out. 2026.
+DIÁRIO DO GRANDE ABC. Grande ABC registra queda de 42% em furtos de cabos, mas ainda soma 440 casos. **Diário do Grande ABC**, Santo André, 1 ago. 2025a. Disponível em: https://www.dgabc.com.br/Noticia/4249009/grande-abc-registra-queda-de-42-em-furtos-de-cabos-mas-ainda-soma-440-casos. Acesso em: 19 out. 2026.
+
+DIÁRIO DO GRANDE ABC. Santo André abre consulta pública sobre parques e unidades de conservação. **Diário do Grande ABC**, Santo André, 2 set. 2025b. Disponível em: https://www.dgabc.com.br/Noticia/4254929/santo-andre-abre-consulta-publica-sobre-parques-e-unidades-de-conservacao. Acesso em: 21 out. 2026.
 
 DIÁRIO DO GRANDE ABC. Santo André amplia práticas de Soluções Baseadas na Natureza na região central. **Diário do Grande ABC**, Santo André, 10 out. 2026a. Disponível em: https://www.dgabc.com.br/Noticia/4352019/santo-andre-amplia-praticas-de-solucoes-baseadas-na-natureza-na-regiao-central. Acesso em: 15 out. 2026.
 
@@ -343,20 +345,20 @@ IBGE. **Censo Demográfico 2022**: Tabela 9514 – População residente, por se
 
 ISC/UFBA. Estudo inédito estima que ondas de calor estiveram associadas a 120 mil mortes no Brasil em duas décadas. **Instituto de Saúde Coletiva da UFBA**, Salvador, 19 jun. 2026. Disponível em: https://isc.ufba.br/estudo-inedito-estima-que-ondas-de-calor-estiveram-associadas-a-120-mil-mortes-no-brasil-em-duas-decadas/. Acesso em: 19 out. 2026. Divulga o relatório *Saúde e Ondas de Calor no Brasil* (MCTI; Fiocruz; ISC/UFBA).
 
-LIBELIUM. Libelium releases smart cities sensor platform for precise urban monitoring. **Libelium World**, 5 maio 2015. Disponível em: https://www.libelium.com/libeliumworld/new-smart-cities-platform-air-quality-dust-sound-light-precision-sensors/. Acesso em: 21 out. 2026.
+JORNAL DA USP. Plataforma de monitoramento das áreas verdes urbanas permite desenvolvimento colaborativo. **Jornal da USP**, São Paulo, 25 fev. 2025. Disponível em: https://jornal.usp.br/?p=859398. Acesso em: 21 out. 2026.
 
-SANTO ANDRÉ (Município). Serviço Municipal de Saneamento Ambiental. Santo André se junta a 185 cidades no Mutirão Global Contra o Calor Extremo. **Portal SEMASA**, Santo André, 21 nov. 2025. Disponível em: https://portais.santoandre.sp.gov.br/semasa/2025/11/21/santo-andre-se-junta-a-185-cidades-no-mutirao-global-contra-o-calor-extremo/. Acesso em: 15 out. 2026.
+LIBELIUM. Libelium releases smart cities sensor platform for precise urban monitoring. **Libelium World**, 5 maio 2015. Disponível em: https://www.libelium.com/libeliumworld/new-smart-cities-platform-air-quality-dust-sound-light-precision-sensors/. Acesso em: 21 out. 2026.
 
 SANTO ANDRÉ (Município). Prefeitura Municipal. **Consulta Pública PPA 2026-2029 / LOA 2026**. Santo André: Prefeitura Municipal de Santo André, [s.d.]. Disponível em: https://web.santoandre.sp.gov.br/consulta-publica-ppa-2026-2029/tmp/. Acesso em: 21 out. 2026.
 
-SEMASA. **Semasa em números**: ano base 2025. Santo André: SEMASA, [s.d.]b. Disponível em: https://portais.santoandre.sp.gov.br/semasa/institucional/semasa-em-numeros/. Acesso em: 20 out. 2026.
+SANTO ANDRÉ (Município). Serviço Municipal de Saneamento Ambiental. Santo André se junta a 185 cidades no Mutirão Global Contra o Calor Extremo. **Portal SEMASA**, Santo André, 21 nov. 2025. Disponível em: https://portais.santoandre.sp.gov.br/semasa/2025/11/21/santo-andre-se-junta-a-185-cidades-no-mutirao-global-contra-o-calor-extremo/. Acesso em: 15 out. 2026.
 
 SEMASA. **Dispositivo IoT para refúgios climáticos**: Termo de Abertura do Projeto Inteli (TAPI), 1AMD4 – Solução para IoT. Santo André: SEMASA, 2026a.
 
 SEMASA. **Santo André contra o calor extremo**: estratégia de adaptação climática e mitigação de ilhas de calor urbanas. Santo André: Serviço Municipal de Saneamento Ambiental de Santo André; Secretaria de Meio Ambiente e Mudanças Climáticas, 2026b.
 
-SEMASA. **Reunião de kickoff do projeto de refúgios climáticos com o Inteli**. São Paulo, out. 2026c. Informação verbal.
-
 SEMASA. **Estrutura e história**. Santo André: SEMASA, [s.d.]a. Disponível em: https://portais.santoandre.sp.gov.br/semasa/institucional-2/. Acesso em: 20 out. 2026.
+
+SEMASA. **Semasa em números**: ano base 2025. Santo André: SEMASA, [s.d.]b. Disponível em: https://portais.santoandre.sp.gov.br/semasa/institucional/semasa-em-numeros/. Acesso em: 20 out. 2026.
 
 WORLD HEALTH ORGANIZATION. **Climate change: heat and health**. Geneva: WHO, [s.d.]. Disponível em: https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health. Acesso em: 21 out. 2026.
