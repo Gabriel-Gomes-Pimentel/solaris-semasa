@@ -25,7 +25,19 @@
 
 # <a name="c1"></a>1. Introdução (sprint 1)
 
-_Apresente de forma sucinta o parceiro de negócio, seu porte, local, área de atuação e posicionamento no mercado. Maiores detalhes deverão ser descritos na seção 4. Descreva resumidamente o problema a ser resolvido (sem ainda mencionar a solução)._
+&emsp;O parceiro deste projeto é o Serviço Municipal de Saneamento Ambiental de Santo André (SEMASA), autarquia vinculada à administração municipal de Santo André, no estado de São Paulo (SEMASA, [s.d.]a). Segundo o Censo 2022, o município tem 748.919 habitantes em 175,8 km², o que dá 4.260,5 habitantes por km² (IBGE, 2022a). Cerca de 121 mil moradores (16,2%) têm até 14 anos e cerca de 101 mil (13,6%) têm 65 anos ou mais (IBGE, 2022b), duas das faixas que o Termo de Abertura do Projeto (TAPI) cita entre as mais vulneráveis ao calor (SEMASA, 2026a).
+
+&emsp;O SEMASA foi criado em 1969 e adota o nome atual desde 1998. Suas competências mudaram ao longo do tempo, com a gestão de resíduos sólidos incorporada em 1999, a transferência dos serviços de água e esgoto à Sabesp em 2019 e a drenagem, que saiu da autarquia em 2021 e voltou em 2025. Hoje o SEMASA responde pela gestão de resíduos sólidos, pela gestão ambiental e pela drenagem urbana (SEMASA, [s.d.]a).
+
+&emsp;O porte do SEMASA aparece em seus números. No ano base 2025, coletou 228.145,92 toneladas de lixo úmido e 13.364,84 toneladas de lixo seco, operou 30 ecopontos e 114 pontos de entrega voluntária e manteve uma rede de drenagem de 449,68 km, com 37.899 bocas de lobo (SEMASA, [s.d.]b).
+
+&emsp;O posicionamento do parceiro está na agenda climática do município. Desde a Lei nº 10.819/2024, que criou a Secretaria de Meio Ambiente e Mudanças Climáticas, o SEMASA é submetido tecnicamente a ela (SEMASA, [s.d.]a), e o município desenvolve o programa Santo André pelo Clima, que reúne ações de sensibilização, adaptação e qualificação dos espaços urbanos diante do calor extremo (SEMASA, 2026a). Em novembro de 2025, durante a COP30, Santo André aderiu ao Mutirão Global Contra o Calor Extremo, que reúne 185 cidades, e foi a única cidade do ABC a fazê-lo. Entre os compromissos do mutirão estão avaliar a vulnerabilidade ao calor urbano, implementar Soluções Baseadas na Natureza e integrar essas ações aos planos climáticos municipais (SANTO ANDRÉ, 2025).
+
+&emsp;O problema que motiva o projeto é a exposição da população ao calor extremo. A Organização Mundial da Saúde estima cerca de 489 mil mortes por ano relacionadas ao calor entre 2000 e 2019, e a mortalidade de pessoas com mais de 65 anos associada ao calor aumentou cerca de 85% entre 2000-2004 e 2017-2021. Trabalhadores ao ar livre e pessoas com doenças crônicas também estão entre os mais vulneráveis, e a incapacidade do corpo de regular a temperatura eleva o risco de exaustão e de insolação, esta uma emergência médica com alta letalidade (WORLD HEALTH ORGANIZATION, [s.d.]). No Brasil, um estudo do Ministério da Ciência, Tecnologia e Inovação, com a Fiocruz e o Instituto de Saúde Coletiva da UFBA, estimou cerca de 120 mil mortes associadas a ondas de calor entre 2000 e 2019, e cerca de 80% delas foram de pessoas com 65 anos ou mais (ISC/UFBA, 2026).
+
+&emsp;Em Santo André, a Defesa Civil registrou calor de 37,9 °C em 16 de fevereiro de 2026 e umidade relativa mínima de 19,63% em 21 de fevereiro (DEFESA CIVIL DE SANTO ANDRÉ, 2026). O plano de contingência do município reconhece que a frequência e a intensidade das ondas de calor aumentaram e que elas ameaçam a saúde pública, sobretudo de idosos, crianças, pessoas com doenças crônicas e quem não tem acesso adequado a resfriamento (DEFESA CIVIL DE SANTO ANDRÉ, 2025). O projeto-piloto do município cruzou dados da Defesa Civil e da plataforma UrbVerde e encontrou relação direta entre baixa densidade arbórea e estresse térmico em cinco bairros: Centro, Utinga, Parque das Nações, Camilópolis e Campestre (SEMASA, 2026b). O risco é sazonal: o uso dos espaços de proteção é mais crítico no verão e em ondas de calor, quando crescem a exaustão térmica e a desidratação (SEMASA, 2026a).
+
+&emsp;A estratégia do município é ampliar Pontos de Sombra, pontos de hidratação e outros espaços que funcionem como refúgios climáticos, mas a efetividade deles depende de identificar, comunicar e acompanhar as condições de cada local (SEMASA, 2026a). A Defesa Civil já aciona as "Hidro Estações" por limites de temperatura a partir de seus dados meteorológicos, e os alertas oficiais seguem com ela (DEFESA CIVIL DE SANTO ANDRÉ, 2025).
 
 ## 1.1 Objetivos
 
@@ -51,27 +63,31 @@ _Link para os templates de negócios: https://drive.google.com/drive/folders/1lT
 
 ### 3.1.1. Contexto da Indústria (sprint 1)	
 
-_O aluno deve fornecer informações sobre a concorrência (mínimo 3 competidores - 1 parágrafo; modelo de negócio - 1 parágrafo, e tendências - 1 parágrafo). Considere o setor do parceiro. Por exemplo, se o parceiro for a Rede Gazeta, o setor de Televisão.<br>
-<br>
-A análise de 5 forças deve ser feita considerando também o parceiro, o aluno deve preencher o template disponibilizado. No link a seguir há indicações de como avaliar as 5 forças: https://rockcontent.com/br/blog/5-forcas-de-porter/_
+&emsp;O SEMASA atua no setor de adaptação climática urbana e gestão ambiental municipal, em que os principais players são cidades que já protegem a população do calor e fornecedores de tecnologia de monitoramento. Barcelona mantém uma rede de refúgios climáticos com mais de 500 espaços no verão de 2026, quase cem a mais que no ano anterior, e 99,2% dos moradores têm um refúgio a até dez minutos a pé de casa. Mais de 75% são espaços fechados, como bibliotecas, centros cívicos e instalações esportivas, e há mais de 60 micro-refúgios em farmácias e lojas (AJUNTAMENT DE BARCELONA, 2026), com entrada gratuita e mapa e lista para consulta (AJUNTAMENT DE BARCELONA, [s.d.]). Belo Horizonte implantou duas unidades-piloto de Refúgios Climáticos no hipercentro, com no mínimo seis estruturas cada, entre elas pontos de hidratação, resfriamento por aspersão ou névoa, sombreamento e áreas de descanso, escolhidas por vulnerabilidade às ondas de calor, circulação de pessoas e exposição a ilhas de calor (BELO HORIZONTE, 2025). O Rio de Janeiro opera, pelo Centro de Operações e Resiliência, um sistema de cinco Níveis de Calor, que combina temperatura e duração e, nos níveis mais altos, indica ou abre equipamentos públicos como pontos de resfriamento (COR RIO, [s.d.]). No lado da tecnologia, a Libelium oferece a municípios plataformas de sensores ambientais, com até seis sensores por nó, entre eles temperatura, umidade e pressão atmosférica (LIBELIUM, 2015). O que o SEMASA se propõe a fazer difere dessas referências: nas páginas oficiais consultadas, Barcelona e Belo Horizonte descrevem a rede e a localização dos refúgios, o Rio descreve alertas para a cidade inteira, e nenhuma delas descreve medir e informar as condições ambientais de cada ponto, que é o foco do Termo de Abertura do Projeto (TAPI) (SEMASA, 2026a).
+
+&emsp;O modelo de negócio do setor é o do serviço público: o município planeja suas ações pelo Plano Plurianual (PPA 2026-2029), que define diretrizes, objetivos e metas, e as orça pela Lei Orçamentária Anual, que traduz essas metas em orçamento anual (SANTO ANDRÉ, [s.d.]). Os municípios também recorrem a financiamento e a apoio de outras esferas. O Fundo Clima do BNDES, na linha de desenvolvimento urbano resiliente, financia até 100% dos itens financiáveis, inclusive sistemas municipais de gestão, monitoramento e operação urbana, com custo financeiro de 6,5% ao ano mais taxa do BNDES a partir de 1,2% ao ano para entes públicos, operações de R$ 20 milhões a R$ 500 milhões e prazo de até 300 meses para itens como infraestrutura verde e drenagem (BNDES, [s.d.]). O governo federal oferece, pelo AdaptaCidades, capacitação, informações de risco climático, orientação metodológica e orientação para acessar investimento e financiamento (BRASIL, [s.d.]a), e o Mutirão Global Contra o Calor Extremo promete aos municípios participantes apoio técnico e acesso a linhas de financiamento (SANTO ANDRÉ, 2025). Projetos-piloto e parcerias técnicas completam o modelo: o TAPI prevê que a solução seja desenvolvida por equipe técnica e estudantes e que os dados gerados subsidiem a expansão e o aperfeiçoamento da estratégia municipal de enfrentamento ao calor extremo (SEMASA, 2026a).
+
+&emsp;A primeira tendência do setor é a adaptação ao calor virar política pública estruturada. O Plano Clima 2024-2035 organiza a adaptação em uma Estratégia Nacional e 16 planos setoriais e temáticos (BRASIL, [s.d.]b), o AdaptaCidades apoia estados e municípios na elaboração de planos locais (BRASIL, [s.d.]a), e Santo André integra o Mutirão Global Contra o Calor Extremo, que prevê avaliar a vulnerabilidade ao calor urbano e implementar projetos de resfriamento passivo e Soluções Baseadas na Natureza (SANTO ANDRÉ, 2025). A segunda é a ampliação dos refúgios climáticos: Barcelona expandiu a rede em quase cem espaços em um ano e a leva a bairros de menor cobertura e maior vulnerabilidade (AJUNTAMENT DE BARCELONA, 2026), e Belo Horizonte planeja distribuir os refúgios por todas as regionais (BELO HORIZONTE, 2025). A terceira é a gestão do calor por níveis de alerta, que a Organização Mundial da Saúde apoia, junto com planos de ação contra o calor (WORLD HEALTH ORGANIZATION, [s.d.]), e que o Rio adota com cinco níveis (COR RIO, [s.d.]) e Santo André adota com um protocolo de três níveis e as Hidro Estações (DEFESA CIVIL DE SANTO ANDRÉ, 2025). A quarta é o uso de dados locais e da participação da população: a Defesa Civil de Santo André mantém a Rede Cidadã de Monitoramento Climático, em que voluntários registram diariamente chuva e temperatura, e publica os dados em arquivos mensais (DEFESA CIVIL DE SANTO ANDRÉ, [s.d.]). Em conjunto, essas tendências apontam para cidades que monitoram o calor com mais detalhe e informam a população em tempo hábil, e é nesse espaço que o projeto do SEMASA se insere.
 
 ### 3.1.2. Análise SWOT (sprint 1)	
 
-&emsp;A análise SWOT organiza o que favorece e o que limita o SEMASA no enfrentamento do calor extremo. Para o parceiro, ela mostra em que a solução pode se apoiar e qual lacuna precisa preencher. A **Figura 1** resume a análise: forças e fraquezas são internas à autarquia; oportunidades e ameaças, externas.
+&emsp;A análise SWOT organiza o que favorece e o que limita o SEMASA no enfrentamento do calor extremo. Para o parceiro, ela mostra em que a solução pode se apoiar e qual lacuna precisa preencher. A **Figura 2** resume a análise: forças e fraquezas são internas à autarquia; oportunidades e ameaças, externas.
 
 <div align="center">
-  <sub>Figura 1 – Análise SWOT do SEMASA</sub><br>
+  <sub>Figura 2 – Análise SWOT do SEMASA</sub><br>
   <img src="../assets/swot-semasa.png" width="100%" alt="Quadrante SWOT do SEMASA com forças, fraquezas, oportunidades e ameaças"><br>
   <sup>Fonte: Autoria própria, com base nas referências citadas nesta seção.</sup>
 </div>
 
-&emsp;Entre as forças, o SEMASA reúne drenagem, resíduos e gestão ambiental numa só autarquia (DIÁRIO DO GRANDE ABC, 2026b), já executa Soluções Baseadas na Natureza no Centro (DIÁRIO DO GRANDE ABC, 2026a) e tem 61,9% do território em macrozona de proteção ambiental (DEVIENNE, 2023). Conta ainda com diagnóstico próprio das ilhas de calor e com a rede municipal de dados, formada por estações meteorológicas, câmeras e o SIGA (SEMASA, 2026c).
+&emsp;Entre as forças, o SEMASA reúne drenagem, resíduos e gestão ambiental numa só autarquia (DIÁRIO DO GRANDE ABC, 2026b), já executa Soluções Baseadas na Natureza no Centro (DIÁRIO DO GRANDE ABC, 2026a) e tem 61,9% do território em macrozona de proteção ambiental (DEVIENNE, 2023). Conta ainda com diagnóstico próprio das ilhas de calor, que cruzou dados da Defesa Civil e da plataforma UrbVerde (SEMASA, 2026b), e com a rede municipal de dados, formada por estações meteorológicas, câmeras e o SIGA (informação verbal)[^kickoff].
 
-&emsp;A principal fraqueza é que essa rede não mede o microclima dos refúgios: as estações ficam em outros pontos, e a própria Defesa Civil reconhece que uma estação não capta microclimas (DIÁRIO DO GRANDE ABC, 2026c). Sem essa medição, o SEMASA não tem indicadores que comprovem a efetividade dos refúgios, e as ferramentas que já oferece à população, como o SIGA, são pouco usáveis (SEMASA, 2026c). Pesam também a instabilidade da competência de drenagem, que saiu da autarquia em 2021 e voltou em 2025 (DIÁRIO DO GRANDE ABC, 2026b), e a delegação de água e esgoto à Sabesp (ABC DO ABC, 2019).
+&emsp;A principal fraqueza é que essa rede não mede o microclima dos refúgios: as estações ficam em outros pontos, e a própria Defesa Civil reconhece que uma estação não capta microclimas (DIÁRIO DO GRANDE ABC, 2026c). Sem essa medição, o SEMASA não tem indicadores que comprovem a efetividade dos refúgios, e as ferramentas que já oferece à população, como o SIGA, são pouco usáveis (informação verbal)[^kickoff]. Duas fraquezas atingem os refúgios diretamente: a drenagem, responsável pelos jardins de chuva que acompanham os refúgios (DIÁRIO DO GRANDE ABC, 2026a), saiu da autarquia em 2021 e só voltou em dezembro de 2025 (DIÁRIO DO GRANDE ABC, 2026b); e a água dos pontos de hidratação depende da Sabesp, que opera o abastecimento desde 2019 (ABC DO ABC, 2019).
 
-&emsp;No ambiente externo, as oportunidades são institucionais e de infraestrutura: a adesão ao Mutirão Global contra o Calor Extremo (SANTO ANDRÉ, 2025), o programa Santo André pelo Clima (DIÁRIO DO GRANDE ABC, 2026a), o Wi-Fi público em mais de 50 pontos (ABC DO ABC, 2026) e refúgios já adotados em Barcelona e Belo Horizonte (BETEVÉ, 2026; BELO HORIZONTE, 2025). As ameaças combinam clima e operação: ondas de calor associadas a cerca de 120 mil mortes no Brasil entre 2000 e 2019 (ISC/UFBA, 2026), o verão 2026/2027 sob El Niño (ABC AGORA, 2026), diferença de até 7,5 °C entre pontos da cidade (DIÁRIO DO GRANDE ABC, 2026c), furto de equipamentos públicos (DIÁRIO DO GRANDE ABC, 2025) e conectividade irregular na periferia (SEMASA, 2026c).
+&emsp;No ambiente externo, as oportunidades são institucionais e de infraestrutura: a adesão ao Mutirão Global contra o Calor Extremo (SANTO ANDRÉ, 2025), o programa Santo André pelo Clima (DIÁRIO DO GRANDE ABC, 2026a), o Wi-Fi público em 50 pontos (ABC DO ABC, 2026), refúgios já adotados em Barcelona e Belo Horizonte (AJUNTAMENT DE BARCELONA, 2026; BELO HORIZONTE, 2025) e canais de dados abertos e de escuta da população, como a plataforma UrbVerde, da USP (JORNAL DA USP, 2025), e o aplicativo Colab, já usado pela Prefeitura em consulta sobre os parques (DIÁRIO DO GRANDE ABC, 2025b). As ameaças combinam clima e operação: ondas de calor associadas a cerca de 120 mil mortes no Brasil entre 2000 e 2019 (ISC/UFBA, 2026), o verão 2026/2027 sob El Niño (ABC AGORA, 2026), diferença de até 7,5 °C entre pontos da cidade (DIÁRIO DO GRANDE ABC, 2026c), furto de equipamentos públicos (DIÁRIO DO GRANDE ABC, 2025a) e conectividade irregular na periferia (informação verbal)[^kickoff].
 
 &emsp;Como ganho, a SWOT mostrou que o SEMASA tem mandato, diagnóstico e rede de dados, mas não mede o que acontece dentro dos refúgios nem comprova a efetividade deles. Essa lacuna define o foco do dispositivo, e as ameaças de furto e de conectividade passam a ser tratadas na Matriz de Riscos (Seção 3.1.5).
+
+[^kickoff]: Informação fornecida pela equipe do SEMASA na reunião de kickoff do projeto com o Inteli, em São Paulo, em outubro de 2026.
 
 ### 3.1.3. Descrição da Solução a ser Desenvolvida (sprint 1)	
 
@@ -91,41 +107,44 @@ _O Canvas da proposta de valor deve ser feito considerando a solução que você
 
 ### 3.1.5. Matriz de Riscos (sprint 1)	
 
-&emsp;A Matriz de Riscos antecipa o que pode impedir o dispositivo de funcionar nos refúgios e define como o grupo vai responder. Para o SEMASA, ela mostra quais falhas ameaçam a medição contínua que a autarquia ainda não tem e quais oportunidades a solução abre. A **Figura 2** posiciona dez ameaças (R1 a R10) e duas oportunidades (OP1 e OP2) no template da turma, e as **Tabelas 1 e 2** justificam cada posição.
+&emsp;A Matriz de Riscos antecipa o que pode impedir o dispositivo de funcionar nos refúgios e define como o grupo vai responder. Para o SEMASA, ela mostra quais falhas ameaçam a medição contínua que a autarquia ainda não tem e quais oportunidades a solução abre. A **Figura 3** posiciona onze ameaças (R1 a R11) e duas oportunidades (OP1 e OP2) no template da turma, e as **Tabelas 1 e 2** justificam cada posição.
 
 <div align="center">
-  <sub>Figura 2 – Matriz de Riscos do projeto</sub><br>
-  <img src="../assets/matriz-riscos.png" width="100%" alt="Matriz de Riscos com as ameaças R1 a R10 e as oportunidades OP1 e OP2 posicionadas por probabilidade e impacto"><br>
+  <sub>Figura 3 – Matriz de Riscos do projeto</sub><br>
+  <img src="../assets/matriz-riscos.png" width="100%" alt="Matriz de Riscos com as ameaças R1 a R11 e as oportunidades OP1 e OP2 posicionadas por probabilidade e impacto"><br>
   <sup>Fonte: Autoria própria, no template da turma.</sup>
 </div>
 
-<div align="center"><sub>Tabela 1 – Ameaças ao projeto</sub></div>
+<div align="center"><sub>Tabela 1 – Ameaças ao projeto, da zona vermelha para a amarela e, dentro de cada zona, por exposição</sub></div>
 
-| # | Ameaça | Probabilidade | Impacto | Justificativa | Plano de resposta |
-|---|---|:---:|:---:|---|---|
-| R1 | Furto ou depredação do dispositivo | 70% | Muito alto | Santo André lidera o ABC em furto de cabos (DIÁRIO DO GRANDE ABC, 2025), e as estações de coleta sofrem invasões noturnas (SEMASA, 2026c) | Mitigar: instalar em próprios públicos com servidor presente, como já faz a Defesa Civil, em invólucro fechado e fixado |
-| R2 | Interrupção da série de temperatura e umidade | 50% | Muito alto | É o que o parceiro pediu para não parar; sem série não há indicador (SEMASA, 2026c) | Mitigar: guardar as leituras no dispositivo e avisar no painel quando o ponto parar de enviar |
-| R3 | Falta de energia no ponto externo | 70% | Alto | Refúgios em área aberta podem não ter tomada (SEMASA, 2026c) | Mitigar: priorizar área coberta com tomada e avaliar bateria com painel solar |
-| R4 | Perda de conectividade | 50% | Alto | A cobertura é irregular em áreas periféricas (SEMASA, 2026c) | Mitigar: reenviar as leituras ao reconectar e usar o Wi-Fi público, já presente em 50 pontos (ABC DO ABC, 2026) |
-| R5 | Leitura distorcida pelo sol | 70% | Alto | Sensor sem abrigo mede a radiação, e não a temperatura do ar (WORLD METEOROLOGICAL ORGANIZATION, 2024) | Mitigar: abrigo ventilado e calibração contra uma estação de referência |
-| R6 | Interface difícil para a população | 50% | Alto | A população tem dificuldade com o SIGA (SEMASA, 2026c) | Mitigar: cor acompanhada de palavra e teste com a persona do munícipe |
-| R7 | Informação tomada como alerta oficial | 30% | Alto | Alerta é atribuição da Defesa Civil e está fora do escopo (SEMASA, 2026a) | Evitar: aviso explícito na interface, remetendo à Defesa Civil |
-| R8 | Coleta indevida de dado pessoal | 30% | Muito alto | O TAPI veda identificar usuários (SEMASA, 2026a), e a LGPD se aplica ao poder público (BRASIL, 2018) | Evitar: não coletar identificação (Seção 3.1.6) |
-| R9 | Locais de instalação indefinidos | 50% | Moderado | O SEMASA ainda vai enviar os parques e os três pontos com hidratação (SEMASA, 2026c) | Aceitar: projetar para área aberta e fechada e confirmar os locais na Sprint 2 |
-| R10 | Aumento de escopo | 70% | Moderado | O kickoff trouxe pedidos novos, como jardim de chuva, integração com a Defesa Civil e refúgios noturnos (SEMASA, 2026c) | Aceitar: registrar como evolução fora do MVP, acordada com o parceiro |
+| # | Ameaça | Probabilidade | Impacto | Zona | Justificativa | Plano de resposta |
+|---|---|:---:|:---:|:---:|---|---|
+| R1 | Furto ou depredação do dispositivo | 70% | Muito alto | Vermelha | Santo André lidera o ABC em furto de cabos (DIÁRIO DO GRANDE ABC, 2025a), e as estações de coleta sofrem invasões noturnas (informação verbal)[^kickoff] | Mitigar: instalar em próprios públicos com servidor presente, como já faz a Defesa Civil, em invólucro fechado e fixado |
+| R3 | Falta de energia no ponto externo | 70% | Alto | Vermelha | Refúgios em área aberta podem não ter tomada (informação verbal)[^kickoff] | Mitigar: priorizar área coberta com tomada e avaliar bateria com painel solar |
+| R5 | Leitura distorcida pelo sol | 70% | Alto | Vermelha | Sensor sem abrigo mede a radiação, e não a temperatura do ar (WORLD METEOROLOGICAL ORGANIZATION, 2024) | Mitigar: abrigo ventilado e calibração contra uma estação de referência |
+| R2 | Interrupção da série de temperatura e umidade | 50% | Muito alto | Vermelha | É o que o parceiro pediu para não parar; sem série não há indicador (informação verbal)[^kickoff] | Mitigar: guardar as leituras no dispositivo e avisar no painel quando o ponto parar de enviar |
+| R4 | Perda de conectividade | 50% | Alto | Vermelha | A cobertura é irregular em áreas periféricas (informação verbal)[^kickoff] | Mitigar: reenviar as leituras ao reconectar e usar o Wi-Fi público, presente em 50 pontos (ABC DO ABC, 2026) |
+| R6 | Interface difícil para a população | 50% | Alto | Vermelha | A população tem dificuldade com o SIGA (informação verbal)[^kickoff] | Mitigar: cor acompanhada de palavra e teste com a persona do munícipe |
+| R11 | Superaquecimento do dispositivo | 50% | Alto | Vermelha | O dispositivo fica exposto ao calor extremo que mede, de preferência em área externa (informação verbal)[^kickoff], e um invólucro ao sol aquece acima do ar (WORLD METEOROLOGICAL ORGANIZATION, 2024) | Mitigar: invólucro claro e ventilado, instalado à sombra |
+| R8 | Coleta indevida de dado pessoal | 30% | Muito alto | Vermelha | O TAPI veda identificar usuários (SEMASA, 2026a), e a LGPD se aplica ao poder público (BRASIL, 2018) | Evitar: não coletar identificação (Seção 3.1.6) |
+| R10 | Aumento de escopo | 70% | Moderado | Amarela | O kickoff trouxe pedidos novos, como jardim de chuva, integração com a Defesa Civil e refúgios noturnos (informação verbal)[^kickoff] | Aceitar: registrar como evolução fora do MVP, acordada com o parceiro |
+| R9 | Locais de instalação indefinidos | 50% | Moderado | Amarela | O SEMASA ainda vai enviar os parques e os três pontos com hidratação (informação verbal)[^kickoff] | Aceitar: projetar para área aberta e fechada e confirmar os locais na Sprint 2 |
+| R7 | Informação tomada como alerta oficial | 30% | Alto | Amarela | Alerta é atribuição da Defesa Civil e está fora do escopo (SEMASA, 2026a) | Evitar: aviso explícito na interface, remetendo à Defesa Civil |
 
 <div align="center"><sup>Fonte: Autoria própria.</sup></div>
+
+&emsp;Oito ameaças ficaram na zona vermelha. As mais expostas são o furto ou a depredação (R1), a falta de energia (R3) e a leitura distorcida pelo sol (R5), que derrubam a medição no próprio ponto, e a interrupção da série de dados (R2), que é justamente o que o SEMASA pediu para não parar. Na mesma zona estão a perda de conectividade (R4), a interface difícil (R6), o superaquecimento do dispositivo (R11) e a coleta indevida de dado pessoal (R8): as três primeiras afetam a entrega da informação, e a última, a conformidade com o TAPI e a LGPD. As três ameaças da zona amarela (R10, R9 e R7) dependem mais de acordo com o parceiro do que de engenharia.
 
 <div align="center"><sub>Tabela 2 – Oportunidades do projeto</sub></div>
 
 | # | Oportunidade | Probabilidade | Impacto | Justificativa | Plano de aproveitamento |
 |---|---|:---:|:---:|---|---|
-| OP1 | Medir a efetividade dos refúgios comparando sua temperatura com a rede de monitoramento da Defesa Civil | 70% | Alto | A Defesa Civil reconhece que uma estação não capta microclimas (DIÁRIO DO GRANDE ABC, 2026c), e o SEMASA não tem indicador de efetividade (SEMASA, 2026c) | Prever no painel a comparação entre o refúgio e a estação mais próxima |
-| OP2 | Usar os dados no selo Ponto de Sombra e na expansão pelo Mutirão contra o Calor Extremo | 50% | Moderado | O selo foi anunciado no kickoff (SEMASA, 2026c), e o Mutirão oferece assistência técnica e financiamento (SANTO ANDRÉ, 2025) | Manter o histórico de cada refúgio exportável |
+| OP1 | Medir a efetividade dos refúgios comparando sua temperatura com a rede de monitoramento da Defesa Civil | 70% | Alto | A Defesa Civil reconhece que uma estação não capta microclimas (DIÁRIO DO GRANDE ABC, 2026c), e o SEMASA não tem indicador de efetividade (informação verbal)[^kickoff] | Prever no painel a comparação entre o refúgio e a estação mais próxima |
+| OP2 | Usar os dados no selo Ponto de Sombra e na expansão pelo Mutirão contra o Calor Extremo | 50% | Moderado | O selo foi anunciado no kickoff (informação verbal)[^kickoff], e o Mutirão oferece assistência técnica e financiamento (SANTO ANDRÉ, 2025) | Manter o histórico de cada refúgio exportável |
 
 <div align="center"><sup>Fonte: Autoria própria.</sup></div>
 
-&emsp;Como ganho, a matriz mostrou que as maiores ameaças são físicas e de continuidade dos dados (R1, R2, R3 e R5), e não de software. Isso orienta as próximas sprints: instalar onde há servidor e tomada, proteger o sensor do sol e não perder leituras quando a internet cair.
+&emsp;Como ganho, a matriz mostrou que as ameaças mais graves vêm do ambiente físico do refúgio (R1, R3, R5 e R11), da continuidade dos dados (R2 e R4) e do uso pela população (R6 e R8). Isso orienta as próximas sprints: instalar onde há servidor e tomada, proteger o sensor e o invólucro do sol, guardar as leituras quando a internet cair e manter a interface simples e sem dado pessoal.
 
 ### 3.1.6. Política de Privacidade de acordo com a LGPD (sprint 1)	
 
@@ -338,17 +357,35 @@ ABC DO ABC. Sabesp assume gestão dos serviços de água e esgoto de Santo Andr�
 
 ABC DO ABC. Santo André atinge 50 pontos de Wi-Fi gratuito. **ABC do ABC**, 22 jan. 2026. Disponível em: https://abcdoabc.com.br/santo-andre-oferece-de-wi-fi-gratuito/. Acesso em: 19 out. 2026.
 
+AJUNTAMENT DE BARCELONA. Over 500 climate shelters to beat the heat this summer. **Info Barcelona**, Barcelona, 16 jun. 2026. Disponível em: https://www.barcelona.cat/infobarcelona/en/tema/climate-emergency/mes-de-500-refugis-climatics-per-combatre-la-calor-aquest-estiu-2026_1646096.html. Acesso em: 21 out. 2026.
+
+AJUNTAMENT DE BARCELONA. **Climate Shelters Network**. Barcelona: Ajuntament de Barcelona, [s.d.]. Disponível em: https://www.barcelona.cat/barcelona-pel-clima/en/specific-actions/climate-shelters-network. Acesso em: 21 out. 2026.
+
 BELO HORIZONTE (Município). Secretaria Municipal de Meio Ambiente. **Refúgios climáticos**. Belo Horizonte: PBH, 2025. Disponível em: https://prefeitura.pbh.gov.br/meio-ambiente/refugios-climaticos. Acesso em: 19 out. 2026.
 
-BETEVÉ. 500 refugis climàtics a Barcelona: el 99 % de la població en té un a menys de 10 minuts de casa. **Betevé**, Barcelona, 2026. Disponível em: https://beteve.cat/medi-ambient/500-refugis-climatics-barcelona-estiu-2026/. Acesso em: 19 out. 2026.
+BNDES. **Fundo Clima – Desenvolvimento Urbano Resiliente e Sustentável**. Rio de Janeiro: BNDES, [s.d.]. Disponível em: https://www.bndes.gov.br/wps/portal/site/home/financiamento/produto/fundo-clima/fundo-clima-desenvolvimento-urbano-resiliente-sustentavel. Acesso em: 21 out. 2026.
 
 BRASIL. **Lei nº 12.965, de 23 de abril de 2014**. Estabelece princípios, garantias, direitos e deveres para o uso da Internet no Brasil (Marco Civil da Internet). Brasília, DF: Presidência da República, 2014. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm. Acesso em: 20 out. 2026.
 
 BRASIL. **Lei nº 13.709, de 14 de agosto de 2018**. Lei Geral de Proteção de Dados Pessoais (LGPD). Brasília, DF: Presidência da República, 2018. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm. Acesso em: 19 out. 2026.
 
+BRASIL. Ministério do Meio Ambiente e Mudança do Clima. **AdaptaCidades**. Brasília: MMA, [s.d.]a. Disponível em: https://www.gov.br/mma/pt-br/composicao/smc/adaptacidades-1. Acesso em: 21 out. 2026.
+
+BRASIL. Ministério do Meio Ambiente e Mudança do Clima. **Plano Clima**. Brasília: MMA, [s.d.]b. Disponível em: https://www.gov.br/mma/pt-br/composicao/smc/plano-clima-1. Acesso em: 21 out. 2026.
+
+COR RIO. **Níveis de Calor**. Rio de Janeiro: Centro de Operações e Resiliência da Prefeitura do Rio de Janeiro, [s.d.]. Disponível em: https://cor.rio/niveis-de-calor/. Acesso em: 21 out. 2026.
+
+DEFESA CIVIL DE SANTO ANDRÉ. **Plano de Contingência para o Período de Chuvas de Verão (POCV) 2025-2026**. Santo André: Defesa Civil de Santo André, set. 2025. Disponível em: https://portais.santoandre.sp.gov.br/defesacivil/wp-content/uploads/sites/6/2025/10/Plano-de-Contigencia-Chuvas-de-Verao-2025_2026-Consulta-Publica.pdf. Acesso em: 21 out. 2026.
+
+DEFESA CIVIL DE SANTO ANDRÉ. **Boletim mensal**: fevereiro de 2026. Santo André: Defesa Civil de Santo André, 2026. Disponível em: https://portais.santoandre.sp.gov.br/defesacivil/wp-content/uploads/sites/6/2026/05/Boletim-Defesa-Civil-Fev2026-1.pdf. Acesso em: 20 out. 2026.
+
+DEFESA CIVIL DE SANTO ANDRÉ. **Rede Cidadã de Monitoramento Climático**: dados mensais. Santo André: Defesa Civil de Santo André, [s.d.]. Disponível em: https://portais.santoandre.sp.gov.br/defesacivil/rede-cidada-de-monitoramento-climatico-2/. Acesso em: 21 out. 2026.
+
 DEVIENNE, Mariangela. **Gestão ambiental no município de Santo André**: 25 anos. Santo André: SEMASA; Prefeitura de Santo André, 2023. ISBN 978-85-89090-04-9. Disponível em: https://portais.santoandre.sp.gov.br/semasa/wp-content/uploads/sites/13/2024/12/Livro-25-Anos-da-Gestao-Ambiental-DGA-2024.pdf. Acesso em: 19 out. 2026.
 
-DIÁRIO DO GRANDE ABC. Grande ABC registra queda de 42% em furtos de cabos, mas ainda soma 440 casos. **Diário do Grande ABC**, Santo André, 1 ago. 2025. Disponível em: https://www.dgabc.com.br/Noticia/4249009/grande-abc-registra-queda-de-42-em-furtos-de-cabos-mas-ainda-soma-440-casos. Acesso em: 19 out. 2026.
+DIÁRIO DO GRANDE ABC. Grande ABC registra queda de 42% em furtos de cabos, mas ainda soma 440 casos. **Diário do Grande ABC**, Santo André, 1 ago. 2025a. Disponível em: https://www.dgabc.com.br/Noticia/4249009/grande-abc-registra-queda-de-42-em-furtos-de-cabos-mas-ainda-soma-440-casos. Acesso em: 19 out. 2026.
+
+DIÁRIO DO GRANDE ABC. Santo André abre consulta pública sobre parques e unidades de conservação. **Diário do Grande ABC**, Santo André, 2 set. 2025b. Disponível em: https://www.dgabc.com.br/Noticia/4254929/santo-andre-abre-consulta-publica-sobre-parques-e-unidades-de-conservacao. Acesso em: 21 out. 2026.
 
 DIÁRIO DO GRANDE ABC. Santo André amplia práticas de Soluções Baseadas na Natureza na região central. **Diário do Grande ABC**, Santo André, 10 out. 2026a. Disponível em: https://www.dgabc.com.br/Noticia/4352019/santo-andre-amplia-praticas-de-solucoes-baseadas-na-natureza-na-regiao-central. Acesso em: 15 out. 2026.
 
@@ -356,12 +393,28 @@ DIÁRIO DO GRANDE ABC. Santo André integra saneamento ambiental com gestão de 
 
 DIÁRIO DO GRANDE ABC. Santo André tem diferença de 7,5 °C de temperatura. **Diário do Grande ABC**, Santo André, 29 ago. 2026c. Disponível em: https://www.dgabc.com.br/Noticia/4343965/santo-andre-tem-diferenca-de-7-5%C2%B0c-de-temperatura. Acesso em: 19 out. 2026.
 
+IBGE. **Censo Demográfico 2022**: Tabela 4714 – População residente, área da unidade territorial e densidade demográfica. Rio de Janeiro: IBGE, 2022a. Disponível em: https://sidra.ibge.gov.br/tabela/4714. Acesso em: 20 out. 2026.
+
+IBGE. **Censo Demográfico 2022**: Tabela 9514 – População residente, por sexo, idade e forma de declaração da idade. Rio de Janeiro: IBGE, 2022b. Disponível em: https://sidra.ibge.gov.br/tabela/9514. Acesso em: 20 out. 2026.
+
 ISC/UFBA. Estudo inédito estima que ondas de calor estiveram associadas a 120 mil mortes no Brasil em duas décadas. **Instituto de Saúde Coletiva da UFBA**, Salvador, 19 jun. 2026. Disponível em: https://isc.ufba.br/estudo-inedito-estima-que-ondas-de-calor-estiveram-associadas-a-120-mil-mortes-no-brasil-em-duas-decadas/. Acesso em: 19 out. 2026. Divulga o relatório *Saúde e Ondas de Calor no Brasil* (MCTI; Fiocruz; ISC/UFBA).
+
+JORNAL DA USP. Plataforma de monitoramento das áreas verdes urbanas permite desenvolvimento colaborativo. **Jornal da USP**, São Paulo, 25 fev. 2025. Disponível em: https://jornal.usp.br/?p=859398. Acesso em: 21 out. 2026.
+
+LIBELIUM. Libelium releases smart cities sensor platform for precise urban monitoring. **Libelium World**, 5 maio 2015. Disponível em: https://www.libelium.com/libeliumworld/new-smart-cities-platform-air-quality-dust-sound-light-precision-sensors/. Acesso em: 21 out. 2026.
+
+SANTO ANDRÉ (Município). Prefeitura Municipal. **Consulta Pública PPA 2026-2029 / LOA 2026**. Santo André: Prefeitura Municipal de Santo André, [s.d.]. Disponível em: https://web.santoandre.sp.gov.br/consulta-publica-ppa-2026-2029/tmp/. Acesso em: 21 out. 2026.
 
 SANTO ANDRÉ (Município). Serviço Municipal de Saneamento Ambiental. Santo André se junta a 185 cidades no Mutirão Global Contra o Calor Extremo. **Portal SEMASA**, Santo André, 21 nov. 2025. Disponível em: https://portais.santoandre.sp.gov.br/semasa/2025/11/21/santo-andre-se-junta-a-185-cidades-no-mutirao-global-contra-o-calor-extremo/. Acesso em: 15 out. 2026.
 
 SEMASA. **Dispositivo IoT para refúgios climáticos**: Termo de Abertura do Projeto Inteli (TAPI), 1AMD4 – Solução para IoT. Santo André: SEMASA, 2026a.
 
-SEMASA. **Reunião de kickoff do projeto de refúgios climáticos com o Inteli**. São Paulo, out. 2026c. Informação verbal.
+SEMASA. **Santo André contra o calor extremo**: estratégia de adaptação climática e mitigação de ilhas de calor urbanas. Santo André: Serviço Municipal de Saneamento Ambiental de Santo André; Secretaria de Meio Ambiente e Mudanças Climáticas, 2026b.
+
+SEMASA. **Estrutura e história**. Santo André: SEMASA, [s.d.]a. Disponível em: https://portais.santoandre.sp.gov.br/semasa/institucional-2/. Acesso em: 20 out. 2026.
+
+SEMASA. **Semasa em números**: ano base 2025. Santo André: SEMASA, [s.d.]b. Disponível em: https://portais.santoandre.sp.gov.br/semasa/institucional/semasa-em-numeros/. Acesso em: 20 out. 2026.
+
+WORLD HEALTH ORGANIZATION. **Climate change: heat and health**. Geneva: WHO, [s.d.]. Disponível em: https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health. Acesso em: 21 out. 2026.
 
 WORLD METEOROLOGICAL ORGANIZATION. **Guide to Instruments and Methods of Observation**: volume I, measurement of meteorological variables. Geneva: WMO, 2024. (WMO-No. 8). Disponível em: https://community.wmo.int/node/37733. Acesso em: 19 out. 2026.
