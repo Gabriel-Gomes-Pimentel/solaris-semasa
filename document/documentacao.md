@@ -43,6 +43,10 @@
 
 &emsp;Os objetivos descritos nesta seção são os do SEMASA na estratégia municipal de enfrentamento ao calor extremo, que o parceiro conduz com a Secretaria de Meio Ambiente e Mudanças Climáticas no programa Santo André pelo Clima (SEMASA, 2026a). Essa estratégia se organiza em seis frentes de trabalho: o mapeamento dos espaços com potencial para funcionar como refúgios climáticos, a definição de critérios técnicos e de um selo de identificação desses espaços, a arborização urbana, a adequação física e da infraestrutura verde, o incentivo à adequação de espaços públicos e privados e a participação social com monitoramento comparativo dos resultados (SEMASA, 2026c). O objetivo geral e os objetivos específicos a seguir expressam o que o parceiro pretende alcançar com essa estratégia, e não os meios técnicos para chegar lá.
 
+**Objetivo geral**
+
+&emsp;Promover a adaptação climática de Santo André, reduzindo os impactos do calor extremo e a intensidade das ilhas de calor, ampliando a infraestrutura verde e fortalecendo a resiliência urbana, com foco nos espaços públicos e na proteção da população (SEMASA, 2026c).
+
 ## 1.2 Proposta da solução
 
 _Descreva resumidamente sua proposta de solução (em alto nível) e como essa solução pretende resolver o problema, atendendo os objetivos listados na seção anterior._
