@@ -156,9 +156,9 @@ O status **Implementado (Wokwi)** indica que o comportamento já funciona no pro
 | ID    | Descrição | Prioridade | Status |
 |-------|-----------|------------|--------|
 | RF009 | **Formatar as leituras para MQTT:** O dispositivo deve montar cada leitura em uma mensagem para o protocolo MQTT, com tópico próprio do device e payload contendo o identificador do device, a data e hora da coleta, a temperatura, a umidade e o estado operacional. A mensagem não deve conter dados pessoais. | Alta | Planejado |
-| RF010 | **Publicar as leituras no broker:** O dispositivo deve publicar as mensagens no broker MQTT em intervalo regular (broker e intervalo **a definir**). | Alta | Planejado |
+| RF010 | **Publicar as leituras no broker:** O dispositivo deve publicar as mensagens no broker MQTT configurado a cada intervalo de envio configurado. Com o intervalo configurado em N segundos, o broker deve receber uma mensagem do device a cada N segundos. | Alta | Planejado |
 | RF011 | **Cadastrar devices na plataforma:** A plataforma deve permitir cadastrar cada dispositivo físico como um *device*, vinculado a um único refúgio climático, com nome, localização descritiva e status (ativo, inativo ou em manutenção). | Alta | Planejado |
-| RF012 | **Identificar o device por chave:** Cada device cadastrado deve receber um identificador e uma chave (token) únicos, que o dispositivo usa ao enviar dados. A plataforma deve reconhecer por eles de qual refúgio a leitura veio e recusar envios de dispositivos não cadastrados. | Alta | Planejado |
+| RF012 | **Identificar o device por chave:** A plataforma deve gerar um identificador e uma chave (token) para cada device cadastrado. O dispositivo envia os dois em cada mensagem, e a plataforma usa esses dados para associar a leitura ao refúgio do device e recusar mensagens com identificador ou chave inválidos. | Alta | Planejado |
 | RF013 | **Informar o estado operacional do device:** O dispositivo deve enviar, junto com as leituras, o seu estado operacional (em operação ou com falha de sensor). | Média | Planejado |
 
 **Dashboard em nuvem**
