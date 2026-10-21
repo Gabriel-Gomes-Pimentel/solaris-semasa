@@ -190,16 +190,29 @@ _O Canvas da proposta de valor deve ser feito considerando a solução que você
 
 #### 3.1.6.8 Uso de cookies e/ou tecnologias semelhantes
 
+&emsp;A interface da população não usa cookies, porque é a sinalização no próprio dispositivo. O painel de gestão usa apenas um cookie de sessão, estritamente necessário para manter o servidor autenticado: ele é próprio da solução, temporário e apagado ao fim da sessão, na classificação do guia da ANPD (AUTORIDADE NACIONAL DE PROTEÇÃO DE DADOS, 2022). Não há cookies de publicidade, de análise de navegação ou de terceiros.
+
 #### 3.1.6.9 Com quem esses dados são compartilhados (parceiros, fornecedores, subcontratados)
+
+&emsp;Os dados pessoais dos servidores não são vendidos nem cedidos. Eles só passam pelo provedor de nuvem que hospeda a solução, como operador, que trata os dados segundo as instruções do SEMASA (BRASIL, 2018), ou são entregues por exigência legal ou ordem judicial. Os dados ambientais, que não são pessoais, podem ser compartilhados com a Defesa Civil e publicados para a população.
 
 #### 3.1.6.10 Informações sobre medidas de segurança adotadas pela empresa
 
+&emsp;Como exige o art. 46 da LGPD (BRASIL, 2018), a solução adota: senha armazenada com hash, acesso ao painel restrito a servidores cadastrados, comunicação criptografada entre dispositivo, servidor e painel, chave própria para cada dispositivo enviar dados e registro de acessos para auditoria.
+
 #### 3.1.6.11 Orientações sobre como a empresa/organização atende aos direitos dos usuários
+
+&emsp;O SEMASA garante aos titulares, que aqui são os servidores cadastrados no painel, os direitos do art. 18 da LGPD: confirmação de que há tratamento, acesso aos dados, correção, eliminação de dados desnecessários e informação sobre com quem os dados são compartilhados (BRASIL, 2018). Como a população não tem dado coletado, não há dado dela a consultar ou corrigir.
 
 #### 3.1.6.12 Informações sobre como o titular de dados pode solicitar e exercer os seus direitos
 
+&emsp;O titular faz a solicitação pelos canais de atendimento da Prefeitura de Santo André: o e-mail psanotifica@santoandre.sp.gov.br, o telefone 156 ou 0800 019 19 44 e a Ouvidoria da Cidade (SANTO ANDRÉ, [2026]). O pedido deve identificar o servidor e o direito que ele quer exercer.
+
 #### 3.1.6.13 Informações de contato do Data Protection Officer (DPO) ou encarregado de proteção de dados da organização
 
+&emsp;A LGPD exige que o controlador indique um encarregado e divulgue publicamente a identidade e o contato dele (BRASIL, 2018). Hoje nem o portal do SEMASA nem o da Prefeitura apresentam um encarregado (SANTO ANDRÉ, [2026]; SEMASA, [s.d.]a). Até essa indicação, as solicitações seguem os canais da subseção 3.1.6.12, e a publicação do encarregado fica como recomendação do grupo ao SEMASA.
+
+&emsp;Como ganho, a política mostra ao SEMASA que a solução trata apenas os dados de acesso dos servidores ao painel, e nenhum dado da população, o que cumpre a restrição do TAPI. Ela também aponta a única pendência legal do parceiro: indicar e publicar o encarregado de dados.
 
 ### 3.1.7. Bill of Material (BOM) (sprint 1)
 _BOM (Bill of Material) pode ser definido como uma lista completa de materiais, que detalha todos os itens necessários para construir, fabricar ou reparar um produto. Deve-se preencher o template fornecido.
@@ -372,6 +385,8 @@ AJUNTAMENT DE BARCELONA. Over 500 climate shelters to beat the heat this summer.
 
 AJUNTAMENT DE BARCELONA. **Climate Shelters Network**. Barcelona: Ajuntament de Barcelona, [s.d.]. Disponível em: https://www.barcelona.cat/barcelona-pel-clima/en/specific-actions/climate-shelters-network. Acesso em: 21 out. 2026.
 
+AUTORIDADE NACIONAL DE PROTEÇÃO DE DADOS (Brasil). **Cookies e proteção de dados pessoais**: guia orientativo. Versão 1.0. Brasília, DF: ANPD, out. 2022. Disponível em: https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-cookies-e-protecao-de-dados-pessoais.pdf. Acesso em: 21 out. 2026.
+
 BELO HORIZONTE (Município). Secretaria Municipal de Meio Ambiente. **Refúgios climáticos**. Belo Horizonte: PBH, 2025. Disponível em: https://prefeitura.pbh.gov.br/meio-ambiente/refugios-climaticos. Acesso em: 19 out. 2026.
 
 BNDES. **Fundo Clima – Desenvolvimento Urbano Resiliente e Sustentável**. Rio de Janeiro: BNDES, [s.d.]. Disponível em: https://www.bndes.gov.br/wps/portal/site/home/financiamento/produto/fundo-clima/fundo-clima-desenvolvimento-urbano-resiliente-sustentavel. Acesso em: 21 out. 2026.
@@ -413,6 +428,8 @@ ISC/UFBA. Estudo inédito estima que ondas de calor estiveram associadas a 120 m
 JORNAL DA USP. Plataforma de monitoramento das áreas verdes urbanas permite desenvolvimento colaborativo. **Jornal da USP**, São Paulo, 25 fev. 2025. Disponível em: https://jornal.usp.br/?p=859398. Acesso em: 21 out. 2026.
 
 LIBELIUM. Libelium releases smart cities sensor platform for precise urban monitoring. **Libelium World**, 5 maio 2015. Disponível em: https://www.libelium.com/libeliumworld/new-smart-cities-platform-air-quality-dust-sound-light-precision-sensors/. Acesso em: 21 out. 2026.
+
+SANTO ANDRÉ (Município). Prefeitura Municipal. **LGPD - Política de Privacidade**. Santo André: Prefeitura Municipal de Santo André, [2026]. Disponível em: https://web.santoandre.sp.gov.br/portal/privacidade. Acesso em: 21 out. 2026.
 
 SANTO ANDRÉ (Município). Prefeitura Municipal. **Consulta Pública PPA 2026-2029 / LOA 2026**. Santo André: Prefeitura Municipal de Santo André, [s.d.]. Disponível em: https://web.santoandre.sp.gov.br/consulta-publica-ppa-2026-2029/tmp/. Acesso em: 21 out. 2026.
 
