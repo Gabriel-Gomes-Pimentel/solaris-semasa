@@ -107,7 +107,44 @@ _O Canvas da proposta de valor deve ser feito considerando a solução que você
 
 ### 3.1.5. Matriz de Riscos (sprint 1)	
 
-_A Matriz de Risco deve ser desenhada considerando o projeto que os alunos estão criando. Deve ser entregue no template disponível no drive da turma. Os alunos devem enumerar os riscos, distribuí-los na matriz e justificar suas decisões._     
+&emsp;A Matriz de Riscos antecipa o que pode impedir o dispositivo de funcionar nos refúgios e define como o grupo vai responder. Para o SEMASA, ela mostra quais falhas ameaçam a medição contínua que a autarquia ainda não tem e quais oportunidades a solução abre. A **Figura 3** posiciona onze ameaças (R1 a R11) e duas oportunidades (OP1 e OP2) no template da turma, e as **Tabelas 1 e 2** justificam cada posição.
+
+<div align="center">
+  <sub>Figura 3 – Matriz de Riscos do projeto</sub><br>
+  <img src="../assets/matriz-riscos.png" width="100%" alt="Matriz de Riscos com as ameaças R1 a R11 e as oportunidades OP1 e OP2 posicionadas por probabilidade e impacto"><br>
+  <sup>Fonte: Autoria própria, no template da turma.</sup>
+</div>
+
+<div align="center"><sub>Tabela 1 – Ameaças ao projeto, da zona vermelha para a amarela e, dentro de cada zona, por exposição</sub></div>
+
+| # | Ameaça | Probabilidade | Impacto | Zona | Justificativa | Plano de resposta |
+|---|---|:---:|:---:|:---:|---|---|
+| R1 | Furto ou depredação do dispositivo | 70% | Muito alto | Vermelha | Santo André lidera o ABC em furto de cabos (DIÁRIO DO GRANDE ABC, 2025a), e as estações de coleta sofrem invasões noturnas (informação verbal)[^kickoff] | Mitigar: instalar em próprios públicos com servidor presente, como já faz a Defesa Civil, em invólucro fechado e fixado |
+| R3 | Falta de energia no ponto externo | 70% | Alto | Vermelha | Refúgios em área aberta podem não ter tomada (informação verbal)[^kickoff] | Mitigar: priorizar área coberta com tomada e avaliar bateria com painel solar |
+| R5 | Leitura distorcida pelo sol | 70% | Alto | Vermelha | Sensor sem abrigo mede a radiação, e não a temperatura do ar (WORLD METEOROLOGICAL ORGANIZATION, 2024) | Mitigar: abrigo ventilado e calibração contra uma estação de referência |
+| R2 | Interrupção da série de temperatura e umidade | 50% | Muito alto | Vermelha | É o que o parceiro pediu para não parar; sem série não há indicador (informação verbal)[^kickoff] | Mitigar: guardar as leituras no dispositivo e avisar no painel quando o ponto parar de enviar |
+| R4 | Perda de conectividade | 50% | Alto | Vermelha | A cobertura é irregular em áreas periféricas (informação verbal)[^kickoff] | Mitigar: reenviar as leituras ao reconectar e usar o Wi-Fi público, presente em 50 pontos (ABC DO ABC, 2026) |
+| R6 | Interface difícil para a população | 50% | Alto | Vermelha | A população tem dificuldade com o SIGA (informação verbal)[^kickoff] | Mitigar: cor acompanhada de palavra e teste com a persona do munícipe |
+| R11 | Superaquecimento do dispositivo | 50% | Alto | Vermelha | O dispositivo fica exposto ao calor extremo que mede, de preferência em área externa (informação verbal)[^kickoff], e um invólucro ao sol aquece acima do ar (WORLD METEOROLOGICAL ORGANIZATION, 2024) | Mitigar: invólucro claro e ventilado, instalado à sombra |
+| R8 | Coleta indevida de dado pessoal | 30% | Muito alto | Vermelha | O TAPI veda identificar usuários (SEMASA, 2026a), e a LGPD se aplica ao poder público (BRASIL, 2018) | Evitar: não coletar identificação (Seção 3.1.6) |
+| R10 | Aumento de escopo | 70% | Moderado | Amarela | O kickoff trouxe pedidos novos, como jardim de chuva, integração com a Defesa Civil e refúgios noturnos (informação verbal)[^kickoff] | Aceitar: registrar como evolução fora do MVP, acordada com o parceiro |
+| R9 | Locais de instalação indefinidos | 50% | Moderado | Amarela | O SEMASA ainda vai enviar os parques e os três pontos com hidratação (informação verbal)[^kickoff] | Aceitar: projetar para área aberta e fechada e confirmar os locais na Sprint 2 |
+| R7 | Informação tomada como alerta oficial | 30% | Alto | Amarela | Alerta é atribuição da Defesa Civil e está fora do escopo (SEMASA, 2026a) | Evitar: aviso explícito na interface, remetendo à Defesa Civil |
+
+<div align="center"><sup>Fonte: Autoria própria.</sup></div>
+
+&emsp;Oito ameaças ficaram na zona vermelha. As mais expostas são o furto ou a depredação (R1), a falta de energia (R3) e a leitura distorcida pelo sol (R5), que derrubam a medição no próprio ponto, e a interrupção da série de dados (R2), que é justamente o que o SEMASA pediu para não parar. Na mesma zona estão a perda de conectividade (R4), a interface difícil (R6), o superaquecimento do dispositivo (R11) e a coleta indevida de dado pessoal (R8): as três primeiras afetam a entrega da informação, e a última, a conformidade com o TAPI e a LGPD. As três ameaças da zona amarela (R10, R9 e R7) dependem mais de acordo com o parceiro do que de engenharia.
+
+<div align="center"><sub>Tabela 2 – Oportunidades do projeto</sub></div>
+
+| # | Oportunidade | Probabilidade | Impacto | Justificativa | Plano de aproveitamento |
+|---|---|:---:|:---:|---|---|
+| OP1 | Medir a efetividade dos refúgios comparando sua temperatura com a rede de monitoramento da Defesa Civil | 70% | Alto | A Defesa Civil reconhece que uma estação não capta microclimas (DIÁRIO DO GRANDE ABC, 2026c), e o SEMASA não tem indicador de efetividade (informação verbal)[^kickoff] | Prever no painel a comparação entre o refúgio e a estação mais próxima |
+| OP2 | Usar os dados no selo Ponto de Sombra e na expansão pelo Mutirão contra o Calor Extremo | 50% | Moderado | O selo foi anunciado no kickoff (informação verbal)[^kickoff], e o Mutirão oferece assistência técnica e financiamento (SANTO ANDRÉ, 2025) | Manter o histórico de cada refúgio exportável |
+
+<div align="center"><sup>Fonte: Autoria própria.</sup></div>
+
+&emsp;Como ganho, a matriz mostrou que as ameaças mais graves vêm do ambiente físico do refúgio (R1, R3, R5 e R11), da continuidade dos dados (R2 e R4) e do uso pela população (R6 e R8). Isso orienta as próximas sprints: instalar onde há servidor e tomada, proteger o sensor e o invólucro do sol, guardar as leituras quando a internet cair e manter a interface simples e sem dado pessoal.
 
 ### 3.1.6. Política de Privacidade de acordo com a LGPD (sprint 1)	
 
@@ -315,6 +352,8 @@ BELO HORIZONTE (Município). Secretaria Municipal de Meio Ambiente. **Refúgios 
 
 BNDES. **Fundo Clima – Desenvolvimento Urbano Resiliente e Sustentável**. Rio de Janeiro: BNDES, [s.d.]. Disponível em: https://www.bndes.gov.br/wps/portal/site/home/financiamento/produto/fundo-clima/fundo-clima-desenvolvimento-urbano-resiliente-sustentavel. Acesso em: 21 out. 2026.
 
+BRASIL. **Lei nº 13.709, de 14 de agosto de 2018**. Lei Geral de Proteção de Dados Pessoais (LGPD). Brasília, DF: Presidência da República, 2018. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm. Acesso em: 19 out. 2026.
+
 BRASIL. Ministério do Meio Ambiente e Mudança do Clima. **AdaptaCidades**. Brasília: MMA, [s.d.]a. Disponível em: https://www.gov.br/mma/pt-br/composicao/smc/adaptacidades-1. Acesso em: 21 out. 2026.
 
 BRASIL. Ministério do Meio Ambiente e Mudança do Clima. **Plano Clima**. Brasília: MMA, [s.d.]b. Disponível em: https://www.gov.br/mma/pt-br/composicao/smc/plano-clima-1. Acesso em: 21 out. 2026.
@@ -362,3 +401,5 @@ SEMASA. **Estrutura e história**. Santo André: SEMASA, [s.d.]a. Disponível em
 SEMASA. **Semasa em números**: ano base 2025. Santo André: SEMASA, [s.d.]b. Disponível em: https://portais.santoandre.sp.gov.br/semasa/institucional/semasa-em-numeros/. Acesso em: 20 out. 2026.
 
 WORLD HEALTH ORGANIZATION. **Climate change: heat and health**. Geneva: WHO, [s.d.]. Disponível em: https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health. Acesso em: 21 out. 2026.
+
+WORLD METEOROLOGICAL ORGANIZATION. **Guide to Instruments and Methods of Observation**: volume I, measurement of meteorological variables. Geneva: WMO, 2024. (WMO-No. 8). Disponível em: https://community.wmo.int/node/37733. Acesso em: 19 out. 2026.
