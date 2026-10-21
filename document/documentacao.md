@@ -45,7 +45,13 @@ _Descreva os objetivos gerais e específicos do seu parceiro de negócios, sem e
 
 ## 1.2 Proposta da solução
 
-_Descreva resumidamente sua proposta de solução (em alto nível) e como essa solução pretende resolver o problema, atendendo os objetivos listados na seção anterior._
+&emsp;A proposta do grupo é um dispositivo instalado em Pontos de Sombra e em outros espaços que funcionam como refúgios climáticos, que mede de forma contínua a temperatura e a umidade do ar no próprio local e as traduz em informação de conforto térmico (SEMASA, 2026a). Essa informação chega a dois públicos. No refúgio, quem está ali recebe, de forma simples, a condição do ambiente naquele momento. Em um painel em nuvem, o SEMASA acompanha cada ponto, forma o histórico de cada refúgio e usa esses dados na gestão, na manutenção e na avaliação dos espaços (SEMASA, 2026a).
+
+&emsp;Assim, a proposta responde à lacuna apresentada na Introdução: a efetividade dos refúgios depende de identificar, comunicar e acompanhar as condições de cada local. A medição no ponto mostra se o refúgio de fato oferece conforto térmico, a informação local comunica essa condição à população e o painel permite acompanhar os pontos ao longo do tempo. O histórico gerado também atende à intenção do município de usar os dados para expandir e aperfeiçoar sua estratégia de enfrentamento ao calor extremo (SEMASA, 2026a).
+
+&emsp;O MVP (produto mínimo viável) é um protótipo funcional que mede temperatura e umidade, comunica o conforto térmico e transmite os dados ao painel. A partir dele, a solução pode evoluir para acompanhar a situação de cada ponto, como um dispositivo que deixou de enviar leituras, e para um estudo de viabilidade do monitoramento da água nos pontos de hidratação (SEMASA, 2026a).
+
+&emsp;A proposta também tem limites definidos pelo TAPI: não identifica nem acompanha pessoas e não coleta dados pessoais, não aciona a reposição de água, não oferece localização em ambientes internos e não emite alertas oficiais, que continuam sob responsabilidade da Defesa Civil (SEMASA, 2026a).
 
 ## 1.3 Justificativa
 
