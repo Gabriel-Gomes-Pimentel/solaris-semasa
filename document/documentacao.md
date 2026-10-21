@@ -25,7 +25,19 @@
 
 # <a name="c1"></a>1. Introdução (sprint 1)
 
-_Apresente de forma sucinta o parceiro de negócio, seu porte, local, área de atuação e posicionamento no mercado. Maiores detalhes deverão ser descritos na seção 4. Descreva resumidamente o problema a ser resolvido (sem ainda mencionar a solução)._
+&emsp;O parceiro deste projeto é o Serviço Municipal de Saneamento Ambiental de Santo André (SEMASA), autarquia vinculada à administração municipal de Santo André, no estado de São Paulo (SEMASA, [s.d.]a). Segundo o Censo 2022, o município tem 748.919 habitantes em 175,8 km², o que dá 4.260,5 habitantes por km² (IBGE, 2022a). Cerca de 121 mil moradores (16,2%) têm até 14 anos e cerca de 101 mil (13,6%) têm 65 anos ou mais (IBGE, 2022b), duas das faixas que o Termo de Abertura do Projeto (TAPI) cita entre as mais vulneráveis ao calor (SEMASA, 2026a).
+
+&emsp;O SEMASA foi criado em 1969 e adota o nome atual desde 1998. Suas competências mudaram ao longo do tempo, com a gestão de resíduos sólidos incorporada em 1999, a transferência dos serviços de água e esgoto à Sabesp em 2019 e a drenagem, que saiu da autarquia em 2021 e voltou em 2025. Hoje o SEMASA responde pela gestão de resíduos sólidos, pela gestão ambiental e pela drenagem urbana (SEMASA, [s.d.]a).
+
+&emsp;O porte do SEMASA aparece em seus números. No ano base 2025, coletou 228.145,92 toneladas de lixo úmido e 13.364,84 toneladas de lixo seco, operou 30 ecopontos e 114 pontos de entrega voluntária e manteve uma rede de drenagem de 449,68 km, com 37.899 bocas de lobo (SEMASA, [s.d.]b).
+
+&emsp;O posicionamento do parceiro está na agenda climática do município. Desde a Lei nº 10.819/2024, que criou a Secretaria de Meio Ambiente e Mudanças Climáticas, o SEMASA é submetido tecnicamente a ela (SEMASA, [s.d.]a), e o município desenvolve o programa Santo André pelo Clima, que reúne ações de sensibilização, adaptação e qualificação dos espaços urbanos diante do calor extremo (SEMASA, 2026a). Em novembro de 2025, durante a COP30, Santo André aderiu ao Mutirão Global Contra o Calor Extremo, que reúne 185 cidades, e foi a única cidade do ABC a fazê-lo. Entre os compromissos do mutirão estão avaliar a vulnerabilidade ao calor urbano, implementar Soluções Baseadas na Natureza e integrar essas ações aos planos climáticos municipais (SANTO ANDRÉ, 2025).
+
+&emsp;O problema que motiva o projeto é a exposição da população ao calor extremo. A Organização Mundial da Saúde estima cerca de 489 mil mortes por ano relacionadas ao calor entre 2000 e 2019, e a mortalidade de pessoas com mais de 65 anos associada ao calor aumentou cerca de 85% entre 2000-2004 e 2017-2021. Trabalhadores ao ar livre e pessoas com doenças crônicas também estão entre os mais vulneráveis, e a incapacidade do corpo de regular a temperatura eleva o risco de exaustão e de insolação, esta uma emergência médica com alta letalidade (WORLD HEALTH ORGANIZATION, [s.d.]). No Brasil, um estudo do Ministério da Ciência, Tecnologia e Inovação, com a Fiocruz e o Instituto de Saúde Coletiva da UFBA, estimou cerca de 120 mil mortes associadas a ondas de calor entre 2000 e 2019, e cerca de 80% delas foram de pessoas com 65 anos ou mais (ISC/UFBA, 2026).
+
+&emsp;Em Santo André, a Defesa Civil registrou calor de 37,9 °C em 16 de fevereiro de 2026 e umidade relativa mínima de 19,63% em 21 de fevereiro (DEFESA CIVIL DE SANTO ANDRÉ, 2026). O plano de contingência do município reconhece que a frequência e a intensidade das ondas de calor aumentaram e que elas ameaçam a saúde pública, sobretudo de idosos, crianças, pessoas com doenças crônicas e quem não tem acesso adequado a resfriamento (DEFESA CIVIL DE SANTO ANDRÉ, 2025). O projeto-piloto do município cruzou dados da Defesa Civil e da plataforma UrbVerde e encontrou relação direta entre baixa densidade arbórea e estresse térmico em cinco bairros: Centro, Utinga, Parque das Nações, Camilópolis e Campestre (SEMASA, 2026b). O risco é sazonal: o uso dos espaços de proteção é mais crítico no verão e em ondas de calor, quando crescem a exaustão térmica e a desidratação (SEMASA, 2026a).
+
+&emsp;A estratégia do município é ampliar Pontos de Sombra, pontos de hidratação e outros espaços que funcionem como refúgios climáticos, mas a efetividade deles depende de identificar, comunicar e acompanhar as condições de cada local (SEMASA, 2026a). A Defesa Civil já aciona as "Hidro Estações" por limites de temperatura a partir de seus dados meteorológicos, e os alertas oficiais seguem com ela (DEFESA CIVIL DE SANTO ANDRÉ, 2025).
 
 ## 1.1 Objetivos
 
@@ -51,9 +63,11 @@ _Link para os templates de negócios: https://drive.google.com/drive/folders/1lT
 
 ### 3.1.1. Contexto da Indústria (sprint 1)	
 
-_O aluno deve fornecer informações sobre a concorrência (mínimo 3 competidores - 1 parágrafo; modelo de negócio - 1 parágrafo, e tendências - 1 parágrafo). Considere o setor do parceiro. Por exemplo, se o parceiro for a Rede Gazeta, o setor de Televisão.<br>
-<br>
-A análise de 5 forças deve ser feita considerando também o parceiro, o aluno deve preencher o template disponibilizado. No link a seguir há indicações de como avaliar as 5 forças: https://rockcontent.com/br/blog/5-forcas-de-porter/_
+&emsp;O SEMASA atua no setor de adaptação climática urbana e gestão ambiental municipal, em que os principais players são cidades que já protegem a população do calor e fornecedores de tecnologia de monitoramento. Barcelona mantém uma rede de refúgios climáticos com mais de 500 espaços no verão de 2026, quase cem a mais que no ano anterior, e 99,2% dos moradores têm um refúgio a até dez minutos a pé de casa. Mais de 75% são espaços fechados, como bibliotecas, centros cívicos e instalações esportivas, e há mais de 60 micro-refúgios em farmácias e lojas (AJUNTAMENT DE BARCELONA, 2026), com entrada gratuita e mapa e lista para consulta (AJUNTAMENT DE BARCELONA, [s.d.]). Belo Horizonte implantou duas unidades-piloto de Refúgios Climáticos no hipercentro, com no mínimo seis estruturas cada, entre elas pontos de hidratação, resfriamento por aspersão ou névoa, sombreamento e áreas de descanso, escolhidas por vulnerabilidade às ondas de calor, circulação de pessoas e exposição a ilhas de calor (BELO HORIZONTE, 2025). O Rio de Janeiro opera, pelo Centro de Operações e Resiliência, um sistema de cinco Níveis de Calor, que combina temperatura e duração e, nos níveis mais altos, indica ou abre equipamentos públicos como pontos de resfriamento (COR RIO, [s.d.]). No lado da tecnologia, a Libelium oferece a municípios plataformas de sensores ambientais, com até seis sensores por nó, entre eles temperatura, umidade e pressão atmosférica (LIBELIUM, 2015). O que o SEMASA se propõe a fazer difere dessas referências: nas páginas oficiais consultadas, Barcelona e Belo Horizonte descrevem a rede e a localização dos refúgios, o Rio descreve alertas para a cidade inteira, e nenhuma delas descreve medir e informar as condições ambientais de cada ponto, que é o foco do Termo de Abertura do Projeto (TAPI) (SEMASA, 2026a).
+
+&emsp;O modelo de negócio do setor é o do serviço público: o município planeja suas ações pelo Plano Plurianual (PPA 2026-2029), que define diretrizes, objetivos e metas, e as orça pela Lei Orçamentária Anual, que traduz essas metas em orçamento anual (SANTO ANDRÉ, [s.d.]). Os municípios também recorrem a financiamento e a apoio de outras esferas. O Fundo Clima do BNDES, na linha de desenvolvimento urbano resiliente, financia até 100% dos itens financiáveis, inclusive sistemas municipais de gestão, monitoramento e operação urbana, com custo financeiro de 6,5% ao ano mais taxa do BNDES a partir de 1,2% ao ano para entes públicos, operações de R$ 20 milhões a R$ 500 milhões e prazo de até 300 meses para itens como infraestrutura verde e drenagem (BNDES, [s.d.]). O governo federal oferece, pelo AdaptaCidades, capacitação, informações de risco climático, orientação metodológica e orientação para acessar investimento e financiamento (BRASIL, [s.d.]a), e o Mutirão Global Contra o Calor Extremo promete aos municípios participantes apoio técnico e acesso a linhas de financiamento (SANTO ANDRÉ, 2025). Projetos-piloto e parcerias técnicas completam o modelo: o TAPI prevê que a solução seja desenvolvida por equipe técnica e estudantes e que os dados gerados subsidiem a expansão e o aperfeiçoamento da estratégia municipal de enfrentamento ao calor extremo (SEMASA, 2026a).
+
+&emsp;A primeira tendência do setor é a adaptação ao calor virar política pública estruturada. O Plano Clima 2024-2035 organiza a adaptação em uma Estratégia Nacional e 16 planos setoriais e temáticos (BRASIL, [s.d.]b), o AdaptaCidades apoia estados e municípios na elaboração de planos locais (BRASIL, [s.d.]a), e Santo André integra o Mutirão Global Contra o Calor Extremo, que prevê avaliar a vulnerabilidade ao calor urbano e implementar projetos de resfriamento passivo e Soluções Baseadas na Natureza (SANTO ANDRÉ, 2025). A segunda é a ampliação dos refúgios climáticos: Barcelona expandiu a rede em quase cem espaços em um ano e a leva a bairros de menor cobertura e maior vulnerabilidade (AJUNTAMENT DE BARCELONA, 2026), e Belo Horizonte planeja distribuir os refúgios por todas as regionais (BELO HORIZONTE, 2025). A terceira é a gestão do calor por níveis de alerta, que a Organização Mundial da Saúde apoia, junto com planos de ação contra o calor (WORLD HEALTH ORGANIZATION, [s.d.]), e que o Rio adota com cinco níveis (COR RIO, [s.d.]) e Santo André adota com um protocolo de três níveis e as Hidro Estações (DEFESA CIVIL DE SANTO ANDRÉ, 2025). A quarta é o uso de dados locais e da participação da população: a Defesa Civil de Santo André mantém a Rede Cidadã de Monitoramento Climático, em que voluntários registram diariamente chuva e temperatura, e publica os dados em arquivos mensais (DEFESA CIVIL DE SANTO ANDRÉ, [s.d.]). Em conjunto, essas tendências apontam para cidades que monitoram o calor com mais detalhe e informam a população em tempo hábil, e é nesse espaço que o projeto do SEMASA se insere.
 
 ### 3.1.2. Análise SWOT (sprint 1)	
 
@@ -291,9 +305,27 @@ ABC DO ABC. Sabesp assume gestão dos serviços de água e esgoto de Santo Andr�
 
 ABC DO ABC. Santo André atinge 50 pontos de Wi-Fi gratuito. **ABC do ABC**, 22 jan. 2026. Disponível em: https://abcdoabc.com.br/santo-andre-oferece-de-wi-fi-gratuito/. Acesso em: 19 out. 2026.
 
+AJUNTAMENT DE BARCELONA. Over 500 climate shelters to beat the heat this summer. **Info Barcelona**, Barcelona, 16 jun. 2026. Disponível em: https://www.barcelona.cat/infobarcelona/en/tema/climate-emergency/mes-de-500-refugis-climatics-per-combatre-la-calor-aquest-estiu-2026_1646096.html. Acesso em: 21 out. 2026.
+
+AJUNTAMENT DE BARCELONA. **Climate Shelters Network**. Barcelona: Ajuntament de Barcelona, [s.d.]. Disponível em: https://www.barcelona.cat/barcelona-pel-clima/en/specific-actions/climate-shelters-network. Acesso em: 21 out. 2026.
+
 BELO HORIZONTE (Município). Secretaria Municipal de Meio Ambiente. **Refúgios climáticos**. Belo Horizonte: PBH, 2025. Disponível em: https://prefeitura.pbh.gov.br/meio-ambiente/refugios-climaticos. Acesso em: 19 out. 2026.
 
 BETEVÉ. 500 refugis climàtics a Barcelona: el 99 % de la població en té un a menys de 10 minuts de casa. **Betevé**, Barcelona, 2026. Disponível em: https://beteve.cat/medi-ambient/500-refugis-climatics-barcelona-estiu-2026/. Acesso em: 19 out. 2026.
+
+BNDES. **Fundo Clima – Desenvolvimento Urbano Resiliente e Sustentável**. Rio de Janeiro: BNDES, [s.d.]. Disponível em: https://www.bndes.gov.br/wps/portal/site/home/financiamento/produto/fundo-clima/fundo-clima-desenvolvimento-urbano-resiliente-sustentavel. Acesso em: 21 out. 2026.
+
+BRASIL. Ministério do Meio Ambiente e Mudança do Clima. **AdaptaCidades**. Brasília: MMA, [s.d.]a. Disponível em: https://www.gov.br/mma/pt-br/composicao/smc/adaptacidades-1. Acesso em: 21 out. 2026.
+
+BRASIL. Ministério do Meio Ambiente e Mudança do Clima. **Plano Clima**. Brasília: MMA, [s.d.]b. Disponível em: https://www.gov.br/mma/pt-br/composicao/smc/plano-clima-1. Acesso em: 21 out. 2026.
+
+COR RIO. **Níveis de Calor**. Rio de Janeiro: Centro de Operações e Resiliência da Prefeitura do Rio de Janeiro, [s.d.]. Disponível em: https://cor.rio/niveis-de-calor/. Acesso em: 21 out. 2026.
+
+DEFESA CIVIL DE SANTO ANDRÉ. **Plano de Contingência para o Período de Chuvas de Verão (POCV) 2025-2026**. Santo André: Defesa Civil de Santo André, set. 2025. Disponível em: https://portais.santoandre.sp.gov.br/defesacivil/wp-content/uploads/sites/6/2025/10/Plano-de-Contigencia-Chuvas-de-Verao-2025_2026-Consulta-Publica.pdf. Acesso em: 21 out. 2026.
+
+DEFESA CIVIL DE SANTO ANDRÉ. **Boletim mensal**: fevereiro de 2026. Santo André: Defesa Civil de Santo André, 2026. Disponível em: https://portais.santoandre.sp.gov.br/defesacivil/wp-content/uploads/sites/6/2026/05/Boletim-Defesa-Civil-Fev2026-1.pdf. Acesso em: 20 out. 2026.
+
+DEFESA CIVIL DE SANTO ANDRÉ. **Rede Cidadã de Monitoramento Climático**: dados mensais. Santo André: Defesa Civil de Santo André, [s.d.]. Disponível em: https://portais.santoandre.sp.gov.br/defesacivil/rede-cidada-de-monitoramento-climatico-2/. Acesso em: 21 out. 2026.
 
 DEVIENNE, Mariangela. **Gestão ambiental no município de Santo André**: 25 anos. Santo André: SEMASA; Prefeitura de Santo André, 2023. ISBN 978-85-89090-04-9. Disponível em: https://portais.santoandre.sp.gov.br/semasa/wp-content/uploads/sites/13/2024/12/Livro-25-Anos-da-Gestao-Ambiental-DGA-2024.pdf. Acesso em: 19 out. 2026.
 
@@ -305,8 +337,26 @@ DIÁRIO DO GRANDE ABC. Santo André integra saneamento ambiental com gestão de 
 
 DIÁRIO DO GRANDE ABC. Santo André tem diferença de 7,5 °C de temperatura. **Diário do Grande ABC**, Santo André, 29 ago. 2026c. Disponível em: https://www.dgabc.com.br/Noticia/4343965/santo-andre-tem-diferenca-de-7-5%C2%B0c-de-temperatura. Acesso em: 19 out. 2026.
 
+IBGE. **Censo Demográfico 2022**: Tabela 4714 – População residente, área da unidade territorial e densidade demográfica. Rio de Janeiro: IBGE, 2022a. Disponível em: https://sidra.ibge.gov.br/tabela/4714. Acesso em: 20 out. 2026.
+
+IBGE. **Censo Demográfico 2022**: Tabela 9514 – População residente, por sexo, idade e forma de declaração da idade. Rio de Janeiro: IBGE, 2022b. Disponível em: https://sidra.ibge.gov.br/tabela/9514. Acesso em: 20 out. 2026.
+
 ISC/UFBA. Estudo inédito estima que ondas de calor estiveram associadas a 120 mil mortes no Brasil em duas décadas. **Instituto de Saúde Coletiva da UFBA**, Salvador, 19 jun. 2026. Disponível em: https://isc.ufba.br/estudo-inedito-estima-que-ondas-de-calor-estiveram-associadas-a-120-mil-mortes-no-brasil-em-duas-decadas/. Acesso em: 19 out. 2026. Divulga o relatório *Saúde e Ondas de Calor no Brasil* (MCTI; Fiocruz; ISC/UFBA).
+
+LIBELIUM. Libelium releases smart cities sensor platform for precise urban monitoring. **Libelium World**, 5 maio 2015. Disponível em: https://www.libelium.com/libeliumworld/new-smart-cities-platform-air-quality-dust-sound-light-precision-sensors/. Acesso em: 21 out. 2026.
 
 SANTO ANDRÉ (Município). Serviço Municipal de Saneamento Ambiental. Santo André se junta a 185 cidades no Mutirão Global Contra o Calor Extremo. **Portal SEMASA**, Santo André, 21 nov. 2025. Disponível em: https://portais.santoandre.sp.gov.br/semasa/2025/11/21/santo-andre-se-junta-a-185-cidades-no-mutirao-global-contra-o-calor-extremo/. Acesso em: 15 out. 2026.
 
+SANTO ANDRÉ (Município). Prefeitura Municipal. **Consulta Pública PPA 2026-2029 / LOA 2026**. Santo André: Prefeitura Municipal de Santo André, [s.d.]. Disponível em: https://web.santoandre.sp.gov.br/consulta-publica-ppa-2026-2029/tmp/. Acesso em: 21 out. 2026.
+
+SEMASA. **Semasa em números**: ano base 2025. Santo André: SEMASA, [s.d.]b. Disponível em: https://portais.santoandre.sp.gov.br/semasa/institucional/semasa-em-numeros/. Acesso em: 20 out. 2026.
+
+SEMASA. **Dispositivo IoT para refúgios climáticos**: Termo de Abertura do Projeto Inteli (TAPI), 1AMD4 – Solução para IoT. Santo André: SEMASA, 2026a.
+
+SEMASA. **Santo André contra o calor extremo**: estratégia de adaptação climática e mitigação de ilhas de calor urbanas. Santo André: Serviço Municipal de Saneamento Ambiental de Santo André; Secretaria de Meio Ambiente e Mudanças Climáticas, 2026b.
+
 SEMASA. **Reunião de kickoff do projeto de refúgios climáticos com o Inteli**. São Paulo, out. 2026c. Informação verbal.
+
+SEMASA. **Estrutura e história**. Santo André: SEMASA, [s.d.]a. Disponível em: https://portais.santoandre.sp.gov.br/semasa/institucional-2/. Acesso em: 20 out. 2026.
+
+WORLD HEALTH ORGANIZATION. **Climate change: heat and health**. Geneva: WHO, [s.d.]. Disponível em: https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health. Acesso em: 21 out. 2026.
