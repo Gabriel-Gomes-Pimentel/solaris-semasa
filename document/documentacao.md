@@ -25,7 +25,19 @@
 
 # <a name="c1"></a>1. Introdução (sprint 1)
 
-_Apresente de forma sucinta o parceiro de negócio, seu porte, local, área de atuação e posicionamento no mercado. Maiores detalhes deverão ser descritos na seção 4. Descreva resumidamente o problema a ser resolvido (sem ainda mencionar a solução)._
+&emsp;O parceiro deste projeto é o Serviço Municipal de Saneamento Ambiental de Santo André (SEMASA), autarquia vinculada à administração municipal de Santo André, no estado de São Paulo (SEMASA, [s.d.]a). Segundo o Censo 2022, o município tem 748.919 habitantes em 175,8 km², o que dá 4.260,5 habitantes por km² (IBGE, 2022a). Cerca de 121 mil moradores (16,2%) têm até 14 anos e cerca de 101 mil (13,6%) têm 65 anos ou mais (IBGE, 2022b), duas das faixas que o Termo de Abertura do Projeto (TAPI) cita entre as mais vulneráveis ao calor (SEMASA, 2026a).
+
+&emsp;O SEMASA foi criado em 1969 e adota o nome atual desde 1998. Suas competências mudaram ao longo do tempo, com a gestão de resíduos sólidos incorporada em 1999, a transferência dos serviços de água e esgoto à Sabesp em 2019 e a drenagem, que saiu da autarquia em 2021 e voltou em 2025. Hoje o SEMASA responde pela gestão de resíduos sólidos, pela gestão ambiental e pela drenagem urbana (SEMASA, [s.d.]a).
+
+&emsp;O porte do SEMASA aparece em seus números. No ano base 2025, coletou 228.145,92 toneladas de lixo úmido e 13.364,84 toneladas de lixo seco, operou 30 ecopontos e 114 pontos de entrega voluntária e manteve uma rede de drenagem de 449,68 km, com 37.899 bocas de lobo (SEMASA, [s.d.]b).
+
+&emsp;O posicionamento do parceiro está na agenda climática do município. Desde a Lei nº 10.819/2024, que criou a Secretaria de Meio Ambiente e Mudanças Climáticas, o SEMASA é submetido tecnicamente a ela (SEMASA, [s.d.]a), e o município desenvolve o programa Santo André pelo Clima, que reúne ações de sensibilização, adaptação e qualificação dos espaços urbanos diante do calor extremo (SEMASA, 2026a). Em novembro de 2025, durante a COP30, Santo André aderiu ao Mutirão Global Contra o Calor Extremo, que reúne 185 cidades, e foi a única cidade do ABC a fazê-lo. Entre os compromissos do mutirão estão avaliar a vulnerabilidade ao calor urbano, implementar Soluções Baseadas na Natureza e integrar essas ações aos planos climáticos municipais (SANTO ANDRÉ, 2025).
+
+&emsp;O problema que motiva o projeto é a exposição da população ao calor extremo. A Organização Mundial da Saúde estima cerca de 489 mil mortes por ano relacionadas ao calor entre 2000 e 2019, e a mortalidade de pessoas com mais de 65 anos associada ao calor aumentou cerca de 85% entre 2000-2004 e 2017-2021. Trabalhadores ao ar livre e pessoas com doenças crônicas também estão entre os mais vulneráveis, e a incapacidade do corpo de regular a temperatura eleva o risco de exaustão e de insolação, esta uma emergência médica com alta letalidade (WORLD HEALTH ORGANIZATION, [s.d.]). No Brasil, um estudo do Ministério da Ciência, Tecnologia e Inovação, com a Fiocruz e o Instituto de Saúde Coletiva da UFBA, estimou cerca de 120 mil mortes associadas a ondas de calor entre 2000 e 2019, e cerca de 80% delas foram de pessoas com 65 anos ou mais (ISC/UFBA, 2026).
+
+&emsp;Em Santo André, a Defesa Civil registrou calor de 37,9 °C em 16 de fevereiro de 2026 e umidade relativa mínima de 19,63% em 21 de fevereiro (DEFESA CIVIL DE SANTO ANDRÉ, 2026). O plano de contingência do município reconhece que a frequência e a intensidade das ondas de calor aumentaram e que elas ameaçam a saúde pública, sobretudo de idosos, crianças, pessoas com doenças crônicas e quem não tem acesso adequado a resfriamento (DEFESA CIVIL DE SANTO ANDRÉ, 2025). O projeto-piloto do município cruzou dados da Defesa Civil e da plataforma UrbVerde e encontrou relação direta entre baixa densidade arbórea e estresse térmico em cinco bairros: Centro, Utinga, Parque das Nações, Camilópolis e Campestre (SEMASA, 2026b). O risco é sazonal: o uso dos espaços de proteção é mais crítico no verão e em ondas de calor, quando crescem a exaustão térmica e a desidratação (SEMASA, 2026a).
+
+&emsp;A estratégia do município é ampliar Pontos de Sombra, pontos de hidratação e outros espaços que funcionem como refúgios climáticos, mas a efetividade deles depende de identificar, comunicar e acompanhar as condições de cada local (SEMASA, 2026a). A Defesa Civil já aciona as "Hidro Estações" por limites de temperatura a partir de seus dados meteorológicos, e os alertas oficiais seguem com ela (DEFESA CIVIL DE SANTO ANDRÉ, 2025).
 
 ## 1.1 Objetivos
 
@@ -287,9 +299,17 @@ BRASIL. Ministério do Meio Ambiente e Mudança do Clima. **Plano Clima**. Bras�
 
 COR RIO. **Níveis de Calor**. Rio de Janeiro: Centro de Operações e Resiliência da Prefeitura do Rio de Janeiro, [s.d.]. Disponível em: https://cor.rio/niveis-de-calor/. Acesso em: 21 out. 2026.
 
+DEFESA CIVIL DE SANTO ANDRÉ. **Boletim mensal**: fevereiro de 2026. Santo André: Defesa Civil de Santo André, 2026. Disponível em: https://portais.santoandre.sp.gov.br/defesacivil/wp-content/uploads/sites/6/2026/05/Boletim-Defesa-Civil-Fev2026-1.pdf. Acesso em: 20 out. 2026.
+
 DEFESA CIVIL DE SANTO ANDRÉ. **Plano de Contingência para o Período de Chuvas de Verão (POCV) 2025-2026**. Santo André: Defesa Civil de Santo André, set. 2025. Disponível em: https://portais.santoandre.sp.gov.br/defesacivil/wp-content/uploads/sites/6/2025/10/Plano-de-Contigencia-Chuvas-de-Verao-2025_2026-Consulta-Publica.pdf. Acesso em: 21 out. 2026.
 
 DEFESA CIVIL DE SANTO ANDRÉ. **Rede Cidadã de Monitoramento Climático**: dados mensais. Santo André: Defesa Civil de Santo André, [s.d.]. Disponível em: https://portais.santoandre.sp.gov.br/defesacivil/rede-cidada-de-monitoramento-climatico-2/. Acesso em: 21 out. 2026.
+
+IBGE. **Censo Demográfico 2022**: Tabela 4714 – População residente, área da unidade territorial e densidade demográfica. Rio de Janeiro: IBGE, 2022a. Disponível em: https://sidra.ibge.gov.br/tabela/4714. Acesso em: 20 out. 2026.
+
+IBGE. **Censo Demográfico 2022**: Tabela 9514 – População residente, por sexo, idade e forma de declaração da idade. Rio de Janeiro: IBGE, 2022b. Disponível em: https://sidra.ibge.gov.br/tabela/9514. Acesso em: 20 out. 2026.
+
+ISC/UFBA. Estudo inédito estima que ondas de calor estiveram associadas a 120 mil mortes no Brasil em duas décadas. **Instituto de Saúde Coletiva da UFBA**, Salvador, 19 jun. 2026. Disponível em: https://isc.ufba.br/estudo-inedito-estima-que-ondas-de-calor-estiveram-associadas-a-120-mil-mortes-no-brasil-em-duas-decadas/. Acesso em: 20 out. 2026. Divulga o relatório *Saúde e Ondas de Calor no Brasil* (MCTI; Fiocruz; ISC/UFBA).
 
 LIBELIUM. Libelium releases smart cities sensor platform for precise urban monitoring. **Libelium World**, 5 maio 2015. Disponível em: https://www.libelium.com/libeliumworld/new-smart-cities-platform-air-quality-dust-sound-light-precision-sensors/. Acesso em: 21 out. 2026.
 
@@ -298,5 +318,11 @@ SANTO ANDRÉ (Município). Prefeitura Municipal. **Consulta Pública PPA 2026-20
 SANTO ANDRÉ (Município). Serviço Municipal de Saneamento Ambiental. Santo André se junta a 185 cidades no Mutirão Global Contra o Calor Extremo. **Portal SEMASA**, Santo André, 21 nov. 2025. Disponível em: https://portais.santoandre.sp.gov.br/semasa/2025/11/21/santo-andre-se-junta-a-185-cidades-no-mutirao-global-contra-o-calor-extremo/. Acesso em: 21 out. 2026.
 
 SEMASA. **Dispositivo IoT para refúgios climáticos**: Termo de Abertura do Projeto Inteli (TAPI), 1AMD4 – Solução para IoT. Santo André: SEMASA, 2026a.
+
+SEMASA. **Estrutura e história**. Santo André: SEMASA, [s.d.]a. Disponível em: https://portais.santoandre.sp.gov.br/semasa/institucional-2/. Acesso em: 20 out. 2026.
+
+SEMASA. **Santo André contra o calor extremo**: estratégia de adaptação climática e mitigação de ilhas de calor urbanas. Santo André: Serviço Municipal de Saneamento Ambiental de Santo André; Secretaria de Meio Ambiente e Mudanças Climáticas, 2026b.
+
+SEMASA. **Semasa em números**: ano base 2025. Santo André: SEMASA, [s.d.]b. Disponível em: https://portais.santoandre.sp.gov.br/semasa/institucional/semasa-em-numeros/. Acesso em: 20 out. 2026.
 
 WORLD HEALTH ORGANIZATION. **Climate change: heat and health**. Geneva: WHO, [s.d.]. Disponível em: https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health. Acesso em: 21 out. 2026.
