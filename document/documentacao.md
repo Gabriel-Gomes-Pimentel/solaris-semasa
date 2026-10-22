@@ -120,7 +120,7 @@ _BOM (Bill of Material) pode ser definido como uma lista completa de materiais, 
 
 ### 3.2.1. Personas (sprint 1)	
 
-&emsp;A primeira persona representa quem usa o refúgio climático. O perfil saiu dos grupos que o projeto-piloto aponta como os mais expostos ao calor extremo, idosos, crianças e pessoas com comorbidades (SEMASA, 2026b), e a persona mora no Centro, um dos cinco bairros com maior estresse térmico no diagnóstico do município. Os dados que sustentam o perfil estão em [`document/outros/levantamento-personas.md`](outros/levantamento-personas.md). A **Figura 4** apresenta a persona.
+&emsp;As personas representam os três perfis que usam a solução no dia a dia: quem procura o Ponto de Sombra durante uma onda de calor, quem acompanha os dados dos pontos na SEMASA e quem mantém os pontos funcionando. Elas foram construídas a partir do TAPI e do projeto-piloto *Santo André contra o calor extremo* (SEMASA, 2026a; 2026b), e os dados de apoio estão em [`document/outros/levantamento-personas.md`](outros/levantamento-personas.md). As fichas seguem um template com os nove campos pedidos para a persona; o layout e as imagens foram gerados em parte com o ChatGPT e depois editados no Canva, onde o grupo inseriu e revisou os textos. Em cada ficha, dores, necessidades e desejos aparecem em três níveis de importância em relação ao calor extremo: crítica, importante e desejável. As **Figuras 4, 5 e 6** apresentam as três personas.
 
 <div align="center">
   <sub>Figura 4 – Persona 1: Dona Cida, usuária do Ponto de Sombra</sub><br>
@@ -128,21 +128,11 @@ _BOM (Bill of Material) pode ser definido como uma lista completa de materiais, 
   <sup>Fonte: Autoria própria, com base em SEMASA (2026a; 2026b); imagem gerada com ChatGPT e editada no Canva.</sup>
 </div>
 
-&emsp;A ordem das dores de Dona Cida indica o que o dispositivo precisa resolver primeiro. A mais grave é física: o mal-estar no trajeto a pé até a UBS, que só diminui se houver sombra e água no caminho. A segunda é de leitura, porque valores de umidade relativa e de índice de calor não dizem nada a ela; a interface local precisa traduzir a medição em poucos estados, como bom, atenção e perigo. A terceira é de descoberta e depende mais da sinalização do ponto do que do dispositivo.
-
-&emsp;O letramento digital básico tem duas consequências para a solução. A informação precisa estar no próprio ponto, legível sem nenhuma interação, e o uso não pode depender de aplicativo, cadastro ou login. Essa segunda condição coincide com uma restrição do TAPI, que exclui do escopo a coleta de dados pessoais e a identificação de usuários (SEMASA, 2026a).
-
-&emsp;A segunda persona representa a gestão municipal, que é quem consulta os dados do dispositivo. O TAPI atribui à SEMASA o uso dos dados ambientais e o acompanhamento das condições microclimáticas dos Pontos de Sombra, e espera da solução histórico por ponto e informação para avaliar e expandir os refúgios (SEMASA, 2026a). A **Figura 5** apresenta a persona.
-
 <div align="center">
   <sub>Figura 5 – Persona 2: Alice Nunes, gestora ambiental da SEMASA</sub><br>
   <img src="../assets/persona-gestora.png" width="100%" alt="Ficha da persona Alice Nunes, engenheira ambiental de 41 anos e gestora ambiental da SEMASA"><br>
   <sup>Fonte: Autoria própria, com base em SEMASA (2026a; 2026b); imagem gerada com ChatGPT e editada no Canva.</sup>
 </div>
-
-&emsp;Para Alice, o problema central não é ler a medição, e sim não ter medição. Sem temperatura e umidade registradas no próprio ponto, a SEMASA não consegue mostrar se um refúgio reduz a exposição ao calor, e por isso a primeira necessidade dela é uma série histórica por ponto. A segunda é operacional: hoje um ponto com defeito só aparece quando alguém reclama, e o painel precisa indicar sensor sem dados ou com leitura fora do padrão. A terceira liga o projeto ao planejamento do piloto, que prevê começar em um bairro e expandir para os outros quatro (SEMASA, 2026b).
-
-&emsp;O letramento digital avançado permite que o painel ofereça filtros, comparação entre pontos e exportação de dados, o que não caberia na interface local pensada para Dona Cida. Há, porém, um limite que vale para essa persona: os dados do dispositivo não funcionam como alerta meteorológico oficial, que continua com a Defesa Civil (SEMASA, 2026a). O painel serve para acompanhar e avaliar os refúgios, e não para emitir aviso de emergência à população.
 
 <div align="center">
   <sub>Figura 6 – Persona 3: Willy Moussa, técnico de manutenção urbana</sub><br>
