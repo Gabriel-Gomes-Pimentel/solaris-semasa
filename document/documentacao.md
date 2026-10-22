@@ -213,7 +213,7 @@ O subtotal considera somente os itens de nível 2 com preço definido. Frete e m
 | Código | Material ou processo | Qtd. | Unid. | Unitário | Total | Fornecedor / fonte | Observações |
 |---|---|---:|---|---:|---:|---|---|
 | SEM-101 | PCB personalizada FR-4, 2 camadas, 1,6 mm | 1 | un. | A cotar | A cotar | [Circuibras](https://circuibras.com.br/faq-perguntas-frequentes/) | Dimensões e lote serão definidos após o layout; placa nua, sem componentes. |
-| SEM-102 | ESP32-S3 DevKitC, referência N16R8 | 1 | un. | R$ 67,90 | R$ 67,90 | [MakerHero](https://www.makerhero.com/produto/placa-esp32-s3-devkitc/) | Revisar o pinout: GPIOs 35–37 podem estar reservados em módulos com memória Octal SPI. |
+| SEM-102 | ESP32-S3 DevKitC-1 N16R8 | 1 | un. | R$ 65,48 | R$ 65,48 | [Usinainfo](https://www.usinainfo.com.br/esp32/esp32-s3-devkitc-1-n16r8-16mb-flash-com-wifi-e-bluetooth-com-usb-c-9361.html) | Referência mais barata encontrada para a mesma variante N16R8; revisar o pinout e o uso dos GPIOs 35–37 no layout final. |
 | SEM-103 | Resistor 220 Ω, ¼ W | 3 | un. | R$ 0,09 | R$ 0,27 | [MakerHero](https://www.makerhero.com/produto/resistor-220%CF%89-1-4w/) | Um para cada LED indicado no esquema. |
 | SEM-104 | Resistor pull-up 10 kΩ, ¼ W | 1 | un. | R$ 0,09 | R$ 0,09 | [MakerHero](https://www.makerhero.com/categoria/componentes-eletronicos/resistores/) | Previsto para DHT22 avulso; pode ser dispensado se o sensor já vier em módulo com pull-up. |
 | SEM-105 | Barra de soquete fêmea 1×40, passo 2,54 mm | 2 | barras | R$ 1,40 | R$ 2,80 | [Eletrogate](https://www.eletrogate.com/barra-de-pinos-femea-1x40-180) | Duas barras para recortar soquetes da ESP32, display e sensor conforme o layout. |
