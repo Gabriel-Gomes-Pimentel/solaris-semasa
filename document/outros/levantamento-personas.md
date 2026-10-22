@@ -26,7 +26,7 @@ públicos de alta permanência e circulação: Unidades de Saúde, escolas, CRAS
 |---|---|---|---|
 | Munícipes e usuários dos espaços públicos (pedestres, idosos, crianças, trabalhadores externos) | Beneficiários das estruturas e das informações | Interface local do dispositivo | Sim: persona 1, Dona Cida |
 | SEMASA | Gestão dos dados ambientais e acompanhamento das condições microclimáticas | Painel (dashboard) em nuvem e histórico | Sim: persona 2, Alice Nunes |
-| Equipes de manutenção urbana | Manutenção das estruturas, equipamentos e pontos de hidratação | Acompanhamento da situação dos pontos | Sim: persona 3, Thalles Mendes |
+| Equipes de manutenção urbana | Manutenção das estruturas, equipamentos e pontos de hidratação | Acompanhamento da situação dos pontos | Sim: persona 3, Willy Moussa |
 | Defesa Civil Municipal | Fonte de alertas e condições meteorológicas oficiais | Integração de informações oficiais, quando aplicável | Não: fornece dados ao sistema, mas não o opera no dia a dia |
 | Secretaria de Saúde | Contribuição técnica para as orientações sobre o calor | Conteúdo das orientações da interface | Não: define conteúdo, não usa o sistema |
 | Equipe técnica e estudantes | Desenvolvimento e manutenção da solução | Todo o sistema | Não: é quem constrói a solução |
