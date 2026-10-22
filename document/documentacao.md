@@ -41,11 +41,11 @@
 
 ## 1.1 Objetivos
 
-&emsp;Os objetivos descritos nesta seção são os do SEMASA na estratégia municipal de enfrentamento ao calor extremo, que o parceiro conduz com a Secretaria de Meio Ambiente e Mudanças Climáticas no programa Santo André pelo Clima (SEMASA, 2026a). Essa estratégia se organiza em seis frentes de trabalho: o mapeamento dos espaços com potencial para funcionar como refúgios climáticos, a definição de critérios técnicos e de um selo de identificação desses espaços, a arborização urbana, a adequação física e da infraestrutura verde, o incentivo à adequação de espaços públicos e privados e a participação social com monitoramento comparativo dos resultados (SEMASA, 2026c). O objetivo geral e os objetivos específicos a seguir expressam o que o parceiro pretende alcançar com essa estratégia, e não os meios técnicos para chegar lá.
+&emsp;Os objetivos descritos nesta seção são os do SEMASA na estratégia municipal de enfrentamento ao calor extremo, que o município desenvolve no programa Santo André pelo Clima, com a participação do SEMASA e da Secretaria de Meio Ambiente e Mudanças Climáticas (SEMASA, 2026a). Essa estratégia combina ações que vão do mapeamento dos espaços com potencial para funcionar como refúgios climáticos à arborização urbana, à infraestrutura verde e à participação social (SEMASA, 2026c). O objetivo geral e os objetivos específicos a seguir expressam o que o parceiro pretende alcançar com essa estratégia, e não os meios técnicos para chegar lá.
 
 **Objetivo geral**
 
-&emsp;Promover a adaptação climática de Santo André, reduzindo os impactos do calor extremo e a intensidade das ilhas de calor, ampliando a infraestrutura verde e fortalecendo a resiliência urbana, com foco nos espaços públicos e na proteção da população (SEMASA, 2026c).
+&emsp;Promover a adaptação climática de Santo André, reduzindo os impactos do calor extremo e a intensidade das ilhas de calor, ampliando a infraestrutura verde e fortalecendo a resiliência urbana, com foco na melhoria das condições ambientais dos espaços públicos e na proteção da população (SEMASA, 2026c).
 
 **Objetivos específicos**
 
@@ -420,11 +420,11 @@ SANTO ANDRÉ (Município). Serviço Municipal de Saneamento Ambiental. Santo And
 
 SEMASA. **Dispositivo IoT para refúgios climáticos**: Termo de Abertura do Projeto Inteli (TAPI), 1AMD4 – Solução para IoT. Santo André: SEMASA, 2026a.
 
-SEMASA. **Santo André contra o calor extremo**: estratégia de adaptação climática e mitigação de ilhas de calor urbanas. Santo André: Serviço Municipal de Saneamento Ambiental de Santo André; Secretaria de Meio Ambiente e Mudanças Climáticas, 2026b.
+SEMASA. **Estrutura e história**. Santo André: SEMASA, [s.d.]a. Disponível em: https://portais.santoandre.sp.gov.br/semasa/institucional-2/. Acesso em: 20 out. 2026.
 
 SEMASA. **Kickoff do projeto**: Santo André contra o calor extremo. Apresentação em PDF. Santo André: SEMASA, 2026c. Apresentação de 16 out. 2026, por Elaine Colin, Alessandra Katrip e Fernando Cruseiro, no kickoff do projeto com o Inteli.
 
-SEMASA. **Estrutura e história**. Santo André: SEMASA, [s.d.]a. Disponível em: https://portais.santoandre.sp.gov.br/semasa/institucional-2/. Acesso em: 20 out. 2026.
+SEMASA. **Santo André contra o calor extremo**: estratégia de adaptação climática e mitigação de ilhas de calor urbanas. Santo André: Serviço Municipal de Saneamento Ambiental de Santo André; Secretaria de Meio Ambiente e Mudanças Climáticas, 2026b.
 
 SEMASA. **Semasa em números**: ano base 2025. Santo André: SEMASA, [s.d.]b. Disponível em: https://portais.santoandre.sp.gov.br/semasa/institucional/semasa-em-numeros/. Acesso em: 20 out. 2026.
 
