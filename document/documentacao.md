@@ -41,11 +41,29 @@
 
 ## 1.1 Objetivos
 
-_Descreva os objetivos gerais e específicos do seu parceiro de negócios, sem entrar em méritos técnicos ou especificações de tecnologia. Aqui importa o objetivo em si, não os meios para se chegar até lá._
+&emsp;Os objetivos descritos nesta seção são os do SEMASA na estratégia municipal de enfrentamento ao calor extremo, que o município desenvolve no programa Santo André pelo Clima, com a participação do SEMASA e da Secretaria de Meio Ambiente e Mudanças Climáticas (SEMASA, 2026a). Essa estratégia combina ações que vão do mapeamento dos espaços com potencial para funcionar como refúgios climáticos à arborização urbana, à infraestrutura verde e à participação social (SEMASA, 2026c). O objetivo geral e os objetivos específicos a seguir expressam o que o parceiro pretende alcançar com essa estratégia, e não os meios técnicos para chegar lá.
+
+**Objetivo geral**
+
+&emsp;Promover a adaptação climática de Santo André, reduzindo os impactos do calor extremo e a intensidade das ilhas de calor, ampliando a infraestrutura verde e fortalecendo a resiliência urbana, com foco na melhoria das condições ambientais dos espaços públicos e na proteção da população (SEMASA, 2026c).
+
+**Objetivos específicos**
+
+- Reduzir a exposição da população ao calor extremo nos espaços públicos, com prioridade para os grupos mais vulneráveis, como idosos, crianças e trabalhadores externos (SEMASA, 2026a, 2026c);
+- Ampliar e qualificar a rede de refúgios climáticos do município, com sombra, hidratação e infraestrutura verde (SEMASA, 2026a, 2026c);
+- Ampliar o acesso da população à informação sobre a localização, as condições ambientais e o conforto térmico dos refúgios climáticos (SEMASA, 2026a, 2026c);
+- Acompanhar as condições de cada refúgio climático, para apoiar a gestão e a manutenção desses espaços (SEMASA, 2026a);
+- Avaliar os refúgios climáticos ao longo do tempo e reunir subsídios para expandir e aperfeiçoar a estratégia municipal de enfrentamento ao calor extremo (SEMASA, 2026a).
 
 ## 1.2 Proposta da solução
 
-_Descreva resumidamente sua proposta de solução (em alto nível) e como essa solução pretende resolver o problema, atendendo os objetivos listados na seção anterior._
+&emsp;A proposta do grupo é um dispositivo instalado em Pontos de Sombra e em outros espaços que funcionam como refúgios climáticos, que mede de forma contínua a temperatura e a umidade do ar no próprio local e as traduz em informação de conforto térmico. Essa informação chega a dois públicos. No refúgio, quem está ali vê a condição do ambiente naquele momento por meio de uma sinalização simples no próprio dispositivo, sem precisar de celular ou de cadastro. Em um painel em nuvem, o SEMASA acompanha cada ponto, forma o histórico de cada refúgio e usa esses dados na gestão, na manutenção e na avaliação dos espaços (SEMASA, 2026a).
+
+&emsp;Assim, a proposta responde à lacuna apresentada na Introdução, a de identificar, comunicar e acompanhar as condições de cada local, e aos objetivos específicos da Seção 1.1. A sinalização no refúgio amplia o acesso da população à informação sobre o conforto térmico e ajuda quem está mais exposto, como idosos, crianças e trabalhadores externos, a reduzir a exposição ao calor. O painel permite acompanhar as condições de cada refúgio e apoiar a gestão e a manutenção desses espaços. O histórico de cada ponto mostra se o refúgio de fato oferece conforto térmico, o que ajuda a avaliar e qualificar a rede ao longo do tempo e reúne subsídios para expandir a estratégia municipal de enfrentamento ao calor extremo.
+
+&emsp;O MVP (produto mínimo viável) é um protótipo funcional que mede temperatura e umidade, comunica o conforto térmico e transmite os dados ao painel. A partir dele, a solução pode evoluir para acompanhar a situação de cada ponto, como um dispositivo que deixou de enviar leituras, e para um estudo de viabilidade do monitoramento da água nos pontos de hidratação (SEMASA, 2026a).
+
+&emsp;A proposta também tem limites definidos pelo TAPI: não identifica nem acompanha pessoas e não coleta dados pessoais, não aciona a reposição de água, não oferece localização em ambientes internos e não emite alertas oficiais, que continuam sob responsabilidade da Defesa Civil (SEMASA, 2026a).
 
 ## 1.3 Justificativa
 
@@ -306,12 +324,33 @@ Os níveis e avisos do dispositivo (RF004 a RF007) são orientativos e não subs
 
 ### 3.3.2. Regras de Negócio (sprint 1, refinar até sprint 5)
 
-*Numere e redija as RN de forma implementável e testável. Toda RN deve ter pelo menos um teste automatizado associado a partir da sprint 3.*
+As regras propostas a seguir traduzem as diretrizes do TAPI para o tratamento das leituras ambientais, a operação do dispositivo, a transmissão e o armazenamento dos dados, a visualização no dashboard e a comunicação local com os usuários do refúgio climático. Para permitir a verificação nesta etapa, as faixas de conforto adotam provisoriamente os mesmos parâmetros demonstrativos do protótipo Wokwi descrito na Seção 3.4.1. Esses valores não constituem critério clínico ou alerta meteorológico oficial e deverão ser validados com o Semasa e com a Secretaria de Saúde antes do uso em ambiente real.
 
 | ID   | Descrição | RF associado |
 |------|-----------|--------------|
-| RN01 | ...       | RF001        |
-| RN02 | ...       | RF001        |
+| RN01 | Para o protótipo com DHT22, uma leitura somente deve ser considerada válida quando o sensor retornar valores numéricos finitos, com temperatura entre −40 °C e 80 °C e umidade relativa entre 0% e 100%. Se qualquer valor estiver ausente, não for numérico ou estiver fora desses limites, o sistema não deve calcular nem apresentar uma classificação de conforto como se fosse atual. Na substituição do sensor, os limites de validação deverão ser ajustados à faixa de medição documentada para o componente adotado. | — |
+| RN02 | Enquanto não houver validação do parceiro, o nível de conforto térmico deve seguir os parâmetros demonstrativos da Seção 3.4.1: **grave** quando a temperatura for maior ou igual a 32 °C ou a umidade for menor que 30%; **atenção** quando, sem condição grave, a temperatura for maior ou igual a 29 °C ou a umidade for menor que 40%; e **confortável** nos demais casos válidos. A condição grave prevalece sobre a condição de atenção. | — |
+| RN03 | Para cada ciclo de medição válido, a interface local deve comunicar, em linguagem simples, a temperatura, a umidade relativa e o respectivo nível de conforto térmico, sem depender da leitura exclusiva dos valores numéricos pelo usuário. | — |
+| RN04 | Nos níveis de atenção e grave, a interface local deve apresentar orientações preventivas relacionadas à busca por sombra, à hidratação e à redução da exposição prolongada ao calor. O conteúdo dessas orientações deverá ser validado com o Semasa e com a Secretaria de Saúde antes do uso em ambiente real. | — |
+| RN05 | No dashboard, a última medição deve ser identificada como desatualizada quando não houver nova mensagem autenticada do dispositivo por um período superior a duas vezes o intervalo de envio configurado. Uma medição desatualizada pode permanecer disponível no histórico, mas não deve ser apresentada como condição atual do refúgio. | — |
+| RN06 | As medições do protótipo podem orientar a comunicação de conforto térmico, mas não podem ser apresentadas como alerta meteorológico ou de emergência oficial. Quando houver integração com um alerta oficial, a interface deve identificar explicitamente a fonte responsável, como a Defesa Civil. | — |
+| RN07 | Cada dispositivo deve possuir um identificador único e estar vinculado a apenas um refúgio climático. | — |
+| RN08 | Cada registro transmitido deve conter o identificador do dispositivo, o momento da coleta, a temperatura, a umidade e o estado operacional. Quando o estado for `em operação`, a temperatura e a umidade devem conter valores válidos; quando for `falha de sensor`, esses dois campos devem ser enviados como nulos, sem reutilizar a última medição válida como se fosse atual. | — |
+| RN09 | Ao obter uma leitura inválida ou indisponível de temperatura ou umidade, o dispositivo deve transmitir o registro com estado `falha de sensor` e com os dois campos de medição nulos, conforme a RN08. Esse registro não pode ser enviado como uma medição ambiental em operação. | — |
+| RN10 | As medições devem ser armazenadas em ordem cronológica e separadas de acordo com o refúgio climático que as originou. | — |
+| RN11 | Para determinar o status do dispositivo, o sistema deve considerar **online** aquele cuja mensagem autenticada mais recente tenha sido recebida há, no máximo, duas vezes o intervalo de envio configurado e indique operação normal; **com falha de sensor** aquele cuja mensagem mais recente, recebida dentro desse período, informe a falha; e **sem comunicação** aquele que permaneça por período superior a duas vezes o intervalo de envio sem enviar mensagem autenticada. | — |
+| RN12 | O cadastro de usuários do dashboard deve ser autorizado pela gestão da SEMASA. O perfil de **consulta** pode visualizar leituras, históricos e estados dos dispositivos; o perfil de **administração** também pode cadastrar usuários e dispositivos, vinculando cada dispositivo a um refúgio existente. Cada acesso deve utilizar uma credencial institucional individual e somente usuários cadastrados podem consultar as informações administrativas. | — |
+| RN13 | A disponibilidade de água somente deve ser apresentada quando houver um mecanismo compatível de medição instalado no ponto de hidratação. | — |
+| RN14 | O sistema não deve acionar automaticamente bombas, reposição de água ou qualquer outro mecanismo de reabastecimento. | — |
+| RN15 | Quando o nível de conforto atingir o nível grave, o dispositivo deve ativar o aviso sonoro. O silenciamento deve valer apenas para a ocorrência grave atual; depois que o sistema sair desse nível, uma nova entrada no nível grave deve acionar novamente o aviso sonoro. | — |
+| RN16 | A plataforma somente deve incorporar ao histórico um registro com estado `em operação` quando ele contiver identificador do dispositivo, momento da coleta e valores válidos de temperatura e umidade. Um registro com estado `falha de sensor` deve conter identificador, momento da coleta e os campos de temperatura e umidade nulos. Registros que não atendam ao conjunto de campos exigido para seu estado devem ser rejeitados. | — |
+| RN17 | Quando a mensagem mais recente indicar falha do sensor, o dashboard deve apresentar a falha como estado atual do dispositivo. A última leitura ambiental válida pode continuar visível com sua data e hora originais, desde que seja marcada explicitamente como desatualizada e não seja apresentada como condição atual do refúgio. | — |
+| RN18 | O dispositivo e suas interfaces não devem coletar, armazenar ou transmitir dados pessoais nem informações destinadas a identificar ou acompanhar individualmente os usuários dos refúgios climáticos. | — |
+| RN19 | O monitoramento ambiental e a comunicação local devem permanecer ativos durante todo o ano enquanto o dispositivo estiver ligado, independentemente da estação, da existência de onda de calor ou da emissão de alerta oficial. | — |
+| RN20 | Durante a indisponibilidade da rede WiFi, o dispositivo deve continuar realizando as leituras, a classificação e a comunicação local. Dados que não tenham sido recebidos pela plataforma não podem ser apresentados no dashboard como atuais; caso sejam enviados após a reconexão, devem conservar o momento original da coleta e a ordem cronológica. | — |
+| RN21 | A interface acessível ao público pode apresentar medições ambientais, níveis de conforto e orientações preventivas, mas não deve expor credenciais, tokens, configurações de rede ou informações técnicas que comprometam a segurança física ou lógica dos equipamentos. | — |
+| RN22 | Um consumo de água deve ser sinalizado para manutenção quando permanecer contínuo por tempo superior ao limite configurado ou quando não houver consumo durante o período configurado dentro do horário de funcionamento do refúgio. A ausência de consumo fora desse horário não deve gerar sinalização. | — |
+| RN23 | O volume consumido somente deve ser calculado e apresentado quando houver sensor compatível e calibrado para essa medição. Sem essa capacidade, o sistema deve registrar apenas o início, o fim e a duração do evento de consumo, sem estimar volume. | — |
 
 ### 3.3.3. Requisitos Não Funcionais — 8 Eixos ISO/IEC 25010 (sprints 2 a 5)
 
@@ -502,7 +541,9 @@ SÃO PAULO (Município). Secretaria Municipal da Saúde. **Operação Altas Temp
 
 SEMASA. **Dispositivo IoT para refúgios climáticos**: Termo de Abertura do Projeto Inteli (TAPI), 1AMD4 – Solução para IoT. Santo André: SEMASA, 2026a.
 
-SEMASA. **Estrutura e história**. Santo André: SEMASA, [s.d.]a. Disponível em: https://portais.santoandre.sp.gov.br/semasa/institucional-2/. Acesso em: 21 out. 2026.
+SEMASA. **Estrutura e história**. Santo André: SEMASA, [s.d.]a. Disponível em: https://portais.santoandre.sp.gov.br/semasa/institucional-2/. Acesso em: 20 out. 2026.
+
+SEMASA. **Kickoff do projeto**: Santo André contra o calor extremo. Apresentação em PDF. Santo André: SEMASA, 2026c. Apresentação de 16 out. 2026, por Elaine Colin, Alessandra Katrip e Fernando Cruseiro, no kickoff do projeto com o Inteli.
 
 SEMASA. **Santo André contra o calor extremo**: estratégia de adaptação climática e mitigação de ilhas de calor urbanas. Santo André: Serviço Municipal de Saneamento Ambiental de Santo André; Secretaria de Meio Ambiente e Mudanças Climáticas, 2026b.
 
