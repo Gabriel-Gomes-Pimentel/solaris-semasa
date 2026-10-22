@@ -107,7 +107,7 @@ _O Canvas da proposta de valor deve ser feito considerando a solução que você
 
 ### 3.1.5. Matriz de Riscos (sprint 1)	
 
-&emsp;A Matriz de Riscos antecipa o que pode impedir o dispositivo de funcionar nos refúgios e define como o grupo vai responder. Para o SEMASA, ela mostra quais falhas ameaçam a medição contínua que a autarquia ainda não tem e quais oportunidades a solução abre. A **Figura 3** posiciona onze ameaças (R1 a R11) e quatro oportunidades (OP1 a OP4) no template da turma, e as **Tabelas 1 e 2** justificam cada posição.
+&emsp;A Matriz de Riscos antecipa o que pode impedir o dispositivo de funcionar nos refúgios e define como o grupo vai responder. Para o SEMASA, ela mostra quais falhas ameaçam a medição contínua que a autarquia ainda não tem e quais oportunidades podem favorecer o projeto. A **Figura 3** posiciona onze ameaças (R1 a R11) e quatro oportunidades (OP1 a OP4) no template da turma, e as **Tabelas 1 e 2** justificam cada posição.
 
 <div align="center">
   <sub>Figura 3 – Matriz de Riscos do projeto</sub><br>
@@ -133,7 +133,7 @@ _O Canvas da proposta de valor deve ser feito considerando a solução que você
 
 <div align="center"><sup>Fonte: Autoria própria.</sup></div>
 
-&emsp;Oito ameaças ficaram na zona vermelha. As mais expostas são o furto ou a depredação (R1), a falta de energia (R3) e a leitura distorcida pelo sol (R5), que derrubam a medição no próprio ponto, e a interrupção da série de dados (R2), que é justamente o que o SEMASA pediu para não parar. Na mesma zona estão a perda de conectividade (R4), a interface difícil (R6), o superaquecimento do dispositivo (R11) e a coleta indevida de dado pessoal (R8): as três primeiras afetam a entrega da informação, e a última, a conformidade com o TAPI e a LGPD. As três ameaças da zona amarela (R10, R9 e R7) dependem mais de acordo com o parceiro do que de engenharia.
+&emsp;Oito ameaças ficaram na zona vermelha, em três grupos. O ambiente físico do refúgio reúne o furto ou a depredação (R1), a falta de energia (R3), a leitura distorcida pelo sol (R5) e o superaquecimento do dispositivo (R11), que derrubam a medição no próprio ponto. A continuidade dos dados reúne a interrupção da série (R2), que é justamente o que o SEMASA pediu para não parar, e a perda de conectividade (R4). O uso pela população reúne a interface difícil (R6) e a coleta indevida de dado pessoal (R8), que afetam a confiança de quem usa o refúgio e a conformidade com o TAPI e a LGPD. As três ameaças da zona amarela (R10, R9 e R7) dependem mais de acordo com o parceiro do que de engenharia.
 
 &emsp;As oportunidades são o inverso das ameaças: eventos que podem acontecer durante o projeto e favorecê-lo. A **Tabela 2** traz as quatro identificadas.
 
@@ -163,6 +163,7 @@ _O Canvas da proposta de valor deve ser feito considerando a solução que você
 &emsp;Como ente público, o SEMASA trata os dados para executar a política de enfrentamento ao calor extremo, com base no art. 7º, inciso III, e no art. 23 da LGPD, sem depender de consentimento (BRASIL, 2018). O tratamento segue os princípios da finalidade e da necessidade do art. 6º da mesma lei: só se tratam os dados indispensáveis ao controle de acesso ao painel, e o dispositivo não coleta dado pessoal.
 
 #### 3.1.6.3 Quais são os dados coletados
+
 &emsp;A solução foi desenhada para não coletar dado pessoal no dispositivo, como pede o TAPI (SEMASA, 2026a). A **Tabela 3** mapeia os dados de cada parte da solução. Os únicos dados pessoais, ou seja, informações ligadas a uma pessoa identificada ou identificável (BRASIL, 2018), ficam no painel de gestão: o login dos servidores do SEMASA, o cookie de sessão e os registros de acesso. A interface da população é a sinalização no próprio dispositivo, sem acesso por navegador, e por isso não coleta dado.
 
 <div align="center"><sub>Tabela 3 – Mapa dos dados tratados pela solução</sub></div>
