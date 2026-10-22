@@ -1,4 +1,4 @@
-# Documentação IoTDoc - Módulo 4 - Inteli
+﻿# Documentação IoTDoc - Módulo 4 - Inteli
 
 **_Os trechos em itálico servem apenas como guia para o preenchimento da seção. Por esse motivo, não devem fazer parte da documentação final_**
 
@@ -227,6 +227,22 @@ O subtotal considera somente os itens de nível 2 com preço definido. Frete e m
 | SEM-113 | Display TFT SPI de 2,8″ | 1 | un. | R$ 99,00 | R$ 99,00 | [Curto Circuito](https://curtocircuito.com.br/display-tft-2-8-spi-touch-screen-st7735.html) | Referência de preço indicada como esgotada; controlador do display do esquema ainda não foi definido. |
 
 Subtotal com preços definidos neste subconjunto: **R$ 226,20**. O item SEM-101 permanece aguardando cotação.
+#### Nível 1 — SEM-200: alimentação e comandos do painel
+
+| Código | Material ou processo | Qtd. | Unid. | Unitário | Total | Fornecedor / fonte | Observações |
+|---|---|---:|---|---:|---:|---|---|
+| SEM-201 | Fonte chaveada bivolt, 5 V / 5 A | 1 | un. | R$ 65,81 | R$ 65,81 | [Elétrica Suzuki](https://www.eletricasuzuki.com.br/fonte-colmeia-5v-5a-25w) | Modelo de 5 A adotado como referência para estimativa; confirmar compatibilidade com o esquema antes da compra. |
+| SEM-202 | Bateria alcalina 9 V, 6LR61 | 1 | un. | R$ 10,44 | R$ 10,44 | [Proeletronic](https://loja.proeletronic.com.br/produtos/pqba-9v01/) | A autonomia da alimentação por bateria ainda não foi estimada. |
+| SEM-203 | Conector clip para bateria de 9 V | 1 | un. | R$ 1,62 | R$ 1,62 | [Proesi](https://www.proesi.com.br/clip-para-bateria-9v-horizontal) | Conexão da bateria ao conversor step-down. |
+| SEM-204 | Entrada de painel IEC C14 | 1 | un. | R$ 3,25 | R$ 3,25 | [Find Comp](https://www.findcomp.com.br/conector-iec-c14-para-painel-250v-3-pinos-adam-tech-iec-a-3) | Tipo físico adotado como premissa; o desenho mostra uma entrada genérica “120V recepticle”, embora o projeto especifique rede de 220 V. |
+| SEM-205 | Cabo de força tripolar C13, 1,5 m | 1 | un. | R$ 7,90 | R$ 7,90 | [JH Eletrônico](https://www.jheletronico.com.br/cabo-de-forca-tripolar-cpu-10a-15mt) | Cabo previsto para a entrada IEC C14. |
+| SEM-206 | Chave seletora SPDT ON–ON, MTS-102 | 1 | un. | R$ 3,20 | R$ 3,20 | [Mult Comercial](https://www.multcomercial.com.br/chave-alavanca-com-3-terminais-liga-liga-mts-102.html) | Seleção manual entre as fontes de alimentação. |
+| SEM-207 | Chave geral ON–OFF, KCD11-101 | 1 | un. | R$ 1,00 | R$ 1,00 | [Eletrogate](https://www.eletrogate.com/mini-chave-gangorra-2-terminais) | Liga e desliga a alimentação do dispositivo. |
+| SEM-208 | Fiação interna e terminais para alimentação e painel | 1 | lote | A cotar | A cotar | A definir | Bitola, comprimentos, terminais e proteção da entrada de rede precisam ser especificados; não corresponde a um kit de jumpers. |
+
+Subtotal com preços definidos neste subconjunto: **R$ 93,22**. O item SEM-208 permanece aguardando cotação.
+
+**Divergência de especificação da fonte:** a planilha usa uma fonte chaveada bivolt de 5 V / 5 A para estimar o custo. Já o esquema elétrico identifica uma fonte S-360-60 de 12 V, seguida de um conversor LM2596 para reduzir a tensão a 5 V. O modelo e a arquitetura de alimentação devem ser confirmados antes da compra e da fabricação da placa.
 
 ## 3.2. Domínio de Fundamentos de Experiência de Usuário 
 
