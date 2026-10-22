@@ -250,12 +250,11 @@ Subtotal com preços definidos neste subconjunto: **R$ 46,65**. O item SEM-208 p
 
 | Código | Material ou processo | Qtd. | Unid. | Unitário | Total | Fornecedor / fonte | Observações |
 |---|---|---:|---|---:|---:|---|---|
-| SEM-301 | Caixa ABS Patola PB-150 com tampa | 1 | un. | R$ 100,00 | R$ 100,00 | [Mult Comercial](https://www.multcomercial.com.br/caixa-plastica-pb-150-patola.html) | Dimensões de referência: 210 × 150 × 100 mm; o arranjo interno ainda precisa ser verificado. |
+| SEM-301 | Caixa ABS Patola PB-114 | 1 | un. | R$ 33,00 | R$ 33,00 | [Só Tudo](https://www.sotudo.com.br/produto/caixa-patola-pb-107) | Dimensões de referência: 148 × 97 × 55 mm; caixa menor para a eletrônica e o display. Confirmar espaço interno e fixação da fonte antes de fabricar. |
 | SEM-302 | Espaçadores sextavados de nylon M3 × 10 mm, kit com 10 | 1 | kit | R$ 6,91 | R$ 6,91 | [Usinainfo](https://www.usinainfo.com.br/espacador-plastico-m3/espacador-plastico-sextavado-em-nylon-m3-x-10mm-pcb-femea-x-femea-kit-com-10-unidades-5375.html) | Estimativa baseada em quatro pontos de fixação da placa. |
 | SEM-303 | Parafusos Phillips de nylon M3 × 6 mm, kit com 10 | 1 | kit | R$ 4,90 | R$ 4,90 | [MakerHero](https://www.makerhero.com/produto/kit-de-parafusos-phillips-m3-de-nylon-6mm/) | Estimativa de oito parafusos para fixar os quatro espaçadores. |
-| SEM-304 | Recortes e furos no gabinete | 1 | serviço | A cotar | A cotar | A definir | A posição e as dimensões das aberturas dependem do layout final do display, LEDs, chaves, entrada de rede e ventilação do DHT22. |
 
-Subtotal com preços definidos neste subconjunto: **R$ 111,81**. O item SEM-304 permanece aguardando cotação.
+Subtotal com preços definidos neste subconjunto: **R$ 44,81**. As aberturas necessárias serão definidas no desenho mecânico, mas não são itens da BOM.
 
 **Itens do escopo ainda não incluídos na planilha de custos:** a revisão fornecida da BOM contempla o DHT22, usado no Wokwi, mas o grupo dispõe do BME280 para a implementação física. O projeto também inclui o receptor GPS/GNSS GY-NEO6MV2 e o sensor de vazão YF-S201. Eles devem ser incorporados à próxima revisão da lista de materiais; a planilha não informa preços nem fornecedores para esses componentes. As quantidades abaixo são premissas iniciais de uma unidade e precisam ser confirmadas.
 
