@@ -107,11 +107,11 @@ _O Canvas da proposta de valor deve ser feito considerando a solução que você
 
 ### 3.1.5. Matriz de Riscos (sprint 1)	
 
-&emsp;A Matriz de Riscos antecipa o que pode impedir o dispositivo de funcionar nos refúgios e define como o grupo vai responder. Para o SEMASA, ela mostra quais falhas ameaçam a medição contínua que a autarquia ainda não tem e quais oportunidades a solução abre. A **Figura 3** posiciona onze ameaças (R1 a R11) e duas oportunidades (OP1 e OP2) no template da turma, e as **Tabelas 1 e 2** justificam cada posição.
+&emsp;A Matriz de Riscos antecipa o que pode impedir o dispositivo de funcionar nos refúgios e define como o grupo vai responder. Para o SEMASA, ela mostra quais falhas ameaçam a medição contínua que a autarquia ainda não tem e quais oportunidades a solução abre. A **Figura 3** posiciona onze ameaças (R1 a R11) e quatro oportunidades (OP1 a OP4) no template da turma, e as **Tabelas 1 e 2** justificam cada posição.
 
 <div align="center">
   <sub>Figura 3 – Matriz de Riscos do projeto</sub><br>
-  <img src="../assets/matriz-riscos.png" width="100%" alt="Matriz de Riscos com as ameaças R1 a R11 e as oportunidades OP1 e OP2 posicionadas por probabilidade e impacto"><br>
+  <img src="../assets/matriz-riscos.png" width="100%" alt="Matriz de Riscos com as ameaças R1 a R11 e as oportunidades OP1 a OP4 posicionadas por probabilidade e impacto"><br>
   <sup>Fonte: Autoria própria, no template da turma.</sup>
 </div>
 
@@ -135,16 +135,20 @@ _O Canvas da proposta de valor deve ser feito considerando a solução que você
 
 &emsp;Oito ameaças ficaram na zona vermelha. As mais expostas são o furto ou a depredação (R1), a falta de energia (R3) e a leitura distorcida pelo sol (R5), que derrubam a medição no próprio ponto, e a interrupção da série de dados (R2), que é justamente o que o SEMASA pediu para não parar. Na mesma zona estão a perda de conectividade (R4), a interface difícil (R6), o superaquecimento do dispositivo (R11) e a coleta indevida de dado pessoal (R8): as três primeiras afetam a entrega da informação, e a última, a conformidade com o TAPI e a LGPD. As três ameaças da zona amarela (R10, R9 e R7) dependem mais de acordo com o parceiro do que de engenharia.
 
+&emsp;As oportunidades são o inverso das ameaças: eventos que podem acontecer durante o projeto e favorecê-lo. A **Tabela 2** traz as quatro identificadas.
+
 <div align="center"><sub>Tabela 2 – Oportunidades do projeto</sub></div>
 
 | # | Oportunidade | Probabilidade | Impacto | Justificativa | Plano de aproveitamento |
 |---|---|:---:|:---:|---|---|
-| OP1 | Medir a efetividade dos refúgios comparando sua temperatura com a rede de monitoramento da Defesa Civil | 70% | Alto | A Defesa Civil reconhece que uma estação não capta microclimas (DIÁRIO DO GRANDE ABC, 2026c), e o SEMASA não tem indicador de efetividade (informação verbal)[^kickoff] | Prever no painel a comparação entre o refúgio e a estação mais próxima |
-| OP2 | Usar os dados no selo Ponto de Sombra e na expansão pelo Mutirão contra o Calor Extremo | 50% | Moderado | O selo foi anunciado no kickoff (informação verbal)[^kickoff], e o Mutirão oferece assistência técnica e financiamento (SANTO ANDRÉ, 2025) | Manter o histórico de cada refúgio exportável |
+| OP1 | Testar o protótipo em um refúgio real de Santo André | 70% | Alto | O SEMASA vai enviar a localização dos parques e de três pontos com hidratação (informação verbal)[^kickoff] | Propor ao SEMASA um ponto com servidor presente e tomada para o primeiro teste em campo |
+| OP2 | Validar as leituras com a rede de monitoramento da Defesa Civil | 50% | Alto | A Defesa Civil publica os dados da Rede Cidadã de Monitoramento Climático (DEFESA CIVIL DE SANTO ANDRÉ, [s.d.]) e reconhece que uma estação não capta microclimas (DIÁRIO DO GRANDE ABC, 2026c) | Comparar as leituras do dispositivo com a estação mais próxima para calibrar o sensor e medir a efetividade do refúgio |
+| OP3 | Escalar a solução para outros refúgios e cidades | 30% | Muito alto | Santo André integra o Mutirão Global contra o Calor Extremo, que oferece apoio técnico e financiamento (SANTO ANDRÉ, 2025), e o Fundo Clima do BNDES financia sistemas municipais de monitoramento (BNDES, [s.d.]) | Documentar custo e resultado do protótipo para servir de base a uma expansão |
+| OP4 | Ampliar o escopo com um mapa ou aplicativo para a população encontrar os refúgios | 50% | Moderado | O SEMASA indicou que a população precisa saber onde ficam os refúgios e quando funcionam (informação verbal)[^kickoff], e Barcelona já oferece mapa e lista dos seus refúgios (AJUNTAMENT DE BARCELONA, [s.d.]) | Registrar como evolução fora do MVP e propor um mapa dos refúgios a partir dos dispositivos cadastrados |
 
 <div align="center"><sup>Fonte: Autoria própria.</sup></div>
 
-&emsp;Como ganho, a matriz mostrou que as ameaças mais graves vêm do ambiente físico do refúgio (R1, R3, R5 e R11), da continuidade dos dados (R2 e R4) e do uso pela população (R6 e R8). Isso orienta as próximas sprints: instalar onde há servidor e tomada, proteger o sensor e o invólucro do sol, guardar as leituras quando a internet cair e manter a interface simples e sem dado pessoal.
+&emsp;Como ganho, a matriz mostrou que as ameaças mais graves vêm do ambiente físico do refúgio (R1, R3, R5 e R11), da continuidade dos dados (R2 e R4) e do uso pela população (R6 e R8). Isso orienta as próximas sprints: instalar onde há servidor e tomada, proteger o sensor e o invólucro do sol, guardar as leituras quando a internet cair e manter a interface simples e sem dado pessoal. Do lado positivo, testar em um refúgio real (OP1) e validar as leituras com a Defesa Civil (OP2) são as oportunidades a buscar primeiro, porque fortalecem o protótipo antes de qualquer expansão (OP3 e OP4).
 
 ### 3.1.6. Política de Privacidade de acordo com a LGPD (sprint 1)	
 
