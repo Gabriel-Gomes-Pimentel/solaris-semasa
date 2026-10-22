@@ -125,7 +125,7 @@ _BOM (Bill of Material) pode ser definido como uma lista completa de materiais, 
 <div align="center">
   <sub>Figura 4 – Persona 1: Dona Cida, usuária do Ponto de Sombra</sub><br>
   <img src="../assets/persona-usuario.png" width="100%" alt="Ficha da persona Maria Aparecida, a Dona Cida, aposentada de 68 anos do Centro de Santo André"><br>
-  <sup>Fonte: Autoria própria, com base em SEMASA (2026a; 2026b).</sup>
+  <sup>Fonte: Autoria própria, com base em SEMASA (2026a; 2026b); imagem gerada com ChatGPT e editada no Canva.</sup>
 </div>
 
 &emsp;A ordem das dores de Dona Cida indica o que o dispositivo precisa resolver primeiro. A mais grave é física: o mal-estar no trajeto a pé até a UBS, que só diminui se houver sombra e água no caminho. A segunda é de leitura, porque valores de umidade relativa e de índice de calor não dizem nada a ela; a interface local precisa traduzir a medição em poucos estados, como bom, atenção e perigo. A terceira é de descoberta e depende mais da sinalização do ponto do que do dispositivo.
@@ -136,8 +136,8 @@ _BOM (Bill of Material) pode ser definido como uma lista completa de materiais, 
 
 <div align="center">
   <sub>Figura 5 – Persona 2: Alice Nunes, gestora ambiental da SEMASA</sub><br>
-  <img src="../assets/persona-gestora.png" width="100%" alt="Ficha da persona Alice Nunes, engenheira ambiental de 41 anos e gestora na SEMASA"><br>
-  <sup>Fonte: Autoria própria, com base em SEMASA (2026a; 2026b).</sup>
+  <img src="../assets/persona-gestora.png" width="100%" alt="Ficha da persona Alice Nunes, engenheira ambiental de 41 anos e gestora ambiental da SEMASA"><br>
+  <sup>Fonte: Autoria própria, com base em SEMASA (2026a; 2026b); imagem gerada com ChatGPT e editada no Canva.</sup>
 </div>
 
 &emsp;Para Alice, o problema central não é ler a medição, e sim não ter medição. Sem temperatura e umidade registradas no próprio ponto, a SEMASA não consegue mostrar se um refúgio reduz a exposição ao calor, e por isso a primeira necessidade dela é uma série histórica por ponto. A segunda é operacional: hoje um ponto com defeito só aparece quando alguém reclama, e o painel precisa indicar sensor sem dados ou com leitura fora do padrão. A terceira liga o projeto ao planejamento do piloto, que prevê começar em um bairro e expandir para os outros quatro (SEMASA, 2026b).
