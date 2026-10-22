@@ -55,7 +55,9 @@ _Descreva os objetivos gerais e específicos do seu parceiro de negócios, sem e
 
 ## 1.3 Justificativa
 
-_Faça uma breve defesa de sua proposta de solução, escreva sobre seus potenciais, seus benefícios e como ela se diferencia._
+&emsp;A solução se justifica porque responde à lacuna que a análise SWOT (Seção 3.1.2) deixou clara: o SEMASA tem mandato, diagnóstico e rede de dados para enfrentar o calor extremo, mas não sabe o que acontece dentro de cada refúgio climático nem consegue comprovar a efetividade desses espaços (informação verbal)[^kickoff]. Medir as condições no próprio refúgio fecha essa lacuna e traz benefícios para três públicos. Para a população usuária, em especial idosos, crianças e trabalhadores externos, o benefício é saber, no local e sem depender de celular, se aquele espaço oferece conforto térmico naquele momento, o que pesa mais no verão e nas ondas de calor, quando crescem os riscos de exaustão térmica e desidratação (SEMASA, 2026a). Para a gestão do SEMASA, o benefício é acompanhar a condição de cada ponto e apoiar a manutenção dos refúgios. Para a estratégia municipal, o benefício é o histórico de cada refúgio, que permite avaliar quais espaços cumprem seu papel e subsidia a expansão e o aperfeiçoamento do enfrentamento ao calor extremo (SEMASA, 2026a).
+
+&emsp;Além do MVP, a solução tem potencial para crescer junto com a rede de refúgios. Os dados de temperatura e umidade coletados nos pontos podem complementar os estudos do SEMASA sobre as ilhas de calor e apoiar o mapeamento das áreas mais sujeitas a esse efeito (SEMASA, 2026a). O TAPI também prevê um estudo de viabilidade do monitoramento da água nos pontos de hidratação e a documentação técnica do protótipo, com as possibilidades de evolução e replicação (SEMASA, 2026a), o que permite levar a solução a novos refúgios à medida que o município amplia a rede.
 
 # <a name="c2"></a>2. Metodologia (sprint 3)
 
