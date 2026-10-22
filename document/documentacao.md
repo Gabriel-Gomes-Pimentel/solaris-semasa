@@ -202,11 +202,11 @@ Esta BOM detalha os materiais, subconjuntos e processos previstos para montar um
 
 | Indicador | Valor |
 |---|---:|
-| Subtotal dos itens com preço definido | R$ 431,23 |
-| Itens aguardando cotação | 3 |
+| Subtotal dos itens com preço definido | R$ 313,62 |
+| Itens aguardando cotação | 2 |
 | Custo final do projeto completo | A cotar |
 
-O subtotal considera somente os itens de nível 2 com preço definido. Frete e mão de obra de montagem não estão incluídos; PCB personalizada, fiação/terminais e recortes do case aguardam cotação. Os valores são referências de compra consultadas na data indicada e podem mudar.
+O subtotal considera somente os itens de nível 2 com preço definido. Frete e mão de obra de montagem não estão incluídos; PCB personalizada e fiação/terminais aguardam cotação. Os valores são referências de compra consultadas na data indicada e podem mudar.
 
 #### Nível 1 — SEM-100: placa eletrônica montada e periféricos
 
@@ -250,21 +250,23 @@ Subtotal com preços definidos neste subconjunto: **R$ 46,65**. O item SEM-208 p
 
 | Código | Material ou processo | Qtd. | Unid. | Unitário | Total | Fornecedor / fonte | Observações |
 |---|---|---:|---|---:|---:|---|---|
-| SEM-301 | Caixa ABS Patola PB-114 | 1 | un. | R$ 33,00 | R$ 33,00 | [Só Tudo](https://www.sotudo.com.br/produto/caixa-patola-pb-107) | Dimensões de referência: 148 × 97 × 55 mm; caixa menor para a eletrônica e o display. Confirmar espaço interno e fixação da fonte antes de fabricar. |
+| SEM-301 | Caixa ABS Patola PB-114 | 1 | un. | R$ 33,00 | R$ 33,00 | [Só Tudo](https://www.sotudo.com.br/produto/caixa-patola-pb-114) | Dimensões de referência: 148 × 97 × 55 mm; caixa menor para a eletrônica e o display. Confirmar espaço interno e fixação da fonte antes de fabricar. |
 | SEM-302 | Espaçadores sextavados de nylon M3 × 10 mm, kit com 10 | 1 | kit | R$ 6,91 | R$ 6,91 | [Usinainfo](https://www.usinainfo.com.br/espacador-plastico-m3/espacador-plastico-sextavado-em-nylon-m3-x-10mm-pcb-femea-x-femea-kit-com-10-unidades-5375.html) | Estimativa baseada em quatro pontos de fixação da placa. |
 | SEM-303 | Parafusos Phillips de nylon M3 × 6 mm, kit com 10 | 1 | kit | R$ 4,90 | R$ 4,90 | [MakerHero](https://www.makerhero.com/produto/kit-de-parafusos-phillips-m3-de-nylon-6mm/) | Estimativa de oito parafusos para fixar os quatro espaçadores. |
 
 Subtotal com preços definidos neste subconjunto: **R$ 44,81**. As aberturas necessárias serão definidas no desenho mecânico, mas não são itens da BOM.
 
-**Itens do escopo ainda não incluídos na planilha de custos:** a revisão fornecida da BOM contempla o DHT22, usado no Wokwi, mas o grupo dispõe do BME280 para a implementação física. O projeto também inclui o receptor GPS/GNSS GY-NEO6MV2 e o sensor de vazão YF-S201. Eles devem ser incorporados à próxima revisão da lista de materiais; a planilha não informa preços nem fornecedores para esses componentes. As quantidades abaixo são premissas iniciais de uma unidade e precisam ser confirmadas.
+**Componentes avaliados para uma possível expansão, fora do escopo atual e não incluídos no subtotal base:** a planilha recebida não os orça. Os valores abaixo são referências de uma unidade, consultadas em 22/10/2026; devem ser tratados como orçamento opcional até que o grupo aprove sua inclusão. O BME280 pertence ao conjunto de componentes disponível para avaliação física, enquanto o GNSS e o medidor de vazão dependem de definição e implementação futuras.
 
-| Componente do escopo | Qtd. preliminar | Função prevista | Situação na BOM |
-|---|---:|---|---|
-| BME280 | 1 | Medição de temperatura e pressão atmosférica no dispositivo físico | Não precificado nesta revisão; substitui o DHT22 do protótipo simulado na implementação física, conforme validação do grupo. |
-| Receptor GPS/GNSS GY-NEO6MV2 | 1 | Obtenção de localização para associar as informações ao ponto monitorado | Não consta na planilha; incluir preço, fornecedor e interface elétrica na próxima revisão. |
-| Sensor de vazão YF-S201 | 1 | Medição de vazão no ponto de hidratação previsto no escopo | Não consta na planilha; incluir preço, fornecedor e interface elétrica na próxima revisão. |
+| Componente opcional, fora do escopo atual | Qtd. estimada | Preço unitário | Total opcional | Fornecedor / fonte | Observações |
+|---|---:|---:|---:|---|---|
+| Módulo BME280 I²C 5 V | 1 | R$ 37,90 | R$ 37,90 | [Smart Kits](https://www.smartkits.com.br/sensores/barometrico-pressao) | Mede temperatura, umidade e pressão; a inclusão no produto e a interface elétrica ainda não foram aprovadas. |
+| Receptor GPS/GNSS GY-NEO6MV2 | 1 | R$ 49,99 | R$ 49,99 | [Casa da Robótica](https://www.casadarobotica.com/modulo-gps-ublox-gy-gps6mv2-gyneo6mv2-arduino-drone-pic-esp) | Referência para possível geolocalização; fora do escopo da configuração atual. |
+| Sensor de vazão YF-S201 | 1 | R$ 35,14 | R$ 35,14 | [BR Eletrônica](https://www.breletronica.com.br/sensor-hall-fluxo-vazao-agua-yf-s201-12-30lm) | Preço no Pix; uso em ponto de hidratação depende de requisitos, instalação hidráulica e validação de interface. |
 
-O subtotal conhecido de **R$ 431,23** corresponde apenas aos itens de nível 2 que têm preço na planilha. Não representa o custo final da solução: permanecem pendentes três cotações (PCB, fiação/terminais e recortes), além dos componentes de escopo listados acima, montagem e frete. A referência do display TFT está indicada como esgotada e seu controlador ainda precisa ser confirmado; portanto, esse valor também deve ser tratado como estimativa, não como compra definida. Antes de fechar a BOM para fabricação, validar também a fonte, o pinout da placa ESP32-S3, o circuito do buzzer, a autonomia da bateria e o espaço/ventilação do gabinete.
+Subtotal de referência dos componentes opcionais fora do escopo: **R$ 123,03**. Se todos forem aprovados, o total estimado passaria de R$ 313,62 para **R$ 436,65**, sem contar frete, montagem e itens ainda a cotar. A placa ESP32 LoRa é uma alternativa separada de arquitetura, também fora da configuração base: sua substituição elevaria o total base em R$ 104,52, para **R$ 418,14**; com os três componentes opcionais, o cenário chegaria a **R$ 541,17**.
+
+O subtotal base de **R$ 313,62** soma apenas itens com preço definido para a configuração atual. Permanecem duas cotações pendentes (PCB e fiação/terminais); aberturas e furos são operações de fabricação e não foram incluídos como itens da BOM. Frete e mão de obra de montagem também estão excluídos. Antes de comprar, validar a fonte e a corrente necessária, a separação elétrica entre rede e baixa tensão, o pinout da ESP32-S3, o circuito do buzzer, a autonomia da bateria e o encaixe dos componentes no gabinete reduzido. Os preços são referências consultadas em 22/10/2026 e podem mudar.
 ## 3.2. Domínio de Fundamentos de Experiência de Usuário 
 
 ### 3.2.1. Personas (sprint 1)	
