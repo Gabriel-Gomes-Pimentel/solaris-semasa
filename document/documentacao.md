@@ -198,6 +198,8 @@ _A Política de privacidade para o projeto de acordo com a LGPD deve ser escrita
 ### 3.1.7. Bill of Material (BOM) (sprint 1)
 Esta BOM detalha os materiais, subconjuntos e processos previstos para montar uma unidade do Sistema de IoT Semasa. Os níveis 0, 1 e 2 indicam, respectivamente, o projeto completo, seus subconjuntos e os itens de aquisição ou fabricação.
 
+A planilha consolidada reúne, em uma única aba, os itens da configuração base, alternativas, componentes fora do escopo base, fontes de preços e premissas: [BOM consolidada](BOM_Prototipo_Semasa.xlsx).
+
 **Resumo de custos (valores em reais, consultados em 22/10/2026):**
 
 | Indicador | Valor |
@@ -228,7 +230,7 @@ O subtotal considera somente os itens de nível 2 com preço definido. Frete e m
 
 Subtotal com preços definidos neste subconjunto: **R$ 222,16**. O item SEM-101 permanece aguardando cotação.
 
-**Alternativa de placa LoRa, não incluída no subtotal:** a placa [ESP32 LoRa 868–915 MHz V2 com SX1276](https://www.dreletronico.com.br/produto/esp32-lora-868-915-mhz-v2/) foi encontrada por R$ 170,00 no Pix. Ela substituiria a placa SEM-102 e acrescentaria R$ 104,52 ao custo de referência. É uma alternativa para avaliação, não um componente definido do projeto atual: o uso de LoRa exige validar a frequência de operação, a infraestrutura/gateway e a integração com a comunicação Wi-Fi/MQTT planejada. A ESP32-S3 sem LoRa permanece como placa-base do projeto e do orçamento; a placa LoRa é apenas uma alternativa avaliada.
+**Alternativa de placa LoRa (fora da configuração base):** a [ESP32 LoRa 868–915 MHz V2 com SX1276](https://www.dreletronico.com.br/produto/esp32-lora-868-915-mhz-v2/) tem preço de referência de R&#36;&nbsp;170,00 no Pix, consultado em 22/10/2026. Ela substituiria a placa SEM-102, ESP32-S3 sem LoRa, e acrescentaria R&#36;&nbsp;104,52 ao subtotal base. É apenas uma opção em avaliação; sua adoção depende da validação da frequência de operação, da disponibilidade de gateway e da integração com a comunicação Wi-Fi/MQTT planejada. A placa LoRa não é somada ao subtotal base; os valores e cenários estão discriminados na planilha consolidada.
 
 #### Nível 1 — SEM-200: alimentação e comandos do painel
 
@@ -257,7 +259,7 @@ Subtotal com preços definidos neste subconjunto: **R$ 46,65**. O item SEM-208 p
 
 Subtotal com preços definidos neste subconjunto: **R$ 44,81**. As aberturas necessárias serão definidas no desenho mecânico, mas não são itens da BOM.
 
-**Componentes avaliados para uma possível expansão, fora do escopo atual e não incluídos no subtotal base:** a planilha recebida não os orça. Os valores abaixo são referências de uma unidade, consultadas em 22/10/2026; devem ser tratados como orçamento opcional até que o grupo aprove sua inclusão. O BME280 pertence ao conjunto de componentes disponível para avaliação física, enquanto o GNSS e o medidor de vazão dependem de definição e implementação futuras.
+**Componentes avaliados para uma possível expansão, fora do escopo atual e não incluídos no subtotal base:** os valores abaixo são referências para uma unidade, consultadas em 22/10/2026, e estão discriminados também na planilha consolidada. Devem ser tratados como orçamento opcional até que o grupo aprove sua inclusão. O BME280 está disponível para avaliação física; o GNSS e o medidor de vazão dependem de definição e implementação futuras.
 
 | Componente opcional, fora do escopo atual | Qtd. estimada | Preço unitário | Total opcional | Fornecedor / fonte | Observações |
 |---|---:|---:|---:|---|---|
