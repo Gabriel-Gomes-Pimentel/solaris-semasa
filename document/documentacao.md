@@ -220,32 +220,31 @@ O subtotal considera somente os itens de nível 2 com preço definido. Frete e m
 | SEM-106 | Barra de pinos macho 1×40, passo 2,54 mm | 1 | barra | R$ 0,80 | R$ 0,80 | [Eletrogate](https://www.eletrogate.com/barra-de-pinos) | Usar nas conexões soldadas entre módulos e PCB quando não forem fornecidas com os módulos. |
 | SEM-107 | Borne KRE de 2 vias, passo 5 mm | 3 | un. | R$ 0,80 | R$ 2,40 | [Eletrogate](https://www.eletrogate.com/conector-borne-kre-2-vias) | Premissa para entrada de 5 V, bateria de 9 V e interruptor ON/OFF; circuito de baixa tensão. |
 | SEM-108 | Borne KRE de 3 vias, passo 5 mm | 1 | un. | R$ 1,20 | R$ 1,20 | [Eletrogate](https://www.eletrogate.com/conector-borne-kre-3-vias) | Premissa para conexão da chave seletora de alimentação. |
-| SEM-109 | Conversor step-down LM2596 | 1 | un. | R$ 13,89 | R$ 13,89 | [Dr. Eletrônico](https://www.dreletronico.com.br/produto/modulo-regulador-de-tensao-step-down-lm2596/) | Saída ajustável; regular em 5 V antes de conectar à placa. |
+| SEM-109 | Conversor step-down LM2596 | 2 | un. | R$ 13,89 | R$ 27,78 | [Dr. Eletrônico](https://www.dreletronico.com.br/produto/modulo-regulador-de-tensao-step-down-lm2596/) | Um conversor para a fonte de 12 V e outro para a bateria de 9 V; ajustar a saída para 5 V antes de conectar à placa. |
 | SEM-110 | Buzzer ativo 5 V, 2 terminais | 1 | un. | R$ 2,90 | R$ 2,90 | [Eletrogate](https://www.eletrogate.com/buzzer-ativo-5v) | Tipo ativo adotado para orçamento; o esquema também usa símbolo de alto-falante. |
 | SEM-111 | LED difuso de 5 mm: vermelho, amarelo e verde | 3 | un. | R$ 0,15 | R$ 0,45 | [Eletrogate](https://www.eletrogate.com/led) | Um LED de cada cor, conforme definido pelo grupo. |
 | SEM-112 | Sensor DHT22 / AM2302 | 1 | un. | R$ 18,99 | R$ 18,99 | [Casa da Robótica](https://www.casadarobotica.com/sensores-e-modulos/sensores/umidade/sensor-de-umidade-e-temperatura-dht22-am2302) | Referência mais barata localizada para o DHT22 usado no Wokwi; sensor físico do grupo e itens opcionais são tratados separadamente abaixo. |
 | SEM-113 | Display TFT SPI de 2,8″ | 1 | un. | R$ 99,00 | R$ 99,00 | [Curto Circuito](https://curtocircuito.com.br/display-tft-2-8-spi-touch-screen-st7735.html) | Referência anunciada em estoque na consulta; confirmar controlador e compatibilidade com o display efetivo antes da compra. |
 
-Subtotal com preços definidos neste subconjunto: **R$ 208,27**. O item SEM-101 permanece aguardando cotação.
+Subtotal com preços definidos neste subconjunto: **R$ 222,16**. O item SEM-101 permanece aguardando cotação.
 
 **Alternativa de placa LoRa, não incluída no subtotal:** a placa [ESP32 LoRa 868–915 MHz V2 com SX1276](https://www.dreletronico.com.br/produto/esp32-lora-868-915-mhz-v2/) foi encontrada por R$ 170,00 no Pix. Ela substituiria a placa SEM-102 e acrescentaria R$ 104,52 ao custo de referência. É uma alternativa para avaliação, não um componente definido do projeto atual: o uso de LoRa exige validar a frequência de operação, a infraestrutura/gateway e a integração com a comunicação Wi-Fi/MQTT planejada. A placa padrão ESP32-S3 permanece como base do orçamento.
 #### Nível 1 — SEM-200: alimentação e comandos do painel
 
 | Código | Material ou processo | Qtd. | Unid. | Unitário | Total | Fornecedor / fonte | Observações |
 |---|---|---:|---|---:|---:|---|---|
-| SEM-201 | Fonte chaveada bivolt, 5 V / 5 A | 1 | un. | R$ 65,81 | R$ 65,81 | [Elétrica Suzuki](https://www.eletricasuzuki.com.br/fonte-colmeia-5v-5a-25w) | Modelo de 5 A adotado como referência para estimativa; confirmar compatibilidade com o esquema antes da compra. |
+| SEM-201 | Fonte chaveada slim bivolt, 12 V / 5 A / 60 W | 1 | un. | R$ 19,24 | R$ 19,24 | [Eletro Light](https://www.eletrolight.com.br/fonte-chaveada-slim-12v-5a-60w-capa-preta-07878) | Alternativa de menor preço compatível com o esquema, que reduz 12 V para 5 V por LM2596; conferir corrente real e dimensões na montagem. |
 | SEM-202 | Bateria alcalina 9 V, 6LR61 | 1 | un. | R$ 10,44 | R$ 10,44 | [Proeletronic](https://loja.proeletronic.com.br/produtos/pqba-9v01/) | A autonomia da alimentação por bateria ainda não foi estimada. |
 | SEM-203 | Conector clip para bateria de 9 V | 1 | un. | R$ 1,62 | R$ 1,62 | [Proesi](https://www.proesi.com.br/clip-para-bateria-9v-horizontal) | Conexão da bateria ao conversor step-down. |
-| SEM-204 | Entrada de painel IEC C14 | 1 | un. | R$ 3,25 | R$ 3,25 | [Find Comp](https://www.findcomp.com.br/conector-iec-c14-para-painel-250v-3-pinos-adam-tech-iec-a-3) | Tipo físico adotado como premissa; o desenho mostra uma entrada genérica “120V recepticle”, embora o projeto especifique rede de 220 V. |
-| SEM-205 | Cabo de força tripolar C13, 1,5 m | 1 | un. | R$ 7,90 | R$ 7,90 | [JH Eletrônico](https://www.jheletronico.com.br/cabo-de-forca-tripolar-cpu-10a-15mt) | Cabo previsto para a entrada IEC C14. |
+| SEM-204 | Entrada de painel IEC 60320 C14, para cabo C13 | 1 | un. | R$ 3,25 | R$ 3,25 | [Find Comp](https://www.findcomp.com.br/conector-iec-c14-para-painel-250v-3-pinos-adam-tech-iec-a-3) | Entrada de painel com contatos C14 que recebe o conector fêmea C13 do cabo tripolar; confirmar montagem, corrente nominal e proteção da entrada de 220 V. |
+| SEM-205 | Cabo de força tripolar C13, 1,5 m | 1 | un. | R$ 7,90 | R$ 7,90 | [JH Eletrônico](https://www.jheletronico.com.br/cabo-de-forca-tripolar-cpu-10a-15mt) | O conector C13 fêmea do cabo encaixa na entrada C14 de painel listada acima. |
 | SEM-206 | Chave seletora SPDT ON–ON, MTS-102 | 1 | un. | R$ 3,20 | R$ 3,20 | [Mult Comercial](https://www.multcomercial.com.br/chave-alavanca-com-3-terminais-liga-liga-mts-102.html) | Seleção manual entre as fontes de alimentação. |
 | SEM-207 | Chave geral ON–OFF, KCD11-101 | 1 | un. | R$ 1,00 | R$ 1,00 | [Eletrogate](https://www.eletrogate.com/mini-chave-gangorra-2-terminais) | Liga e desliga a alimentação do dispositivo. |
 | SEM-208 | Fiação interna e terminais para alimentação e painel | 1 | lote | A cotar | A cotar | A definir | Bitola, comprimentos, terminais e proteção da entrada de rede precisam ser especificados; não corresponde a um kit de jumpers. |
 
-Subtotal com preços definidos neste subconjunto: **R$ 93,22**. O item SEM-208 permanece aguardando cotação.
+Subtotal com preços definidos neste subconjunto: **R$ 46,65**. O item SEM-208 permanece aguardando cotação.
 
-**Divergência de especificação da fonte:** a planilha usa uma fonte chaveada bivolt de 5 V / 5 A para estimar o custo. Já o esquema elétrico identifica uma fonte S-360-60 de 12 V, seguida de um conversor LM2596 para reduzir a tensão a 5 V. O modelo e a arquitetura de alimentação devem ser confirmados antes da compra e da fabricação da placa.
-
+**Especificação da alimentação:** a BOM foi alinhada ao esquema: fonte bivolt de 12 V seguida de conversor LM2596 para 5 V, com um segundo LM2596 na linha da bateria. A referência S-360-60 do desenho precisa ser confirmada quanto a modelo, tensão e corrente antes da compra; a fonte de 12 V listada é uma alternativa de orçamento, não uma especificação já aprovada.
 
 #### Nível 1 — SEM-300: gabinete e fixação
 
