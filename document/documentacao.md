@@ -208,6 +208,26 @@ Esta BOM detalha os materiais, subconjuntos e processos previstos para montar um
 
 O subtotal considera somente os itens de nível 2 com preço definido. Frete e mão de obra de montagem não estão incluídos; PCB personalizada, fiação/terminais e recortes do case aguardam cotação. Os valores são referências de compra consultadas na data indicada e podem mudar.
 
+#### Nível 1 — SEM-100: placa eletrônica montada e periféricos
+
+| Código | Material ou processo | Qtd. | Unid. | Unitário | Total | Fornecedor / fonte | Observações |
+|---|---|---:|---|---:|---:|---|---|
+| SEM-101 | PCB personalizada FR-4, 2 camadas, 1,6 mm | 1 | un. | A cotar | A cotar | [Circuibras](https://circuibras.com.br/faq-perguntas-frequentes/) | Dimensões e lote serão definidos após o layout; placa nua, sem componentes. |
+| SEM-102 | ESP32-S3 DevKitC, referência N16R8 | 1 | un. | R$ 67,90 | R$ 67,90 | [MakerHero](https://www.makerhero.com/produto/placa-esp32-s3-devkitc/) | Revisar o pinout: GPIOs 35–37 podem estar reservados em módulos com memória Octal SPI. |
+| SEM-103 | Resistor 220 Ω, ¼ W | 3 | un. | R$ 0,09 | R$ 0,27 | [MakerHero](https://www.makerhero.com/produto/resistor-220%CF%89-1-4w/) | Um para cada LED indicado no esquema. |
+| SEM-104 | Resistor pull-up 10 kΩ, ¼ W | 1 | un. | R$ 0,09 | R$ 0,09 | [MakerHero](https://www.makerhero.com/categoria/componentes-eletronicos/resistores/) | Previsto para DHT22 avulso; pode ser dispensado se o sensor já vier em módulo com pull-up. |
+| SEM-105 | Barra de soquete fêmea 1×40, passo 2,54 mm | 2 | barras | R$ 1,40 | R$ 2,80 | [Eletrogate](https://www.eletrogate.com/barra-de-pinos-femea-1x40-180) | Duas barras para recortar soquetes da ESP32, display e sensor conforme o layout. |
+| SEM-106 | Barra de pinos macho 1×40, passo 2,54 mm | 1 | barra | R$ 0,80 | R$ 0,80 | [Eletrogate](https://www.eletrogate.com/barra-de-pinos) | Usar nas conexões soldadas entre módulos e PCB quando não forem fornecidas com os módulos. |
+| SEM-107 | Borne KRE de 2 vias, passo 5 mm | 3 | un. | R$ 0,80 | R$ 2,40 | [Eletrogate](https://www.eletrogate.com/conector-borne-kre-2-vias) | Premissa para entrada de 5 V, bateria de 9 V e interruptor ON/OFF; circuito de baixa tensão. |
+| SEM-108 | Borne KRE de 3 vias, passo 5 mm | 1 | un. | R$ 1,20 | R$ 1,20 | [Eletrogate](https://www.eletrogate.com/conector-borne-kre-3-vias) | Premissa para conexão da chave seletora de alimentação. |
+| SEM-109 | Conversor step-down LM2596 | 1 | un. | R$ 13,89 | R$ 13,89 | [Dr. Eletrônico](https://www.dreletronico.com.br/produto/modulo-regulador-de-tensao-step-down-lm2596/) | Saída ajustável; regular em 5 V antes de conectar à placa. |
+| SEM-110 | Buzzer ativo 5 V, 2 terminais | 1 | un. | R$ 2,90 | R$ 2,90 | [Eletrogate](https://www.eletrogate.com/buzzer-ativo-5v) | Tipo ativo adotado para orçamento; o esquema também usa símbolo de alto-falante. |
+| SEM-111 | LED difuso de 5 mm | 3 | un. | R$ 0,15 | R$ 0,45 | [Eletrogate](https://www.eletrogate.com/led) | Cores ainda não definidas na BOM; vermelho, verde e amarelo foram considerados pelo mesmo preço. |
+| SEM-112 | Sensor DHT22 / AM2302 | 1 | un. | R$ 34,50 | R$ 34,50 | [Vida de Silício](https://vidadesilicio.com.br/produto/dht22/) | Sensor de temperatura e umidade usado como referência para o protótipo Wokwi. |
+| SEM-113 | Display TFT SPI de 2,8″ | 1 | un. | R$ 99,00 | R$ 99,00 | [Curto Circuito](https://curtocircuito.com.br/display-tft-2-8-spi-touch-screen-st7735.html) | Referência de preço indicada como esgotada; controlador do display do esquema ainda não foi definido. |
+
+Subtotal com preços definidos neste subconjunto: **R$ 226,20**. O item SEM-101 permanece aguardando cotação.
+
 ## 3.2. Domínio de Fundamentos de Experiência de Usuário 
 
 ### 3.2.1. Personas (sprint 1)	
