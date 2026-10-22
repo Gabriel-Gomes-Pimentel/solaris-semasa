@@ -229,6 +229,7 @@ O subtotal considera somente os itens de nível 2 com preço definido. Frete e m
 Subtotal com preços definidos neste subconjunto: **R$ 222,16**. O item SEM-101 permanece aguardando cotação.
 
 **Alternativa de placa LoRa, não incluída no subtotal:** a placa [ESP32 LoRa 868–915 MHz V2 com SX1276](https://www.dreletronico.com.br/produto/esp32-lora-868-915-mhz-v2/) foi encontrada por R$ 170,00 no Pix. Ela substituiria a placa SEM-102 e acrescentaria R$ 104,52 ao custo de referência. É uma alternativa para avaliação, não um componente definido do projeto atual: o uso de LoRa exige validar a frequência de operação, a infraestrutura/gateway e a integração com a comunicação Wi-Fi/MQTT planejada. A placa padrão ESP32-S3 permanece como base do orçamento.
+
 #### Nível 1 — SEM-200: alimentação e comandos do painel
 
 | Código | Material ou processo | Qtd. | Unid. | Unitário | Total | Fornecedor / fonte | Observações |
@@ -267,6 +268,7 @@ Subtotal com preços definidos neste subconjunto: **R$ 44,81**. As aberturas nec
 Subtotal de referência dos componentes opcionais fora do escopo: **R$ 123,03**. Se todos forem aprovados, o total estimado passaria de R$ 313,62 para **R$ 436,65**, sem contar frete, montagem e itens ainda a cotar. A placa ESP32 LoRa é uma alternativa separada de arquitetura, também fora da configuração base: sua substituição elevaria o total base em R$ 104,52, para **R$ 418,14**; com os três componentes opcionais, o cenário chegaria a **R$ 541,17**.
 
 O subtotal base de **R$ 313,62** soma apenas itens com preço definido para a configuração atual. Permanecem duas cotações pendentes (PCB e fiação/terminais); aberturas e furos são operações de fabricação e não foram incluídos como itens da BOM. Frete e mão de obra de montagem também estão excluídos. Antes de comprar, validar a fonte e a corrente necessária, a separação elétrica entre rede e baixa tensão, o pinout da ESP32-S3, o circuito do buzzer, a autonomia da bateria e o encaixe dos componentes no gabinete reduzido. Os preços são referências consultadas em 22/10/2026 e podem mudar.
+
 ## 3.2. Domínio de Fundamentos de Experiência de Usuário 
 
 ### 3.2.1. Personas (sprint 1)	
