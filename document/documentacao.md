@@ -213,7 +213,7 @@ O subtotal considera somente os itens de nível 2 com preço definido. Frete e m
 | Código | Material ou processo | Qtd. | Unid. | Unitário | Total | Fornecedor / fonte | Observações |
 |---|---|---:|---|---:|---:|---|---|
 | SEM-101 | PCB personalizada FR-4, 2 camadas, 1,6 mm | 1 | un. | A cotar | A cotar | [Circuibras](https://circuibras.com.br/faq-perguntas-frequentes/) | Dimensões e lote serão definidos após o layout; placa nua, sem componentes. |
-| SEM-102 | ESP32-S3 DevKitC-1 N16R8 | 1 | un. | R$ 65,48 | R$ 65,48 | [Usinainfo](https://www.usinainfo.com.br/esp32/esp32-s3-devkitc-1-n16r8-16mb-flash-com-wifi-e-bluetooth-com-usb-c-9361.html) | Referência mais barata encontrada para a mesma variante N16R8; revisar o pinout e o uso dos GPIOs 35–37 no layout final. |
+| SEM-102 | ESP32-S3 DevKitC-1 N16R8 | 1 | un. | R$ 65,48 | R$ 65,48 | [Usinainfo](https://www.usinainfo.com.br/esp32/esp32-s3-devkitc-1-n16r8-16mb-flash-com-wifi-e-bluetooth-com-usb-c-9361.html) | Placa-base com Wi-Fi e Bluetooth, sem rádio LoRa integrado; revisar o pinout e o uso dos GPIOs 35–37 no layout final. |
 | SEM-103 | Resistor 220 Ω, ¼ W | 3 | un. | R$ 0,09 | R$ 0,27 | [MakerHero](https://www.makerhero.com/produto/resistor-220%CF%89-1-4w/) | Um para cada LED indicado no esquema. |
 | SEM-104 | Resistor pull-up 10 kΩ, ¼ W | 1 | un. | R$ 0,09 | R$ 0,09 | [MakerHero](https://www.makerhero.com/categoria/componentes-eletronicos/resistores/) | Previsto para DHT22 avulso; pode ser dispensado se o sensor já vier em módulo com pull-up. |
 | SEM-105 | Barra de soquete fêmea 1×40, passo 2,54 mm | 2 | barras | R$ 1,40 | R$ 2,80 | [Eletrogate](https://www.eletrogate.com/barra-de-pinos-femea-1x40-180) | Duas barras para recortar soquetes da ESP32, display e sensor conforme o layout. |
@@ -228,7 +228,7 @@ O subtotal considera somente os itens de nível 2 com preço definido. Frete e m
 
 Subtotal com preços definidos neste subconjunto: **R$ 222,16**. O item SEM-101 permanece aguardando cotação.
 
-**Alternativa de placa LoRa, não incluída no subtotal:** a placa [ESP32 LoRa 868–915 MHz V2 com SX1276](https://www.dreletronico.com.br/produto/esp32-lora-868-915-mhz-v2/) foi encontrada por R$ 170,00 no Pix. Ela substituiria a placa SEM-102 e acrescentaria R$ 104,52 ao custo de referência. É uma alternativa para avaliação, não um componente definido do projeto atual: o uso de LoRa exige validar a frequência de operação, a infraestrutura/gateway e a integração com a comunicação Wi-Fi/MQTT planejada. A placa padrão ESP32-S3 permanece como base do orçamento.
+**Alternativa de placa LoRa, não incluída no subtotal:** a placa [ESP32 LoRa 868–915 MHz V2 com SX1276](https://www.dreletronico.com.br/produto/esp32-lora-868-915-mhz-v2/) foi encontrada por R$ 170,00 no Pix. Ela substituiria a placa SEM-102 e acrescentaria R$ 104,52 ao custo de referência. É uma alternativa para avaliação, não um componente definido do projeto atual: o uso de LoRa exige validar a frequência de operação, a infraestrutura/gateway e a integração com a comunicação Wi-Fi/MQTT planejada. A ESP32-S3 sem LoRa permanece como placa-base do projeto e do orçamento; a placa LoRa é apenas uma alternativa avaliada.
 
 #### Nível 1 — SEM-200: alimentação e comandos do painel
 
@@ -251,7 +251,7 @@ Subtotal com preços definidos neste subconjunto: **R$ 46,65**. O item SEM-208 p
 
 | Código | Material ou processo | Qtd. | Unid. | Unitário | Total | Fornecedor / fonte | Observações |
 |---|---|---:|---|---:|---:|---|---|
-| SEM-301 | Caixa ABS Patola PB-114 | 1 | un. | R$ 33,00 | R$ 33,00 | [Só Tudo](https://www.sotudo.com.br/produto/caixa-patola-pb-114) | Dimensões de referência: 148 × 97 × 55 mm; caixa menor para a eletrônica e o display. Confirmar espaço interno e fixação da fonte antes de fabricar. |
+| SEM-301 | Caixa ABS Patola PB-114 | 1 | un. | R$ 33,00 | R$ 33,00 | [Só Tudo](https://www.sotudo.com.br/produto/caixa-patola-pb-114) | Referência de gabinete para a implementação em escala real (148 × 97 × 55 mm), não uma especificação obrigatória de material ou modelo. No protótipo, o invólucro será produzido por impressão 3D, com material a definir. |
 | SEM-302 | Espaçadores sextavados de nylon M3 × 10 mm, kit com 10 | 1 | kit | R$ 6,91 | R$ 6,91 | [Usinainfo](https://www.usinainfo.com.br/espacador-plastico-m3/espacador-plastico-sextavado-em-nylon-m3-x-10mm-pcb-femea-x-femea-kit-com-10-unidades-5375.html) | Estimativa baseada em quatro pontos de fixação da placa. |
 | SEM-303 | Parafusos Phillips de nylon M3 × 6 mm, kit com 10 | 1 | kit | R$ 4,90 | R$ 4,90 | [MakerHero](https://www.makerhero.com/produto/kit-de-parafusos-phillips-m3-de-nylon-6mm/) | Estimativa de oito parafusos para fixar os quatro espaçadores. |
 
