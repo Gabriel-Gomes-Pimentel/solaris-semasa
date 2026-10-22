@@ -49,9 +49,9 @@
 
 **Objetivos específicos**
 
-- Reduzir a exposição da população ao calor extremo nos espaços públicos, com prioridade para os grupos mais vulneráveis, como idosos, crianças e trabalhadores externos (SEMASA, 2026a; SEMASA, 2026c);
-- Ampliar e qualificar a rede de refúgios climáticos do município, com sombra, hidratação e infraestrutura verde (SEMASA, 2026a; SEMASA, 2026c);
-- Ampliar o acesso da população à informação sobre a localização, as condições ambientais e o conforto térmico dos refúgios climáticos (SEMASA, 2026a; SEMASA, 2026c);
+- Reduzir a exposição da população ao calor extremo nos espaços públicos, com prioridade para os grupos mais vulneráveis, como idosos, crianças e trabalhadores externos (SEMASA, 2026a, 2026c);
+- Ampliar e qualificar a rede de refúgios climáticos do município, com sombra, hidratação e infraestrutura verde (SEMASA, 2026a, 2026c);
+- Ampliar o acesso da população à informação sobre a localização, as condições ambientais e o conforto térmico dos refúgios climáticos (SEMASA, 2026a, 2026c);
 - Acompanhar as condições de cada refúgio climático, para apoiar a gestão e a manutenção desses espaços (SEMASA, 2026a);
 - Avaliar os refúgios climáticos ao longo do tempo e reunir subsídios para expandir e aperfeiçoar a estratégia municipal de enfrentamento ao calor extremo (SEMASA, 2026a).
 
