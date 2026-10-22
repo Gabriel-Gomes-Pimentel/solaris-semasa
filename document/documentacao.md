@@ -222,11 +222,13 @@ O subtotal considera somente os itens de nível 2 com preço definido. Frete e m
 | SEM-108 | Borne KRE de 3 vias, passo 5 mm | 1 | un. | R$ 1,20 | R$ 1,20 | [Eletrogate](https://www.eletrogate.com/conector-borne-kre-3-vias) | Premissa para conexão da chave seletora de alimentação. |
 | SEM-109 | Conversor step-down LM2596 | 1 | un. | R$ 13,89 | R$ 13,89 | [Dr. Eletrônico](https://www.dreletronico.com.br/produto/modulo-regulador-de-tensao-step-down-lm2596/) | Saída ajustável; regular em 5 V antes de conectar à placa. |
 | SEM-110 | Buzzer ativo 5 V, 2 terminais | 1 | un. | R$ 2,90 | R$ 2,90 | [Eletrogate](https://www.eletrogate.com/buzzer-ativo-5v) | Tipo ativo adotado para orçamento; o esquema também usa símbolo de alto-falante. |
-| SEM-111 | LED difuso de 5 mm | 3 | un. | R$ 0,15 | R$ 0,45 | [Eletrogate](https://www.eletrogate.com/led) | Cores ainda não definidas na BOM; vermelho, verde e amarelo foram considerados pelo mesmo preço. |
-| SEM-112 | Sensor DHT22 / AM2302 | 1 | un. | R$ 34,50 | R$ 34,50 | [Vida de Silício](https://vidadesilicio.com.br/produto/dht22/) | Sensor de temperatura e umidade usado como referência para o protótipo Wokwi. |
-| SEM-113 | Display TFT SPI de 2,8″ | 1 | un. | R$ 99,00 | R$ 99,00 | [Curto Circuito](https://curtocircuito.com.br/display-tft-2-8-spi-touch-screen-st7735.html) | Referência de preço indicada como esgotada; controlador do display do esquema ainda não foi definido. |
+| SEM-111 | LED difuso de 5 mm: vermelho, amarelo e verde | 3 | un. | R$ 0,15 | R$ 0,45 | [Eletrogate](https://www.eletrogate.com/led) | Um LED de cada cor, conforme definido pelo grupo. |
+| SEM-112 | Sensor DHT22 / AM2302 | 1 | un. | R$ 18,99 | R$ 18,99 | [Casa da Robótica](https://www.casadarobotica.com/sensores-e-modulos/sensores/umidade/sensor-de-umidade-e-temperatura-dht22-am2302) | Referência mais barata localizada para o DHT22 usado no Wokwi; sensor físico do grupo e itens opcionais são tratados separadamente abaixo. |
+| SEM-113 | Display TFT SPI de 2,8″ | 1 | un. | R$ 99,00 | R$ 99,00 | [Curto Circuito](https://curtocircuito.com.br/display-tft-2-8-spi-touch-screen-st7735.html) | Referência anunciada em estoque na consulta; confirmar controlador e compatibilidade com o display efetivo antes da compra. |
 
-Subtotal com preços definidos neste subconjunto: **R$ 226,20**. O item SEM-101 permanece aguardando cotação.
+Subtotal com preços definidos neste subconjunto: **R$ 208,27**. O item SEM-101 permanece aguardando cotação.
+
+**Alternativa de placa LoRa, não incluída no subtotal:** a placa [ESP32 LoRa 868–915 MHz V2 com SX1276](https://www.dreletronico.com.br/produto/esp32-lora-868-915-mhz-v2/) foi encontrada por R$ 170,00 no Pix. Ela substituiria a placa SEM-102 e acrescentaria R$ 104,52 ao custo de referência. É uma alternativa para avaliação, não um componente definido do projeto atual: o uso de LoRa exige validar a frequência de operação, a infraestrutura/gateway e a integração com a comunicação Wi-Fi/MQTT planejada. A placa padrão ESP32-S3 permanece como base do orçamento.
 #### Nível 1 — SEM-200: alimentação e comandos do painel
 
 | Código | Material ou processo | Qtd. | Unid. | Unitário | Total | Fornecedor / fonte | Observações |
