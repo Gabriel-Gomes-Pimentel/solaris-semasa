@@ -244,6 +244,27 @@ Subtotal com preços definidos neste subconjunto: **R$ 93,22**. O item SEM-208 p
 
 **Divergência de especificação da fonte:** a planilha usa uma fonte chaveada bivolt de 5 V / 5 A para estimar o custo. Já o esquema elétrico identifica uma fonte S-360-60 de 12 V, seguida de um conversor LM2596 para reduzir a tensão a 5 V. O modelo e a arquitetura de alimentação devem ser confirmados antes da compra e da fabricação da placa.
 
+
+#### Nível 1 — SEM-300: gabinete e fixação
+
+| Código | Material ou processo | Qtd. | Unid. | Unitário | Total | Fornecedor / fonte | Observações |
+|---|---|---:|---|---:|---:|---|---|
+| SEM-301 | Caixa ABS Patola PB-150 com tampa | 1 | un. | R$ 100,00 | R$ 100,00 | [Mult Comercial](https://www.multcomercial.com.br/caixa-plastica-pb-150-patola.html) | Dimensões de referência: 210 × 150 × 100 mm; o arranjo interno ainda precisa ser verificado. |
+| SEM-302 | Espaçadores sextavados de nylon M3 × 10 mm, kit com 10 | 1 | kit | R$ 6,91 | R$ 6,91 | [Usinainfo](https://www.usinainfo.com.br/espacador-plastico-m3/espacador-plastico-sextavado-em-nylon-m3-x-10mm-pcb-femea-x-femea-kit-com-10-unidades-5375.html) | Estimativa baseada em quatro pontos de fixação da placa. |
+| SEM-303 | Parafusos Phillips de nylon M3 × 6 mm, kit com 10 | 1 | kit | R$ 4,90 | R$ 4,90 | [MakerHero](https://www.makerhero.com/produto/kit-de-parafusos-phillips-m3-de-nylon-6mm/) | Estimativa de oito parafusos para fixar os quatro espaçadores. |
+| SEM-304 | Recortes e furos no gabinete | 1 | serviço | A cotar | A cotar | A definir | A posição e as dimensões das aberturas dependem do layout final do display, LEDs, chaves, entrada de rede e ventilação do DHT22. |
+
+Subtotal com preços definidos neste subconjunto: **R$ 111,81**. O item SEM-304 permanece aguardando cotação.
+
+**Itens do escopo ainda não incluídos na planilha de custos:** a revisão fornecida da BOM contempla o DHT22, usado no Wokwi, mas o grupo dispõe do BME280 para a implementação física. O projeto também inclui o receptor GPS/GNSS GY-NEO6MV2 e o sensor de vazão YF-S201. Eles devem ser incorporados à próxima revisão da lista de materiais; a planilha não informa preços nem fornecedores para esses componentes. As quantidades abaixo são premissas iniciais de uma unidade e precisam ser confirmadas.
+
+| Componente do escopo | Qtd. preliminar | Função prevista | Situação na BOM |
+|---|---:|---|---|
+| BME280 | 1 | Medição de temperatura e pressão atmosférica no dispositivo físico | Não precificado nesta revisão; substitui o DHT22 do protótipo simulado na implementação física, conforme validação do grupo. |
+| Receptor GPS/GNSS GY-NEO6MV2 | 1 | Obtenção de localização para associar as informações ao ponto monitorado | Não consta na planilha; incluir preço, fornecedor e interface elétrica na próxima revisão. |
+| Sensor de vazão YF-S201 | 1 | Medição de vazão no ponto de hidratação previsto no escopo | Não consta na planilha; incluir preço, fornecedor e interface elétrica na próxima revisão. |
+
+O subtotal conhecido de **R$ 431,23** corresponde apenas aos itens de nível 2 que têm preço na planilha. Não representa o custo final da solução: permanecem pendentes três cotações (PCB, fiação/terminais e recortes), além dos componentes de escopo listados acima, montagem e frete. A referência do display TFT está indicada como esgotada e seu controlador ainda precisa ser confirmado; portanto, esse valor também deve ser tratado como estimativa, não como compra definida. Antes de fechar a BOM para fabricação, validar também a fonte, o pinout da placa ESP32-S3, o circuito do buzzer, a autonomia da bateria e o espaço/ventilação do gabinete.
 ## 3.2. Domínio de Fundamentos de Experiência de Usuário 
 
 ### 3.2.1. Personas (sprint 1)	
