@@ -41,11 +41,29 @@
 
 ## 1.1 Objetivos
 
-_Descreva os objetivos gerais e específicos do seu parceiro de negócios, sem entrar em méritos técnicos ou especificações de tecnologia. Aqui importa o objetivo em si, não os meios para se chegar até lá._
+&emsp;Os objetivos descritos nesta seção são os do SEMASA na estratégia municipal de enfrentamento ao calor extremo, que o município desenvolve no programa Santo André pelo Clima, com a participação do SEMASA e da Secretaria de Meio Ambiente e Mudanças Climáticas (SEMASA, 2026a). Essa estratégia combina ações que vão do mapeamento dos espaços com potencial para funcionar como refúgios climáticos à arborização urbana, à infraestrutura verde e à participação social (SEMASA, 2026c). O objetivo geral e os objetivos específicos a seguir expressam o que o parceiro pretende alcançar com essa estratégia, e não os meios técnicos para chegar lá.
+
+**Objetivo geral**
+
+&emsp;Promover a adaptação climática de Santo André, reduzindo os impactos do calor extremo e a intensidade das ilhas de calor, ampliando a infraestrutura verde e fortalecendo a resiliência urbana, com foco na melhoria das condições ambientais dos espaços públicos e na proteção da população (SEMASA, 2026c).
+
+**Objetivos específicos**
+
+- Reduzir a exposição da população ao calor extremo nos espaços públicos, com prioridade para os grupos mais vulneráveis, como idosos, crianças e trabalhadores externos (SEMASA, 2026a, 2026c);
+- Ampliar e qualificar a rede de refúgios climáticos do município, com sombra, hidratação e infraestrutura verde (SEMASA, 2026a, 2026c);
+- Ampliar o acesso da população à informação sobre a localização, as condições ambientais e o conforto térmico dos refúgios climáticos (SEMASA, 2026a, 2026c);
+- Acompanhar as condições de cada refúgio climático, para apoiar a gestão e a manutenção desses espaços (SEMASA, 2026a);
+- Avaliar os refúgios climáticos ao longo do tempo e reunir subsídios para expandir e aperfeiçoar a estratégia municipal de enfrentamento ao calor extremo (SEMASA, 2026a).
 
 ## 1.2 Proposta da solução
 
-_Descreva resumidamente sua proposta de solução (em alto nível) e como essa solução pretende resolver o problema, atendendo os objetivos listados na seção anterior._
+&emsp;A proposta do grupo é um dispositivo instalado em Pontos de Sombra e em outros espaços que funcionam como refúgios climáticos, que mede de forma contínua a temperatura e a umidade do ar no próprio local e as traduz em informação de conforto térmico. Essa informação chega a dois públicos. No refúgio, quem está ali vê a condição do ambiente naquele momento por meio de uma sinalização simples no próprio dispositivo, sem precisar de celular ou de cadastro. Em um painel em nuvem, o SEMASA acompanha cada ponto, forma o histórico de cada refúgio e usa esses dados na gestão, na manutenção e na avaliação dos espaços (SEMASA, 2026a).
+
+&emsp;Assim, a proposta responde à lacuna apresentada na Introdução, a de identificar, comunicar e acompanhar as condições de cada local, e aos objetivos específicos da Seção 1.1. A sinalização no refúgio amplia o acesso da população à informação sobre o conforto térmico e ajuda quem está mais exposto, como idosos, crianças e trabalhadores externos, a reduzir a exposição ao calor. O painel permite acompanhar as condições de cada refúgio e apoiar a gestão e a manutenção desses espaços. O histórico de cada ponto mostra se o refúgio de fato oferece conforto térmico, o que ajuda a avaliar e qualificar a rede ao longo do tempo e reúne subsídios para expandir a estratégia municipal de enfrentamento ao calor extremo.
+
+&emsp;O MVP (produto mínimo viável) é um protótipo funcional que mede temperatura e umidade, comunica o conforto térmico e transmite os dados ao painel. A partir dele, a solução pode evoluir para acompanhar a situação de cada ponto, como um dispositivo que deixou de enviar leituras, e para um estudo de viabilidade do monitoramento da água nos pontos de hidratação (SEMASA, 2026a).
+
+&emsp;A proposta também tem limites definidos pelo TAPI: não identifica nem acompanha pessoas e não coleta dados pessoais, não aciona a reposição de água, não oferece localização em ambientes internos e não emite alertas oficiais, que continuam sob responsabilidade da Defesa Civil (SEMASA, 2026a).
 
 ## 1.3 Justificativa
 
@@ -68,6 +86,44 @@ _Link para os templates de negócios: https://drive.google.com/drive/folders/1lT
 &emsp;O modelo de negócio do setor é o do serviço público: o município planeja suas ações pelo Plano Plurianual (PPA 2026-2029), que define diretrizes, objetivos e metas, e as orça pela Lei Orçamentária Anual, que traduz essas metas em orçamento anual (SANTO ANDRÉ, [s.d.]). Os municípios também recorrem a financiamento e a apoio de outras esferas. O Fundo Clima do BNDES, na linha de desenvolvimento urbano resiliente, financia até 100% dos itens financiáveis, inclusive sistemas municipais de gestão, monitoramento e operação urbana, com custo financeiro de 6,5% ao ano mais taxa do BNDES a partir de 1,2% ao ano para entes públicos, operações de R$ 20 milhões a R$ 500 milhões e prazo de até 300 meses para itens como infraestrutura verde e drenagem (BNDES, [s.d.]). O governo federal oferece, pelo AdaptaCidades, capacitação, informações de risco climático, orientação metodológica e orientação para acessar investimento e financiamento (BRASIL, [s.d.]a), e o Mutirão Global Contra o Calor Extremo promete aos municípios participantes apoio técnico e acesso a linhas de financiamento (SANTO ANDRÉ, 2025). Projetos-piloto e parcerias técnicas completam o modelo: o TAPI prevê que a solução seja desenvolvida por equipe técnica e estudantes e que os dados gerados subsidiem a expansão e o aperfeiçoamento da estratégia municipal de enfrentamento ao calor extremo (SEMASA, 2026a).
 
 &emsp;A primeira tendência do setor é a adaptação ao calor virar política pública estruturada. O Plano Clima 2024-2035 organiza a adaptação em uma Estratégia Nacional e 16 planos setoriais e temáticos (BRASIL, [s.d.]b), o AdaptaCidades apoia estados e municípios na elaboração de planos locais (BRASIL, [s.d.]a), e Santo André integra o Mutirão Global Contra o Calor Extremo, que prevê avaliar a vulnerabilidade ao calor urbano e implementar projetos de resfriamento passivo e Soluções Baseadas na Natureza (SANTO ANDRÉ, 2025). A segunda é a ampliação dos refúgios climáticos: Barcelona expandiu a rede em quase cem espaços em um ano e a leva a bairros de menor cobertura e maior vulnerabilidade (AJUNTAMENT DE BARCELONA, 2026), e Belo Horizonte planeja distribuir os refúgios por todas as regionais (BELO HORIZONTE, 2025). A terceira é a gestão do calor por níveis de alerta, que a Organização Mundial da Saúde apoia, junto com planos de ação contra o calor (WORLD HEALTH ORGANIZATION, [s.d.]), e que o Rio adota com cinco níveis (COR RIO, [s.d.]) e Santo André adota com um protocolo de três níveis e as Hidro Estações (DEFESA CIVIL DE SANTO ANDRÉ, 2025). A quarta é o uso de dados locais e da participação da população: a Defesa Civil de Santo André mantém a Rede Cidadã de Monitoramento Climático, em que voluntários registram diariamente chuva e temperatura, e publica os dados em arquivos mensais (DEFESA CIVIL DE SANTO ANDRÉ, [s.d.]). Em conjunto, essas tendências apontam para cidades que monitoram o calor com mais detalhe e informam a população em tempo hábil, e é nesse espaço que o projeto do SEMASA se insere.
+
+&emsp;Para avaliar a pressão competitiva no setor do parceiro, aplicou-se o modelo das cinco forças de Porter ao SEMASA e à sua estratégia de refúgios climáticos. Como o SEMASA é uma autarquia municipal (SEMASA, [s.d.]a) e não vende ao mercado, as forças foram adaptadas: os concorrentes são os governos e as soluções que atendem à mesma necessidade, os clientes são o município, que contrata e decide, e a população, que usa os espaços, e os fornecedores são quem entrega tecnologia, dados e apoio operacional. Cada força recebeu um nível baixo, médio ou alto de pressão, e a Figura 1 resume o resultado.
+
+<div align="center">
+  <sub>Figura 1 – Cinco forças de Porter aplicadas ao SEMASA</sub><br>
+  <img src="../assets/cinco-forcas-semasa.png" width="100%" alt="Diagrama das cinco forças de Porter do SEMASA, com a rivalidade entre concorrentes no centro e, ao redor, fornecedores, novos entrantes, clientes e substitutos, cada um com seu nível e três evidências"><br>
+  <sup>Fonte: Autoria própria, com base nas referências citadas nesta seção.</sup>
+</div>
+
+&emsp;Os parágrafos a seguir detalham o nível, a justificativa e as fontes de cada força.
+
+&emsp;**1. Rivalidade entre concorrentes (baixa).** O SEMASA atende apenas o território de Santo André, com 748.919 habitantes em 175,8 km² (IBGE, 2022a), e não há outro órgão disputando esse público. As referências do setor são outras cidades que atendem os próprios moradores: Barcelona mantém mais de 500 refúgios climáticos (AJUNTAMENT DE BARCELONA, 2026), Belo Horizonte implantou unidades-piloto no hipercentro (BELO HORIZONTE, 2025), o Rio de Janeiro opera cinco níveis de calor (COR RIO, [s.d.]) e São Paulo mantém desde 20 de setembro de 2023 a Operação Altas Temperaturas, acionada a partir de 32 °C, com tendas de sombra abertas das 10h às 16h (SÃO PAULO, [s.d.]). Essas cidades são parâmetros de comparação e não rivais e, nas páginas consultadas, nenhuma descreve medir as condições de cada ponto. A rivalidade que existe é por recursos: Santo André integra o Mutirão Global Contra o Calor Extremo, iniciativa que reúne 185 cidades (SANTO ANDRÉ, 2025), e os municípios recorrem às mesmas fontes de apoio, como o Fundo Clima do BNDES (BNDES, [s.d.]) e o AdaptaCidades (BRASIL, [s.d.]a). Por isso a força é baixa, e não nula.
+
+&emsp;**2. Poder dos fornecedores (média).** Há três grupos de fornecedores. O primeiro é o de hardware e nuvem. A lista de materiais da seção 3.1.7 prevê uma unidade montada com componentes comuns de varejistas nacionais, como a ESP32-S3, o sensor de temperatura e umidade, o display, os LEDs e o buzzer, com subtotal de R$ 431,23 para os itens já cotados em 22 de outubro de 2026 e três itens ainda sem cotação (a placa de circuito, a fiação e os recortes do gabinete), e a referência de preço do display está indicada como esgotada. Plataformas prontas também existem, como a da Libelium, que oferece a municípios até seis sensores por nó, entre eles temperatura e umidade (LIBELIUM, 2015). O TAPI prevê ainda entregáveis como o painel em nuvem (SEMASA, 2026a), cuja hospedagem ainda não consta na lista de materiais. O segundo é o de dados oficiais: a Defesa Civil se apoia em dados do INMET e do CEMADEN, em imagens de satélite e no radar do SAISP (DEFESA CIVIL DE SANTO ANDRÉ, 2025). O terceiro é o de apoio operacional aos refúgios: no protocolo de calor, a Sabesp garante o fornecimento contínuo de água potável e a CPTM facilita a montagem das estações em áreas sob sua administração (DEFESA CIVIL DE SANTO ANDRÉ, 2025), e a Sabesp assumiu os serviços de água e esgoto do município em 2019 (SEMASA, [s.d.]a). Há um contrapeso: o TAPI prevê que a solução seja desenvolvida por equipe técnica e estudantes, com a documentação técnica entre as entregas (SEMASA, 2026a), o que reduz a dependência de uma plataforma proprietária. O nível é médio porque a dependência de componentes, de nuvem e do apoio de terceiros é real, e os itens sem cotação e o display esgotado mostram que a cadeia de suprimento ainda não está fechada.
+
+&emsp;**3. Ameaça de novos entrantes (média).** A porta de entrada é jurídica e técnica. A Lei nº 14.133/2021 prevê o pregão e a concorrência, e o pregão é adotado quando o objeto tem padrões de desempenho e qualidade definidos objetivamente pelo edital (BRASIL, 2021b). O marco legal das startups vai além: permite à administração pública, inclusive à municipal, contratar o teste de soluções inovadoras em licitação de modalidade especial, cujo escopo pode se restringir ao problema e aos resultados esperados, sem descrever a solução técnica (BRASIL, 2021a, arts. 12 e 13). Como já existem plataformas prontas de sensores (LIBELIUM, 2015), a barreira técnica é baixa. O que limita a ameaça são as condições do projeto: o TAPI exclui localização indoor, atuador de reposição de água, monitoramento individual e alerta oficial (SEMASA, 2026a), e o município já tem uma rede própria de 26 estações meteorológicas automáticas e a Rede Cidadã de Monitoramento Climático (DEFESA CIVIL DE SANTO ANDRÉ, 2025, [s.d.]), de modo que um entrante precisaria oferecer algo que essas redes não oferecem.
+
+&emsp;**4. Poder dos clientes (alta).** O cliente é o município, que define o problema, as restrições e os stakeholders do projeto, entre eles a Defesa Civil, a Secretaria de Saúde e as equipes de manutenção urbana (SEMASA, 2026a), e que controla o orçamento: o planejamento vem do PPA 2026-2029 e da Lei Orçamentária Anual (SANTO ANDRÉ, [s.d.]). Na operação, a Secretaria de Meio Ambiente e Mudanças Climáticas lidera as Hidro Estações e a Defesa Civil coordena a comunicação de risco (DEFESA CIVIL DE SANTO ANDRÉ, 2025). Os beneficiários finais são os munícipes, dos quais 13,6% têm 65 anos ou mais e 16,2% têm até 14 anos (IBGE, 2022b), faixas que o TAPI cita entre as mais vulneráveis ao calor (SEMASA, 2026a), e eles não pagam pelo serviço: as Hidro Estações oferecem água potável gratuita (DEFESA CIVIL DE SANTO ANDRÉ, 2025). Sem um usuário pagante para equilibrar a relação, o poder de decisão fica concentrado no contratante público, e o projeto deve responder a ele.
+
+&emsp;**5. Ameaça de substitutos (média).** O município já tem formas de decidir e comunicar sem o dispositivo. A Defesa Civil monitora as condições com 26 estações meteorológicas automáticas, câmeras e outros recursos, e adota um protocolo em que as Hidro Estações são ativadas com temperatura de 31 °C ou mais por, no mínimo, 3 dias consecutivos e os Refúgios de Calor com 35 °C ou mais (DEFESA CIVIL DE SANTO ANDRÉ, 2025). Voluntários da Rede Cidadã registram chuva e temperatura diariamente (DEFESA CIVIL DE SANTO ANDRÉ, [s.d.]). Na esfera federal, o Defesa Civil Alerta envia alertas por SMS, WhatsApp, Telegram, Alertas Públicos do Google e TV por assinatura (BRASIL, 2026), e o INMET emite avisos de onda de calor quando as máximas devem ficar 5 °C acima da média por dois a três dias consecutivos (INMET, 2023). Também há soluções sem sensor, como o sombreamento e as Soluções Baseadas na Natureza previstas no Mutirão (SANTO ANDRÉ, 2025). Essas alternativas descrevem a cidade ou a região, e as fontes consultadas não descrevem a medição das condições de cada refúgio, que é o foco do TAPI (SEMASA, 2026a). O nível é médio porque elas cobrem parte da necessidade, a de decidir quando agir e avisar, mas não a de acompanhar cada ponto.
+
+&emsp;O Quadro 1 reúne o nível, a principal evidência e a implicação de cada força para o projeto.
+
+<div align="center">
+  <sub>Quadro 1 – Síntese das cinco forças e implicações para o projeto</sub>
+
+| Força | Nível | Principal evidência | Implicação para o projeto |
+|---|---|---|---|
+| Rivalidade entre concorrentes | Baixa | Sem disputa por público; cidades-referência não descrevem medição por ponto | Posicionar a medição por refúgio como diferencial |
+| Poder dos fornecedores | Média | Componentes de varejistas nacionais com itens ainda sem cotação, dados oficiais e apoio da Sabesp e da CPTM | Fechar as cotações pendentes e documentar a arquitetura (seção 3.1.7) |
+| Ameaça de novos entrantes | Média | Lei nº 14.133/2021 e LC nº 182/2021 abrem a contratação; barreira técnica baixa | Delimitar o escopo e cumprir as restrições do TAPI |
+| Poder dos clientes | Alta | Município define requisitos, orçamento e uso dos dados | Priorizar as necessidades do SEMASA e dos stakeholders |
+| Ameaça de substitutos | Média | 26 estações, protocolo de 31 °C e 35 °C, Rede Cidadã e avisos federais | Complementar, e não substituir, as fontes oficiais |
+
+  <sup>Fonte: Autoria própria, com base nas referências citadas nesta seção.</sup>
+</div>
+
+&emsp;Em conjunto, a análise mostra um ambiente de baixa rivalidade e de cliente com muito poder de decisão. Para a solução, isso significa que o ponto mais importante é atender às necessidades e às restrições definidas pelo SEMASA, e não competir por mercado. O diferencial está em medir e informar as condições de cada refúgio, algo que as redes e os alertas existentes não descrevem, e a solução deve se posicionar como complemento dos dados da Defesa Civil e da Rede Cidadã, sem emitir alerta oficial. Para reduzir a pressão de fornecedores e de novos entrantes, convém manter a documentação técnica e a lista de materiais em dia, de modo que o município possa manter e evoluir a solução sem depender de um único fornecedor.
 
 ### 3.1.2. Análise SWOT (sprint 1)	
 
@@ -238,21 +294,88 @@ _Nesta seção, detalhe a especificação da solução, de acordo com o disposto
 
 ### 3.3.1. Requisitos Funcionais (sprint 1, refinar e atualizar até sprint 5)
 
-*Liste os RF numerados de forma objetiva e verificável. Cada RF deve poder ser convertido em caso de teste.*
+Os requisitos funcionais (RF) descrevem **o que** a solução deve fazer para monitorar o conforto térmico dos refúgios climáticos da SEMASA. Eles foram definidos a partir do Termo de Abertura do Projeto (TAPI), dos itens cobrados no artefato (coleta via sensor, formatação para MQTT, conexão WiFi, chave de identificação de usuário e acesso ao dashboard, definição de devices na plataforma e representação gráfica dos dados) e do protótipo simulado no Wokwi (Seção 3.4.1). Os RF estão numerados em sequência (RF001, RF002…) e agrupados por parte da solução: dispositivo no refúgio, transmissão e devices, dashboard em nuvem e ponto de hidratação. Cada RF declara uma capacidade da solução. As condições e os critérios de decisão, como quando uma leitura é inválida ou está desatualizada, as faixas de conforto térmico e quando o aviso sonoro volta a soar, são regras de negócio e ficam na Seção 3.3.2. Valores ainda não definidos aparecem nos RF como parâmetros configuráveis, e o RF descreve o resultado esperado para o valor configurado.
 
-| ID    | Descrição | Prioridade | Status       |
-|-------|-----------|------------|--------------|
-| RF001 | ...       | Alta       | Implementado |
-| RF002 | ...       | Média      | Planejado    |
+O status **Implementado (Wokwi)** indica que o comportamento já funciona no protótipo simulado; **Planejado** indica que será desenvolvido nas próximas sprints.
+
+**Dispositivo no refúgio climático**
+
+| ID    | Descrição | Prioridade | Status |
+|-------|-----------|------------|--------|
+| RF001 | **Medir temperatura:** O dispositivo deve ler a temperatura do ar no refúgio climático a cada ciclo de leitura, usando o sensor de temperatura e umidade (DHT22 no protótipo). | Alta | Implementado (Wokwi) |
+| RF002 | **Medir umidade relativa:** O dispositivo deve ler a umidade relativa do ar no mesmo ciclo de leitura da temperatura. | Alta | Implementado (Wokwi) |
+| RF003 | **Detectar falha de leitura do sensor:** O dispositivo deve identificar quando o sensor não retornar uma leitura válida e indicar a falha no display (com `--` no lugar dos valores) e por LED. O tratamento da leitura inválida segue a Seção 3.3.2. | Alta | Implementado (Wokwi) |
+| RF004 | **Classificar o conforto térmico:** O dispositivo deve classificar a condição do refúgio em um nível de conforto térmico a partir da temperatura e da umidade medidas. Os níveis (confortável, atenção e grave), as faixas de cada um e as leituras que podem ser classificadas são definidos na Seção 3.3.2. | Alta | Implementado (Wokwi) |
+| RF005 | **Exibir as leituras e o nível no local:** O dispositivo deve mostrar continuamente no display a temperatura, a umidade e o nível de conforto atual, e acender o LED correspondente ao nível (verde, amarelo ou vermelho), sem exigir interação do munícipe. | Alta | Implementado (Wokwi) |
+| RF006 | **Exibir orientações sobre o calor:** Nos níveis de atenção e grave, o display deve apresentar orientações curtas de proteção, como procurar sombra e se hidratar. | Média | Planejado |
+| RF007 | **Emitir e silenciar o aviso sonoro:** O dispositivo deve acionar o buzzer no nível grave e ter um botão que o silencia. As condições para o aviso voltar a soar depois de silenciado estão na Seção 3.3.2. | Média | Implementado (Wokwi) |
+| RF008 | **Conectar à rede WiFi:** O dispositivo deve conectar-se a uma rede WiFi configurada, indicar o estado da conexão e tentar reconectar automaticamente em caso de queda, sem interromper as leituras e a exibição local. | Alta | Planejado |
+
+**Transmissão dos dados e devices na plataforma**
+
+| ID    | Descrição | Prioridade | Status |
+|-------|-----------|------------|--------|
+| RF009 | **Formatar as leituras para MQTT:** O dispositivo deve montar cada leitura em uma mensagem para o protocolo MQTT, com tópico próprio do device e payload contendo o identificador do device, a data e hora da coleta, a temperatura, a umidade e o estado operacional. A mensagem não deve conter dados pessoais. | Alta | Planejado |
+| RF010 | **Publicar as leituras no broker:** O dispositivo deve publicar as mensagens no broker MQTT configurado a cada intervalo de envio configurado. Com o intervalo configurado em N segundos, o broker deve receber uma mensagem do device a cada N segundos. | Alta | Planejado |
+| RF011 | **Cadastrar devices na plataforma:** A plataforma deve permitir cadastrar cada dispositivo físico como um *device*, vinculado a um único refúgio climático, com nome, localização descritiva e status (ativo, inativo ou em manutenção). | Alta | Planejado |
+| RF012 | **Identificar o device por chave:** A plataforma deve gerar um identificador e uma chave (token) para cada device cadastrado. O dispositivo envia os dois em cada mensagem, e a plataforma usa esses dados para associar a leitura ao refúgio do device e recusar mensagens com identificador ou chave inválidos. | Alta | Planejado |
+| RF013 | **Informar o estado operacional do device:** O dispositivo deve enviar, junto com as leituras, o seu estado operacional (em operação ou com falha de sensor). | Média | Planejado |
+
+**Dashboard em nuvem**
+
+| ID    | Descrição | Prioridade | Status |
+|-------|-----------|------------|--------|
+| RF014 | **Controlar o acesso por chave de usuário:** O dashboard deve exigir uma chave de identificação de usuário (login e senha) para acesso e liberar as informações apenas a usuários cadastrados da gestão da SEMASA. | Alta | Planejado |
+| RF015 | **Exibir a última leitura por refúgio:** O dashboard deve mostrar, para cada refúgio, a última leitura de temperatura e umidade com data e hora, e indicar quando ela estiver desatualizada, conforme o critério da Seção 3.3.2. | Alta | Planejado |
+| RF016 | **Exibir o histórico em gráficos:** O dashboard deve apresentar gráficos de série temporal de temperatura e umidade por refúgio, com filtro de período. | Alta | Planejado |
+| RF017 | **Armazenar o histórico de leituras:** A plataforma deve armazenar cada leitura recebida, associada ao device e à data e hora da coleta, e mantê-la disponível para consulta durante o período de retenção configurado. Uma leitura dentro desse período deve aparecer no histórico do refúgio no dashboard. | Alta | Planejado |
+| RF018 | **Indicar o status de cada device:** O dashboard deve exibir o status de cada device: online, sem comunicação ou com falha de sensor. O critério de cada status segue a Seção 3.3.2. | Média | Planejado |
+| RF019 | **Sinalizar a necessidade de manutenção:** O dashboard deve destacar os devices com falha de sensor ou sem comunicação, para que a equipe de manutenção saiba quais pontos verificar. | Média | Planejado |
+
+**Ponto de hidratação (funcionalidade complementar)**
+
+| ID    | Descrição | Prioridade | Status |
+|-------|-----------|------------|--------|
+| RF020 | **Indicar disponibilidade de água:** O dispositivo deve indicar se há água no ponto de hidratação e sinalizar a necessidade de reabastecimento, sem acionar reposição automática. | Baixa | Planejado |
+| RF021 | **Detectar consumo de água:** O dispositivo deve detectar o início e o fim de cada retirada de água no ponto de hidratação a partir do sensor de consumo instalado no ponto (ex.: sensor de fluxo). | Baixa | Planejado |
+| RF022 | **Indicar localmente o consumo de água:** Enquanto houver consumo detectado, o dispositivo deve sinalizá-lo na interface local (ex.: LED específico aceso). | Baixa | Planejado |
+| RF023 | **Registrar e enviar o consumo:** O dispositivo deve registrar cada evento de consumo (início, fim e, se o sensor permitir, volume estimado) e enviá-lo à plataforma junto às demais leituras. | Baixa | Planejado |
+| RF024 | **Exibir o consumo de água no dashboard:** O dashboard deve mostrar, por refúgio, se a água está em uso no momento e o histórico de consumo por período (ex.: eventos por hora ou volume por dia). | Baixa | Planejado |
+| RF025 | **Sinalizar consumo anormal:** O sistema deve sinalizar para manutenção o ponto de hidratação quando o consumo contínuo passar do tempo máximo configurado (possível vazamento) ou quando não houver consumo durante o período configurado dentro do horário de funcionamento do refúgio (possível defeito). | Baixa | Planejado |
+
+Um *device* é o registro do dispositivo físico dentro da plataforma, vinculado ao refúgio climático onde ele está instalado (RF011). O identificador e a chave do device (RF012) funcionam como usuário e senha do aparelho: toda leitura enviada leva essa chave, assim a plataforma sabe de qual refúgio veio o dado e recusa envios de dispositivos não cadastrados. Já a chave de usuário do dashboard (RF014) identifica as pessoas da gestão da SEMASA; nenhum RF identifica ou acompanha quem usa o refúgio.
+
+Os níveis e avisos do dispositivo (RF004 a RF007) são orientativos e não substituem os alertas oficiais da Defesa Civil. Os requisitos RF020 a RF025 tratam da água no ponto de hidratação: o TAPI os coloca como funcionalidade complementar, sujeita a estudo de viabilidade, e o sistema nunca aciona reposição automática de água. O broker, o intervalo de envio, o período de retenção, os tempos de consumo e o modelo do sensor de água serão definidos nas próximas sprints.
 
 ### 3.3.2. Regras de Negócio (sprint 1, refinar até sprint 5)
 
-*Numere e redija as RN de forma implementável e testável. Toda RN deve ter pelo menos um teste automatizado associado a partir da sprint 3.*
+As regras propostas a seguir traduzem as diretrizes do TAPI para o tratamento das leituras ambientais, a operação do dispositivo, a transmissão e o armazenamento dos dados, a visualização no dashboard e a comunicação local com os usuários do refúgio climático. Para permitir a verificação nesta etapa, as faixas de conforto adotam provisoriamente os mesmos parâmetros demonstrativos do protótipo Wokwi descrito na Seção 3.4.1. Esses valores não constituem critério clínico ou alerta meteorológico oficial e deverão ser validados com o Semasa e com a Secretaria de Saúde antes do uso em ambiente real.
 
 | ID   | Descrição | RF associado |
 |------|-----------|--------------|
-| RN01 | ...       | RF001        |
-| RN02 | ...       | RF001        |
+| RN01 | Para o protótipo com DHT22, uma leitura somente deve ser considerada válida quando o sensor retornar valores numéricos finitos, com temperatura entre −40 °C e 80 °C e umidade relativa entre 0% e 100%. Se qualquer valor estiver ausente, não for numérico ou estiver fora desses limites, o sistema não deve calcular nem apresentar uma classificação de conforto como se fosse atual. Na substituição do sensor, os limites de validação deverão ser ajustados à faixa de medição documentada para o componente adotado. | — |
+| RN02 | Enquanto não houver validação do parceiro, o nível de conforto térmico deve seguir os parâmetros demonstrativos da Seção 3.4.1: **grave** quando a temperatura for maior ou igual a 32 °C ou a umidade for menor que 30%; **atenção** quando, sem condição grave, a temperatura for maior ou igual a 29 °C ou a umidade for menor que 40%; e **confortável** nos demais casos válidos. A condição grave prevalece sobre a condição de atenção. | — |
+| RN03 | Para cada ciclo de medição válido, a interface local deve comunicar, em linguagem simples, a temperatura, a umidade relativa e o respectivo nível de conforto térmico, sem depender da leitura exclusiva dos valores numéricos pelo usuário. | — |
+| RN04 | Nos níveis de atenção e grave, a interface local deve apresentar orientações preventivas relacionadas à busca por sombra, à hidratação e à redução da exposição prolongada ao calor. O conteúdo dessas orientações deverá ser validado com o Semasa e com a Secretaria de Saúde antes do uso em ambiente real. | — |
+| RN05 | No dashboard, a última medição deve ser identificada como desatualizada quando não houver nova mensagem autenticada do dispositivo por um período superior a duas vezes o intervalo de envio configurado. Uma medição desatualizada pode permanecer disponível no histórico, mas não deve ser apresentada como condição atual do refúgio. | — |
+| RN06 | As medições do protótipo podem orientar a comunicação de conforto térmico, mas não podem ser apresentadas como alerta meteorológico ou de emergência oficial. Quando houver integração com um alerta oficial, a interface deve identificar explicitamente a fonte responsável, como a Defesa Civil. | — |
+| RN07 | Cada dispositivo deve possuir um identificador único e estar vinculado a apenas um refúgio climático. | — |
+| RN08 | Cada registro transmitido deve conter o identificador do dispositivo, o momento da coleta, a temperatura, a umidade e o estado operacional. Quando o estado for `em operação`, a temperatura e a umidade devem conter valores válidos; quando for `falha de sensor`, esses dois campos devem ser enviados como nulos, sem reutilizar a última medição válida como se fosse atual. | — |
+| RN09 | Ao obter uma leitura inválida ou indisponível de temperatura ou umidade, o dispositivo deve transmitir o registro com estado `falha de sensor` e com os dois campos de medição nulos, conforme a RN08. Esse registro não pode ser enviado como uma medição ambiental em operação. | — |
+| RN10 | As medições devem ser armazenadas em ordem cronológica e separadas de acordo com o refúgio climático que as originou. | — |
+| RN11 | Para determinar o status do dispositivo, o sistema deve considerar **online** aquele cuja mensagem autenticada mais recente tenha sido recebida há, no máximo, duas vezes o intervalo de envio configurado e indique operação normal; **com falha de sensor** aquele cuja mensagem mais recente, recebida dentro desse período, informe a falha; e **sem comunicação** aquele que permaneça por período superior a duas vezes o intervalo de envio sem enviar mensagem autenticada. | — |
+| RN12 | O cadastro de usuários do dashboard deve ser autorizado pela gestão da SEMASA. O perfil de **consulta** pode visualizar leituras, históricos e estados dos dispositivos; o perfil de **administração** também pode cadastrar usuários e dispositivos, vinculando cada dispositivo a um refúgio existente. Cada acesso deve utilizar uma credencial institucional individual e somente usuários cadastrados podem consultar as informações administrativas. | — |
+| RN13 | A disponibilidade de água somente deve ser apresentada quando houver um mecanismo compatível de medição instalado no ponto de hidratação. | — |
+| RN14 | O sistema não deve acionar automaticamente bombas, reposição de água ou qualquer outro mecanismo de reabastecimento. | — |
+| RN15 | Quando o nível de conforto atingir o nível grave, o dispositivo deve ativar o aviso sonoro. O silenciamento deve valer apenas para a ocorrência grave atual; depois que o sistema sair desse nível, uma nova entrada no nível grave deve acionar novamente o aviso sonoro. | — |
+| RN16 | A plataforma somente deve incorporar ao histórico um registro com estado `em operação` quando ele contiver identificador do dispositivo, momento da coleta e valores válidos de temperatura e umidade. Um registro com estado `falha de sensor` deve conter identificador, momento da coleta e os campos de temperatura e umidade nulos. Registros que não atendam ao conjunto de campos exigido para seu estado devem ser rejeitados. | — |
+| RN17 | Quando a mensagem mais recente indicar falha do sensor, o dashboard deve apresentar a falha como estado atual do dispositivo. A última leitura ambiental válida pode continuar visível com sua data e hora originais, desde que seja marcada explicitamente como desatualizada e não seja apresentada como condição atual do refúgio. | — |
+| RN18 | O dispositivo e suas interfaces não devem coletar, armazenar ou transmitir dados pessoais nem informações destinadas a identificar ou acompanhar individualmente os usuários dos refúgios climáticos. | — |
+| RN19 | O monitoramento ambiental e a comunicação local devem permanecer ativos durante todo o ano enquanto o dispositivo estiver ligado, independentemente da estação, da existência de onda de calor ou da emissão de alerta oficial. | — |
+| RN20 | Durante a indisponibilidade da rede WiFi, o dispositivo deve continuar realizando as leituras, a classificação e a comunicação local. Dados que não tenham sido recebidos pela plataforma não podem ser apresentados no dashboard como atuais; caso sejam enviados após a reconexão, devem conservar o momento original da coleta e a ordem cronológica. | — |
+| RN21 | A interface acessível ao público pode apresentar medições ambientais, níveis de conforto e orientações preventivas, mas não deve expor credenciais, tokens, configurações de rede ou informações técnicas que comprometam a segurança física ou lógica dos equipamentos. | — |
+| RN22 | Um consumo de água deve ser sinalizado para manutenção quando permanecer contínuo por tempo superior ao limite configurado ou quando não houver consumo durante o período configurado dentro do horário de funcionamento do refúgio. A ausência de consumo fora desse horário não deve gerar sinalização. | — |
+| RN23 | O volume consumido somente deve ser calculado e apresentado quando houver sensor compatível e calibrado para essa medição. Sem essa capacidade, o sistema deve registrar apenas o início, o fim e a duração do evento de consumo, sem estimar volume. | — |
 
 ### 3.3.3. Requisitos Não Funcionais — 8 Eixos ISO/IEC 25010 (sprints 2 a 5)
 
@@ -381,9 +504,9 @@ ABC DO ABC. Sabesp assume gestão dos serviços de água e esgoto de Santo Andr�
 
 ABC DO ABC. Santo André atinge 50 pontos de Wi-Fi gratuito. **ABC do ABC**, 22 jan. 2026. Disponível em: https://abcdoabc.com.br/santo-andre-oferece-de-wi-fi-gratuito/. Acesso em: 19 out. 2026.
 
-AJUNTAMENT DE BARCELONA. Over 500 climate shelters to beat the heat this summer. **Info Barcelona**, Barcelona, 16 jun. 2026. Disponível em: https://www.barcelona.cat/infobarcelona/en/tema/climate-emergency/mes-de-500-refugis-climatics-per-combatre-la-calor-aquest-estiu-2026_1646096.html. Acesso em: 21 out. 2026.
-
 AJUNTAMENT DE BARCELONA. **Climate Shelters Network**. Barcelona: Ajuntament de Barcelona, [s.d.]. Disponível em: https://www.barcelona.cat/barcelona-pel-clima/en/specific-actions/climate-shelters-network. Acesso em: 21 out. 2026.
+
+AJUNTAMENT DE BARCELONA. Over 500 climate shelters to beat the heat this summer. **Info Barcelona**, Barcelona, 16 jun. 2026. Disponível em: https://www.barcelona.cat/infobarcelona/en/tema/climate-emergency/mes-de-500-refugis-climatics-per-combatre-la-calor-aquest-estiu-2026_1646096.html. Acesso em: 21 out. 2026.
 
 AUTORIDADE NACIONAL DE PROTEÇÃO DE DADOS (Brasil). **Cookies e proteção de dados pessoais**: guia orientativo. Versão 1.0. Brasília, DF: ANPD, out. 2022. Disponível em: https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-cookies-e-protecao-de-dados-pessoais.pdf. Acesso em: 21 out. 2026.
 
@@ -391,9 +514,15 @@ BELO HORIZONTE (Município). Secretaria Municipal de Meio Ambiente. **Refúgios 
 
 BNDES. **Fundo Clima – Desenvolvimento Urbano Resiliente e Sustentável**. Rio de Janeiro: BNDES, [s.d.]. Disponível em: https://www.bndes.gov.br/wps/portal/site/home/financiamento/produto/fundo-clima/fundo-clima-desenvolvimento-urbano-resiliente-sustentavel. Acesso em: 21 out. 2026.
 
+BRASIL. **Lei Complementar nº 182, de 1º de junho de 2021**: institui o marco legal das startups e do empreendedorismo inovador. Brasília: Presidência da República, 2021a. Disponível em: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp182.htm. Acesso em: 21 out. 2026.
+
 BRASIL. **Lei nº 12.965, de 23 de abril de 2014**. Estabelece princípios, garantias, direitos e deveres para o uso da Internet no Brasil (Marco Civil da Internet). Brasília, DF: Presidência da República, 2014. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm. Acesso em: 20 out. 2026.
 
 BRASIL. **Lei nº 13.709, de 14 de agosto de 2018**. Lei Geral de Proteção de Dados Pessoais (LGPD). Brasília, DF: Presidência da República, 2018. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm. Acesso em: 19 out. 2026.
+
+BRASIL. **Lei nº 14.133, de 1º de abril de 2021**: Lei de Licitações e Contratos Administrativos. Brasília: Presidência da República, 2021b. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm. Acesso em: 21 out. 2026.
+
+BRASIL. Ministério das Comunicações. Como receber alertas da Defesa Civil sobre situações de emergência no celular? **Ministério das Comunicações**, Brasília, 21 jul. 2026. Disponível em: https://www.gov.br/mcom/pt-br/noticias/noticias_alt/2026/julho/como-receber-alertas-da-defesa-civil-sobre-situacoes-de-emergencia-no-celular. Acesso em: 21 out. 2026.
 
 BRASIL. Ministério do Meio Ambiente e Mudança do Clima. **AdaptaCidades**. Brasília: MMA, [s.d.]a. Disponível em: https://www.gov.br/mma/pt-br/composicao/smc/adaptacidades-1. Acesso em: 21 out. 2026.
 
@@ -401,9 +530,9 @@ BRASIL. Ministério do Meio Ambiente e Mudança do Clima. **Plano Clima**. Bras�
 
 COR RIO. **Níveis de Calor**. Rio de Janeiro: Centro de Operações e Resiliência da Prefeitura do Rio de Janeiro, [s.d.]. Disponível em: https://cor.rio/niveis-de-calor/. Acesso em: 21 out. 2026.
 
-DEFESA CIVIL DE SANTO ANDRÉ. **Plano de Contingência para o Período de Chuvas de Verão (POCV) 2025-2026**. Santo André: Defesa Civil de Santo André, set. 2025. Disponível em: https://portais.santoandre.sp.gov.br/defesacivil/wp-content/uploads/sites/6/2025/10/Plano-de-Contigencia-Chuvas-de-Verao-2025_2026-Consulta-Publica.pdf. Acesso em: 21 out. 2026.
-
 DEFESA CIVIL DE SANTO ANDRÉ. **Boletim mensal**: fevereiro de 2026. Santo André: Defesa Civil de Santo André, 2026. Disponível em: https://portais.santoandre.sp.gov.br/defesacivil/wp-content/uploads/sites/6/2026/05/Boletim-Defesa-Civil-Fev2026-1.pdf. Acesso em: 20 out. 2026.
+
+DEFESA CIVIL DE SANTO ANDRÉ. **Plano de Contingência para o Período de Chuvas de Verão (POCV) 2025-2026**. Santo André: Defesa Civil de Santo André, set. 2025. Disponível em: https://portais.santoandre.sp.gov.br/defesacivil/wp-content/uploads/sites/6/2025/10/Plano-de-Contigencia-Chuvas-de-Verao-2025_2026-Consulta-Publica.pdf. Acesso em: 21 out. 2026.
 
 DEFESA CIVIL DE SANTO ANDRÉ. **Rede Cidadã de Monitoramento Climático**: dados mensais. Santo André: Defesa Civil de Santo André, [s.d.]. Disponível em: https://portais.santoandre.sp.gov.br/defesacivil/rede-cidada-de-monitoramento-climatico-2/. Acesso em: 21 out. 2026.
 
@@ -419,9 +548,11 @@ DIÁRIO DO GRANDE ABC. Santo André integra saneamento ambiental com gestão de 
 
 DIÁRIO DO GRANDE ABC. Santo André tem diferença de 7,5 °C de temperatura. **Diário do Grande ABC**, Santo André, 29 ago. 2026c. Disponível em: https://www.dgabc.com.br/Noticia/4343965/santo-andre-tem-diferenca-de-7-5%C2%B0c-de-temperatura. Acesso em: 19 out. 2026.
 
-IBGE. **Censo Demográfico 2022**: Tabela 4714 – População residente, área da unidade territorial e densidade demográfica. Rio de Janeiro: IBGE, 2022a. Disponível em: https://sidra.ibge.gov.br/tabela/4714. Acesso em: 20 out. 2026.
+IBGE. **Censo Demográfico 2022**: Tabela 4714 – População residente, área da unidade territorial e densidade demográfica. Rio de Janeiro: IBGE, 2022a. Disponível em: https://sidra.ibge.gov.br/tabela/4714. Acesso em: 21 out. 2026.
 
-IBGE. **Censo Demográfico 2022**: Tabela 9514 – População residente, por sexo, idade e forma de declaração da idade. Rio de Janeiro: IBGE, 2022b. Disponível em: https://sidra.ibge.gov.br/tabela/9514. Acesso em: 20 out. 2026.
+IBGE. **Censo Demográfico 2022**: Tabela 9514 – População residente, por sexo, idade e forma de declaração da idade. Rio de Janeiro: IBGE, 2022b. Disponível em: https://sidra.ibge.gov.br/tabela/9514. Acesso em: 21 out. 2026.
+
+INMET. Inmet emite alerta para onda de calor nos próximos dias. **Portal INMET**, Brasília, 8 nov. 2023. Disponível em: https://portal.inmet.gov.br/noticias/inmet-emite-alerta-para-onda-de-calor-nos-pr%C3%B3ximos-dias. Acesso em: 21 out. 2026.
 
 ISC/UFBA. Estudo inédito estima que ondas de calor estiveram associadas a 120 mil mortes no Brasil em duas décadas. **Instituto de Saúde Coletiva da UFBA**, Salvador, 19 jun. 2026. Disponível em: https://isc.ufba.br/estudo-inedito-estima-que-ondas-de-calor-estiveram-associadas-a-120-mil-mortes-no-brasil-em-duas-decadas/. Acesso em: 19 out. 2026. Divulga o relatório *Saúde e Ondas de Calor no Brasil* (MCTI; Fiocruz; ISC/UFBA).
 
@@ -429,17 +560,21 @@ JORNAL DA USP. Plataforma de monitoramento das áreas verdes urbanas permite des
 
 LIBELIUM. Libelium releases smart cities sensor platform for precise urban monitoring. **Libelium World**, 5 maio 2015. Disponível em: https://www.libelium.com/libeliumworld/new-smart-cities-platform-air-quality-dust-sound-light-precision-sensors/. Acesso em: 21 out. 2026.
 
-SANTO ANDRÉ (Município). Prefeitura Municipal. **LGPD - Política de Privacidade**. Santo André: Prefeitura Municipal de Santo André, [2026]. Disponível em: https://web.santoandre.sp.gov.br/portal/privacidade. Acesso em: 21 out. 2026.
-
 SANTO ANDRÉ (Município). Prefeitura Municipal. **Consulta Pública PPA 2026-2029 / LOA 2026**. Santo André: Prefeitura Municipal de Santo André, [s.d.]. Disponível em: https://web.santoandre.sp.gov.br/consulta-publica-ppa-2026-2029/tmp/. Acesso em: 21 out. 2026.
+
+SANTO ANDRÉ (Município). Prefeitura Municipal. **LGPD - Política de Privacidade**. Santo André: Prefeitura Municipal de Santo André, [2026]. Disponível em: https://web.santoandre.sp.gov.br/portal/privacidade. Acesso em: 21 out. 2026.
 
 SANTO ANDRÉ (Município). Serviço Municipal de Saneamento Ambiental. Santo André se junta a 185 cidades no Mutirão Global Contra o Calor Extremo. **Portal SEMASA**, Santo André, 21 nov. 2025. Disponível em: https://portais.santoandre.sp.gov.br/semasa/2025/11/21/santo-andre-se-junta-a-185-cidades-no-mutirao-global-contra-o-calor-extremo/. Acesso em: 15 out. 2026.
 
+SÃO PAULO (Município). Secretaria Municipal da Saúde. **Operação Altas Temperaturas**. São Paulo: Prefeitura de São Paulo, [s.d.]. Disponível em: https://prefeitura.sp.gov.br/web/saude/w/vigilancia_em_saude/altas_temperaturas. Acesso em: 21 out. 2026.
+
 SEMASA. **Dispositivo IoT para refúgios climáticos**: Termo de Abertura do Projeto Inteli (TAPI), 1AMD4 – Solução para IoT. Santo André: SEMASA, 2026a.
 
-SEMASA. **Santo André contra o calor extremo**: estratégia de adaptação climática e mitigação de ilhas de calor urbanas. Santo André: Serviço Municipal de Saneamento Ambiental de Santo André; Secretaria de Meio Ambiente e Mudanças Climáticas, 2026b.
-
 SEMASA. **Estrutura e história**. Santo André: SEMASA, [s.d.]a. Disponível em: https://portais.santoandre.sp.gov.br/semasa/institucional-2/. Acesso em: 20 out. 2026.
+
+SEMASA. **Kickoff do projeto**: Santo André contra o calor extremo. Apresentação em PDF. Santo André: SEMASA, 2026c. Apresentação de 16 out. 2026, por Elaine Colin, Alessandra Katrip e Fernando Cruseiro, no kickoff do projeto com o Inteli.
+
+SEMASA. **Santo André contra o calor extremo**: estratégia de adaptação climática e mitigação de ilhas de calor urbanas. Santo André: Serviço Municipal de Saneamento Ambiental de Santo André; Secretaria de Meio Ambiente e Mudanças Climáticas, 2026b.
 
 SEMASA. **Semasa em números**: ano base 2025. Santo André: SEMASA, [s.d.]b. Disponível em: https://portais.santoandre.sp.gov.br/semasa/institucional/semasa-em-numeros/. Acesso em: 20 out. 2026.
 
