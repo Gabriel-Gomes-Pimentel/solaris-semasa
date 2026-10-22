@@ -144,6 +144,12 @@ _BOM (Bill of Material) pode ser definido como uma lista completa de materiais, 
 
 &emsp;O letramento digital avançado permite que o painel ofereça filtros, comparação entre pontos e exportação de dados, o que não caberia na interface local pensada para Dona Cida. Há, porém, um limite que vale para essa persona: os dados do dispositivo não funcionam como alerta meteorológico oficial, que continua com a Defesa Civil (SEMASA, 2026a). O painel serve para acompanhar e avaliar os refúgios, e não para emitir aviso de emergência à população.
 
+<div align="center">
+  <sub>Figura 6 – Persona 3: Willy Moussa, técnico de manutenção urbana</sub><br>
+  <img src="../assets/persona-tecnico.png" width="100%" alt="Ficha da persona Willy Moussa, técnico de manutenção urbana de 34 anos da Secretaria de Obras e Serviços Urbanos"><br>
+  <sup>Fonte: Autoria própria, com base em SEMASA (2026a; 2026b); imagem gerada com ChatGPT e editada no Canva.</sup>
+</div>
+
 ### 3.2.2. Jornada do Usuário e Storyboard (sprint 2)	
 
 _Coloque aqui seu Mapa de Jornada do Usuário (seguindo as instruções na descrição do artefato)_
