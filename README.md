@@ -21,15 +21,14 @@
 - <a href="https://www.linkedin.com/in/william-maia-95785b323/">William Junior dos Santos Maia</a>
 
 ## 👩‍🏫 Professores:
-### Orientador(a) 
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 1</a>
+### Orientador(a)
+- <a href="https://www.linkedin.com/in/marcelo-gon%C3%A7alves-phd/">Marcelo Gonçalves</a>
 ### Instrutores
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 2</a>
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 3</a> 
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 4</a> 
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 5</a>
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 6</a> 
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 7</a>
+- <a href="https://www.linkedin.com/in/bruno-grandchamp-rodilha/">Bruno Grandchamp Rodilha</a>
+- <a href="https://www.linkedin.com/in/profclaudioandre/">Claudio Fernando André</a>
+- <a href="https://www.linkedin.com/in/luciano-galdino-26191b36/">Luciano Galdino</a>
+- <a href="https://www.linkedin.com/in/pedroteberga/">Pedro Teberga</a>
+- <a href="https://www.linkedin.com/in/tiago-demay/">Tiago Demay</a>
 
 ## 📜 Descrição
 
