@@ -196,10 +196,17 @@ _A Política de privacidade para o projeto de acordo com a LGPD deve ser escrita
 
 
 ### 3.1.7. Bill of Material (BOM) (sprint 1)
-_BOM (Bill of Material) pode ser definido como uma lista completa de materiais, que detalha todos os itens necessários para construir, fabricar ou reparar um produto. Deve-se preencher o template fornecido.
+Esta BOM detalha os materiais, subconjuntos e processos previstos para montar uma unidade do Sistema de IoT Semasa. Os níveis 0, 1 e 2 indicam, respectivamente, o projeto completo, seus subconjuntos e os itens de aquisição ou fabricação.
 
+**Resumo de custos (valores em reais, consultados em 22/10/2026):**
 
+| Indicador | Valor |
+|---|---:|
+| Subtotal dos itens com preço definido | R$ 431,23 |
+| Itens aguardando cotação | 3 |
+| Custo final do projeto completo | A cotar |
 
+O subtotal considera somente os itens de nível 2 com preço definido. Frete e mão de obra de montagem não estão incluídos; PCB personalizada, fiação/terminais e recortes do case aguardam cotação. Os valores são referências de compra consultadas na data indicada e podem mudar.
 
 ## 3.2. Domínio de Fundamentos de Experiência de Usuário 
 
