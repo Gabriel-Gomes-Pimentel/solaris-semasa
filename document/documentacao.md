@@ -87,6 +87,44 @@ _Link para os templates de negócios: https://drive.google.com/drive/folders/1lT
 
 &emsp;A primeira tendência do setor é a adaptação ao calor virar política pública estruturada. O Plano Clima 2024-2035 organiza a adaptação em uma Estratégia Nacional e 16 planos setoriais e temáticos (BRASIL, [s.d.]b), o AdaptaCidades apoia estados e municípios na elaboração de planos locais (BRASIL, [s.d.]a), e Santo André integra o Mutirão Global Contra o Calor Extremo, que prevê avaliar a vulnerabilidade ao calor urbano e implementar projetos de resfriamento passivo e Soluções Baseadas na Natureza (SANTO ANDRÉ, 2025). A segunda é a ampliação dos refúgios climáticos: Barcelona expandiu a rede em quase cem espaços em um ano e a leva a bairros de menor cobertura e maior vulnerabilidade (AJUNTAMENT DE BARCELONA, 2026), e Belo Horizonte planeja distribuir os refúgios por todas as regionais (BELO HORIZONTE, 2025). A terceira é a gestão do calor por níveis de alerta, que a Organização Mundial da Saúde apoia, junto com planos de ação contra o calor (WORLD HEALTH ORGANIZATION, [s.d.]), e que o Rio adota com cinco níveis (COR RIO, [s.d.]) e Santo André adota com um protocolo de três níveis e as Hidro Estações (DEFESA CIVIL DE SANTO ANDRÉ, 2025). A quarta é o uso de dados locais e da participação da população: a Defesa Civil de Santo André mantém a Rede Cidadã de Monitoramento Climático, em que voluntários registram diariamente chuva e temperatura, e publica os dados em arquivos mensais (DEFESA CIVIL DE SANTO ANDRÉ, [s.d.]). Em conjunto, essas tendências apontam para cidades que monitoram o calor com mais detalhe e informam a população em tempo hábil, e é nesse espaço que o projeto do SEMASA se insere.
 
+&emsp;Para avaliar a pressão competitiva no setor do parceiro, aplicou-se o modelo das cinco forças de Porter ao SEMASA e à sua estratégia de refúgios climáticos. Como o SEMASA é uma autarquia municipal (SEMASA, [s.d.]a) e não vende ao mercado, as forças foram adaptadas: os concorrentes são os governos e as soluções que atendem à mesma necessidade, os clientes são o município, que contrata e decide, e a população, que usa os espaços, e os fornecedores são quem entrega tecnologia, dados e apoio operacional. Cada força recebeu um nível baixo, médio ou alto de pressão, e a Figura 1 resume o resultado.
+
+<div align="center">
+  <sub>Figura 1 – Cinco forças de Porter aplicadas ao SEMASA</sub><br>
+  <img src="../assets/cinco-forcas-semasa.png" width="100%" alt="Diagrama das cinco forças de Porter do SEMASA, com a rivalidade entre concorrentes no centro e, ao redor, fornecedores, novos entrantes, clientes e substitutos, cada um com seu nível e três evidências"><br>
+  <sup>Fonte: Autoria própria, com base nas referências citadas nesta seção.</sup>
+</div>
+
+&emsp;Os parágrafos a seguir detalham o nível, a justificativa e as fontes de cada força.
+
+&emsp;**1. Rivalidade entre concorrentes (baixa).** O SEMASA atende apenas o território de Santo André, com 748.919 habitantes em 175,8 km² (IBGE, 2022a), e não há outro órgão disputando esse público. As referências do setor são outras cidades que atendem os próprios moradores: Barcelona mantém mais de 500 refúgios climáticos (AJUNTAMENT DE BARCELONA, 2026), Belo Horizonte implantou unidades-piloto no hipercentro (BELO HORIZONTE, 2025), o Rio de Janeiro opera cinco níveis de calor (COR RIO, [s.d.]) e São Paulo mantém desde 20 de setembro de 2023 a Operação Altas Temperaturas, acionada a partir de 32 °C, com tendas de sombra abertas das 10h às 16h (SÃO PAULO, [s.d.]). Essas cidades são parâmetros de comparação e não rivais e, nas páginas consultadas, nenhuma descreve medir as condições de cada ponto. A rivalidade que existe é por recursos: Santo André integra o Mutirão Global Contra o Calor Extremo, iniciativa que reúne 185 cidades (SANTO ANDRÉ, 2025), e os municípios recorrem às mesmas fontes de apoio, como o Fundo Clima do BNDES (BNDES, [s.d.]) e o AdaptaCidades (BRASIL, [s.d.]a). Por isso a força é baixa, e não nula.
+
+&emsp;**2. Poder dos fornecedores (média).** Há três grupos de fornecedores. O primeiro é o de hardware e nuvem. A lista de materiais da seção 3.1.7 prevê uma unidade montada com componentes comuns de varejistas nacionais, como a ESP32-S3, o sensor de temperatura e umidade, o display, os LEDs e o buzzer, com subtotal de R$ 431,23 para os itens já cotados em 22 de outubro de 2026 e três itens ainda sem cotação (a placa de circuito, a fiação e os recortes do gabinete), e a referência de preço do display está indicada como esgotada. Plataformas prontas também existem, como a da Libelium, que oferece a municípios até seis sensores por nó, entre eles temperatura e umidade (LIBELIUM, 2015). O TAPI prevê ainda entregáveis como o painel em nuvem (SEMASA, 2026a), cuja hospedagem ainda não consta na lista de materiais. O segundo é o de dados oficiais: a Defesa Civil se apoia em dados do INMET e do CEMADEN, em imagens de satélite e no radar do SAISP (DEFESA CIVIL DE SANTO ANDRÉ, 2025). O terceiro é o de apoio operacional aos refúgios: no protocolo de calor, a Sabesp garante o fornecimento contínuo de água potável e a CPTM facilita a montagem das estações em áreas sob sua administração (DEFESA CIVIL DE SANTO ANDRÉ, 2025), e a Sabesp assumiu os serviços de água e esgoto do município em 2019 (SEMASA, [s.d.]a). Há um contrapeso: o TAPI prevê que a solução seja desenvolvida por equipe técnica e estudantes, com a documentação técnica entre as entregas (SEMASA, 2026a), o que reduz a dependência de uma plataforma proprietária. O nível é médio porque a dependência de componentes, de nuvem e do apoio de terceiros é real, e os itens sem cotação e o display esgotado mostram que a cadeia de suprimento ainda não está fechada.
+
+&emsp;**3. Ameaça de novos entrantes (média).** A porta de entrada é jurídica e técnica. A Lei nº 14.133/2021 prevê o pregão e a concorrência, e o pregão é adotado quando o objeto tem padrões de desempenho e qualidade definidos objetivamente pelo edital (BRASIL, 2021b). O marco legal das startups vai além: permite à administração pública, inclusive à municipal, contratar o teste de soluções inovadoras em licitação de modalidade especial, cujo escopo pode se restringir ao problema e aos resultados esperados, sem descrever a solução técnica (BRASIL, 2021a, arts. 12 e 13). Como já existem plataformas prontas de sensores (LIBELIUM, 2015), a barreira técnica é baixa. O que limita a ameaça são as condições do projeto: o TAPI exclui localização indoor, atuador de reposição de água, monitoramento individual e alerta oficial (SEMASA, 2026a), e o município já tem uma rede própria de 26 estações meteorológicas automáticas e a Rede Cidadã de Monitoramento Climático (DEFESA CIVIL DE SANTO ANDRÉ, 2025, [s.d.]), de modo que um entrante precisaria oferecer algo que essas redes não oferecem.
+
+&emsp;**4. Poder dos clientes (alta).** O cliente é o município, que define o problema, as restrições e os stakeholders do projeto, entre eles a Defesa Civil, a Secretaria de Saúde e as equipes de manutenção urbana (SEMASA, 2026a), e que controla o orçamento: o planejamento vem do PPA 2026-2029 e da Lei Orçamentária Anual (SANTO ANDRÉ, [s.d.]). Na operação, a Secretaria de Meio Ambiente e Mudanças Climáticas lidera as Hidro Estações e a Defesa Civil coordena a comunicação de risco (DEFESA CIVIL DE SANTO ANDRÉ, 2025). Os beneficiários finais são os munícipes, dos quais 13,6% têm 65 anos ou mais e 16,2% têm até 14 anos (IBGE, 2022b), faixas que o TAPI cita entre as mais vulneráveis ao calor (SEMASA, 2026a), e eles não pagam pelo serviço: as Hidro Estações oferecem água potável gratuita (DEFESA CIVIL DE SANTO ANDRÉ, 2025). Sem um usuário pagante para equilibrar a relação, o poder de decisão fica concentrado no contratante público, e o projeto deve responder a ele.
+
+&emsp;**5. Ameaça de substitutos (média).** O município já tem formas de decidir e comunicar sem o dispositivo. A Defesa Civil monitora as condições com 26 estações meteorológicas automáticas, câmeras e outros recursos, e adota um protocolo em que as Hidro Estações são ativadas com temperatura de 31 °C ou mais por, no mínimo, 3 dias consecutivos e os Refúgios de Calor com 35 °C ou mais (DEFESA CIVIL DE SANTO ANDRÉ, 2025). Voluntários da Rede Cidadã registram chuva e temperatura diariamente (DEFESA CIVIL DE SANTO ANDRÉ, [s.d.]). Na esfera federal, o Defesa Civil Alerta envia alertas por SMS, WhatsApp, Telegram, Alertas Públicos do Google e TV por assinatura (BRASIL, 2026), e o INMET emite avisos de onda de calor quando as máximas devem ficar 5 °C acima da média por dois a três dias consecutivos (INMET, 2023). Também há soluções sem sensor, como o sombreamento e as Soluções Baseadas na Natureza previstas no Mutirão (SANTO ANDRÉ, 2025). Essas alternativas descrevem a cidade ou a região, e as fontes consultadas não descrevem a medição das condições de cada refúgio, que é o foco do TAPI (SEMASA, 2026a). O nível é médio porque elas cobrem parte da necessidade, a de decidir quando agir e avisar, mas não a de acompanhar cada ponto.
+
+&emsp;O Quadro 1 reúne o nível, a principal evidência e a implicação de cada força para o projeto.
+
+<div align="center">
+  <sub>Quadro 1 – Síntese das cinco forças e implicações para o projeto</sub>
+
+| Força | Nível | Principal evidência | Implicação para o projeto |
+|---|---|---|---|
+| Rivalidade entre concorrentes | Baixa | Sem disputa por público; cidades-referência não descrevem medição por ponto | Posicionar a medição por refúgio como diferencial |
+| Poder dos fornecedores | Média | Componentes de varejistas nacionais com itens ainda sem cotação, dados oficiais e apoio da Sabesp e da CPTM | Fechar as cotações pendentes e documentar a arquitetura (seção 3.1.7) |
+| Ameaça de novos entrantes | Média | Lei nº 14.133/2021 e LC nº 182/2021 abrem a contratação; barreira técnica baixa | Delimitar o escopo e cumprir as restrições do TAPI |
+| Poder dos clientes | Alta | Município define requisitos, orçamento e uso dos dados | Priorizar as necessidades do SEMASA e dos stakeholders |
+| Ameaça de substitutos | Média | 26 estações, protocolo de 31 °C e 35 °C, Rede Cidadã e avisos federais | Complementar, e não substituir, as fontes oficiais |
+
+  <sup>Fonte: Autoria própria, com base nas referências citadas nesta seção.</sup>
+</div>
+
+&emsp;Em conjunto, a análise mostra um ambiente de baixa rivalidade e de cliente com muito poder de decisão. Para a solução, isso significa que o ponto mais importante é atender às necessidades e às restrições definidas pelo SEMASA, e não competir por mercado. O diferencial está em medir e informar as condições de cada refúgio, algo que as redes e os alertas existentes não descrevem, e a solução deve se posicionar como complemento dos dados da Defesa Civil e da Rede Cidadã, sem emitir alerta oficial. Para reduzir a pressão de fornecedores e de novos entrantes, convém manter a documentação técnica e a lista de materiais em dia, de modo que o município possa manter e evoluir a solução sem depender de um único fornecedor.
+
 ### 3.1.2. Análise SWOT (sprint 1)	
 
 &emsp;A análise SWOT organiza o que favorece e o que limita o SEMASA no enfrentamento do calor extremo. Para o parceiro, ela mostra em que a solução pode se apoiar e qual lacuna precisa preencher. A **Figura 2** resume a análise: forças e fraquezas são internas à autarquia; oportunidades e ameaças, externas.
@@ -441,17 +479,23 @@ ABC DO ABC. Sabesp assume gestão dos serviços de água e esgoto de Santo Andr�
 
 ABC DO ABC. Santo André atinge 50 pontos de Wi-Fi gratuito. **ABC do ABC**, 22 jan. 2026. Disponível em: https://abcdoabc.com.br/santo-andre-oferece-de-wi-fi-gratuito/. Acesso em: 19 out. 2026.
 
-AJUNTAMENT DE BARCELONA. Over 500 climate shelters to beat the heat this summer. **Info Barcelona**, Barcelona, 16 jun. 2026. Disponível em: https://www.barcelona.cat/infobarcelona/en/tema/climate-emergency/mes-de-500-refugis-climatics-per-combatre-la-calor-aquest-estiu-2026_1646096.html. Acesso em: 21 out. 2026.
-
 AJUNTAMENT DE BARCELONA. **Climate Shelters Network**. Barcelona: Ajuntament de Barcelona, [s.d.]. Disponível em: https://www.barcelona.cat/barcelona-pel-clima/en/specific-actions/climate-shelters-network. Acesso em: 21 out. 2026.
+
+AJUNTAMENT DE BARCELONA. Over 500 climate shelters to beat the heat this summer. **Info Barcelona**, Barcelona, 16 jun. 2026. Disponível em: https://www.barcelona.cat/infobarcelona/en/tema/climate-emergency/mes-de-500-refugis-climatics-per-combatre-la-calor-aquest-estiu-2026_1646096.html. Acesso em: 21 out. 2026.
 
 BELO HORIZONTE (Município). Secretaria Municipal de Meio Ambiente. **Refúgios climáticos**. Belo Horizonte: PBH, 2025. Disponível em: https://prefeitura.pbh.gov.br/meio-ambiente/refugios-climaticos. Acesso em: 19 out. 2026.
 
 BNDES. **Fundo Clima – Desenvolvimento Urbano Resiliente e Sustentável**. Rio de Janeiro: BNDES, [s.d.]. Disponível em: https://www.bndes.gov.br/wps/portal/site/home/financiamento/produto/fundo-clima/fundo-clima-desenvolvimento-urbano-resiliente-sustentavel. Acesso em: 21 out. 2026.
 
+BRASIL. **Lei Complementar nº 182, de 1º de junho de 2021**: institui o marco legal das startups e do empreendedorismo inovador. Brasília: Presidência da República, 2021a. Disponível em: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp182.htm. Acesso em: 21 out. 2026.
+
 BRASIL. **Lei nº 12.965, de 23 de abril de 2014**. Estabelece princípios, garantias, direitos e deveres para o uso da Internet no Brasil (Marco Civil da Internet). Brasília, DF: Presidência da República, 2014. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm. Acesso em: 20 out. 2026.
 
 BRASIL. **Lei nº 13.709, de 14 de agosto de 2018**. Lei Geral de Proteção de Dados Pessoais (LGPD). Brasília, DF: Presidência da República, 2018. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm. Acesso em: 19 out. 2026.
+
+BRASIL. **Lei nº 14.133, de 1º de abril de 2021**: Lei de Licitações e Contratos Administrativos. Brasília: Presidência da República, 2021b. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm. Acesso em: 21 out. 2026.
+
+BRASIL. Ministério das Comunicações. Como receber alertas da Defesa Civil sobre situações de emergência no celular? **Ministério das Comunicações**, Brasília, 21 jul. 2026. Disponível em: https://www.gov.br/mcom/pt-br/noticias/noticias_alt/2026/julho/como-receber-alertas-da-defesa-civil-sobre-situacoes-de-emergencia-no-celular. Acesso em: 21 out. 2026.
 
 BRASIL. Ministério do Meio Ambiente e Mudança do Clima. **AdaptaCidades**. Brasília: MMA, [s.d.]a. Disponível em: https://www.gov.br/mma/pt-br/composicao/smc/adaptacidades-1. Acesso em: 21 out. 2026.
 
@@ -459,9 +503,9 @@ BRASIL. Ministério do Meio Ambiente e Mudança do Clima. **Plano Clima**. Bras�
 
 COR RIO. **Níveis de Calor**. Rio de Janeiro: Centro de Operações e Resiliência da Prefeitura do Rio de Janeiro, [s.d.]. Disponível em: https://cor.rio/niveis-de-calor/. Acesso em: 21 out. 2026.
 
-DEFESA CIVIL DE SANTO ANDRÉ. **Plano de Contingência para o Período de Chuvas de Verão (POCV) 2025-2026**. Santo André: Defesa Civil de Santo André, set. 2025. Disponível em: https://portais.santoandre.sp.gov.br/defesacivil/wp-content/uploads/sites/6/2025/10/Plano-de-Contigencia-Chuvas-de-Verao-2025_2026-Consulta-Publica.pdf. Acesso em: 21 out. 2026.
-
 DEFESA CIVIL DE SANTO ANDRÉ. **Boletim mensal**: fevereiro de 2026. Santo André: Defesa Civil de Santo André, 2026. Disponível em: https://portais.santoandre.sp.gov.br/defesacivil/wp-content/uploads/sites/6/2026/05/Boletim-Defesa-Civil-Fev2026-1.pdf. Acesso em: 20 out. 2026.
+
+DEFESA CIVIL DE SANTO ANDRÉ. **Plano de Contingência para o Período de Chuvas de Verão (POCV) 2025-2026**. Santo André: Defesa Civil de Santo André, set. 2025. Disponível em: https://portais.santoandre.sp.gov.br/defesacivil/wp-content/uploads/sites/6/2025/10/Plano-de-Contigencia-Chuvas-de-Verao-2025_2026-Consulta-Publica.pdf. Acesso em: 21 out. 2026.
 
 DEFESA CIVIL DE SANTO ANDRÉ. **Rede Cidadã de Monitoramento Climático**: dados mensais. Santo André: Defesa Civil de Santo André, [s.d.]. Disponível em: https://portais.santoandre.sp.gov.br/defesacivil/rede-cidada-de-monitoramento-climatico-2/. Acesso em: 21 out. 2026.
 
@@ -477,9 +521,11 @@ DIÁRIO DO GRANDE ABC. Santo André integra saneamento ambiental com gestão de 
 
 DIÁRIO DO GRANDE ABC. Santo André tem diferença de 7,5 °C de temperatura. **Diário do Grande ABC**, Santo André, 29 ago. 2026c. Disponível em: https://www.dgabc.com.br/Noticia/4343965/santo-andre-tem-diferenca-de-7-5%C2%B0c-de-temperatura. Acesso em: 19 out. 2026.
 
-IBGE. **Censo Demográfico 2022**: Tabela 4714 – População residente, área da unidade territorial e densidade demográfica. Rio de Janeiro: IBGE, 2022a. Disponível em: https://sidra.ibge.gov.br/tabela/4714. Acesso em: 20 out. 2026.
+IBGE. **Censo Demográfico 2022**: Tabela 4714 – População residente, área da unidade territorial e densidade demográfica. Rio de Janeiro: IBGE, 2022a. Disponível em: https://sidra.ibge.gov.br/tabela/4714. Acesso em: 21 out. 2026.
 
-IBGE. **Censo Demográfico 2022**: Tabela 9514 – População residente, por sexo, idade e forma de declaração da idade. Rio de Janeiro: IBGE, 2022b. Disponível em: https://sidra.ibge.gov.br/tabela/9514. Acesso em: 20 out. 2026.
+IBGE. **Censo Demográfico 2022**: Tabela 9514 – População residente, por sexo, idade e forma de declaração da idade. Rio de Janeiro: IBGE, 2022b. Disponível em: https://sidra.ibge.gov.br/tabela/9514. Acesso em: 21 out. 2026.
+
+INMET. Inmet emite alerta para onda de calor nos próximos dias. **Portal INMET**, Brasília, 8 nov. 2023. Disponível em: https://portal.inmet.gov.br/noticias/inmet-emite-alerta-para-onda-de-calor-nos-pr%C3%B3ximos-dias. Acesso em: 21 out. 2026.
 
 ISC/UFBA. Estudo inédito estima que ondas de calor estiveram associadas a 120 mil mortes no Brasil em duas décadas. **Instituto de Saúde Coletiva da UFBA**, Salvador, 19 jun. 2026. Disponível em: https://isc.ufba.br/estudo-inedito-estima-que-ondas-de-calor-estiveram-associadas-a-120-mil-mortes-no-brasil-em-duas-decadas/. Acesso em: 19 out. 2026. Divulga o relatório *Saúde e Ondas de Calor no Brasil* (MCTI; Fiocruz; ISC/UFBA).
 
@@ -490,6 +536,8 @@ LIBELIUM. Libelium releases smart cities sensor platform for precise urban monit
 SANTO ANDRÉ (Município). Prefeitura Municipal. **Consulta Pública PPA 2026-2029 / LOA 2026**. Santo André: Prefeitura Municipal de Santo André, [s.d.]. Disponível em: https://web.santoandre.sp.gov.br/consulta-publica-ppa-2026-2029/tmp/. Acesso em: 21 out. 2026.
 
 SANTO ANDRÉ (Município). Serviço Municipal de Saneamento Ambiental. Santo André se junta a 185 cidades no Mutirão Global Contra o Calor Extremo. **Portal SEMASA**, Santo André, 21 nov. 2025. Disponível em: https://portais.santoandre.sp.gov.br/semasa/2025/11/21/santo-andre-se-junta-a-185-cidades-no-mutirao-global-contra-o-calor-extremo/. Acesso em: 15 out. 2026.
+
+SÃO PAULO (Município). Secretaria Municipal da Saúde. **Operação Altas Temperaturas**. São Paulo: Prefeitura de São Paulo, [s.d.]. Disponível em: https://prefeitura.sp.gov.br/web/saude/w/vigilancia_em_saude/altas_temperaturas. Acesso em: 21 out. 2026.
 
 SEMASA. **Dispositivo IoT para refúgios climáticos**: Termo de Abertura do Projeto Inteli (TAPI), 1AMD4 – Solução para IoT. Santo André: SEMASA, 2026a.
 
