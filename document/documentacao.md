@@ -43,6 +43,10 @@
 
 &emsp;Os objetivos descritos nesta seção são os do SEMASA na estratégia municipal de enfrentamento ao calor extremo, que o município desenvolve no programa Santo André pelo Clima, com a participação do SEMASA e da Secretaria de Meio Ambiente e Mudanças Climáticas (SEMASA, 2026a). Essa estratégia combina ações que vão do mapeamento dos espaços com potencial para funcionar como refúgios climáticos à arborização urbana, à infraestrutura verde e à participação social (SEMASA, 2026c). O objetivo geral e os objetivos específicos a seguir expressam o que o parceiro pretende alcançar com essa estratégia, e não os meios técnicos para chegar lá.
 
+**Objetivo geral**
+
+&emsp;Promover a adaptação climática de Santo André, reduzindo os impactos do calor extremo e a intensidade das ilhas de calor, ampliando a infraestrutura verde e fortalecendo a resiliência urbana, com foco na melhoria das condições ambientais dos espaços públicos e na proteção da população (SEMASA, 2026c).
+
 ## 1.2 Proposta da solução
 
 &emsp;A proposta do grupo é um dispositivo instalado em Pontos de Sombra e em outros espaços que funcionam como refúgios climáticos, que mede de forma contínua a temperatura e a umidade do ar no próprio local e as traduz em informação de conforto térmico. Essa informação chega a dois públicos. No refúgio, quem está ali vê a condição do ambiente naquele momento por meio de uma sinalização simples no próprio dispositivo, sem precisar de celular ou de cadastro. Em um painel em nuvem, o SEMASA acompanha cada ponto, forma o histórico de cada refúgio e usa esses dados na gestão, na manutenção e na avaliação dos espaços (SEMASA, 2026a).
