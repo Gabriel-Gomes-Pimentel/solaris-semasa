@@ -295,13 +295,19 @@ _BOM (Bill of Material) pode ser definido como uma lista completa de materiais, 
 
 <div align="center">
   <sub>Figura 7 – Persona 2: Alice Nunes, gestora ambiental da SEMASA</sub><br>
-  <img src="../assets/persona-gestora.png" width="100%" alt="Ficha da persona Alice Nunes, engenheira ambiental de 41 anos e gestora na SEMASA"><br>
+  <img src="../assets/persona-gestora.png" width="100%" alt="Ficha da persona Alice Nunes, engenheira ambiental de 41 anos e gestora ambiental da SEMASA"><br>
   <sup>Fonte: Autoria própria, com base em SEMASA (2026a; 2026b); imagem gerada com ChatGPT e editada no Canva.</sup>
 </div>
 
 &emsp;Para Alice, o problema central não é ler a medição, e sim não ter medição. Sem temperatura e umidade registradas no próprio ponto, a SEMASA não consegue mostrar se um refúgio reduz a exposição ao calor, e por isso a primeira necessidade dela é uma série histórica por ponto. A segunda é operacional: hoje um ponto com defeito só aparece quando alguém reclama, e o painel precisa indicar sensor sem dados ou com leitura fora do padrão. A terceira liga o projeto ao planejamento do piloto, que prevê começar em um bairro e expandir para os outros quatro (SEMASA, 2026b).
 
 &emsp;O letramento digital avançado permite que o painel ofereça filtros, comparação entre pontos e exportação de dados, o que não caberia na interface local pensada para Dona Cida. Há, porém, um limite que vale para essa persona: os dados do dispositivo não funcionam como alerta meteorológico oficial, que continua com a Defesa Civil (SEMASA, 2026a). O painel serve para acompanhar e avaliar os refúgios, e não para emitir aviso de emergência à população.
+
+<div align="center">
+  <sub>Figura 8 – Persona 3: Willy Moussa, técnico de manutenção urbana</sub><br>
+  <img src="../assets/persona-tecnico.png" width="100%" alt="Ficha da persona Willy Moussa, técnico de manutenção urbana de 34 anos da Secretaria de Obras e Serviços Urbanos"><br>
+  <sup>Fonte: Autoria própria, com base em SEMASA (2026a; 2026b); imagem gerada com ChatGPT e editada no Canva.</sup>
+</div>
 
 ### 3.2.2. Jornada do Usuário e Storyboard (sprint 2)	
 
