@@ -1,4 +1,4 @@
-﻿# Documentação IoTDoc - Módulo 4 - Inteli
+# Documentação IoTDoc - Módulo 4 - Inteli
 
 **_Os trechos em itálico servem apenas como guia para o preenchimento da seção. Por esse motivo, não devem fazer parte da documentação final_**
 
@@ -252,6 +252,14 @@ A tabela da configuração base apresenta as quantidades necessárias para monta
 
 O subtotal conhecido da configuração base é **R&#36;&nbsp;383,52**, já incluindo o módulo LoRa conectado à ESP32-S3. Dois itens aguardam cotação: a PCB personalizada e a fiação/terminais. Portanto, o custo completo da configuração base permanece **a cotar**. Os itens de expansão ainda fora da configuração base estão discriminados separadamente na tabela de opcionais.
 
+Os dois botões presentes no Wokwi são controles de teste da simulação: um permite simular falha do sensor e o outro silencia o buzzer durante um ciclo grave. Eles não foram incluídos na BOM por não integrarem a configuração física considerada nesta lista. O buzzer está contabilizado como referência de orçamento; seu tipo e forma de acionamento ainda serão validados e podem mudar no circuito final.
+
+O display TFT SPI de 2,8″ é o candidato para a implementação física, sujeito à confirmação do controlador, da compatibilidade e da viabilidade de integração. No Wokwi foi usado um LCD I²C 20×4 por ser o modelo disponível no simulador. Ele permite demonstrar a interface durante os testes, mas não define o display da configuração física.
+
+A configuração completa prevê duas formas selecionáveis de alimentação. Pela rede, o cabo C13 conecta-se à entrada C14 e alimenta a fonte de 12 V, seguida de um conversor para 5 V. Pela bateria de 9 V, outro conversor fornece 5 V. A chave seletora escolhe a fonte em uso.
+
+<div align="center"><sub>Tabela 4 – BOM da configuração base do Sistema de IoT Semasa</sub></div>
+
 | Escopo | Nível | Código | Item pai | Descrição do item | Qtd. por unidade do pai | Unid. | Especificações / atributos | Custo unitário | Total por unidade | Fornecedor / fonte |
 |---|---:|---|---|---|---:|---|---|---:|---:|---|
 | Base | 0 | SEM-001 | — | Sistema de IoT Semasa (produto final) | 1 | projeto | Uma unidade montada. Custo completo depende das cotações pendentes. | — | A cotar | — |
@@ -265,10 +273,10 @@ O subtotal conhecido da configuração base é **R&#36;&nbsp;383,52**, já inclu
 | Base | 2 | SEM-107 | SEM-100 | Borne KRE de 2 vias, passo 5 mm | 3 | un. | Premissa para entrada 5 V, bateria de 9 V e interruptor ON/OFF. | R&#36;&nbsp;0,80 | R&#36;&nbsp;2,40 | [Eletrogate](https://www.eletrogate.com/conector-borne-kre-2-vias) (ELETROGATE, [s.d.]d) |
 | Base | 2 | SEM-108 | SEM-100 | Borne KRE de 3 vias, passo 5 mm | 1 | un. | Premissa para conexão da chave seletora de alimentação. | R&#36;&nbsp;1,20 | R&#36;&nbsp;1,20 | [Eletrogate](https://www.eletrogate.com/conector-borne-kre-3-vias) (ELETROGATE, [s.d.]e) |
 | Base | 2 | SEM-109 | SEM-100 | Conversor step-down LM2596 | 2 | un. | Um para a fonte de 12 V e outro para a bateria de 9 V; ambos ajustados para 5 V. | R&#36;&nbsp;13,89 | R&#36;&nbsp;27,78 | [Dr. Eletrônico](https://www.dreletronico.com.br/produto/modulo-regulador-de-tensao-step-down-lm2596/) (DR. ELETRÔNICO, [s.d.]) |
-| Base | 2 | SEM-110 | SEM-100 | Buzzer ativo 5 V, 2 terminais | 1 | un. | Tipo ativo adotado para orçamento; o esquema também usa símbolo de alto-falante. | R&#36;&nbsp;2,90 | R&#36;&nbsp;2,90 | [Eletrogate](https://www.eletrogate.com/buzzer-ativo-5v) (ELETROGATE, [s.d.]c) |
+| Base | 2 | SEM-110 | SEM-100 | Buzzer ativo 5 V, 2 terminais | 1 | un. | Referência para orçamento; tipo e forma de acionamento ainda serão validados e podem mudar no circuito final. | R&#36;&nbsp;2,90 | R&#36;&nbsp;2,90 | [Eletrogate](https://www.eletrogate.com/buzzer-ativo-5v) (ELETROGATE, [s.d.]c) |
 | Base | 2 | SEM-111 | SEM-100 | LED difuso de 5 mm: vermelho, amarelo e verde | 3 | un. | Um LED de cada cor, conforme definido pelo grupo. | R&#36;&nbsp;0,15 | R&#36;&nbsp;0,45 | [Eletrogate](https://www.eletrogate.com/led) (ELETROGATE, [s.d.]f) |
-| Base | 2 | SEM-112 | SEM-100 | Sensor DHT22 / AM2302 | 1 | un. | Sensor disponível no Wokwi e utilizado na simulação por cobrir as funções básicas. O BME280 físico está listado na tabela de opcionais. | R&#36;&nbsp;18,99 | R&#36;&nbsp;18,99 | [Casa da Robótica](https://www.casadarobotica.com/sensores-e-modulos/sensores/umidade/sensor-de-umidade-e-temperatura-dht22-am2302) (CASA DA ROBÓTICA, [s.d.]b) |
-| Base | 2 | SEM-113 | SEM-100 | Display TFT SPI de 2,8″ | 1 | un. | Confirmar controlador e compatibilidade com o display efetivo antes de comprar. | R&#36;&nbsp;99,00 | R&#36;&nbsp;99,00 | [Curto Circuito](https://curtocircuito.com.br/display-tft-2-8-spi-touch-screen-st7735.html) (CURTO CIRCUITO, [s.d.]) |
+| Base | 2 | SEM-112 | SEM-100 | Sensor DHT22 / AM2302 | 1 | un. | Sensor definido para a configuração base e usado no Wokwi. Temperatura e umidade relativa são variáveis necessárias à avaliação do conforto climático. | R&#36;&nbsp;18,99 | R&#36;&nbsp;18,99 | [Casa da Robótica](https://www.casadarobotica.com/sensores-e-modulos/sensores/umidade/sensor-de-umidade-e-temperatura-dht22-am2302) (CASA DA ROBÓTICA, [s.d.]b) |
+| Base | 2 | SEM-113 | SEM-100 | Display TFT SPI de 2,8″ | 1 | un. | Candidato para a implementação física; confirmar controlador, compatibilidade e viabilidade antes da compra. | R&#36;&nbsp;99,00 | R&#36;&nbsp;99,00 | [Curto Circuito](https://curtocircuito.com.br/display-tft-2-8-spi-touch-screen-st7735.html) (CURTO CIRCUITO, [s.d.]) |
 | Base | 2 | SEM-114 | SEM-100 | Módulo transceptor LoRa SX1276 de 915 MHz com antena, interface SPI | 1 | un. | Acessório de comunicação da ESP32-S3 existente; não substitui a placa. Alimentação entre 1,8 e 3,7 V; conferir pinagem, montagem, GPIOs disponíveis e homologação Anatel antes da operação. | R&#36;&nbsp;69,90 | R&#36;&nbsp;69,90 | [Smart Kits](https://www.smartkits.com.br/modulo-transceptor-lora-915mhz-sx1276-com-antena) (SMART KITS, [s.d.]a); [Anatel — base legal](https://www.gov.br/anatel/pt-br/regulado/certificacao-de-produtos/base-legal) |
 | Base | 1 | SEM-200 | SEM-001 | Alimentação e comandos do painel | 1 | conjunto | Subconjunto intermediário; componentes SEM-201 a SEM-208. Subtotal conhecido dos filhos: R&#36;&nbsp;46,65. | — | — | — |
 | Base | 2 | SEM-201 | SEM-200 | Fonte chaveada bivolt, 12 V / 5 A / 60 W | 1 | un. | Alternativa de menor preço compatível com o esquema; confirmar corrente real e dimensões. | R&#36;&nbsp;19,24 | R&#36;&nbsp;19,24 | [Eletro Light](https://www.eletrolight.com.br/fonte-chaveada-slim-12v-5a-60w-capa-preta-07878) (ELETRO LIGHT, [s.d.]) |
@@ -285,14 +293,20 @@ O subtotal conhecido da configuração base é **R&#36;&nbsp;383,52**, já inclu
 | Base | 2 | SEM-303 | SEM-300 | Parafusos Phillips de nylon M3 × 6 mm, kit com 10 | 1 | kit | Estimativa de oito parafusos para os quatro espaçadores. | R&#36;&nbsp;4,90 | R&#36;&nbsp;4,90 | [MakerHero](https://www.makerhero.com/produto/kit-de-parafusos-phillips-m3-de-nylon-6mm/) (MAKERHERO, [s.d.]a) |
 | **Base** | — | — | — | **TOTAL CONHECIDO DA CONFIGURAÇÃO BASE** | — | — | Soma dos itens base com preço definido; PCB e fiação/terminais ainda aguardam cotação. | — | **R&#36;&nbsp;383,52** | — |
 
+<div align="center"><sup>Fonte: Elaborado pelos autores (2026), com base nas fontes de preço indicadas na tabela.</sup></div>
+
 Os componentes que não integram a configuração base e as expansões ainda em avaliação estão na tabela separada a seguir. Seus custos não estão somados ao subtotal base.
+
+<div align="center"><sub>Tabela 5 – Itens opcionais e expansões avaliadas</sub></div>
 
 | Código | Item opcional / expansão | Qtd. | Unid. | Especificações / relação com a base | Custo unitário | Total | Fornecedor / fonte |
 |---|---|---:|---|---|---:|---:|---|
-| OPC-101 | Módulo BME280 I²C 5 V | 1 | un. | Componente físico disponível ao grupo; mede temperatura, umidade e pressão. Não substitui o DHT22 da simulação sem validação da interface e da implementação. | R&#36;&nbsp;37,90 | R&#36;&nbsp;37,90 | [Smart Kits](https://www.smartkits.com.br/sensores/barometrico-pressao) (SMART KITS, [s.d.]b) |
+| OPC-101 | Módulo BME280 I²C 5 V | 1 | un. | Componente físico disponível ao grupo e mantido como expansão em avaliação; mede temperatura, umidade relativa e pressão atmosférica. A integração depende de validação do módulo, da interface e do firmware. | R&#36;&nbsp;37,90 | R&#36;&nbsp;37,90 | [Smart Kits](https://www.smartkits.com.br/sensores/barometrico-pressao) (SMART KITS, [s.d.]b) |
 | OPC-102 | Receptor GPS/GNSS GY-NEO6MV2 | 1 | un. | Possível geolocalização; depende da definição da função e integração futura. | R&#36;&nbsp;49,99 | R&#36;&nbsp;49,99 | [Casa da Robótica](https://www.casadarobotica.com/modulo-gps-ublox-gy-gps6mv2-gyneo6mv2-arduino-drone-pic-esp) (CASA DA ROBÓTICA, [s.d.]a) |
 | OPC-103 | Sensor de vazão YF-S201 | 1 | un. | Expansão para ponto de hidratação; depende de requisitos, instalação hidráulica e validação da interface. Preço no Pix. | R&#36;&nbsp;35,14 | R&#36;&nbsp;35,14 | [BR Eletrônica](https://www.breletronica.com.br/sensor-hall-fluxo-vazao-agua-yf-s201-12-30lm) (BR ELETRÔNICA, [s.d.]) |
 | — | **TOTAL DOS ITENS OPCIONAIS** | — | — | Soma dos três componentes opcionais listados. | — | **R&#36;&nbsp;123,03** | — |
+
+<div align="center"><sup>Fonte: Elaborado pelos autores (2026), com base nas fontes de preço indicadas na tabela.</sup></div>
 
 Os três itens opcionais — BME280, GNSS e YF-S201 — somam **R&#36;&nbsp;123,03**. Se os três forem incorporados, a referência de custo passa a **R&#36;&nbsp;506,55**. Esse cenário não integra o subtotal da configuração base.
 
