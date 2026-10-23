@@ -270,11 +270,71 @@ _A Política de privacidade para o projeto de acordo com a LGPD deve ser escrita
 
 
 ### 3.1.7. Bill of Material (BOM) (sprint 1)
-_BOM (Bill of Material) pode ser definido como uma lista completa de materiais, que detalha todos os itens necessários para construir, fabricar ou reparar um produto. Deve-se preencher o template fornecido.
+Esta BOM descreve a composição de uma unidade do Sistema de IoT Semasa. A estrutura segue as orientações para listas de materiais (MONTEIRO, 2026): produto final, subconjuntos intermediários e componentes, identificados por código, descrição, unidade, quantidade e especificações. Os níveis 0, 1 e 2 representam, respectivamente, o produto final, os subconjuntos e seus componentes.
 
+A tabela da configuração base apresenta as quantidades necessárias para montar **uma unidade** do produto final. Linhas de subconjuntos organizam a hierarquia; os custos consolidados consideram apenas os componentes da configuração base e não somam novamente os níveis-pai. Preços e fontes foram consultados em 22/10/2026; frete e mão de obra de montagem não estão incluídos.
 
+O subtotal conhecido da configuração base é **R&#36;&nbsp;383,52**, já incluindo o módulo LoRa conectado à ESP32-S3. Dois itens aguardam cotação: a PCB personalizada e a fiação/terminais. Portanto, o custo completo da configuração base permanece **a cotar**. Os itens de expansão ainda fora da configuração base estão discriminados separadamente na tabela de opcionais.
 
+Os dois botões presentes no Wokwi são controles de teste da simulação: um permite simular falha do sensor e o outro silencia o buzzer durante um ciclo grave. Eles não foram incluídos na BOM por não integrarem a configuração física considerada nesta lista. O buzzer está contabilizado como referência de orçamento; seu tipo e forma de acionamento ainda serão validados e podem mudar no circuito final.
 
+O display TFT SPI de 2,8″ é o candidato para a implementação física, sujeito à confirmação do controlador, da compatibilidade e da viabilidade de integração. No Wokwi foi usado um LCD I²C 20×4 por ser o modelo disponível no simulador. Ele permite demonstrar a interface durante os testes, mas não define o display da configuração física.
+
+A configuração completa prevê duas formas selecionáveis de alimentação. Pela rede, o cabo C13 conecta-se à entrada C14 e alimenta a fonte de 12 V, seguida de um conversor para 5 V. Pela bateria de 9 V, outro conversor fornece 5 V. A chave seletora escolhe a fonte em uso.
+
+<div align="center"><sub>Tabela 4 – BOM da configuração base do Sistema de IoT Semasa</sub></div>
+
+| Escopo | Nível | Código | Item pai | Descrição do item | Qtd. por unidade do pai | Unid. | Especificações / atributos | Custo unitário | Total por unidade | Fornecedor / fonte |
+|---|---:|---|---|---|---:|---|---|---:|---:|---|
+| Base | 0 | SEM-001 | — | Sistema de IoT Semasa (produto final) | 1 | projeto | Uma unidade montada. Custo completo depende das cotações pendentes. | — | A cotar | — |
+| Base | 1 | SEM-100 | SEM-001 | Placa eletrônica montada e periféricos | 1 | conjunto | Subconjunto intermediário; componentes SEM-101 a SEM-114. Subtotal conhecido dos filhos: R&#36;&nbsp;292,06. | — | — | — |
+| Base | 2 | SEM-101 | SEM-100 | PCB personalizada | 1 | un. | FR-4, 2 camadas, 1,6 mm; placa nua. Dimensões e lote a definir após o layout. | A cotar | A cotar | [Circuibras](https://circuibras.com.br/faq-perguntas-frequentes/) |
+| Base | 2 | SEM-102 | SEM-100 | ESP32-S3 DevKitC-1 N16R8 | 1 | un. | Placa com Wi-Fi e Bluetooth, sem LoRa integrado. Revisar pinout e GPIOs 35–37 no layout final. | R&#36;&nbsp;65,48 | R&#36;&nbsp;65,48 | [Usinainfo](https://www.usinainfo.com.br/esp32/esp32-s3-devkitc-1-n16r8-16mb-flash-com-wifi-e-bluetooth-com-usb-c-9361.html) (USINAINFO, [s.d.]a) |
+| Base | 2 | SEM-103 | SEM-100 | Resistor 220 Ω, ¼ W | 3 | un. | Um resistor para cada LED indicado no esquema. | R&#36;&nbsp;0,09 | R&#36;&nbsp;0,27 | [MakerHero](https://www.makerhero.com/produto/resistor-220%CF%89-1-4w/) (MAKERHERO, [s.d.]b) |
+| Base | 2 | SEM-104 | SEM-100 | Resistor pull-up 10 kΩ, ¼ W | 1 | un. | Previsto para DHT22 avulso; pode ser dispensado se o sensor já tiver pull-up no módulo. | R&#36;&nbsp;0,09 | R&#36;&nbsp;0,09 | [MakerHero](https://www.makerhero.com/categoria/componentes-eletronicos/resistores/) (MAKERHERO, [s.d.]c) |
+| Base | 2 | SEM-105 | SEM-100 | Barra de soquete fêmea 1×40, passo 2,54 mm | 2 | barras | Soquetes para ESP32, display e sensor, conforme o layout. | R&#36;&nbsp;1,40 | R&#36;&nbsp;2,80 | [Eletrogate](https://www.eletrogate.com/barra-de-pinos-femea-1x40-180) (ELETROGATE, [s.d.]b) |
+| Base | 2 | SEM-106 | SEM-100 | Barra de pinos macho 1×40, passo 2,54 mm | 1 | barra | Para conexões soldadas entre módulos e PCB quando os pinos não vierem com os módulos. | R&#36;&nbsp;0,80 | R&#36;&nbsp;0,80 | [Eletrogate](https://www.eletrogate.com/barra-de-pinos) (ELETROGATE, [s.d.]a) |
+| Base | 2 | SEM-107 | SEM-100 | Borne KRE de 2 vias, passo 5 mm | 3 | un. | Premissa para entrada 5 V, bateria de 9 V e interruptor ON/OFF. | R&#36;&nbsp;0,80 | R&#36;&nbsp;2,40 | [Eletrogate](https://www.eletrogate.com/conector-borne-kre-2-vias) (ELETROGATE, [s.d.]d) |
+| Base | 2 | SEM-108 | SEM-100 | Borne KRE de 3 vias, passo 5 mm | 1 | un. | Premissa para conexão da chave seletora de alimentação. | R&#36;&nbsp;1,20 | R&#36;&nbsp;1,20 | [Eletrogate](https://www.eletrogate.com/conector-borne-kre-3-vias) (ELETROGATE, [s.d.]e) |
+| Base | 2 | SEM-109 | SEM-100 | Conversor step-down LM2596 | 2 | un. | Um para a fonte de 12 V e outro para a bateria de 9 V; ambos ajustados para 5 V. | R&#36;&nbsp;13,89 | R&#36;&nbsp;27,78 | [Dr. Eletrônico](https://www.dreletronico.com.br/produto/modulo-regulador-de-tensao-step-down-lm2596/) (DR. ELETRÔNICO, [s.d.]) |
+| Base | 2 | SEM-110 | SEM-100 | Buzzer ativo 5 V, 2 terminais | 1 | un. | Referência para orçamento; tipo e forma de acionamento ainda serão validados e podem mudar no circuito final. | R&#36;&nbsp;2,90 | R&#36;&nbsp;2,90 | [Eletrogate](https://www.eletrogate.com/buzzer-ativo-5v) (ELETROGATE, [s.d.]c) |
+| Base | 2 | SEM-111 | SEM-100 | LED difuso de 5 mm: vermelho, amarelo e verde | 3 | un. | Um LED de cada cor, conforme definido pelo grupo. | R&#36;&nbsp;0,15 | R&#36;&nbsp;0,45 | [Eletrogate](https://www.eletrogate.com/led) (ELETROGATE, [s.d.]f) |
+| Base | 2 | SEM-112 | SEM-100 | Sensor DHT22 / AM2302 | 1 | un. | Sensor definido para a configuração base e usado no Wokwi. Temperatura e umidade relativa são variáveis necessárias à avaliação do conforto climático. | R&#36;&nbsp;18,99 | R&#36;&nbsp;18,99 | [Casa da Robótica](https://www.casadarobotica.com/sensores-e-modulos/sensores/umidade/sensor-de-umidade-e-temperatura-dht22-am2302) (CASA DA ROBÓTICA, [s.d.]b) |
+| Base | 2 | SEM-113 | SEM-100 | Display TFT SPI de 2,8″ | 1 | un. | Candidato para a implementação física; confirmar controlador, compatibilidade e viabilidade antes da compra. | R&#36;&nbsp;99,00 | R&#36;&nbsp;99,00 | [Curto Circuito](https://curtocircuito.com.br/display-tft-2-8-spi-touch-screen-st7735.html) (CURTO CIRCUITO, [s.d.]) |
+| Base | 2 | SEM-114 | SEM-100 | Módulo transceptor LoRa SX1276 de 915 MHz com antena, interface SPI | 1 | un. | Acessório de comunicação da ESP32-S3 existente; não substitui a placa. Alimentação entre 1,8 e 3,7 V; conferir pinagem, montagem, GPIOs disponíveis e homologação Anatel antes da operação. | R&#36;&nbsp;69,90 | R&#36;&nbsp;69,90 | [Smart Kits](https://www.smartkits.com.br/modulo-transceptor-lora-915mhz-sx1276-com-antena) (SMART KITS, [s.d.]a); [Anatel — base legal](https://www.gov.br/anatel/pt-br/regulado/certificacao-de-produtos/base-legal) |
+| Base | 1 | SEM-200 | SEM-001 | Alimentação e comandos do painel | 1 | conjunto | Subconjunto intermediário; componentes SEM-201 a SEM-208. Subtotal conhecido dos filhos: R&#36;&nbsp;46,65. | — | — | — |
+| Base | 2 | SEM-201 | SEM-200 | Fonte chaveada bivolt, 12 V / 5 A / 60 W | 1 | un. | Alternativa de menor preço compatível com o esquema; confirmar corrente real e dimensões. | R&#36;&nbsp;19,24 | R&#36;&nbsp;19,24 | [Eletro Light](https://www.eletrolight.com.br/fonte-chaveada-slim-12v-5a-60w-capa-preta-07878) (ELETRO LIGHT, [s.d.]) |
+| Base | 2 | SEM-202 | SEM-200 | Bateria alcalina 9 V, 6LR61 | 1 | un. | Autonomia da alimentação por bateria ainda não estimada. | R&#36;&nbsp;10,44 | R&#36;&nbsp;10,44 | [Proeletronic](https://loja.proeletronic.com.br/produtos/pqba-9v01/) (PROELETRONIC, [s.d.]) |
+| Base | 2 | SEM-203 | SEM-200 | Conector clip para bateria de 9 V | 1 | un. | Conexão da bateria ao conversor step-down. | R&#36;&nbsp;1,62 | R&#36;&nbsp;1,62 | [Proesi](https://www.proesi.com.br/clip-para-bateria-9v-horizontal) (PROESI, [s.d.]) |
+| Base | 2 | SEM-204 | SEM-200 | Entrada de painel IEC 60320 C14, para cabo C13 | 1 | un. | Recebe o conector C13 fêmea do cabo. Confirmar montagem, corrente nominal e proteção da entrada de 220 V. | R&#36;&nbsp;3,25 | R&#36;&nbsp;3,25 | [Find Comp](https://www.findcomp.com.br/conector-iec-c14-para-painel-250v-3-pinos-adam-tech-iec-a-3) (FIND COMP ELETRONICS BRAZIL, [s.d.]) |
+| Base | 2 | SEM-205 | SEM-200 | Cabo de força tripolar C13, 1,5 m | 1 | un. | O conector C13 fêmea encaixa na entrada C14 de painel. | R&#36;&nbsp;7,90 | R&#36;&nbsp;7,90 | [JH Eletrônico](https://www.jheletronico.com.br/cabo-de-forca-tripolar-cpu-10a-15mt) (JH ELETRÔNICO, [s.d.]) |
+| Base | 2 | SEM-206 | SEM-200 | Chave seletora SPDT ON–ON, MTS-102 | 1 | un. | Seleção manual entre as fontes de alimentação. | R&#36;&nbsp;3,20 | R&#36;&nbsp;3,20 | [Mult Comercial](https://www.multcomercial.com.br/chave-alavanca-com-3-terminais-liga-liga-mts-102.html) (MULT COMERCIAL, [s.d.]) |
+| Base | 2 | SEM-207 | SEM-200 | Chave geral ON–OFF, KCD11-101 | 1 | un. | Liga e desliga a alimentação do dispositivo. | R&#36;&nbsp;1,00 | R&#36;&nbsp;1,00 | [Eletrogate](https://www.eletrogate.com/mini-chave-gangorra-2-terminais) (ELETROGATE, [s.d.]g) |
+| Base | 2 | SEM-208 | SEM-200 | Fiação interna e terminais para alimentação e painel | 1 | lote | Bitola, comprimentos, terminais e proteção da entrada de rede precisam ser especificados; não é um kit de jumpers. | A cotar | A cotar | A definir |
+| Base | 1 | SEM-300 | SEM-001 | Gabinete e fixação | 1 | conjunto | Subconjunto intermediário; componentes SEM-301 a SEM-303. Subtotal conhecido dos filhos: R&#36;&nbsp;44,81. | — | — | — |
+| Base | 2 | SEM-301 | SEM-300 | Caixa ABS Patola PB-114 | 1 | un. | Referência para implementação em escala real, 148 × 97 × 55 mm; material/modelo não obrigatório. O protótipo terá invólucro impresso em 3D, com material e custo de fabricação a definir. | R&#36;&nbsp;33,00 | R&#36;&nbsp;33,00 | [Só Tudo](https://www.sotudo.com.br/produto/caixa-patola-pb-114) (SÓ TUDO, [s.d.]) |
+| Base | 2 | SEM-302 | SEM-300 | Espaçadores sextavados de nylon M3 × 10 mm, kit com 10 | 1 | kit | Estimativa para quatro pontos de fixação da placa. | R&#36;&nbsp;6,91 | R&#36;&nbsp;6,91 | [Usinainfo](https://www.usinainfo.com.br/espacador-plastico-m3/espacador-plastico-sextavado-em-nylon-m3-x-10mm-pcb-femea-x-femea-kit-com-10-unidades-5375.html) (USINAINFO, [s.d.]b) |
+| Base | 2 | SEM-303 | SEM-300 | Parafusos Phillips de nylon M3 × 6 mm, kit com 10 | 1 | kit | Estimativa de oito parafusos para os quatro espaçadores. | R&#36;&nbsp;4,90 | R&#36;&nbsp;4,90 | [MakerHero](https://www.makerhero.com/produto/kit-de-parafusos-phillips-m3-de-nylon-6mm/) (MAKERHERO, [s.d.]a) |
+| **Base** | — | — | — | **TOTAL CONHECIDO DA CONFIGURAÇÃO BASE** | — | — | Soma dos itens base com preço definido; PCB e fiação/terminais ainda aguardam cotação. | — | **R&#36;&nbsp;383,52** | — |
+
+<div align="center"><sup>Fonte: Elaborado pelos autores (2026), com base nas fontes de preço indicadas na tabela.</sup></div>
+
+Os componentes que não integram a configuração base e as expansões ainda em avaliação estão na tabela separada a seguir. Seus custos não estão somados ao subtotal base.
+
+<div align="center"><sub>Tabela 5 – Itens opcionais e expansões avaliadas</sub></div>
+
+| Código | Item opcional / expansão | Qtd. | Unid. | Especificações / relação com a base | Custo unitário | Total | Fornecedor / fonte |
+|---|---|---:|---|---|---:|---:|---|
+| OPC-101 | Módulo BME280 I²C 5 V | 1 | un. | Componente físico disponível ao grupo e mantido como expansão em avaliação; mede temperatura, umidade relativa e pressão atmosférica. A integração depende de validação do módulo, da interface e do firmware. | R&#36;&nbsp;37,90 | R&#36;&nbsp;37,90 | [Smart Kits](https://www.smartkits.com.br/sensores/barometrico-pressao) (SMART KITS, [s.d.]b) |
+| OPC-102 | Receptor GPS/GNSS GY-NEO6MV2 | 1 | un. | Possível geolocalização; depende da definição da função e integração futura. | R&#36;&nbsp;49,99 | R&#36;&nbsp;49,99 | [Casa da Robótica](https://www.casadarobotica.com/modulo-gps-ublox-gy-gps6mv2-gyneo6mv2-arduino-drone-pic-esp) (CASA DA ROBÓTICA, [s.d.]a) |
+| OPC-103 | Sensor de vazão YF-S201 | 1 | un. | Expansão para ponto de hidratação; depende de requisitos, instalação hidráulica e validação da interface. Preço no Pix. | R&#36;&nbsp;35,14 | R&#36;&nbsp;35,14 | [BR Eletrônica](https://www.breletronica.com.br/sensor-hall-fluxo-vazao-agua-yf-s201-12-30lm) (BR ELETRÔNICA, [s.d.]) |
+| — | **TOTAL DOS ITENS OPCIONAIS** | — | — | Soma dos três componentes opcionais listados. | — | **R&#36;&nbsp;123,03** | — |
+
+<div align="center"><sup>Fonte: Elaborado pelos autores (2026), com base nas fontes de preço indicadas na tabela.</sup></div>
+
+Os três itens opcionais — BME280, GNSS e YF-S201 — somam **R&#36;&nbsp;123,03**. Se os três forem incorporados, a referência de custo passa a **R&#36;&nbsp;506,55**. Esse cenário não integra o subtotal da configuração base.
+
+A fonte bivolt de 12 V alimenta um conversor LM2596 ajustado para 5 V; um segundo conversor reduz os 9 V da bateria para 5 V. A referência S-360-60 do desenho precisa ser confirmada quanto a modelo, tensão e corrente antes da compra. Confirmar também a separação elétrica entre rede e baixa tensão, o pinout da ESP32-S3, o circuito do buzzer, a autonomia da bateria e o encaixe dos componentes. Recortes e furos são operações de fabricação e não entram na BOM.
 ## 3.2. Domínio de Fundamentos de Experiência de Usuário 
 
 ### 3.2.1. Personas (sprint 1)	
@@ -589,6 +649,8 @@ AJUNTAMENT DE BARCELONA. **Climate Shelters Network**. Barcelona: Ajuntament de 
 
 AJUNTAMENT DE BARCELONA. Over 500 climate shelters to beat the heat this summer. **Info Barcelona**, Barcelona, 16 jun. 2026. Disponível em: https://www.barcelona.cat/infobarcelona/en/tema/climate-emergency/mes-de-500-refugis-climatics-per-combatre-la-calor-aquest-estiu-2026_1646096.html. Acesso em: 21 out. 2026.
 
+ANATEL. **Base Legal**. Brasília: Agência Nacional de Telecomunicações, 2020. Atualizado em: 7 set. 2026. Disponível em: https://www.gov.br/anatel/pt-br/regulado/certificacao-de-produtos/base-legal. Acesso em: 23 out. 2026.
+
 BELO HORIZONTE (Município). Secretaria Municipal de Meio Ambiente. **Refúgios climáticos**. Belo Horizonte: PBH, 2025. Disponível em: https://prefeitura.pbh.gov.br/meio-ambiente/refugios-climaticos. Acesso em: 19 out. 2026.
 
 BNDES. **Fundo Clima – Desenvolvimento Urbano Resiliente e Sustentável**. Rio de Janeiro: BNDES, [s.d.]. Disponível em: https://www.bndes.gov.br/wps/portal/site/home/financiamento/produto/fundo-clima/fundo-clima-desenvolvimento-urbano-resiliente-sustentavel. Acesso em: 21 out. 2026.
@@ -606,6 +668,10 @@ BRASIL. Ministério das Comunicações. Como receber alertas da Defesa Civil sob
 BRASIL. Ministério do Meio Ambiente e Mudança do Clima. **AdaptaCidades**. Brasília: MMA, [s.d.]a. Disponível em: https://www.gov.br/mma/pt-br/composicao/smc/adaptacidades-1. Acesso em: 21 out. 2026.
 
 BRASIL. Ministério do Meio Ambiente e Mudança do Clima. **Plano Clima**. Brasília: MMA, [s.d.]b. Disponível em: https://www.gov.br/mma/pt-br/composicao/smc/plano-clima-1. Acesso em: 21 out. 2026.
+
+CASA DA ROBÓTICA. **Módulo GPS u-blox GY-GPS6MV2 (GY-NEO6MV2)**. [S.l.]: Casa da Robótica, [s.d.]a. Disponível em: https://www.casadarobotica.com/modulo-gps-ublox-gy-gps6mv2-gyneo6mv2-arduino-drone-pic-esp. Acesso em: 22 out. 2026.
+
+CASA DA ROBÓTICA. **Sensor de temperatura e umidade DHT22 AM2302**. [S.l.]: Casa da Robótica, [s.d.]b. Disponível em: https://www.casadarobotica.com/sensores-e-modulos/sensores/umidade/sensor-de-umidade-e-temperatura-dht22-am2302. Acesso em: 22 out. 2026.
 
 COR RIO. **Níveis de Calor**. Rio de Janeiro: Centro de Operações e Resiliência da Prefeitura do Rio de Janeiro, [s.d.]. Disponível em: https://cor.rio/niveis-de-calor/. Acesso em: 21 out. 2026.
 
@@ -635,9 +701,25 @@ INMET. Inmet emite alerta para onda de calor nos próximos dias. **Portal INMET*
 
 ISC/UFBA. Estudo inédito estima que ondas de calor estiveram associadas a 120 mil mortes no Brasil em duas décadas. **Instituto de Saúde Coletiva da UFBA**, Salvador, 19 jun. 2026. Disponível em: https://isc.ufba.br/estudo-inedito-estima-que-ondas-de-calor-estiveram-associadas-a-120-mil-mortes-no-brasil-em-duas-decadas/. Acesso em: 19 out. 2026. Divulga o relatório *Saúde e Ondas de Calor no Brasil* (MCTI; Fiocruz; ISC/UFBA).
 
+JH ELETRÔNICO. **Cabo de força tripolar CPU 10 A (1,5 m)**. [S.l.]: JH Eletrônico, [s.d.]. Disponível em: https://www.jheletronico.com.br/cabo-de-forca-tripolar-cpu-10a-15mt. Acesso em: 22 out. 2026.
+
 JORNAL DA USP. Plataforma de monitoramento das áreas verdes urbanas permite desenvolvimento colaborativo. **Jornal da USP**, São Paulo, 25 fev. 2025. Disponível em: https://jornal.usp.br/?p=859398. Acesso em: 21 out. 2026.
 
 LIBELIUM. Libelium releases smart cities sensor platform for precise urban monitoring. **Libelium World**, 5 maio 2015. Disponível em: https://www.libelium.com/libeliumworld/new-smart-cities-platform-air-quality-dust-sound-light-precision-sensors/. Acesso em: 21 out. 2026.
+
+MAKERHERO. **Kit de parafusos Phillips M3 de nylon 6 mm**. [S.l.]: MakerHero, [s.d.]a. Disponível em: https://www.makerhero.com/produto/kit-de-parafusos-phillips-m3-de-nylon-6mm/. Acesso em: 22 out. 2026.
+
+MAKERHERO. **Resistor 220 Ω 1/4 W**. [S.l.]: MakerHero, [s.d.]b. Disponível em: https://www.makerhero.com/produto/resistor-220%CF%89-1-4w/. Acesso em: 22 out. 2026.
+
+MAKERHERO. **Resistores**. [S.l.]: MakerHero, [s.d.]c. Disponível em: https://www.makerhero.com/categoria/componentes-eletronicos/resistores/. Acesso em: 22 out. 2026.
+
+MONTEIRO, Celso. Lista de materiais (BOM – Bill of materials): o que é e como utilizar na sua indústria. **Blog Industrial Nomus**, 4 set. 2026. Disponível em: https://www.nomus.com.br/blog-industrial/lista-de-materiais-bom/. Acesso em: 22 out. 2026.
+
+MULT COMERCIAL. **Chave alavanca com 3 terminais liga/liga MTS-102**. [S.l.]: Mult Comercial, [s.d.]. Disponível em: https://www.multcomercial.com.br/chave-alavanca-com-3-terminais-liga-liga-mts-102.html. Acesso em: 22 out. 2026.
+
+PROELETRONIC. **Bateria alcalina 9 V 6LR61 blister, 1 unidade**. [S.l.]: Proeletronic, [s.d.]. Disponível em: https://loja.proeletronic.com.br/produtos/pqba-9v01/. Acesso em: 22 out. 2026.
+
+PROESI. **Conector clip para bateria 9 V, 90 graus tipo T**. [S.l.]: Proesi, [s.d.]. Disponível em: https://www.proesi.com.br/clip-para-bateria-9v-horizontal. Acesso em: 22 out. 2026.
 
 SANTO ANDRÉ (Município). Prefeitura Municipal. **Consulta Pública PPA 2026-2029 / LOA 2026**. Santo André: Prefeitura Municipal de Santo André, [s.d.]. Disponível em: https://web.santoandre.sp.gov.br/consulta-publica-ppa-2026-2029/tmp/. Acesso em: 21 out. 2026.
 
@@ -654,6 +736,16 @@ SEMASA. **Kickoff do projeto**: Santo André contra o calor extremo. Apresentaç
 SEMASA. **Santo André contra o calor extremo**: estratégia de adaptação climática e mitigação de ilhas de calor urbanas. Santo André: Serviço Municipal de Saneamento Ambiental de Santo André; Secretaria de Meio Ambiente e Mudanças Climáticas, 2026b.
 
 SEMASA. **Semasa em números**: ano base 2025. Santo André: SEMASA, [s.d.]b. Disponível em: https://portais.santoandre.sp.gov.br/semasa/institucional/semasa-em-numeros/. Acesso em: 20 out. 2026.
+
+SMART KITS. **Módulo SX1276 LoRa 915 MHz com antena**. [S.l.]: Smart Kits, [s.d.]a. Disponível em: https://www.smartkits.com.br/modulo-transceptor-lora-915mhz-sx1276-com-antena. Acesso em: 22 out. 2026.
+
+SMART KITS. **Sensor barométrico / pressão**. [S.l.]: Smart Kits, [s.d.]b. Disponível em: https://www.smartkits.com.br/sensores/barometrico-pressao. Acesso em: 22 out. 2026.
+
+SÓ TUDO. **Caixa Patola PB114**. [S.l.]: Só Tudo, [s.d.]. Disponível em: https://www.sotudo.com.br/produto/caixa-patola-pb-114. Acesso em: 22 out. 2026.
+
+USINAINFO. **ESP32-S3 DevKitC-1 N16R8 16 MB USB-C**. [S.l.]: UsinaInfo, [s.d.]a. Disponível em: https://www.usinainfo.com.br/esp32/esp32-s3-devkitc-1-n16r8-16mb-flash-com-wifi-e-bluetooth-com-usb-c-9361.html. Acesso em: 22 out. 2026.
+
+USINAINFO. **Espaçador plástico sextavado em nylon M3 × 10 mm, PCB fêmea × fêmea, kit com 10 unidades**. [S.l.]: UsinaInfo, [s.d.]b. Disponível em: https://www.usinainfo.com.br/espacador-plastico-m3/espacador-plastico-sextavado-em-nylon-m3-x-10mm-pcb-femea-x-femea-kit-com-10-unidades-5375.html. Acesso em: 22 out. 2026.
 
 WORLD HEALTH ORGANIZATION. **Climate change: heat and health**. Geneva: WHO, [s.d.]. Disponível em: https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health. Acesso em: 21 out. 2026.
 
