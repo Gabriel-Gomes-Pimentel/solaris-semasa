@@ -26,7 +26,7 @@ Este mapa demonstra como cada regra de negócio da Seção 3.3.2 pode ser conver
 | RN20 | Interromper o WiFi durante as leituras e restabelecer a conexão posteriormente. | A operação local continua; o dashboard não exibe dados não recebidos como atuais e qualquer envio posterior preserva o momento original e a ordem da coleta. | CT-RN20 |
 | RN21 | Inspecionar todas as telas e mensagens acessíveis ao público. | São exibidos apenas dados ambientais, nível de conforto e orientações; credenciais, tokens, rede e detalhes técnicos sensíveis não aparecem. | CT-RN21 |
 | RN22 | Simular consumo contínuo acima do limite, ausência de consumo dentro do horário de funcionamento e ausência fora desse horário. | Os dois primeiros cenários geram sinalização para manutenção e o terceiro não gera alerta. | CT-RN22 |
-| RN23 | Iniciar e encerrar o fluxo de água com um sensor calibrado para volume e, depois, com um sensor que detecta somente início e fim. | Durante o fluxo, a interface local e o dashboard indicam consumo; após o término, o histórico registra início, fim e duração. O primeiro sensor também apresenta o volume medido, enquanto o segundo não estima volume. | CT-RN23 |
+| RN23 | Iniciar e encerrar o fluxo de água com um sensor calibrado para volume e, depois, com um sensor que detecta somente início e fim. | O início e o fim do evento coincidem, respectivamente, com o início e a cessação do fluxo. O primeiro sensor apresenta o volume medido, enquanto o segundo não estima volume. | CT-RN23 |
 
 ## Casos funcionais complementares
 
