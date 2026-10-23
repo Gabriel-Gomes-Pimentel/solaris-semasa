@@ -362,19 +362,19 @@ As regras propostas a seguir traduzem as diretrizes do TAPI para o tratamento da
 | RN08 | Cada registro transmitido deve conter o identificador do dispositivo, o momento da coleta, a temperatura, a umidade e o estado operacional. Quando o estado for `em operação`, a temperatura e a umidade devem conter valores válidos; quando for `falha de sensor`, esses dois campos devem ser enviados como nulos, sem reutilizar a última medição válida como se fosse atual. | RF009 e RF013 |
 | RN09 | Ao obter uma leitura inválida ou indisponível de temperatura ou umidade, o dispositivo deve transmitir o registro com estado `falha de sensor` e com os dois campos de medição nulos, conforme a RN08. Esse registro não pode ser enviado como uma medição ambiental em operação. | RF003, RF009 e RF013 |
 | RN10 | As medições devem ser armazenadas em ordem cronológica e separadas de acordo com o refúgio climático que as originou. | RF016 e RF017 |
-| RN11 | Para determinar o status do dispositivo, o sistema deve considerar **online** aquele cuja mensagem autenticada mais recente tenha sido recebida há, no máximo, duas vezes o intervalo de envio configurado e indique operação normal; **com falha de sensor** aquele cuja mensagem mais recente, recebida dentro desse período, informe a falha; e **sem comunicação** aquele que permaneça por período superior a duas vezes o intervalo de envio sem enviar mensagem autenticada. | RF018 e RF019 |
+| RN11 | Para determinar o status do dispositivo, o sistema deve considerar **online** aquele cuja mensagem autenticada mais recente tenha sido recebida há, no máximo, duas vezes o intervalo de envio configurado e indique operação normal; **com falha de sensor** aquele cuja mensagem mais recente, recebida dentro desse período, informe a falha; e **sem comunicação** aquele que permaneça por período superior a duas vezes o intervalo de envio sem enviar mensagem autenticada. | RF013, RF018 e RF019 |
 | RN12 | O cadastro de usuários do dashboard deve ser autorizado pela gestão da SEMASA. O perfil de **consulta** pode visualizar leituras, históricos e estados dos dispositivos; o perfil de **administração** também pode cadastrar usuários e dispositivos, vinculando cada dispositivo a um refúgio existente. Cada acesso deve utilizar uma credencial institucional individual e somente usuários cadastrados podem consultar as informações administrativas. | RF011 e RF014 |
 | RN13 | A disponibilidade de água somente deve ser apresentada quando houver um mecanismo compatível de medição instalado no ponto de hidratação. | RF020 |
 | RN14 | O sistema não deve acionar automaticamente bombas, reposição de água ou qualquer outro mecanismo de reabastecimento. | RF020 |
 | RN15 | Quando o nível de conforto atingir o nível grave, o dispositivo deve ativar o aviso sonoro. O silenciamento deve valer apenas para a ocorrência grave atual; depois que o sistema sair desse nível, uma nova entrada no nível grave deve acionar novamente o aviso sonoro. | RF007 |
 | RN16 | A plataforma somente deve incorporar ao histórico um registro com estado `em operação` quando ele contiver identificador do dispositivo, momento da coleta e valores válidos de temperatura e umidade. Um registro com estado `falha de sensor` deve conter identificador, momento da coleta e os campos de temperatura e umidade nulos. Registros que não atendam ao conjunto de campos exigido para seu estado devem ser rejeitados. | RF009, RF012 e RF017 |
-| RN17 | Quando a mensagem mais recente indicar falha do sensor, o dashboard deve apresentar a falha como estado atual do dispositivo. A última leitura ambiental válida pode continuar visível com sua data e hora originais, desde que seja marcada explicitamente como desatualizada e não seja apresentada como condição atual do refúgio. | RF015, RF018 e RF019 |
-| RN18 | O dispositivo e suas interfaces não devem coletar, armazenar ou transmitir dados pessoais nem informações destinadas a identificar ou acompanhar individualmente os usuários dos refúgios climáticos. | RF009 e RF014 |
+| RN17 | Quando a mensagem mais recente indicar falha do sensor, o dashboard deve apresentar a falha como estado atual do dispositivo. A última leitura ambiental válida pode continuar visível com sua data e hora originais, desde que seja marcada explicitamente como desatualizada e não seja apresentada como condição atual do refúgio. | RF013, RF015, RF018 e RF019 |
+| RN18 | O dispositivo e suas interfaces não devem coletar, armazenar ou transmitir dados pessoais nem informações destinadas a identificar ou acompanhar individualmente os usuários dos refúgios climáticos. | RF009 |
 | RN19 | O monitoramento ambiental e a comunicação local devem permanecer ativos durante todo o ano enquanto o dispositivo estiver ligado, independentemente da estação, da existência de onda de calor ou da emissão de alerta oficial. | RF001, RF002, RF004 e RF005 |
 | RN20 | Durante a indisponibilidade da rede WiFi, o dispositivo deve continuar realizando as leituras, a classificação e a comunicação local. Dados que não tenham sido recebidos pela plataforma não podem ser apresentados no dashboard como atuais; caso sejam enviados após a reconexão, devem conservar o momento original da coleta e a ordem cronológica. | RF008, RF010, RF015 e RF017 |
 | RN21 | A interface acessível ao público pode apresentar medições ambientais, níveis de conforto e orientações preventivas, mas não deve expor credenciais, tokens, configurações de rede ou informações técnicas que comprometam a segurança física ou lógica dos equipamentos. | RF005, RF006, RF012 e RF014 |
 | RN22 | Um consumo de água deve ser sinalizado para manutenção quando permanecer contínuo por tempo superior ao limite configurado ou quando não houver consumo durante o período configurado dentro do horário de funcionamento do refúgio. A ausência de consumo fora desse horário não deve gerar sinalização. | RF025 |
-| RN23 | O volume consumido somente deve ser calculado e apresentado quando houver sensor compatível e calibrado para essa medição. Sem essa capacidade, o sistema deve registrar apenas o início, o fim e a duração do evento de consumo, sem estimar volume. | RF021, RF022, RF023 e RF024 |
+| RN23 | Um evento de consumo de água deve começar quando o sensor detectar o início do fluxo e terminar quando o fluxo cessar. O volume somente deve ser calculado e apresentado quando houver sensor compatível e calibrado; sem essa capacidade, o sistema não deve estimá-lo. | RF021, RF022, RF023 e RF024 |
 
 ### 3.3.3. Requisitos Não Funcionais — 8 Eixos ISO/IEC 25010 (sprints 2 a 5)
 
@@ -394,34 +394,34 @@ As regras propostas a seguir traduzem as diretrizes do TAPI para o tratamento da
 
 ### 3.3.4. Matriz de Rastreabilidade (RTM) (sprints 1 a 5)
 
-A matriz relaciona as personas da Seção 3.2.1 aos requisitos funcionais, às regras de negócio e aos casos de teste. Os casos CT01 a CT10 estão definidos na Seção 3.4.1 e possuem como artefatos verificáveis o projeto no Wokwi e o firmware versionado; como ainda não há captura, log ou resultado observado anexado, a matriz não os apresenta como executados. Os casos CT-RN estão especificados no planejamento de testes das regras de negócio, e os casos CT-RF complementam comportamentos funcionais que não possuem um CT-RN específico. As evidências ainda indisponíveis são identificadas com a sprint prevista para execução.
+A matriz relaciona as personas da Seção 3.2.1 aos requisitos funcionais, às regras de negócio e aos casos especificados no [planejamento de testes](outros/planejamento-rn-rtm.md). Os casos CT-RN verificam diretamente cada regra de negócio, enquanto os casos CT-RF complementam os comportamentos funcionais que não são totalmente cobertos por uma RN isolada. Os casos CT01 a CT10 representam a cobertura prevista no protótipo Wokwi, mas não são tratados como evidência executada enquanto não houver resultado observado, captura ou log registrado na Seção 3.4.1. Para cada evidência ainda indisponível, a matriz informa a sprint prevista para execução.
 
 | Persona | RF | RN aplicável | Caso de Teste | Evidência ou status da evidência |
 |---------|----|-------------|---------------|---------------------------------|
-| Dona Cida | RF001 | RN01 e RN19 | CT01 e CT09 | Artefatos disponíveis na Seção 3.4.1: Wokwi e firmware; resultado de execução ainda não registrado (Sprint 1). |
-| Dona Cida | RF002 | RN01 e RN19 | CT01 e CT09 | Artefatos disponíveis na Seção 3.4.1: Wokwi e firmware; resultado de execução ainda não registrado (Sprint 1). |
-| Dona Cida e Willy Moussa | RF003 | RN01 e RN09 | CT09 e CT10 | Artefatos disponíveis na Seção 3.4.1: Wokwi e firmware; resultado de execução ainda não registrado (Sprint 1). |
-| Dona Cida | RF004 | RN01, RN02, RN06 e RN19 | CT01 a CT06 | Artefatos disponíveis na Seção 3.4.1: Wokwi e firmware; resultado de execução ainda não registrado (Sprint 1). |
-| Dona Cida | RF005 | RN03, RN06, RN19 e RN21 | CT01 a CT06, CT09 e CT10 | Artefatos disponíveis na Seção 3.4.1: Wokwi e firmware; resultado de execução ainda não registrado (Sprint 1). |
-| Dona Cida | RF006 | RN04, RN06 e RN21 | CT-RN04 | Planejada para a Sprint 2; sem evidência disponível. |
-| Dona Cida | RF007 | RN15 | CT07 e CT08 | Artefatos disponíveis na Seção 3.4.1: Wokwi e firmware; resultado de execução ainda não registrado (Sprint 1). |
+| Dona Cida | RF001 | RN01 e RN19 | CT-RN01 e CT-RN19; cobertura Wokwi prevista em CT01 e CT09 | Planejada para a Sprint 1; sem resultado observado, captura ou log registrado. |
+| Dona Cida | RF002 | RN01 e RN19 | CT-RN01 e CT-RN19; cobertura Wokwi prevista em CT01 e CT09 | Planejada para a Sprint 1; sem resultado observado, captura ou log registrado. |
+| Dona Cida e Willy Moussa | RF003 | RN01 e RN09 | CT-RN01 e CT-RN09; cobertura Wokwi prevista em CT09 e CT10 | Planejada para a Sprint 1; sem resultado observado, captura ou log registrado. |
+| Dona Cida | RF004 | RN01, RN02, RN06 e RN19 | CT-RN01, CT-RN02, CT-RN06 e CT-RN19; cobertura Wokwi prevista em CT01 a CT06 | Planejada para a Sprint 1; sem resultado observado, captura ou log registrado. |
+| Dona Cida | RF005 | RN03, RN06, RN19 e RN21 | CT-RN03, CT-RN06, CT-RN19 e CT-RN21; cobertura Wokwi prevista em CT01 a CT06, CT09 e CT10 | Cobertura local planejada para a Sprint 1 e restrições de integração para a Sprint 3; sem evidência disponível. |
+| Dona Cida | RF006 | RN04, RN06 e RN21 | CT-RN04, CT-RN06 e CT-RN21 | Orientações planejadas para a Sprint 2 e restrições de integração para a Sprint 3; sem evidência disponível. |
+| Dona Cida | RF007 | RN15 | CT-RN15; cobertura Wokwi prevista em CT07 e CT08 | Planejada para a Sprint 1; sem resultado observado, captura ou log registrado. |
 | Dona Cida e Willy Moussa | RF008 | RN20 | CT-RN20 | Planejada para a Sprint 3; sem evidência disponível. |
 | Willy Moussa e Alice Nunes | RF009 | RN08, RN09, RN16 e RN18 | CT-RN08, CT-RN09, CT-RN16 e CT-RN18 | Planejada para a Sprint 3; sem evidência disponível. |
-| Willy Moussa e Alice Nunes | RF010 | RN20 | CT-RF010 — verificar a publicação de uma mensagem autenticada a cada intervalo N configurado | Planejada para a Sprint 3; sem evidência disponível. |
+| Willy Moussa e Alice Nunes | RF010 | RN20 | CT-RN20 e CT-RF010 | Planejada para a Sprint 3; sem evidência disponível. |
 | Alice Nunes e Willy Moussa | RF011 | RN07 e RN12 | CT-RN07 e CT-RN12 | Planejada para a Sprint 3; sem evidência disponível. |
 | Alice Nunes e Willy Moussa | RF012 | RN07, RN16 e RN21 | CT-RN07, CT-RN16 e CT-RN21 | Planejada para a Sprint 3; sem evidência disponível. |
 | Willy Moussa e Alice Nunes | RF013 | RN08, RN09, RN11 e RN17 | CT-RN08, CT-RN09, CT-RN11 e CT-RN17 | Planejada para a Sprint 3; sem evidência disponível. |
-| Alice Nunes | RF014 | RN12, RN18 e RN21 | CT-RN12, CT-RN18 e CT-RN21 | Planejada para a Sprint 3; sem evidência disponível. |
+| Alice Nunes | RF014 | RN12 e RN21 | CT-RN12 e CT-RN21 | Planejada para a Sprint 3; sem evidência disponível. |
 | Alice Nunes | RF015 | RN05, RN17 e RN20 | CT-RN05, CT-RN17 e CT-RN20 | Planejada para a Sprint 3; sem evidência disponível. |
-| Alice Nunes | RF016 | RN10 | CT-RF016 — verificar séries de temperatura e umidade por refúgio e filtro de período | Planejada para a Sprint 3; sem evidência disponível. |
+| Alice Nunes | RF016 | RN10 | CT-RN10 e CT-RF016 | Planejada para a Sprint 3; sem evidência disponível. |
 | Alice Nunes | RF017 | RN10, RN16 e RN20 | CT-RN10, CT-RN16 e CT-RN20 | Planejada para a Sprint 3; sem evidência disponível. |
 | Alice Nunes e Willy Moussa | RF018 | RN05, RN11 e RN17 | CT-RN05, CT-RN11 e CT-RN17 | Planejada para a Sprint 3; sem evidência disponível. |
 | Willy Moussa e Alice Nunes | RF019 | RN11 e RN17 | CT-RN11 e CT-RN17 | Planejada para a Sprint 3; sem evidência disponível. |
 | Dona Cida e Willy Moussa | RF020 | RN13 e RN14 | CT-RN13 e CT-RN14 | Planejada para a Sprint 4; sem evidência disponível. |
 | Dona Cida e Willy Moussa | RF021 | RN23 | CT-RN23 | Planejada para a Sprint 4; sem evidência disponível. |
-| Dona Cida e Willy Moussa | RF022 | RN23 | CT-RF022 — verificar a sinalização local durante o consumo de água | Planejada para a Sprint 4; sem evidência disponível. |
+| Dona Cida e Willy Moussa | RF022 | RN23 | CT-RN23 e CT-RF022 | Planejada para a Sprint 4; sem evidência disponível. |
 | Willy Moussa e Alice Nunes | RF023 | RN23 | CT-RN23 | Planejada para a Sprint 4; sem evidência disponível. |
-| Alice Nunes e Willy Moussa | RF024 | RN23 | CT-RF024 — verificar o estado atual e o histórico de consumo por refúgio | Planejada para a Sprint 4; sem evidência disponível. |
+| Alice Nunes e Willy Moussa | RF024 | RN23 | CT-RN23 e CT-RF024 | Planejada para a Sprint 4; sem evidência disponível. |
 | Willy Moussa e Alice Nunes | RF025 | RN22 | CT-RN22 | Planejada para a Sprint 4; sem evidência disponível. |
 
 
