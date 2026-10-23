@@ -227,11 +227,9 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 
 ### 3.4.1. Protótipo Inicial do Projeto usando o Simulador Wokwi (sprint 1)
 
-**Projeto no Wokwi:** [Protótipo inicial — monitoramento do refúgio climático](https://wokwi.com/projects/477858848242661377)
+O protótipo inicial — monitoramento do refúgio climático — está disponível no [Wokwi](https://wokwi.com/projects/477858848242661377). Ele simula um ponto de sombra/refúgio climático com ESP32-S3, sensor DHT22, display LCD 20×4 por I2C, três LEDs de estado, buzzer e dois botões. O DHT22 fornece temperatura e umidade relativa; o botão de silenciar reconhece o alarme grave ativo e o botão de falha permite simular indisponibilidade do sensor. O LCD e o Monitor Serial apresentam as leituras e o estado atual. A leitura é atualizada a cada 2 s.
 
-O protótipo simula um ponto de sombra/refúgio climático com ESP32-S3, sensor DHT22, display LCD 20×4 por I2C, três LEDs de estado, buzzer e dois botões. O DHT22 fornece temperatura e umidade relativa; o botão de silenciar reconhece o alarme grave ativo e o botão de falha permite simular indisponibilidade do sensor. O LCD e o Monitor Serial apresentam as leituras e o estado atual. A leitura é atualizada a cada 2 s.
-
-O DHT22 foi escolhido para a simulação no Wokwi por estar disponível entre os componentes do simulador e permitir demonstrar as funções básicas de monitoramento ambiental necessárias ao protótipo. Na primeira sprint, o sensor disponível para o grupo é o BME280, que mede temperatura e pressão atmosférica. Portanto, o DHT22 representa a entrada de temperatura na simulação; a montagem física deverá considerar o BME280 e adequar a leitura e o firmware ao sensor utilizado.
+O DHT22 é o sensor utilizado no protótipo e está disponível no Wokwi, permitindo testar no simulador a leitura de temperatura e umidade relativa prevista para a montagem física. Assim, o comportamento demonstrado no circuito corresponde às funções básicas de monitoramento ambiental do sistema.
 
 No circuito, o DHT22 está no GPIO 13; os botões de silenciar e de falha, nos GPIOs 2 e 4; o buzzer, no GPIO 15; os LEDs verde, amarelo e vermelho, nos GPIOs 14, 26 e 33. O LCD usa I2C nos GPIOs SDA 32 e SCL 25, endereço 0x27. O firmware tem `setup()` e `loop()`, define as classes `Botao` e `MonitorClima` e usa a instância global `monitor`: `setup()` inicia o monitor e `loop()` atualiza botões, leituras e saídas. Métodos auxiliares tratam leitura do sensor, botões, classificação do estado e atualização do LCD/LEDs/buzzer.
 
@@ -239,27 +237,23 @@ O escopo do projeto também inclui o receptor GPS/GNSS GY-NEO6MV2, previsto para
 
 Os limites usados nesta versão demonstrativa são: **confortável** quando a temperatura é inferior a 29 °C e a umidade é de pelo menos 40%; **atenção** quando, sem condição grave, a temperatura é de pelo menos 29 °C ou a umidade fica abaixo de 40%; **grave** quando a temperatura é de pelo menos 32 °C ou a umidade fica abaixo de 30%. Assim, uma temperatura de 30 °C até abaixo de 32 °C corresponde a atenção se a umidade não atingir o critério grave; exatamente 32 °C já corresponde a grave. O estado grave prevalece sobre atenção. No estado grave, o LED vermelho fica aceso e o buzzer soa continuamente até ser silenciado ou o ciclo grave terminar. O silenciamento vale apenas para o ciclo em andamento; após a recuperação e um novo evento grave, o buzzer volta a tocar. Na falha de leitura, o sistema não usa valores inválidos para gerar alarme de calor: mostra a falha, pisca o LED amarelo e mantém o buzzer desligado. Esses limites são parâmetros de demonstração do protótipo, não critérios clínicos ou alertas meteorológicos oficiais.
 
-<p align="center">Figura 1 — Circuito do protótipo inicial simulado no Wokwi.</p>
-
-<p align="center">
-  <img src="assets/esquema_eletrico_wokwi.png" width="100%" alt="Circuito do protótipo inicial no simulador Wokwi, com ESP32-S3, DHT22, LCD 20x4, LEDs, buzzer e botões">
-</p>
-
-<p align="center">Fonte: Elaborado pelos autores (2026).</p>
+<div align="center">
+  <sub>Figura 7 – Circuito do protótipo inicial simulado no Wokwi.</sub><br>
+  <img src="assets/esquema_eletrico_wokwi.png" width="100%" alt="Circuito do protótipo inicial no simulador Wokwi, com ESP32-S3, DHT22, LCD 20x4, LEDs, buzzer e botões"><br>
+  <sup>Fonte: Elaborado pelos autores (2026).</sup>
+</div>
 
 #### Esquema elétrico completo da solução
 
 Além do circuito funcional demonstrado no Wokwi, o projeto possui um esquema elétrico completo para orientar a montagem física. Ele detalha a alimentação e os componentes da solução. Na alimentação pela rede, a fonte chaveada recebe 220 V~ da tomada e fornece 12 V; um conversor step-down LM2596 reduz essa tensão para 5 V. Como alternativa, uma bateria de 9 V alimenta um segundo step-down, também ajustado para 5 V. Uma chave seleciona entre as duas fontes, e uma chave geral liga ou desliga o circuito após essa seleção.
 
-No circuito completo, a parte de monitoramento inclui a ESP32-S3, o buzzer, três LEDs com resistores, o sensor BME280 para temperatura e pressão atmosférica, o receptor GPS/GNSS GY-NEO6MV2 e o sensor de vazão YF-S201, destinado ao monitoramento do fluxo de água. O DHT22 permanece no Wokwi por ser o componente disponível para demonstrar a leitura ambiental no simulador; ele não representa o sensor previsto para a montagem física. O esquema também representa um display LCD TFT de 2,8 polegadas. Sua implementação deverá ser decidida após avaliar alimentação, interface, disponibilidade de pinos e integração com o firmware. O protótipo Wokwi documentado acima usa um LCD 20×4 por I2C. A etapa de alimentação por rede/bateria e as chaves do esquema completo não são simuladas no Wokwi.
+No circuito completo, a parte de monitoramento inclui a ESP32-S3, o buzzer, três LEDs com resistores, o sensor DHT22 para temperatura e umidade relativa, o receptor GPS/GNSS GY-NEO6MV2 e o sensor de vazão YF-S201, destinado ao monitoramento do fluxo de água. O esquema também representa um display LCD TFT de 2,8 polegadas. Sua implementação deverá ser decidida após avaliar alimentação, interface, disponibilidade de pinos e integração com o firmware. O protótipo Wokwi documentado acima usa um LCD 20×4 por I2C. A etapa de alimentação por rede/bateria e as chaves do esquema completo não são simuladas no Wokwi.
 
-<p align="center">Figura 2 — Esquema elétrico completo previsto para a solução física.</p>
-
-<p align="center">
-  <img src="assets/esquema_eletrico_completo.png" width="100%" alt="Esquema elétrico completo da solução, com alimentação selecionável pela rede ou bateria, conversores step-down, chave geral e circuito de monitoramento">
-</p>
-
-<p align="center">Fonte: Elaborado pelos autores (2026).</p>
+<div align="center">
+  <sub>Figura 8 – Esquema elétrico completo previsto para a solução física.</sub><br>
+  <img src="assets/esquema_eletrico_completo.png" width="100%" alt="Esquema elétrico completo da solução, com alimentação selecionável pela rede ou bateria, conversores step-down, chave geral e circuito de monitoramento"><br>
+  <sup>Fonte: Elaborado pelos autores (2026).</sup>
+</div>
 
 Os casos abaixo usam os controles de temperatura e umidade do DHT22 no Wokwi. Para cada leitura, aguarde até 2 s pela atualização. Quando indicado, pressione e solte o botão correspondente. As saídas descritas podem ser conferidas nos LEDs, no buzzer, nas quatro linhas do LCD e no Monitor Serial (115200 baud).
 
@@ -276,7 +270,7 @@ Os casos abaixo usam os controles de temperatura e umidade do DHT22 no Wokwi. Pa
 | CT09 | Falha simulada do sensor | Botão de falha do sensor | Pressionar uma vez para ativar a simulação de falha | LED amarelo, buzzer, LCD e Serial | Amarelo piscante; buzzer desligado; LCD mostra `--` nas leituras e `FALHA SIMULADA`; Serial registra a falha | Representa uma entrada indisponível e confirma que leituras inválidas não são apresentadas como medições nem acionam alarme de calor. |
 | CT10 | Recuperação após falha simulada | Botão de falha e DHT22 | Pressionar novamente o botão de falha; manter 25 °C/50% | LEDs, buzzer, LCD e Serial | Amarelo deixa de piscar; verde aceso; buzzer desligado; leituras e `CONFORTAVEL` voltam a ser exibidos | Confirma que, ao encerrar a falha simulada, o protótipo retoma a leitura e a sinalização normal. |
 
-**Observação sobre falhas de saída:** nesta versão, o código comanda LEDs, buzzer e LCD, mas não mede eletricamente o retorno desses componentes. Portanto, os casos verificam as saídas observáveis no simulador e o comportamento seguro quando a entrada do sensor falha; a detecção automática de LED, buzzer ou LCD desconectado não faz parte do protótipo atual.
+Nesta versão, o código comanda LEDs, buzzer e LCD, mas não mede eletricamente o retorno desses componentes. Portanto, os casos verificam as saídas observáveis no simulador e o comportamento seguro quando a entrada do sensor falha; a detecção automática de LED, buzzer ou LCD desconectado não faz parte do protótipo atual.
 
 ### 3.4.2. Protótipo Físico do Projeto (offline) (sprint 2)	
 
