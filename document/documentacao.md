@@ -291,6 +291,18 @@ _BOM (Bill of Material) pode ser definido como uma lista completa de materiais, 
 
 &emsp;O letramento digital básico tem duas consequências para a solução. A informação precisa estar no próprio ponto, legível sem nenhuma interação, e o uso não pode depender de aplicativo, cadastro ou login. Essa segunda condição coincide com uma restrição do TAPI, que exclui do escopo a coleta de dados pessoais e a identificação de usuários (SEMASA, 2026a).
 
+&emsp;A segunda persona representa a gestão municipal, que é quem consulta os dados do dispositivo. O TAPI atribui à SEMASA o uso dos dados ambientais e o acompanhamento das condições microclimáticas dos Pontos de Sombra, e espera da solução histórico por ponto e informação para avaliar e expandir os refúgios (SEMASA, 2026a). A **Figura 7** apresenta a persona.
+
+<div align="center">
+  <sub>Figura 7 – Persona 2: Alice Nunes, gestora ambiental da SEMASA</sub><br>
+  <img src="../assets/persona-gestora.png" width="100%" alt="Ficha da persona Alice Nunes, engenheira ambiental de 41 anos e gestora na SEMASA"><br>
+  <sup>Fonte: Autoria própria, com base em SEMASA (2026a; 2026b); imagem gerada com ChatGPT e editada no Canva.</sup>
+</div>
+
+&emsp;Para Alice, o problema central não é ler a medição, e sim não ter medição. Sem temperatura e umidade registradas no próprio ponto, a SEMASA não consegue mostrar se um refúgio reduz a exposição ao calor, e por isso a primeira necessidade dela é uma série histórica por ponto. A segunda é operacional: hoje um ponto com defeito só aparece quando alguém reclama, e o painel precisa indicar sensor sem dados ou com leitura fora do padrão. A terceira liga o projeto ao planejamento do piloto, que prevê começar em um bairro e expandir para os outros quatro (SEMASA, 2026b).
+
+&emsp;O letramento digital avançado permite que o painel ofereça filtros, comparação entre pontos e exportação de dados, o que não caberia na interface local pensada para Dona Cida. Há, porém, um limite que vale para essa persona: os dados do dispositivo não funcionam como alerta meteorológico oficial, que continua com a Defesa Civil (SEMASA, 2026a). O painel serve para acompanhar e avaliar os refúgios, e não para emitir aviso de emergência à população.
+
 ### 3.2.2. Jornada do Usuário e Storyboard (sprint 2)	
 
 _Coloque aqui seu Mapa de Jornada do Usuário (seguindo as instruções na descrição do artefato)_
