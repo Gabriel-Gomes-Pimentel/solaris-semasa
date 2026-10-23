@@ -221,12 +221,14 @@ _Link para os templates de negócios: https://drive.google.com/drive/folders/1lT
 
 | # | Oportunidade | Probabilidade | Impacto | Justificativa | Plano de aproveitamento |
 |---|---|:---:|:---:|---|---|
-| OP1 | Testar o protótipo em um refúgio real de Santo André | 70% | Alto | O SEMASA vai enviar a localização dos parques e de três pontos com hidratação (informação verbal)[^kickoff] | Propor ao SEMASA um ponto com servidor presente e tomada para o primeiro teste em campo |
+| OP1 | Testar o protótipo em um refúgio real de Santo André | 50% | Alto | O SEMASA vai enviar a localização dos parques e de três pontos com hidratação (informação verbal)[^kickoff]; como esses locais ainda podem ficar indefinidos (R9), a probabilidade é a mesma |  Propor ao SEMASA um ponto com servidor presente e tomada para o primeiro teste em campo |
 | OP2 | Validar as leituras com a rede de monitoramento da Defesa Civil | 50% | Alto | A Defesa Civil publica os dados da Rede Cidadã de Monitoramento Climático (DEFESA CIVIL DE SANTO ANDRÉ, [s.d.]) e reconhece que uma estação não capta microclimas (DIÁRIO DO GRANDE ABC, 2026c) | Comparar as leituras do dispositivo com a estação mais próxima para calibrar o sensor e medir a efetividade do refúgio |
 | OP3 | Escalar a solução para outros refúgios e cidades | 30% | Muito alto | Santo André integra o Mutirão Global contra o Calor Extremo, que oferece apoio técnico e financiamento (SANTO ANDRÉ, 2025), e o Fundo Clima do BNDES financia sistemas municipais de monitoramento (BNDES, [s.d.]) | Documentar custo e resultado do protótipo para servir de base a uma expansão |
 | OP4 | Ampliar o escopo com um mapa ou aplicativo para a população encontrar os refúgios | 50% | Moderado | O SEMASA indicou que a população precisa saber onde ficam os refúgios e quando funcionam (informação verbal)[^kickoff], e Barcelona já oferece mapa e lista dos seus refúgios (AJUNTAMENT DE BARCELONA, [s.d.]) | Registrar como evolução fora do MVP e propor um mapa dos refúgios a partir dos dispositivos cadastrados |
 
 <div align="center"><sup>Fonte: Autoria própria.</sup></div>
+
+&emsp;A OP4 não se confunde com o R10: o R10 trata de pedidos novos que surgem durante as sprints e ameaçam o prazo, e a OP4, de uma evolução planejada para depois do MVP. Se a OP4 virar escopo, a Seção 3.1.6 precisará ser revista, porque hoje a população não usa navegador nem tem dado coletado.
 
 &emsp;Como ganho, a matriz mostrou que as ameaças mais graves vêm do ambiente físico do refúgio (R1, R3, R5 e R11), da continuidade dos dados (R2 e R4) e do uso pela população (R6 e R8). Isso orienta as próximas sprints: instalar onde há servidor e tomada, proteger o sensor e o invólucro do sol, guardar as leituras quando a internet cair e manter a interface simples e sem dado pessoal. Do lado positivo, testar em um refúgio real (OP1) e validar as leituras com a Defesa Civil (OP2) são as oportunidades a buscar primeiro, porque fortalecem o protótipo antes de qualquer expansão (OP3 e OP4).
 
