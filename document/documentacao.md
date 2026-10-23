@@ -301,7 +301,7 @@ O status **Implementado (Wokwi)** indica que o comportamento já funciona no pro
 
 | ID    | Descrição | Prioridade | Status |
 |-------|-----------|------------|--------|
-| RF001 | **Medir temperatura:** O dispositivo deve ler a temperatura do ar no refúgio climático a cada ciclo de leitura, usando o sensor de temperatura e umidade (DHT22 no protótipo). | Alta | Implementado (Wokwi) |
+| RF001 | **Medir temperatura:** O dispositivo deve ler a temperatura do ar no refúgio climático a cada ciclo de leitura configurado (2 s no protótipo), usando o sensor de temperatura e umidade (DHT22 no protótipo). | Alta | Implementado (Wokwi) |
 | RF002 | **Medir umidade relativa:** O dispositivo deve ler a umidade relativa do ar no mesmo ciclo de leitura da temperatura. | Alta | Implementado (Wokwi) |
 | RF003 | **Detectar falha de leitura do sensor:** O dispositivo deve identificar quando o sensor não retornar uma leitura válida e indicar a falha no display (com `--` no lugar dos valores) e por LED. O tratamento da leitura inválida segue a Seção 3.3.2. | Alta | Implementado (Wokwi) |
 | RF004 | **Classificar o conforto térmico:** O dispositivo deve classificar a condição do refúgio em um nível de conforto térmico a partir da temperatura e da umidade medidas. Os níveis (confortável, atenção e grave), as faixas de cada um e as leituras que podem ser classificadas são definidos na Seção 3.3.2. | Alta | Implementado (Wokwi) |
@@ -314,11 +314,11 @@ O status **Implementado (Wokwi)** indica que o comportamento já funciona no pro
 
 | ID    | Descrição | Prioridade | Status |
 |-------|-----------|------------|--------|
-| RF009 | **Formatar as leituras para MQTT:** O dispositivo deve montar cada leitura em uma mensagem para o protocolo MQTT, com tópico próprio do device e payload contendo o identificador do device, a data e hora da coleta, a temperatura, a umidade e o estado operacional. A mensagem não deve conter dados pessoais. | Alta | Planejado |
+| RF009 | **Formatar as leituras para MQTT:** O dispositivo deve montar cada leitura em uma mensagem para o protocolo MQTT, com tópico próprio do device e payload contendo o identificador do device, a data e hora da coleta, a temperatura, a umidade e o estado operacional. | Alta | Planejado |
 | RF010 | **Publicar as leituras no broker:** O dispositivo deve publicar as mensagens no broker MQTT configurado a cada intervalo de envio configurado. Com o intervalo configurado em N segundos, o broker deve receber uma mensagem do device a cada N segundos. | Alta | Planejado |
-| RF011 | **Cadastrar devices na plataforma:** A plataforma deve permitir cadastrar cada dispositivo físico como um *device*, vinculado a um único refúgio climático, com nome, localização descritiva e status (ativo, inativo ou em manutenção). | Alta | Planejado |
+| RF011 | **Cadastrar devices na plataforma:** A plataforma deve permitir cadastrar cada dispositivo físico como um *device*, vinculado ao refúgio climático onde está instalado, com nome, localização descritiva e status (ativo, inativo ou em manutenção). | Alta | Planejado |
 | RF012 | **Identificar o device por chave:** A plataforma deve gerar um identificador e uma chave (token) para cada device cadastrado. O dispositivo envia os dois em cada mensagem, e a plataforma usa esses dados para associar a leitura ao refúgio do device e recusar mensagens com identificador ou chave inválidos. | Alta | Planejado |
-| RF013 | **Informar o estado operacional do device:** O dispositivo deve enviar, junto com as leituras, o seu estado operacional (em operação ou com falha de sensor). | Média | Planejado |
+| RF013 | **Informar o estado operacional do device:** O dispositivo deve enviar, junto com as leituras, o seu estado operacional (`em operação` ou `falha de sensor`). | Média | Planejado |
 
 **Dashboard em nuvem**
 
@@ -335,16 +335,16 @@ O status **Implementado (Wokwi)** indica que o comportamento já funciona no pro
 
 | ID    | Descrição | Prioridade | Status |
 |-------|-----------|------------|--------|
-| RF020 | **Indicar disponibilidade de água:** O dispositivo deve indicar se há água no ponto de hidratação e sinalizar a necessidade de reabastecimento, sem acionar reposição automática. | Baixa | Planejado |
+| RF020 | **Indicar disponibilidade de água:** O dispositivo deve indicar se há água no ponto de hidratação e sinalizar a necessidade de reabastecimento. | Baixa | Planejado |
 | RF021 | **Detectar consumo de água:** O dispositivo deve detectar o início e o fim de cada retirada de água no ponto de hidratação a partir do sensor de consumo instalado no ponto (ex.: sensor de fluxo). | Baixa | Planejado |
 | RF022 | **Indicar localmente o consumo de água:** Enquanto houver consumo detectado, o dispositivo deve sinalizá-lo na interface local (ex.: LED específico aceso). | Baixa | Planejado |
-| RF023 | **Registrar e enviar o consumo:** O dispositivo deve registrar cada evento de consumo (início, fim e, se o sensor permitir, volume estimado) e enviá-lo à plataforma junto às demais leituras. | Baixa | Planejado |
-| RF024 | **Exibir o consumo de água no dashboard:** O dashboard deve mostrar, por refúgio, se a água está em uso no momento e o histórico de consumo por período (ex.: eventos por hora ou volume por dia). | Baixa | Planejado |
-| RF025 | **Sinalizar consumo anormal:** O sistema deve sinalizar para manutenção o ponto de hidratação quando o consumo contínuo passar do tempo máximo configurado (possível vazamento) ou quando não houver consumo durante o período configurado dentro do horário de funcionamento do refúgio (possível defeito). | Baixa | Planejado |
+| RF023 | **Registrar e enviar o consumo:** O dispositivo deve registrar cada evento de consumo (início, fim e, quando houver sensor compatível, o volume medido) e enviá-lo à plataforma junto às demais leituras. | Baixa | Planejado |
+| RF024 | **Exibir o consumo de água no dashboard:** O dashboard deve mostrar, por refúgio, se a água está em uso no momento e o histórico de consumo por período (ex.: eventos por hora ou, quando houver medição, volume por dia). | Baixa | Planejado |
+| RF025 | **Sinalizar consumo anormal:** O sistema deve sinalizar para manutenção o ponto de hidratação com consumo anormal (possível vazamento ou defeito), conforme os critérios da Seção 3.3.2. | Baixa | Planejado |
 
 Um *device* é o registro do dispositivo físico dentro da plataforma, vinculado ao refúgio climático onde ele está instalado (RF011). O identificador e a chave do device (RF012) funcionam como usuário e senha do aparelho: toda leitura enviada leva essa chave, assim a plataforma sabe de qual refúgio veio o dado e recusa envios de dispositivos não cadastrados. Já a chave de usuário do dashboard (RF014) identifica as pessoas da gestão da SEMASA; nenhum RF identifica ou acompanha quem usa o refúgio.
 
-Os níveis e avisos do dispositivo (RF004 a RF007) são orientativos e não substituem os alertas oficiais da Defesa Civil. Os requisitos RF020 a RF025 tratam da água no ponto de hidratação: o TAPI os coloca como funcionalidade complementar, sujeita a estudo de viabilidade, e o sistema nunca aciona reposição automática de água. O broker, o intervalo de envio, o período de retenção, os tempos de consumo e o modelo do sensor de água serão definidos nas próximas sprints.
+Os níveis e avisos do dispositivo (RF004 a RF007) são orientativos e não substituem os alertas oficiais da Defesa Civil. Os requisitos RF020 a RF025 tratam da água no ponto de hidratação: o TAPI os coloca como funcionalidade complementar, sujeita a estudo de viabilidade. As restrições do TAPI que valem para todos os RF, como não tratar dados pessoais, não se apresentar como alerta oficial e não acionar reposição automática de água, estão nas regras de negócio da Seção 3.3.2. O broker, o intervalo de envio, o período de retenção, os tempos de consumo e o modelo do sensor de água serão definidos nas próximas sprints.
 
 ### 3.3.2. Regras de Negócio (sprint 1, refinar até sprint 5)
 
