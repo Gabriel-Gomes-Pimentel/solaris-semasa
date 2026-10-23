@@ -1,10 +1,19 @@
 # Documentação IoTDoc - Módulo 4 - Inteli
 
-**_Os trechos em itálico servem apenas como guia para o preenchimento da seção. Por esse motivo, não devem fazer parte da documentação final_**
+## Solaris
 
-## Nome do Grupo
+### Ampareli
 
-#### Nomes dos integrantes do grupo
+#### Integrantes
+
+- [Ana Alícia Medina Santos da Rocha Nunes](https://www.linkedin.com/in/ana-alicia-medina/)
+- [Arthur Augusto Proença Gonçalves](https://www.linkedin.com/in/arthur-proen%C3%A7a-87522b355/)
+- [Gabriel Gomes Pimentel](https://www.linkedin.com/in/gabriel-gomes-pimentel/)
+- [Kaylan Alexandre de Paula Sathler](https://www.linkedin.com/in/kaylan-alexandre/)
+- [Mariana Pires de Carvalho Moussa](https://www.linkedin.com/in/marianamoussa/)
+- [Nicolas Brosse Dely](https://www.linkedin.com/in/nicolasdely/)
+- [Vito Giuliano Martins Pinheiro](https://www.linkedin.com/in/vito-bertolai-b88260206/)
+- [William Junior dos Santos Maia](https://www.linkedin.com/in/william-maia-95785b323/)
 
 <img src="../assets/inteli.png">
 
