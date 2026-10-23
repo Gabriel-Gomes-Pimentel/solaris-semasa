@@ -26,7 +26,18 @@ Este mapa demonstra como cada regra de negócio da Seção 3.3.2 pode ser conver
 | RN20 | Interromper o WiFi durante as leituras e restabelecer a conexão posteriormente. | A operação local continua; o dashboard não exibe dados não recebidos como atuais e qualquer envio posterior preserva o momento original e a ordem da coleta. | CT-RN20 |
 | RN21 | Inspecionar todas as telas e mensagens acessíveis ao público. | São exibidos apenas dados ambientais, nível de conforto e orientações; credenciais, tokens, rede e detalhes técnicos sensíveis não aparecem. | CT-RN21 |
 | RN22 | Simular consumo contínuo acima do limite, ausência de consumo dentro do horário de funcionamento e ausência fora desse horário. | Os dois primeiros cenários geram sinalização para manutenção e o terceiro não gera alerta. | CT-RN22 |
-| RN23 | Registrar consumo com sensor calibrado para volume e com sensor que detecta somente início e fim. | O primeiro cenário apresenta o volume medido; o segundo apresenta apenas início, fim e duração, sem estimativa de volume. | CT-RN23 |
+| RN23 | Iniciar e encerrar o fluxo de água com um sensor calibrado para volume e, depois, com um sensor que detecta somente início e fim. | Durante o fluxo, a interface local e o dashboard indicam consumo; após o término, o histórico registra início, fim e duração. O primeiro sensor também apresenta o volume medido, enquanto o segundo não estima volume. | CT-RN23 |
+
+## Casos funcionais complementares
+
+Os casos abaixo completam a verificação de RF cujo comportamento não é totalmente exercitado por um único CT-RN:
+
+| Caso | Condição de entrada | Comportamento esperado | Sprint prevista |
+|---|---|---|---|
+| CT-RF010 | Configurar o intervalo de publicação como N segundos e observar o broker durante pelo menos três intervalos completos. | O broker recebe uma mensagem autenticada do dispositivo a cada N segundos, sem omissão ou duplicação no período observado. | Sprint 3 |
+| CT-RF016 | Carregar leituras de temperatura e umidade de dois refúgios em períodos distintos, selecionar um refúgio e alterar o filtro de período. | Os gráficos exibem somente as séries do refúgio e do período selecionados, com os pontos ordenados pelo momento da coleta. | Sprint 3 |
+| CT-RF022 | Iniciar e encerrar um evento de consumo de água. | A sinalização local permanece ativa somente entre o início e o fim do evento. | Sprint 4 |
+| CT-RF024 | Registrar um evento encerrado e manter outro em andamento no mesmo refúgio. | O dashboard indica o consumo atual enquanto houver fluxo e mantém o evento encerrado no histórico do refúgio. | Sprint 4 |
 
 ## Verificações de cobertura
 
