@@ -67,7 +67,11 @@
 
 ## 1.3 Justificativa
 
-_Faça uma breve defesa de sua proposta de solução, escreva sobre seus potenciais, seus benefícios e como ela se diferencia._
+&emsp;A solução se justifica por uma lacuna que a análise SWOT (Seção 3.1.2) apontou. O SEMASA conta com estrutura e dados para enfrentar o calor extremo, mas não tem informação sobre o que acontece dentro de cada refúgio climático e, por isso, não consegue comprovar que esses espaços cumprem o seu papel (informação verbal)[^kickoff]. Medir as condições no próprio refúgio ajuda a preencher essa lacuna, e o ganho é diferente para cada público. Para a população usuária, o que muda é a decisão de permanecer ou seguir: no verão e nas ondas de calor, quando crescem os riscos de exaustão térmica e desidratação, saber se o refúgio oferece conforto térmico ajuda a reduzir a exposição justamente de quem está mais vulnerável (SEMASA, 2026a). Para o SEMASA, o que muda é a base das decisões: definir onde manter, qualificar ou abrir refúgios passa a contar com evidência de cada ponto, o que subsidia a expansão e o aperfeiçoamento da estratégia municipal de enfrentamento ao calor extremo (SEMASA, 2026a).
+
+&emsp;Além do MVP, a solução tem potencial para crescer junto com a rede de refúgios. Acompanhar a situação de cada ponto, como um dispositivo que deixou de enviar leituras, pode apoiar a gestão e a manutenção dos refúgios (SEMASA, 2026a). Os dados de temperatura e umidade coletados nos pontos podem complementar os estudos do SEMASA sobre as ilhas de calor e apoiar o mapeamento das áreas mais sujeitas a esse efeito (SEMASA, 2026a). O TAPI também prevê um estudo de viabilidade do monitoramento da água nos pontos de hidratação e a documentação técnica do protótipo, com as possibilidades de evolução e replicação (SEMASA, 2026a), o que permite levar a solução a novos refúgios à medida que o município amplia a rede.
+
+&emsp;O que diferencia a solução é medir e informar as condições de cada refúgio, e não da cidade como um todo. A Defesa Civil de Santo André monitora o município com 26 estações meteorológicas automáticas e aciona as Hidro Estações e os Refúgios de Calor por limiares de temperatura (DEFESA CIVIL DE SANTO ANDRÉ, 2025), mas essas estações ficam em outros pontos, e a própria Defesa Civil reconhece que uma estação não capta microclimas, em uma cidade onde as médias de temperatura diferem em até 7,5 °C entre o ponto mais quente e o mais frio (DIÁRIO DO GRANDE ABC, 2026c). Como a análise do setor (Seção 3.1.1) mostra, as iniciativas de outras cidades também não descrevem a medição por ponto. A solução se diferencia ainda na forma de informar: em vez de exigir que a população procure a informação em plataformas como o SIGA, que a equipe do SEMASA considera pouco usável (informação verbal)[^kickoff], ela mostra a condição do refúgio no próprio local. Esse diferencial complementa, e não substitui, as estações da Defesa Civil e a Rede Cidadã de Monitoramento Climático (DEFESA CIVIL DE SANTO ANDRÉ, 2025, [s.d.]), e os alertas meteorológicos e de emergência continuam com a Defesa Civil, como o TAPI estabelece (SEMASA, 2026a). Em conjunto, os benefícios para a população e para o SEMASA, o potencial de crescer com a rede de refúgios e a medição no próprio ponto justificam a proposta: ela dá ao SEMASA a informação que falta para saber se cada refúgio oferece conforto térmico a quem o procura.
 
 # <a name="c2"></a>2. Metodologia (sprint 3)
 
@@ -159,14 +163,34 @@ _Link para os templates de negócios: https://drive.google.com/drive/folders/1lT
 	
 ### 3.1.4. Value Proposition Canvas (sprint 1)	
 
-_O Canvas da proposta de valor deve ser feito considerando a solução que vocês estão desenvolvendo. Usar o template disponível no drive da turma._     
+&emsp;O Value Proposition Canvas foi aplicado à solução em desenvolvimento, o dispositivo instalado no refúgio com sua interface local e o painel em nuvem, e não ao SEMASA em geral. Foram feitos dois canvas, porque o TAPI define dois grupos com tarefas e dores diferentes: os munícipes e usuários dos espaços públicos, entre eles pedestres, idosos, crianças e trabalhadores externos, e o SEMASA e a gestão municipal, com as equipes de manutenção (SEMASA, 2026a). As **Figuras 3 e 4** apresentam os canvas, e os códigos de cada campo ligam as dores aos aliviadores (A1 responde a D1) e os ganhos aos criadores de ganho (C1 gera G1). Os campos foram conferidos com as personas da Seção 3.2.1, que descrevem esses usuários em detalhe.
+
+<div align="center">
+  <sub>Figura 3 – Value Proposition Canvas do segmento de munícipes e usuários dos espaços públicos</sub><br>
+  <img src="../assets/vpc-municipe.png" width="100%" alt="Value Proposition Canvas do segmento de munícipes e usuários dos espaços públicos, com produtos e serviços, criadores de ganho e aliviadores de dor de um lado, e ganhos, dores e tarefas do cliente do outro"><br>
+  <sup>Fonte: Autoria própria, adaptado do template da turma, com base em SEMASA (2026a).</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 4 – Value Proposition Canvas do segmento de SEMASA e gestão municipal, com as equipes de manutenção</sub><br>
+  <img src="../assets/vpc-semasa.png" width="100%" alt="Value Proposition Canvas do segmento de SEMASA e gestão municipal, com produtos e serviços, criadores de ganho e aliviadores de dor de um lado, e ganhos, dores e tarefas do cliente do outro"><br>
+  <sup>Fonte: Autoria própria, adaptado do template da turma, com base em SEMASA (2026a).</sup>
+</div>
+
+&emsp;Para quem procura o refúgio, o que mais pesa é a exposição ao calor, que pode levar a exaustão térmica e desidratação (D1), e a falta de uma informação que se entenda no próprio local (D2 e D3). O dispositivo responde com o nível de conforto, mostrado em três estados e cores no ponto, que explica os números de umidade e de índice de calor (A3), os quais continuam no display como apoio (A2), e indica quando buscar sombra e água (A1), o que corresponde aos requisitos RF004 a RF006 da Seção 3.3.1. O protótipo no simulador (Seção 3.4.1) já mostra a leitura e o nível no display e nos LEDs, e as orientações curtas do RF006 ainda estão planejadas. No nível grave, o buzzer soa e pode ser silenciado por um botão, com o LED vermelho continuando aceso (C2 e RF007). A medição, atualizada a cada 2 s, sustenta o ganho de uma informação simples e confiável (C1 e G1, RF001 a RF003): se o sensor falha, o display mostra -- no lugar dos valores e o LED amarelo pisca, de modo que nenhum dado errado é apresentado. Como a informação fica no dispositivo, ninguém precisa de celular, aplicativo ou cadastro (A4 e D4), e a solução não identifica quem passa nem coleta dado pessoal, o que atende a restrição do TAPI (C4 e G4) (SEMASA, 2026a).
+
+&emsp;Para o SEMASA, a dor central é a ausência de dados contínuos em cada ponto (D1) e, por consequência, a falta de histórico para mostrar se um refúgio reduz a exposição ao calor (D2). A leitura contínua enviada ao painel, com a última leitura de cada refúgio, responde à primeira (A1, RF015), e o histórico armazenado e exibido em gráficos, com filtro de período, responde à segunda (A2, RF016 e RF017). Esse histórico também cria o ganho principal: a série de cada refúgio permite avaliar e aprimorar os pontos e reúne informação para expandir a estratégia municipal de enfrentamento ao calor extremo (C1, C2, G1 e G2) (SEMASA, 2026a). O acesso ao painel é restrito à gestão, com login (C4, G4 e RF014).
+
+&emsp;As equipes de manutenção estão no mesmo segmento, como o TAPI as define, e a dor delas aparece em D3: sem acompanhamento contínuo, o defeito de um ponto tende a ser percebido tarde. Aqui é preciso separar o que é MVP do que é evolução, como a Proposta da solução (Seção 1.2) já faz. O MVP é um protótipo que mede temperatura e umidade, comunica o conforto térmico no local e transmite os dados ao painel, e por isso cobre a comunicação local do canvas dos munícipes e os aliviadores A1 e A2 do SEMASA. O acompanhamento da situação de cada ponto, com o status de cada dispositivo e o destaque dos que falharam ou deixaram de se comunicar (A3, C3, RF018 e RF019), e o estudo de viabilidade da água nos pontos de hidratação, com o sensor de vazão previsto no escopo (A4, RF020 a RF025) são evolução, e por isso aparecem nos canvas com as marcas (evolução) e (estudo).
+
+&emsp;Os canvas respeitam as restrições do TAPI: não prometem alerta oficial, que continua com a Defesa Civil, nem identificação ou monitoramento de pessoas, dado pessoal, reposição automática de água ou localização em ambientes internos (SEMASA, 2026a). Dentro desses limites, o valor da solução está em dois lados que se complementam: a população passa a ter, no próprio refúgio, uma informação simples sobre o conforto do local, e o SEMASA passa a ter dados contínuos e histórico por refúgio para decidir onde manter, avaliar e expandir a sua rede.
 
 ### 3.1.5. Matriz de Riscos (sprint 1)	
 
-&emsp;A Matriz de Riscos antecipa o que pode impedir o dispositivo de funcionar nos refúgios e define como o grupo vai responder. Para o SEMASA, ela mostra quais falhas ameaçam a medição contínua que a autarquia ainda não tem e quais oportunidades podem favorecer o projeto. A **Figura 3** posiciona onze ameaças (R1 a R11) e quatro oportunidades (OP1 a OP4) no template da turma, e as **Tabelas 1 e 2** justificam cada posição.
+&emsp;A Matriz de Riscos antecipa o que pode impedir o dispositivo de funcionar nos refúgios e define como o grupo vai responder. Para o SEMASA, ela mostra quais falhas ameaçam a medição contínua que a autarquia ainda não tem e quais oportunidades podem favorecer o projeto. A **Figura 5** posiciona onze ameaças (R1 a R11) e quatro oportunidades (OP1 a OP4) no template da turma, e as **Tabelas 1 e 2** justificam cada posição.
 
 <div align="center">
-  <sub>Figura 3 – Matriz de Riscos do projeto</sub><br>
+  <sub>Figura 5 – Matriz de Riscos do projeto</sub><br>
   <img src="../assets/matriz-riscos.png" width="100%" alt="Matriz de Riscos com as ameaças R1 a R11 e as oportunidades OP1 a OP4 posicionadas por probabilidade e impacto"><br>
   <sup>Fonte: Autoria própria, no template da turma.</sup>
 </div>
@@ -197,12 +221,14 @@ _O Canvas da proposta de valor deve ser feito considerando a solução que você
 
 | # | Oportunidade | Probabilidade | Impacto | Justificativa | Plano de aproveitamento |
 |---|---|:---:|:---:|---|---|
-| OP1 | Testar o protótipo em um refúgio real de Santo André | 70% | Alto | O SEMASA vai enviar a localização dos parques e de três pontos com hidratação (informação verbal)[^kickoff] | Propor ao SEMASA um ponto com servidor presente e tomada para o primeiro teste em campo |
+| OP1 | Testar o protótipo em um refúgio real de Santo André | 50% | Alto | O SEMASA vai enviar a localização dos parques e de três pontos com hidratação (informação verbal)[^kickoff]; como esses locais ainda podem ficar indefinidos (R9), a probabilidade é a mesma |  Propor ao SEMASA um ponto com servidor presente e tomada para o primeiro teste em campo |
 | OP2 | Validar as leituras com a rede de monitoramento da Defesa Civil | 50% | Alto | A Defesa Civil publica os dados da Rede Cidadã de Monitoramento Climático (DEFESA CIVIL DE SANTO ANDRÉ, [s.d.]) e reconhece que uma estação não capta microclimas (DIÁRIO DO GRANDE ABC, 2026c) | Comparar as leituras do dispositivo com a estação mais próxima para calibrar o sensor e medir a efetividade do refúgio |
 | OP3 | Escalar a solução para outros refúgios e cidades | 30% | Muito alto | Santo André integra o Mutirão Global contra o Calor Extremo, que oferece apoio técnico e financiamento (SANTO ANDRÉ, 2025), e o Fundo Clima do BNDES financia sistemas municipais de monitoramento (BNDES, [s.d.]) | Documentar custo e resultado do protótipo para servir de base a uma expansão |
 | OP4 | Ampliar o escopo com um mapa ou aplicativo para a população encontrar os refúgios | 50% | Moderado | O SEMASA indicou que a população precisa saber onde ficam os refúgios e quando funcionam (informação verbal)[^kickoff], e Barcelona já oferece mapa e lista dos seus refúgios (AJUNTAMENT DE BARCELONA, [s.d.]) | Registrar como evolução fora do MVP e propor um mapa dos refúgios a partir dos dispositivos cadastrados |
 
 <div align="center"><sup>Fonte: Autoria própria.</sup></div>
+
+&emsp;A OP4 não se confunde com o R10: o R10 trata de pedidos novos que surgem durante as sprints e ameaçam o prazo, e a OP4, de uma evolução planejada para depois do MVP. Se a OP4 virar escopo, a Seção 3.1.6 precisará ser revista, porque hoje a população não usa navegador nem tem dado coletado.
 
 &emsp;Como ganho, a matriz mostrou que as ameaças mais graves vêm do ambiente físico do refúgio (R1, R3, R5 e R11), da continuidade dos dados (R2 e R4) e do uso pela população (R6 e R8). Isso orienta as próximas sprints: instalar onde há servidor e tomada, proteger o sensor e o invólucro do sol, guardar as leituras quando a internet cair e manter a interface simples e sem dado pessoal. Do lado positivo, testar em um refúgio real (OP1) e validar as leituras com a Defesa Civil (OP2) são as oportunidades a buscar primeiro, porque fortalecem o protótipo antes de qualquer expansão (OP3 e OP4).
 
