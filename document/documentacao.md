@@ -228,11 +228,15 @@ _Link para os templates de negócios: https://drive.google.com/drive/folders/1lT
 
 ### 3.1.6. Política de Privacidade de acordo com a LGPD (sprint 1)	
 
-_A Política de privacidade para o projeto de acordo com a LGPD deve ser escrita considerando o projeto que os alunos estão criando. Os pontos a seguir precisam ser apresentados. O aluno pode utilizar  o Gerador de Política de Privacidade (https://www.nuvemshop.com.br/ferramentas/gerador-politica-de-privacidade), criado pela Nuvemshop e, de acordo com a empresa, já adaptado a LGPD para ter uma prévia e ajustar de acordo com o seu projeto._
+&emsp;A Política de Privacidade informa aos servidores do SEMASA e à população quais dados a solução trata, para quê e como eles são protegidos, como exige a LGPD do poder público (BRASIL, 2018). Para o parceiro, ela mostra que o monitoramento dos refúgios cumpre a restrição do TAPI de não identificar usuários (SEMASA, 2026a).
 
 #### 3.1.6.1 Informações gerais sobre a empresa / organização
 
+&emsp;O controlador dos dados é o Serviço Municipal de Saneamento Ambiental de Santo André (SEMASA), autarquia vinculada à administração municipal, com sede na Avenida José Caballero, 143, Centro, Santo André (SP), CEP 09040-210 (SEMASA, [s.d.]a). A política vale para a solução de monitoramento dos refúgios climáticos: o dispositivo instalado em cada refúgio e o painel de gestão usado pelos servidores.
+
 #### 3.1.6.2 Informações sobre o tratamento de dados
+
+&emsp;Como ente público, o SEMASA trata os dados para executar a política de enfrentamento ao calor extremo, com base no art. 7º, inciso III, e no art. 23 da LGPD, sem depender de consentimento (BRASIL, 2018). O tratamento segue os princípios da finalidade e da necessidade do art. 6º da mesma lei: só se tratam os dados indispensáveis ao controle de acesso ao painel, e o dispositivo não coleta dado pessoal.
 
 #### 3.1.6.3 Quais são os dados coletados
 &emsp;A solução foi desenhada para não coletar dado pessoal no dispositivo, como pede o TAPI (SEMASA, 2026a). A **Tabela 3** mapeia os dados de cada parte da solução. Os únicos dados pessoais, ou seja, informações ligadas a uma pessoa identificada ou identificável (BRASIL, 2018), ficam no painel de gestão: o login dos servidores do SEMASA, o cookie de sessão e os registros de acesso. A interface da população é a sinalização no próprio dispositivo, sem acesso por navegador, e por isso não coleta dado.
@@ -250,11 +254,19 @@ _A Política de privacidade para o projeto de acordo com a LGPD deve ser escrita
 
 #### 3.1.6.4 Onde os dados são coletados 
 
+&emsp;Os dados ambientais são coletados pelos sensores do dispositivo, no próprio refúgio. Os dados pessoais têm duas origens: o cadastro dos servidores, feito pelo SEMASA, e o acesso de cada servidor ao painel, que gera o cookie de sessão e os registros de acesso (**Tabela 3**). Nenhum dado é coletado da população que usa o refúgio.
+
 #### 3.1.6.5 Para quais finalidades os dados serão utilizadas
+
+&emsp;Os dados ambientais servem para informar o conforto térmico no refúgio, formar o histórico de cada ponto e medir a efetividade dos refúgios. Os dados dos servidores servem apenas para controlar o acesso ao painel e auditar o seu uso. Nenhum dado é usado para publicidade, venda ou criação de perfil de pessoas.
 
 #### 3.1.6.6 Onde os dados ficam armazenados 
 
+&emsp;Os dados ficam em um servidor em nuvem da solução, sob controle do SEMASA, com acesso restrito aos servidores cadastrados. O provedor e a localização desse servidor serão definidos na arquitetura da solução (Seção 3.3.5).
+
 #### 3.1.6.7 Qual o período de armazenamento dos dados (retenção)
+
+&emsp;Cada tipo de dado tem um prazo próprio (**Tabela 3**): o histórico ambiental, que não é dado pessoal, é mantido enquanto durar o programa; o cadastro do servidor, enquanto durar o vínculo; o cookie de sessão, até o fim da sessão; e os registros de acesso, por 6 meses, prazo usado como referência a partir do Marco Civil da Internet (BRASIL, 2014). Ao fim desses prazos, os dados pessoais são eliminados, como determina o art. 16 da LGPD (BRASIL, 2018).
 
 #### 3.1.6.8 Uso de cookies e/ou tecnologias semelhantes
 
