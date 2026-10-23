@@ -254,11 +254,11 @@ _O Canvas da proposta de valor deve ser feito considerando a solução que você
 
 #### 3.1.6.10 Informações sobre medidas de segurança adotadas pela empresa
 
-&emsp;Como exige o art. 46 da LGPD (BRASIL, 2018), a solução adota: senha armazenada com hash, acesso ao painel restrito a servidores cadastrados, comunicação criptografada entre dispositivo, servidor e painel, chave própria para cada dispositivo enviar dados e registro de acessos para auditoria.
+&emsp;Como exige o art. 46 da LGPD (BRASIL, 2018), a solução adota senha armazenada com hash, acesso ao painel restrito a servidores cadastrados, chave própria para cada dispositivo enviar dados e registro de acessos para auditoria. A criptografia da comunicação entre dispositivo, servidor e painel fica prevista como requisito não funcional de segurança, a ser registrado na Seção 3.3.3.
 
 #### 3.1.6.11 Orientações sobre como a empresa/organização atende aos direitos dos usuários
 
-&emsp;O SEMASA garante aos titulares, que aqui são os servidores cadastrados no painel, os direitos do art. 18 da LGPD: confirmação de que há tratamento, acesso aos dados, correção, eliminação de dados desnecessários e informação sobre com quem os dados são compartilhados (BRASIL, 2018). Como a população não tem dado coletado, não há dado dela a consultar ou corrigir.
+&emsp;O SEMASA garante aos titulares, que aqui são os servidores cadastrados no painel, os direitos do art. 18 da LGPD: confirmação de que há tratamento, acesso aos dados, correção, anonimização, bloqueio ou eliminação de dados desnecessários ou excessivos, portabilidade e informação sobre com quem os dados são compartilhados (BRASIL, 2018). Os direitos ligados ao consentimento, como a revogação, não se aplicam, porque o tratamento se baseia na execução de política pública, e não no consentimento. Como a população não tem dado coletado, não há dado dela a consultar ou corrigir.
 
 #### 3.1.6.12 Informações sobre como o titular de dados pode solicitar e exercer os seus direitos
 
