@@ -246,7 +246,7 @@ _A Política de privacidade para o projeto de acordo com a LGPD deve ser escrita
 
 
 ### 3.1.7. Bill of Material (BOM) (sprint 1)
-Esta BOM descreve a composição de uma unidade do Sistema de IoT Semasa. A estrutura segue as orientações de Monteiro (2026) para listas de materiais: produto final, subconjuntos intermediários e componentes, identificados por código, descrição, unidade, quantidade e especificações. Os níveis 0, 1 e 2 representam, respectivamente, o produto final, os subconjuntos e seus componentes.
+Esta BOM descreve a composição de uma unidade do Sistema de IoT Semasa. A estrutura segue as orientações para listas de materiais (MONTEIRO, 2026): produto final, subconjuntos intermediários e componentes, identificados por código, descrição, unidade, quantidade e especificações. Os níveis 0, 1 e 2 representam, respectivamente, o produto final, os subconjuntos e seus componentes.
 
 A tabela da configuração base apresenta as quantidades necessárias para montar **uma unidade** do produto final. Linhas de subconjuntos organizam a hierarquia; os custos consolidados consideram apenas os componentes da configuração base e não somam novamente os níveis-pai. Preços e fontes foram consultados em 22/10/2026; frete e mão de obra de montagem não estão incluídos.
 
@@ -528,6 +528,8 @@ ABC DO ABC. Santo André atinge 50 pontos de Wi-Fi gratuito. **ABC do ABC**, 22 
 AJUNTAMENT DE BARCELONA. **Climate Shelters Network**. Barcelona: Ajuntament de Barcelona, [s.d.]. Disponível em: https://www.barcelona.cat/barcelona-pel-clima/en/specific-actions/climate-shelters-network. Acesso em: 21 out. 2026.
 
 AJUNTAMENT DE BARCELONA. Over 500 climate shelters to beat the heat this summer. **Info Barcelona**, Barcelona, 16 jun. 2026. Disponível em: https://www.barcelona.cat/infobarcelona/en/tema/climate-emergency/mes-de-500-refugis-climatics-per-combatre-la-calor-aquest-estiu-2026_1646096.html. Acesso em: 21 out. 2026.
+
+ANATEL. **Base Legal**. Brasília: Agência Nacional de Telecomunicações, 2020. Atualizado em: 7 set. 2026. Disponível em: https://www.gov.br/anatel/pt-br/regulado/certificacao-de-produtos/base-legal. Acesso em: 23 out. 2026.
 
 BELO HORIZONTE (Município). Secretaria Municipal de Meio Ambiente. **Refúgios climáticos**. Belo Horizonte: PBH, 2025. Disponível em: https://prefeitura.pbh.gov.br/meio-ambiente/refugios-climaticos. Acesso em: 19 out. 2026.
 
