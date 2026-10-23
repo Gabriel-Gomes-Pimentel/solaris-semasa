@@ -44,12 +44,18 @@ hidratação ganham relevância nesses períodos (SEMASA, 2026a).
 
 ## 4. Dados demográficos de Santo André
 
-Santo André tem cerca de 748.919 habitantes e integra a Região Metropolitana de São Paulo
-(SEMASA, 2026b).
+Segundo o Censo 2022, Santo André tem 748.919 habitantes em 175,8 km² (IBGE, 2022a). Cerca de
+121 mil moradores (16,2%) têm até 14 anos e cerca de 101 mil (13,6%) têm 65 anos ou mais
+(IBGE, 2022b), duas das faixas que o TAPI cita entre as mais vulneráveis ao calor (SEMASA, 2026a).
+Em 2024, o município tinha 300.596 pessoas ocupadas em empresas e organizações formais, com
+salário médio mensal de 2,4 salários mínimos; em 2022, a população ocupada correspondia a 35,8%
+dos moradores (IBGE, [s.d.]).
 
-> A completar: faixa etária, renda média e ocupação da população, com fonte. Sugestão:
-> IBGE Cidades (Censo 2022), página de Santo André. Registrar cada número com a fonte em ABNT,
-> porque eles vão para a ficha das personas.
+Esses números orientam os dados das fichas. Dona Cida, com 68 anos, pertence à faixa de 65 anos
+ou mais, e a renda de 2 salários mínimos fica abaixo do salário médio formal do município, o que é
+coerente com uma aposentada que trabalhou como costureira. Willy Moussa, técnico de manutenção
+com renda de 3 salários mínimos, e Alice Nunes, servidora concursada de nível superior, estão na
+população ocupada formal, acima da média salarial.
 
 ## 5. Restrições do TAPI que valem para todas as personas
 
@@ -62,6 +68,17 @@ Santo André tem cerca de 748.919 habitantes e integra a Região Metropolitana d
   não aciona bomba nem atuador.
 
 ## Referências
+
+IBGE. **Censo Demográfico 2022**: Tabela 4714 – População residente, área da unidade territorial
+e densidade demográfica. Rio de Janeiro: IBGE, 2022a. Disponível em:
+https://sidra.ibge.gov.br/tabela/4714. Acesso em: 21 out. 2026.
+
+IBGE. **Censo Demográfico 2022**: Tabela 9514 – População residente, por sexo, idade e forma de
+declaração da idade. Rio de Janeiro: IBGE, 2022b. Disponível em:
+https://sidra.ibge.gov.br/tabela/9514. Acesso em: 21 out. 2026.
+
+IBGE. **Cidades@**: Santo André – panorama. Rio de Janeiro: IBGE, [s.d.]. Disponível em:
+https://cidades.ibge.gov.br/brasil/sp/santo-andre/panorama. Acesso em: 23 out. 2026.
 
 SEMASA. **Dispositivo IoT para refúgios climáticos**: Termo de Abertura do Projeto Inteli (TAPI),
 1AMD4 – Solução para IoT. Santo André: SEMASA, 2026a.
