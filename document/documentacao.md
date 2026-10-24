@@ -66,11 +66,11 @@
 
 ## 1.2 Proposta da solução
 
-&emsp;A proposta do grupo é um dispositivo instalado em Pontos de Sombra e em outros espaços que funcionam como refúgios climáticos, que mede de forma contínua a temperatura e a umidade do ar no próprio local e as traduz em informação de conforto térmico. Essa informação chega a dois públicos. No refúgio, quem está ali vê a condição do ambiente naquele momento por meio de uma sinalização simples no próprio dispositivo, sem precisar de celular ou de cadastro. Em um painel em nuvem, o SEMASA acompanha cada ponto, forma o histórico de cada refúgio e usa esses dados na gestão, na manutenção e na avaliação dos espaços (SEMASA, 2026a).
+&emsp;A proposta do grupo é um dispositivo instalado em Pontos de Sombra e em outros espaços que funcionam como refúgios climáticos, que mede de forma contínua a temperatura e a umidade do ar no próprio local e as traduz em informação de conforto térmico. Essa informação chega a dois públicos. No refúgio, quem está ali vê a condição do ambiente naquele momento por meio de uma sinalização simples no próprio dispositivo, sem precisar de celular ou de cadastro. Em um painel em nuvem (dashboard), o SEMASA acompanha cada ponto, forma o histórico de cada refúgio e usa esses dados na gestão e na avaliação dos espaços (SEMASA, 2026a).
 
-&emsp;Assim, a proposta responde à lacuna apresentada na Introdução, a de identificar, comunicar e acompanhar as condições de cada local, e aos objetivos específicos da Seção 1.1. A sinalização no refúgio amplia o acesso da população à informação sobre o conforto térmico e ajuda quem está mais exposto, como idosos, crianças e trabalhadores externos, a reduzir a exposição ao calor. O painel permite acompanhar as condições de cada refúgio e apoiar a gestão e a manutenção desses espaços. O histórico de cada ponto mostra se o refúgio de fato oferece conforto térmico, o que ajuda a avaliar e qualificar a rede ao longo do tempo e reúne subsídios para expandir a estratégia municipal de enfrentamento ao calor extremo.
+&emsp;Assim, a proposta responde à lacuna apresentada na Introdução, a de identificar, comunicar e acompanhar as condições de cada local, e aos objetivos específicos da Seção 1.1. A sinalização no refúgio amplia o acesso da população à informação sobre o conforto térmico e ajuda quem está mais exposto, como idosos, crianças e trabalhadores externos, a reduzir a exposição ao calor. O painel permite acompanhar as condições de cada refúgio e apoiar a gestão desses espaços. O histórico de cada ponto mostra se o refúgio de fato oferece conforto térmico, o que ajuda a avaliar e qualificar a rede ao longo do tempo e reúne subsídios para expandir a estratégia municipal de enfrentamento ao calor extremo.
 
-&emsp;O MVP (produto mínimo viável) é um protótipo funcional que mede temperatura e umidade, comunica o conforto térmico e transmite os dados ao painel. A partir dele, a solução pode evoluir para acompanhar a situação de cada ponto, como um dispositivo que deixou de enviar leituras, e para um estudo de viabilidade do monitoramento da água nos pontos de hidratação (SEMASA, 2026a).
+&emsp;O MVP (produto mínimo viável) é um protótipo funcional que mede temperatura e umidade, comunica o conforto térmico e transmite os dados ao painel. A partir dele, a solução pode evoluir para acompanhar a situação de cada ponto, como um dispositivo que deixou de enviar leituras, o que apoia a manutenção dos refúgios, e para um estudo de viabilidade do monitoramento da água nos pontos de hidratação (SEMASA, 2026a).
 
 &emsp;A proposta também tem limites definidos pelo TAPI: não identifica nem acompanha pessoas e não coleta dados pessoais, não aciona a reposição de água, não oferece localização em ambientes internos e não emite alertas oficiais, que continuam sob responsabilidade da Defesa Civil (SEMASA, 2026a).
 
@@ -89,8 +89,6 @@ _Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvi
 # <a name="c3"></a>3. Desenvolvimento e Resultados 
 
 ## 3.1. Domínio de Fundamentos de Negócio
-
-_Link para os templates de negócios: https://drive.google.com/drive/folders/1lTqisJ_gxxtc5J5aXM8ula2kQ4MsII_M?usp=sharing_
 
 ### 3.1.1. Contexto da Indústria (sprint 1)	
 
@@ -112,7 +110,7 @@ _Link para os templates de negócios: https://drive.google.com/drive/folders/1lT
 
 &emsp;**1. Rivalidade entre concorrentes (baixa).** O SEMASA atende apenas o território de Santo André, com 748.919 habitantes em 175,8 km² (IBGE, 2022a), e não há outro órgão disputando esse público. As referências do setor são outras cidades que atendem os próprios moradores: Barcelona mantém mais de 500 refúgios climáticos (AJUNTAMENT DE BARCELONA, 2026), Belo Horizonte implantou unidades-piloto no hipercentro (BELO HORIZONTE, 2025), o Rio de Janeiro opera cinco níveis de calor (COR RIO, [s.d.]) e São Paulo mantém desde 20 de setembro de 2023 a Operação Altas Temperaturas, acionada a partir de 32 °C, com tendas de sombra abertas das 10h às 16h (SÃO PAULO, [s.d.]). Essas cidades são parâmetros de comparação e não rivais e, nas páginas consultadas, nenhuma descreve medir as condições de cada ponto. A rivalidade que existe é por recursos: Santo André integra o Mutirão Global Contra o Calor Extremo, iniciativa que reúne 185 cidades (SANTO ANDRÉ, 2025), e os municípios recorrem às mesmas fontes de apoio, como o Fundo Clima do BNDES (BNDES, [s.d.]) e o AdaptaCidades (BRASIL, [s.d.]a). Por isso a força é baixa, e não nula.
 
-&emsp;**2. Poder dos fornecedores (média).** Há três grupos de fornecedores. O primeiro é o de hardware e nuvem. A lista de materiais da seção 3.1.7 prevê uma unidade montada com componentes comuns de varejistas nacionais, como a ESP32-S3, o sensor de temperatura e umidade, o display, os LEDs e o buzzer, com subtotal de R$ 431,23 para os itens já cotados em 22 de outubro de 2026 e três itens ainda sem cotação (a placa de circuito, a fiação e os recortes do gabinete), e a referência de preço do display está indicada como esgotada. Plataformas prontas também existem, como a da Libelium, que oferece a municípios até seis sensores por nó, entre eles temperatura e umidade (LIBELIUM, 2015). O TAPI prevê ainda entregáveis como o painel em nuvem (SEMASA, 2026a), cuja hospedagem ainda não consta na lista de materiais. O segundo é o de dados oficiais: a Defesa Civil se apoia em dados do INMET e do CEMADEN, em imagens de satélite e no radar do SAISP (DEFESA CIVIL DE SANTO ANDRÉ, 2025). O terceiro é o de apoio operacional aos refúgios: no protocolo de calor, a Sabesp garante o fornecimento contínuo de água potável e a CPTM facilita a montagem das estações em áreas sob sua administração (DEFESA CIVIL DE SANTO ANDRÉ, 2025), e a Sabesp assumiu os serviços de água e esgoto do município em 2019 (SEMASA, [s.d.]a). Há um contrapeso: o TAPI prevê que a solução seja desenvolvida por equipe técnica e estudantes, com a documentação técnica entre as entregas (SEMASA, 2026a), o que reduz a dependência de uma plataforma proprietária. O nível é médio porque a dependência de componentes, de nuvem e do apoio de terceiros é real, e os itens sem cotação e o display esgotado mostram que a cadeia de suprimento ainda não está fechada.
+&emsp;**2. Poder dos fornecedores (média).** Há três grupos de fornecedores. O primeiro é o de hardware e nuvem. A lista de materiais da seção 3.1.7 prevê uma unidade montada com componentes comuns de varejistas nacionais, como a ESP32-S3, o sensor DHT22 de temperatura e umidade, o display, os LEDs e o buzzer, com subtotal de R$ 383,52 para os itens já cotados em 22 de outubro de 2026. A placa de circuito e a fiação ainda aguardam cotação, e o display TFT é só um candidato, sujeito à confirmação do controlador e da compatibilidade (Tabela 4). Plataformas prontas também existem, como a da Libelium, que oferece a municípios até seis sensores por nó, entre eles temperatura e umidade (LIBELIUM, 2015). O TAPI prevê ainda entregáveis como o painel em nuvem (SEMASA, 2026a), cuja hospedagem ainda não consta na lista de materiais. O segundo é o de dados oficiais: a Defesa Civil se apoia em dados do INMET e do CEMADEN, em imagens de satélite e no radar do SAISP (DEFESA CIVIL DE SANTO ANDRÉ, 2025). O terceiro é o de apoio operacional aos refúgios: no protocolo de calor, a Sabesp garante o fornecimento contínuo de água potável e a CPTM facilita a montagem das estações em áreas sob sua administração (DEFESA CIVIL DE SANTO ANDRÉ, 2025), e a Sabesp assumiu os serviços de água e esgoto do município em 2019 (SEMASA, [s.d.]a). Há um contrapeso: o TAPI prevê que a solução seja desenvolvida por equipe técnica e estudantes, com a documentação técnica entre as entregas (SEMASA, 2026a), o que reduz a dependência de uma plataforma proprietária. O nível é médio porque a dependência de componentes, de nuvem e do apoio de terceiros é real, e os itens sem cotação e o display ainda não confirmado mostram que a cadeia de suprimento ainda não está fechada.
 
 &emsp;**3. Ameaça de novos entrantes (média).** A porta de entrada é jurídica e técnica. A Lei nº 14.133/2021 prevê o pregão e a concorrência, e o pregão é adotado quando o objeto tem padrões de desempenho e qualidade definidos objetivamente pelo edital (BRASIL, 2021b). O marco legal das startups vai além: permite à administração pública, inclusive à municipal, contratar o teste de soluções inovadoras em licitação de modalidade especial, cujo escopo pode se restringir ao problema e aos resultados esperados, sem descrever a solução técnica (BRASIL, 2021a, arts. 12 e 13). Como já existem plataformas prontas de sensores (LIBELIUM, 2015), a barreira técnica é baixa. O que limita a ameaça são as condições do projeto: o TAPI exclui localização indoor, atuador de reposição de água, monitoramento individual e alerta oficial (SEMASA, 2026a), e o município já tem uma rede própria de 26 estações meteorológicas automáticas e a Rede Cidadã de Monitoramento Climático (DEFESA CIVIL DE SANTO ANDRÉ, 2025, [s.d.]), de modo que um entrante precisaria oferecer algo que essas redes não oferecem.
 
@@ -249,7 +247,7 @@ _Link para os templates de negócios: https://drive.google.com/drive/folders/1lT
 
 &emsp;Para o SEMASA, a dor central é a ausência de dados contínuos em cada ponto (D1) e, por consequência, a falta de histórico para mostrar se um refúgio reduz a exposição ao calor (D2). A leitura contínua enviada ao painel, com a última leitura de cada refúgio, responde à primeira (A1, RF015), e o histórico armazenado e exibido em gráficos, com filtro de período, responde à segunda (A2, RF016 e RF017). Esse histórico também cria o ganho principal: a série de cada refúgio permite avaliar e aprimorar os pontos e reúne informação para expandir a estratégia municipal de enfrentamento ao calor extremo (C1, C2, G1 e G2) (SEMASA, 2026a). O acesso ao painel é restrito à gestão, com login (C4, G4 e RF014).
 
-&emsp;As equipes de manutenção estão no mesmo segmento, como o TAPI as define, e a dor delas aparece em D3: sem acompanhamento contínuo, o defeito de um ponto tende a ser percebido tarde. Aqui é preciso separar o que é MVP do que é evolução, como a Proposta da solução (Seção 1.2) já faz. O MVP é um protótipo que mede temperatura e umidade, comunica o conforto térmico no local e transmite os dados ao painel, e por isso cobre a comunicação local do canvas dos munícipes e os aliviadores A1 e A2 do SEMASA. O acompanhamento da situação de cada ponto, com o status de cada dispositivo e o destaque dos que falharam ou deixaram de se comunicar (A3, C3, RF018 e RF019), e o estudo de viabilidade da água nos pontos de hidratação, com o sensor de vazão previsto no escopo (A4, RF020 a RF025) são evolução, e por isso aparecem nos canvas com as marcas (evolução) e (estudo).
+&emsp;As equipes de manutenção estão no mesmo segmento, como o TAPI as define, e a dor delas aparece em D3: sem acompanhamento contínuo, o defeito de um ponto tende a ser percebido tarde. Aqui é preciso separar o que é MVP do que é evolução, como a Proposta da solução (Seção 1.2) já faz. O MVP é um protótipo que mede temperatura e umidade, comunica o conforto térmico no local e transmite os dados ao painel, e por isso cobre a comunicação local do canvas dos munícipes e os aliviadores A1 e A2 do SEMASA. O acompanhamento da situação de cada ponto, com o status de cada dispositivo e o destaque dos que falharam ou deixaram de se comunicar (A3, C3, RF018 e RF019), e o estudo de viabilidade da água nos pontos de hidratação, com o sensor de vazão previsto como expansão na BOM (A4, RF020 a RF025) são evolução, e por isso aparecem nos canvas com as marcas (evolução) e (estudo).
 
 &emsp;Os canvas respeitam as restrições do TAPI: não prometem alerta oficial, que continua com a Defesa Civil, nem identificação ou monitoramento de pessoas, dado pessoal, reposição automática de água ou localização em ambientes internos (SEMASA, 2026a). Dentro desses limites, o valor da solução está em dois lados que se complementam: a população passa a ter, no próprio refúgio, uma informação simples sobre o conforto do local, e o SEMASA passa a ter dados contínuos e histórico por refúgio para decidir onde manter, avaliar e expandir a sua rede.
 
@@ -372,7 +370,7 @@ _Link para os templates de negócios: https://drive.google.com/drive/folders/1lT
 ### 3.1.7. Bill of Material (BOM) (sprint 1)
 Esta BOM descreve a composição de uma unidade do Sistema de IoT Semasa. A estrutura segue as orientações para listas de materiais (MONTEIRO, 2026): produto final, subconjuntos intermediários e componentes, identificados por código, descrição, unidade, quantidade e especificações. Os níveis 0, 1 e 2 representam, respectivamente, o produto final, os subconjuntos e seus componentes.
 
-A tabela da configuração base apresenta as quantidades necessárias para montar **uma unidade** do produto final. Linhas de subconjuntos organizam a hierarquia; os custos consolidados consideram apenas os componentes da configuração base e não somam novamente os níveis-pai. Preços e fontes foram consultados em 22/10/2026; frete e mão de obra de montagem não estão incluídos.
+A **Tabela 4**, da configuração base, apresenta as quantidades necessárias para montar **uma unidade** do produto final. Linhas de subconjuntos organizam a hierarquia; os custos consolidados consideram apenas os componentes da configuração base e não somam novamente os níveis-pai. Preços e fontes foram consultados em 22/10/2026; frete e mão de obra de montagem não estão incluídos.
 
 O subtotal conhecido da configuração base é **R&#36;&nbsp;383,52**, já incluindo o módulo LoRa conectado à ESP32-S3. Dois itens aguardam cotação: a PCB personalizada e a fiação/terminais. Portanto, o custo completo da configuração base permanece **a cotar**. Os itens de expansão ainda fora da configuração base estão discriminados separadamente na tabela de opcionais.
 
@@ -401,7 +399,7 @@ A configuração completa prevê duas formas selecionáveis de alimentação. Pe
 | Base | 2 | SEM-111 | SEM-100 | LED difuso de 5 mm: vermelho, amarelo e verde | 3 | un. | Um LED de cada cor, conforme definido pelo grupo. | R&#36;&nbsp;0,15 | R&#36;&nbsp;0,45 | [Eletrogate](https://www.eletrogate.com/led) (ELETROGATE, [s.d.]f) |
 | Base | 2 | SEM-112 | SEM-100 | Sensor DHT22 / AM2302 | 1 | un. | Sensor definido para a configuração base e usado no Wokwi. Temperatura e umidade relativa são variáveis necessárias à avaliação do conforto climático. | R&#36;&nbsp;18,99 | R&#36;&nbsp;18,99 | [Casa da Robótica](https://www.casadarobotica.com/sensores-e-modulos/sensores/umidade/sensor-de-umidade-e-temperatura-dht22-am2302) (CASA DA ROBÓTICA, [s.d.]b) |
 | Base | 2 | SEM-113 | SEM-100 | Display TFT SPI de 2,8″ | 1 | un. | Candidato para a implementação física; confirmar controlador, compatibilidade e viabilidade antes da compra. | R&#36;&nbsp;99,00 | R&#36;&nbsp;99,00 | [Curto Circuito](https://curtocircuito.com.br/display-tft-2-8-spi-touch-screen-st7735.html) (CURTO CIRCUITO, [s.d.]) |
-| Base | 2 | SEM-114 | SEM-100 | Módulo transceptor LoRa SX1276 de 915 MHz com antena, interface SPI | 1 | un. | Acessório de comunicação da ESP32-S3 existente; não substitui a placa. Alimentação entre 1,8 e 3,7 V; conferir pinagem, montagem, GPIOs disponíveis e homologação Anatel antes da operação. | R&#36;&nbsp;69,90 | R&#36;&nbsp;69,90 | [Smart Kits](https://www.smartkits.com.br/modulo-transceptor-lora-915mhz-sx1276-com-antena) (SMART KITS, [s.d.]a); [Anatel — base legal](https://www.gov.br/anatel/pt-br/regulado/certificacao-de-produtos/base-legal) |
+| Base | 2 | SEM-114 | SEM-100 | Módulo transceptor LoRa SX1276 de 915 MHz com antena, interface SPI | 1 | un. | Acessório de comunicação da ESP32-S3 existente; não substitui a placa. Alimentação entre 1,8 e 3,7 V; conferir pinagem, montagem, GPIOs disponíveis e homologação Anatel antes da operação. | R&#36;&nbsp;69,90 | R&#36;&nbsp;69,90 | [Smart Kits](https://www.smartkits.com.br/modulo-transceptor-lora-915mhz-sx1276-com-antena) (SMART KITS, [s.d.]a); [Anatel — base legal](https://www.gov.br/anatel/pt-br/regulado/certificacao-de-produtos/base-legal) (ANATEL, 2020) |
 | Base | 1 | SEM-200 | SEM-001 | Alimentação e comandos do painel | 1 | conjunto | Subconjunto intermediário; componentes SEM-201 a SEM-208. Subtotal conhecido dos filhos: R&#36;&nbsp;46,65. | — | — | — |
 | Base | 2 | SEM-201 | SEM-200 | Fonte chaveada bivolt, 12 V / 5 A / 60 W | 1 | un. | Alternativa de menor preço compatível com o esquema; confirmar corrente real e dimensões. | R&#36;&nbsp;19,24 | R&#36;&nbsp;19,24 | [Eletro Light](https://www.eletrolight.com.br/fonte-chaveada-slim-12v-5a-60w-capa-preta-07878) (ELETRO LIGHT, [s.d.]) |
 | Base | 2 | SEM-202 | SEM-200 | Bateria alcalina 9 V, 6LR61 | 1 | un. | Autonomia da alimentação por bateria ainda não estimada. | R&#36;&nbsp;10,44 | R&#36;&nbsp;10,44 | [Proeletronic](https://loja.proeletronic.com.br/produtos/pqba-9v01/) (PROELETRONIC, [s.d.]) |
@@ -419,7 +417,7 @@ A configuração completa prevê duas formas selecionáveis de alimentação. Pe
 
 <div align="center"><sup>Fonte: Elaborado pelos autores (2026), com base nas fontes de preço indicadas na tabela.</sup></div>
 
-Os componentes que não integram a configuração base e as expansões ainda em avaliação estão na tabela separada a seguir. Seus custos não estão somados ao subtotal base.
+Os componentes que não integram a configuração base e as expansões ainda em avaliação estão na **Tabela 5**, a seguir. Seus custos não estão somados ao subtotal base.
 
 <div align="center"><sub>Tabela 5 – Itens opcionais e expansões avaliadas</sub></div>
 
@@ -439,28 +437,28 @@ A fonte bivolt de 12 V alimenta um conversor LM2596 ajustado para 5 V; um segund
 
 ### 3.2.1. Personas (sprint 1)	
 
-&emsp;As personas representam os três perfis que usam a solução no dia a dia. Dona Cida procura o Ponto de Sombra durante uma onda de calor e lê a interface local do dispositivo; Alice Nunes acompanha os dados dos pontos no painel em nuvem da SEMASA; e Willy Moussa recebe os avisos de manutenção e de reabastecimento. As **Figuras 6, 7 e 8** apresentam as fichas.
+&emsp;As personas representam os três perfis que usam a solução no dia a dia. Dona Cida procura o Ponto de Sombra durante uma onda de calor e lê a interface local do dispositivo; Alice Nunes acompanha os dados dos pontos no painel em nuvem do SEMASA; e Willy Moussa recebe os avisos de manutenção e de reabastecimento. As **Figuras 6, 7 e 8** apresentam as fichas.
 
-&emsp;A construção seguiu quatro etapas. Primeiro, o grupo reuniu as informações do TAPI e do projeto-piloto *Santo André contra o calor extremo* (SEMASA, 2026a; 2026b): os stakeholders, os grupos mais vulneráveis ao calor, os bairros prioritários e as restrições do projeto. Depois, sintetizou esse material em [`levantamento-personas.md`](outros/levantamento-personas.md). Ali, os seis stakeholders do TAPI foram avaliados e três foram escolhidos por usarem a solução diretamente; Defesa Civil, Secretaria de Saúde e equipe técnica ficaram de fora porque fornecem dados ou constroem o sistema, mas não o operam. Em seguida, o grupo definiu um template próprio com apresentação, informações demográficas, background, dores, necessidades e desejos, cenários de interação, interesses e hábitos, letramento digital e citações. Por fim, preencheu uma ficha por perfil. Dores, necessidades e desejos foram ordenados em três níveis de importância em relação ao calor extremo (crítica, importante e desejável), e cada ficha foi conferida contra as restrições do TAPI, como a proibição de coletar dados pessoais.
+&emsp;A construção seguiu quatro etapas. Primeiro, o grupo reuniu as informações do TAPI e do projeto-piloto *Santo André contra o calor extremo* (SEMASA, 2026a, 2026b): os stakeholders, os grupos mais vulneráveis ao calor, os bairros prioritários e as restrições do projeto. Depois, sintetizou esse material em [`levantamento-personas.md`](outros/levantamento-personas.md). Ali, os seis stakeholders do TAPI foram avaliados e três foram escolhidos por usarem a solução diretamente; Defesa Civil, Secretaria de Saúde e equipe técnica ficaram de fora porque fornecem dados ou constroem o sistema, mas não o operam. Em seguida, o grupo definiu um template próprio com apresentação, informações demográficas, background, dores, necessidades e desejos, cenários de interação, interesses e hábitos, letramento digital e citações. Por fim, preencheu uma ficha por perfil. Dores, necessidades e desejos foram ordenados em três níveis de importância em relação ao calor extremo (crítica, importante e desejável), e cada ficha foi conferida contra as restrições do TAPI, como a proibição de coletar dados pessoais.
 
 &emsp;A inteligência artificial foi usada em duas etapas. Um assistente de IA apoiou a redação dos textos das fichas a partir do levantamento, e o ChatGPT gerou o layout e as imagens das personas. O grupo revisou textos e imagens e os editou no Canva, corrigindo campos e informações que não correspondiam ao levantamento. A escolha dos perfis, a hierarquia das dores e os dados de cada persona foram definidos e revisados pelo grupo.
 
 <div align="center">
   <sub>Figura 6 – Persona 1: Dona Cida, usuária do Ponto de Sombra</sub><br>
   <img src="../assets/persona-usuario.png" width="100%" alt="Ficha da persona Maria Aparecida, a Dona Cida, aposentada de 68 anos do Centro de Santo André"><br>
-  <sup>Fonte: Autoria própria, com base em SEMASA (2026a; 2026b); imagem gerada com ChatGPT e editada no Canva.</sup>
+  <sup>Fonte: Autoria própria, com base em SEMASA (2026a, 2026b); imagem gerada com ChatGPT e editada no Canva.</sup>
 </div>
 
 <div align="center">
-  <sub>Figura 7 – Persona 2: Alice Nunes, gestora ambiental da SEMASA</sub><br>
-  <img src="../assets/persona-gestora.png" width="100%" alt="Ficha da persona Alice Nunes, engenheira ambiental de 41 anos e gestora ambiental da SEMASA"><br>
-  <sup>Fonte: Autoria própria, com base em SEMASA (2026a; 2026b); imagem gerada com ChatGPT e editada no Canva.</sup>
+  <sub>Figura 7 – Persona 2: Alice Nunes, gestora ambiental do SEMASA</sub><br>
+  <img src="../assets/persona-gestora.png" width="100%" alt="Ficha da persona Alice Nunes, engenheira ambiental de 41 anos e gestora ambiental do SEMASA"><br>
+  <sup>Fonte: Autoria própria, com base em SEMASA (2026a, 2026b); imagem gerada com ChatGPT e editada no Canva.</sup>
 </div>
 
 <div align="center">
   <sub>Figura 8 – Persona 3: Willy Moussa, técnico de manutenção urbana</sub><br>
   <img src="../assets/persona-tecnico.png" width="100%" alt="Ficha da persona Willy Moussa, técnico de manutenção urbana de 34 anos da Secretaria de Obras e Serviços Urbanos"><br>
-  <sup>Fonte: Autoria própria, com base em SEMASA (2026a; 2026b); imagem gerada com ChatGPT e editada no Canva.</sup>
+  <sup>Fonte: Autoria própria, com base em SEMASA (2026a, 2026b); imagem gerada com ChatGPT e editada no Canva.</sup>
 </div>
 
 ### 3.2.2. Jornada do Usuário e Storyboard (sprint 2)	
@@ -475,7 +473,7 @@ _Nesta seção, detalhe a especificação da solução, de acordo com o disposto
 
 ### 3.3.1. Requisitos Funcionais (sprint 1, refinar e atualizar até sprint 5)
 
-Os requisitos funcionais (RF) descrevem **o que** a solução deve fazer para monitorar o conforto térmico dos refúgios climáticos da SEMASA. Eles foram definidos a partir do Termo de Abertura do Projeto (TAPI), dos itens cobrados no artefato (coleta via sensor, formatação para MQTT, conexão WiFi, chave de identificação de usuário e acesso ao dashboard, definição de devices na plataforma e representação gráfica dos dados) e do protótipo simulado no Wokwi (Seção 3.4.1). Os RF estão numerados em sequência (RF001, RF002…) e agrupados por parte da solução: dispositivo no refúgio, transmissão e devices, dashboard em nuvem e ponto de hidratação. Cada RF declara uma capacidade da solução. As condições e os critérios de decisão, como quando uma leitura é inválida ou está desatualizada, as faixas de conforto térmico e quando o aviso sonoro volta a soar, são regras de negócio e ficam na Seção 3.3.2. Valores ainda não definidos aparecem nos RF como parâmetros configuráveis, e o RF descreve o resultado esperado para o valor configurado.
+Os requisitos funcionais (RF) descrevem **o que** a solução deve fazer para monitorar o conforto térmico dos refúgios climáticos do SEMASA. Eles foram definidos a partir do Termo de Abertura do Projeto (TAPI), dos itens cobrados no artefato (coleta via sensor, formatação para MQTT, conexão WiFi, chave de identificação de usuário e acesso ao dashboard, definição de devices na plataforma e representação gráfica dos dados) e do protótipo simulado no Wokwi (Seção 3.4.1). Os RF estão numerados em sequência (RF001, RF002…) e agrupados por parte da solução: dispositivo no refúgio, transmissão e devices, dashboard em nuvem e ponto de hidratação. Cada RF declara uma capacidade da solução. As condições e os critérios de decisão, como quando uma leitura é inválida ou está desatualizada, as faixas de conforto térmico e quando o aviso sonoro volta a soar, são regras de negócio e ficam na Seção 3.3.2. Valores ainda não definidos aparecem nos RF como parâmetros configuráveis, e o RF descreve o resultado esperado para o valor configurado.
 
 O status **Implementado (Wokwi)** indica que o comportamento já funciona no protótipo simulado; **Planejado** indica que será desenvolvido nas próximas sprints.
 
@@ -506,7 +504,7 @@ O status **Implementado (Wokwi)** indica que o comportamento já funciona no pro
 
 | ID    | Descrição | Prioridade | Status |
 |-------|-----------|------------|--------|
-| RF014 | **Controlar o acesso por chave de usuário:** O dashboard deve exigir uma chave de identificação de usuário (login e senha) para acesso e liberar as informações apenas a usuários cadastrados da gestão da SEMASA. | Alta | Planejado |
+| RF014 | **Controlar o acesso por chave de usuário:** O dashboard deve exigir uma chave de identificação de usuário (login e senha) para acesso e liberar as informações apenas a usuários cadastrados da gestão do SEMASA. | Alta | Planejado |
 | RF015 | **Exibir a última leitura por refúgio:** O dashboard deve mostrar, para cada refúgio, a última leitura de temperatura e umidade com data e hora, e indicar quando ela estiver desatualizada, conforme o critério da Seção 3.3.2. | Alta | Planejado |
 | RF016 | **Exibir o histórico em gráficos:** O dashboard deve apresentar gráficos de série temporal de temperatura e umidade por refúgio, com filtro de período. | Alta | Planejado |
 | RF017 | **Armazenar o histórico de leituras:** A plataforma deve armazenar cada leitura recebida, associada ao device e à data e hora da coleta, e mantê-la disponível para consulta durante o período de retenção configurado. Uma leitura dentro desse período deve aparecer no histórico do refúgio no dashboard. | Alta | Planejado |
@@ -524,20 +522,20 @@ O status **Implementado (Wokwi)** indica que o comportamento já funciona no pro
 | RF024 | **Exibir o consumo de água no dashboard:** O dashboard deve mostrar, por refúgio, se a água está em uso no momento e o histórico de consumo por período (ex.: eventos por hora ou, quando houver medição, volume por dia). | Baixa | Planejado |
 | RF025 | **Sinalizar consumo anormal:** O sistema deve sinalizar para manutenção o ponto de hidratação com consumo anormal (possível vazamento ou defeito), conforme os critérios da Seção 3.3.2. | Baixa | Planejado |
 
-Um *device* é o registro do dispositivo físico dentro da plataforma, vinculado ao refúgio climático onde ele está instalado (RF011). O identificador e a chave do device (RF012) funcionam como usuário e senha do aparelho: toda leitura enviada leva essa chave, assim a plataforma sabe de qual refúgio veio o dado e recusa envios de dispositivos não cadastrados. Já a chave de usuário do dashboard (RF014) identifica as pessoas da gestão da SEMASA; nenhum RF identifica ou acompanha quem usa o refúgio.
+Um *device* é o registro do dispositivo físico dentro da plataforma, vinculado ao refúgio climático onde ele está instalado (RF011). O identificador e a chave do device (RF012) funcionam como usuário e senha do aparelho: toda leitura enviada leva essa chave, assim a plataforma sabe de qual refúgio veio o dado e recusa envios de dispositivos não cadastrados. Já a chave de usuário do dashboard (RF014) identifica as pessoas da gestão do SEMASA; nenhum RF identifica ou acompanha quem usa o refúgio.
 
 Os níveis e avisos do dispositivo (RF004 a RF007) são orientativos e não substituem os alertas oficiais da Defesa Civil. Os requisitos RF020 a RF025 tratam da água no ponto de hidratação: o TAPI os coloca como funcionalidade complementar, sujeita a estudo de viabilidade. As restrições do TAPI que valem para todos os RF, como não tratar dados pessoais, não se apresentar como alerta oficial e não acionar reposição automática de água, estão nas regras de negócio da Seção 3.3.2. O broker, o intervalo de envio, o período de retenção, os tempos de consumo e o modelo do sensor de água serão definidos nas próximas sprints.
 
 ### 3.3.2. Regras de Negócio (sprint 1, refinar até sprint 5)
 
-As regras propostas a seguir traduzem as diretrizes do TAPI para o tratamento das leituras ambientais, a operação do dispositivo, a transmissão e o armazenamento dos dados, a visualização no dashboard e a comunicação local com os usuários do refúgio climático. Para permitir a verificação nesta etapa, as faixas de conforto adotam provisoriamente os mesmos parâmetros demonstrativos do protótipo Wokwi descrito na Seção 3.4.1. Esses valores não constituem critério clínico ou alerta meteorológico oficial e deverão ser validados com o Semasa e com a Secretaria de Saúde antes do uso em ambiente real.
+As regras propostas a seguir traduzem as diretrizes do TAPI para o tratamento das leituras ambientais, a operação do dispositivo, a transmissão e o armazenamento dos dados, a visualização no dashboard e a comunicação local com os usuários do refúgio climático. Para permitir a verificação nesta etapa, as faixas de conforto adotam provisoriamente os mesmos parâmetros demonstrativos do protótipo Wokwi descrito na Seção 3.4.1. Esses valores não constituem critério clínico ou alerta meteorológico oficial e deverão ser validados com o SEMASA e com a Secretaria de Saúde antes do uso em ambiente real.
 
 | ID   | Descrição | RF associado |
 |------|-----------|--------------|
 | RN01 | Para o protótipo com DHT22, uma leitura somente deve ser considerada válida quando o sensor retornar valores numéricos finitos, com temperatura entre −40 °C e 80 °C e umidade relativa entre 0% e 100%. Se qualquer valor estiver ausente, não for numérico ou estiver fora desses limites, o sistema não deve calcular nem apresentar uma classificação de conforto como se fosse atual. Na substituição do sensor, os limites de validação deverão ser ajustados à faixa de medição documentada para o componente adotado. | RF001, RF002, RF003 e RF004 |
 | RN02 | Enquanto não houver validação do parceiro, o nível de conforto térmico deve seguir os parâmetros demonstrativos da Seção 3.4.1: **grave** quando a temperatura for maior ou igual a 32 °C ou a umidade for menor que 30%; **atenção** quando, sem condição grave, a temperatura for maior ou igual a 29 °C ou a umidade for menor que 40%; e **confortável** nos demais casos válidos. A condição grave prevalece sobre a condição de atenção. | RF004 |
 | RN03 | Para cada ciclo de medição válido, a interface local deve comunicar, em linguagem simples, a temperatura, a umidade relativa e o respectivo nível de conforto térmico, sem depender da leitura exclusiva dos valores numéricos pelo usuário. | RF005 |
-| RN04 | Nos níveis de atenção e grave, a interface local deve apresentar orientações preventivas relacionadas à busca por sombra, à hidratação e à redução da exposição prolongada ao calor. O conteúdo dessas orientações deverá ser validado com o Semasa e com a Secretaria de Saúde antes do uso em ambiente real. | RF006 |
+| RN04 | Nos níveis de atenção e grave, a interface local deve apresentar orientações preventivas relacionadas à busca por sombra, à hidratação e à redução da exposição prolongada ao calor. O conteúdo dessas orientações deverá ser validado com o SEMASA e com a Secretaria de Saúde antes do uso em ambiente real. | RF006 |
 | RN05 | No dashboard, a última medição deve ser identificada como desatualizada quando não houver nova mensagem autenticada do dispositivo por um período superior a duas vezes o intervalo de envio configurado. Uma medição desatualizada pode permanecer disponível no histórico, mas não deve ser apresentada como condição atual do refúgio. | RF015 e RF018 |
 | RN06 | As medições do protótipo podem orientar a comunicação de conforto térmico, mas não podem ser apresentadas como alerta meteorológico ou de emergência oficial. Quando houver integração com um alerta oficial, a interface deve identificar explicitamente a fonte responsável, como a Defesa Civil. | RF004, RF005 e RF006 |
 | RN07 | Cada dispositivo deve possuir um identificador único e estar vinculado a apenas um refúgio climático. | RF011 e RF012 |
@@ -545,7 +543,7 @@ As regras propostas a seguir traduzem as diretrizes do TAPI para o tratamento da
 | RN09 | Ao obter uma leitura inválida ou indisponível de temperatura ou umidade, o dispositivo deve transmitir o registro com estado `falha de sensor` e com os dois campos de medição nulos, conforme a RN08. Esse registro não pode ser enviado como uma medição ambiental em operação. | RF003, RF009 e RF013 |
 | RN10 | As medições devem ser armazenadas em ordem cronológica e separadas de acordo com o refúgio climático que as originou. | RF016 e RF017 |
 | RN11 | Para determinar o status do dispositivo, o sistema deve considerar **online** aquele cuja mensagem autenticada mais recente tenha sido recebida há, no máximo, duas vezes o intervalo de envio configurado e indique operação normal; **com falha de sensor** aquele cuja mensagem mais recente, recebida dentro desse período, informe a falha; e **sem comunicação** aquele que permaneça por período superior a duas vezes o intervalo de envio sem enviar mensagem autenticada. | RF013, RF018 e RF019 |
-| RN12 | O cadastro de usuários do dashboard deve ser autorizado pela gestão da SEMASA. O perfil de **consulta** pode visualizar leituras, históricos e estados dos dispositivos; o perfil de **administração** também pode cadastrar usuários e dispositivos, vinculando cada dispositivo a um refúgio existente. Cada acesso deve utilizar uma credencial institucional individual e somente usuários cadastrados podem consultar as informações administrativas. | RF011 e RF014 |
+| RN12 | O cadastro de usuários do dashboard deve ser autorizado pela gestão do SEMASA. O perfil de **consulta** pode visualizar leituras, históricos e estados dos dispositivos; o perfil de **administração** também pode cadastrar usuários e dispositivos, vinculando cada dispositivo a um refúgio existente. Cada acesso deve utilizar uma credencial institucional individual e somente usuários cadastrados podem consultar as informações administrativas. | RF011 e RF014 |
 | RN13 | A disponibilidade de água somente deve ser apresentada quando houver um mecanismo compatível de medição instalado no ponto de hidratação. | RF020 |
 | RN14 | O sistema não deve acionar automaticamente bombas, reposição de água ou qualquer outro mecanismo de reabastecimento. | RF020 |
 | RN15 | Quando o nível de conforto atingir o nível grave, o dispositivo deve ativar o aviso sonoro. O silenciamento deve valer apenas para a ocorrência grave atual; depois que o sistema sair desse nível, uma nova entrada no nível grave deve acionar novamente o aviso sonoro. | RF007 |
@@ -663,26 +661,26 @@ O protótipo inicial — monitoramento do refúgio climático — está disponí
 
 O DHT22 é o sensor utilizado no protótipo e está disponível no Wokwi, permitindo testar no simulador a leitura de temperatura e umidade relativa prevista para a montagem física. Assim, o comportamento demonstrado no circuito corresponde às funções básicas de monitoramento ambiental do sistema.
 
-No circuito, o DHT22 está no GPIO 13; os botões de silenciar e de falha, nos GPIOs 2 e 4; o buzzer, no GPIO 15; os LEDs verde, amarelo e vermelho, nos GPIOs 14, 26 e 33. O LCD usa I2C nos GPIOs SDA 32 e SCL 25, endereço 0x27. O firmware tem `setup()` e `loop()`, define as classes `Botao` e `MonitorClima` e usa a instância global `monitor`: `setup()` inicia o monitor e `loop()` atualiza botões, leituras e saídas. Métodos auxiliares tratam leitura do sensor, botões, classificação do estado e atualização do LCD/LEDs/buzzer.
+A **Figura 9** mostra o circuito. Nele, o DHT22 está no GPIO 13; os botões de silenciar e de falha, nos GPIOs 2 e 4; o buzzer, no GPIO 15; os LEDs verde, amarelo e vermelho, nos GPIOs 14, 26 e 33. O LCD usa I2C nos GPIOs SDA 32 e SCL 25, endereço 0x27. O firmware tem `setup()` e `loop()`, define as classes `Botao` e `MonitorClima` e usa a instância global `monitor`: `setup()` inicia o monitor e `loop()` atualiza botões, leituras e saídas. Métodos auxiliares tratam leitura do sensor, botões, classificação do estado e atualização do LCD/LEDs/buzzer.
 
 O escopo do projeto também inclui o receptor GPS/GNSS GY-NEO6MV2, previsto para integrar a solução física e fornecer informação de localização. Esse módulo não está representado no circuito do Wokwi, que documenta apenas os componentes disponíveis e utilizados na simulação inicial.
 
 Os limites usados nesta versão demonstrativa são: **confortável** quando a temperatura é inferior a 29 °C e a umidade é de pelo menos 40%; **atenção** quando, sem condição grave, a temperatura é de pelo menos 29 °C ou a umidade fica abaixo de 40%; **grave** quando a temperatura é de pelo menos 32 °C ou a umidade fica abaixo de 30%. Assim, uma temperatura de 30 °C até abaixo de 32 °C corresponde a atenção se a umidade não atingir o critério grave; exatamente 32 °C já corresponde a grave. O estado grave prevalece sobre atenção. No estado grave, o LED vermelho fica aceso e o buzzer soa continuamente até ser silenciado ou o ciclo grave terminar. O silenciamento vale apenas para o ciclo em andamento; após a recuperação e um novo evento grave, o buzzer volta a tocar. Na falha de leitura, o sistema não usa valores inválidos para gerar alarme de calor: mostra a falha, pisca o LED amarelo e mantém o buzzer desligado. Esses limites são parâmetros de demonstração do protótipo, não critérios clínicos ou alertas meteorológicos oficiais.
 
 <div align="center">
-  <sub>Figura 7 – Circuito do protótipo inicial simulado no Wokwi.</sub><br>
+  <sub>Figura 9 – Circuito do protótipo inicial simulado no Wokwi.</sub><br>
   <img src="assets/esquema_eletrico_wokwi.png" width="100%" alt="Circuito do protótipo inicial no simulador Wokwi, com ESP32-S3, DHT22, LCD 20x4, LEDs, buzzer e botões"><br>
   <sup>Fonte: Elaborado pelos autores (2026).</sup>
 </div>
 
 #### Esquema elétrico completo da solução
 
-Além do circuito funcional demonstrado no Wokwi, o projeto possui um esquema elétrico completo para orientar a montagem física. Ele detalha a alimentação e os componentes da solução. Na alimentação pela rede, a fonte chaveada recebe 220 V~ da tomada e fornece 12 V; um conversor step-down LM2596 reduz essa tensão para 5 V. Como alternativa, uma bateria de 9 V alimenta um segundo step-down, também ajustado para 5 V. Uma chave seleciona entre as duas fontes, e uma chave geral liga ou desliga o circuito após essa seleção.
+Além do circuito funcional demonstrado no Wokwi, o projeto possui um esquema elétrico completo para orientar a montagem física. A **Figura 10** apresenta esse esquema. Ele detalha a alimentação e os componentes da solução. Na alimentação pela rede, a fonte chaveada recebe 220 V~ da tomada e fornece 12 V; um conversor step-down LM2596 reduz essa tensão para 5 V. Como alternativa, uma bateria de 9 V alimenta um segundo step-down, também ajustado para 5 V. Uma chave seleciona entre as duas fontes, e uma chave geral liga ou desliga o circuito após essa seleção.
 
 No circuito completo, a parte de monitoramento inclui a ESP32-S3, o buzzer, três LEDs com resistores, o sensor DHT22 para temperatura e umidade relativa, o receptor GPS/GNSS GY-NEO6MV2 e o sensor de vazão YF-S201, destinado ao monitoramento do fluxo de água. O esquema também representa um display LCD TFT de 2,8 polegadas. Sua implementação deverá ser decidida após avaliar alimentação, interface, disponibilidade de pinos e integração com o firmware. O protótipo Wokwi documentado acima usa um LCD 20×4 por I2C. A etapa de alimentação por rede/bateria e as chaves do esquema completo não são simuladas no Wokwi.
 
 <div align="center">
-  <sub>Figura 8 – Esquema elétrico completo previsto para a solução física.</sub><br>
+  <sub>Figura 10 – Esquema elétrico completo previsto para a solução física.</sub><br>
   <img src="assets/esquema_eletrico_completo.png" width="100%" alt="Esquema elétrico completo da solução, com alimentação selecionável pela rede ou bateria, conversores step-down, chave geral e circuito de monitoramento"><br>
   <sup>Fonte: Elaborado pelos autores (2026).</sup>
 </div>
@@ -757,6 +755,8 @@ BELO HORIZONTE (Município). Secretaria Municipal de Meio Ambiente. **Refúgios 
 
 BNDES. **Fundo Clima – Desenvolvimento Urbano Resiliente e Sustentável**. Rio de Janeiro: BNDES, [s.d.]. Disponível em: https://www.bndes.gov.br/wps/portal/site/home/financiamento/produto/fundo-clima/fundo-clima-desenvolvimento-urbano-resiliente-sustentavel. Acesso em: 21 out. 2026.
 
+BR ELETRÔNICA. **Sensor de fluxo de água YF-S201, 1–30 L/min**. [S.l.]: BR Eletrônica, [s.d.]. Disponível em: https://www.breletronica.com.br/sensor-hall-fluxo-vazao-agua-yf-s201-12-30lm. Acesso em: 22 out. 2026.
+
 BRASIL. **Lei Complementar nº 182, de 1º de junho de 2021**: institui o marco legal das startups e do empreendedorismo inovador. Brasília: Presidência da República, 2021a. Disponível em: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp182.htm. Acesso em: 21 out. 2026.
 
 BRASIL. **Lei nº 12.965, de 23 de abril de 2014**. Estabelece princípios, garantias, direitos e deveres para o uso da Internet no Brasil (Marco Civil da Internet). Brasília, DF: Presidência da República, 2014. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm. Acesso em: 20 out. 2026.
@@ -777,6 +777,8 @@ CASA DA ROBÓTICA. **Sensor de temperatura e umidade DHT22 AM2302**. [S.l.]: Cas
 
 COR RIO. **Níveis de Calor**. Rio de Janeiro: Centro de Operações e Resiliência da Prefeitura do Rio de Janeiro, [s.d.]. Disponível em: https://cor.rio/niveis-de-calor/. Acesso em: 21 out. 2026.
 
+CURTO CIRCUITO. **Display TFT 2,8″ SPI**. [S.l.]: Curto Circuito, [s.d.]. Disponível em: https://curtocircuito.com.br/display-tft-2-8-spi-touch-screen-st7735.html. Acesso em: 22 out. 2026.
+
 DEFESA CIVIL DE SANTO ANDRÉ. **Boletim mensal**: fevereiro de 2026. Santo André: Defesa Civil de Santo André, 2026. Disponível em: https://portais.santoandre.sp.gov.br/defesacivil/wp-content/uploads/sites/6/2026/05/Boletim-Defesa-Civil-Fev2026-1.pdf. Acesso em: 20 out. 2026.
 
 DEFESA CIVIL DE SANTO ANDRÉ. **Plano de Contingência para o Período de Chuvas de Verão (POCV) 2025-2026**. Santo André: Defesa Civil de Santo André, set. 2025. Disponível em: https://portais.santoandre.sp.gov.br/defesacivil/wp-content/uploads/sites/6/2025/10/Plano-de-Contigencia-Chuvas-de-Verao-2025_2026-Consulta-Publica.pdf. Acesso em: 21 out. 2026.
@@ -794,6 +796,26 @@ DIÁRIO DO GRANDE ABC. Santo André amplia práticas de Soluções Baseadas na N
 DIÁRIO DO GRANDE ABC. Santo André integra saneamento ambiental com gestão de drenagem. **Diário do Grande ABC**, Santo André, 14 jan. 2026b. Disponível em: https://www.dgabc.com.br/Noticia/4279429/santo-andre-integra-saneamento-ambiental-com-gestao-de-drenagem. Acesso em: 15 out. 2026.
 
 DIÁRIO DO GRANDE ABC. Santo André tem diferença de 7,5 °C de temperatura. **Diário do Grande ABC**, Santo André, 29 ago. 2026c. Disponível em: https://www.dgabc.com.br/Noticia/4343965/santo-andre-tem-diferenca-de-7-5%C2%B0c-de-temperatura. Acesso em: 19 out. 2026.
+
+DR. ELETRÔNICO. **Módulo regulador de tensão step-down LM2596**. [S.l.]: Dr. Eletrônico, [s.d.]. Disponível em: https://www.dreletronico.com.br/produto/modulo-regulador-de-tensao-step-down-lm2596/. Acesso em: 22 out. 2026.
+
+ELETRO LIGHT. **Fonte chaveada slim 12 V, 5 A, 60 W, capa preta**. [S.l.]: Eletro Light, [s.d.]. Disponível em: https://www.eletrolight.com.br/fonte-chaveada-slim-12v-5a-60w-capa-preta-07878. Acesso em: 22 out. 2026.
+
+ELETROGATE. **Barra de pinos macho 1×40**. [S.l.]: Eletrogate, [s.d.]a. Disponível em: https://www.eletrogate.com/barra-de-pinos. Acesso em: 22 out. 2026.
+
+ELETROGATE. **Barra de soquete fêmea 1×40**. [S.l.]: Eletrogate, [s.d.]b. Disponível em: https://www.eletrogate.com/barra-de-pinos-femea-1x40-180. Acesso em: 22 out. 2026.
+
+ELETROGATE. **Buzzer ativo 5 V**. [S.l.]: Eletrogate, [s.d.]c. Disponível em: https://www.eletrogate.com/buzzer-ativo-5v. Acesso em: 22 out. 2026.
+
+ELETROGATE. **Conector borne KRE de 2 vias**. [S.l.]: Eletrogate, [s.d.]d. Disponível em: https://www.eletrogate.com/conector-borne-kre-2-vias. Acesso em: 22 out. 2026.
+
+ELETROGATE. **Conector borne KRE de 3 vias**. [S.l.]: Eletrogate, [s.d.]e. Disponível em: https://www.eletrogate.com/conector-borne-kre-3-vias. Acesso em: 22 out. 2026.
+
+ELETROGATE. **LED difuso de 5 mm**. [S.l.]: Eletrogate, [s.d.]f. Disponível em: https://www.eletrogate.com/led. Acesso em: 22 out. 2026.
+
+ELETROGATE. **Mini chave gangorra de 2 terminais**. [S.l.]: Eletrogate, [s.d.]g. Disponível em: https://www.eletrogate.com/mini-chave-gangorra-2-terminais. Acesso em: 22 out. 2026.
+
+FIND COMP ELETRONICS BRAZIL. **Conector IEC C14 para painel, 250 V, 3 pinos**. [S.l.]: Find Comp Electronics Brazil, [s.d.]. Disponível em: https://www.findcomp.com.br/conector-iec-c14-para-painel-250v-3-pinos-adam-tech-iec-a-3. Acesso em: 22 out. 2026.
 
 IBGE. **Censo Demográfico 2022**: Tabela 4714 – População residente, área da unidade territorial e densidade demográfica. Rio de Janeiro: IBGE, 2022a. Disponível em: https://sidra.ibge.gov.br/tabela/4714. Acesso em: 21 out. 2026.
 
@@ -835,9 +857,9 @@ SEMASA. **Dispositivo IoT para refúgios climáticos**: Termo de Abertura do Pro
 
 SEMASA. **Estrutura e história**. Santo André: SEMASA, [s.d.]a. Disponível em: https://portais.santoandre.sp.gov.br/semasa/institucional-2/. Acesso em: 20 out. 2026.
 
-SEMASA. **Kickoff do projeto**: Santo André contra o calor extremo. Apresentação em PDF. Santo André: SEMASA, 2026c. Apresentação de 16 out. 2026, por Elaine Colin, Alessandra Katrip e Fernando Cruseiro, no kickoff do projeto com o Inteli.
-
 SEMASA. **Santo André contra o calor extremo**: estratégia de adaptação climática e mitigação de ilhas de calor urbanas. Santo André: Serviço Municipal de Saneamento Ambiental de Santo André; Secretaria de Meio Ambiente e Mudanças Climáticas, 2026b.
+
+SEMASA. **Santo André contra o calor extremo**: kickoff do projeto. Apresentação em PDF. Santo André: SEMASA, 2026c. Apresentação de 16 out. 2026, por Elaine Colin, Alessandra Katrip e Fernando Cruseiro, no kickoff do projeto com o Inteli.
 
 SEMASA. **Semasa em números**: ano base 2025. Santo André: SEMASA, [s.d.]b. Disponível em: https://portais.santoandre.sp.gov.br/semasa/institucional/semasa-em-numeros/. Acesso em: 20 out. 2026.
 
