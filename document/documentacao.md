@@ -103,7 +103,7 @@ _Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvi
 <div align="center">
   <sub>Figura 1 – Cinco forças de Porter aplicadas ao SEMASA</sub><br>
   <img src="../assets/cinco-forcas-semasa.png" width="100%" alt="Diagrama das cinco forças de Porter do SEMASA, com a rivalidade entre concorrentes no centro e, ao redor, fornecedores, novos entrantes, clientes e substitutos, cada um com seu nível e três evidências"><br>
-  <sup>Fonte: Autoria própria, com base nas referências citadas nesta seção.</sup>
+  <sup>Fonte: Autoria própria, adaptado do template da turma, com base nas referências citadas nesta seção.</sup>
 </div>
 
 &emsp;Os parágrafos a seguir detalham o nível, a justificativa e as fontes de cada força.
@@ -143,7 +143,7 @@ _Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvi
 <div align="center">
   <sub>Figura 2 – Análise SWOT do SEMASA</sub><br>
   <img src="../assets/swot-semasa.png" width="100%" alt="Quadrante SWOT do SEMASA com forças, fraquezas, oportunidades e ameaças"><br>
-  <sup>Fonte: Autoria própria, com base nas referências citadas nesta seção.</sup>
+  <sup>Fonte: Autoria própria, adaptado do template da turma, com base nas referências citadas nesta seção.</sup>
 </div>
 
 &emsp;Entre as forças, o SEMASA reúne drenagem, resíduos e gestão ambiental numa só autarquia (DIÁRIO DO GRANDE ABC, 2026b), já executa Soluções Baseadas na Natureza no Centro (DIÁRIO DO GRANDE ABC, 2026a) e tem 61,9% do território em macrozona de proteção ambiental (DEVIENNE, 2023). Conta ainda com diagnóstico próprio das ilhas de calor, que cruzou dados da Defesa Civil e da plataforma UrbVerde (SEMASA, 2026b), e com a rede municipal de dados, formada por estações meteorológicas, câmeras e o SIGA (informação verbal)[^kickoff].
@@ -177,7 +177,7 @@ _Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvi
 
 | Etapa | Quem | O que acontece | Referência |
 |---|---|---|---|
-| 1. Instalação e cadastro | SEMASA e equipe técnica | O município define os locais. O dispositivo é instalado ao ar livre em um Ponto de Sombra, com alimentação pela rede ou por bateria, e é cadastrado no painel, vinculado a um único refúgio. | TAPI; RF011; RN07; Seção 3.1.7 |
+| 1. Instalação e cadastro | SEMASA e equipe técnica | O município define os locais. O dispositivo é instalado em um Ponto de Sombra, de preferência em área coberta e com tomada (R3), aberta ou fechada conforme o local que o SEMASA definir (R9), com alimentação pela rede ou por bateria, e é cadastrado no painel, vinculado a um único refúgio. | TAPI; RF011; RN07; Seção 3.1.5 (R3 e R9); Seção 3.1.7 |
 | 2. Medição contínua | Dispositivo | Lê a temperatura e a umidade a cada ciclo (2 s no protótipo) e classifica o nível de conforto. Se o sensor falha, o display mostra `--` e nenhum dado errado é apresentado. | RF001 a RF004; RN01; Seção 3.4.1 |
 | 3. Uso no refúgio | Munícipes | A pessoa lê o nível no display e nos LEDs (verde, amarelo e vermelho), sem celular nem cadastro. No nível grave o aviso sonoro soa e pode ser silenciado. As orientações curtas estão planejadas. | RF005 a RF007; RN03; RN15 |
 | 4. Envio dos dados | Dispositivo | Publica as leituras por WiFi, em MQTT. Sem rede, continua medindo e comunicando no local. | RF008 a RF010; RN20 |
@@ -312,14 +312,14 @@ _Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvi
 
 #### 3.1.6.3 Quais são os dados coletados
 
-&emsp;A solução foi desenhada para não coletar dado pessoal no dispositivo, como pede o TAPI (SEMASA, 2026a). A **Tabela 3** mapeia os dados de cada parte da solução. Os únicos dados pessoais, ou seja, informações ligadas a uma pessoa identificada ou identificável (BRASIL, 2018), ficam no painel de gestão: o login dos servidores do SEMASA, o cookie de sessão e os registros de acesso. A interface da população é a sinalização no próprio dispositivo, sem acesso por navegador, e por isso não coleta dado.
+&emsp;A solução foi desenhada para não coletar dado pessoal no dispositivo, como pede o TAPI (SEMASA, 2026a). A **Tabela 3** mapeia os dados de cada parte da solução. Os únicos dados pessoais, ou seja, informações ligadas a uma pessoa identificada ou identificável (BRASIL, 2018), ficam no painel de gestão: o login dos servidores do SEMASA, o cookie de sessão e os registros de acesso, que incluem o endereço IP, um dado que o servidor registra sozinho e que o usuário não informa. A solução não coleta a localização das pessoas que usam o refúgio (RN18). A interface da população é a sinalização no próprio dispositivo, sem acesso por navegador, e por isso não coleta dado.
 
 <div align="center"><sub>Tabela 3 – Mapa dos dados tratados pela solução</sub></div>
 
 | Parte da solução | Dado | Dado pessoal? | Origem | Finalidade | Armazenamento | Retenção |
 |---|---|:---:|---|---|---|---|
 | Dispositivo | Temperatura, umidade, data e hora, identificador do dispositivo e local do refúgio | Não | Sensor | Informar o conforto térmico e formar o histórico do refúgio | Servidor em nuvem da solução | Enquanto durar o programa (dado ambiental) |
-| Painel de gestão | Nome, e-mail institucional, senha armazenada com hash, cookie de sessão e registros de acesso | Sim | Cadastro feito pelo SEMASA e acesso do servidor ao painel | Controle de acesso e auditoria | Servidor em nuvem da solução | Cadastro: enquanto durar o vínculo do servidor; cookie: até o fim da sessão; registros de acesso: 6 meses, prazo de referência do Marco Civil da Internet (BRASIL, 2014) |
+| Painel de gestão | Nome, e-mail institucional, senha armazenada com hash, cookie de sessão e registros de acesso, com endereço IP | Sim | Cadastro feito pelo SEMASA e acesso do servidor ao painel; o endereço IP é registrado automaticamente | Controle de acesso e auditoria | Servidor em nuvem da solução | Cadastro: enquanto durar o vínculo do servidor; cookie: até o fim da sessão; registros de acesso: 6 meses, prazo de referência do Marco Civil da Internet (BRASIL, 2014) |
 
 <div align="center"><sup>Fonte: Autoria própria.</sup></div>
 
@@ -437,7 +437,7 @@ A fonte bivolt de 12 V alimenta um conversor LM2596 ajustado para 5 V; um segund
 
 ### 3.2.1. Personas (sprint 1)	
 
-&emsp;As personas representam os três perfis que usam a solução no dia a dia. Dona Cida procura o Ponto de Sombra durante uma onda de calor e lê a interface local do dispositivo; Alice Nunes acompanha os dados dos pontos no painel em nuvem do SEMASA; e Willy Moussa recebe os avisos de manutenção e de reabastecimento. As **Figuras 6, 7 e 8** apresentam as fichas.
+&emsp;As personas representam os três perfis que usam a solução no dia a dia. Dona Cida procura o Ponto de Sombra durante uma onda de calor e lê a interface local do dispositivo; Alice Nunes acompanha os dados dos pontos no painel em nuvem do SEMASA; e Willy Moussa recebe os avisos de manutenção e de reabastecimento. As **Figuras 6, 7 e 8** apresentam as fichas. Nas fichas, os estados "bom", "atenção" e "perigo" da Dona Cida correspondem aos níveis confortável, atenção e grave do RF004. O aviso no celular do Willy e a exportação de dados da Alice não têm requisito funcional na Sprint 1: são desejos dos usuários, que o painel pode atender na evolução com o status e o destaque dos dispositivos (RF018 e RF019).
 
 &emsp;A construção seguiu quatro etapas. Primeiro, o grupo reuniu as informações do TAPI e do projeto-piloto *Santo André contra o calor extremo* (SEMASA, 2026a, 2026b): os stakeholders, os grupos mais vulneráveis ao calor, os bairros prioritários e as restrições do projeto. Depois, sintetizou esse material em [`levantamento-personas.md`](outros/levantamento-personas.md). Ali, os seis stakeholders do TAPI foram avaliados e três foram escolhidos por usarem a solução diretamente; Defesa Civil, Secretaria de Saúde e equipe técnica ficaram de fora porque fornecem dados ou constroem o sistema, mas não o operam. Em seguida, o grupo definiu um template próprio com apresentação, informações demográficas, background, dores, necessidades e desejos, cenários de interação, interesses e hábitos, letramento digital e citações. Por fim, preencheu uma ficha por perfil. Dores, necessidades e desejos foram ordenados em três níveis de importância em relação ao calor extremo (crítica, importante e desejável), e cada ficha foi conferida contra as restrições do TAPI, como a proibição de coletar dados pessoais.
 
@@ -468,8 +468,6 @@ _Coloque aqui seu Mapa de Jornada do Usuário (seguindo as instruções na descr
 _Coloque aqui seu Storyboard (seguindo as instruções na descrição do artefato)_
 
 ## 3.3. Solução Técnica	
-
-_Nesta seção, detalhe a especificação da solução, de acordo com o disposto nas subseções._
 
 ### 3.3.1. Requisitos Funcionais (sprint 1, refinar e atualizar até sprint 5)
 
@@ -652,8 +650,6 @@ A revisão deverá incluir comentários sobre cada ponto levantado, mostrando co
 
 
 ## 3.4. Resultados	
-
-_Nesta seção, detalhe os resultados obtidos com a implementação, de acordo com o disposto nas subseções._
 
 ### 3.4.1. Protótipo Inicial do Projeto usando o Simulador Wokwi (sprint 1)
 
