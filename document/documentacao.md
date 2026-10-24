@@ -612,7 +612,7 @@ Os limites usados nesta versão demonstrativa são: **confortável** quando a te
 
 <div align="center">
   <sub>Figura 7 – Circuito do protótipo inicial simulado no Wokwi.</sub><br>
-  <img src="assets/esquema_eletrico_wokwi.png" width="100%" alt="Circuito do protótipo inicial no simulador Wokwi, com ESP32-S3, DHT22, LCD 20x4, LEDs, buzzer e botões"><br>
+  <img src="assets/wokwi/esquema_eletrico_wokwi.png" width="100%" alt="Circuito do protótipo inicial no simulador Wokwi, com ESP32-S3, DHT22, LCD 20x4, LEDs, buzzer e botões"><br>
   <sup>Fonte: Elaborado pelos autores (2026).</sup>
 </div>
 
