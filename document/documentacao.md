@@ -572,17 +572,17 @@ As regras propostas a seguir traduzem as diretrizes do TAPI para o tratamento da
 
 ### 3.3.4. Matriz de Rastreabilidade (RTM) (sprints 1 a 5)
 
-A matriz relaciona as personas da Seção 3.2.1 aos requisitos funcionais, às regras de negócio e aos casos especificados no [planejamento de testes](outros/planejamento-rn-rtm.md). Os casos CT-RN verificam diretamente cada regra de negócio, enquanto os casos CT-RF complementam os comportamentos funcionais que não são totalmente cobertos por uma RN isolada. Os casos CT01 a CT10 representam a cobertura prevista no protótipo Wokwi, mas não são tratados como evidência executada enquanto não houver resultado observado, captura ou log registrado na Seção 3.4.1. Para cada evidência ainda indisponível, a matriz informa a sprint prevista para execução.
+A matriz relaciona as personas da Seção 3.2.1 aos requisitos funcionais, às regras de negócio e aos casos especificados no [planejamento de testes](outros/planejamento-rn-rtm.md). Os casos CT-RN verificam diretamente cada regra de negócio, enquanto os casos CT-RF complementam os comportamentos funcionais que não são totalmente cobertos por uma RN isolada. No protótipo Wokwi, CT01, CT03, CT07 e CT09 têm capturas nas Figuras 11 a 14; CT02, CT04, CT05, CT06, CT08 e CT10 têm resultados registrados no Monitor Serial na Seção 3.4.1. A matriz identifica as evidências disponíveis para cada requisito e mantém como planejados os testes de integração e de sprints futuras.
 
 | Persona | RF | RN aplicável | Caso de Teste | Evidência ou status da evidência |
 |---------|----|-------------|---------------|---------------------------------|
-| Dona Cida | RF001 | RN01 e RN19 | CT-RN01 e CT-RN19; cobertura Wokwi prevista em CT01 e CT09 | Planejada para a Sprint 1; sem resultado observado, captura ou log registrado. |
-| Dona Cida | RF002 | RN01 e RN19 | CT-RN01 e CT-RN19; cobertura Wokwi prevista em CT01 e CT09 | Planejada para a Sprint 1; sem resultado observado, captura ou log registrado. |
-| Dona Cida e Willy Moussa | RF003 | RN01 e RN09 | CT-RN01 e CT-RN09; cobertura Wokwi prevista em CT09 e CT10 | Planejada para a Sprint 1; sem resultado observado, captura ou log registrado. |
-| Dona Cida | RF004 | RN01, RN02, RN06 e RN19 | CT-RN01, CT-RN02, CT-RN06 e CT-RN19; cobertura Wokwi prevista em CT01 a CT06 | Planejada para a Sprint 1; sem resultado observado, captura ou log registrado. |
-| Dona Cida | RF005 | RN03, RN06, RN19 e RN21 | CT-RN03, CT-RN06, CT-RN19 e CT-RN21; cobertura Wokwi prevista em CT01 a CT06, CT09 e CT10 | Cobertura local planejada para a Sprint 1 e restrições de integração para a Sprint 3; sem evidência disponível. |
+| Dona Cida | RF001 | RN01 e RN19 | CT-RN01 e CT-RN19; cobertura Wokwi em CT01 e CT09 | CT01: Figura 11; CT09: Figura 14. |
+| Dona Cida | RF002 | RN01 e RN19 | CT-RN01 e CT-RN19; cobertura Wokwi em CT01 e CT09 | CT01: Figura 11; CT09: Figura 14. |
+| Dona Cida e Willy Moussa | RF003 | RN01 e RN09 | CT-RN01 e CT-RN09; cobertura Wokwi em CT09 e CT10 | CT09: Figura 14; CT10: registro do Monitor Serial na Seção 3.4.1. |
+| Dona Cida | RF004 | RN01, RN02, RN06 e RN19 | CT-RN01, CT-RN02, CT-RN06 e CT-RN19; cobertura Wokwi em CT01 a CT06 | CT01: Figura 11; CT03: Figura 12 e log de 32,0 °C; CT02 e CT04–CT06: registros do Monitor Serial na Seção 3.4.1. |
+| Dona Cida | RF005 | RN03, RN06, RN19 e RN21 | CT-RN03, CT-RN06, CT-RN19 e CT-RN21; cobertura Wokwi em CT01 a CT06, CT09 e CT10 | CT01: Figura 11; CT09: Figura 14; CT02–CT06 e CT10: registros do Monitor Serial na Seção 3.4.1. Integrações permanecem planejadas para a Sprint 3. |
 | Dona Cida | RF006 | RN04, RN06 e RN21 | CT-RN04, CT-RN06 e CT-RN21 | Orientações planejadas para a Sprint 2 e restrições de integração para a Sprint 3; sem evidência disponível. |
-| Dona Cida | RF007 | RN15 | CT-RN15; cobertura Wokwi prevista em CT07 e CT08 | Planejada para a Sprint 1; sem resultado observado, captura ou log registrado. |
+| Dona Cida | RF007 | RN15 | CT-RN15; cobertura Wokwi em CT07 e CT08 | CT07: Figura 13; CT08: registro de silenciamento, recuperação e rearme do alarme no Monitor Serial na Seção 3.4.1. |
 | Dona Cida e Willy Moussa | RF008 | RN20 | CT-RN20 | Planejada para a Sprint 3; sem evidência disponível. |
 | Willy Moussa e Alice Nunes | RF009 | RN08, RN09, RN16 e RN18 | CT-RN08, CT-RN09, CT-RN16 e CT-RN18 | Planejada para a Sprint 3; sem evidência disponível. |
 | Willy Moussa e Alice Nunes | RF010 | RN20 | CT-RN20 e CT-RF010 | Planejada para a Sprint 3; sem evidência disponível. |
@@ -665,8 +665,8 @@ Os limites usados nesta versão demonstrativa são: **confortável** quando a te
 
 <div align="center">
   <sub>Figura 9 – Circuito do protótipo inicial simulado no Wokwi.</sub><br>
-  <img src="assets/esquema_eletrico_wokwi.png" width="100%" alt="Circuito do protótipo inicial no simulador Wokwi, com ESP32-S3, DHT22, LCD 20x4, LEDs, buzzer e botões"><br>
-  <sup>Fonte: Elaborado pelos autores (2026).</sup>
+  <img src="assets/wokwi/esquema_eletrico_wokwi.png" width="100%" alt="Circuito do protótipo inicial no simulador Wokwi, com ESP32-S3, DHT22, LCD 20x4, LEDs, buzzer e botões"><br>
+  <sup>Fonte: Autoria própria.</sup>
 </div>
 
 #### Esquema elétrico completo da solução
@@ -678,7 +678,7 @@ No circuito completo, a parte de monitoramento inclui a ESP32-S3, o buzzer, trê
 <div align="center">
   <sub>Figura 10 – Esquema elétrico completo previsto para a solução física.</sub><br>
   <img src="assets/esquema_eletrico_completo.png" width="100%" alt="Esquema elétrico completo da solução, com alimentação selecionável pela rede ou bateria, conversores step-down, chave geral e circuito de monitoramento"><br>
-  <sup>Fonte: Elaborado pelos autores (2026).</sup>
+  <sup>Fonte: Autoria própria.</sup>
 </div>
 
 Os casos abaixo usam os controles de temperatura e umidade do DHT22 no Wokwi. Para cada leitura, aguarde até 2 s pela atualização. Quando indicado, pressione e solte o botão correspondente. As saídas descritas podem ser conferidas nos LEDs, no buzzer, nas quatro linhas do LCD e no Monitor Serial (115200 baud).
@@ -695,6 +695,48 @@ Os casos abaixo usam os controles de temperatura e umidade do DHT22 no Wokwi. Pa
 | CT08 | Encerramento e novo ciclo grave | DHT22 e botão de silenciar | Após CT07, retornar a 25 °C/50% e depois elevar para 32 °C/50% | LED verde e depois LED vermelho/buzzer; LCD e Serial | Na recuperação, verde aceso e buzzer desligado; no novo evento grave, vermelho e buzzer contínuo | Verifica que o silenciamento não fica permanente: a recuperação encerra o ciclo e um novo evento grave rearma o buzzer. |
 | CT09 | Falha simulada do sensor | Botão de falha do sensor | Pressionar uma vez para ativar a simulação de falha | LED amarelo, buzzer, LCD e Serial | Amarelo piscante; buzzer desligado; LCD mostra `--` nas leituras e `FALHA SIMULADA`; Serial registra a falha | Representa uma entrada indisponível e confirma que leituras inválidas não são apresentadas como medições nem acionam alarme de calor. |
 | CT10 | Recuperação após falha simulada | Botão de falha e DHT22 | Pressionar novamente o botão de falha; manter 25 °C/50% | LEDs, buzzer, LCD e Serial | Amarelo deixa de piscar; verde aceso; buzzer desligado; leituras e `CONFORTAVEL` voltam a ser exibidos | Confirma que, ao encerrar a falha simulada, o protótipo retoma a leitura e a sinalização normal. |
+
+As **Figuras 11 a 14** registram quatro situações complementares da tabela. A Figura 11 apresenta a operação confortável, sem alerta indevido; a Figura 12 mostra o estado grave por temperatura; a Figura 13 evidencia o silenciamento do buzzer com a indicação visual vermelha mantida; e a Figura 14 mostra a falha simulada, com valores indisponíveis e aviso no LCD e no Monitor Serial. Foram escolhidos por cobrirem a operação nominal, o alerta prioritário, a interação da pessoa usuária e o tratamento de uma entrada indisponível. Os demais casos da Sprint 1 foram executados no simulador e seus resultados estão registrados na tabela complementar de logs abaixo.
+
+<div align="center">
+  <sub>Figura 11 – CT01: condição confortável, com LED verde aceso e leitura de 25,6 °C e 50% de umidade no LCD.</sub><br>
+  <img src="assets/wokwi/ct_01.png" width="100%" alt="Captura do Wokwi no CT01: ESP32-S3, DHT22, LCD com temperatura de 25,6 graus Celsius, umidade de 50 por cento e estado confortável; LED verde aceso"><br>
+  <sup>Fonte: Autoria própria, captura do simulador Wokwi (2026).</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 12 – CT03: condição grave por temperatura; a captura registra 32,4 °C, acima do limite configurado de 32 °C, com LED vermelho e alarme ativo.</sub><br>
+  <img src="assets/wokwi/ct_03.png" width="100%" alt="Captura do Wokwi no CT03: temperatura de 32,4 graus Celsius, umidade de 50 por cento, estado grave com alarme ativo no LCD, LED vermelho aceso e buzzer sinalizando"><br>
+  <sup>Fonte: Autoria própria, captura do simulador Wokwi (2026).</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 13 – CT07: alarme grave silenciado pelo botão; o LCD informa o silenciamento e o LED vermelho permanece aceso.</sub><br>
+  <img src="assets/wokwi/ct_07.png" width="100%" alt="Captura do Wokwi no CT07: temperatura de 43,5 graus Celsius, estado grave silenciado no LCD, LED vermelho permanece aceso e Monitor Serial registra o silenciamento do alarme"><br>
+  <sup>Fonte: Autoria própria, captura do simulador Wokwi (2026).</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 14 – CT09: falha simulada do sensor, indicada por leituras indisponíveis no LCD, aviso no Monitor Serial e LED amarelo piscante.</sub><br>
+  <img src="assets/wokwi/ct_09.png" width="100%" alt="Captura do Wokwi no CT09: LCD mostra temperatura e umidade indisponíveis e falha simulada, Monitor Serial registra a falha e LED amarelo aparece aceso durante a piscada"><br>
+  <sup>Fonte: Autoria própria, captura do simulador Wokwi (2026).</sup>
+</div>
+
+Além das quatro capturas, os casos restantes foram executados no mesmo projeto Wokwi. A **Tabela 6** registra as entradas ajustadas e os resultados observados no Monitor Serial; para CT08 e CT10, também registra as mensagens de transição após a ação no botão. O CT03 foi repetido em 32,0 °C para verificar o limite exato, pois a captura da Figura 12 registra 32,4 °C.
+
+<div align="center"><sub>Tabela 6 – Registros complementares de execução dos casos de teste no Wokwi</sub></div>
+
+| Caso | Entrada e ação executadas | Resultado observado no Monitor Serial | Verificação |
+|------|---------------------------|---------------------------------------|-------------|
+| CT02 | 29,0 °C e 50% UR; depois 31,0 °C e 50% UR | `Estado: ATENCAO` nas duas leituras | A faixa de atenção inclui o limite de 29 °C e temperaturas entre 30 °C e abaixo de 32 °C. |
+| CT03 | 32,0 °C e 50% UR | `Estado: GRAVE`; `Novo ciclo grave iniciado.` | O limite exato de 32 °C inicia estado grave e o alarme. |
+| CT04 | 25,0 °C e 30% UR | `Estado: ATENCAO`; `Ciclo grave encerrado.` | 30% de umidade permanece em atenção; o estado grave por umidade começa abaixo de 30%. |
+| CT05 | 25,0 °C e 29% UR | `Estado: GRAVE`; `Novo ciclo grave iniciado.` | Umidade abaixo de 30% inicia estado grave mesmo com temperatura confortável. |
+| CT06 | 33,0 °C e 25% UR | `Estado: GRAVE` | As duas condições simultâneas permanecem em um único estado grave. |
+| CT08 | Em condição grave, pressionar silenciar; retornar a 25 °C/50% UR; elevar novamente para 32 °C/50% UR | `GRAVE - ALARME SILENCIADO`; depois `CONFORTAVEL` e `Ciclo grave encerrado.`; no novo evento, `GRAVE` e `Novo ciclo grave iniciado.` | O silenciamento dura até a recuperação; a próxima ocorrência grave rearma o buzzer. |
+| CT10 | Com 25 °C/50% UR, pressionar o botão de falha para ativar e pressioná-lo novamente para encerrar | `FALHA SIMULADA DO SENSOR`; após a segunda pressão, `Estado: CONFORTAVEL` | A falha simulada é informada e, quando encerrada, as leituras normais voltam sem manter o estado de falha. |
+
+<div align="center"><sup>Fonte: Autoria própria, registros do Monitor Serial do simulador Wokwi (2026).</sup></div>
 
 Nesta versão, o código comanda LEDs, buzzer e LCD, mas não mede eletricamente o retorno desses componentes. Portanto, os casos verificam as saídas observáveis no simulador e o comportamento seguro quando a entrada do sensor falha; a detecção automática de LED, buzzer ou LCD desconectado não faz parte do protótipo atual.
 
