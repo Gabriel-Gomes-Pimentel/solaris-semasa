@@ -643,6 +643,32 @@ Os casos abaixo usam os controles de temperatura e umidade do DHT22 no Wokwi. Pa
 | CT09 | Falha simulada do sensor | Botão de falha do sensor | Pressionar uma vez para ativar a simulação de falha | LED amarelo, buzzer, LCD e Serial | Amarelo piscante; buzzer desligado; LCD mostra `--` nas leituras e `FALHA SIMULADA`; Serial registra a falha | Representa uma entrada indisponível e confirma que leituras inválidas não são apresentadas como medições nem acionam alarme de calor. |
 | CT10 | Recuperação após falha simulada | Botão de falha e DHT22 | Pressionar novamente o botão de falha; manter 25 °C/50% | LEDs, buzzer, LCD e Serial | Amarelo deixa de piscar; verde aceso; buzzer desligado; leituras e `CONFORTAVEL` voltam a ser exibidos | Confirma que, ao encerrar a falha simulada, o protótipo retoma a leitura e a sinalização normal. |
 
+As capturas a seguir documentam quatro situações complementares da tabela. O CT01 registra a referência de operação confortável e ajuda a verificar que uma leitura normal não gera alerta indevido. O CT03 mostra a resposta a uma temperatura acima do limite configurado para estado grave. O CT07 evidencia o reconhecimento do alarme: o buzzer é silenciado, enquanto a indicação visual vermelha permanece ativa. O CT09 representa uma falha de entrada e permite verificar se o sistema deixa de apresentar medições como válidas e informa o problema no LCD e no Monitor Serial. Em conjunto, esses casos cobrem a operação nominal, o alerta prioritário, a interação da pessoa usuária e a comunicação segura de uma falha do sensor.
+
+<div align="center">
+  <sub>Figura 9 – CT01: condição confortável, com LED verde aceso e leitura de 25,6 °C e 50% de umidade no LCD.</sub><br>
+  <img src="assets/wokwi/ct_01.png" width="100%" alt="Captura do Wokwi no CT01: ESP32-S3, DHT22, LCD com temperatura de 25,6 graus Celsius, umidade de 50 por cento e estado confortável; LED verde aceso"><br>
+  <sup>Fonte: Elaborado pelos autores (2026), captura do simulador Wokwi.</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 10 – CT03: condição grave por temperatura; a captura registra 32,4 °C, acima do limite configurado de 32 °C, com LED vermelho e alarme ativo.</sub><br>
+  <img src="assets/wokwi/ct_03.png" width="100%" alt="Captura do Wokwi no CT03: temperatura de 32,4 graus Celsius, umidade de 50 por cento, estado grave com alarme ativo no LCD, LED vermelho aceso e buzzer sinalizando"><br>
+  <sup>Fonte: Elaborado pelos autores (2026), captura do simulador Wokwi.</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 11 – CT07: alarme grave silenciado pelo botão; o LCD informa o silenciamento e o LED vermelho permanece aceso.</sub><br>
+  <img src="assets/wokwi/ct_07.png" width="100%" alt="Captura do Wokwi no CT07: temperatura de 43,5 graus Celsius, estado grave silenciado no LCD, LED vermelho permanece aceso e Monitor Serial registra o silenciamento do alarme"><br>
+  <sup>Fonte: Elaborado pelos autores (2026), captura do simulador Wokwi.</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 12 – CT09: falha simulada do sensor, indicada por leituras indisponíveis no LCD, aviso no Monitor Serial e LED amarelo piscante.</sub><br>
+  <img src="assets/wokwi/ct_09.png" width="100%" alt="Captura do Wokwi no CT09: LCD mostra temperatura e umidade indisponíveis e falha simulada, Monitor Serial registra a falha e LED amarelo aparece aceso durante a piscada"><br>
+  <sup>Fonte: Elaborado pelos autores (2026), captura do simulador Wokwi.</sup>
+</div>
+
 Nesta versão, o código comanda LEDs, buzzer e LCD, mas não mede eletricamente o retorno desses componentes. Portanto, os casos verificam as saídas observáveis no simulador e o comportamento seguro quando a entrada do sensor falha; a detecção automática de LED, buzzer ou LCD desconectado não faz parte do protótipo atual.
 
 ### 3.4.2. Protótipo Físico do Projeto (offline) (sprint 2)	
