@@ -162,13 +162,72 @@ _Link para os templates de negócios: https://drive.google.com/drive/folders/1lT
 
 #### 3.1.3.1 Qual é o problema a ser resolvido
 
+&emsp;O problema a ser resolvido não é a falta de refúgios, mas a falta de informação sobre eles. O município amplia Pontos de Sombra, pontos de hidratação e outros espaços para proteger a população do calor extremo, e a efetividade desses espaços depende de identificar, comunicar e acompanhar as condições de cada um (SEMASA, 2026a). Hoje isso não acontece. Quem procura um refúgio não sabe se o ambiente oferece conforto térmico naquele momento. A gestão do SEMASA não tem dados contínuos nem histórico de cada ponto para mantê-lo e avaliá-lo. E o município não consegue comprovar que cada refúgio cumpre o seu papel, o que dificulta decidir onde ampliar a rede (informação verbal)[^kickoff]. As estações da Defesa Civil medem a cidade, e não o microclima de cada refúgio (Seção 3.1.2), e o risco é maior no verão e nas ondas de calor, quando atinge sobretudo idosos, crianças e trabalhadores externos (SEMASA, 2026a).
+
 #### 3.1.3.2 Qual a solução proposta (visão de negócios)
+
+&emsp;Do ponto de vista de negócios, a solução é um sistema de IoT que o SEMASA instala em cada refúgio e opera por um painel em nuvem. Cada unidade mede a temperatura e a umidade do ar no local, informa o nível de conforto térmico a quem está ali e envia as leituras ao painel, onde a gestão forma o histórico de cada refúgio. O MVP é o protótipo funcional que mede, comunica o conforto e transmite os dados ao painel, como a Proposta descreve (Seção 1.2). Os demais entregáveis do TAPI são o painel com o histórico de cada refúgio, o acompanhamento da situação dos pontos, o estudo de viabilidade do monitoramento da água e a documentação técnica do protótipo (SEMASA, 2026a).
+
+&emsp;O custo cresce com o número de refúgios, porque cada um recebe uma unidade. Na lista de materiais (Seção 3.1.7), a configuração base soma R$ 383,52 por unidade nos itens cotados em 22 de outubro de 2026, a placa de circuito e a fiação ainda aguardam cotação, e frete e montagem não estão incluídos. Como referência ilustrativa, dez refúgios somariam R$ 3.835,20 só nesses itens, e esses valores seguem a revisão da lista de materiais. No modelo do setor público, a compra e a instalação seriam financiadas pelo município, pelo Plano Plurianual e pela Lei Orçamentária Anual (SANTO ANDRÉ, [s.d.]), ou com apoio de outras esferas, como o Fundo Clima do BNDES, que financia sistemas municipais de gestão, monitoramento e operação urbana (BNDES, [s.d.]). A fonte de recursos deste projeto ainda não está definida e deve ser confirmada com o SEMASA. A solução não substitui as estações nem os alertas da Defesa Civil: ela completa essas fontes com um dado que elas não têm, a condição de cada refúgio (Seção 3.1.1).
 
 #### 3.1.3.3 Como a solução proposta deverá ser utilizada
 
+&emsp;O **Quadro 2** descreve o uso da solução, da instalação à manutenção, com o que cada público faz e com os requisitos da Seção 3.3 que sustentam cada etapa. Das etapas, as de medição e de uso no refúgio (2 e 3) já estão no protótipo do simulador, as de envio e de acompanhamento (4 e 5) estão planejadas para as próximas sprints, e a de manutenção e água (6) é evolução.
+
+<div align="center">
+  <sub>Quadro 2 – Como a solução é utilizada, da instalação à manutenção</sub>
+
+| Etapa | Quem | O que acontece | Referência |
+|---|---|---|---|
+| 1. Instalação e cadastro | SEMASA e equipe técnica | O município define os locais. O dispositivo é instalado ao ar livre em um Ponto de Sombra, com alimentação pela rede ou por bateria, e é cadastrado no painel, vinculado a um único refúgio. | TAPI; RF011; RN07; Seção 3.1.7 |
+| 2. Medição contínua | Dispositivo | Lê a temperatura e a umidade a cada ciclo (2 s no protótipo) e classifica o nível de conforto. Se o sensor falha, o display mostra `--` e nenhum dado errado é apresentado. | RF001 a RF004; RN01; Seção 3.4.1 |
+| 3. Uso no refúgio | Munícipes | A pessoa lê o nível no display e nos LEDs (verde, amarelo e vermelho), sem celular nem cadastro. No nível grave o aviso sonoro soa e pode ser silenciado. As orientações curtas estão planejadas. | RF005 a RF007; RN03; RN15 |
+| 4. Envio dos dados | Dispositivo | Publica as leituras por WiFi, em MQTT. Sem rede, continua medindo e comunicando no local. | RF008 a RF010; RN20 |
+| 5. Acompanhamento | Gestão do SEMASA | Entra no painel com login, vê a última leitura de cada refúgio, marcada como desatualizada se a mensagem não chega, e o histórico em gráficos, com filtro de período. | RF014 a RF017; RN05; RN12 |
+| 6. Manutenção e água (evolução) | Equipes de manutenção | Veem o status de cada dispositivo e os que falharam ou ficaram sem comunicação. O monitoramento da água é um estudo de viabilidade. | RF018 e RF019; RF020 a RF025; RN11 |
+
+  <sup>Fonte: Autoria própria, com base no TAPI (SEMASA, 2026a) e nas Seções 3.3.1 e 3.3.2.</sup>
+</div>
+
 #### 3.1.3.4 Quais os benefícios trazidos pela solução proposta
 
+&emsp;Os benefícios para cada público estão detalhados na Justificativa (Seção 1.3). O **Quadro 3** liga cada um aos objetivos específicos da Seção 1.1 e diz se ele chega com o MVP ou com a evolução da solução.
+
+<div align="center">
+  <sub>Quadro 3 – Benefícios da solução, objetivos que atendem e momento em que chegam</sub>
+
+| Benefício | Para quem | Objetivo da Seção 1.1 | Quando |
+|---|---|---|---|
+| Saber, no refúgio, se o espaço oferece conforto térmico naquele momento | População, em especial idosos, crianças e trabalhadores externos | Reduzir a exposição ao calor extremo; ampliar o acesso à informação sobre os refúgios | MVP |
+| Ter a leitura atual de cada refúgio | Gestão do SEMASA | Acompanhar as condições de cada refúgio | MVP |
+| Ter o histórico de cada refúgio para avaliar se ele cumpre o seu papel | Gestão e estratégia municipal | Avaliar os refúgios ao longo do tempo; ampliar e qualificar a rede | MVP |
+| Reunir dados para expandir a estratégia e apoiar o mapeamento das ilhas de calor | Município | Reunir subsídios para expandir a estratégia municipal | MVP (histórico) e evolução (mapeamento) |
+| Identificar os dispositivos com falha ou sem comunicação | Gestão e equipes de manutenção | Apoiar a gestão e a manutenção dos refúgios | Evolução |
+| Acompanhar a água dos pontos de hidratação | Gestão e equipes de manutenção | Apoiar a gestão e a manutenção dos refúgios | Estudo de viabilidade |
+
+  <sup>Fonte: Autoria própria, com base nas Seções 1.1, 1.2 e 1.3.</sup>
+</div>
+
 #### 3.1.3.5 Qual será o critério de sucesso e qual medida será utilizada para o avaliar
+
+&emsp;O critério de sucesso é que cada refúgio com a solução instalada passe a ter informação confiável, no local e no painel, e que o SEMASA consiga usá-la para avaliar o refúgio. O **Quadro 4** traduz esse critério em medidas verificáveis e diz como cada uma será obtida. Os valores que não vêm de uma fonte do projeto são propostas do grupo e estão marcados como "a validar" com o SEMASA.
+
+<div align="center">
+  <sub>Quadro 4 – Critérios de sucesso, medidas e metas propostas</sub>
+
+| Critério de sucesso | Medida | Como obter | Meta |
+|---|---|---|---|
+| O conforto é classificado corretamente, segundo os parâmetros da RN02, ainda a validar com o SEMASA | Casos de teste do protótipo aprovados | Execução dos casos CT01 a CT10 da Seção 3.4.1, com captura ou log | 10 de 10 |
+| Nenhum dado errado é exibido ou enviado quando o sensor falha | Casos de falha aprovados (CT09, CT10, CT-RN01 e CT-RN09) | Execução dos casos, com captura ou log | 100% |
+| Os dados chegam ao painel | Percentual de leituras publicadas que aparecem no histórico e percentual de refúgios com status "online" (RN11) | Registro do painel durante um período de teste | A validar com o SEMASA |
+| A população entende o nível de conforto | Proporção dos participantes que identificam o nível e a ação indicada sem ajuda | Teste de usabilidade com usuários representativos, como idosos e trabalhadores externos | Proposta: 4 em cada 5 (a validar) |
+| A gestão consegue avaliar um refúgio | Quantas perguntas de avaliação o SEMASA responde só com o painel (o refúgio ofereceu conforto no período? houve falha?) | Sessão de validação com o SEMASA | A validar com o SEMASA |
+| As restrições do TAPI são respeitadas | Dados pessoais coletados e alertas oficiais emitidos | Inspeção das mensagens e das interfaces (RN06 e RN18) | 0 |
+
+  <sup>Fonte: Autoria própria, com base nas Seções 3.3.2, 3.3.4 e 3.4.1; as metas marcadas como "a validar" são propostas do grupo.</sup>
+</div>
+
+&emsp;Para o MVP, a solução é bem-sucedida se os critérios de classificação, de falha e de restrições forem cumpridos nos testes, e se os critérios de chegada dos dados, de entendimento pela população e de avaliação pela gestão forem confirmados com o SEMASA. A evolução da solução acrescenta novas medidas, como os dispositivos com falha identificados no painel e a água monitorada nos pontos de hidratação.
 	
 ### 3.1.4. Value Proposition Canvas (sprint 1)	
 
