@@ -47,4 +47,3 @@ As fases devem conservar os mesmos nomes, a mesma ordem e os mesmos limites nos 
 | Seção 1.3 da documentação | Lacuna de informação dentro dos refúgios e decisão da pessoa usuária entre permanecer ou seguir. |
 | TAPI do projeto — SEMASA (2026a) | Público vulnerável, contexto de uso, escopo e restrições da solução. |
 | Projeto-piloto *Santo André contra o calor extremo* — SEMASA (2026b) | Contexto dos Pontos de Sombra, refúgios climáticos e áreas urbanas prioritárias. |
-
