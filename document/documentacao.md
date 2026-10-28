@@ -611,6 +611,27 @@ A matriz relaciona as personas da Seção 3.2.1 aos requisitos funcionais, às r
 | Willy Moussa e Alice Nunes | RF025 | RN22 | CT-RN22 | Planejada para a Sprint 4; sem evidência disponível. |
 
 
+#### Rastreabilidade reversa dos casos físicos
+
+A tabela abaixo permite partir de cada CT físico para os requisitos que ele verifica. Os resultados e as evidências permanecem pendentes até a execução documentada do protótipo; as saídas indicadas nos casos da Seção 3.4.2 são expectativas, não resultados observados.
+
+| CT físico | RF verificado | RN aplicável | Evidência / resultado observado |
+|-----------|---------------|--------------|---------------------------------|
+| CT11 | RF001, RF002, RF004 e RF005 | RN01, RN02 e RN03 | Pendente de execução; sem captura ou log. |
+| CT12 | RF001, RF002, RF004 e RF005 | RN02 e RN03 | Pendente de execução; sem captura ou log. |
+| CT13 | RF001, RF002, RF004 e RF005 | RN02 e RN03 | Pendente de execução; sem captura ou log. |
+| CT14 | RF001, RF002, RF004 e RF005 | RN02 e RN03 | Pendente de execução; sem captura ou log. |
+| CT15 | RF001, RF002, RF004 e RF005 | RN02 e RN03 | Pendente de execução; sem captura ou log. |
+| CT16 | RF001, RF002, RF004 e RF005 | RN02 e RN03 | Pendente de execução; sem captura ou log. |
+| CT17 | RF001, RF002, RF003 e RF005 | RN01 e RN03 | Pendente de execução; sem captura ou log. |
+| CT18 | RF001, RF002 e RF005, quanto à continuidade do monitoramento ambiental | RN03 | Pendente de execução; sem captura ou log. O comportamento de posição sem fix não tem RF/RN específico cadastrado. |
+| CT19 | RF001, RF002 e RF005, quanto à continuidade do monitoramento ambiental | RN03 | Pendente de execução; sem captura ou log. A ausência de dados UART do GPS não tem RF/RN específico cadastrado. |
+| CT20 | RF001, RF002 e RF005, quanto à continuidade das saídas independentes do LCD | RN01 e RN03 | Pendente de execução; sem captura ou log. |
+
+CT18 e CT19 também avaliam o estado do GPS. A Seção 3.3.1 não define requisito funcional de posicionamento ou diagnóstico do receptor; por isso, a matriz não associa esse comportamento a um RF/RN que não o descreve. A continuidade das leituras ambientais nesses cenários está rastreada aos RF001, RF002 e RF005. O RF011 trata do cadastro do dispositivo com localização descritiva e não é evidência de integração ou validação do GPS. Essa lacuna deve ser resolvida se a localização GNSS permanecer como comportamento funcional do produto.
+
+CT20 verifica somente a continuidade das leituras no Serial e da sinalização por LED durante a falha do LCD. O teste não comprova o funcionamento do próprio display nem pressupõe que o circuito detecte eletricamente sua desconexão.
+
 ### 3.3.5. Arquitetura da Solução (sprint 3)
 
 _Vídeo de explicação sobre a arquitetura da solução: (coloque aqui o link do vídeo)_
