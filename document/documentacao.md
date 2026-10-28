@@ -742,6 +742,43 @@ Nesta versão, o código comanda LEDs, buzzer e LCD, mas não mede eletricamente
 
 ### 3.4.2. Protótipo Físico do Projeto (offline) (sprint 2)	
 
+#### Componentes e pinagem da montagem
+
+O protótipo físico offline usa a ESP32-S3 DevKitC-1 N16R8 e troca o DHT22 do Wokwi pelo sensor AHT10, que mede temperatura e umidade relativa por I2C. Soma-se a ele o receptor GPS GY-GPS6MV2 (GY-NEO6MV2), ligado por UART, que não existia na simulação. Os três LEDs de estado e o display LCD 20×4 por I2C seguem a função que tinham no Wokwi. A **Tabela 7** lista os componentes com a interface e a alimentação de cada um, e a **Tabela 8** registra a pinagem definida para a montagem.
+
+<div align="center"><sub>Tabela 7 – Componentes do protótipo físico offline</sub></div>
+
+| Componente | Função | Interface | Alimentação | Observação |
+|------------|--------|-----------|-------------|------------|
+| ESP32-S3 DevKitC-1 N16R8 | Microcontrolador | — | 5 V pela USB; lógica de 3,3 V | Na variante N16R8, os GPIOs 26 a 32 são da flash e da PSRAM e os GPIOs 33 a 37 são da PSRAM octal, por isso não podem ser usados. Os GPIOs 43 e 44 são o console serial (UART0), os 19 e 20 são a USB, e os 0, 3, 45 e 46 são de boot. |
+| AHT10 | Temperatura e umidade relativa | I2C, endereço 0x38 | 3,3 V | Lógica de 3,3 V, compatível com a ESP32-S3. |
+| GY-GPS6MV2 (NEO-6M) | Localização | UART, 9600 baud | 3,3 V | A saída TX é de 3,3 V. A primeira posição pode demorar alguns minutos e exige céu aberto. |
+| LED verde, amarelo e vermelho | Estado do ambiente | Saída digital | Resistor de 220 Ω em série com cada LED | Mesmas funções do Wokwi: confortável, atenção e grave. |
+| Display LCD 20×4 com módulo I2C | Leituras e estado no local | I2C, endereço 0x27 | 5 V | Os pull-ups do módulo costumam ir a 5 V. Antes de energizar, é preciso conferir se o módulo não leva 5 V às linhas SDA e SCL, que são de 3,3 V na ESP32-S3. |
+
+<div align="center"><sup>Fonte: Autoria própria (2026).</sup></div>
+
+O AHT10 e o display dividem o mesmo barramento I2C, o que não gera conflito porque os endereços são diferentes (0x38 e 0x27). Os pinos do Wokwi, como os GPIOs 25, 26, 32 e 33, não existem ou são reservados na placa física, então a montagem usa pinos livres da ESP32-S3.
+
+<div align="center"><sub>Tabela 8 – Pinagem da montagem do protótipo físico</sub></div>
+
+| Sinal | Componente | Pino da ESP32-S3 | Observação |
+|-------|------------|------------------|------------|
+| 3V3 | AHT10 e GY-GPS6MV2 | 3V3 | Alimentação de 3,3 V. |
+| 5V | Display LCD | 5V | Alimentação do display. |
+| GND | Todos os componentes | GND | Referência comum a todos os módulos. |
+| SDA | AHT10 e display LCD | GPIO 8 | I2C compartilhado entre os dois. |
+| SCL | AHT10 e display LCD | GPIO 9 | Saída, nunca um pino somente de entrada. |
+| TX do GPS | GY-GPS6MV2 | GPIO 16 (RX da ESP32-S3) | O TX do GPS vai ao RX da placa. |
+| RX do GPS | GY-GPS6MV2 | GPIO 17 (TX da ESP32-S3) | O RX do GPS vai ao TX da placa. |
+| LED verde | LED + resistor de 220 Ω | GPIO 4 | Estado confortável. |
+| LED amarelo | LED + resistor de 220 Ω | GPIO 5 | Estado de atenção. |
+| LED vermelho | LED + resistor de 220 Ω | GPIO 6 | Estado grave. |
+
+<div align="center"><sup>Fonte: Autoria própria (2026).</sup></div>
+
+Antes de energizar, a ligação deve ser conferida em três pontos: o cruzamento entre TX e RX do GPS, a alimentação de cada módulo (3,3 V ou 5 V) e o nível das linhas I2C no módulo do display. Esse mapa é a base da montagem e da estrutura do firmware.
+
 _Aqui você deve registrar diversas situações de teste, indicando exemplos de leitura (entrada) e escrita (saída) apresentadas pelo seu sistema físico. Estes registros serão utilizados para testar seus componentes, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de possíveis falhas nas leituras de entradas e saídas. <br>
 Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e descrições dos testes realizados para ilustrar o funcionamento do protótipo. Continue a numeração de CT a partir da tabela anterior. A tabela a seguir serve como exemplo._
 
