@@ -465,6 +465,10 @@ A fonte bivolt de 12 V alimenta um conversor LM2596 ajustado para 5 V; um segund
 
 _Coloque aqui seu Mapa de Jornada do Usuário (seguindo as instruções na descrição do artefato)_
 
+#### Jornada futura
+
+&emsp;Na jornada futura, a Dona Cida encontra o Solaris em seis pontos de contato, todos no próprio Ponto de Sombra e sem celular ou cadastro, já que a solução não coleta dados pessoais (RN18). O primeiro é o display, que mostra a temperatura, a umidade e o nível de conforto em linguagem simples (RF005 e RN03). O segundo é o LED, que acende em verde, amarelo ou vermelho conforme o nível (RF005) e permite entender a condição do refúgio sem ler os números. O terceiro são as orientações no display nos níveis de atenção e grave, como procurar sombra e se hidratar (RF006 e RN04). O quarto é o aviso sonoro do nível grave, com o botão que o silencia (RF007 e RN15). O quinto é a indicação de falha, em que o display mostra `--` e o LED sinaliza que a leitura não está disponível, para que nenhum dado errado seja apresentado (RF003). O sexto, previsto apenas onde houver medição de água instalada, é a indicação de água no ponto de hidratação (RF020, RF022 e RN13). Esses pontos continuam funcionando sem internet (RN20) e não são apresentados como alerta oficial (RN06).
+
 #### Storyboard
 
 &emsp;O storyboard mostra, em quadros sequenciais, como a Dona Cida, persona principal do projeto (Figura 6), usa o Solaris em um dia de onda de calor no Centro de Santo André. Ela foi escolhida porque representa a população que a solução deve proteger e porque é quem lê a interface local do dispositivo no Ponto de Sombra. Para o SEMASA, o storyboard torna concreto como o dispositivo comunica a quem está no refúgio o nível de conforto térmico (confortável, atenção ou grave, conforme o RF004) e indica os momentos em que essa sinalização precisa ser entendida sem ajuda. Cada quadro registra o ambiente e a circunstância, a ação ou decisão da Dona Cida e a reação do sistema.
