@@ -463,7 +463,17 @@ A fonte bivolt de 12 V alimenta um conversor LM2596 ajustado para 5 V; um segund
 
 ### 3.2.2. Jornada do Usuário e Storyboard (sprint 2)	
 
-_Coloque aqui seu Mapa de Jornada do Usuário (seguindo as instruções na descrição do artefato)_
+#### Jornada atual da Dona Cida
+
+A jornada atual acompanha Dona Cida, apresentada na Figura 6, em um trajeto a pé pelo Centro de Santo André no fim da manhã de um dia quente. Ela procura um Ponto de Sombra para fazer uma pausa antes de continuar seu caminho. O percurso começa quando percebe que precisa sair do calor e termina quando deixa o espaço e retoma o trajeto. As cinco fases mantêm a mesma ordem e os mesmos limites previstos para a comparação com a jornada futura. As situações e os pensamentos a seguir são uma representação construída a partir da persona e do contexto do parceiro, não observações ou falas coletadas diretamente com munícipes. Esta é a experiência anterior à solução: Dona Cida não dispõe de uma medição das condições dentro do refúgio para apoiar sua decisão.
+
+| Fase | Ação de Dona Cida | Pensamento ilustrativo | Sentimento | Ponto de contato atual |
+|---|---|---|---|---|
+| F01 — Percepção da necessidade de proteção | Caminha pela via pública e percebe o cansaço e o desconforto causados pelo calor. Decide procurar um lugar onde possa parar. | “Preciso sair do sol e descansar um pouco antes de seguir.” | Preocupação com o próprio bem-estar, causada pelo desconforto durante a caminhada. | Calçada por onde faz seu trajeto. |
+| F02 — Busca e deslocamento até um local de proteção | Observa o entorno e segue até um Ponto de Sombra que encontra no caminho, próximo à praça da UBS. | “Será que encontro um lugar com sombra sem precisar andar muito mais?” | Insegurança durante a busca, acompanhada de expectativa ao avistar um espaço de proteção. | Percurso a pé e elementos visíveis do espaço, como a cobertura ou as árvores. |
+| F03 — Chegada e avaliação do local | Entra no espaço e observa a sombra, a possibilidade de sentar e como se sente ali, comparando essas impressões com o calor da rua. | “Aqui parece melhor, mas será que o ambiente está mesmo mais agradável?” | Alívio inicial por sair do sol, seguido de dúvida por não ter uma informação sobre as condições do local. | Estrutura física do Ponto de Sombra, áreas sombreadas e bancos, quando disponíveis. |
+| F04 — Permanência e decisão | Faz uma pausa na sombra, senta-se se houver lugar e considera se já está em condições de continuar. Se houver água no local, aproveita para se hidratar. | “Já descansei o suficiente ou é melhor esperar mais um pouco?” | Algum alívio durante o descanso, mas incerteza ao decidir quanto tempo permanecer. | Sombra, assento quando disponível e acesso à água quando existente. |
+| F05 — Saída e continuidade do trajeto | Decide deixar o Ponto de Sombra e retoma a caminhada para seus compromissos. | “Vou seguir agora e procurar outra pausa se o calor voltar a me incomodar.” | Cautela ao voltar para a rua, pois a exposição ao calor continua no trajeto. | Saída do espaço e calçada por onde o deslocamento prossegue. |
 
 _Coloque aqui seu Storyboard (seguindo as instruções na descrição do artefato)_
 
