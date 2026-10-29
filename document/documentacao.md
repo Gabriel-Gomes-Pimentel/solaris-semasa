@@ -475,6 +475,20 @@ A jornada atual acompanha Dona Cida, apresentada na Figura 6, em um trajeto a p�
 | F04 — Permanência e decisão | Faz uma pausa na sombra, senta-se se houver lugar e considera se já está em condições de continuar. Se houver água no local, aproveita para se hidratar. | “Já descansei o suficiente ou é melhor esperar mais um pouco?” | Algum alívio durante o descanso, mas incerteza ao decidir quanto tempo permanecer. | Sombra, assento quando disponível e acesso à água quando existente. |
 | F05 — Saída e continuidade do trajeto | Decide deixar o Ponto de Sombra e retoma a caminhada para seus compromissos. | “Vou seguir agora e procurar outra pausa se o calor voltar a me incomodar.” | Cautela ao voltar para a rua, pois a exposição ao calor continua no trajeto. | Saída do espaço e calçada por onde o deslocamento prossegue. |
 
+##### Curva emocional e vales de frustração
+
+A curva emocional usa a mesma escala qualitativa de 1 a 5 em todas as fases. O nível 1 representa uma experiência muito desconfortável; o 2, desconforto; o 3, uma experiência mista, com alívio e dúvida; o 4, predomínio de alívio; e o 5, alívio acompanhado de confiança. Os níveis indicam uma interpretação da jornada construída a partir da persona, das ações e dos sentimentos descritos acima. Não representam respostas de entrevistas nem medições feitas com munícipes.
+
+| Fase | Nível emocional | Relação com a experiência descrita |
+|---|---:|---|
+| F01 — Percepção da necessidade de proteção | 2 | O cansaço e o calor provocam preocupação, o que leva Dona Cida a procurar proteção. |
+| F02 — Busca e deslocamento até um local de proteção | 1 | Ela continua exposta ao calor enquanto procura um lugar próximo para parar; a dúvida sobre encontrá-lo aumenta a insegurança. |
+| F03 — Chegada e avaliação do local | 2 | Sair do sol traz alívio inicial, mas ela ainda não sabe se as condições do espaço são de fato melhores. |
+| F04 — Permanência e decisão | 3 | A pausa traz algum alívio, embora permaneça a dúvida sobre quanto tempo ficar antes de seguir. |
+| F05 — Saída e continuidade do trajeto | 2 | Ao voltar para a rua, ela retoma a exposição ao calor e segue com cautela. |
+
+Do início ao fim, a curva segue a sequência 2 → 1 → 2 → 3 → 2. O vale principal está em F02: o desconforto da caminhada se soma à incerteza de encontrar um local de proteção sem prolongar o trajeto. A chegada em F03 melhora a experiência, mas não elimina a dúvida sobre as condições do refúgio, por isso a recuperação é parcial. A segunda queda ocorre em F05, quando Dona Cida deixa a sombra e volta a se expor ao calor. Cada mudança na curva corresponde à ação e ao sentimento registrados na mesma fase; não foram acrescentadas dificuldades apenas para acentuar os vales.
+
 _Coloque aqui seu Storyboard (seguindo as instruções na descrição do artefato)_
 
 ## 3.3. Solução Técnica	
