@@ -513,10 +513,10 @@ A Figura 9 reúne as cinco fases da jornada atual no mesmo modelo visual previst
 
 &emsp;Comparada à jornada atual, a mudança se concentra nas fases F03 e F04, em que a Dona Cida passa da dúvida sobre as condições do refúgio para uma decisão apoiada na medição local. As fases F01, F02 e F05 continuam marcadas pelo calor na rua, porque o Solaris atua apenas dentro do refúgio; esses vales indicam onde a experiência ainda depende de ações fora do escopo do dispositivo.
 
-&emsp;A Figura 10 apresenta a jornada futura no mesmo modelo visual da jornada atual (Figura 9). A curva emocional sobe de 2 nas fases F01 e F02 para 4 na chegada ao refúgio e 5 na permanência, quando a Dona Cida decide com base na medição local, e volta a 3 na saída, porque o calor da rua continua. Para cada fase, o mapa também registra uma oportunidade de melhoria que permanece mesmo com a solução.
+&emsp;A Figura 10 apresenta a jornada futura no mesmo modelo visual da jornada atual (Figura 9). A curva emocional fica em 2 nas fases F01 e F02, que continuam sob o calor da rua, sobe para 4 na chegada e na permanência, quando a Dona Cida decide com base na medição local, e volta a 3 na saída. A permanência não chega a 5 porque, nos níveis de atenção e grave, a informação dá segurança para decidir, mas não o alívio completo. Para cada fase, o mapa também registra uma oportunidade de melhoria que permanece mesmo com a solução.
 
 <p align="center">Figura 10 – Mapa da jornada futura da Dona Cida</p>
-<p align="center"><img src="../assets/jornada-futura-dona-cida.png" alt="Mapa vertical da jornada futura de Dona Cida em cinco fases, com ações, pensamentos, sentimentos, pontos de contato com o Solaris, oportunidades e curva emocional com picos na chegada e na permanência no refúgio" width="70%"></p>
+<p align="center"><img src="../assets/jornada-futura-dona-cida.png" alt="Mapa vertical da jornada futura de Dona Cida em cinco fases, com ações, pensamentos, sentimentos, pontos de contato com o Solaris, oportunidades e curva emocional com picos na chegada e na permanência no refúgio" width="90%"></p>
 <p align="center">Fonte: Autoria própria, com base na persona da Figura 6, nos requisitos das Seções 3.3.1 e 3.3.2 e no modelo da Figura 9.</p>
 
 #### Storyboard
