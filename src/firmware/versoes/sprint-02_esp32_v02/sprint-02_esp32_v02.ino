@@ -133,7 +133,7 @@ void iniciarSensor() {
   if (sensorDisponivel) {
     Serial.println("AHT10 inicializado em 0x38.");
   } else {
-    Serial.println("Falha ao inicializar o AHT10.");
+    Serial.println("AHT10 indisponivel; nova tentativa em 5 segundos.");
   }
 }
 
@@ -145,6 +145,8 @@ void lerSensor() {
 
   if (!sensorDisponivel) {
     leituraValida = false;
+    temperatura = NAN;
+    umidade = NAN;
     return;
   }
 
@@ -157,7 +159,10 @@ void lerSensor() {
   if (!recebeuLeitura) {
     leituraValida = false;
     sensorDisponivel = false;
-    Serial.println("AHT10 detectado, mas a leitura falhou.");
+    ultimaTentativaSensor = millis();
+    temperatura = NAN;
+    umidade = NAN;
+    Serial.println("Falha na leitura do AHT10; tentando reconectar.");
     return;
   }
 
@@ -169,6 +174,14 @@ void lerSensor() {
     isfinite(umidade) &&
     umidade >= 0.0 &&
     umidade <= 100.0;
+
+  if (!leituraValida) {
+    sensorDisponivel = false;
+    ultimaTentativaSensor = millis();
+    temperatura = NAN;
+    umidade = NAN;
+    Serial.println("Leitura invalida do AHT10; tentando reconectar.");
+  }
 }
 
 void definirEstado() {
