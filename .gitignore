@@ -36,3 +36,6 @@
 *.exe
 *.out
 *.app
+
+# Instruções locais para assistentes de IA
+/AGENTS.md

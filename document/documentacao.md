@@ -495,64 +495,72 @@ A Figura 9 reúne as cinco fases da jornada atual no mesmo modelo visual previst
 <p align="center"><img src="../assets/jornada-atual-dona-cida.png" alt="Mapa vertical da jornada atual de Dona Cida em cinco fases, com ações, pensamentos, sentimentos, pontos de contato, oportunidades e curva emocional 2, 1, 2, 3, 2; vales em F02 e F05" width="90%"></p>
 <p align="center">Fonte: Autoria própria, com base na persona da Figura 6 e na descrição desta seção.</p>
 
-_Coloque aqui seu Storyboard (seguindo as instruções na descrição do artefato)_
+#### Jornada futura
+
+&emsp;Na jornada futura, a Dona Cida encontra o Solaris em seis pontos de contato no próprio dispositivo, sem celular ou cadastro, já que a solução não coleta dados pessoais (RN18). O primeiro é o display, que mostra a temperatura, a umidade e o nível de conforto em linguagem simples (RF005 e RN03). O segundo é o LED, que acende em verde, amarelo ou vermelho conforme o nível (RF005) e permite entender a condição do refúgio sem ler os números. O terceiro são as orientações no display nos níveis de atenção e grave, como procurar sombra e se hidratar (RF006 e RN04). O quarto é o aviso sonoro do nível grave, que pode ser silenciado por um comando local (RF007 e RN15); no protótipo do Wokwi esse comando é um botão de teste, e a forma do comando na configuração física ainda não foi definida (Seção 3.1.7). O quinto é a indicação de falha, em que o display mostra `--` e o LED sinaliza que a leitura não está disponível, para que nenhum dado errado seja apresentado (RF003). O sexto é complementar e vale apenas nos refúgios com ponto de hidratação e medição de água instalada: a indicação de que há água disponível para beber (RF020 e RN13). Esses pontos continuam funcionando sem internet (RN20) e não são apresentados como alerta oficial (RN06).
+
+#### Storyboard
+
+&emsp;O storyboard mostra, em quadros sequenciais, como a Dona Cida, persona principal do projeto (Figura 6), usa o Solaris em um dia de onda de calor no Centro de Santo André. Ela foi escolhida porque representa a população que a solução deve proteger e porque é quem lê a interface local do dispositivo no Ponto de Sombra. Para o SEMASA, o storyboard torna concreto como o dispositivo comunica a quem está no refúgio o nível de conforto térmico (confortável, atenção ou grave, conforme o RF004) e indica os momentos em que essa sinalização precisa ser entendida sem ajuda. Cada quadro registra o ambiente e a circunstância, a ação ou decisão da Dona Cida e a reação do sistema.
 
 ## 3.3. Solução Técnica	
 
 ### 3.3.1. Requisitos Funcionais (sprint 1, refinar e atualizar até sprint 5)
 
-Os requisitos funcionais (RF) descrevem **o que** a solução deve fazer para monitorar o conforto térmico dos refúgios climáticos do SEMASA. Eles foram definidos a partir do Termo de Abertura do Projeto (TAPI), dos itens cobrados no artefato (coleta via sensor, formatação para MQTT, conexão WiFi, chave de identificação de usuário e acesso ao dashboard, definição de devices na plataforma e representação gráfica dos dados) e do protótipo simulado no Wokwi (Seção 3.4.1). Os RF estão numerados em sequência (RF001, RF002…) e agrupados por parte da solução: dispositivo no refúgio, transmissão e devices, dashboard em nuvem e ponto de hidratação. Cada RF declara uma capacidade da solução. As condições e os critérios de decisão, como quando uma leitura é inválida ou está desatualizada, as faixas de conforto térmico e quando o aviso sonoro volta a soar, são regras de negócio e ficam na Seção 3.3.2. Valores ainda não definidos aparecem nos RF como parâmetros configuráveis, e o RF descreve o resultado esperado para o valor configurado.
+Os requisitos funcionais (RF) descrevem o que a solução deve fazer para monitorar o conforto térmico dos refúgios climáticos do SEMASA. Eles foram definidos a partir do Termo de Abertura do Projeto (TAPI), dos itens cobrados no artefato (coleta via sensor, formatação para MQTT, conexão WiFi, chave de identificação de usuário e acesso ao dashboard, definição de devices na plataforma e representação gráfica dos dados) e do protótipo simulado no Wokwi (Seção 3.4.1). Os RF estão numerados em sequência (RF001, RF002…) e agrupados em quatro partes da solução, que são o dispositivo no refúgio, a transmissão e os devices, o dashboard em nuvem e o ponto de hidratação. Cada RF declara uma capacidade da solução. As condições e os critérios de decisão, como quando uma leitura é inválida ou está desatualizada, as faixas de conforto térmico e quando o aviso sonoro volta a soar, são regras de negócio e ficam na Seção 3.3.2. Valores ainda não definidos aparecem nos RF como parâmetros configuráveis, e o RF descreve o resultado esperado para o valor configurado.
 
-O status **Implementado (Wokwi)** indica que o comportamento já funciona no protótipo simulado; **Planejado** indica que será desenvolvido nas próximas sprints.
+O status Implementado (Wokwi) indica que o comportamento já funciona no protótipo simulado; Planejado indica que será desenvolvido nas próximas sprints.
 
-**Dispositivo no refúgio climático**
+Os requisitos RF001 a RF008 tratam do dispositivo instalado no refúgio climático.
 
-| ID    | Descrição | Prioridade | Status |
-|-------|-----------|------------|--------|
-| RF001 | **Medir temperatura:** O dispositivo deve ler a temperatura do ar no refúgio climático a cada ciclo de leitura configurado (2 s no protótipo), usando o sensor de temperatura e umidade (DHT22 no protótipo). | Alta | Implementado (Wokwi) |
-| RF002 | **Medir umidade relativa:** O dispositivo deve ler a umidade relativa do ar no mesmo ciclo de leitura da temperatura. | Alta | Implementado (Wokwi) |
-| RF003 | **Detectar falha de leitura do sensor:** O dispositivo deve identificar quando o sensor não retornar uma leitura válida e indicar a falha no display (com `--` no lugar dos valores) e por LED. O tratamento da leitura inválida segue a Seção 3.3.2. | Alta | Implementado (Wokwi) |
-| RF004 | **Classificar o conforto térmico:** O dispositivo deve classificar a condição do refúgio em um nível de conforto térmico a partir da temperatura e da umidade medidas. Os níveis (confortável, atenção e grave), as faixas de cada um e as leituras que podem ser classificadas são definidos na Seção 3.3.2. | Alta | Implementado (Wokwi) |
-| RF005 | **Exibir as leituras e o nível no local:** O dispositivo deve mostrar continuamente no display a temperatura, a umidade e o nível de conforto atual, e acender o LED correspondente ao nível (verde, amarelo ou vermelho), sem exigir interação do munícipe. | Alta | Implementado (Wokwi) |
-| RF006 | **Exibir orientações sobre o calor:** Nos níveis de atenção e grave, o display deve apresentar orientações curtas de proteção, como procurar sombra e se hidratar. | Média | Planejado |
-| RF007 | **Emitir e silenciar o aviso sonoro:** O dispositivo deve acionar o buzzer no nível grave e ter um botão que o silencia. As condições para o aviso voltar a soar depois de silenciado estão na Seção 3.3.2. | Média | Implementado (Wokwi) |
-| RF008 | **Conectar à rede WiFi:** O dispositivo deve conectar-se a uma rede WiFi configurada, indicar o estado da conexão e tentar reconectar automaticamente em caso de queda, sem interromper as leituras e a exibição local. | Alta | Planejado |
+| ID    | Requisito | Descrição | Prioridade | Status |
+|-------|-----------|-----------|------------|--------|
+| RF001 | Medir temperatura | O dispositivo deve ler a temperatura do ar no refúgio climático a cada ciclo de leitura configurado, usando o sensor de temperatura e umidade (DHT22 no protótipo). | Alta | Implementado (Wokwi) |
+| RF002 | Medir umidade relativa | O dispositivo deve ler a umidade relativa do ar no mesmo ciclo de leitura da temperatura. | Alta | Implementado (Wokwi) |
+| RF003 | Detectar falha de leitura do sensor | O dispositivo deve identificar quando o sensor não retornar uma leitura válida e indicar a falha no display (com "--" no lugar dos valores) e por LED. O tratamento da leitura inválida segue a Seção 3.3.2. | Alta | Implementado (Wokwi) |
+| RF004 | Classificar o conforto térmico | O dispositivo deve classificar a condição do refúgio em um nível de conforto térmico a partir da temperatura e da umidade medidas. Os níveis (confortável, atenção e grave), as faixas de cada um e as leituras que podem ser classificadas são definidos na Seção 3.3.2. | Alta | Implementado (Wokwi) |
+| RF005 | Exibir as leituras e o nível no local | O dispositivo deve mostrar continuamente no display (LCD 20x4 no protótipo) a temperatura, a umidade e o nível de conforto atual, e acender o LED correspondente ao nível (verde, amarelo ou vermelho). | Alta | Implementado (Wokwi) |
+| RF006 | Exibir orientações sobre o calor | Nos níveis de atenção e grave, o display deve apresentar orientações curtas de proteção, como procurar sombra e se hidratar. | Média | Planejado |
+| RF007 | Emitir e silenciar o aviso sonoro | O dispositivo deve acionar o buzzer no nível grave e permitir silenciá-lo por um comando local (um botão, no protótipo Wokwi). As condições para o aviso voltar a soar depois de silenciado estão na Seção 3.3.2. | Média | Implementado (Wokwi) |
+| RF008 | Conectar à rede WiFi | O dispositivo deve conectar-se a uma rede WiFi configurada, indicar o estado da conexão e tentar reconectar automaticamente em caso de queda. | Alta | Planejado |
 
-**Transmissão dos dados e devices na plataforma**
+Os requisitos RF009 a RF013 tratam da transmissão dos dados e dos devices na plataforma.
 
-| ID    | Descrição | Prioridade | Status |
-|-------|-----------|------------|--------|
-| RF009 | **Formatar as leituras para MQTT:** O dispositivo deve montar cada leitura em uma mensagem para o protocolo MQTT, com tópico próprio do device e payload contendo o identificador do device, a data e hora da coleta, a temperatura, a umidade e o estado operacional. | Alta | Planejado |
-| RF010 | **Publicar as leituras no broker:** O dispositivo deve publicar as mensagens no broker MQTT configurado a cada intervalo de envio configurado. Com o intervalo configurado em N segundos, o broker deve receber uma mensagem do device a cada N segundos. | Alta | Planejado |
-| RF011 | **Cadastrar devices na plataforma:** A plataforma deve permitir cadastrar cada dispositivo físico como um *device*, vinculado ao refúgio climático onde está instalado, com nome, localização descritiva e status (ativo, inativo ou em manutenção). | Alta | Planejado |
-| RF012 | **Identificar o device por chave:** A plataforma deve gerar um identificador e uma chave (token) para cada device cadastrado. O dispositivo envia os dois em cada mensagem, e a plataforma usa esses dados para associar a leitura ao refúgio do device e recusar mensagens com identificador ou chave inválidos. | Alta | Planejado |
-| RF013 | **Informar o estado operacional do device:** O dispositivo deve enviar, junto com as leituras, o seu estado operacional (`em operação` ou `falha de sensor`). | Média | Planejado |
+| ID    | Requisito | Descrição | Prioridade | Status |
+|-------|-----------|-----------|------------|--------|
+| RF009 | Formatar as leituras para MQTT | O dispositivo deve montar cada leitura em uma mensagem para o protocolo MQTT, com tópico próprio do device e payload contendo o identificador do device, a data e hora da coleta, a temperatura, a umidade e o estado operacional. | Alta | Planejado |
+| RF010 | Publicar as leituras no broker | O dispositivo deve publicar as mensagens no broker MQTT configurado a cada intervalo de envio configurado. | Alta | Planejado |
+| RF011 | Cadastrar devices na plataforma | A plataforma deve permitir cadastrar cada dispositivo físico como um *device*, vinculado ao refúgio climático onde está instalado, com nome, localização descritiva e status (ativo, inativo ou em manutenção). | Alta | Planejado |
+| RF012 | Identificar o device por chave | A plataforma deve gerar um identificador e uma chave (token) para cada device cadastrado. O dispositivo envia os dois em cada mensagem, e a plataforma usa esses dados para associar a leitura ao refúgio do device e recusar mensagens com identificador ou chave inválidos. | Alta | Planejado |
+| RF013 | Informar o estado operacional do device | O dispositivo deve enviar, junto com as leituras, o seu estado operacional ("em operação" ou "falha de sensor"). | Média | Planejado |
 
-**Dashboard em nuvem**
+Os requisitos RF014 a RF019 tratam do dashboard em nuvem.
 
-| ID    | Descrição | Prioridade | Status |
-|-------|-----------|------------|--------|
-| RF014 | **Controlar o acesso por chave de usuário:** O dashboard deve exigir uma chave de identificação de usuário (login e senha) para acesso e liberar as informações apenas a usuários cadastrados da gestão do SEMASA. | Alta | Planejado |
-| RF015 | **Exibir a última leitura por refúgio:** O dashboard deve mostrar, para cada refúgio, a última leitura de temperatura e umidade com data e hora, e indicar quando ela estiver desatualizada, conforme o critério da Seção 3.3.2. | Alta | Planejado |
-| RF016 | **Exibir o histórico em gráficos:** O dashboard deve apresentar gráficos de série temporal de temperatura e umidade por refúgio, com filtro de período. | Alta | Planejado |
-| RF017 | **Armazenar o histórico de leituras:** A plataforma deve armazenar cada leitura recebida, associada ao device e à data e hora da coleta, e mantê-la disponível para consulta durante o período de retenção configurado. Uma leitura dentro desse período deve aparecer no histórico do refúgio no dashboard. | Alta | Planejado |
-| RF018 | **Indicar o status de cada device:** O dashboard deve exibir o status de cada device: online, sem comunicação ou com falha de sensor. O critério de cada status segue a Seção 3.3.2. | Média | Planejado |
-| RF019 | **Sinalizar a necessidade de manutenção:** O dashboard deve destacar os devices com falha de sensor ou sem comunicação, para que a equipe de manutenção saiba quais pontos verificar. | Média | Planejado |
+| ID    | Requisito | Descrição | Prioridade | Status |
+|-------|-----------|-----------|------------|--------|
+| RF014 | Controlar o acesso por chave de usuário | O dashboard deve exigir uma chave de identificação de usuário (login e senha) para acesso e liberar as informações apenas a usuários cadastrados da gestão do SEMASA. | Alta | Planejado |
+| RF015 | Exibir a última leitura por refúgio | O dashboard deve mostrar, para cada refúgio, a última leitura de temperatura e umidade com data e hora, e indicar quando ela estiver desatualizada, conforme o critério da Seção 3.3.2. | Alta | Planejado |
+| RF016 | Exibir o histórico em gráficos | O dashboard deve apresentar gráficos de série temporal de temperatura e umidade por refúgio, com filtro de período. | Alta | Planejado |
+| RF017 | Armazenar o histórico de leituras | A plataforma deve armazenar cada leitura recebida, associada ao device e à data e hora da coleta, e mantê-la disponível para consulta durante o período de retenção configurado. Uma leitura dentro desse período deve aparecer no histórico do refúgio no dashboard. | Alta | Planejado |
+| RF018 | Indicar o status de cada device | O dashboard deve exibir o status de cada device: online, sem comunicação ou com falha de sensor. O critério de cada status segue a Seção 3.3.2. | Média | Planejado |
+| RF019 | Sinalizar a necessidade de manutenção | O dashboard deve destacar os devices com falha de sensor ou sem comunicação, para que a equipe de manutenção saiba quais pontos verificar. | Média | Planejado |
 
-**Ponto de hidratação (funcionalidade complementar)**
+Os requisitos RF020 a RF025 tratam do ponto de hidratação, uma funcionalidade complementar.
 
-| ID    | Descrição | Prioridade | Status |
-|-------|-----------|------------|--------|
-| RF020 | **Indicar disponibilidade de água:** O dispositivo deve indicar se há água no ponto de hidratação e sinalizar a necessidade de reabastecimento. | Baixa | Planejado |
-| RF021 | **Detectar consumo de água:** O dispositivo deve detectar o início e o fim de cada retirada de água no ponto de hidratação a partir do sensor de consumo instalado no ponto (ex.: sensor de fluxo). | Baixa | Planejado |
-| RF022 | **Indicar localmente o consumo de água:** Enquanto houver consumo detectado, o dispositivo deve sinalizá-lo na interface local (ex.: LED específico aceso). | Baixa | Planejado |
-| RF023 | **Registrar e enviar o consumo:** O dispositivo deve registrar cada evento de consumo (início, fim e, quando houver sensor compatível e calibrado, o volume medido) e enviá-lo à plataforma junto às demais leituras. | Baixa | Planejado |
-| RF024 | **Exibir o consumo de água no dashboard:** O dashboard deve mostrar, por refúgio, se a água está em uso no momento e o histórico de consumo por período (ex.: eventos por hora ou, quando houver medição, volume por dia). | Baixa | Planejado |
-| RF025 | **Sinalizar consumo anormal:** O sistema deve sinalizar para manutenção o ponto de hidratação com consumo anormal (possível vazamento ou defeito), conforme os critérios da Seção 3.3.2. | Baixa | Planejado |
+| ID    | Requisito | Descrição | Prioridade | Status |
+|-------|-----------|-----------|------------|--------|
+| RF020 | Indicar disponibilidade de água | O dispositivo deve indicar se há água no ponto de hidratação e sinalizar a necessidade de reabastecimento. | Baixa | Planejado |
+| RF021 | Detectar consumo de água | O dispositivo deve detectar o início e o fim de cada retirada de água no ponto de hidratação a partir do sensor instalado no ponto (o sensor de vazão YF-S201 previsto na BOM, Seção 3.1.7). | Baixa | Planejado |
+| RF022 | Indicar localmente o consumo de água | Enquanto houver consumo detectado, o dispositivo deve sinalizá-lo na interface local (ex.: LED específico aceso). | Baixa | Planejado |
+| RF023 | Registrar e enviar o consumo | O dispositivo deve registrar cada evento de consumo (início, fim e, quando houver sensor compatível e calibrado, o volume medido) e enviá-lo à plataforma junto às demais leituras. | Baixa | Planejado |
+| RF024 | Exibir o consumo de água no dashboard | O dashboard deve mostrar, por refúgio, se a água está em uso no momento e o histórico de consumo por período (ex.: eventos por hora ou, quando houver medição, volume por dia). | Baixa | Planejado |
+| RF025 | Sinalizar consumo anormal | O sistema deve sinalizar para manutenção o ponto de hidratação com consumo anormal (possível vazamento ou defeito), conforme os critérios da Seção 3.3.2. | Baixa | Planejado |
 
 Um *device* é o registro do dispositivo físico dentro da plataforma, vinculado ao refúgio climático onde ele está instalado (RF011). O identificador e a chave do device (RF012) funcionam como usuário e senha do aparelho: toda leitura enviada leva essa chave, assim a plataforma sabe de qual refúgio veio o dado e recusa envios de dispositivos não cadastrados. Já a chave de usuário do dashboard (RF014) identifica as pessoas da gestão do SEMASA; nenhum RF identifica ou acompanha quem usa o refúgio.
 
-Os níveis e avisos do dispositivo (RF004 a RF007) são orientativos e não substituem os alertas oficiais da Defesa Civil. Os requisitos RF020 a RF025 tratam da água no ponto de hidratação: o TAPI os coloca como funcionalidade complementar, sujeita a estudo de viabilidade. As restrições do TAPI que valem para todos os RF, como não tratar dados pessoais, não se apresentar como alerta oficial e não acionar reposição automática de água, estão nas regras de negócio da Seção 3.3.2. O broker, o intervalo de envio, o período de retenção, os tempos de consumo e o modelo do sensor de água serão definidos nas próximas sprints.
+Os níveis e avisos do dispositivo (RF004 a RF007) são orientativos e não substituem os alertas oficiais da Defesa Civil. Os requisitos RF020 a RF025 tratam da água no ponto de hidratação: o TAPI os coloca como funcionalidade complementar, sujeita a estudo de viabilidade. As restrições do TAPI que valem para todos os RF, como não tratar dados pessoais, não se apresentar como alerta oficial e não acionar reposição automática de água, estão nas regras de negócio da Seção 3.3.2. O broker, o intervalo de envio, o período de retenção e os tempos de consumo serão definidos nas próximas sprints.
+
+Na Sprint 2, os RF deixaram de trazer critérios de qualidade, que serão medidos pelos requisitos não funcionais planejados para a Seção 3.3.3. O tempo do ciclo de leitura (2 s no protótipo) e a frequência com que o broker recebe as mensagens saíram do RF001 e do RF010 e ficam para o requisito de eficiência de desempenho. A continuidade das leituras e da exibição local durante a queda do WiFi saiu do RF008 e fica para o requisito de confiabilidade, junto com a RN20. A leitura do nível de conforto sem interação de quem está no refúgio saiu do RF005 e fica para o requisito de usabilidade. Os identificadores e as métricas desses requisitos serão definidos quando a Seção 3.3.3 for escrita. O RF007 passou a falar em comando local para silenciar o aviso, porque os dois botões do Wokwi são controles de teste e não entram na BOM (Seção 3.1.7). O status de cada RF foi conferido contra o firmware e os casos de teste da Seção 3.4.1. A detecção de leitura inválida do RF003 vale tanto para a falha simulada pelo botão (CT09 e CT10) quanto para uma leitura inválida real do DHT22, que o firmware também trata. As orientações do RF006 ainda não aparecem no display do protótipo e seguem planejadas.
 
 ### 3.3.2. Regras de Negócio (sprint 1, refinar até sprint 5)
 
@@ -809,12 +817,32 @@ O AHT10 e o display dividem o mesmo barramento I2C, o que não gera conflito por
 
 Antes de energizar, a ligação deve ser conferida em três pontos: o cruzamento entre TX e RX do GPS, a alimentação de cada módulo (3,3 V ou 5 V) e o nível das linhas I2C no módulo do display. Esse mapa é a base da montagem e da estrutura do firmware.
 
-_Aqui você deve registrar diversas situações de teste, indicando exemplos de leitura (entrada) e escrita (saída) apresentadas pelo seu sistema físico. Estes registros serão utilizados para testar seus componentes, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de possíveis falhas nas leituras de entradas e saídas. <br>
-Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e descrições dos testes realizados para ilustrar o funcionamento do protótipo. Continue a numeração de CT a partir da tabela anterior. A tabela a seguir serve como exemplo._
+#### Casos de teste do protótipo físico
 
-**CT#** | **Descrição** | **Pré-condição** | **Procedimento de teste** | **Pós-condição/Resultado esperado** | **Observações** (opcional)
-|----------|----------|----------|----------|----------|----------|
-|CT11|ex. Verificação de conexão de rede bem-sucedida. | ex. O dispositivo está desligado.| ex. Ligue o dispositivo, aguarde alguns segundos e verifique se ele estabelece uma conexão bem-sucedida com a rede Wi-Fi. | ex. O LED verde indicador de conexão acende de forma contínua, sinalizando uma conexão bem-sucedida à rede. |
+Os casos abaixo especificam verificações reproduzíveis para a montagem offline. Os valores exemplificativos representam leituras do AHT10; as saídas são verificadas nos LEDs, no LCD e no Monitor Serial. No CT16, os limiares são verificados pelas leituras reais que cruzam cada faixa, sem exigir setpoints exatos. A classificação segue a lógica do projeto: **CONFORTAVEL** quando a temperatura está abaixo de 29 °C e a umidade é igual ou superior a 40%; **ATENCAO** quando a temperatura está entre 29 °C e menos de 32 °C ou a umidade fica abaixo de 40%; e **GRAVE** quando a temperatura é igual ou superior a 32 °C ou a umidade fica abaixo de 30%. O estado grave tem precedência sobre atenção.
+
+Os CTs estão especificados, mas seus resultados físicos ainda precisam ser registrados após a execução. Para cada teste, anotar a leitura recebida, o estado observado, eventuais divergências e a evidência fotográfica ou em vídeo. Sem realimentação elétrica dos LEDs ou do LCD, o firmware pode não detectar que um componente deixou de acender ou exibir.
+
+<div align="center"><sub>Tabela 9 – Casos de teste do protótipo físico offline</sub></div>
+
+| CT | Entradas previstas e objetivo | Pré-condição | Procedimento | Pós-condição e saídas esperadas |
+|----|-------------------------------|--------------|--------------|---------------------------------|
+| CT11 | AHT10: 25,6 °C e 50% UR; verificar condição confortável. | Protótipo montado, alimentado e inicializado; sensor, LEDs, LCD e Serial conectados. | Aguardar uma leitura completa e registrar os valores. | LED verde aceso; LCD e Serial indicam aproximadamente 25,6 °C, 50% e CONFORTAVEL. |
+| CT12 | AHT10: 30,0 °C e 50% UR; atenção somente por temperatura. | Sistema em funcionamento e leitura válida. | Aguardar a próxima atualização e observar as saídas. | LED amarelo aceso; LCD e Serial indicam 30,0 °C, 50% e ATENCAO; LEDs verde e vermelho apagados. |
+| CT13 | AHT10: 28,0 °C e 38% UR; atenção somente por umidade. | Sistema em funcionamento e leitura válida. | Aguardar a próxima atualização e registrar leitura e estado. | LED amarelo aceso; LCD e Serial indicam aproximadamente 28,0 °C, 38% e ATENCAO. |
+| CT14 | AHT10: 32,4 °C e 50% UR; estado grave por temperatura. | Sistema em funcionamento e leitura válida. | Aguardar a leitura e comparar LED, LCD e Serial. | LED vermelho aceso; LCD e Serial indicam aproximadamente 32,4 °C, 50% e GRAVE; demais LEDs apagados. |
+| CT15 | AHT10: 26,0 °C e 29% UR; estado grave por umidade. | Sistema em funcionamento e leitura válida. | Aguardar a atualização e observar se a baixa umidade basta para classificar a condição. | LED vermelho aceso; LCD e Serial indicam aproximadamente 26,0 °C, 29% e GRAVE. |
+| CT16 | Verificar as transições das faixas de temperatura e umidade usando leituras reais do AHT10, sem tentar impor valores decimais exatos nos limiares. | Sistema em funcionamento; AHT10, LCD e Serial operacionais; condição do sensor pode ser alterada gradualmente. | Com umidade mantida acima de 40%, elevar a temperatura devagar e registrar a última leitura abaixo e a primeira leitura igual ou acima de 29 °C; continuar até cruzar 32 °C. Depois, com temperatura abaixo de 29 °C, alterar gradualmente a umidade e registrar as leituras que cruzam 40% e 30% UR. Anotar os valores realmente exibidos pelo AHT10. | Abaixo de 29 °C e com umidade de pelo menos 40%: CONFORTAVEL; a partir de 29 °C e abaixo de 32 °C: ATENCAO; a partir de 32 °C: GRAVE. Com temperatura abaixo de 29 °C, abaixo de 40% UR: ATENCAO; abaixo de 30% UR: GRAVE. Cada estado deve corresponder à leitura real registrada no LCD e no Serial. |
+| CT17 | Falha e recuperação do AHT10: sensor desconectado e reconectado. | Desligar antes de alterar a conexão; manter LCD conectado ao barramento I2C. | Desconectar somente o AHT10, religar e observar; desligar, reconectar e reiniciar ou aguardar a retomada prevista. | Durante a falha, não apresentar leitura inválida como válida; LCD e Serial informam indisponibilidade e LED amarelo sinaliza falha. Após reconexão, leituras e classificação retornam; registrar se exige reinicialização. |
+| CT18 | GPS recebe sentenças, mas não tem posição válida, cenário possível em ambiente fechado. | AHT10 funcionando; GPS e UART conectados; protótipo inicializado. | Manter o receptor sem visão adequada do céu e acompanhar LCD e Serial, verificando as leituras climáticas. | GPS indicado como aguardando posição ou sem fix, sem coordenadas inválidas; estado do AHT10 e LEDs continuam atualizados. Ausência de fix não é falha do sensor climático. |
+| CT19 | Perda da comunicação UART do GPS, sem dados recebidos. | Desligar antes de desconectar o GPS; manter AHT10, LCD e LEDs conectados. | Desconectar o GPS, ligar e observar a localização e a continuidade do monitoramento climático. | Localização indicada como indisponível ou aguardando, sem coordenadas antigas como atuais; leituras climáticas continuam no LCD, LEDs e Serial. Registrar se o firmware diferencia ausência de bytes de sentenças sem fix. |
+| CT20 | Falha de saída do LCD. | Desligar antes da intervenção; manter sensor, LEDs e Serial conectados. | Isolar somente o LCD, religar e conferir se as demais saídas continuam. | A leitura permanece no Serial e o LED do estado fica aceso; LCD sem informação. Registrar a falha. Sem retorno elétrico do display, detecção automática não é esperada. |
+| CT21 | Falha de saída de LED. | Desligar antes da intervenção; manter sensor, LCD e Serial conectados. | Abrir o circuito de um LED por vez, religar e criar o estado correspondente; repetir para as três cores. | LCD e Serial indicam o estado correto; LED desconectado não acende. Registrar que o circuito não permite ao firmware confirmar eletricamente a falha. |
+| CT22 | Recuperação das conexões e obtenção de posição GPS válida. | AHT10, GPS, LCD e LEDs conectados; antena GPS instalada; dispositivo em local aberto com visão ampla do céu. | Desligar antes de restaurar conexões. Reiniciar o protótipo, mantê-lo parado sob céu aberto e aguardar até o receptor obter fix válido; acompanhar o LCD e o Serial durante a espera. | O GPS apresenta latitude e longitude de um fix válido, sem permanecer em “aguardando posição”; as leituras do AHT10, o estado climático e o LED correspondente continuam atualizados. Registrar os valores e evidência após o fix. |
+
+<div align="center"><sup>Fonte: Autoria própria (2026).</sup></div>
+
+Após executar os testes, relacionar os resultados observados e as evidências de cada CT na RTM, preservando os identificadores. Fotografias e gravações devem mostrar a montagem e, quando aplicável, LCD, LEDs e Monitor Serial.
 
 ### 3.4.3. Protótipo do Projeto com MQTT e I2C (sprint 3)	
 
