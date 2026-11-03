@@ -42,6 +42,7 @@
 #define UMID_GRAVE 30.0
 
 #define INTERVALO_LEITURA 2000
+#define INTERVALO_ATUALIZACAO_TELAS 500
 #define INTERVALO_PISCADA 400
 #define INTERVALO_REINICIO_SENSOR 5000
 #define INTERVALO_VERIFICACAO_TELAS 5000
@@ -78,6 +79,7 @@ uint8_t enderecoOLED = 0;
 EstadoClima estadoAtual = FALHA_SENSOR;
 
 unsigned long ultimaLeitura = 0;
+unsigned long ultimaAtualizacaoTelas = 0;
 unsigned long ultimaPiscada = 0;
 unsigned long ultimaTentativaSensor = 0;
 unsigned long ultimaVerificacaoTelas = 0;
@@ -372,6 +374,17 @@ void atualizarOLED() {
   oled.display();
 }
 
+// Atualiza os displays separadamente da leitura do sensor.
+void atualizarTelas() {
+  if (millis() - ultimaAtualizacaoTelas < INTERVALO_ATUALIZACAO_TELAS) {
+    return;
+  }
+
+  ultimaAtualizacaoTelas = millis();
+  atualizarLCD();
+  atualizarOLED();
+}
+
 void verificarTelas() {
   if (millis() - ultimaVerificacaoTelas < INTERVALO_VERIFICACAO_TELAS) {
     return;
@@ -454,9 +467,8 @@ void loop() {
     lerSensor();
     definirEstado();
     imprimirSerial();
-    atualizarLCD();
-    atualizarOLED();
   }
 
   atualizarLEDs();
+  atualizarTelas();
 }
