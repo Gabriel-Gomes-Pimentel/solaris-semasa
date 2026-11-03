@@ -20,6 +20,10 @@ As páginas **App**, **App (DS)** e **Design System** do Figma guardam versões 
 1. **O app é complementar.** A sinalização no próprio refúgio (display e LEDs) continua sendo a interface que não exige celular, cadastro nem aplicativo. O app ajuda a **achar** o refúgio mais próximo e a ver como ele está.
 2. **A localização da pessoa fica só no aparelho.** Ela é usada para ordenar os refúgios por distância e não é enviada, gravada, registrada em log nem colocada no endereço da página (RN18). Quem não quiser compartilhar a localização escolhe o bairro à mão.
 3. **O app é um site que também pode ser instalado.** A pessoa usa pelo navegador e, se quiser, instala: primeiro por um instalador Android baixado direto do site, e depois pela Google Play e pela App Store, que no protótipo aparecem como "em breve". Quando o app está instalado, o lugar do botão de instalar passa a ser "Compartilhar".
+   - **Como o instalador Android (.apk) é gerado:** com o **Capacitor**, que embrulha o app web num projeto Android compilado no Android Studio, e funciona com dados locais, sem servidor. O **Electron não serve** para isso, porque só empacota para computador (Windows, macOS e Linux).
+   - **Requisitos para compilar:** Android Studio na máquina de quem gera o .apk e uma chave de assinatura do pacote.
+   - **Segurança:** como o .apk vem de fora das lojas, a página de instalação avisa que o arquivo só deve ser baixado do site oficial.
+   - **App Store (depois):** a versão iOS exige um Mac com Xcode, e o mesmo código web serve de base. Isso será confirmado quando a publicação nas lojas for decidida.
 4. **Nada do que o TAPI proíbe entra nos protótipos:** sem alerta oficial (os alertas são da Defesa Civil, RN06), sem dado pessoal de quem usa os refúgios, sem monitoramento individual e sem localização em ambientes internos.
 5. **A stack e o comando para rodar** serão definidos no card da base do código e registrados na seção "Como rodar", abaixo.
 
