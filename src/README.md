@@ -90,7 +90,7 @@ O contrato descreve os dados simulados. Os nomes dos campos são os mesmos nos d
 |---|---|---|
 | `temperatura_c` | número ou nulo | Nulo quando o estado for `falha_sensor` (RN08 e RN09) |
 | `umidade_pct` | número ou nulo | Nulo quando o estado for `falha_sensor` |
-| `coletada_em` | data e hora | Formato ISO 8601 com fuso, como `2026-10-27T14:30:00-03:00` |
+| `coletada_em` | data e hora | Formato ISO 8601 com fuso, como `2026-10-29T14:34:00-03:00` |
 | `estado_operacional` | texto | `em_operacao` ou `falha_sensor` (RN08) |
 | `temperatura_rua_c` | número ou nulo | Só no dashboard: temperatura da estação de referência mais próxima, para comparar com a do refúgio; não vem do dispositivo |
 
@@ -167,7 +167,7 @@ Os valores abaixo são **fictícios**, só para mostrar o formato.
     "leitura": {
       "temperatura_c": 33.1,
       "umidade_pct": 41,
-      "coletada_em": "2026-10-29T14:30:00-03:00",
+      "coletada_em": "2026-10-29T14:34:00-03:00",
       "estado_operacional": "em_operacao"
     }
   },
@@ -187,7 +187,7 @@ Com esses dados, o nível calculado é `grave` (temperatura acima de 32 °C), e 
 Um refúgio com falha de sensor tem a leitura com valores nulos:
 
 ```json
-{ "temperatura_c": null, "umidade_pct": null, "coletada_em": "2026-10-29T14:29:00-03:00", "estado_operacional": "falha_sensor" }
+{ "temperatura_c": null, "umidade_pct": null, "coletada_em": "2026-10-29T14:34:00-03:00", "estado_operacional": "falha_sensor" }
 ```
 
 ## Como rodar
