@@ -537,6 +537,12 @@ A Figura 9 reúne as cinco fases da jornada atual no mesmo modelo visual previst
 
 <p align="center"><sup>Fonte: Autoria própria, com base na persona da Figura 6, na jornada futura desta seção e nos requisitos das Seções 3.3.1 e 3.3.2.</sup></p>
 
+&emsp;A Figura 11 ilustra os sete quadros do roteiro na mesma identidade visual dos mapas das jornadas. A Dona Cida mantém os traços da persona da Figura 6, e o dispositivo aparece com o display, os três LEDs, o aviso sonoro e o comando de silêncio previstos nos requisitos. O display usa a organização de linhas do protótipo da Seção 3.4.1, sem acentos, com os níveis e as orientações definidos no RF004 e no RF006. A faixa de cada quadro segue a cor dos mapas: verde nos momentos em que a medição apoia a decisão e laranja naqueles em que a experiência ainda depende da própria percepção ou do calor da rua.
+
+<p align="center">Figura 11 – Storyboard da Dona Cida com o Solaris no Ponto de Sombra</p>
+<p align="center"><img src="../assets/storyboard-dona-cida.png" alt="Storyboard em sete quadros: Dona Cida caminha sob o sol, segue até o Ponto de Sombra, confere o dispositivo em verde, permanece com o aviso em amarelo, silencia o aviso sonoro no nível grave em vermelho, vê a falha do sensor com dois traços no display e retoma o trajeto após conferir o nível" width="90%"></p>
+<p align="center">Fonte: Autoria própria, com base na persona da Figura 6, no roteiro desta seção e nos requisitos das Seções 3.3.1 e 3.3.2.</p>
+
 &emsp;Todas essas reações acontecem no próprio dispositivo e continuam sem internet (RN20). Como ganho, o roteiro define o que cada quadro da ilustração precisa mostrar e aponta ao SEMASA os três momentos a validar com munícipes: a leitura das cores, a reação ao aviso sonoro e o entendimento da falha "--".
 
 ## 3.3. Solução Técnica	
