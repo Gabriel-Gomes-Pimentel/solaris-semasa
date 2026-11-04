@@ -46,6 +46,7 @@
 #define INTERVALO_PISCADA 400
 #define INTERVALO_REINICIO_SENSOR 5000
 #define INTERVALO_VERIFICACAO_TELAS 5000
+#define INTERVALO_DADOS_GPS 3000
 
 LiquidCrystal_I2C lcd27(ENDERECO_LCD_1, COLUNAS_LCD, LINHAS_LCD);
 LiquidCrystal_I2C lcd3F(ENDERECO_LCD_2, COLUNAS_LCD, LINHAS_LCD);
@@ -83,6 +84,8 @@ unsigned long ultimaAtualizacaoTelas = 0;
 unsigned long ultimaPiscada = 0;
 unsigned long ultimaTentativaSensor = 0;
 unsigned long ultimaVerificacaoTelas = 0;
+unsigned long ultimaAtividadeGPS = 0;
+unsigned long bytesGPSRecebidos = 0;
 
 bool dispositivoPresente(TwoWire& barramento, uint8_t endereco) {
   barramento.beginTransmission(endereco);
@@ -115,16 +118,22 @@ const char* nomeEstado() {
 }
 
 bool gpsRecebendoDados() {
-  return gps.charsProcessed() > 20;
+  return bytesGPSRecebidos > 0 &&
+         millis() - ultimaAtividadeGPS <= INTERVALO_DADOS_GPS;
 }
 
 bool gpsTemPosicaoAtual() {
-  return gps.location.isValid() && gps.location.age() < 5000;
+  return gpsRecebendoDados() &&
+         gps.location.isValid() &&
+         gps.location.age() < 5000;
 }
 
 void lerGPS() {
   while (Serial2.available() > 0) {
-    gps.encode(Serial2.read());
+    char caractere = static_cast<char>(Serial2.read());
+    ultimaAtividadeGPS = millis();
+    bytesGPSRecebidos++;
+    gps.encode(caractere);
   }
 }
 
@@ -423,10 +432,15 @@ void imprimirSerial() {
     Serial.print(", ");
     Serial.println(gps.location.lng(), 6);
   } else if (gpsRecebendoDados()) {
-    Serial.println("GPS recebe dados, aguardando posicao valida.");
+    Serial.print("GPS recebe dados, aguardando posicao valida. Bytes: ");
+    Serial.print(bytesGPSRecebidos);
+    Serial.print(" | Frases validas: ");
+    Serial.print(gps.passedChecksum());
+    Serial.print(" | Frases com erro: ");
+    Serial.println(gps.failedChecksum());
   } else {
-    Serial.print("GPS sem dados UART. Caracteres recebidos: ");
-    Serial.println(gps.charsProcessed());
+    Serial.print("GPS sem dados UART recentes. Bytes recebidos desde a inicializacao: ");
+    Serial.println(bytesGPSRecebidos);
   }
 }
 
