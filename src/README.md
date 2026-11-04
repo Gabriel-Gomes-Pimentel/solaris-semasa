@@ -55,7 +55,7 @@ Personas: Alice Nunes, gestora ambiental, e Willy Moussa, técnico de manutenç�
 | P5. Dispositivos | Lista de dispositivos com status, bateria e sinal, destacando os que têm falha de sensor ou estão sem comunicação; detalhe do dispositivo (também sem comunicação e em manutenção) e a credencial, com rotacionar e revogar a chave, só para a administração | RF012, RF018, RF019, RN11 e RN21 |
 | P6. Cadastro | Cadastrar o refúgio e o dispositivo vinculado a um único refúgio, só para a administração. A localização do refúgio é buscada e confirmada no mapa (buscando, encontrada e não encontrada), e a latitude e a longitude aparecem nos campos, que também podem ser preenchidos à mão. Estados de erro de vínculo e de concluído, e a lista de vínculos com a opção de desvincular | RF011, RF012, RN07 e RN12 |
 | P7. Manutenção | Relatório dos componentes com defeito, com prioridade e exportação, e o chamado de manutenção de cada dispositivo | RF019 e RN17 |
-| P8. Perfil e configurações | Foto, nome, cargo e dados de contato de quem usa o painel, alterar senha e preferências; no menu lateral, junto do botão de sair | RF014 e RN12 |
+| P8. Perfil e configurações | Nome, e-mail institucional e senha (alterar senha) de quem usa o painel, só os dados da Tabela 3 da LGPD, sem foto, telefone, cargo, setor ou preferências; o nome aparece no menu lateral, junto do botão de sair | RF014 e RN12 |
 
 ## Fora dos protótipos
 
@@ -132,12 +132,11 @@ Lista de leituras por refúgio, em ordem cronológica, no mesmo formato de **Lei
 | Campo | Tipo | Valores e observações |
 |---|---|---|
 | `id` | texto | Identificador |
-| `nome_exibicao` | texto | Nome fictício |
-| `cargo` | texto | Cargo fictício, como "Gestora ambiental" |
+| `nome` | texto | Nome fictício |
 | `email` | texto | Endereço fictício em domínio de exemplo, como `consulta@exemplo.invalid` |
 | `perfil` | texto | `consulta` ou `administracao` (RN12). Só a administração acessa o cadastro e a credencial dos dispositivos |
 
-Não há senha no código nem dado pessoal verdadeiro: o acesso é uma simulação.
+O usuário só guarda o que a Tabela 3 da LGPD lista (nome, e-mail institucional e senha, esta nunca em claro): não há foto, telefone, cargo, setor nem preferências. Não há senha no código nem dado pessoal verdadeiro: o acesso é uma simulação.
 
 ### Valores calculados (não são guardados)
 
