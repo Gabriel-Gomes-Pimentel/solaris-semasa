@@ -612,21 +612,14 @@ As regras propostas a seguir traduzem as diretrizes do TAPI para o tratamento da
 | RN22 | Um consumo de água deve ser sinalizado para manutenção quando permanecer contínuo por tempo superior ao limite configurado ou quando não houver consumo durante o período configurado dentro do horário de funcionamento do refúgio. A ausência de consumo fora desse horário não deve gerar sinalização. | RF025 |
 | RN23 | Um evento de consumo de água deve começar quando o sensor detectar o início do fluxo e terminar quando o fluxo cessar. O volume somente deve ser calculado e apresentado quando houver sensor compatível e calibrado; sem essa capacidade, o sistema não deve estimá-lo. | RF021, RF022, RF023 e RF024 |
 
-### 3.3.3. Requisitos Não Funcionais — 8 Eixos ISO/IEC 25010 (sprints 2 a 5)
+### 3.3.3. Requisitos Não Funcionais segundo a ISO/IEC 25010 (sprints 2 a 5)
 
-*Preencha os 8 eixos. Cada eixo deve ter ao menos um RNF verificável (com métrica, limite ou critério concreto) ou justificativa explícita de ausência. Evolua do conceitual (sprint 2) ao técnico mensurável (sprint 5).*
+Os requisitos não funcionais (RNF) descrevem como a solução deve funcionar, e não o que ela faz. Eles tratam de qualidades como acerto, rapidez, facilidade de uso e segurança. A organização segue as oito características de qualidade de produto da ISO/IEC 25010:2011, norma internacional que define o que observar na qualidade de um sistema (INTERNATIONAL ORGANIZATION FOR STANDARDIZATION, 2011). Cada RNF pertence a uma característica, traz uma métrica ou um critério de teste que permite dizer se ele foi atendido e uma justificativa ligada ao Termo de Abertura do Projeto (TAPI), às regras de negócio da Seção 3.3.2 ou às personas da Seção 3.2.1.
 
-| Eixo                     | Requisito | Métrica / Critério | Justificativa |
-|--------------------------|-----------|--------------------|---------------|
-| USAB — Usabilidade       | ...       | ...                | ...           |
-| CONF — Confiabilidade    | ...       | ...                | ...           |
-| DES — Desempenho         | ...       | p95 < X ms         | ...           |
-| SUP — Suportabilidade    | ...       | ...                | ...           |
-| SEG — Segurança          | ...       | ...                | ...           |
-| CAP — Capacidade         | ...       | ...                | ...           |
-| REST — Restrições Design | ...       | ...                | ...           |
-| ORG — Organizacionais    | ...       | ...                | ...           |
-
+| ID | Característica da ISO/IEC 25010 | Requisito | Métrica ou critério de teste | Justificativa |
+|----|---------------------------------|-----------|------------------------------|---------------|
+| RNF01 | Adequação funcional, na subcaracterística correção funcional, que é entregar o resultado certo | O nível de conforto exibido pelo dispositivo deve corresponder às faixas da RN02 em toda leitura válida. Nenhum nível de conforto deve ser exibido quando a leitura for inválida, conforme a RN01. | Passa se 100% das leituras de fronteira do CT-RN02 (28,9 °C e 40%, 29 °C e 40%, 32 °C e 50%, 25 °C e 29%) e dos casos CT01 a CT06 resultarem no nível esperado, e se nenhum nível for exibido nos casos de falha do sensor (CT-RN01 e CT09). Uma única classificação errada reprova o requisito. No protótipo Wokwi, os casos CT01 a CT06 e CT09 da Seção 3.4.1 já foram executados com o resultado esperado. | O TAPI pede uma solução para monitorar e comunicar as condições de conforto térmico dos refúgios (SEMASA, 2026a). O nível exibido é a informação que a pessoa usa para decidir se permanece ou segue (Seção 1.3). Uma classificação errada pode levar Dona Cida a permanecer em uma condição grave acreditando que ela é confortável. |
+| RNF02 | Usabilidade, nas subcaracterísticas inteligibilidade e operabilidade, que são entender e usar a interface sem ajuda | A pessoa no refúgio deve identificar o nível de conforto sem tocar no dispositivo e sem precisar interpretar os valores de temperatura e umidade. O nível deve ser comunicado pela cor do LED e pelo nome do nível no display, para que a cor não seja o único sinal. | Teste com pelo menos cinco pessoas que não participaram do projeto, sem explicação prévia e a cerca de 1 m do dispositivo. Passa se, em cada um dos três níveis (confortável, atenção e grave), pelo menos quatro das cinco pessoas identificarem o nível correto em até 10 segundos, sem interagir com o aparelho. Esta meta é uma proposta do grupo e será validada no protótipo físico. | O TAPI pede que o dispositivo ofereça informações simples, para que a população compreenda as condições de conforto térmico do local (SEMASA, 2026a). A RN03 exige comunicar o nível sem depender da leitura dos valores numéricos. Dona Cida, de 68 anos, lê a interface local durante uma onda de calor e não tem por que manusear o aparelho (Seção 3.2.1). |
 
 ### 3.3.4. Matriz de Rastreabilidade (RTM) (sprints 1 a 5)
 
@@ -975,6 +968,8 @@ IBGE. **Censo Demográfico 2022**: Tabela 4714 – População residente, área 
 IBGE. **Censo Demográfico 2022**: Tabela 9514 – População residente, por sexo, idade e forma de declaração da idade. Rio de Janeiro: IBGE, 2022b. Disponível em: https://sidra.ibge.gov.br/tabela/9514. Acesso em: 21 out. 2026.
 
 INMET. Inmet emite alerta para onda de calor nos próximos dias. **Portal INMET**, Brasília, 8 nov. 2023. Disponível em: https://portal.inmet.gov.br/noticias/inmet-emite-alerta-para-onda-de-calor-nos-pr%C3%B3ximos-dias. Acesso em: 21 out. 2026.
+
+INTERNATIONAL ORGANIZATION FOR STANDARDIZATION. *ISO/IEC 25010:2011*: systems and software engineering, systems and software Quality Requirements and Evaluation (SQuaRE), system and software quality models. Genebra: ISO, 2011. Disponível em: https://www.iso.org/standard/35733.html. Acesso em: 3 nov. 2026.
 
 ISC/UFBA. Estudo inédito estima que ondas de calor estiveram associadas a 120 mil mortes no Brasil em duas décadas. **Instituto de Saúde Coletiva da UFBA**, Salvador, 19 jun. 2026. Disponível em: https://isc.ufba.br/estudo-inedito-estima-que-ondas-de-calor-estiveram-associadas-a-120-mil-mortes-no-brasil-em-duas-decadas/. Acesso em: 19 out. 2026. Divulga o relatório *Saúde e Ondas de Calor no Brasil* (MCTI; Fiocruz; ISC/UFBA).
 
