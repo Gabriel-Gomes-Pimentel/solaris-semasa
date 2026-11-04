@@ -13,7 +13,24 @@ Os dois protótipos usam **dados simulados** e não têm backend nem MQTT, que f
 | Protótipo navegável do dashboard | [Abrir o protótipo](https://www.figma.com/proto/lizQkKEP0O4rI6byw5lk88/Solaris?page-id=3%3A31776&node-id=74-1666&starting-point-node-id=74-1666) (página Dashboard) |
 | Exportações das telas | `assets/prototipos/` |
 
-As páginas **App**, **App (DS)** e **Design System** do Figma guardam versões anteriores e não valem como referência.
+A página **Leia-me** do Figma resume o estado final. As páginas **Arquivo — App (versão azul)**, **Arquivo — App (DS)** e **Arquivo — Dashboard (Solaris 1440)** guardam versões anteriores e não valem como referência.
+
+## Fluxos e vídeo do protótipo do dashboard
+
+O protótipo do dashboard tem pontos de início para os fluxos principais e de exceção, escolhidos na lista de fluxos do Figma (modo Apresentar). Abra os links em um computador:
+
+| Fluxo | Link |
+|---|---|
+| Entrar no painel | [Abrir](https://www.figma.com/proto/lizQkKEP0O4rI6byw5lk88/Solaris?page-id=3%3A31776&node-id=74-1666&starting-point-node-id=74-1666) |
+| Visão geral | [Abrir](https://www.figma.com/proto/lizQkKEP0O4rI6byw5lk88/Solaris?page-id=3%3A31776&node-id=74-1861&starting-point-node-id=74-1861) |
+| Refúgios (lista) | [Abrir](https://www.figma.com/proto/lizQkKEP0O4rI6byw5lk88/Solaris?page-id=3%3A31776&node-id=74-2065&starting-point-node-id=74-2065) |
+| Dispositivo com defeito | [Abrir](https://www.figma.com/proto/lizQkKEP0O4rI6byw5lk88/Solaris?page-id=3%3A31776&node-id=88-829&starting-point-node-id=88-829) |
+| Cadastro de refúgio e dispositivo | [Abrir](https://www.figma.com/proto/lizQkKEP0O4rI6byw5lk88/Solaris?page-id=3%3A31776&node-id=128-1234&starting-point-node-id=128-1234) |
+| Login inválido | [Abrir](https://www.figma.com/proto/lizQkKEP0O4rI6byw5lk88/Solaris?page-id=3%3A31776&node-id=74-1704&starting-point-node-id=74-1704) |
+| Sessão expirada | [Abrir](https://www.figma.com/proto/lizQkKEP0O4rI6byw5lk88/Solaris?page-id=3%3A31776&node-id=74-1760&starting-point-node-id=74-1760) |
+| Perfil sem permissão | [Abrir](https://www.figma.com/proto/lizQkKEP0O4rI6byw5lk88/Solaris?page-id=3%3A31776&node-id=74-1804&starting-point-node-id=74-1804) |
+
+O vídeo [`assets/prototipos/dashboard-fluxo.mp4`](../assets/prototipos/dashboard-fluxo.mp4) mostra, em cerca de 2 minutos, o login, a visão geral, os refúgios com problema, o detalhe e o histórico, o cadastro de um dispositivo vinculado a um refúgio e os fluxos de exceção. Ele fica no Git LFS (`*.mp4`), então é preciso ter o `git-lfs` instalado para baixá-lo junto com o repositório.
 
 ## Decisões
 
