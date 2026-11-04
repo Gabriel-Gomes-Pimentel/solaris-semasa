@@ -1,0 +1,17 @@
+{
+  "name": "@solaris/app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 5174 --strictPort",
+    "tipos": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@solaris/compartilhado": "*",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}
