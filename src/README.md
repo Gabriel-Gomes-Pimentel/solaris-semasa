@@ -363,6 +363,7 @@ Para uma regra nova, escreva o teste ao lado em `regras.test.ts`, com um caso fe
 - **O instante atual é parâmetro**, nunca `new Date()` dentro de uma regra.
 - **Datas em ISO 8601 com fuso** (`2026-10-29T14:34:00-03:00`).
 - Sem valores soltos de cor, espaçamento ou fonte: use os tokens.
+- **Usabilidade e acessibilidade:** a tipografia usa números alinhados em coluna (`tabular-nums`) nas tabelas, títulos com quebra equilibrada e antialias; os selos de nível e de status têm um ponto de cor além da palavra; o menu marca a tela ativa com uma barra; a tabela rola de lado em telas estreitas. No login há um botão para mostrar a senha, o foco vai para o campo com erro, as contas de demonstração ficam recolhidas com um botão "Usar" que preenche o formulário, e um link "Pular para o conteúdo" aparece ao navegar pelo teclado. No celular, o app respeita as áreas seguras do aparelho (entalhe e barra inferior) e dá retorno ao toque.
 - **Movimento suave e opcional:** as transições usam uma curva só (`--curva` no CSS) e duram entre 240 e 380 ms. A troca de tela do dashboard usa a transição do navegador (API View Transitions), com o menu parado e só o conteúdo saindo e entrando; sem a API, entra um fade. Quem pede "reduzir movimento" no sistema não vê animações (`prefers-reduced-motion`).
 - Nenhuma chave, senha ou dado pessoal real no código, nos dados ou nos testes.
 
