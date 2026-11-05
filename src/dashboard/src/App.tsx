@@ -10,7 +10,7 @@ import { useCallback, useEffect, useState } from "react";
 import { AcessoNegado } from "./acesso/AcessoNegado.tsx";
 import { Login } from "./acesso/Login.tsx";
 import { guardarSessao, lerSessao, podeAcessar, renovarSessao, sessaoValida, type Sessao } from "./acesso/autenticacao.ts";
-import { ir, lerRota, telaInterna, type RotaAtual } from "./acesso/rotas.ts";
+import { comTransicao, ir, lerRota, telaInterna, type RotaAtual } from "./acesso/rotas.ts";
 import { EmBreve, Painel } from "./Painel.tsx";
 import { VisaoGeral } from "./VisaoGeral.tsx";
 
@@ -30,7 +30,7 @@ export function App() {
 
   useEffect(() => {
     const aoMudar = () => {
-      setRota(lerRota(window.location.hash));
+      comTransicao(() => setRota(lerRota(window.location.hash)));
       // Navegar conta como uso: renova a sessão ainda válida.
       setSessao((atual) => {
         if (!sessaoValida(atual, Date.now())) return atual;

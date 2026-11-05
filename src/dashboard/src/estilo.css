@@ -1,7 +1,9 @@
 /* Estilo da base do dashboard. Só usa os tokens do Figma (variáveis --painel-*), nunca valores soltos. */
 :root {
   /* Movimento: curto e suave. Todas as transições do painel usam esta mesma curva. */
-  --transicao: 180ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  --curva: cubic-bezier(0.22, 1, 0.36, 1); /* sai rápido e pousa devagar */
+  --transicao: 240ms var(--curva);
+  --transicao-pagina: 360ms var(--curva);
   --largura-menu: clamp(200px, 18vw, 260px);
 }
 
@@ -61,7 +63,16 @@ body {
 
 .tabela tbody tr {
   transition: background-color var(--transicao);
+  animation: aparecer var(--transicao-pagina) both;
 }
+
+.tabela tbody tr:nth-child(2) { animation-delay: 30ms; }
+.tabela tbody tr:nth-child(3) { animation-delay: 60ms; }
+.tabela tbody tr:nth-child(4) { animation-delay: 90ms; }
+.tabela tbody tr:nth-child(5) { animation-delay: 120ms; }
+.tabela tbody tr:nth-child(6) { animation-delay: 150ms; }
+.tabela tbody tr:nth-child(7) { animation-delay: 180ms; }
+.tabela tbody tr:nth-child(n + 8) { animation-delay: 210ms; }
 
 .tabela tbody tr:hover {
   background: var(--painel-cor-superficie-suave);
@@ -215,7 +226,7 @@ body {
 .conteudo-interno {
   max-width: 1200px;
   padding: var(--painel-espaco-6) var(--painel-espaco-5);
-  animation: aparecer 260ms var(--transicao) both;
+  animation: aparecer var(--transicao-pagina) both;
 }
 
 /* Entrada no painel e "acesso negado". */
@@ -328,7 +339,7 @@ body {
 .aviso {
   padding: var(--painel-espaco-3);
   border-radius: var(--painel-raio-pequeno);
-  animation: aparecer 220ms var(--transicao) both;
+  animation: aparecer 300ms var(--curva) both;
 }
 
 .aviso-atencao {
@@ -417,7 +428,7 @@ body {
 @keyframes aparecer {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(10px);
   }
 
   to {
@@ -435,5 +446,62 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * Transição entre páginas: o navegador cruza a tela antiga e a nova (API View Transitions).
+ * O menu tem nome próprio e não anima, então fica parado; só o conteúdo sai e entra.
+ * Em navegador sem a API, vale o fade de `.conteudo-interno` acima.
+ */
+@supports (view-transition-name: none) {
+  .menu {
+    view-transition-name: menu;
+  }
+
+  .conteudo {
+    view-transition-name: conteudo;
+  }
+
+  /* Com a transição do navegador ativa, o fade próprio do conteúdo não repete o movimento. */
+  .conteudo-interno {
+    animation: none;
+  }
+
+  ::view-transition-group(menu) {
+    animation-duration: 0s;
+  }
+
+  ::view-transition-old(conteudo) {
+    animation: sair-da-pagina 160ms ease-in both;
+  }
+
+  ::view-transition-new(conteudo) {
+    animation: entrar-na-pagina 380ms var(--curva) both;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 260ms;
+    animation-timing-function: var(--curva);
+  }
+}
+
+@keyframes sair-da-pagina {
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes entrar-na-pagina {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
   }
 }

@@ -113,17 +113,17 @@ h1 {
 
 /* Movimento curto e suave; some para quem prefere menos movimento. */
 main {
-  animation: aparecer 260ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation: aparecer 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .item {
-  transition: border-color 180ms cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 180ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes aparecer {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(10px);
   }
 
   to {
