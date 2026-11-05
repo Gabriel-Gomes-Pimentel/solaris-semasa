@@ -279,6 +279,7 @@ src/
     scripts/              gerar-tokens.ts e gerar-dados.ts
     src/*.test.ts         testes
   dashboard/            protótipo do dashboard (Vite + React), porta 5173
+    src/acesso/           login simulado, sessão, perfis e rotas (ver "Login e perfis do dashboard")
   app/                  protótipo do app (Vite + React), porta 5174
   firmware/             parte do dispositivo; não faz parte dos protótipos
 assets/prototipos/      exportações das telas, checklist, especificações, ícones e vídeos
@@ -298,6 +299,7 @@ Os tokens vêm do Figma (variáveis e estilos de texto) e estão listados em [`a
 - **CSS gerado:** `tokens.css` tem uma variável por token e uma classe por estilo de texto. Os dois protótipos o carregam em `main.tsx` (`import "@solaris/compartilhado/tokens.css"`).
 - **Nomes das variáveis:** `--painel-cor-grave`, `--painel-espaco-4`, `--painel-raio-medio` (dashboard) e `--app-cor-conf`, `--app-esp-4`, `--app-alvo-toque` (app). Classes de texto: `.painel-texto-corpo`, `.app-texto-titulo`.
 - **Para mudar um token:** edite `tokens.ts`, rode `npm run tokens` e confira `assets/prototipos/especificacoes.md`. O teste `tokens.test.ts` falha se o `tokens.css` não estiver igual ao gerado, então ninguém esquece de gerar. Não edite o `tokens.css` à mão.
+- **As fontes do código são diferentes das do Figma** (decisão para o código; o Figma não foi alterado): o dashboard usa **Source Sans 3** (texto) e **Source Serif 4** (títulos), e o app usa só a **Atkinson Hyperlegible Next**, que foi desenhada para leitura difícil, como ao sol. O Figma tem DM Sans, Fraunces e Bricolage Grotesque. Tamanhos, alturas de linha, cores e medidas continuam os do Figma. Os selos do dashboard têm cantos pouco arredondados e os rótulos pequenos não vão em caixa-alta com espaçamento largo.
 - O app e o dashboard têm estilos visuais próprios (decisão do grupo): os nomes dos níveis e dos status são iguais, os valores de cor não (ver `assets/prototipos/checklist-consistencia.md`).
 
 ## Dados simulados
@@ -345,7 +347,7 @@ Em `src/compartilhado/src/regras.ts`. Todas recebem o instante atual como parâm
 
 ## Testes
 
-`npm test` roda 44 testes (Vitest) em três arquivos de `src/compartilhado/src/`:
+`npm test` roda os testes do pacote compartilhado (44, em três arquivos de `src/compartilhado/src/`) e os do acesso do dashboard (10, em `src/dashboard/src/acesso/autenticacao.test.ts`: login, sessão de 30 minutos e perfis):
 
 - `regras.test.ts`: os limites de cada nível (incluindo 32 °C, 29 °C, 30% e 40%), o limite exato de 2× o intervalo, os três status, a distância e o filtro de funcionamento.
 - `dados.test.ts`: a cobertura dos casos (níveis, status, desatualizada, manutenção), o contrato (um dispositivo por refúgio, campos válidos, chave só mascarada), o histórico (5 dias, em ordem, com a lacuna de falha) e a ausência de dado pessoal.
@@ -361,8 +363,34 @@ Para uma regra nova, escreva o teste ao lado em `regras.test.ts`, com um caso fe
 - **O instante atual é parâmetro**, nunca `new Date()` dentro de uma regra.
 - **Datas em ISO 8601 com fuso** (`2026-10-29T14:34:00-03:00`).
 - Sem valores soltos de cor, espaçamento ou fonte: use os tokens.
+- **Movimento suave e opcional:** as transições usam uma curva só (`--curva` no CSS) e duram entre 240 e 380 ms. A troca de tela do dashboard usa a transição do navegador (API View Transitions), com o menu parado e só o conteúdo saindo e entrando; sem a API, entra um fade. Quem pede "reduzir movimento" no sistema não vê animações (`prefers-reduced-motion`).
 - Nenhuma chave, senha ou dado pessoal real no código, nos dados ou nos testes.
+
+## Login e perfis do dashboard
+
+O dashboard abre na tela de **entrada** (P1 do Figma). Sem sessão, nenhuma tela interna abre: qualquer endereço interno (`#/cadastro`, `#/refugios`…) leva à entrada. O acesso é uma **simulação**: não há servidor, não há senha real e não há dado pessoal verdadeiro (RF014 e RN12).
+
+**Contas de demonstração** (os usuários vêm dos dados simulados; a tela de entrada também as mostra):
+
+| E-mail | Perfil | O que vê |
+|---|---|---|
+| `alice.nunes@exemplo.invalid` | Administração | Tudo, inclusive o cadastro de refúgios e dispositivos |
+| `willy.moussa@exemplo.invalid` | Consulta | Leituras, históricos e estados; **não** vê o cadastro |
+
+A senha das duas é `solaris-demo`. Ela é **pública de propósito**, igual para todos e não protege nada; fica em `src/dashboard/src/acesso/autenticacao.ts` com o aviso de simulação. No sistema real, o login será feito no servidor, com senha guardada com hash (Sprint 3).
+
+**O que acontece em cada caso**
+
+| Caso | Resultado |
+|---|---|
+| E-mail ou senha errados | Aviso "E-mail ou senha incorretos. Confira e tente de novo." e "Confira o e-mail." e "Confira a senha." nos campos; a mensagem é a mesma para e-mail desconhecido e para senha errada, para não revelar quais e-mails existem |
+| Campo vazio | "Informe o e-mail." ou "Informe a senha." no campo que falta |
+| Sessão expirada | Depois de 30 minutos sem uso (navegar renova o prazo), a entrada mostra "Sua sessão expirou. Entre novamente para continuar." Para ver sem esperar: `http://localhost:5173/#/entrar?motivo=sessao-expirada` |
+| Perfil de consulta abre o cadastro (`#/cadastro`) | Tela "Você não tem acesso a esta área", com o botão "Voltar à visão geral"; o item "Cadastro" nem aparece no menu da consulta |
+| Sair | Apaga a sessão e volta à entrada |
+
+**Como funciona:** a sessão fica no `sessionStorage` do navegador (some ao fechar a aba) e guarda só o id, o nome, o perfil e a hora em que expira (nunca a senha nem o e-mail). As regras (`entrar`, `sessaoValida`, `renovarSessao`, `podeAcessar`) ficam em `acesso/autenticacao.ts` e recebem o instante atual como parâmetro; as telas (`Login.tsx`, `AcessoNegado.tsx`, `Painel.tsx`) só as chamam. As rotas usam o `#` do endereço (`acesso/rotas.ts`), sem biblioteca. O menu lateral e as telas de refúgios, histórico, dispositivos, manutenção, cadastro e configurações já existem como esqueleto e ganham conteúdo nos cards seguintes.
 
 ## O que esta base ainda não tem
 
-Esta é a **base** dos dois protótipos: os dois abrem, mostram os dados simulados e usam os tokens e as regras compartilhadas, com uma tela inicial simples. As telas completas do Figma (mapa, detalhe, histórico, cadastro, manutenção e os estados de exceção), o login e o controle de acesso por perfil, a permissão da localização e a escolha do bairro entram nos cards seguintes, sobre esta mesma base.
+Esta é a **base** dos dois protótipos: os dois abrem, mostram os dados simulados e usam os tokens e as regras compartilhadas, com uma tela inicial simples. As telas completas do Figma (mapa, detalhe, histórico, cadastro, manutenção e os estados de exceção), a permissão da localização e a escolha do bairro entram nos cards seguintes, sobre esta mesma base. O login e o controle de acesso por perfil do dashboard já estão prontos (seção acima).
