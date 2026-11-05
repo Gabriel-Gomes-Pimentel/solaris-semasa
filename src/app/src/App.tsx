@@ -1,86 +1,65 @@
 /**
- * Tela inicial da BASE do app (pensado primeiro para celular).
+ * Tela inicial do app: mapa e lista dos refúgios próximos (Figma A1 91:78, card #70, US-10).
  *
- * Lista os refúgios do mais perto para o mais longe, com o nível (cor + palavra) e o status, usando as regras
- * compartilhadas e os dados simulados. A posição é a padrão ("Centro"): a permissão da localização, a escolha
- * do bairro, o mapa, o detalhe e os estados de exceção entram nos cards seguintes. A localização, quando existir,
- * fica só no aparelho (RN18): aqui a distância já é calculada no próprio app, sem enviar nada a lugar nenhum.
+ * O app é um site pensado primeiro para o celular: no celular ocupa a largura toda e, em tela grande, fica
+ * numa coluna centralizada. A lista vai do refúgio mais perto para o mais longe (CR01), com o nível em cor,
+ * palavra e ícone (CR02) e os filtros "Abertos" e de tipo, que mudam a lista e o mapa (CR03).
+ *
+ * A posição ainda é a fixa de teste (`POSICAO_PADRAO`); a localização no aparelho e a escolha do bairro são
+ * o card #72. A distância é calculada no próprio aparelho e nada é enviado (RN18, CR04).
  */
-import {
-  AGORA,
-  POSICAO_PADRAO,
-  ROTULO_NIVEL,
-  abertoAgora,
-  calcularNivel,
-  calcularStatus,
-  dispositivoDoRefugio,
-  distanciaKm,
-  formatarNumero,
-  horaDe,
-  refugios,
-  type Nivel,
-  type Refugio,
-} from "@solaris/compartilhado";
+import { useState } from "react";
+import { AGORA, POSICAO_PADRAO, horaDe, refugios, type FiltrosRefugio } from "@solaris/compartilhado";
+import iconeInstalar from "./assets/icone-instalar-faixa.svg";
+import { Filtros } from "./componentes/Filtros.tsx";
+import { ListaRefugios } from "./componentes/ListaRefugios.tsx";
+import { Mapa } from "./componentes/Mapa.tsx";
+import { AvisoOficial, BarraInferior, Cabecalho } from "./componentes/Moldura.tsx";
+import { montarItens } from "./itens.ts";
 
-/** Uma linha da lista, com os valores já calculados no aparelho. */
-interface ItemLista {
-  refugio: Refugio;
-  distancia: number;
-  /** Nível atual, ou nulo quando não há leitura confiável (falha de sensor, sem comunicação ou desatualizada). */
-  nivel: Nivel | null;
-  aberto: boolean;
-}
+/** Filtros ao abrir o app: só os refúgios abertos agora, de qualquer tipo. */
+const FILTROS_INICIAIS: FiltrosRefugio = { abertos: true, tipo: null };
 
-/** Monta a lista ordenada por distância. Sem leitura confiável o app mostra "Sem nível", nunca um nível antigo (RN05 e RN20). */
-function montarLista(): ItemLista[] {
-  return refugios
-    .map((refugio) => {
-      const dispositivo = dispositivoDoRefugio(refugio.id)!;
-      const status = calcularStatus(refugio.leitura, dispositivo, AGORA);
-      return {
-        refugio,
-        distancia: distanciaKm(POSICAO_PADRAO, refugio),
-        nivel: status === "online" ? calcularNivel(refugio.leitura) : null,
-        aberto: abertoAgora(refugio.funcionamento, AGORA),
-      };
-    })
-    .sort((a, b) => a.distancia - b.distancia);
+/** Faixa que convida a instalar o app; a instalação é de outro card, então ainda não navega. */
+function FaixaInstalar() {
+  return (
+    <button type="button" className="faixa-instalar">
+      <img src={iconeInstalar} alt="" width={20} height={20} />
+      <span className="faixa-texto app-texto-apoio-medio-forte">Instale o Solaris no celular</span>
+      <span className="faixa-acao app-texto-apoio-medio-forte">Instalar</span>
+    </button>
+  );
 }
 
 export function App() {
-  const lista = montarLista();
+  const [filtros, setFiltros] = useState<FiltrosRefugio>(FILTROS_INICIAIS);
+  const itens = montarItens(refugios, filtros, POSICAO_PADRAO, AGORA);
+
   return (
     <div className="tela">
-      <header className="topo">
-        <p className="app-texto-marca marca">Solaris</p>
-      </header>
-
-      <main>
-        <h1 className="app-texto-titulo">Refúgios perto de você</h1>
-        <p className="app-texto-apoio apoio">
-          Base do protótipo · posição: {POSICAO_PADRAO.nome} · atualizado {horaDe(AGORA)} · dados simulados
-        </p>
-
-        <ul className="lista">
-          {lista.map(({ refugio, distancia, nivel, aberto }) => (
-            <li key={refugio.id} className={`item nivel-${nivel ?? "sem-nivel"}`}>
-              <div className="linha-topo">
-                <span className="app-texto-corpo-forte">{refugio.nome}</span>
-                <span className="app-texto-corpo-forte">{formatarNumero(distancia)} km</span>
-              </div>
-              <p className="app-texto-apoio apoio">
-                {refugio.bairro} · {refugio.tipo === "aberto" ? "Ao ar livre" : "Local fechado"}
-              </p>
-              <span className={`selo selo-${nivel ?? "sem-nivel"} app-texto-apoio-forte`}>
-                {nivel ? ROTULO_NIVEL[nivel] : "Sem nível"}
-              </span>
-              <span className="app-texto-apoio apoio"> {aberto ? "Aberto agora" : "Fechado agora"}</span>
-            </li>
-          ))}
-        </ul>
+      <Cabecalho contexto="Perto de você" />
+      <main className="conteudo">
+        <FaixaInstalar />
+        <div className="titulo">
+          <h1 className="app-texto-titulo">Refúgios perto de você</h1>
+          <div className="titulo-linha">
+            <span className="apoio app-texto-apoio">Atualizado {horaDe(AGORA)}</span>
+            {/* TODO #72: abrir a escolha do bairro. */}
+            <button type="button" className="link app-texto-apoio-forte">
+              Escolher bairro
+            </button>
+          </div>
+        </div>
+        <Mapa itens={itens} posicao={POSICAO_PADRAO} />
+        <Filtros filtros={filtros} aoMudar={setFiltros} />
+        <div className="lista-titulo app-texto-rotulo">
+          <span>Mais perto primeiro</span>
+          <span>{itens.length} refúgios</span>
+        </div>
+        <ListaRefugios itens={itens} agora={AGORA} />
       </main>
-
-      <footer className="aviso app-texto-apoio">Não é alerta oficial. Alertas: Defesa Civil.</footer>
+      <AvisoOficial />
+      <BarraInferior />
     </div>
   );
 }
