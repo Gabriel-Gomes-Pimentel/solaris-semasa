@@ -559,6 +559,11 @@ As mudanças atribuíveis à solução concentram-se na avaliação do refúgio 
 
 &emsp;Todas essas reações acontecem no próprio dispositivo e continuam sem internet (RN20). Como ganho, o roteiro define o que cada quadro da ilustração precisa mostrar e aponta ao SEMASA os três momentos a validar com munícipes: a leitura das cores, a reação ao aviso sonoro e o entendimento da falha "--".
 
+#### Processo de construção da jornada futura e do storyboard
+
+&emsp;Este registro mostra ao SEMASA de onde veio cada decisão da jornada futura e do storyboard e o que recebeu apoio de inteligência artificial (IA). A construção partiu de três bases: a persona da Dona Cida (Seção 3.2.1, Figura 6), as cinco fases definidas no [levantamento das jornadas](outros/levantamento-jornada-usuario.md) e os requisitos das Seções 3.3.1 e 3.3.2. O grupo manteve as fases da jornada atual para que a comparação fase a fase não dependesse de um recorte diferente.
+
+&emsp;A ordem de trabalho seguiu essas bases. Primeiro, o grupo listou os pontos de contato, para que cada interação tivesse um requisito que a sustentasse. Depois, escreveu a tabela da jornada futura, em que a coluna "Pico ou vale" indica onde a solução muda a experiência e onde a frustração continua. O mapa da Figura 10 usa o modelo da Figura 9 e a mesma escala de 1 a 5, para que as duas curvas possam ser comparadas diretamente. Por fim, o roteiro do storyboard separou ambiente, decisão da Dona Cida e reação do sistema, para mostrar o que o dispositivo faz e o que continua sendo escolha dela, e a Figura 11 ilustrou esse roteiro.
 ## 3.3. Solução Técnica	
 
 ### 3.3.1. Requisitos Funcionais (sprint 1, refinar e atualizar até sprint 5)
