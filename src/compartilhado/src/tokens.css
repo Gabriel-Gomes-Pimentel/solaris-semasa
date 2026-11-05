@@ -202,7 +202,7 @@
   font-weight: 800;
   font-size: 88px;
   line-height: 88px;
-  letter-spacing: -2px;
+  letter-spacing: -0.02em;
 }
 
 .app-texto-titulo-grande {
@@ -218,7 +218,7 @@
   font-weight: 800;
   font-size: 32px;
   line-height: 36px;
-  letter-spacing: -1px;
+  letter-spacing: -0.01em;
 }
 
 .app-texto-subtitulo {
@@ -234,7 +234,7 @@
   font-weight: 800;
   font-size: 24px;
   line-height: 26px;
-  letter-spacing: -1px;
+  letter-spacing: -0.01em;
 }
 
 .app-texto-corpo {
@@ -306,5 +306,5 @@
   font-weight: 700;
   font-size: 13px;
   line-height: 16px;
-  letter-spacing: 8px;
+  letter-spacing: 0.08em;
 }
