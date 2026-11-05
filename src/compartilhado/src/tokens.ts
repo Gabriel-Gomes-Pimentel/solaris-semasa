@@ -119,6 +119,14 @@ export const medidasApp = {
   "barra-nivel": 6,
   /** Anel de foco: espessura e afastamento (card #68). */
   "foco-anel": 3,
+  /** Alturas da tela de refúgios: mapa no celular (Figma A1) e no tablet, e barra inferior. */
+  "altura-mapa": 140,
+  "altura-mapa-tablet": 240,
+  "altura-barra-inferior": 76,
+  /** Larguras do layout responsivo do app (site): coluna no tablet, coluna da lista e tela no computador. */
+  "largura-tablet": 720,
+  "largura-coluna-lista": 440,
+  "largura-computador": 1440,
   "raio-pequeno": 6,
   "raio-medio": 12,
 } as const;

@@ -41,7 +41,13 @@ function posicaoCss({ x, y }: { x: number; y: number }) {
 export function Mapa({ itens, posicao }: PropsMapa) {
   const fracao = projetar([posicao, ...itens.map((i) => i.refugio)]);
   return (
-    <div className="mapa" role="img" aria-label={`Mapa com ${itens.length} refúgios perto de você`}>
+    // Sem refúgios (carregando ou lista vazia), o mapa some no celular e no tablet, como no Figma, e fica
+    // sem pinos no computador, onde ocupa a coluna da direita.
+    <div
+      className={`mapa${itens.length === 0 ? " mapa-sem-pinos" : ""}`}
+      role="img"
+      aria-label={itens.length === 0 ? "Mapa sem refúgios" : `Mapa com ${itens.length} refúgios perto de você`}
+    >
       <img className="mapa-base" src={mapaBase} alt="" />
       <span className="mapa-voce" style={posicaoCss(fracao(posicao))} aria-hidden="true">
         <span className="mapa-voce-ponto" />

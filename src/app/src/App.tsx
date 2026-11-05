@@ -61,6 +61,7 @@ export function App() {
             <p className="apoio app-texto-apoio">Buscando…</p>
           </div>
           <Carregando />
+          <Mapa itens={[]} posicao={POSICAO_PADRAO} />
         </main>
         <AvisoOficial />
         <BarraInferior />
@@ -88,7 +89,7 @@ export function App() {
             )}
           </div>
         </div>
-        {!vazia && <Mapa itens={itens} posicao={POSICAO_PADRAO} />}
+        <Mapa itens={itens} posicao={POSICAO_PADRAO} />
         <Filtros filtros={filtros} aoMudar={setFiltros} />
         {!vazia ? (
           <>

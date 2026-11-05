@@ -96,6 +96,12 @@
   --app-esp-linha: 14px;
   --app-barra-nivel: 6px;
   --app-foco-anel: 3px;
+  --app-altura-mapa: 140px;
+  --app-altura-mapa-tablet: 240px;
+  --app-altura-barra-inferior: 76px;
+  --app-largura-tablet: 720px;
+  --app-largura-coluna-lista: 440px;
+  --app-largura-computador: 1440px;
   --app-raio-pequeno: 6px;
   --app-raio-medio: 12px;
 }

@@ -1,6 +1,10 @@
 /**
  * Partes fixas da tela do app (Figma A1, card #70): cabeçalho com a marca, aviso de que não é alerta oficial
- * (RN06) e barra inferior de navegação.
+ * (RN06) e navegação principal.
+ *
+ * A navegação aparece em dois lugares, conforme a largura da tela: na barra inferior (celular e tablet, como
+ * no Figma) e no próprio cabeçalho (computador). O CSS mostra só uma delas por vez (`display: none` na
+ * outra), então o leitor de tela e o teclado sempre encontram uma única navegação.
  */
 import iconeAbaInstalar from "../assets/icone-aba-instalar.svg";
 import iconeAbaRefugios from "../assets/icone-aba-refugios.svg";
@@ -8,7 +12,7 @@ import iconeAbaSobre from "../assets/icone-aba-sobre.svg";
 import iconeInfo from "../assets/icone-info.svg";
 import logo from "../assets/logo.png";
 
-/** Cabeçalho branco com a marca e, quando houver, o contexto da lista ("PERTO DE VOCÊ"). */
+/** Cabeçalho branco com a marca, o contexto da lista ("PERTO DE VOCÊ") e, no computador, a navegação. */
 export function Cabecalho({ contexto }: { contexto?: string }) {
   return (
     <header className="cabecalho">
@@ -19,11 +23,12 @@ export function Cabecalho({ contexto }: { contexto?: string }) {
         </span>
       </span>
       {contexto && <span className="contexto app-texto-rotulo">{contexto}</span>}
+      <Navegacao lugar="cabecalho" />
     </header>
   );
 }
 
-/** Aviso fixo acima da barra inferior: a medição não substitui o alerta oficial (RN06). */
+/** Aviso fixo: a medição não substitui o alerta oficial (RN06). */
 export function AvisoOficial() {
   return (
     <p className="aviso app-texto-apoio-pequeno">
@@ -39,10 +44,10 @@ const ABAS = [
   { rotulo: "Instalar", icone: iconeAbaInstalar, ativa: false },
 ];
 
-/** Barra inferior com as três abas; "Sobre" e "Instalar" ainda não navegam (outros cards). */
-export function BarraInferior() {
+/** As três abas do app; "Sobre" e "Instalar" ainda não navegam (outros cards). */
+function Navegacao({ lugar }: { lugar: "inferior" | "cabecalho" }) {
   return (
-    <nav className="barra-inferior" aria-label="Navegação principal">
+    <nav className={`navegacao navegacao-${lugar}`} aria-label="Navegação principal">
       {ABAS.map(({ rotulo, icone, ativa }) => (
         <button
           key={rotulo}
@@ -56,4 +61,9 @@ export function BarraInferior() {
       ))}
     </nav>
   );
+}
+
+/** Barra inferior com as abas (celular e tablet). */
+export function BarraInferior() {
+  return <Navegacao lugar="inferior" />;
 }

@@ -140,7 +140,7 @@ img {
 .mapa {
   position: relative;
   flex: none;
-  height: 140px;
+  height: var(--app-altura-mapa);
   overflow: hidden;
   background: var(--app-cor-mapa-base);
 }
@@ -350,10 +350,10 @@ img {
   text-align: center;
 }
 
-.barra-inferior {
+.navegacao-inferior {
   display: flex;
   flex: none;
-  height: 76px;
+  height: var(--app-altura-barra-inferior);
   border-top: 1px solid var(--app-cor-linha);
   background: var(--app-cor-superficie);
 }
@@ -472,4 +472,117 @@ img {
   background: var(--app-cor-floresta);
   color: var(--app-cor-sobre-floresta);
   text-align: center;
+}
+
+
+/* Navegação no cabeçalho: só no computador. Sem refúgios, o mapa só aparece no computador. */
+.navegacao-cabecalho,
+.mapa-sem-pinos {
+  display: none;
+}
+
+/* Tablet (768 a 1023 px): uma coluna de até 720 px, com o mapa mais alto. */
+@media (min-width: 768px) {
+  .tela {
+    max-width: var(--app-largura-tablet);
+  }
+
+  .mapa {
+    height: var(--app-altura-mapa-tablet);
+  }
+}
+
+/*
+ * Computador (a partir de 1024 px): a tela inteira, até 1440 px. A navegação vai para o cabeçalho e a área
+ * abaixo da faixa vira duas colunas: a lista (com título, filtros e aviso) à esquerda e o mapa à direita,
+ * na altura toda. Não há tela de computador no Figma; os componentes e os tokens são os mesmos do celular.
+ */
+@media (min-width: 1024px) {
+  .tela {
+    display: grid;
+    grid-template-areas:
+      "cabecalho cabecalho"
+      "faixa faixa"
+      "titulo mapa"
+      "filtros mapa"
+      "lista-titulo mapa"
+      "lista mapa"
+      "aviso mapa";
+    grid-template-rows: auto auto auto auto auto 1fr auto;
+    grid-template-columns: var(--app-largura-coluna-lista) 1fr;
+    max-width: var(--app-largura-computador);
+  }
+
+  /* Os filhos de <main> entram direto na grade da tela. */
+  .conteudo {
+    display: contents;
+  }
+
+  .cabecalho {
+    grid-area: cabecalho;
+    border-bottom: 1px solid var(--app-cor-linha);
+  }
+
+  .contexto,
+  .navegacao-inferior {
+    display: none;
+  }
+
+  .navegacao-cabecalho {
+    display: flex;
+    gap: var(--app-esp-2);
+  }
+
+  .navegacao-cabecalho .aba {
+    flex: none;
+    flex-direction: row;
+    gap: var(--app-esp-2);
+    min-height: var(--app-alvo-minimo);
+    padding: var(--app-esp-2) var(--app-esp-4);
+    border-top: 0;
+    border-bottom: var(--app-esp-1) solid transparent;
+  }
+
+  .navegacao-cabecalho .aba-ativa {
+    border-bottom-color: var(--app-cor-sol);
+  }
+
+  .faixa-instalar {
+    grid-area: faixa;
+  }
+
+  .titulo {
+    grid-area: titulo;
+  }
+
+  .filtros {
+    grid-area: filtros;
+  }
+
+  .lista-titulo {
+    grid-area: lista-titulo;
+  }
+
+  .lista,
+  .vazio,
+  .carregando {
+    grid-area: lista;
+  }
+
+  .carregando {
+    margin-top: var(--app-esp-4);
+  }
+
+  .aviso {
+    grid-area: aviso;
+    border-top: 1px solid var(--app-cor-linha);
+  }
+
+  .mapa,
+  .mapa-sem-pinos {
+    display: block;
+    grid-area: mapa;
+    height: auto;
+    border-left: 1px solid var(--app-cor-linha);
+  }
 }
