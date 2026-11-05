@@ -2,7 +2,7 @@
  * Tela de entrada no painel (P1 do Figma): e-mail e senha, e os estados de erro de credencial,
  * campos vazios e sessão expirada. O acesso é uma SIMULAÇÃO (ver `autenticacao.ts`).
  */
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { usuarios } from "@solaris/compartilhado";
 import { SENHA_DE_DEMONSTRACAO, entrar, type MotivoDeFalha, type Sessao } from "./autenticacao.ts";
 import type { MotivoDeEntrada } from "./rotas.ts";
@@ -24,6 +24,15 @@ export function Login({ motivo, aoEntrar }: Props) {
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
   const [erro, setErro] = useState<Erro | null>(null);
+  const [mostrarSenha, setMostrarSenha] = useState(false);
+  const campoEmail = useRef<HTMLInputElement>(null);
+  const campoSenha = useRef<HTMLInputElement>(null);
+
+  // Depois de um erro, o foco vai para o primeiro campo com problema: quem usa teclado ou leitor de tela não procura o erro.
+  useEffect(() => {
+    if (erro?.campoEmail) campoEmail.current?.focus();
+    else if (erro?.campoSenha) campoSenha.current?.focus();
+  }, [erro]);
 
   function enviar(evento: FormEvent) {
     evento.preventDefault();
@@ -73,8 +82,10 @@ export function Login({ motivo, aoEntrar }: Props) {
           <label className="painel-texto-tabela-forte" htmlFor="email">E-mail</label>
           <input
             id="email"
+            ref={campoEmail}
             className={erro?.campoEmail ? "campo campo-erro" : "campo"}
             type="email"
+            autoFocus
             autoComplete="username"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -88,16 +99,27 @@ export function Login({ motivo, aoEntrar }: Props) {
           ) : null}
 
           <label className="painel-texto-tabela-forte" htmlFor="senha">Senha</label>
-          <input
-            id="senha"
-            className={erro?.campoSenha ? "campo campo-erro" : "campo"}
-            type="password"
-            autoComplete="current-password"
-            value={senha}
-            onChange={(e) => setSenha(e.target.value)}
-            aria-invalid={erro?.campoSenha ? true : undefined}
-            aria-describedby={erro?.campoSenha ? "erro-senha" : undefined}
-          />
+          <div className="campo-com-botao">
+            <input
+              id="senha"
+              ref={campoSenha}
+              className={erro?.campoSenha ? "campo campo-erro" : "campo"}
+              type={mostrarSenha ? "text" : "password"}
+              autoComplete="current-password"
+              value={senha}
+              onChange={(e) => setSenha(e.target.value)}
+              aria-invalid={erro?.campoSenha ? true : undefined}
+              aria-describedby={erro?.campoSenha ? "erro-senha" : undefined}
+            />
+            <button
+              className="botao-texto painel-texto-tabela-forte"
+              type="button"
+              aria-pressed={mostrarSenha}
+              onClick={() => setMostrarSenha((v) => !v)}
+            >
+              {mostrarSenha ? "Ocultar" : "Mostrar"}
+            </button>
+          </div>
           {erro?.campoSenha ? (
             <p id="erro-senha" className="erro-campo painel-texto-tabela">
               {erroDeCredencial ? "Confira a senha." : "Informe a senha."}
@@ -111,19 +133,32 @@ export function Login({ motivo, aoEntrar }: Props) {
           </p>
         </form>
 
-        <aside className="demonstracao painel-texto-tabela">
-          <p className="painel-texto-tabela-forte">Protótipo: contas de demonstração</p>
+        <details className="demonstracao painel-texto-tabela">
+          <summary className="painel-texto-tabela-forte">Protótipo: contas de demonstração</summary>
           <p>
             Senha de todas: <code>{SENHA_DE_DEMONSTRACAO}</code> (não é uma senha real; é só para testar).
           </p>
           <ul>
             {usuarios.map((u) => (
               <li key={u.id}>
-                <code>{u.email}</code> · {u.perfil === "administracao" ? "Administração" : "Consulta"}
+                <span>
+                  <code>{u.email}</code> · {u.perfil === "administracao" ? "Administração" : "Consulta"}
+                </span>
+                <button
+                  className="botao-texto painel-texto-tabela-forte"
+                  type="button"
+                  onClick={() => {
+                    setEmail(u.email);
+                    setSenha(SENHA_DE_DEMONSTRACAO);
+                    setErro(null);
+                  }}
+                >
+                  Usar
+                </button>
               </li>
             ))}
           </ul>
-        </aside>
+        </details>
       </main>
     </div>
   );

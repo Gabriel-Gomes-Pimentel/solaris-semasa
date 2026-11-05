@@ -24,6 +24,9 @@ interface Props {
 export function Painel({ sessao, rota, aoSair, children }: Props) {
   return (
     <div className="painel">
+      <a className="pular" href="#conteudo-principal" onClick={(e) => { e.preventDefault(); document.getElementById("conteudo-principal")?.focus(); }}>
+        Pular para o conteúdo
+      </a>
       <nav className="menu" aria-label="Menu principal">
         <div>
           <p className="painel-texto-marca menu-marca">Solaris</p>
@@ -53,7 +56,7 @@ export function Painel({ sessao, rota, aoSair, children }: Props) {
           </button>
         </div>
       </nav>
-      <main className="conteudo">
+      <main className="conteudo" id="conteudo-principal" tabIndex={-1}>
         <div className="conteudo-interno" key={rota}>
           {children}
         </div>
