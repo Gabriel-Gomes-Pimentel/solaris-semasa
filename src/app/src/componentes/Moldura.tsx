@@ -10,7 +10,8 @@ import iconeAbaInstalar from "../assets/icone-aba-instalar.svg";
 import iconeAbaRefugios from "../assets/icone-aba-refugios.svg";
 import iconeAbaSobre from "../assets/icone-aba-sobre.svg";
 import iconeInfo from "../assets/icone-info.svg";
-import logo from "../assets/logo.png";
+/* Logo em 72x72 px: o dobro dos 36 px da tela, nítido em tela de alta densidade. */
+import logo from "../assets/logo-72.png";
 
 /** Cabeçalho branco com a marca, o contexto da lista ("PERTO DE VOCÊ") e, no computador, a navegação. */
 export function Cabecalho({ contexto }: { contexto?: string }) {
