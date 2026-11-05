@@ -13,7 +13,11 @@
   "dependencies": {
     "@solaris/compartilhado": "*",
     "framer-motion": "^11.18.2",
+    "leaflet": "^1.9.4",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/leaflet": "^1.9.22"
   }
 }

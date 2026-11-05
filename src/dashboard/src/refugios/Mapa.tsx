@@ -1,22 +1,14 @@
 /**
- * Mapa dos refúgios. É uma BASE PROVISÓRIA (como no Figma): um fundo esquemático, sem ruas reais, com cada refúgio
- * posicionado pela latitude e longitude dos dados simulados. Cada marcador é um botão (teclado e leitor de tela).
+ * Mapa dos refúgios: mapa de verdade (Leaflet com os mapas do OpenStreetMap, sem chave de acesso) e, por cima,
+ * um marcador para cada refúgio, posicionado pela latitude e longitude dos dados simulados. Trocar os dados muda os pontos.
+ * Cada marcador é focável pelo teclado (Tab e Enter) e a cor nunca é a única pista do nível.
  */
-import { useState, type CSSProperties } from "react";
-import { formatarNumero, horaDe, refugios, ROTULO_NIVEL, ROTULO_STATUS } from "@solaris/compartilhado";
+import L from "leaflet";
+import "leaflet/dist/leaflet.css";
+import { useEffect, useRef, useState } from "react";
+import { POSICAO_PADRAO, formatarNumero, horaDe, ROTULO_NIVEL, ROTULO_STATUS } from "@solaris/compartilhado";
 import { precisamDeAtencao, type LinhaRefugio } from "./logica.ts";
 import { SeloNivel, SeloStatus } from "./Selos.tsx";
-
-const LATS = refugios.map((r) => r.latitude);
-const LONS = refugios.map((r) => r.longitude);
-const [LAT_MIN, LAT_MAX, LON_MIN, LON_MAX] = [Math.min(...LATS), Math.max(...LATS), Math.min(...LONS), Math.max(...LONS)];
-
-/** Posição em % dentro do mapa, com uma folga nas bordas para o marcador não ser cortado. */
-function posicao(l: LinhaRefugio): CSSProperties {
-  const x = 8 + ((l.refugio.longitude - LON_MIN) / (LON_MAX - LON_MIN)) * 84;
-  const y = 10 + ((LAT_MAX - l.refugio.latitude) / (LAT_MAX - LAT_MIN)) * 80;
-  return { left: `${x}%`, top: `${y}%` };
-}
 
 /** Texto do marcador: a temperatura só com leitura atual (RN17); senão a palavra do estado. */
 function textoDoMarcador(l: LinhaRefugio): string {
@@ -37,6 +29,18 @@ function motivoDeAtencao(l: LinhaRefugio): string {
   return `${l.nivel ? ROTULO_NIVEL[l.nivel] : ""} · ${formatarNumero(l.refugio.leitura!.temperatura_c!)} °C · umidade ${u}%`;
 }
 
+const ESCAPE: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" };
+const escapar = (texto: string) => texto.replace(/[&<>"]/g, (c) => ESCAPE[c]!);
+
+/** O desenho do marcador: um cartão colorido com a temperatura e o nome, centrado no ponto. */
+function iconeDoMarcador(l: LinhaRefugio): L.DivIcon {
+  return L.divIcon({
+    className: "marcador-leaflet",
+    iconSize: [0, 0],
+    html: `<span class="marcador marcador-${l.nivel ?? "sem-nivel"}"><span class="marcador-temp painel-texto-tabela-forte">${escapar(textoDoMarcador(l))}</span><span class="marcador-nome painel-texto-rotulo-pequeno">${escapar(l.refugio.nome)}</span></span>`,
+  });
+}
+
 interface Props {
   linhas: LinhaRefugio[];
 }
@@ -47,28 +51,71 @@ export function Mapa({ linhas }: Props) {
   const l = selecionada.refugio.leitura;
   const atual = selecionada.status === "online";
 
+  const caixa = useRef<HTMLDivElement>(null);
+  const mapa = useRef<L.Map | null>(null);
+  const camada = useRef<L.LayerGroup | null>(null);
+  const marcadores = useRef(new Map<string, L.Marker>());
+  const aoEscolher = useRef(setEscolhido);
+  // As linhas são recalculadas a cada desenho; o mapa só se refaz quando os refúgios mostrados mudam de fato.
+  const chave = linhas.map((x) => x.refugio.id).join(",");
+
+  // Cria o mapa uma vez e o desfaz ao sair da tela.
+  useEffect(() => {
+    const m = L.map(caixa.current!, { zoomControl: true, attributionControl: true }).setView([POSICAO_PADRAO.latitude, POSICAO_PADRAO.longitude], 13);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a>',
+    }).addTo(m);
+    camada.current = L.layerGroup().addTo(m);
+    mapa.current = m;
+    const mapaMarcadores = marcadores.current;
+    return () => {
+      m.remove();
+      mapa.current = null;
+      camada.current = null;
+      mapaMarcadores.clear();
+    };
+  }, []);
+
+  // Um marcador por refúgio (de novo quando os filtros mudam), nas coordenadas dos dados; o mapa enquadra todos.
+  useEffect(() => {
+    const m = mapa.current;
+    const grupo = camada.current;
+    if (!m || !grupo) return;
+    grupo.clearLayers();
+    marcadores.current.clear();
+    for (const x of linhas) {
+      const marcador = L.marker([x.refugio.latitude, x.refugio.longitude], {
+        icon: iconeDoMarcador(x),
+        keyboard: true,
+        alt: descricaoDoMarcador(x),
+        title: descricaoDoMarcador(x),
+      });
+      marcador.on("click", () => aoEscolher.current(x.refugio.id));
+      marcador.addTo(grupo);
+      const el = marcador.getElement();
+      el?.setAttribute("role", "button");
+      el?.setAttribute("aria-label", descricaoDoMarcador(x));
+      marcadores.current.set(x.refugio.id, marcador);
+    }
+    m.invalidateSize(); // a caixa pode ter acabado de aparecer; sem isso o enquadramento usa um tamanho errado
+    m.fitBounds(L.latLngBounds(linhas.map((x) => [x.refugio.latitude, x.refugio.longitude] as [number, number])), { padding: [40, 40], maxZoom: 15 });
+  }, [chave]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // O marcador escolhido ganha destaque (só a classe muda, para o foco do teclado não se perder).
+  useEffect(() => {
+    for (const [id, marcador] of marcadores.current) {
+      const el = marcador.getElement();
+      el?.querySelector(".marcador")?.classList.toggle("marcador-escolhido", id === selecionada.refugio.id);
+      el?.setAttribute("aria-pressed", String(id === selecionada.refugio.id));
+      el?.style.setProperty("z-index", id === selecionada.refugio.id ? "1000" : "");
+    }
+  }, [selecionada.refugio.id, chave]);
+
   return (
     <div className="mapa-layout">
-      <div className="mapa">
-        <p className="mapa-aviso painel-texto-tabela">Base de mapa provisória · dados simulados</p>
-        <svg className="mapa-fundo" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 22 C 25 30, 40 12, 100 26 M0 58 C 30 50, 55 70, 100 54 M0 82 C 35 88, 60 76, 100 90 M18 0 C 24 30, 12 60, 22 100 M52 0 C 46 30, 60 62, 50 100 M82 0 C 78 34, 90 60, 80 100" />
-          <path className="mapa-parque" d="M60 8 h16 v14 h-16 Z M6 62 h14 v12 h-14 Z" />
-        </svg>
-        {linhas.map((x) => (
-          <button
-            key={x.refugio.id}
-            type="button"
-            className={`marcador marcador-${x.nivel ?? "sem-nivel"}${x.refugio.id === selecionada.refugio.id ? " marcador-escolhido" : ""}`}
-            style={posicao(x)}
-            aria-pressed={x.refugio.id === selecionada.refugio.id}
-            aria-label={descricaoDoMarcador(x)}
-            onClick={() => setEscolhido(x.refugio.id)}
-          >
-            <span className="marcador-temp painel-texto-tabela-forte">{textoDoMarcador(x)}</span>
-            <span className="marcador-nome painel-texto-rotulo-pequeno">{x.refugio.nome}</span>
-          </button>
-        ))}
+      <div>
+        <div className="mapa" ref={caixa} role="region" aria-label="Mapa dos refúgios" />
         <ul className="legenda painel-texto-tabela" aria-label="Legenda do mapa">
           <li><span className="legenda-ponto legenda-confortavel" />Confortável</li>
           <li><span className="legenda-ponto legenda-atencao" />Atenção (≥ 29 °C ou umidade &lt; 40%)</li>

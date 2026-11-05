@@ -171,7 +171,7 @@
   color: var(--painel-cor-texto-apoio);
 }
 
-/* Mapa (base provisória, sem ruas reais). */
+/* Mapa de verdade (Leaflet + OpenStreetMap), com um marcador por refúgio. */
 .mapa-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 320px;
@@ -180,76 +180,50 @@
 }
 
 .mapa {
-  position: relative;
-  min-height: 520px;
+  isolation: isolate; /* as camadas do mapa ficam dentro da caixa e não passam por cima do menu */
+  height: 560px;
   overflow: hidden;
   background: #e9efe6;
   border: 1px solid var(--painel-cor-borda);
   border-radius: var(--painel-raio-medio);
 }
 
-.mapa-fundo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  fill: none;
-  stroke: #ffffff;
-  stroke-width: 6;
-}
-
-.mapa-fundo path {
-  vector-effect: non-scaling-stroke;
-}
-
-.mapa-fundo .mapa-parque {
-  fill: #d5e5d0;
-  stroke: none;
-}
-
-.mapa-aviso {
-  position: absolute;
-  top: var(--painel-espaco-3);
-  left: var(--painel-espaco-3);
-  z-index: 2;
-  margin: 0;
-  padding: var(--painel-espaco-1) var(--painel-espaco-3);
-  background: var(--painel-cor-superficie);
-  border-radius: var(--painel-raio-pequeno);
-  color: var(--painel-cor-texto-apoio);
+/* O Leaflet posiciona o ícone; o cartão colorido fica centrado no ponto, dentro dele. */
+.marcador-leaflet {
+  background: transparent;
+  border: 0;
 }
 
 .marcador {
   position: absolute;
-  z-index: 1;
   display: grid;
   justify-items: center;
   gap: 2px;
+  width: max-content;
   min-width: 64px;
+  max-width: 120px;
   padding: 6px var(--painel-espaco-2);
   border: 2px solid var(--painel-cor-superficie);
   border-radius: var(--painel-raio-grande);
   box-shadow: var(--sombra-2);
   cursor: pointer;
   transform: translate(-50%, -50%);
-  transition: transform var(--transicao), box-shadow var(--transicao);
+  transition: transform var(--transicao);
 }
 
-.marcador:hover,
+.marcador-leaflet:hover .marcador,
 .marcador-escolhido {
-  z-index: 3;
   transform: translate(-50%, -50%) scale(1.08);
 }
 
-.marcador-escolhido {
-  outline: 3px solid var(--painel-cor-foco);
-  outline-offset: 2px;
-}
-
-.marcador:focus-visible {
-  z-index: 3;
+.marcador-escolhido,
+.marcador-leaflet:focus-visible .marcador {
   outline: 3px solid var(--painel-cor-foco);
   outline-offset: 3px;
+}
+
+.marcador-leaflet:focus-visible {
+  outline: none;
 }
 
 .marcador-nome {
@@ -265,19 +239,12 @@
 .marcador-sem-nivel { background: var(--painel-cor-sem-nivel); color: var(--painel-cor-sobre-sem-nivel); }
 
 .legenda {
-  position: absolute;
-  right: var(--painel-espaco-3);
-  bottom: var(--painel-espaco-3);
-  left: var(--painel-espaco-3);
-  z-index: 2;
   display: flex;
   flex-wrap: wrap;
   gap: var(--painel-espaco-2) var(--painel-espaco-4);
-  margin: 0;
-  padding: var(--painel-espaco-2) var(--painel-espaco-3);
+  margin: var(--painel-espaco-3) 0 0;
+  padding: 0;
   list-style: none;
-  background: var(--painel-cor-superficie);
-  border-radius: var(--painel-raio-pequeno);
 }
 
 .legenda li {
@@ -474,7 +441,7 @@
   }
 
   .mapa {
-    min-height: 460px;
+    height: 440px;
   }
 
   .campo-filtro .campo {

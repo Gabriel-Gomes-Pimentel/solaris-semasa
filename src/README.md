@@ -255,6 +255,7 @@ Os dois podem rodar ao mesmo tempo, cada um em um terminal: as portas são fixas
 | Vite | Servidor de desenvolvimento e build | Abre rápido e quase não precisa de configuração |
 | React 18 e TypeScript | Telas e tipos do contrato de dados | O TypeScript acusa na hora um campo errado ou ausente do contrato |
 | CSS puro com variáveis | Estilo das telas | Os tokens do Figma viram variáveis CSS; não há biblioteca de componentes para aprender nem para divergir do Figma |
+| Leaflet e OpenStreetMap | Mapa dos refúgios no dashboard (e, combinado com a Kaylan, também no app) | Mapa de verdade com pontos desenhados por cima, sem chave de acesso, cadastro ou cobrança; é o que o protótipo precisa. Para uso real, trocar por um provedor de mapa contratado |
 | Vitest | Testes | Roda no mesmo ambiente do Vite, sem configuração extra |
 | tsx | Scripts em TypeScript (gerar tokens e dados) | Roda `.ts` direto, sem etapa de compilação |
 
@@ -402,7 +403,7 @@ A tela **Refúgios** (`#/refugios`) mostra os 14 refúgios simulados em **lista*
 - **Status (RN11):** online, sem comunicação ou falha de sensor, sempre com palavra (o selo de nível também tem ícone). "Desatualizada" é marca da leitura, não status.
 - **Falha de sensor (RN17):** aparece como o estado atual (aviso no alto do detalhe), sem nível e sem temperatura atual. A **última leitura válida** vem do histórico, com a data original e a marca "desatualizada".
 - **Detalhe:** leitura agora (refúgio, rua, umidade), gráfico "Temperatura hoje" (a falha abre uma lacuna, sem ligar os pontos), cadastro, dispositivo e chamado de manutenção. A chave do dispositivo não aparece (RN21).
-- **Mapa:** é uma **base provisória**, como no Figma: um fundo esquemático, sem ruas reais, com cada refúgio posicionado pela latitude e longitude dos dados. Cada marcador é um botão (teclado e leitor de tela) e a cor nunca é a única pista do nível.
+- **Mapa:** é um mapa de verdade: **Leaflet** com os mapas do **OpenStreetMap** (sem chave de acesso e sem cadastro), e um marcador por refúgio **posicionado dinamicamente** pela latitude e longitude dos dados simulados (`refugios.json`). Trocar os dados, ou aplicar um filtro, muda os pontos, e o mapa se enquadra neles. Cada marcador é focável (Tab e Enter) e a cor nunca é a única pista do nível. Precisa de internet para carregar o fundo do mapa; sem ela, os marcadores aparecem sobre um fundo vazio. Os endereços dos refúgios são fictícios, mas as coordenadas ficam em Santo André. O fundo não depende do SIGA da prefeitura, cujo uso como camada não foi verificado.
 - **Código:** a lógica (montar, ordenar, filtrar, última leitura válida) fica em `refugios/logica.ts`, sem nada de tela, e é a parte testada. As telas são `Refugios.tsx`, `Mapa.tsx`, `DetalheRefugio.tsx`, `Grafico.tsx` e `Selos.tsx`; o estilo, em `refugios/refugios.css`.
 - **Fora deste card:** exportar CSV, cadastrar refúgio, editar cadastro, abrir chamado, período do gráfico e a tela de histórico completo.
 
