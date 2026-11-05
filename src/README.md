@@ -349,7 +349,7 @@ Em `src/compartilhado/src/regras.ts`. Todas recebem o instante atual como parâm
 
 ## Testes
 
-`npm test` roda os testes do pacote compartilhado (44, em três arquivos de `src/compartilhado/src/`) e os do dashboard (30): 10 do acesso (`acesso/autenticacao.test.ts`: login, sessão de 30 minutos e perfis) e 20 dos refúgios (`refugios/logica.test.ts`: ordem, RN05, RN11, RN17, busca e filtros):
+`npm test` roda os testes do pacote compartilhado (44, em três arquivos de `src/compartilhado/src/`) e os do dashboard (20): 10 do acesso (`acesso/autenticacao.test.ts`: login, sessão de 30 minutos e perfis) e 10 dos refúgios (`refugios/logica.test.ts`: ordem, RN05, RN11, RN17, busca e filtros):
 
 - `regras.test.ts`: os limites de cada nível (incluindo 32 °C, 29 °C, 30% e 40%), o limite exato de 2× o intervalo, os três status, a distância e o filtro de funcionamento.
 - `dados.test.ts`: a cobertura dos casos (níveis, status, desatualizada, manutenção), o contrato (um dispositivo por refúgio, campos válidos, chave só mascarada), o histórico (5 dias, em ordem, com a lacuna de falha) e a ausência de dado pessoal.
