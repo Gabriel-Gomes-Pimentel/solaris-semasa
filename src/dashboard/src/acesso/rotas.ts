@@ -16,17 +16,17 @@ export interface RotaAtual {
   tela: Tela;
   motivo: MotivoDeEntrada;
   /** Refúgio aberto em `#/refugios/<id>` ou escolhido em `#/historico/<id>`. */
-  refugioId: string | null;
+  itemId: string | null;
 }
 
 /** Lê o `#` do endereço. Endereço vazio ou desconhecido vira a tela de entrada. */
 export function lerRota(hash: string): RotaAtual {
   const [caminho, consulta = ""] = hash.replace(/^#\/?/, "").split("?");
   const motivo = new URLSearchParams(consulta).get("motivo") === "sessao-expirada" ? "sessao-expirada" : null;
-  if (caminho === "acesso-negado") return { tela: "acesso-negado", motivo: null, refugioId: null };
-  const [tela, refugioId = null] = (caminho ?? "").split("/");
+  if (caminho === "acesso-negado") return { tela: "acesso-negado", motivo: null, itemId: null };
+  const [tela, itemId = null] = (caminho ?? "").split("/");
   const interna = TELAS_INTERNAS.find((t) => t === tela);
-  return { tela: interna ?? "entrar", motivo, refugioId: interna === "refugios" || interna === "historico" ? refugioId : null };
+  return { tela: interna ?? "entrar", motivo, itemId: ["refugios", "historico", "dispositivos"].includes(interna ?? "") ? itemId : null };
 }
 
 /** Vai para uma tela (troca o `#`, o que dispara `hashchange`). */

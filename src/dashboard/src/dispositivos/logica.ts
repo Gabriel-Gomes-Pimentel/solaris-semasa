@@ -9,6 +9,7 @@ import {
   calcularStatus,
   chamadosDoDispositivo,
   dispositivos,
+  historico,
   leituraDesatualizada,
   refugios,
   type Chamado,
@@ -37,6 +38,14 @@ export interface LinhaDispositivo {
   bateriaBaixa: boolean;
   sinal: Sinal;
   chamado: Chamado | null;
+}
+
+/** Quando começou a falha de sensor atual: a primeira leitura sem valor da sequência que vai até a mais recente (RN08). */
+export function falhaDesde(refugioId: string): string | null {
+  const lista = historico[refugioId] ?? [];
+  let desde: string | null = null;
+  for (let i = lista.length - 1; i >= 0 && lista[i]!.estado_operacional === "falha_sensor"; i--) desde = lista[i]!.coletada_em;
+  return desde;
 }
 
 /** Qualidade do sinal Wi-Fi a partir dos dBm: -67 ou mais é bom, até -75 regular, abaixo disso fraco. */

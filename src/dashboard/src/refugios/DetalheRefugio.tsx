@@ -54,7 +54,9 @@ export function DetalheRefugio({ id }: { id: string }) {
         <p className="aviso aviso-grave painel-texto-tabela revela" role="alert" style={indice(2)}>
           {status === "falha_sensor"
             ? `Falha de sensor no dispositivo ${dispositivo.id}: sem leitura de temperatura e de umidade. O nível não é calculado e a última leitura válida não é mostrada como atual.`
-            : `Sem comunicação com o dispositivo ${dispositivo.id} desde ${l ? dataHoraDe(l.coletada_em) : "o início"}: passou de ${dispositivo.intervalo_envio_s * 2} s sem mensagem. O nível não é calculado e a última leitura é de antes disso.`}
+            : l
+              ? `Sem comunicação com o dispositivo ${dispositivo.id} desde ${dataHoraDe(l.coletada_em)}: passou de ${dispositivo.intervalo_envio_s * 2} s sem mensagem. O nível não é calculado e a última leitura é de antes disso.`
+              : `O dispositivo ${dispositivo.id} ainda não enviou nenhuma leitura. O nível não é calculado até a primeira.`}
         </p>
       ) : null}
 

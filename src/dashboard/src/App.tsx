@@ -12,7 +12,12 @@ import { AcessoNegado } from "./acesso/AcessoNegado.tsx";
 import { Login } from "./acesso/Login.tsx";
 import { guardarSessao, lerSessao, podeAcessar, renovarSessao, sessaoValida, type Sessao } from "./acesso/autenticacao.ts";
 import { ir, lerRota, telaInterna, type RotaAtual } from "./acesso/rotas.ts";
-import { EmBreve, Painel } from "./Painel.tsx";
+import { Cadastro } from "./cadastro/Cadastro.tsx";
+import { DetalheDispositivo } from "./dispositivos/DetalheDispositivo.tsx";
+import { Dispositivos } from "./dispositivos/Dispositivos.tsx";
+import { Manutencao } from "./manutencao/Manutencao.tsx";
+import { Painel } from "./Painel.tsx";
+import { Perfil } from "./perfil/Perfil.tsx";
 import { Historico } from "./historico/Historico.tsx";
 import { DetalheRefugio } from "./refugios/DetalheRefugio.tsx";
 import { Refugios, type Vista } from "./refugios/Refugios.tsx";
@@ -103,7 +108,7 @@ export function App() {
     // A mesma chave para todas as telas internas: o menu fica parado e só o conteúdo muda (ver `Painel`).
     return (
       <Pagina key="painel">
-        <Painel sessao={sessao} rota={rota.tela} subtela={rota.refugioId} aoSair={() => encerrar(false)}>
+        <Painel sessao={sessao} rota={rota.tela} subtela={rota.itemId} aoSair={() => encerrar(false)}>
           {conteudoDe(rota)}
         </Painel>
       </Pagina>
@@ -114,10 +119,23 @@ export function App() {
   function conteudoDe(r: RotaAtual): ReactNode {
     if (r.tela === "visao-geral") return <VisaoGeral />;
     if (r.tela === "refugios") {
-      return r.refugioId ? <DetalheRefugio id={r.refugioId} /> : <Refugios vista={vista} aoMudarVista={setVista} filtros={filtros} aoMudarFiltros={setFiltros} />;
+      return r.itemId ? <DetalheRefugio id={r.itemId} /> : <Refugios vista={vista} aoMudarVista={setVista} filtros={filtros} aoMudarFiltros={setFiltros} />;
     }
-    if (r.tela === "historico") return <Historico refugioInicial={r.refugioId} />;
-    return <EmBreve titulo={tituloDe(r.tela)} />;
+    if (r.tela === "historico") return <Historico refugioInicial={r.itemId} />;
+    if (r.tela === "dispositivos") return r.itemId ? <DetalheDispositivo id={r.itemId} perfil={sessao!.perfil} /> : <Dispositivos />;
+    if (r.tela === "manutencao") return <Manutencao />;
+    if (r.tela === "cadastro") return <Cadastro />;
+    return <Perfil sessao={sessao!} aoMudarNome={mudarNome} />;
+  }
+
+  /** Troca o nome mostrado no menu (vale só nesta sessão; o perfil é uma simulação). */
+  function mudarNome(nome: string) {
+    setSessao((atual) => {
+      if (!atual) return atual;
+      const nova = { ...atual, nome };
+      guardarSessao(nova);
+      return nova;
+    });
   }
 }
 
@@ -126,16 +144,4 @@ function Pagina({ children }: { children: ReactNode }) {
   return (
     <div className="pagina-animada">{children}</div>
   );
-}
-
-/** Título das telas que ainda não existem. */
-function tituloDe(tela: string): string {
-  const titulos: Record<string, string> = {
-    refugios: "Refúgios",
-    dispositivos: "Dispositivos",
-    manutencao: "Manutenção",
-    cadastro: "Cadastro de refúgio e dispositivo",
-    configuracoes: "Configurações do perfil",
-  };
-  return titulos[tela] ?? tela;
 }

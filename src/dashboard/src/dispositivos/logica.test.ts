@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { contar, filtrarDispositivos, sensoresDe, sinalDe, todasAsLinhasDeDispositivos } from "./logica.ts";
+import { contar, falhaDesde, filtrarDispositivos, sensoresDe, sinalDe, todasAsLinhasDeDispositivos } from "./logica.ts";
 
 const linhas = todasAsLinhasDeDispositivos();
 const codigos = (l: typeof linhas) => l.map((x) => x.dispositivo.id);
@@ -47,5 +47,13 @@ describe("sinal e sensores", () => {
     expect(umid!.defeito).toBe(true);
     expect(wifi!.defeito).toBe(false);
     expect(sensoresDe(linhas.find((l) => l.dispositivo.id === "RC-01")!).some((s) => s.defeito)).toBe(false);
+  });
+});
+
+describe("falha de sensor atual", () => {
+  it("diz desde quando a falha dura (primeira leitura sem valor da sequência) e é nulo sem falha", () => {
+    expect(falhaDesde("refugio-010")).toBe("2026-10-29T13:52:00-03:00");
+    expect(falhaDesde("refugio-001")).toBeNull(); // a falha de 25/10 já passou
+    expect(falhaDesde("refugio-999")).toBeNull();
   });
 });
