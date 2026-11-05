@@ -808,15 +808,15 @@ Os limites usados nesta versão demonstrativa são: **confortável** quando a te
   <sup>Fonte: Autoria própria.</sup>
 </div>
 
-#### Esquema elétrico completo da solução
+#### Esquema elétrico completo da Sprint 1 (versão histórica)
 
-Além do circuito funcional demonstrado no Wokwi, o projeto possui um esquema elétrico completo para orientar a montagem física. A **Figura 13** apresenta esse esquema. Ele detalha a alimentação e os componentes da solução. Na alimentação pela rede, a fonte chaveada recebe 220 V~ da tomada e fornece 12 V; um conversor step-down LM2596 reduz essa tensão para 5 V. Como alternativa, uma bateria de 9 V alimenta um segundo step-down, também ajustado para 5 V. Uma chave seleciona entre as duas fontes, e uma chave geral liga ou desliga o circuito após essa seleção.
+Além do circuito funcional demonstrado no Wokwi, o grupo elaborou na Sprint 1 um esquema elétrico completo para orientar a montagem física. A **Figura 13** registra essa versão, anterior à retirada do aviso sonoro e à troca do DHT22 pelo AHT10, e por isso não representa a configuração física atual, descrita nas Tabelas 7 e 8 da Seção 3.4.2. O esquema detalha a alimentação e os componentes da solução. Na alimentação pela rede, a fonte chaveada recebe 220 V~ da tomada e fornece 12 V; um conversor step-down LM2596 reduz essa tensão para 5 V. Como alternativa, uma bateria de 9 V alimenta um segundo step-down, também ajustado para 5 V. Uma chave seleciona entre as duas fontes, e uma chave geral liga ou desliga o circuito após essa seleção.
 
-No circuito completo, a parte de monitoramento inclui a ESP32-S3, o buzzer, três LEDs com resistores, o sensor DHT22 para temperatura e umidade relativa, o receptor GPS/GNSS GY-NEO6MV2 e o sensor de vazão YF-S201, destinado ao monitoramento do fluxo de água. O esquema também representa um display LCD TFT de 2,8 polegadas. Sua implementação deverá ser decidida após avaliar alimentação, interface, disponibilidade de pinos e integração com o firmware. O protótipo Wokwi documentado acima usa um LCD 20×4 por I2C. A etapa de alimentação por rede/bateria e as chaves do esquema completo não são simuladas no Wokwi.
+No circuito completo dessa versão, a parte de monitoramento incluía a ESP32-S3, o buzzer, três LEDs com resistores, o sensor DHT22 para temperatura e umidade relativa, o receptor GPS/GNSS GY-NEO6MV2 e o sensor de vazão YF-S201, destinado ao monitoramento do fluxo de água. O esquema também representava um display LCD TFT de 2,8 polegadas, cuja implementação dependeria de avaliar alimentação, interface, disponibilidade de pinos e integração com o firmware. O protótipo Wokwi documentado acima usa um LCD 20×4 por I2C. A etapa de alimentação por rede/bateria e as chaves do esquema completo não são simuladas no Wokwi. Na configuração atual, o buzzer saiu da solução e o sensor passou a ser o AHT10 (Seção 3.4.2).
 
 <div align="center">
-  <sub>Figura 13 – Esquema elétrico completo previsto para a solução física.</sub><br>
-  <img src="assets/esquema_eletrico_completo.png" width="100%" alt="Esquema elétrico completo da solução, com alimentação selecionável pela rede ou bateria, conversores step-down, chave geral e circuito de monitoramento"><br>
+  <sub>Figura 13 – Esquema elétrico completo da Sprint 1, versão anterior à retirada do aviso sonoro.</sub><br>
+  <img src="assets/esquema_eletrico_completo.png" width="100%" alt="Esquema elétrico completo da Sprint 1, ainda com buzzer, com alimentação selecionável pela rede ou bateria, conversores step-down, chave geral e circuito de monitoramento"><br>
   <sup>Fonte: Autoria própria.</sup>
 </div>
 
