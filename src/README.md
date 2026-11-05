@@ -8,7 +8,7 @@ Os dois protótipos usam **dados simulados** e não têm backend nem MQTT, que f
 
 | Item | Link |
 |---|---|
-| Arquivo do Figma (páginas **App (Solaris)** e **Dashboard**) | [Abrir no Figma](https://www.figma.com/design/lizQkKEP0O4rI6byw5lk88/) (em construção) |
+| Arquivo do Figma (páginas **App (Solaris)** e **Dashboard**) | [Abrir no Figma](https://www.figma.com/design/lizQkKEP0O4rI6byw5lk88/) |
 | Protótipo navegável do app | [Abrir o protótipo](https://www.figma.com/proto/lizQkKEP0O4rI6byw5lk88/Solaris?page-id=85%3A74&node-id=159-1190&starting-point-node-id=159-1190) (página App (Solaris); começa em "Primeiro acesso: pedir localização") |
 | Protótipo navegável do dashboard | [Abrir o protótipo](https://www.figma.com/proto/lizQkKEP0O4rI6byw5lk88/Solaris?page-id=3%3A31776&node-id=74-1666&starting-point-node-id=74-1666) (página Dashboard) |
 | Exportações das telas | `assets/prototipos/` (PNGs das telas, [`icones/`](../assets/prototipos/icones/) do app e os vídeos dos fluxos) |

@@ -75,13 +75,13 @@ O app e o dashboard têm estilos visuais próprios, por decisão do grupo: o app
 
 | Estilo | Fonte | Tamanho / linha | Letra |
 |---|---|---|---|
-| Solaris/Número | Bricolage Grotesque ExtraBold | 88 / 88 | −2 |
-| Solaris/Título | Bricolage Grotesque ExtraBold | 32 / 36 | −1 |
+| Solaris/Número | Bricolage Grotesque ExtraBold | 88 / 88 | −2% |
+| Solaris/Título | Bricolage Grotesque ExtraBold | 32 / 36 | −1% |
 | Solaris/Subtítulo | Bricolage Grotesque Bold | 22 / 26 | 0 |
-| Solaris/Marca | Bricolage Grotesque ExtraBold | 24 / 26 | −1 |
+| Solaris/Marca | Bricolage Grotesque ExtraBold | 24 / 26 | −1% |
 | Solaris/Corpo e Corpo forte | Atkinson Hyperlegible Next Regular e Bold | 18 / 26 | 0 |
 | Solaris/Apoio e Apoio forte | Atkinson Hyperlegible Next Regular e SemiBold | 16 / 22 | 0 |
-| Solaris/Rótulo | Atkinson Hyperlegible Next Bold | 13 / 16 | 8 |
+| Solaris/Rótulo | Atkinson Hyperlegible Next Bold | 13 / 16 | 8% |
 | Painel/Indicador | DM Sans Bold | 36 / 40 | 0 |
 | Painel/Título | Fraunces SemiBold | 32 / 38 | 0 |
 | Painel/Seção | DM Sans SemiBold | 20 / 28 | 0 |
@@ -98,9 +98,11 @@ O app e o dashboard têm estilos visuais próprios, por decisão do grupo: o app
 | Painel/Extra — Fraunces SemiBold 28/38 | Fraunces SemiBold | 28 / 38 | 0 |
 | Comum/Título grande | Fraunces SemiBold | 44 / 50 | 0 |
 | Comum/Rótulo pequeno e Rótulo médio | DM Sans Bold | 12 e 13 / 20 | 6% |
-| Comum/Rótulo pequeno (1,5 px) | DM Sans Bold | 12 / 20 | 1,5 |
-| Comum/Sobrelinha | DM Sans Bold | 14 / 20 | 1,5 |
+| Comum/Rótulo pequeno (1,5 px) | DM Sans Bold | 12 / 20 | 1,5 px |
+| Comum/Sobrelinha | DM Sans Bold | 14 / 20 | 1,5 px |
 | Comum/Marca | Fraunces SemiBold | 24 / 30 | 0 |
+
+A coluna "Letra" é o espaçamento entre letras: em **%** do tamanho da fonte quando traz o sinal de porcentagem, em **px** nos demais (o valor 0 vale nos dois).
 
 O app usa os estilos **Solaris/…** e o dashboard usa **Painel/…** e **Comum/…**. Todos os textos das telas finais têm um desses estilos vinculados. Os estilos **App/…** (DM Sans) são da versão anterior do app e não são usados nas telas finais.
 
@@ -123,8 +125,8 @@ O app usa os estilos **Solaris/…** e o dashboard usa **Painel/…** e **Comum/
 
 | Componente | Variantes |
 |---|---|
-| Selo de nível (painel) | Confortável, Atenção, Grave, Sem comunicação |
-| Selo de status (dispositivo) | Online, Sem comunicação, Em manutenção, Falha de sensor |
+| Selo de nível (painel) | Confortável, Atenção, Grave, Sem nível |
+| Selo de status (dispositivo) | Online, Sem comunicação e Falha de sensor (os status da RN11), mais "Em manutenção", que é a situação do cadastro e usa o mesmo selo |
 | Marcador de refúgio (mapa) | Confortável, Atenção, Grave e Sem comunicação, cada um selecionado ou não |
 | Selo de prioridade (manutenção) | Alta, Média, Baixa |
 | Menu lateral | Visão geral, Refúgios, Histórico, Dispositivos, Manutenção, Cadastro, Configurações do perfil |

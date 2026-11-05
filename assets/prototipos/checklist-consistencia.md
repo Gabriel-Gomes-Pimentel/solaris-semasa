@@ -6,9 +6,10 @@ Conferência feita na entrega da Sprint 2, sobre as páginas **App (Solaris)** e
 
 | Item | Resultado |
 |---|---|
-| Níveis: Confortável, Atenção, Grave e Sem nível (app) / Sem comunicação (painel) | Mesmos nomes nos dois, sempre com cor, palavra e ícone |
+| Níveis: Confortável, Atenção, Grave e Sem nível (quando não há leitura confiável) | Mesmos nomes nos dois, sempre com cor, palavra e ícone. O selo sem nível se chama "Sem nível" no app e no dashboard; "Sem comunicação" é nome de status e só aparece na coluna de status |
 | Status do dispositivo: Online, Sem comunicação e Falha de sensor (RN11) | Só esses três aparecem como status. "Desatualizado" deixou de ser status (é a marca "Sem dado recente" na leitura, RN05) |
-| "Em manutenção" | É a situação do cadastro do dispositivo, separada do status |
+| "Em manutenção" | É a situação do cadastro do dispositivo, separada do status da RN11; o dashboard a mostra no mesmo selo da lista de dispositivos, mas ela não é um quarto status |
+| Falha de sensor | Do Parque Central (RC-10) no app (lista e detalhe), no dashboard e nos dados simulados; a Quadra Coberta Vila Nova está online |
 | Tipo de refúgio | "Ao ar livre" e "Local fechado" no app e no cadastro do dashboard (`tipo`: aberto ou fechado) |
 | Código do dispositivo | RC-01, RC-02… (dois dígitos) em todas as telas; antes havia RC-001 |
 | Cores dos níveis | Mesma cor semântica (verde, amarelo, vermelho e cinza), mas valores diferentes entre app e dashboard: ver "Decisões registradas" |
@@ -22,7 +23,7 @@ Conferência feita na entrega da Sprint 2, sobre as páginas **App (Solaris)** e
 | Limites de nível (RN02) | Grave a partir de 32 °C ou umidade abaixo de 30%; Atenção a partir de 29 °C ou abaixo de 40%; as leituras acima estão coerentes |
 | Estado dos dispositivos | Online 10 de 14, 1 com falha de sensor (RC-10), 2 sem comunicação (RC-05 e a Escola Vila Luzita), 1 em manutenção (RC-09). A visão geral mostra "11 de 14 enviando dados" (online mais falha de sensor, que envia mensagens) |
 | Parque Campestre (RC-02) e Biblioteca Utinga (RC-04) | Online às 14:34 na lista de refúgios, na lista de dispositivos e no detalhe; a bateria baixa do RC-02 (18%) mantém o chamado #12 |
-| Leitura desatualizada | "Sem dado recente · Última leitura 14:20" (mais de 2 intervalos de 60 s), igual à lista sem conexão |
+| Leitura desatualizada | O detalhe "Sem dado recente · Última leitura 09:47" é da Escola Vila Luzita, que está sem comunicação no dashboard e nos dados (mais de 2 intervalos de 60 s). A lista "sem conexão" do app mostra "Dado das 14:20" porque é o app que está sem internet, não os dispositivos |
 | Unidades | °C, %, km (só na lista do app), min, h, s e dBm, sempre com o espaço e o sinal corretos |
 | Distância | Só na lista do app (modo localização). No modo bairro, a lista não mostra distância (RN18), e o detalhe não mostra distância em nenhum modo |
 | Chamados de manutenção | #11 (RC-09), #12 (RC-02), #13 (RC-05), #14 (RC-10) e #15 (RC-01), cada um ligado ao seu dispositivo |
