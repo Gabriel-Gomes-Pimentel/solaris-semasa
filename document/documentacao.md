@@ -748,6 +748,8 @@ A revisão deverá incluir comentários sobre cada ponto levantado, mostrando co
 
 ### 3.4.1. Protótipo Inicial do Projeto usando o Simulador Wokwi (sprint 1)
 
+Esta seção registra o protótipo executado na Sprint 1, que ainda tinha buzzer e botão de silenciar. O aviso sonoro foi retirado da solução na Sprint 2 (Seção 3.3.1), mas o circuito, os casos de teste e as figuras abaixo foram mantidos como estavam, porque documentam o que foi testado naquela versão. O mesmo vale para o esquema da Figura 13.
+
 O protótipo inicial — monitoramento do refúgio climático — está disponível no [Wokwi](https://wokwi.com/projects/477858848242661377). Ele simula um ponto de sombra/refúgio climático com ESP32-S3, sensor DHT22, display LCD 20×4 por I2C, três LEDs de estado, buzzer e dois botões. O DHT22 fornece temperatura e umidade relativa; o botão de silenciar reconhece o alarme grave ativo e o botão de falha permite simular indisponibilidade do sensor. O LCD e o Monitor Serial apresentam as leituras e o estado atual. A leitura é atualizada a cada 2 s.
 
 O DHT22 é o sensor utilizado no protótipo e está disponível no Wokwi, permitindo testar no simulador a leitura de temperatura e umidade relativa prevista para a montagem física. Assim, o comportamento demonstrado no circuito corresponde às funções básicas de monitoramento ambiental do sistema.
