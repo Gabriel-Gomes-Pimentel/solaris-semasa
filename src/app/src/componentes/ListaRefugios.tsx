@@ -4,7 +4,10 @@
  * Cada linha mostra o nome, a distância, o bairro e o tipo, e o selo do nível com cor, palavra e ícone
  * (nunca só a cor). Sem leitura confiável, o selo mostra o status (sem comunicação ou falha de sensor) e
  * nunca um nível antigo (RN05, RN11 e RN17).
+ *
+ * A linha do refúgio selecionado (no mapa ou na própria lista) fica destacada e a lista rola até ela.
  */
+import { useEffect, useRef } from "react";
 import { ROTULO_NIVEL, ROTULO_STATUS, abertoAgora, formatarNumero, horaDe } from "@solaris/compartilhado";
 import iconeAtencao from "../assets/icone-atencao.svg";
 import iconeConfortavel from "../assets/icone-confortavel.svg";
@@ -17,6 +20,9 @@ const ICONE_NIVEL = { confortavel: iconeConfortavel, atencao: iconeAtencao, grav
 interface PropsLista {
   itens: ItemRefugio[];
   agora: string;
+  /** Refúgio selecionado: a linha fica destacada e visível. */
+  selecionado?: string | null;
+  aoSelecionar?: (refugioId: string) => void;
 }
 
 /** Texto ao lado do selo: funcionamento e hora da leitura, último sinal ou ausência de leitura válida. */
@@ -40,15 +46,33 @@ function Selo({ nivel, status }: Pick<ItemRefugio, "nivel" | "status">) {
   );
 }
 
-export function ListaRefugios({ itens, agora }: PropsLista) {
+export function ListaRefugios({ itens, agora, selecionado = null, aoSelecionar }: PropsLista) {
+  const linhas = useRef(new Map<string, HTMLButtonElement>());
+
+  // Rola só o necessário para a linha selecionada aparecer (sem pular se ela já está visível).
+  useEffect(() => {
+    if (!selecionado) return;
+    linhas.current.get(selecionado)?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }, [selecionado]);
+
   return (
     <ul className="lista">
       {itens.map((item) => {
         const { refugio, nivel, distanciaKm } = item;
+        const ativo = refugio.id === selecionado;
         return (
           <li key={refugio.id}>
-            {/* O detalhe do refúgio é o card #74: por enquanto a linha não navega. */}
-            <button type="button" className="linha">
+            {/* O detalhe do refúgio é o card #74: por enquanto a linha só seleciona o pino no mapa. */}
+            <button
+              type="button"
+              className={`linha${ativo ? " linha-selecionada" : ""}`}
+              aria-current={ativo ? "true" : undefined}
+              ref={(elemento) => {
+                if (elemento) linhas.current.set(refugio.id, elemento);
+                else linhas.current.delete(refugio.id);
+              }}
+              onClick={() => aoSelecionar?.(refugio.id)}
+            >
               <span className={`barra-nivel barra-${nivel ?? "sem-nivel"}`} aria-hidden="true" />
               <span className="linha-conteudo">
                 <span className="linha-topo">

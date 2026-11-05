@@ -3,14 +3,23 @@
  *
  * O app é um site pensado primeiro para o celular: no celular ocupa a largura toda e, em tela grande, fica
  * numa coluna centralizada. A lista vai do refúgio mais perto para o mais longe (CR01), com o nível em cor,
- * palavra e ícone (CR02) e os filtros "Abertos" e de tipo, que mudam a lista e o mapa (CR03).
+ * palavra e ícone (CR02) e os filtros "Funcionando agora" e de tipo, que mudam a lista e o mapa (CR03).
  *
- * A posição ainda é a fixa de teste (`POSICAO_PADRAO`); a localização no aparelho e a escolha do bairro são
- * o card #72. A distância é calculada no próprio aparelho e nada é enviado (RN18, CR04).
+ * A posição começa na fixa de teste (`POSICAO_PADRAO`) e muda quando a pessoa escolhe um bairro: o mapa
+ * recentraliza e a lista e as distâncias são recalculadas. A localização pelo aparelho é o card #72.
+ * A distância é calculada no próprio aparelho e nada é enviado (RN18, CR04).
  */
 import { useEffect, useState } from "react";
-import { AGORA, POSICAO_PADRAO, horaDe, refugios, type FiltrosRefugio } from "@solaris/compartilhado";
+import {
+  AGORA,
+  POSICAO_PADRAO,
+  horaDe,
+  refugios,
+  type Bairro,
+  type FiltrosRefugio,
+} from "@solaris/compartilhado";
 import iconeInstalar from "./assets/icone-instalar-faixa.svg";
+import { EscolherBairro } from "./componentes/EscolherBairro.tsx";
 import { Carregando, ListaVazia } from "./componentes/Estados.tsx";
 import { Filtros } from "./componentes/Filtros.tsx";
 import { ListaRefugios } from "./componentes/ListaRefugios.tsx";
@@ -18,7 +27,7 @@ import { Mapa } from "./componentes/Mapa.tsx";
 import { AvisoOficial, BarraInferior, Cabecalho } from "./componentes/Moldura.tsx";
 import { montarItens } from "./itens.ts";
 
-/** Filtros ao abrir o app: só os refúgios abertos agora, de qualquer tipo. */
+/** Filtros ao abrir o app: "Funcionando agora" ligado, de qualquer tipo. */
 const FILTROS_INICIAIS: FiltrosRefugio = { abertos: true, tipo: null };
 
 /** Faixa que convida a instalar o app; a instalação é de outro card, então ainda não navega. */
@@ -44,7 +53,22 @@ const ESPERA_CARREGAMENTO_MS = 600;
 export function App() {
   const [carregando, setCarregando] = useState(true);
   const [filtros, setFiltros] = useState<FiltrosRefugio>(FILTROS_INICIAIS);
-  const itens = montarItens(refugios, filtros, POSICAO_PADRAO, AGORA);
+  /** Bairro escolhido; nulo enquanto vale a posição padrão (RN18). */
+  const [bairro, setBairro] = useState<Bairro | null>(null);
+  const [escolhendoBairro, setEscolhendoBairro] = useState(false);
+  /** Refúgio selecionado no mapa ou na lista. */
+  const [selecionado, setSelecionado] = useState<string | null>(null);
+  const posicao = bairro ?? POSICAO_PADRAO;
+  const itens = montarItens(refugios, filtros, posicao, AGORA);
+  // Um refúgio que saiu da lista (por um filtro) deixa de estar selecionado.
+  const selecionadoVisivel = itens.some((i) => i.refugio.id === selecionado) ? selecionado : null;
+
+  /** Usa o centro do bairro como posição e fecha a lista de bairros. */
+  function escolherBairro(escolhido: Bairro) {
+    setBairro(escolhido);
+    setSelecionado(null);
+    setEscolhendoBairro(false);
+  }
 
   useEffect(() => {
     const espera = setTimeout(() => setCarregando(false), ESPERA_CARREGAMENTO_MS);
@@ -61,7 +85,7 @@ export function App() {
             <p className="apoio app-texto-apoio">Buscando…</p>
           </div>
           <Carregando />
-          <Mapa itens={[]} posicao={POSICAO_PADRAO} />
+          <Mapa itens={[]} posicao={posicao} />
         </main>
         <AvisoOficial />
         <BarraInferior />
@@ -74,22 +98,26 @@ export function App() {
 
   return (
     <div className="tela">
-      <Cabecalho contexto={vazia ? undefined : "Perto de você"} />
+      <Cabecalho contexto={vazia ? undefined : bairro ? `Perto de ${bairro.nome}` : "Perto de você"} />
       <main className="conteudo">
         {!vazia && <FaixaInstalar />}
         <div className="titulo">
           <h1 className="app-texto-titulo">Refúgios perto de você</h1>
           <div className="titulo-linha">
             <span className="apoio app-texto-apoio">Atualizado {horaDe(AGORA)}</span>
-            {/* TODO #72: abrir a escolha do bairro. */}
             {!vazia && (
-              <button type="button" className="link app-texto-apoio-forte">
-                Escolher bairro
+              <button
+                type="button"
+                className="link app-texto-apoio-forte"
+                aria-haspopup="dialog"
+                onClick={() => setEscolhendoBairro(true)}
+              >
+                {bairro ? "Trocar bairro" : "Escolher bairro"}
               </button>
             )}
           </div>
         </div>
-        <Mapa itens={itens} posicao={POSICAO_PADRAO} />
+        <Mapa itens={itens} posicao={posicao} selecionado={selecionadoVisivel} aoSelecionar={setSelecionado} />
         <Filtros filtros={filtros} aoMudar={setFiltros} />
         {!vazia ? (
           <>
@@ -97,7 +125,14 @@ export function App() {
               <span>Mais perto primeiro</span>
               <span>{itens.length} refúgios</span>
             </div>
-            <ListaRefugios itens={itens} agora={AGORA} />
+            <ListaRefugios
+              // Trocar o bairro recomeça a lista do topo (do mais perto).
+              key={posicao.nome}
+              itens={itens}
+              agora={AGORA}
+              selecionado={selecionadoVisivel}
+              aoSelecionar={setSelecionado}
+            />
           </>
         ) : (
           <ListaVazia abertos={filtros.abertos} aoLimpar={() => setFiltros(SEM_FILTROS)} />
@@ -105,6 +140,12 @@ export function App() {
       </main>
       <AvisoOficial />
       <BarraInferior />
+      <EscolherBairro
+        aberto={escolhendoBairro}
+        atual={bairro}
+        aoEscolher={escolherBairro}
+        aoFechar={() => setEscolhendoBairro(false)}
+      />
     </div>
   );
 }

@@ -24,6 +24,7 @@ button {
 }
 
 h1,
+h2,
 p {
   margin: 0;
 }
@@ -136,25 +137,62 @@ img {
   text-decoration: underline;
 }
 
-/* Mapa: estica na largura; os pinos ficam em porcentagem (Mapa.tsx). */
+/* Mapa (Leaflet + OpenStreetMap, Mapa.tsx): estica na largura; a altura é a do Figma. O Leaflet posiciona os
+   pinos sozinho, então os ícones não usam transform. "isolation" segura as camadas do Leaflet dentro do mapa. */
 .mapa {
   position: relative;
   flex: none;
   height: var(--app-altura-mapa);
   overflow: hidden;
+  isolation: isolate;
   background: var(--app-cor-mapa-base);
 }
 
-.mapa-base {
+.mapa-leaflet {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  background: var(--app-cor-mapa-base);
+  font: inherit;
 }
 
-.pino,
-.mapa-voce {
-  position: absolute;
-  transform: translate(-50%, -50%);
+/* O anel de foco do mapa fica por dentro, porque a borda do mapa corta o que passa dela. */
+.mapa-leaflet:focus-visible {
+  outline-offset: calc(-2 * var(--app-foco-anel));
+}
+
+/* Botões de zoom com alvo de 48 px (card #68) e cores do app. */
+.mapa .leaflet-bar {
+  border: 1px solid var(--app-cor-linha);
+  border-radius: var(--app-raio-pequeno);
+}
+
+.mapa .leaflet-bar a,
+.mapa.mapa .leaflet-touch .leaflet-bar a {
+  width: var(--app-alvo-minimo);
+  height: var(--app-alvo-minimo);
+  line-height: var(--app-alvo-minimo);
+  background: var(--app-cor-superficie);
+  color: var(--app-cor-tinta);
+}
+
+.mapa .leaflet-bar a.leaflet-disabled {
+  background: var(--app-cor-sem-nivel-suave);
+  color: var(--app-cor-tinta-suave);
+}
+
+.mapa .leaflet-control-zoom {
+  margin: var(--app-esp-2);
+}
+
+/* Atribuição exigida pelo OpenStreetMap, sempre visível. */
+.mapa .leaflet-control-attribution {
+  padding: 0 var(--app-esp-1);
+  background: color-mix(in srgb, var(--app-cor-superficie) 85%, transparent);
+  color: var(--app-cor-tinta);
+}
+
+.mapa .leaflet-control-attribution a {
+  color: var(--app-cor-floresta);
 }
 
 .pino {
@@ -185,6 +223,11 @@ img {
   background: var(--app-cor-sem-nivel);
 }
 
+/* Pino do refúgio selecionado: anel verde-escuro em volta do branco. */
+.pino-selecionado {
+  box-shadow: 0 0 0 var(--app-foco-anel) var(--app-cor-floresta);
+}
+
 .mapa-voce {
   display: flex;
   align-items: center;
@@ -203,14 +246,25 @@ img {
   background: var(--app-cor-sol);
 }
 
+/* Rótulo "Você" à direita do ponto. */
+.mapa-voce-rotulo {
+  position: absolute;
+  left: calc(100% - var(--app-esp-1));
+  padding: 0 var(--app-esp-2);
+  border-radius: var(--app-raio-pequeno);
+  background: var(--app-cor-superficie);
+  color: var(--app-cor-tinta);
+  white-space: nowrap;
+}
+
 /* Filtros */
-/* No Figma os três filtros passam um pouco da margem direita (terminam a 13 px da borda em 390 px);
-   por isso o respiro à direita é menor. Em telas mais estreitas, quebram linha. */
+/* Como no Figma, os filtros quebram linha: "Funcionando agora" e "Ao ar livre" na primeira e "Local fechado"
+   na segunda, com 8 px entre as linhas e entre os filtros. */
 .filtros {
   display: flex;
   flex-wrap: wrap;
   gap: var(--app-esp-2);
-  padding: var(--app-esp-2) var(--app-esp-2) var(--app-esp-2) var(--app-margem-tela);
+  padding: var(--app-esp-2) var(--app-margem-tela);
 }
 
 .filtro {
@@ -258,6 +312,11 @@ img {
   width: 100%;
   padding: var(--app-esp-linha) var(--app-margem-tela);
   border-bottom: 1px solid var(--app-cor-linha);
+}
+
+/* Linha do refúgio selecionado no mapa ou na lista. */
+.linha-selecionada {
+  background: var(--app-cor-floresta-suave);
 }
 
 .barra-nivel {
@@ -371,6 +430,65 @@ img {
 
 .aba-ativa {
   border-top-color: var(--app-cor-sol);
+  color: var(--app-cor-floresta);
+}
+
+/* Escolha do bairro (EscolherBairro.tsx): <dialog> nativo sobre a tela. */
+.janela-bairro {
+  width: min(100% - 2 * var(--app-margem-tela), var(--app-largura-coluna-lista));
+  max-height: 80dvh;
+  padding: 0;
+  border: 0;
+  border-radius: var(--app-raio-medio);
+  background: var(--app-cor-superficie);
+  color: var(--app-cor-tinta);
+}
+
+.janela-bairro::backdrop {
+  background: color-mix(in srgb, var(--app-cor-tinta) 55%, transparent);
+}
+
+.janela-bairro-conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-esp-2);
+  padding: var(--app-esp-4) var(--app-margem-tela) var(--app-esp-5);
+}
+
+.janela-bairro-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--app-esp-3);
+}
+
+.janela-bairro-topo h2 {
+  color: var(--app-cor-floresta);
+}
+
+.bairros {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bairro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--app-esp-3);
+  width: 100%;
+  min-height: var(--app-alvo-minimo);
+  padding: var(--app-esp-2) var(--app-esp-3);
+  border-bottom: 1px solid var(--app-cor-linha);
+}
+
+.bairro[aria-current="true"] {
+  background: var(--app-cor-floresta-suave);
+  color: var(--app-cor-floresta);
+}
+
+.bairro-marca {
   color: var(--app-cor-floresta);
 }
 
@@ -523,7 +641,6 @@ img {
     border-bottom: 1px solid var(--app-cor-linha);
   }
 
-  .contexto,
   .navegacao-inferior {
     display: none;
   }
