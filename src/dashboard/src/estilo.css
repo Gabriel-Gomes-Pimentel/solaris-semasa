@@ -267,10 +267,15 @@ p {
   position: relative;
 }
 
-.menu-item:focus-visible,
-.botao:focus-visible {
+/* Anel de foco: 3 px de contorno a 3 px de distância. Amarelo sobre o menu verde (6,3:1), verde sobre o fundo claro (11,6:1). */
+.menu-item:focus-visible {
   outline: 3px solid var(--painel-cor-destaque);
-  outline-offset: 2px;
+  outline-offset: 3px;
+}
+
+.botao:focus-visible {
+  outline: 3px solid var(--painel-cor-foco);
+  outline-offset: 3px;
 }
 
 /* O foco do campo muda a borda e acende um anel, em vez de um contorno que pula. */
@@ -549,8 +554,8 @@ p {
 }
 
 .botao-texto:focus-visible {
-  outline: 3px solid var(--painel-cor-destaque);
-  outline-offset: 1px;
+  outline: 3px solid var(--painel-cor-foco);
+  outline-offset: 3px;
 }
 
 .campo-com-botao {
