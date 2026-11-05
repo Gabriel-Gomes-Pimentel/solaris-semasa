@@ -45,6 +45,7 @@ describe("dados simulados: cobertura", () => {
     expect(km("Parque Campestre")).toBeCloseTo(1.3, 1);
     expect(km("Biblioteca Utinga")).toBeCloseTo(1.8, 1);
     expect(km("Centro Esportivo Jardim")).toBeCloseTo(2.4, 1);
+    expect(km("Parque Central")).toBeCloseTo(3.1, 1); // a falha de sensor do app é do Parque Central
   });
 });
 
