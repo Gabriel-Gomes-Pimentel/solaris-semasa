@@ -255,6 +255,7 @@ Os dois podem rodar ao mesmo tempo, cada um em um terminal: as portas são fixas
 | Vite | Servidor de desenvolvimento e build | Abre rápido e quase não precisa de configuração |
 | React 18 e TypeScript | Telas e tipos do contrato de dados | O TypeScript acusa na hora um campo errado ou ausente do contrato |
 | CSS puro com variáveis | Estilo das telas | Os tokens do Figma viram variáveis CSS; não há biblioteca de componentes para aprender nem para divergir do Figma |
+| Leaflet e react-leaflet 4 | Mapa do app, com as imagens do OpenStreetMap | Livre, sem chave nem servidor próprio; a atribuição "© OpenStreetMap" fica visível no mapa |
 | Vitest | Testes | Roda no mesmo ambiente do Vite, sem configuração extra |
 | tsx | Scripts em TypeScript (gerar tokens e dados) | Roda `.ts` direto, sem etapa de compilação |
 
@@ -337,18 +338,21 @@ Em `src/compartilhado/src/regras.ts`. Todas recebem o instante atual como parâm
 | `leituraDesatualizada(leitura, intervalo, agora)` | Verdadeira quando passou mais de 2× o intervalo de envio sem nova mensagem (exatamente 2× ainda é atual) | RN05 |
 | `calcularStatus(leitura, dispositivo, agora)` | Status `online`, `sem_comunicacao` ou `falha_sensor` | RN11 |
 | `distanciaKm(a, b)` | Distância entre duas posições, em km com uma casa; calculada no aparelho | RN18 |
-| `abertoAgora(funcionamento, agora)` | Se o refúgio está aberto naquele instante (horário de Brasília); base do filtro "abertos agora" | |
+| `abertoAgora(funcionamento, agora)` | Se o refúgio está aberto naquele instante (horário de Brasília); base do filtro "Funcionando agora" | |
+| `posicaoDoBairro(nome)` | Acha um bairro de `BAIRROS` pelo nome, sem ligar para acento ou maiúscula; o centro aproximado dele vira a posição usada na lista | RN18 |
 | `textoFuncionamento`, `horaDe`, `formatarNumero` | Textos curtos e números com vírgula | |
 | `ROTULO_NIVEL`, `ROTULO_STATUS` | Os mesmos nomes dos níveis e dos status nas duas interfaces | RN02, RN11 |
+
+`BAIRROS` (em `src/compartilhado/src/bairros.ts`) é a lista fixa de bairros de Santo André, com o centro aproximado de cada um, usada em "Escolher bairro" no app. As coordenadas servem só para ordenar por distância no protótipo; todo bairro dos dados simulados precisa estar nela (`dados.test.ts` confere).
 
 "Desatualizada" não é um status (é a marca da leitura), e "em manutenção" também não (é a `situacao` do cadastro do dispositivo).
 
 ## Testes
 
-`npm test` roda 44 testes (Vitest) em três arquivos de `src/compartilhado/src/`:
+`npm test` roda 53 testes (Vitest) em três arquivos de `src/compartilhado/src/`:
 
-- `regras.test.ts`: os limites de cada nível (incluindo 32 °C, 29 °C, 30% e 40%), o limite exato de 2× o intervalo, os três status, a distância e o filtro de funcionamento.
-- `dados.test.ts`: a cobertura dos casos (níveis, status, desatualizada, manutenção), o contrato (um dispositivo por refúgio, campos válidos, chave só mascarada), o histórico (5 dias, em ordem, com a lacuna de falha) e a ausência de dado pessoal.
+- `regras.test.ts`: os limites de cada nível (incluindo 32 °C, 29 °C, 30% e 40%), o limite exato de 2× o intervalo, os três status, a distância, a ordenação, os filtros, o funcionamento e a busca do bairro.
+- `dados.test.ts`: a cobertura dos casos (níveis, status, desatualizada, manutenção), o contrato (um dispositivo por refúgio, campos válidos, chave só mascarada, bairros dos refúgios na lista de bairros), o histórico (5 dias, em ordem, com a lacuna de falha) e a ausência de dado pessoal.
 - `tokens.test.ts`: o `tokens.css` em dia com `tokens.ts`, cores válidas e a mesma escala de espaçamento nos dois protótipos.
 
 Para uma regra nova, escreva o teste ao lado em `regras.test.ts`, com um caso feliz e um caso de borda.
