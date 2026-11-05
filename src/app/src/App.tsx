@@ -5,23 +5,28 @@
  * numa coluna centralizada. A lista vai do refúgio mais perto para o mais longe (CR01), com o nível em cor,
  * palavra e ícone (CR02) e os filtros "Funcionando agora" e de tipo, que mudam a lista e o mapa (CR03).
  *
- * A posição começa na fixa de teste (`POSICAO_PADRAO`) e muda quando a pessoa escolhe um bairro: o mapa
- * recentraliza e a lista e as distâncias são recalculadas. A localização pelo aparelho é o card #72.
- * A distância é calculada no próprio aparelho e nada é enviado (RN18, CR04).
+ * Antes da lista, o app pergunta se pode usar a localização (card #72, Figma 159:1190). Só depois de "Permitir"
+ * o navegador pede a permissão e lê a posição uma vez (`lerLocalizacao`). Com "Agora não" ou se a leitura
+ * falhar, a pessoa escolhe o bairro, sem mensagem técnica. A posição (do aparelho ou do bairro) fica só no
+ * estado desta tela: não é enviada, gravada, registrada em log nem posta no endereço (RN18, CR02 do #72).
+ * Trocar o bairro recentraliza o mapa e recalcula a lista e as distâncias, sempre no próprio aparelho.
  */
 import { useEffect, useState } from "react";
 import {
   AGORA,
   POSICAO_PADRAO,
   horaDe,
+  lerLocalizacao,
   refugios,
   type Bairro,
   type FiltrosRefugio,
+  type Posicao,
 } from "@solaris/compartilhado";
 import iconeInstalar from "./assets/icone-instalar-faixa.svg";
 import { EscolherBairro } from "./componentes/EscolherBairro.tsx";
 import { Carregando, ListaVazia } from "./componentes/Estados.tsx";
 import { Filtros } from "./componentes/Filtros.tsx";
+import { LocalizacaoNegada, PedirLocalizacao } from "./componentes/Localizacao.tsx";
 import { ListaRefugios } from "./componentes/ListaRefugios.tsx";
 import { Mapa } from "./componentes/Mapa.tsx";
 import { AvisoOficial, BarraInferior, Cabecalho } from "./componentes/Moldura.tsx";
@@ -50,39 +55,93 @@ const SEM_FILTROS: FiltrosRefugio = { abertos: false, tipo: null };
  */
 const ESPERA_CARREGAMENTO_MS = 600;
 
+/**
+ * Etapas da posição (card #72): a pergunta do primeiro acesso, a leitura em andamento, a escolha do bairro
+ * (recusou ou falhou) e a lista.
+ */
+type Etapa = "pedir" | "buscando" | "negada" | "lista";
+
 export function App() {
+  const [etapa, setEtapa] = useState<Etapa>("pedir");
+  /** Se a última leitura da posição falhou (a tela de bairro avisa o leitor de tela). */
+  const [leituraFalhou, setLeituraFalhou] = useState(false);
   const [carregando, setCarregando] = useState(true);
   const [filtros, setFiltros] = useState<FiltrosRefugio>(FILTROS_INICIAIS);
-  /** Bairro escolhido; nulo enquanto vale a posição padrão (RN18). */
+  /** Posição lida no aparelho, arredondada; só na memória desta tela (RN18). */
+  const [posicaoAparelho, setPosicaoAparelho] = useState<Posicao | null>(null);
+  /** Bairro escolhido; quando existe, vale mais que a posição do aparelho (RN18). */
   const [bairro, setBairro] = useState<Bairro | null>(null);
   const [escolhendoBairro, setEscolhendoBairro] = useState(false);
   /** Refúgio selecionado no mapa ou na lista. */
   const [selecionado, setSelecionado] = useState<string | null>(null);
-  const posicao = bairro ?? POSICAO_PADRAO;
+  const posicao = bairro ?? posicaoAparelho ?? POSICAO_PADRAO;
   const itens = montarItens(refugios, filtros, posicao, AGORA);
   // Um refúgio que saiu da lista (por um filtro) deixa de estar selecionado.
   const selecionadoVisivel = itens.some((i) => i.refugio.id === selecionado) ? selecionado : null;
 
-  /** Usa o centro do bairro como posição e fecha a lista de bairros. */
+  /** Usa o centro do bairro como posição, fecha a lista de bairros e mostra a lista de refúgios. */
   function escolherBairro(escolhido: Bairro) {
     setBairro(escolhido);
     setSelecionado(null);
     setEscolhendoBairro(false);
+    setEtapa("lista");
   }
 
+  /**
+   * Lê a posição no aparelho (só depois de "Permitir" ou "Tentar de novo"). Com a posição, mostra a lista;
+   * sem ela, a escolha do bairro. O motivo da falha não é guardado nem mostrado (RN18).
+   */
+  async function usarLocalizacao() {
+    setEtapa("buscando");
+    const lida = await lerLocalizacao(navigator.geolocation);
+    setPosicaoAparelho(lida);
+    setLeituraFalhou(lida === null);
+    setEtapa(lida ? "lista" : "negada");
+  }
+
+  /** "Agora não": vai direto para a escolha do bairro, sem pedir nada ao navegador. */
+  function recusarLocalizacao() {
+    setLeituraFalhou(false);
+    setEtapa("negada");
+  }
+
+  // O carregamento simulado da lista começa quando a posição está definida.
   useEffect(() => {
+    if (etapa !== "lista") return;
     const espera = setTimeout(() => setCarregando(false), ESPERA_CARREGAMENTO_MS);
     return () => clearTimeout(espera);
-  }, []);
+  }, [etapa]);
 
-  if (carregando) {
+  if (etapa === "pedir") {
+    return <PedirLocalizacao aoPermitir={usarLocalizacao} aoRecusar={recusarLocalizacao} />;
+  }
+
+  if (etapa === "negada") {
+    return (
+      <>
+        <LocalizacaoNegada
+          falhou={leituraFalhou}
+          aoEscolherBairro={() => setEscolhendoBairro(true)}
+          aoTentarDeNovo={usarLocalizacao}
+        />
+        <EscolherBairro
+          aberto={escolhendoBairro}
+          atual={bairro}
+          aoEscolher={escolherBairro}
+          aoFechar={() => setEscolhendoBairro(false)}
+        />
+      </>
+    );
+  }
+
+  if (etapa === "buscando" || carregando) {
     return (
       <div className="tela">
         <Cabecalho />
         <main className="conteudo">
           <div className="titulo">
             <h1 className="app-texto-titulo">Refúgios perto de você</h1>
-            <p className="apoio app-texto-apoio">Buscando…</p>
+            <p className="apoio app-texto-apoio">{etapa === "buscando" ? "Buscando sua localização…" : "Buscando…"}</p>
           </div>
           <Carregando />
           <Mapa itens={[]} posicao={posicao} />
