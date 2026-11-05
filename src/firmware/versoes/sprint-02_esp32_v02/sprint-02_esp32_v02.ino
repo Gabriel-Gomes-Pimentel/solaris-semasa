@@ -73,11 +73,13 @@ bool sensorDisponivel = false;
 bool lcdDisponivel = false;
 bool oledDisponivel = false;
 bool amareloPiscando = false;
+bool ledsInicializados = false;
 
 uint8_t enderecoLCD = 0;
 uint8_t enderecoOLED = 0;
 
 EstadoClima estadoAtual = FALHA_SENSOR;
+EstadoClima estadoAnteriorLED = FALHA_SENSOR;
 
 unsigned long ultimaLeitura = 0;
 unsigned long ultimaAtualizacaoTelas = 0;
@@ -209,6 +211,13 @@ void definirEstado() {
 }
 
 void atualizarLEDs() {
+  if (!ledsInicializados || estadoAtual != estadoAnteriorLED) {
+    ledsInicializados = true;
+    estadoAnteriorLED = estadoAtual;
+    ultimaPiscada = millis();
+    amareloPiscando = estadoAtual == FALHA_SENSOR;
+  }
+
   digitalWrite(PIN_LED_VERDE, LOW);
   digitalWrite(PIN_LED_AMARELO, LOW);
   digitalWrite(PIN_LED_VERMELHO, LOW);
