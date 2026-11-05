@@ -52,8 +52,8 @@ Persona principal: Dona Cida, aposentada de 68 anos, letramento digital de níve
 
 | Tela | Objetivo | Origem |
 |---|---|---|
-| A1. Mapa e lista de refúgios próximos | Mostrar os refúgios no mapa e em uma lista por distância, com o nível de conforto e o status de cada um, e filtros de "abertos agora" e de tipo (aberto ou fechado) | Objetivos 1.1; desafio do kickoff sobre localização e conforto dos refúgios; RN02, RN03 e RN18 |
-| A2. Permissão da localização e escolha do bairro | Pergunta "Usar sua localização?" (Permitir ou Agora não); ao negar, a pessoa escolhe o bairro e a lista é ordenada por ele, sem mostrar distância | RN18 |
+| A1. Mapa e lista de refúgios próximos | Mostrar os refúgios no mapa e em uma lista por distância, com o nível de conforto e o status de cada um, e filtros "Funcionando agora" (ligado ao abrir) e de tipo ("Ao ar livre" ou "Local fechado") | Objetivos 1.1; desafio do kickoff sobre localização e conforto dos refúgios; RN02, RN03 e RN18 |
+| A2. Permissão da localização e escolha do bairro | Pergunta "Usar sua localização?" (Permitir ou Agora não); ao negar, a pessoa escolhe o bairro, e a lista é ordenada a partir do centro aproximado dele, mostrando a distância em km a partir do bairro, e o cabeçalho mostra "PERTO DE <bairro>" | RN18 |
 | A3. Detalhe do refúgio | Mostrar nome, tipo, bairro, distância, nível com temperatura e umidade, data e hora da leitura e orientações nos níveis atenção e grave, com o aviso de que não é alerta oficial | RN02, RN03, RN04, RN06 e RN21 |
 | A4. Estados e exceções | Tratar permissão de localização negada, sem conexão (último dado não confirmado), leitura desatualizada, dispositivo sem comunicação ou com falha de sensor, lista vazia e carregamento | RN05, RN11, RN17 e RN20 |
 | A5. Sobre, privacidade e instalação | Dizer em uma frase que a localização fica só no celular e mostrar o aviso de que o app não substitui o alerta oficial. A página de instalação é universal: leva à Google Play, à App Store (ambas "em breve") ou ao download do instalador Android pelo site, com as telas de baixando e de instalado | RN06 e RN18 |
@@ -100,7 +100,7 @@ O contrato descreve os dados simulados. Os nomes dos campos são os mesmos nos d
 | `bairro` | texto | Bairro do refúgio |
 | `latitude` | número | Graus decimais |
 | `longitude` | número | Graus decimais |
-| `funcionamento` | texto ou objeto | `"24h"` ou `{ "dias": ["seg","ter"], "abre": "08:00", "fecha": "18:00" }`, para o filtro "abertos agora" |
+| `funcionamento` | texto ou objeto | `"24h"` ou `{ "dias": ["seg","ter"], "abre": "08:00", "fecha": "18:00" }`, para o filtro "Funcionando agora" |
 | `endereco` | texto | Referência do local, só no dashboard (fictícia nos protótipos) |
 | `responsavel` | texto | Setor responsável pelo refúgio, como "Equipe de gestão ambiental", só no dashboard; nunca o nome de uma pessoa |
 | `comodidades` | lista de textos | O que o local oferece, como sombra, bancos e horário, só no dashboard |
@@ -214,7 +214,7 @@ Um refúgio com falha de sensor tem a leitura com valores nulos:
 
 ## Como rodar
 
-Os dois protótipos são aplicativos web (Vite + React + TypeScript) que leem **dados simulados**: não precisam de backend, banco nem internet para funcionar (só as fontes vêm da internet).
+Os dois protótipos são aplicativos web (Vite + React + TypeScript) que leem **dados simulados**: não precisam de backend, banco nem internet para funcionar (só as fontes e as imagens do mapa do app, do OpenStreetMap, vêm da internet; sem internet, o mapa fica na cor de fundo e a lista funciona igual).
 
 **Requisitos:** [Node.js](https://nodejs.org) 20.19 ou mais novo (testado com o 24) e o npm, que vem com o Node. Para baixar o vídeo do fluxo, o `git-lfs` (já vem no Git for Windows).
 
@@ -274,6 +274,7 @@ src/
     src/tipos.ts          tipos do contrato de dados
     src/regras.ts         nível, status, leitura desatualizada, distância, funcionamento e formatação
     src/agora.ts          o "agora" simulado e a posição padrão do app
+    src/bairros.ts        bairros de Santo André com o centro aproximado (escolha do bairro, RN18)
     src/tokens.ts         design tokens do Figma (fonte única)
     src/tokens.css        variáveis e classes de texto, GERADO a partir de tokens.ts
     src/dados/            dados simulados em JSON, GERADOS, e index.ts com os tipos
@@ -369,4 +370,9 @@ Para uma regra nova, escreva o teste ao lado em `regras.test.ts`, com um caso fe
 
 ## O que esta base ainda não tem
 
-Esta é a **base** dos dois protótipos: os dois abrem, mostram os dados simulados e usam os tokens e as regras compartilhadas, com uma tela inicial simples. As telas completas do Figma (mapa, detalhe, histórico, cadastro, manutenção e os estados de exceção), o login e o controle de acesso por perfil, a permissão da localização e a escolha do bairro entram nos cards seguintes, sobre esta mesma base.
+Os dois protótipos abrem, mostram os dados simulados e usam os tokens e as regras compartilhadas. No app, a tela inicial de refúgios (A1) já está pronta (card #70), no celular, no tablet e no computador: mapa do OpenStreetMap (Leaflet, sem chave nem servidor) com os pinos, lista por distância, filtros, estados de carregamento e de lista vazia, e a escolha do bairro.
+
+Ainda faltam, nos cards seguintes e sobre esta mesma base:
+
+- No app: a permissão da localização no aparelho (#72), o detalhe do refúgio (#74), as telas Sobre e Instalar e os demais estados de exceção.
+- No dashboard: as telas completas do Figma (visão geral, detalhe, histórico, cadastro e manutenção), o login e o controle de acesso por perfil.
