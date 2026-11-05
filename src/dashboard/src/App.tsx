@@ -13,6 +13,9 @@ import { Login } from "./acesso/Login.tsx";
 import { guardarSessao, lerSessao, podeAcessar, renovarSessao, sessaoValida, type Sessao } from "./acesso/autenticacao.ts";
 import { ir, lerRota, telaInterna, type RotaAtual } from "./acesso/rotas.ts";
 import { EmBreve, Painel } from "./Painel.tsx";
+import { DetalheRefugio } from "./refugios/DetalheRefugio.tsx";
+import { Refugios, type Vista } from "./refugios/Refugios.tsx";
+import { SEM_FILTROS, type Filtros } from "./refugios/logica.ts";
 import { VisaoGeral } from "./VisaoGeral.tsx";
 
 /** De quanto em quanto tempo a tela confere se a sessão expirou (ms). */
@@ -21,6 +24,9 @@ const CONFERENCIA_MS = 15_000;
 export function App() {
   const [rota, setRota] = useState<RotaAtual>(() => lerRota(window.location.hash));
   const [sessao, setSessao] = useState<Sessao | null>(() => lerSessao());
+  // Vista e filtros da tela de refúgios ficam aqui para não se perderem ao abrir um detalhe e voltar.
+  const [vista, setVista] = useState<Vista>("lista");
+  const [filtros, setFiltros] = useState<Filtros>(SEM_FILTROS);
 
   /** Apaga a sessão e volta à entrada, com o aviso de sessão expirada se for o caso. */
   const encerrar = useCallback((expirada: boolean) => {
@@ -96,11 +102,20 @@ export function App() {
     // A mesma chave para todas as telas internas: o menu fica parado e só o conteúdo muda (ver `Painel`).
     return (
       <Pagina key="painel">
-        <Painel sessao={sessao} rota={rota.tela} aoSair={() => encerrar(false)}>
-          {rota.tela === "visao-geral" ? <VisaoGeral /> : <EmBreve titulo={tituloDe(rota.tela)} />}
+        <Painel sessao={sessao} rota={rota.tela} subtela={rota.refugioId} aoSair={() => encerrar(false)}>
+          {conteudoDe(rota)}
         </Painel>
       </Pagina>
     );
+  }
+
+  /** O conteúdo da tela interna escolhida. */
+  function conteudoDe(r: RotaAtual): ReactNode {
+    if (r.tela === "visao-geral") return <VisaoGeral />;
+    if (r.tela === "refugios") {
+      return r.refugioId ? <DetalheRefugio id={r.refugioId} /> : <Refugios vista={vista} aoMudarVista={setVista} filtros={filtros} aoMudarFiltros={setFiltros} />;
+    }
+    return <EmBreve titulo={tituloDe(r.tela)} />;
   }
 }
 

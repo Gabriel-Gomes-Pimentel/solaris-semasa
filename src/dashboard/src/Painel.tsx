@@ -19,17 +19,19 @@ const ITENS: { rota: Rota; rotulo: string }[] = [
 interface Props {
   sessao: Sessao;
   rota: Rota;
+  /** Parte da tela dentro da rota (o refúgio aberto): trocar de subtela repete a entrada e volta ao topo. */
+  subtela?: string | null;
   aoSair: () => void;
   children: ReactNode;
 }
 
-export function Painel({ sessao, rota, aoSair, children }: Props) {
+export function Painel({ sessao, rota, subtela = null, aoSair, children }: Props) {
   const conteudo = useRef<HTMLElement>(null);
 
   // Cada tela abre no topo, na hora: sem isso a rolagem suave do CSS "voava" até o alto ao trocar de tela.
   useLayoutEffect(() => {
     conteudo.current?.scrollTo({ top: 0, behavior: "instant" });
-  }, [rota]);
+  }, [rota, subtela]);
 
   return (
     <div className="painel">
@@ -67,7 +69,7 @@ export function Painel({ sessao, rota, aoSair, children }: Props) {
         </div>
       </nav>
       <main className="conteudo" id="conteudo-principal" tabIndex={-1} ref={conteudo}>
-        <div className="conteudo-interno" key={rota}>
+        <div className="conteudo-interno" key={`${rota}/${subtela ?? ""}`}>
           {children}
         </div>
       </main>
