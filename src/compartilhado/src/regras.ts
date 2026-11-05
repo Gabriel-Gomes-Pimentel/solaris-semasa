@@ -7,10 +7,12 @@
  */
 import type {
   Dispositivo,
+  FiltrosRefugio,
   Funcionamento,
   Leitura,
   Nivel,
   Posicao,
+  Refugio,
   StatusDispositivo,
   DiaSemana,
 } from "./tipos.ts";
@@ -80,6 +82,31 @@ export function distanciaKm(a: Posicao, b: Posicao): number {
     Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.latitude)) * Math.cos(rad(b.latitude)) * Math.sin(dLon / 2) ** 2;
   const km = 2 * RAIO_TERRA_KM * Math.asin(Math.sqrt(h));
   return Math.round(km * 10) / 10;
+}
+
+/**
+ * Ordena os refúgios do mais perto para o mais longe da posição (US-10, CR01 do card #70).
+ * A ordenação é estável: refúgios à mesma distância (arredondada, como aparece na tela) mantêm a ordem original.
+ * Não altera a lista recebida.
+ */
+export function ordenarPorDistancia<T extends Posicao>(refugios: readonly T[], posicao: Posicao): T[] {
+  return refugios
+    .map((refugio, indice) => ({ refugio, indice, distancia: distanciaKm(posicao, refugio) }))
+    .sort((a, b) => a.distancia - b.distancia || a.indice - b.indice)
+    .map(({ refugio }) => refugio);
+}
+
+/**
+ * Aplica os filtros da lista do app (US-10, CR03 do card #70): só os abertos no instante dado (`abertoAgora`)
+ * e só o tipo escolhido. Com os filtros desligados (`abertos: false`, `tipo: null`), devolve todos.
+ * Mantém a ordem recebida e não altera a lista.
+ */
+export function filtrarRefugios(refugios: readonly Refugio[], filtros: FiltrosRefugio, agora: string): Refugio[] {
+  return refugios.filter(
+    (refugio) =>
+      (!filtros.abertos || abertoAgora(refugio.funcionamento, agora)) &&
+      (filtros.tipo === null || refugio.tipo === filtros.tipo),
+  );
 }
 
 const DIAS: DiaSemana[] = ["dom", "seg", "ter", "qua", "qui", "sex", "sab"];

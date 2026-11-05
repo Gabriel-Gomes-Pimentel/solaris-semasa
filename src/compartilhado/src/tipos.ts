@@ -119,3 +119,9 @@ export interface Posicao {
   /** Nome para mostrar, como "Centro". */
   nome?: string;
 }
+
+/** Filtros da lista de refúgios do app (card #70, US-10): "abertos agora" e tipo do refúgio (`null` = todos). */
+export interface FiltrosRefugio {
+  abertos: boolean;
+  tipo: TipoRefugio | null;
+}
