@@ -204,10 +204,13 @@ img {
 }
 
 /* Filtros */
+/* No Figma os três filtros passam um pouco da margem direita (terminam a 13 px da borda em 390 px);
+   por isso o respiro à direita é menor. Em telas mais estreitas, quebram linha. */
 .filtros {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--app-esp-2);
-  padding: var(--app-esp-2) var(--app-margem-tela);
+  padding: var(--app-esp-2) var(--app-esp-2) var(--app-esp-2) var(--app-margem-tela);
 }
 
 .filtro {
@@ -229,6 +232,8 @@ img {
 .lista-titulo {
   display: flex;
   justify-content: space-between;
+  gap: var(--app-esp-3);
+  white-space: nowrap;
   padding: var(--app-esp-2) var(--app-margem-tela);
   border-top: 1px solid var(--app-cor-linha);
   border-bottom: 1px solid var(--app-cor-linha);
@@ -367,4 +372,104 @@ img {
 .aba-ativa {
   border-top-color: var(--app-cor-sol);
   color: var(--app-cor-floresta);
+}
+
+/* Texto só para leitor de tela (anúncio do carregamento). */
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Carregando (Figma 93:573): esqueleto da lista. */
+.carregando {
+  flex: 1;
+  min-height: 0;
+  margin-top: var(--app-esp-4);
+  background: var(--app-cor-superficie);
+}
+
+.esqueleto {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.esqueleto-linha {
+  display: flex;
+  gap: var(--app-esp-linha);
+  padding: var(--app-esp-4) var(--app-margem-tela);
+  border-bottom: 1px solid var(--app-cor-linha);
+}
+
+.esqueleto-barra {
+  flex: none;
+  width: var(--app-barra-nivel);
+  height: 70px;
+  border-radius: 3px;
+  background: var(--app-cor-linha);
+}
+
+.esqueleto-blocos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-esp-faixa);
+}
+
+.esqueleto-bloco {
+  border-radius: var(--app-raio-pequeno);
+  background: var(--app-cor-sem-nivel-suave);
+}
+
+.esqueleto-nome {
+  width: 200px;
+  height: 16px;
+}
+
+.esqueleto-bairro {
+  width: 150px;
+  height: 16px;
+}
+
+.esqueleto-selo {
+  width: 96px;
+  height: 26px;
+}
+
+/* Lista vazia (Figma 93:524): os filtros zeraram a lista. */
+.vazio {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--app-esp-4);
+  padding: var(--app-esp-7) var(--app-margem-tela);
+  text-align: center;
+}
+
+.vazio-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: var(--app-cor-floresta-suave);
+}
+
+.vazio-titulo {
+  margin: 0;
+  color: var(--app-cor-floresta);
+}
+
+.botao-principal {
+  width: 100%;
+  min-height: var(--app-alvo-toque);
+  border-radius: var(--app-raio-medio);
+  background: var(--app-cor-floresta);
+  color: var(--app-cor-sobre-floresta);
+  text-align: center;
 }
