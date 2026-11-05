@@ -282,6 +282,7 @@ src/
   dashboard/            protótipo do dashboard (Vite + React), porta 5173
     src/acesso/           login simulado, sessão, perfis e rotas (ver "Login e perfis do dashboard")
     src/refugios/         lista, mapa e detalhe dos refúgios (ver "Refúgios no dashboard")
+    src/historico/        histórico em gráficos com filtro de período (ver "Histórico no dashboard")
   app/                  protótipo do app (Vite + React), porta 5174
   firmware/             parte do dispositivo; não faz parte dos protótipos
 assets/prototipos/      exportações das telas, checklist, especificações, ícones e vídeos
@@ -349,7 +350,7 @@ Em `src/compartilhado/src/regras.ts`. Todas recebem o instante atual como parâm
 
 ## Testes
 
-`npm test` roda os testes do pacote compartilhado (44, em três arquivos de `src/compartilhado/src/`) e os do dashboard (20): 10 do acesso (`acesso/autenticacao.test.ts`: login, sessão de 30 minutos e perfis) e 10 dos refúgios (`refugios/logica.test.ts`: ordem, RN05, RN11, RN17, busca e filtros):
+`npm test` roda os testes do pacote compartilhado (44, em três arquivos de `src/compartilhado/src/`) e os do dashboard (33): 10 do acesso (`acesso/autenticacao.test.ts`: login, sessão de 30 minutos e perfis), 10 dos refúgios (`refugios/logica.test.ts`: ordem, RN05, RN11, RN17, busca e filtros) e 13 do histórico (`historico/logica.test.ts`: período, refúgio, ordem cronológica, médias e falha de sensor como lacuna):
 
 - `regras.test.ts`: os limites de cada nível (incluindo 32 °C, 29 °C, 30% e 40%), o limite exato de 2× o intervalo, os três status, a distância e o filtro de funcionamento.
 - `dados.test.ts`: a cobertura dos casos (níveis, status, desatualizada, manutenção), o contrato (um dispositivo por refúgio, campos válidos, chave só mascarada), o histórico (5 dias, em ordem, com a lacuna de falha) e a ausência de dado pessoal.
@@ -407,6 +408,18 @@ A tela **Refúgios** (`#/refugios`) mostra os 14 refúgios simulados em **lista*
 - **Código:** a lógica (montar, ordenar, filtrar, última leitura válida) fica em `refugios/logica.ts`, sem nada de tela, e é a parte testada. As telas são `Refugios.tsx`, `Mapa.tsx`, `DetalheRefugio.tsx`, `Grafico.tsx` e `Selos.tsx`; o estilo, em `refugios/refugios.css`.
 - **Fora deste card:** exportar CSV, cadastrar refúgio, editar cadastro, abrir chamado, período do gráfico e a tela de histórico completo.
 
+## Histórico no dashboard
+
+A tela **Histórico** (`#/historico`, ou `#/historico/<id>` a partir de "Ver histórico completo" no detalhe de um refúgio) mostra a série de **temperatura** ou de **umidade** de um refúgio, com o **filtro de período** (RF016): 24 horas, 7 dias, 30 dias ou "Escolher datas" (de/até). A tela escreve o período mostrado ("Mostrando 24/10/2026 a 29/10/2026 · 138 leituras") e o intervalo em que há dados simulados.
+
+- **Dados:** o histórico simulado (24/10 a 29/10, uma leitura por hora), em ordem cronológica e **separado por refúgio** (RN10 e RF017). O "agora" é 29/10, 14:35; como só há 5 dias de dados, 7 e 30 dias mostram o mesmo trecho.
+- **Falha de sensor (RN08, RN09 e RN16):** a leitura não tem temperatura nem umidade. No gráfico o traço é **interrompido** (lacuna) e uma faixa "SEM LEITURA" marca o trecho; nada é ligado por cima nem repetido da leitura anterior. Esses registros ficam de fora das médias, e o aviso acima do gráfico diz de quando a quando foi a falha.
+- **Gráfico:** refúgio em linha cheia e, na temperatura, a rua tracejada; faixas de Atenção (amarelo) e Grave (vermelho) com os limites escritos; unidades nos eixos e legenda. Passar o mouse, ou focar o gráfico e usar as setas, mostra a leitura de cada hora (a falha aparece como "sem leitura").
+- **Números do período:** média no refúgio, média na rua, diferença média e horas acima de 32 °C (na umidade: média, mínima, horas abaixo de 40% e abaixo de 30%), e as horas fora do conforto por qualquer motivo.
+- **Ocorrências:** trechos seguidos em Atenção, em Grave ou com falha de sensor, do mais grave para o mais leve, com início, motivo, pior valor e duração.
+- **Código:** a lógica (janela do período, recorte por refúgio, médias, horas e ocorrências) fica em `historico/logica.ts`, sem nada de tela, e é a parte testada. As telas são `Historico.tsx` e `GraficoHistorico.tsx`; o estilo, em `historico/historico.css`.
+- **Fora deste card:** "Por dia" (agrupamento diário), exportar CSV, imprimir relatório e o limite de datas além dos 5 dias simulados.
+
 ## O que esta base ainda não tem
 
-Esta é a **base** dos dois protótipos: os dois abrem, mostram os dados simulados e usam os tokens e as regras compartilhadas, com uma tela inicial simples. As telas completas do Figma que faltam (histórico, dispositivos, manutenção e cadastro), a permissão da localização e a escolha do bairro entram nos cards seguintes, sobre esta mesma base. O login e o controle de acesso por perfil do dashboard já estão prontos (seção acima).
+Esta é a **base** dos dois protótipos: os dois abrem, mostram os dados simulados e usam os tokens e as regras compartilhadas, com uma tela inicial simples. As telas completas do Figma que faltam (dispositivos, manutenção e cadastro), a permissão da localização e a escolha do bairro entram nos cards seguintes, sobre esta mesma base. O login e o controle de acesso por perfil do dashboard já estão prontos (seção acima).
