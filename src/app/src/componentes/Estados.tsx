@@ -30,7 +30,7 @@ export function Carregando() {
 }
 
 interface PropsListaVazia {
-  /** Se o filtro "Abertos" está ligado, o título fala de refúgio aberto. */
+  /** Se o filtro "Funcionando agora" está ligado, o título fala de refúgio funcionando. */
   abertos: boolean;
   aoLimpar: () => void;
 }
@@ -43,7 +43,7 @@ export function ListaVazia({ abertos, aoLimpar }: PropsListaVazia) {
         <img src={iconeVazio} alt="" width={48} height={48} />
       </span>
       <h2 className="vazio-titulo app-texto-subtitulo">
-        {abertos ? "Nenhum refúgio aberto" : "Nenhum refúgio encontrado"}
+        {abertos ? "Nenhum refúgio funcionando agora" : "Nenhum refúgio encontrado"}
       </h2>
       <p className="apoio app-texto-corpo">Limpe os filtros.</p>
       <button type="button" className="botao-principal app-texto-corpo-forte" onClick={aoLimpar}>
