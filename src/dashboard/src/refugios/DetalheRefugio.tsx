@@ -77,7 +77,10 @@ export function DetalheRefugio({ id }: { id: string }) {
 
       <div className="detalhe-grade revela" style={indice(4)}>
         <section className="cartao" aria-labelledby="titulo-grafico">
-          <h2 id="titulo-grafico" className="painel-texto-secao">Temperatura hoje</h2>
+          <div className="cartao-topo">
+            <h2 id="titulo-grafico" className="painel-texto-secao">Temperatura hoje</h2>
+            <a className="link-linha painel-texto-tabela-forte" href={`#/historico/${refugio.id}`}>Ver histórico completo ›</a>
+          </div>
           <p className="painel-texto-tabela apoio">Leituras de 29/10; sem leitura, o gráfico mostra uma lacuna em vez de ligar os pontos.</p>
           <Grafico leituras={leiturasDeHoje(refugio.id)} nome={refugio.nome} />
         </section>

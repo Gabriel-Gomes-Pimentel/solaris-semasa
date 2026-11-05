@@ -15,7 +15,7 @@ export type MotivoDeEntrada = "sessao-expirada" | null;
 export interface RotaAtual {
   tela: Tela;
   motivo: MotivoDeEntrada;
-  /** Refúgio aberto em `#/refugios/<id>` (só na tela de refúgios). */
+  /** Refúgio aberto em `#/refugios/<id>` ou escolhido em `#/historico/<id>`. */
   refugioId: string | null;
 }
 
@@ -26,7 +26,7 @@ export function lerRota(hash: string): RotaAtual {
   if (caminho === "acesso-negado") return { tela: "acesso-negado", motivo: null, refugioId: null };
   const [tela, refugioId = null] = (caminho ?? "").split("/");
   const interna = TELAS_INTERNAS.find((t) => t === tela);
-  return { tela: interna ?? "entrar", motivo, refugioId: interna === "refugios" ? refugioId : null };
+  return { tela: interna ?? "entrar", motivo, refugioId: interna === "refugios" || interna === "historico" ? refugioId : null };
 }
 
 /** Vai para uma tela (troca o `#`, o que dispara `hashchange`). */
