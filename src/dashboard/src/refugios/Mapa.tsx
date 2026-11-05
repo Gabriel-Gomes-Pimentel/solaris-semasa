@@ -7,6 +7,7 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { useEffect, useRef, useState } from "react";
 import { POSICAO_PADRAO, formatarNumero, horaDe, ROTULO_NIVEL, ROTULO_STATUS } from "@solaris/compartilhado";
+import { camadaDeCalor } from "./calor.ts";
 import { precisamDeAtencao, type LinhaRefugio } from "./logica.ts";
 import { SeloNivel, SeloStatus } from "./Selos.tsx";
 
@@ -41,11 +42,16 @@ function iconeDoMarcador(l: LinhaRefugio): L.DivIcon {
   });
 }
 
+/** Abaixo deste zoom os marcadores viram pontos só com a cor; de perto, mostram a temperatura e o nome. */
+const ZOOM_DOS_CARTOES = 14;
+
 interface Props {
   linhas: LinhaRefugio[];
+  /** `pontos`: um marcador por refúgio. `calor`: a média das temperaturas pintada no mapa, com pontos discretos por cima. */
+  modo: "pontos" | "calor";
 }
 
-export function Mapa({ linhas }: Props) {
+export function Mapa({ linhas, modo }: Props) {
   const [escolhido, setEscolhido] = useState<string | null>(null);
   const selecionada = linhas.find((l) => l.refugio.id === escolhido) ?? linhas[0]!;
   const l = selecionada.refugio.leitura;
@@ -68,6 +74,10 @@ export function Mapa({ linhas }: Props) {
     }).addTo(m);
     camada.current = L.layerGroup().addTo(m);
     mapa.current = m;
+    // Zoom baixo: só pontos coloridos; zoom alto: cartões com temperatura e nome.
+    const ajustarZoom = () => caixa.current?.classList.toggle("mapa-afastado", m.getZoom() < ZOOM_DOS_CARTOES);
+    m.on("zoomend", ajustarZoom);
+    ajustarZoom();
     const mapaMarcadores = marcadores.current;
     return () => {
       m.remove();
@@ -100,7 +110,17 @@ export function Mapa({ linhas }: Props) {
     }
     m.invalidateSize(); // a caixa pode ter acabado de aparecer; sem isso o enquadramento usa um tamanho errado
     m.fitBounds(L.latLngBounds(linhas.map((x) => [x.refugio.latitude, x.refugio.longitude] as [number, number])), { padding: [40, 40], maxZoom: 15 });
-  }, [chave]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [chave]);
+
+  // No modo calor, uma camada com a média das temperaturas fica sob os marcadores.
+  useEffect(() => {
+    const m = mapa.current;
+    if (!m || modo !== "calor") return;
+    const calor = camadaDeCalor(linhas, m).addTo(m);
+    return () => {
+      calor.remove();
+    };
+  }, [chave, modo]); // eslint-disable-line react-hooks/exhaustive-deps // eslint-disable-line react-hooks/exhaustive-deps
 
   // O marcador escolhido ganha destaque (só a classe muda, para o foco do teclado não se perder).
   useEffect(() => {
@@ -115,7 +135,16 @@ export function Mapa({ linhas }: Props) {
   return (
     <div className="mapa-layout">
       <div>
-        <div className="mapa" ref={caixa} role="region" aria-label="Mapa dos refúgios" />
+        <div className={modo === "calor" ? "mapa mapa-calor" : "mapa"} ref={caixa} role="region" aria-label={modo === "calor" ? "Mapa de calor dos refúgios" : "Mapa dos refúgios"} />
+        {modo === "calor" ? (
+          <div className="legenda-calor painel-texto-tabela">
+            <span className="legenda-calor-barra" aria-hidden="true" />
+            <span>Mais fresco (até 26 °C)</span>
+            <span>29 °C: Atenção</span>
+            <span>32 °C ou mais: Grave</span>
+            <p className="apoio">Média das temperaturas dos refúgios com leitura atual; a cor some longe dos sensores. Sem comunicação e falha de sensor não entram.</p>
+          </div>
+        ) : null}
         <ul className="legenda painel-texto-tabela" aria-label="Legenda do mapa">
           <li><span className="legenda-ponto legenda-confortavel" />Confortável</li>
           <li><span className="legenda-ponto legenda-atencao" />Atenção (≥ 29 °C ou umidade &lt; 40%)</li>

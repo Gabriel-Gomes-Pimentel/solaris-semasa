@@ -8,7 +8,7 @@ import { Mapa } from "./Mapa.tsx";
 import { SeloNivel, SeloStatus } from "./Selos.tsx";
 import { bairros, filtrar, SEM_FILTROS, temFiltro, todasAsLinhas, type Filtros, type FiltroNivel, type FiltroStatus } from "./logica.ts";
 
-export type Vista = "lista" | "mapa";
+export type Vista = "lista" | "mapa" | "calor";
 
 interface Props {
   vista: Vista;
@@ -54,9 +54,9 @@ export function Refugios({ vista, aoMudarVista, filtros, aoMudarFiltros }: Props
           </p>
         </div>
         <div className="segmento" role="group" aria-label="Forma de exibição">
-          {(["lista", "mapa"] as const).map((v) => (
+          {(["lista", "mapa", "calor"] as const).map((v) => (
             <button key={v} type="button" className="segmento-botao painel-texto-tabela-forte" aria-pressed={vista === v} onClick={() => aoMudarVista(v)}>
-              {v === "lista" ? "Lista" : "Mapa"}
+              {v === "lista" ? "Lista" : v === "mapa" ? "Mapa" : "Mapa de calor"}
             </button>
           ))}
         </div>
@@ -101,9 +101,9 @@ export function Refugios({ vista, aoMudarVista, filtros, aoMudarFiltros }: Props
             Limpar filtros
           </button>
         </section>
-      ) : vista === "mapa" ? (
+      ) : vista !== "lista" ? (
         <div className="revela" style={{ "--i": 2 } as CSSProperties}>
-          <Mapa linhas={linhas} />
+          <Mapa key={vista} linhas={linhas} modo={vista === "calor" ? "calor" : "pontos"} />
         </div>
       ) : (
         <div className="tabela-rolavel revela" style={{ "--i": 2 } as CSSProperties}>
