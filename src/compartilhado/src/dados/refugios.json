@@ -1,0 +1,366 @@
+[
+  {
+    "id": "refugio-001",
+    "nome": "Praça do Carmo",
+    "tipo": "aberto",
+    "bairro": "Centro",
+    "latitude": -23.65662,
+    "longitude": -46.52866,
+    "funcionamento": "24h",
+    "endereco": "Praça do Carmo, s/n, Centro (fictício)",
+    "responsavel": "Equipe de gestão ambiental",
+    "comodidades": [
+      "Sombra",
+      "Bancos",
+      "Sem Wi-Fi",
+      "Sem banheiro"
+    ],
+    "leitura": {
+      "temperatura_c": 32.4,
+      "umidade_pct": 38,
+      "coletada_em": "2026-10-29T14:33:00-03:00",
+      "estado_operacional": "em_operacao",
+      "temperatura_rua_c": 32
+    }
+  },
+  {
+    "id": "refugio-002",
+    "nome": "Praça IV Centenário",
+    "tipo": "aberto",
+    "bairro": "Centro",
+    "latitude": -23.6614,
+    "longitude": -46.52131,
+    "funcionamento": "24h",
+    "endereco": "Praça IV Centenário, s/n, Centro (fictício)",
+    "responsavel": "Equipe de gestão ambiental",
+    "comodidades": [
+      "Sombra",
+      "Bancos"
+    ],
+    "leitura": {
+      "temperatura_c": 30.1,
+      "umidade_pct": 42,
+      "coletada_em": "2026-10-29T14:34:00-03:00",
+      "estado_operacional": "em_operacao",
+      "temperatura_rua_c": 32
+    }
+  },
+  {
+    "id": "refugio-003",
+    "nome": "Parque Campestre",
+    "tipo": "aberto",
+    "bairro": "Campestre",
+    "latitude": -23.65416,
+    "longitude": -46.54104,
+    "funcionamento": "24h",
+    "endereco": "Parque Campestre, portão 2, Campestre (fictício)",
+    "responsavel": "Equipe de gestão ambiental",
+    "comodidades": [
+      "Sombra",
+      "Bancos",
+      "Sem banheiro"
+    ],
+    "leitura": {
+      "temperatura_c": 29.8,
+      "umidade_pct": 45,
+      "coletada_em": "2026-10-29T14:34:00-03:00",
+      "estado_operacional": "em_operacao",
+      "temperatura_rua_c": 31.8
+    }
+  },
+  {
+    "id": "refugio-004",
+    "nome": "Parque Celso Daniel",
+    "tipo": "aberto",
+    "bairro": "Jardim",
+    "latitude": -23.6717,
+    "longitude": -46.54072,
+    "funcionamento": "24h",
+    "endereco": "Parque Celso Daniel, entrada principal, Jardim (fictício)",
+    "responsavel": "Equipe de gestão ambiental",
+    "comodidades": [
+      "Sombra",
+      "Bancos"
+    ],
+    "leitura": {
+      "temperatura_c": 28.7,
+      "umidade_pct": 37,
+      "coletada_em": "2026-10-29T14:34:00-03:00",
+      "estado_operacional": "em_operacao",
+      "temperatura_rua_c": 31.6
+    }
+  },
+  {
+    "id": "refugio-005",
+    "nome": "Sala Fresca Centro",
+    "tipo": "fechado",
+    "bairro": "Centro",
+    "latitude": -23.66506,
+    "longitude": -46.52799,
+    "funcionamento": {
+      "dias": [
+        "seg",
+        "ter",
+        "qua",
+        "qui",
+        "sex"
+      ],
+      "abre": "08:00",
+      "fecha": "18:00"
+    },
+    "endereco": "Rua Exemplo, 100, Centro (fictício)",
+    "responsavel": "Equipe de gestão ambiental",
+    "comodidades": [
+      "Sala climatizada",
+      "Bancos",
+      "Banheiro"
+    ],
+    "leitura": {
+      "temperatura_c": 28.6,
+      "umidade_pct": 52,
+      "coletada_em": "2026-10-29T14:34:00-03:00",
+      "estado_operacional": "em_operacao",
+      "temperatura_rua_c": 32.1
+    }
+  },
+  {
+    "id": "refugio-006",
+    "nome": "Praça Vila Luzita",
+    "tipo": "aberto",
+    "bairro": "Vila Luzita",
+    "latitude": -23.68195,
+    "longitude": -46.53872,
+    "funcionamento": "24h",
+    "endereco": "Praça Vila Luzita, s/n, Vila Luzita (fictício)",
+    "responsavel": "Equipe de gestão ambiental",
+    "comodidades": [
+      "Sombra",
+      "Bancos"
+    ],
+    "leitura": {
+      "temperatura_c": 28.1,
+      "umidade_pct": 50,
+      "coletada_em": "2026-10-29T14:33:00-03:00",
+      "estado_operacional": "em_operacao",
+      "temperatura_rua_c": 30.9
+    }
+  },
+  {
+    "id": "refugio-007",
+    "nome": "Biblioteca Utinga",
+    "tipo": "fechado",
+    "bairro": "Utinga",
+    "latitude": -23.66553,
+    "longitude": -46.54659,
+    "funcionamento": {
+      "dias": [
+        "seg",
+        "ter",
+        "qua",
+        "qui",
+        "sex",
+        "sab"
+      ],
+      "abre": "09:00",
+      "fecha": "17:00"
+    },
+    "endereco": "Rua Exemplo, 250, Utinga (fictício)",
+    "responsavel": "Equipe de gestão ambiental",
+    "comodidades": [
+      "Sala climatizada",
+      "Bancos"
+    ],
+    "leitura": {
+      "temperatura_c": 27.9,
+      "umidade_pct": 55,
+      "coletada_em": "2026-10-29T14:34:00-03:00",
+      "estado_operacional": "em_operacao",
+      "temperatura_rua_c": 31.6
+    }
+  },
+  {
+    "id": "refugio-008",
+    "nome": "Paço Municipal",
+    "tipo": "fechado",
+    "bairro": "Centro",
+    "latitude": -23.65686,
+    "longitude": -46.52405,
+    "funcionamento": {
+      "dias": [
+        "seg",
+        "ter",
+        "qua",
+        "qui",
+        "sex"
+      ],
+      "abre": "08:00",
+      "fecha": "17:00"
+    },
+    "endereco": "Praça do Paço, s/n, Centro (fictício)",
+    "responsavel": "Equipe de gestão ambiental",
+    "comodidades": [
+      "Sala climatizada",
+      "Banheiro"
+    ],
+    "leitura": {
+      "temperatura_c": 26.8,
+      "umidade_pct": 58,
+      "coletada_em": "2026-10-29T14:35:00-03:00",
+      "estado_operacional": "em_operacao",
+      "temperatura_rua_c": 32
+    }
+  },
+  {
+    "id": "refugio-009",
+    "nome": "Terminal Vila Luzita",
+    "tipo": "aberto",
+    "bairro": "Vila Luzita",
+    "latitude": -23.68566,
+    "longitude": -46.53494,
+    "funcionamento": "24h",
+    "endereco": "Terminal Vila Luzita, plataforma 1 (fictício)",
+    "responsavel": "Equipe de gestão ambiental",
+    "comodidades": [
+      "Sombra",
+      "Bancos",
+      "Banheiro"
+    ],
+    "leitura": {
+      "temperatura_c": 27.5,
+      "umidade_pct": 56,
+      "coletada_em": "2026-10-29T14:34:00-03:00",
+      "estado_operacional": "em_operacao",
+      "temperatura_rua_c": 30.9
+    }
+  },
+  {
+    "id": "refugio-010",
+    "nome": "Parque Central",
+    "tipo": "aberto",
+    "bairro": "Centro",
+    "latitude": -23.65156,
+    "longitude": -46.53335,
+    "funcionamento": "24h",
+    "endereco": "Parque Central, alameda principal, Centro (fictício)",
+    "responsavel": "Equipe de gestão ambiental",
+    "comodidades": [
+      "Sombra",
+      "Bancos"
+    ],
+    "leitura": {
+      "temperatura_c": null,
+      "umidade_pct": null,
+      "coletada_em": "2026-10-29T14:34:00-03:00",
+      "estado_operacional": "falha_sensor",
+      "temperatura_rua_c": null
+    }
+  },
+  {
+    "id": "refugio-011",
+    "nome": "Centro Esportivo Jardim",
+    "tipo": "aberto",
+    "bairro": "Jardim",
+    "latitude": -23.67652,
+    "longitude": -46.51487,
+    "funcionamento": "24h",
+    "endereco": "Centro Esportivo Jardim, quadra coberta (fictício)",
+    "responsavel": "Equipe de gestão ambiental",
+    "comodidades": [
+      "Sombra",
+      "Bancos",
+      "Banheiro"
+    ],
+    "leitura": {
+      "temperatura_c": 29.4,
+      "umidade_pct": 41,
+      "coletada_em": "2026-10-29T13:02:00-03:00",
+      "estado_operacional": "em_operacao",
+      "temperatura_rua_c": 31.9
+    }
+  },
+  {
+    "id": "refugio-012",
+    "nome": "Escola Vila Luzita",
+    "tipo": "fechado",
+    "bairro": "Vila Luzita",
+    "latitude": -23.68442,
+    "longitude": -46.54243,
+    "funcionamento": {
+      "dias": [
+        "sab",
+        "dom"
+      ],
+      "abre": "08:00",
+      "fecha": "17:00"
+    },
+    "endereco": "Escola Vila Luzita, pátio coberto (fictício)",
+    "responsavel": "Equipe de gestão ambiental",
+    "comodidades": [
+      "Sombra",
+      "Bancos"
+    ],
+    "leitura": {
+      "temperatura_c": 27.1,
+      "umidade_pct": 52,
+      "coletada_em": "2026-10-29T09:47:00-03:00",
+      "estado_operacional": "em_operacao",
+      "temperatura_rua_c": 30.9
+    }
+  },
+  {
+    "id": "refugio-013",
+    "nome": "Praça Quarto Centenário",
+    "tipo": "aberto",
+    "bairro": "Centro",
+    "latitude": -23.65875,
+    "longitude": -46.53773,
+    "funcionamento": "24h",
+    "endereco": "Praça Quarto Centenário, s/n, Centro (fictício)",
+    "responsavel": "Equipe de gestão ambiental",
+    "comodidades": [
+      "Sombra",
+      "Bancos"
+    ],
+    "leitura": {
+      "temperatura_c": 26.9,
+      "umidade_pct": 57,
+      "coletada_em": "2026-10-29T11:40:00-03:00",
+      "estado_operacional": "em_operacao",
+      "temperatura_rua_c": 31
+    }
+  },
+  {
+    "id": "refugio-014",
+    "nome": "Quadra Coberta Vila Nova",
+    "tipo": "fechado",
+    "bairro": "Vila Nova",
+    "latitude": -23.68742,
+    "longitude": -46.52472,
+    "funcionamento": {
+      "dias": [
+        "seg",
+        "ter",
+        "qua",
+        "qui",
+        "sex",
+        "sab"
+      ],
+      "abre": "08:00",
+      "fecha": "20:00"
+    },
+    "endereco": "Quadra Coberta Vila Nova, entrada lateral (fictício)",
+    "responsavel": "Equipe de gestão ambiental",
+    "comodidades": [
+      "Cobertura",
+      "Bancos",
+      "Banheiro"
+    ],
+    "leitura": {
+      "temperatura_c": 27.2,
+      "umidade_pct": 54,
+      "coletada_em": "2026-10-29T14:34:00-03:00",
+      "estado_operacional": "em_operacao",
+      "temperatura_rua_c": 31
+    }
+  }
+]
