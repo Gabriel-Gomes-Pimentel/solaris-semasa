@@ -14,8 +14,10 @@ import {
   horaDe,
   leituraDesatualizada,
   ordenarPorDistancia,
+  posicaoDoBairro,
   textoFuncionamento,
 } from "./regras.ts";
+import { BAIRROS } from "./bairros.ts";
 import type { Dispositivo, Leitura, Refugio } from "./tipos.ts";
 
 /** Monta uma leitura válida para os testes. */
@@ -162,5 +164,18 @@ describe("filtrarRefugios (US-10, CR03 do #70)", () => {
   });
   it("devolve lista vazia quando nenhum refúgio atende aos filtros", () => {
     expect(filtrarRefugios([lista[2]], { abertos: true, tipo: null }, AGORA)).toEqual([]);
+  });
+});
+
+describe("posicaoDoBairro (RN18, escolha do bairro do #70)", () => {
+  it("acha o bairro pelo nome, sem ligar para acento, maiúscula ou espaço", () => {
+    expect(posicaoDoBairro("  vila   assuncao ")).toEqual(BAIRROS.find((b) => b.nome === "Vila Assunção"));
+    expect(posicaoDoBairro("CAMILÓPOLIS")?.nome).toBe("Camilópolis");
+  });
+  it("devolve null para nome vazio ou fora da lista", () => {
+    expect(posicaoDoBairro("")).toBeNull();
+    expect(posicaoDoBairro("   ")).toBeNull();
+    expect(posicaoDoBairro("Copacabana")).toBeNull();
+    expect(posicaoDoBairro("Centro", [])).toBeNull();
   });
 });

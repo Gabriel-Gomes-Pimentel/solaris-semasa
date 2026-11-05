@@ -16,6 +16,7 @@ import type {
   StatusDispositivo,
   DiaSemana,
 } from "./tipos.ts";
+import { BAIRROS, type Bairro } from "./bairros.ts";
 
 /** Limites provisórios dos níveis (RN02), até a validação do SEMASA. */
 export const LIMITES = {
@@ -107,6 +108,23 @@ export function filtrarRefugios(refugios: readonly Refugio[], filtros: FiltrosRe
       (!filtros.abertos || abertoAgora(refugio.funcionamento, agora)) &&
       (filtros.tipo === null || refugio.tipo === filtros.tipo),
   );
+}
+
+/** Nome sem acento, sem diferença de maiúscula e sem espaços sobrando, para comparar nomes de bairro. */
+function normalizarNome(nome: string): string {
+  return nome.normalize("NFD").replace(/\p{M}/gu, "").trim().replace(/\s+/g, " ").toLowerCase();
+}
+
+/**
+ * Acha um bairro pelo nome, sem ligar para acento, maiúscula ou espaço sobrando (RN18, card #70):
+ * `posicaoDoBairro("vila assuncao")` devolve "Vila Assunção". Devolve `null` se o nome não está na lista.
+ * O centro aproximado do bairro escolhido passa a ser a posição usada para ordenar e medir a distância,
+ * sempre no próprio aparelho.
+ */
+export function posicaoDoBairro(nome: string, bairros: readonly Bairro[] = BAIRROS): Bairro | null {
+  const procurado = normalizarNome(nome);
+  if (!procurado) return null;
+  return bairros.find((bairro) => normalizarNome(bairro.nome) === procurado) ?? null;
 }
 
 const DIAS: DiaSemana[] = ["dom", "seg", "ter", "qua", "qui", "sex", "sab"];
