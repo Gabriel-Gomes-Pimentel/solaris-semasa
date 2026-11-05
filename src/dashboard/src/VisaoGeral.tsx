@@ -47,41 +47,43 @@ export function VisaoGeral() {
         <p className="painel-texto-tabela apoio">Base do protótipo · dados simulados · atualizado às {horaDe(AGORA)}</p>
       </header>
 
-      <table className="tabela painel-texto-tabela">
-        <thead>
-          <tr>
-            <th>Refúgio</th>
-            <th>Código</th>
-            <th>Nível</th>
-            <th>Status do dispositivo</th>
-            <th className="numero">No refúgio</th>
-            <th className="numero">Na rua</th>
-            <th>Última leitura</th>
-          </tr>
-        </thead>
-        <tbody>
-          {linhas.map(({ refugio, codigo, nivel, status, desatualizada }) => (
-            <tr key={refugio.id}>
-              <td className="painel-texto-tabela-forte">{refugio.nome}</td>
-              <td>{codigo}</td>
-              <td>
-                <span className={`selo selo-${nivel ?? "sem-nivel"}`}>{nivel ? ROTULO_NIVEL[nivel] : "Sem nível"}</span>
-              </td>
-              <td>
-                <span className={`selo selo-status-${status}`}>{ROTULO_STATUS[status]}</span>
-                {desatualizada && status !== "sem_comunicacao" ? <span className="marca"> Desatualizada</span> : null}
-              </td>
-              <td className="numero">
-                {status === "online" && refugio.leitura?.temperatura_c != null ? `${formatarNumero(refugio.leitura.temperatura_c)} °C` : "—"}
-              </td>
-              <td className="numero">
-                {status === "online" && refugio.leitura?.temperatura_rua_c != null ? `${formatarNumero(refugio.leitura.temperatura_rua_c)} °C` : "—"}
-              </td>
-              <td>{refugio.leitura ? `${horaDe(refugio.leitura.coletada_em)}${desatualizada ? " (desatualizada)" : ""}` : "—"}</td>
+      <div className="tabela-rolavel">
+        <table className="tabela painel-texto-tabela">
+          <thead>
+            <tr>
+              <th>Refúgio</th>
+              <th>Código</th>
+              <th>Nível</th>
+              <th>Status do dispositivo</th>
+              <th className="numero">No refúgio</th>
+              <th className="numero">Na rua</th>
+              <th>Última leitura</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {linhas.map(({ refugio, codigo, nivel, status, desatualizada }) => (
+              <tr key={refugio.id}>
+                <td className="painel-texto-tabela-forte">{refugio.nome}</td>
+                <td>{codigo}</td>
+                <td>
+                  <span className={`selo selo-${nivel ?? "sem-nivel"}`}>{nivel ? ROTULO_NIVEL[nivel] : "Sem nível"}</span>
+                </td>
+                <td>
+                  <span className={`selo selo-status-${status}`}>{ROTULO_STATUS[status]}</span>
+                  {desatualizada && status !== "sem_comunicacao" ? <span className="marca"> Desatualizada</span> : null}
+                </td>
+                <td className="numero">
+                  {status === "online" && refugio.leitura?.temperatura_c != null ? `${formatarNumero(refugio.leitura.temperatura_c)} °C` : "—"}
+                </td>
+                <td className="numero">
+                  {status === "online" && refugio.leitura?.temperatura_rua_c != null ? `${formatarNumero(refugio.leitura.temperatura_rua_c)} °C` : "—"}
+                </td>
+                <td>{refugio.leitura ? `${horaDe(refugio.leitura.coletada_em)}${desatualizada ? " (desatualizada)" : ""}` : "—"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </>
   );
 }

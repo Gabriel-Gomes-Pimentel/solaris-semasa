@@ -5,6 +5,19 @@
   --transicao: 240ms var(--curva);
   --transicao-pagina: 360ms var(--curva);
   --largura-menu: clamp(200px, 18vw, 260px);
+
+  /* Elevação: sombras bem leves, em duas camadas, no tom do texto (nada de sombra preta pesada). */
+  --sombra-1: 0 1px 2px rgb(14 31 42 / 6%), 0 1px 1px rgb(14 31 42 / 4%);
+  --sombra-2: 0 6px 16px rgb(14 31 42 / 9%), 0 1px 3px rgb(14 31 42 / 6%);
+}
+
+html {
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--painel-cor-acao) 24%, transparent);
 }
 
 * {
@@ -22,6 +35,26 @@ body {
   background: var(--painel-cor-fundo);
   color: var(--painel-cor-texto);
   font-family: "Source Sans 3", system-ui, sans-serif;
+  /* Texto mais nítido e regular: antialias, kerning e números alinhados em coluna. */
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+  font-optical-sizing: auto;
+  font-variant-numeric: lining-nums;
+}
+
+h1,
+h2 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.numero,
+.tabela td {
+  font-variant-numeric: tabular-nums;
 }
 
 .pagina {
@@ -30,8 +63,14 @@ body {
   padding: var(--painel-espaco-6) var(--painel-espaco-5);
 }
 
+.cabecalho {
+  padding-bottom: var(--painel-espaco-4);
+  border-bottom: 1px solid var(--painel-cor-borda);
+}
+
 .cabecalho h1 {
   margin: var(--painel-espaco-1) 0;
+  letter-spacing: -0.005em;
 }
 
 .sobrelinha {
@@ -44,14 +83,23 @@ body {
   color: var(--painel-cor-texto-apoio);
 }
 
-.tabela {
-  width: 100%;
+.tabela-rolavel {
   margin-top: var(--painel-espaco-5);
-  border-collapse: collapse;
+  overflow-x: auto;
   background: var(--painel-cor-superficie);
   border: 1px solid var(--painel-cor-borda);
   border-radius: var(--painel-raio-medio);
-  overflow: hidden;
+  box-shadow: var(--sombra-1);
+}
+
+.tabela {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+}
+
+.tabela tbody tr:last-child td {
+  border-bottom: 0;
 }
 
 .tabela th,
@@ -89,10 +137,23 @@ body {
 
 /* Nível: cor + palavra (nunca só a cor). */
 .selo {
-  display: inline-block;
-  padding: var(--painel-espaco-1) var(--painel-espaco-3);
-  border-radius: var(--painel-raio-pequeno);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--painel-espaco-2);
+  padding: 2px var(--painel-espaco-3);
+  border-radius: 6px;
   font-weight: 600;
+  line-height: 20px;
+}
+
+/* O ponto repete a cor do selo: o nível nunca depende só da cor, mas ela ajuda a ler a lista de relance. */
+.selo::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentcolor;
+  opacity: 0.85;
 }
 
 .selo-confortavel {
@@ -182,12 +243,16 @@ body {
   text-align: left;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color var(--transicao), transform var(--transicao);
+  transition: background-color var(--transicao), box-shadow var(--transicao), transform var(--transicao);
 }
 
-.menu-item:hover,
+.menu-item:hover {
+  background: rgb(255 255 255 / 10%);
+}
+
 .menu-item-ativo {
-  background: rgb(255 255 255 / 12%);
+  background: rgb(255 255 255 / 14%);
+  box-shadow: inset 3px 0 0 var(--painel-cor-destaque);
 }
 
 .menu-item:active {
@@ -220,6 +285,13 @@ body {
   min-height: 0;
   overflow-y: auto;
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--painel-cor-borda-controle) transparent;
+}
+
+.conteudo:focus {
+  outline: none; /* recebe o foco só pelo link "Pular para o conteúdo" */
 }
 
 /* Cada tela que entra aparece com um leve fade, sem deslocar o menu. */
@@ -283,6 +355,7 @@ body {
   background: var(--painel-cor-superficie);
   border: 1px solid var(--painel-cor-borda);
   border-radius: var(--painel-raio-medio);
+  box-shadow: var(--sombra-2);
 }
 
 .cartao-entrada h1,
@@ -298,6 +371,10 @@ body {
   border-radius: var(--painel-raio-pequeno);
   font: inherit;
   transition: border-color var(--transicao), box-shadow var(--transicao);
+}
+
+.campo:hover {
+  border-color: var(--painel-cor-acao);
 }
 
 .campo-erro {
@@ -328,7 +405,8 @@ body {
 
 .botao-primario:hover {
   background: var(--painel-cor-acao-pressionada);
-  box-shadow: 0 2px 6px color-mix(in srgb, var(--painel-cor-acao-pressionada) 28%, transparent);
+  box-shadow: 0 4px 10px color-mix(in srgb, var(--painel-cor-acao-pressionada) 26%, transparent);
+  transform: translateY(-1px);
 }
 
 .menu-sair {
@@ -504,4 +582,91 @@ body {
     opacity: 1;
     transform: none;
   }
+}
+
+/* Botão de texto (mostrar senha, usar conta): sem caixa, com sublinhado que aparece. */
+.botao-texto {
+  padding: var(--painel-espaco-1) var(--painel-espaco-2);
+  border: 0;
+  border-radius: var(--painel-raio-pequeno);
+  background: transparent;
+  color: var(--painel-cor-acao);
+  text-decoration: underline transparent;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color var(--transicao), text-decoration-color var(--transicao), background-color var(--transicao);
+}
+
+.botao-texto:hover {
+  color: var(--painel-cor-acao-pressionada);
+  text-decoration-color: currentcolor;
+}
+
+.botao-texto:focus-visible {
+  outline: 3px solid var(--painel-cor-destaque);
+  outline-offset: 1px;
+}
+
+.campo-com-botao {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.campo-com-botao .campo {
+  flex: 1;
+  padding-right: 5rem;
+}
+
+.campo-com-botao .botao-texto {
+  position: absolute;
+  right: var(--painel-espaco-2);
+}
+
+/* Contas de demonstração: recolhidas por padrão, com um botão que preenche o formulário. */
+.demonstracao summary {
+  cursor: pointer;
+  border-radius: var(--painel-raio-pequeno);
+  transition: color var(--transicao);
+}
+
+.demonstracao summary:hover {
+  color: var(--painel-cor-texto);
+}
+
+.demonstracao[open] > :not(summary) {
+  animation: aparecer 260ms var(--curva) both;
+}
+
+.demonstracao ul {
+  display: grid;
+  gap: var(--painel-espaco-2);
+  margin-top: var(--painel-espaco-2);
+  padding: 0;
+  list-style: none;
+}
+
+.demonstracao li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--painel-espaco-3);
+}
+
+/* Link para pular o menu: só aparece quando recebe o foco do teclado. */
+.pular {
+  position: absolute;
+  top: calc(-1 * var(--painel-alvo-toque-painel) - var(--painel-espaco-3));
+  left: var(--painel-espaco-3);
+  z-index: 10;
+  padding: var(--painel-espaco-2) var(--painel-espaco-4);
+  background: var(--painel-cor-superficie);
+  color: var(--painel-cor-texto);
+  border-radius: var(--painel-raio-pequeno);
+  box-shadow: var(--sombra-2);
+  transition: top var(--transicao);
+}
+
+.pular:focus {
+  top: var(--painel-espaco-3);
 }

@@ -8,6 +8,22 @@ body {
   background: var(--app-cor-papel);
   color: var(--app-cor-tinta);
   font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+  font-variant-numeric: lining-nums;
+}
+
+h1 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--app-cor-folha) 28%, transparent);
 }
 
 /* Coluna única de celular; em telas grandes fica centralizada. */
@@ -15,12 +31,16 @@ body {
   max-width: 480px;
   min-height: 100vh;
   margin: 0 auto;
-  padding: 0 var(--app-esp-4) var(--app-esp-6);
+  padding: 0 max(var(--app-esp-4), env(safe-area-inset-right)) calc(var(--app-esp-6) + env(safe-area-inset-bottom)) max(var(--app-esp-4), env(safe-area-inset-left));
   background: var(--app-cor-papel);
 }
 
 .topo {
-  padding: var(--app-esp-3) 0;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: calc(var(--app-esp-3) + env(safe-area-inset-top)) 0 var(--app-esp-3);
+  background: var(--app-cor-papel);
 }
 
 .marca {
@@ -52,6 +72,7 @@ h1 {
   border: 1px solid var(--app-cor-linha);
   border-left-width: 6px;
   border-radius: var(--app-raio-medio);
+  box-shadow: 0 1px 2px rgb(20 34 26 / 6%);
 }
 
 .linha-topo {
@@ -78,10 +99,22 @@ h1 {
 }
 
 .selo {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--app-esp-2);
   margin-top: var(--app-esp-2);
   padding: var(--app-esp-1) var(--app-esp-3);
   border-radius: var(--app-raio-pequeno);
+}
+
+/* O ponto repete a cor do nível; a palavra continua sendo o que vale (nunca só a cor). */
+.selo::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentcolor;
+  opacity: 0.85;
 }
 
 .selo-confortavel {
@@ -117,7 +150,16 @@ main {
 }
 
 .item {
-  transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: border-color 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1), transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.item:active {
+  transform: scale(0.992);
+}
+
+/* Distâncias alinhadas em coluna. */
+.linha-topo span:last-child {
+  font-variant-numeric: tabular-nums;
 }
 
 @keyframes aparecer {
