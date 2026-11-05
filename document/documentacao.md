@@ -559,7 +559,7 @@ Depois, foram descritos para cada fase a ação, o pensamento ilustrativo, o sen
 
 Um assistente de IA foi usado em tarefas delimitadas da documentação: apoiou a redação de trechos da jornada atual, da comparação e dos insights, conferiu a correspondência entre os nomes das fases, os níveis da curva e os requisitos citados e ajudou a padronizar a linguagem. O template editável foi composto no Figma, e os mapas foram incluídos na documentação como imagens. A IA não foi fonte de dados sobre munícipes nem substituiu a análise dos materiais do projeto.
 
-As sugestões do assistente foram conferidas com a persona, o levantamento, os materiais do parceiro, os requisitos das Seções 3.3.1 e 3.3.2 e os dois mapas. Nessa conferência, o texto distinguiu a melhora causada pelo conhecimento prévio do destino em F02 dos efeitos esperados do Solaris em F03 e F04, preservou o caráter condicional da informação sobre água e deixou explícito que a leitura local não descreve o calor da rua. Mariana assumiu a seleção e a revisão do conteúdo da jornada atual, com revisão de Ana Alícia na estrutura. Essa checagem documental não substitui uma avaliação da experiência com munícipes.
+A consistência do texto foi conferida com a persona, o levantamento, os materiais do parceiro, os requisitos das Seções 3.3.1 e 3.3.2 e os dois mapas. Essa verificação confirmou a correspondência das fases e da curva emocional, a distinção entre o conhecimento prévio do destino em F02 e os efeitos esperados do Solaris em F03 e F04, e a indicação de água apenas quando houver medição compatível. Ana Alícia revisou a estrutura da jornada. Essa conferência documental não substitui uma avaliação da experiência com munícipes.
 
 #### Storyboard
 
