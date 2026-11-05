@@ -1,13 +1,25 @@
 /* Estilo da base do dashboard. Só usa os tokens do Figma (variáveis --painel-*), nunca valores soltos. */
+:root {
+  /* Movimento: curto e suave. Todas as transições do painel usam esta mesma curva. */
+  --transicao: 180ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  --largura-menu: clamp(200px, 18vw, 260px);
+}
+
 * {
   box-sizing: border-box;
+}
+
+html,
+body,
+#raiz {
+  height: 100%;
 }
 
 body {
   margin: 0;
   background: var(--painel-cor-fundo);
   color: var(--painel-cor-texto);
-  font-family: "DM Sans", system-ui, sans-serif;
+  font-family: "Source Sans 3", system-ui, sans-serif;
 }
 
 .pagina {
@@ -23,7 +35,6 @@ body {
 .sobrelinha {
   margin: 0;
   color: var(--painel-cor-acao);
-  text-transform: uppercase;
 }
 
 .apoio {
@@ -48,6 +59,14 @@ body {
   border-bottom: 1px solid var(--painel-cor-borda);
 }
 
+.tabela tbody tr {
+  transition: background-color var(--transicao);
+}
+
+.tabela tbody tr:hover {
+  background: var(--painel-cor-superficie-suave);
+}
+
 .tabela th {
   background: var(--painel-cor-superficie-suave);
   color: var(--painel-cor-texto-apoio);
@@ -61,7 +80,7 @@ body {
 .selo {
   display: inline-block;
   padding: var(--painel-espaco-1) var(--painel-espaco-3);
-  border-radius: var(--painel-raio-pilula);
+  border-radius: var(--painel-raio-pequeno);
   font-weight: 600;
 }
 
@@ -101,4 +120,320 @@ body {
 .marca {
   color: var(--painel-cor-atencao-texto);
   font-weight: 600;
+}
+
+/* Moldura do painel: menu lateral fixo e conteúdo à direita. */
+/* A página inteira cabe na janela: o menu não se mexe e só o conteúdo rola. */
+.painel {
+  display: grid;
+  grid-template-columns: var(--largura-menu) minmax(0, 1fr);
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--painel-espaco-5);
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--painel-espaco-5) var(--painel-espaco-4);
+  background: var(--painel-cor-painel-menu);
+  color: var(--painel-cor-texto-sobre-menu);
+}
+
+.menu-marca,
+.menu-sobrelinha {
+  margin: 0;
+}
+
+.menu-sobrelinha {
+  color: var(--painel-cor-destaque);
+}
+
+.menu-itens {
+  margin: var(--painel-espaco-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-item {
+  display: block;
+  width: 100%;
+  min-height: var(--painel-alvo-toque-painel);
+  padding: var(--painel-espaco-2) var(--painel-espaco-3);
+  border: 0;
+  border-radius: var(--painel-raio-pequeno);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transicao), transform var(--transicao);
+}
+
+.menu-item:hover,
+.menu-item-ativo {
+  background: rgb(255 255 255 / 12%);
+}
+
+.menu-item:active {
+  transform: scale(0.98);
+}
+
+.menu-item:focus-visible,
+.botao:focus-visible {
+  outline: 3px solid var(--painel-cor-destaque);
+  outline-offset: 2px;
+}
+
+/* O foco do campo muda a borda e acende um anel, em vez de um contorno que pula. */
+.campo:focus-visible {
+  outline: none;
+  border-color: var(--painel-cor-foco);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--painel-cor-foco) 22%, transparent);
+}
+
+.menu-usuario p {
+  margin: 0 var(--painel-espaco-3);
+}
+
+.menu-perfil {
+  margin-bottom: var(--painel-espaco-3) !important;
+  color: var(--painel-cor-destaque);
+}
+
+.conteudo {
+  min-height: 0;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+/* Cada tela que entra aparece com um leve fade, sem deslocar o menu. */
+.conteudo-interno {
+  max-width: 1200px;
+  padding: var(--painel-espaco-6) var(--painel-espaco-5);
+  animation: aparecer 260ms var(--transicao) both;
+}
+
+/* Entrada no painel e "acesso negado". */
+.entrada {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+
+.entrada-lado {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--painel-espaco-6);
+  background: var(--painel-cor-painel-menu);
+  color: var(--painel-cor-texto-sobre-menu);
+}
+
+.entrada-marca,
+.entrada-sobrelinha,
+.entrada-texto h1 {
+  margin: 0;
+}
+
+.entrada-sobrelinha {
+  color: var(--painel-cor-destaque);
+}
+
+.entrada-texto {
+  display: grid;
+  gap: var(--painel-espaco-4);
+  max-width: 520px;
+}
+
+.entrada-formulario {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--painel-espaco-5);
+  padding: var(--painel-espaco-6);
+}
+
+.entrada-negado {
+  grid-column: 1 / -1;
+}
+
+.cartao-entrada {
+  display: grid;
+  gap: var(--painel-espaco-3);
+  width: 100%;
+  max-width: 420px;
+  padding: var(--painel-espaco-5);
+  background: var(--painel-cor-superficie);
+  border: 1px solid var(--painel-cor-borda);
+  border-radius: var(--painel-raio-medio);
+}
+
+.cartao-entrada h1,
+.cartao-entrada h2,
+.cartao-entrada p {
+  margin: 0;
+}
+
+.campo {
+  min-height: var(--painel-alvo-toque-painel);
+  padding: var(--painel-espaco-2) var(--painel-espaco-3);
+  border: 1px solid var(--painel-cor-borda-controle);
+  border-radius: var(--painel-raio-pequeno);
+  font: inherit;
+  transition: border-color var(--transicao), box-shadow var(--transicao);
+}
+
+.campo-erro {
+  border-color: var(--painel-cor-grave);
+}
+
+.erro-campo {
+  color: var(--painel-cor-grave-texto);
+}
+
+.botao {
+  min-height: var(--painel-alvo-toque-painel);
+  padding: var(--painel-espaco-2) var(--painel-espaco-4);
+  border: 0;
+  border-radius: var(--painel-raio-pequeno);
+  cursor: pointer;
+  transition: background-color var(--transicao), box-shadow var(--transicao), transform var(--transicao);
+}
+
+.botao:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.botao-primario {
+  background: var(--painel-cor-acao);
+  color: var(--painel-cor-sobre-acao);
+}
+
+.botao-primario:hover {
+  background: var(--painel-cor-acao-pressionada);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--painel-cor-acao-pressionada) 28%, transparent);
+}
+
+.menu-sair {
+  margin-top: var(--painel-espaco-1);
+  font: inherit;
+}
+
+.aviso {
+  padding: var(--painel-espaco-3);
+  border-radius: var(--painel-raio-pequeno);
+  animation: aparecer 220ms var(--transicao) both;
+}
+
+.aviso-atencao {
+  background: var(--painel-cor-atencao-suave);
+  color: var(--painel-cor-atencao-texto);
+}
+
+.aviso-grave {
+  background: var(--painel-cor-grave-suave);
+  color: var(--painel-cor-grave-texto);
+}
+
+.demonstracao {
+  width: 100%;
+  max-width: 420px;
+  padding: var(--painel-espaco-3) var(--painel-espaco-4);
+  border: 1px dashed var(--painel-cor-borda-controle);
+  border-radius: var(--painel-raio-pequeno);
+  color: var(--painel-cor-texto-apoio);
+}
+
+.demonstracao p {
+  margin: 0 0 var(--painel-espaco-1);
+}
+
+.demonstracao ul {
+  margin: 0;
+  padding-left: var(--painel-espaco-4);
+}
+
+/* Telas estreitas: a entrada empilha e o menu vira uma barra no alto, que também não rola com a página. */
+@media (max-width: 800px) {
+  .entrada {
+    grid-template-columns: 1fr;
+  }
+
+  .painel {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .menu {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--painel-espaco-4);
+    padding: var(--painel-espaco-2) var(--painel-espaco-3);
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .menu > div {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--painel-espaco-3);
+  }
+
+  .menu-itens {
+    display: flex;
+    gap: var(--painel-espaco-1);
+    margin: 0;
+  }
+
+  .menu-item {
+    width: auto;
+    white-space: nowrap;
+  }
+
+  .menu-sobrelinha {
+    display: none;
+  }
+
+  .menu-usuario p {
+    margin: 0;
+  }
+
+  .menu-perfil {
+    margin: 0 !important;
+  }
+
+  .conteudo-interno {
+    padding: var(--painel-espaco-5) var(--painel-espaco-3);
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Quem prefere menos movimento não vê animações nem rolagem suave. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
