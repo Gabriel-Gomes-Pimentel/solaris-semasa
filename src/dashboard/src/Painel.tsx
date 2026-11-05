@@ -2,7 +2,7 @@
  * Moldura do painel depois do login: menu lateral (com o nome de quem entrou e o botão Sair) e a tela escolhida.
  * O item "Cadastro" só aparece para o perfil de administração; as ações de administração ficam escondidas da consulta (RN12).
  */
-import type { ReactNode } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { podeAcessar, type Rota, type Sessao } from "./acesso/autenticacao.ts";
 
 const ITENS: { rota: Rota; rotulo: string }[] = [
@@ -22,6 +22,13 @@ interface Props {
 }
 
 export function Painel({ sessao, rota, aoSair, children }: Props) {
+  const conteudo = useRef<HTMLElement>(null);
+
+  // Cada tela abre no topo, na hora: sem isso a rolagem suave do CSS "voava" até o alto ao trocar de tela.
+  useLayoutEffect(() => {
+    conteudo.current?.scrollTo({ top: 0, behavior: "instant" });
+  }, [rota]);
+
   return (
     <div className="painel">
       <a className="pular" href="#conteudo-principal" onClick={(e) => { e.preventDefault(); document.getElementById("conteudo-principal")?.focus(); }}>
@@ -56,7 +63,7 @@ export function Painel({ sessao, rota, aoSair, children }: Props) {
           </button>
         </div>
       </nav>
-      <main className="conteudo" id="conteudo-principal" tabIndex={-1}>
+      <main className="conteudo" id="conteudo-principal" tabIndex={-1} ref={conteudo}>
         <div className="conteudo-interno" key={rota}>
           {children}
         </div>
