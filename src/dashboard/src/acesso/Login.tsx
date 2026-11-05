@@ -2,8 +2,10 @@
  * Tela de entrada no painel (P1 do Figma): e-mail e senha, e os estados de erro de credencial,
  * campos vazios e sessão expirada. O acesso é uma SIMULAÇÃO (ver `autenticacao.ts`).
  */
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { AnimatePresence, motion, useAnimationControls } from "framer-motion";
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { usuarios } from "@solaris/compartilhado";
+import { CURVA, botao } from "../movimento.ts";
 import { SENHA_DE_DEMONSTRACAO, entrar, type MotivoDeFalha, type Sessao } from "./autenticacao.ts";
 import type { MotivoDeEntrada } from "./rotas.ts";
 
@@ -13,6 +15,14 @@ interface Props {
   /** Chamada quando o login dá certo. */
   aoEntrar: (sessao: Sessao) => void;
 }
+
+/** Aviso que desce de leve ao aparecer e sobe ao sair. */
+const aviso = {
+  initial: { opacity: 0, y: -8 },
+  animate: { opacity: 1, y: 0 },
+  exit: { opacity: 0, y: -8 },
+  transition: { duration: 0.4, ease: CURVA },
+};
 
 interface Erro {
   motivo: MotivoDeFalha;
@@ -25,6 +35,7 @@ export function Login({ motivo, aoEntrar }: Props) {
   const [senha, setSenha] = useState("");
   const [erro, setErro] = useState<Erro | null>(null);
   const [mostrarSenha, setMostrarSenha] = useState(false);
+  const tremer = useAnimationControls();
   const campoEmail = useRef<HTMLInputElement>(null);
   const campoSenha = useRef<HTMLInputElement>(null);
 
@@ -38,18 +49,21 @@ export function Login({ motivo, aoEntrar }: Props) {
     evento.preventDefault();
     const resultado = entrar(email, senha, Date.now());
     if (resultado.ok) aoEntrar(resultado.sessao);
-    else setErro(resultado);
+    else {
+      setErro(resultado);
+      void tremer.start({ x: [0, -10, 10, -6, 6, 0], transition: { duration: 0.45 } }); // o cartão "nega" com a cabeça
+    }
   }
 
   const erroDeCredencial = erro?.motivo === "credencial_invalida";
   return (
     <div className="entrada">
       <section className="entrada-lado">
-        <div>
+        <div className="revela">
           <p className="painel-texto-marca entrada-marca">Solaris</p>
           <p className="painel-texto-sobrelinha entrada-sobrelinha">SEMASA · Prefeitura de Santo André</p>
         </div>
-        <div className="entrada-texto">
+        <div className="entrada-texto revela" style={{ "--i": 1 } as CSSProperties}>
           <h1 className="painel-texto-titulo-grande">Painel de acompanhamento dos refúgios climáticos</h1>
           <p className="painel-texto-corpo-grande">
             Veja como estão os refúgios agora, compare a temperatura com a da rua e encontre os sensores que precisam de manutenção.
@@ -60,24 +74,26 @@ export function Login({ motivo, aoEntrar }: Props) {
             <li>Sensores sem comunicação e manutenção</li>
           </ul>
         </div>
-        <p className="painel-texto-tabela">Protótipo com dados simulados. Nenhum dado real ou pessoal é usado.</p>
+        <p className="painel-texto-tabela revela" style={{ "--i": 2 } as CSSProperties}>Protótipo com dados simulados. Nenhum dado real ou pessoal é usado.</p>
       </section>
 
       <main className="entrada-formulario">
-        <form className="cartao-entrada" onSubmit={enviar} noValidate>
+        <motion.form className="cartao-entrada revela" onSubmit={enviar} noValidate animate={tremer}>
           <h2 className="painel-texto-secao">Entrar no painel</h2>
           <p className="painel-texto-tabela apoio">Use o e-mail e a senha fornecidos pela prefeitura.</p>
 
-          {motivo === "sessao-expirada" && !erro ? (
-            <p className="aviso aviso-atencao painel-texto-tabela" role="alert">
-              Sua sessão expirou. Entre novamente para continuar.
-            </p>
-          ) : null}
-          {erroDeCredencial ? (
-            <p className="aviso aviso-grave painel-texto-tabela" role="alert">
-              E-mail ou senha incorretos. Confira e tente de novo.
-            </p>
-          ) : null}
+          <AnimatePresence initial={false}>
+            {motivo === "sessao-expirada" && !erro ? (
+              <motion.p key="expirada" className="aviso aviso-atencao painel-texto-tabela" role="alert" {...aviso}>
+                Sua sessão expirou. Entre novamente para continuar.
+              </motion.p>
+            ) : null}
+            {erroDeCredencial ? (
+              <motion.p key="credencial" className="aviso aviso-grave painel-texto-tabela" role="alert" {...aviso}>
+                E-mail ou senha incorretos. Confira e tente de novo.
+              </motion.p>
+            ) : null}
+          </AnimatePresence>
 
           <label className="painel-texto-tabela-forte" htmlFor="email">E-mail</label>
           <input
@@ -126,14 +142,14 @@ export function Login({ motivo, aoEntrar }: Props) {
             </p>
           ) : null}
 
-          <button className="botao botao-primario painel-texto-corpo-forte" type="submit">Entrar</button>
+          <motion.button className="botao botao-primario painel-texto-corpo-forte" type="submit" {...botao}>Entrar</motion.button>
 
           <p className="painel-texto-tabela apoio">
             Perfis de acesso: Consulta e Administração. Esqueceu a senha? Fale com a equipe de TI da Semasa.
           </p>
-        </form>
+        </motion.form>
 
-        <details className="demonstracao painel-texto-tabela">
+        <details className="demonstracao painel-texto-tabela revela" style={{ "--i": 1 } as CSSProperties}>
           <summary className="painel-texto-tabela-forte">Protótipo: contas de demonstração</summary>
           <p>
             Senha de todas: <code>{SENHA_DE_DEMONSTRACAO}</code> (não é uma senha real; é só para testar).

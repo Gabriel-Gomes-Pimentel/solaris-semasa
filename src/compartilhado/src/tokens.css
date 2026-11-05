@@ -94,7 +94,7 @@
 }
 
 .painel-texto-indicador {
-  font-family: "Source Sans 3", system-ui, sans-serif;
+  font-family: "Manrope", system-ui, sans-serif;
   font-weight: 700;
   font-size: 36px;
   line-height: 40px;
@@ -102,7 +102,7 @@
 }
 
 .painel-texto-titulo {
-  font-family: "Source Serif 4", system-ui, sans-serif;
+  font-family: "Playfair Display", system-ui, sans-serif;
   font-weight: 600;
   font-size: 32px;
   line-height: 38px;
@@ -110,7 +110,7 @@
 }
 
 .painel-texto-titulo-grande {
-  font-family: "Source Serif 4", system-ui, sans-serif;
+  font-family: "Playfair Display", system-ui, sans-serif;
   font-weight: 600;
   font-size: 44px;
   line-height: 50px;
@@ -118,7 +118,7 @@
 }
 
 .painel-texto-secao {
-  font-family: "Source Sans 3", system-ui, sans-serif;
+  font-family: "Manrope", system-ui, sans-serif;
   font-weight: 600;
   font-size: 20px;
   line-height: 28px;
@@ -126,7 +126,7 @@
 }
 
 .painel-texto-corpo-grande {
-  font-family: "Source Sans 3", system-ui, sans-serif;
+  font-family: "Manrope", system-ui, sans-serif;
   font-weight: 400;
   font-size: 18px;
   line-height: 24px;
@@ -134,7 +134,7 @@
 }
 
 .painel-texto-corpo {
-  font-family: "Source Sans 3", system-ui, sans-serif;
+  font-family: "Manrope", system-ui, sans-serif;
   font-weight: 400;
   font-size: 16px;
   line-height: 24px;
@@ -142,7 +142,7 @@
 }
 
 .painel-texto-corpo-forte {
-  font-family: "Source Sans 3", system-ui, sans-serif;
+  font-family: "Manrope", system-ui, sans-serif;
   font-weight: 600;
   font-size: 16px;
   line-height: 24px;
@@ -150,7 +150,7 @@
 }
 
 .painel-texto-tabela {
-  font-family: "Source Sans 3", system-ui, sans-serif;
+  font-family: "Manrope", system-ui, sans-serif;
   font-weight: 400;
   font-size: 14px;
   line-height: 20px;
@@ -158,7 +158,7 @@
 }
 
 .painel-texto-tabela-forte {
-  font-family: "Source Sans 3", system-ui, sans-serif;
+  font-family: "Manrope", system-ui, sans-serif;
   font-weight: 600;
   font-size: 14px;
   line-height: 20px;
@@ -166,7 +166,7 @@
 }
 
 .painel-texto-rotulo-pequeno {
-  font-family: "Source Sans 3", system-ui, sans-serif;
+  font-family: "Manrope", system-ui, sans-serif;
   font-weight: 700;
   font-size: 12px;
   line-height: 20px;
@@ -174,7 +174,7 @@
 }
 
 .painel-texto-rotulo-medio {
-  font-family: "Source Sans 3", system-ui, sans-serif;
+  font-family: "Manrope", system-ui, sans-serif;
   font-weight: 700;
   font-size: 13px;
   line-height: 20px;
@@ -182,7 +182,7 @@
 }
 
 .painel-texto-sobrelinha {
-  font-family: "Source Sans 3", system-ui, sans-serif;
+  font-family: "Manrope", system-ui, sans-serif;
   font-weight: 700;
   font-size: 14px;
   line-height: 20px;
@@ -190,7 +190,7 @@
 }
 
 .painel-texto-marca {
-  font-family: "Source Serif 4", system-ui, sans-serif;
+  font-family: "Playfair Display", system-ui, sans-serif;
   font-weight: 600;
   font-size: 24px;
   line-height: 30px;

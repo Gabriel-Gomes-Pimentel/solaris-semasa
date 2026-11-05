@@ -6,7 +6,7 @@
  * Fonte de referência: `assets/prototipos/especificacoes.md`.
  *
  * ATENÇÃO: as FONTES do código são diferentes das do Figma (decisão para o código, sem mudar o Figma): o Figma usa
- * DM Sans, Fraunces e Bricolage Grotesque; aqui são Source Sans 3, Source Serif 4 e Atkinson Hyperlegible Next.
+ * DM Sans, Fraunces e Bricolage Grotesque; aqui são Manrope, Playfair Display e Atkinson Hyperlegible Next.
  * Cores, medidas, tamanhos e alturas de linha continuam os do Figma.
  *
  * Os dois protótipos têm estilos próprios, por decisão do grupo: o app prioriza a leitura ao sol
@@ -142,19 +142,19 @@ export const estilosTextoApp = {
   rotulo: { familia: "Atkinson Hyperlegible Next", peso: 700, tamanho: 13, linha: 16, espacamento: 8, espacamentoEmPercentual: true },
 } as const satisfies Record<string, EstiloTexto>;
 
-/** Estilos de texto do dashboard (prefixos "Painel/" e "Comum/" no Figma). Fontes: Source Sans 3 e Source Serif 4. */
+/** Estilos de texto do dashboard (prefixos "Painel/" e "Comum/" no Figma). Fontes: Manrope e Playfair Display. */
 export const estilosTextoPainel = {
-  indicador: { familia: "Source Sans 3", peso: 700, tamanho: 36, linha: 40, espacamento: 0 },
-  titulo: { familia: "Source Serif 4", peso: 600, tamanho: 32, linha: 38, espacamento: 0 },
-  "titulo-grande": { familia: "Source Serif 4", peso: 600, tamanho: 44, linha: 50, espacamento: 0 },
-  secao: { familia: "Source Sans 3", peso: 600, tamanho: 20, linha: 28, espacamento: 0 },
-  "corpo-grande": { familia: "Source Sans 3", peso: 400, tamanho: 18, linha: 24, espacamento: 0 },
-  corpo: { familia: "Source Sans 3", peso: 400, tamanho: 16, linha: 24, espacamento: 0 },
-  "corpo-forte": { familia: "Source Sans 3", peso: 600, tamanho: 16, linha: 24, espacamento: 0 },
-  tabela: { familia: "Source Sans 3", peso: 400, tamanho: 14, linha: 20, espacamento: 0 },
-  "tabela-forte": { familia: "Source Sans 3", peso: 600, tamanho: 14, linha: 20, espacamento: 0 },
-  "rotulo-pequeno": { familia: "Source Sans 3", peso: 700, tamanho: 12, linha: 20, espacamento: 6, espacamentoEmPercentual: true },
-  "rotulo-medio": { familia: "Source Sans 3", peso: 700, tamanho: 13, linha: 20, espacamento: 6, espacamentoEmPercentual: true },
-  sobrelinha: { familia: "Source Sans 3", peso: 700, tamanho: 14, linha: 20, espacamento: 1.5 },
-  marca: { familia: "Source Serif 4", peso: 600, tamanho: 24, linha: 30, espacamento: 0 },
+  indicador: { familia: "Manrope", peso: 700, tamanho: 36, linha: 40, espacamento: 0 },
+  titulo: { familia: "Playfair Display", peso: 600, tamanho: 32, linha: 38, espacamento: 0 },
+  "titulo-grande": { familia: "Playfair Display", peso: 600, tamanho: 44, linha: 50, espacamento: 0 },
+  secao: { familia: "Manrope", peso: 600, tamanho: 20, linha: 28, espacamento: 0 },
+  "corpo-grande": { familia: "Manrope", peso: 400, tamanho: 18, linha: 24, espacamento: 0 },
+  corpo: { familia: "Manrope", peso: 400, tamanho: 16, linha: 24, espacamento: 0 },
+  "corpo-forte": { familia: "Manrope", peso: 600, tamanho: 16, linha: 24, espacamento: 0 },
+  tabela: { familia: "Manrope", peso: 400, tamanho: 14, linha: 20, espacamento: 0 },
+  "tabela-forte": { familia: "Manrope", peso: 600, tamanho: 14, linha: 20, espacamento: 0 },
+  "rotulo-pequeno": { familia: "Manrope", peso: 700, tamanho: 12, linha: 20, espacamento: 6, espacamentoEmPercentual: true },
+  "rotulo-medio": { familia: "Manrope", peso: 700, tamanho: 13, linha: 20, espacamento: 6, espacamentoEmPercentual: true },
+  sobrelinha: { familia: "Manrope", peso: 700, tamanho: 14, linha: 20, espacamento: 1.5 },
+  marca: { familia: "Playfair Display", peso: 600, tamanho: 24, linha: 30, espacamento: 0 },
 } as const satisfies Record<string, EstiloTexto>;

@@ -2,7 +2,9 @@
  * Moldura do painel depois do login: menu lateral (com o nome de quem entrou e o botão Sair) e a tela escolhida.
  * O item "Cadastro" só aparece para o perfil de administração; as ações de administração ficam escondidas da consulta (RN12).
  */
-import { useLayoutEffect, useRef, type ReactNode } from "react";
+import { motion } from "framer-motion";
+import { useLayoutEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { MOLA } from "./movimento.ts";
 import { podeAcessar, type Rota, type Sessao } from "./acesso/autenticacao.ts";
 
 const ITENS: { rota: Rota; rotulo: string }[] = [
@@ -39,14 +41,15 @@ export function Painel({ sessao, rota, aoSair, children }: Props) {
           <p className="painel-texto-marca menu-marca">Solaris</p>
           <p className="painel-texto-sobrelinha menu-sobrelinha">Semasa</p>
           <ul className="menu-itens">
-            {ITENS.filter((item) => podeAcessar(sessao.perfil, item.rota)).map((item) => (
-              <li key={item.rota}>
+            {ITENS.filter((entrada) => podeAcessar(sessao.perfil, entrada.rota)).map((entrada) => (
+              <li key={entrada.rota}>
                 <a
-                  className={item.rota === rota ? "menu-item menu-item-ativo painel-texto-corpo-forte" : "menu-item painel-texto-corpo-forte"}
-                  href={`#/${item.rota}`}
-                  aria-current={item.rota === rota ? "page" : undefined}
+                  className={entrada.rota === rota ? "menu-item menu-item-ativo painel-texto-corpo-forte" : "menu-item painel-texto-corpo-forte"}
+                  href={`#/${entrada.rota}`}
+                  aria-current={entrada.rota === rota ? "page" : undefined}
                 >
-                  {item.rotulo}
+                  {entrada.rota === rota ? <motion.span className="menu-indicador" layoutId="menu-ativo" transition={MOLA} /> : null}
+                  <span className="menu-rotulo">{entrada.rotulo}</span>
                 </a>
               </li>
             ))}
@@ -76,8 +79,8 @@ export function Painel({ sessao, rota, aoSair, children }: Props) {
 export function EmBreve({ titulo }: { titulo: string }) {
   return (
     <>
-      <h1 className="painel-texto-titulo">{titulo}</h1>
-      <p className="painel-texto-corpo apoio">Esta tela entra nos próximos cards do dashboard, sobre a mesma base.</p>
+      <h1 className="painel-texto-titulo revela">{titulo}</h1>
+      <p className="painel-texto-corpo apoio revela" style={{ "--i": 1 } as CSSProperties}>Esta tela entra nos próximos cards do dashboard, sobre a mesma base.</p>
     </>
   );
 }

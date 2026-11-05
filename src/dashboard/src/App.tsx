@@ -6,11 +6,12 @@
  * - Sessão que passou de 30 minutos sem uso: a entrada avisa que a sessão expirou.
  * - O perfil de consulta que tenta abrir o cadastro vai para "Você não tem acesso a esta área".
  */
-import { useCallback, useEffect, useState } from "react";
+import { MotionConfig } from "framer-motion";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { AcessoNegado } from "./acesso/AcessoNegado.tsx";
 import { Login } from "./acesso/Login.tsx";
 import { guardarSessao, lerSessao, podeAcessar, renovarSessao, sessaoValida, type Sessao } from "./acesso/autenticacao.ts";
-import { comTransicao, ir, lerRota, telaInterna, type RotaAtual } from "./acesso/rotas.ts";
+import { ir, lerRota, telaInterna, type RotaAtual } from "./acesso/rotas.ts";
 import { EmBreve, Painel } from "./Painel.tsx";
 import { VisaoGeral } from "./VisaoGeral.tsx";
 
@@ -30,7 +31,7 @@ export function App() {
 
   useEffect(() => {
     const aoMudar = () => {
-      comTransicao(() => setRota(lerRota(window.location.hash)));
+      setRota(lerRota(window.location.hash));
       // Navegar conta como uso: renova a sessão ainda válida.
       setSessao((atual) => {
         if (!sessaoValida(atual, Date.now())) return atual;
@@ -65,26 +66,48 @@ export function App() {
     else if (atual.tela === "acesso-negado" && !valida) encerrar(sessao !== null);
   }, [rota, valida, sessao, encerrar]);
 
-  if (rota.tela === "entrar") {
+  return (
+    // "user": quem pede menos movimento no sistema fica só com os fades, sem deslocamentos.
+    <MotionConfig reducedMotion="user">
+      {telaAtual()}
+    </MotionConfig>
+  );
+
+  /** A tela da vez, dentro de um envoltório animado; trocar de tela (entrada, painel, acesso negado) cruza as duas. */
+  function telaAtual(): ReactNode {
+    if (rota.tela === "entrar") {
+      return (
+        <Pagina key="entrar">
+          <Login
+            motivo={rota.motivo}
+            aoEntrar={(nova) => {
+              guardarSessao(nova);
+              setSessao(nova);
+              ir("visao-geral");
+            }}
+          />
+        </Pagina>
+      );
+    }
+    if (!valida) return null; // a guarda acima já está redirecionando para a entrada
+    if (rota.tela === "acesso-negado") return <Pagina key="acesso-negado"><AcessoNegado /></Pagina>;
+    if (!podeAcessar(sessao.perfil, rota.tela)) return null; // a guarda acima redireciona
+
+    // A mesma chave para todas as telas internas: o menu fica parado e só o conteúdo muda (ver `Painel`).
     return (
-      <Login
-        motivo={rota.motivo}
-        aoEntrar={(nova) => {
-          guardarSessao(nova);
-          setSessao(nova);
-          ir("visao-geral");
-        }}
-      />
+      <Pagina key="painel">
+        <Painel sessao={sessao} rota={rota.tela} aoSair={() => encerrar(false)}>
+          {rota.tela === "visao-geral" ? <VisaoGeral /> : <EmBreve titulo={tituloDe(rota.tela)} />}
+        </Painel>
+      </Pagina>
     );
   }
-  if (!valida) return null; // a guarda acima já está redirecionando para a entrada
-  if (rota.tela === "acesso-negado") return <AcessoNegado />;
-  if (!podeAcessar(sessao.perfil, rota.tela)) return null; // a guarda acima redireciona
+}
 
+/** Envoltório de cada tela (a chave faz a tela nova remontar e repetir a entrada). */
+function Pagina({ children }: { children: ReactNode }) {
   return (
-    <Painel sessao={sessao} rota={rota.tela} aoSair={() => encerrar(false)}>
-      {rota.tela === "visao-geral" ? <VisaoGeral /> : <EmBreve titulo={tituloDe(rota.tela)} />}
-    </Painel>
+    <div className="pagina-animada">{children}</div>
   );
 }
 

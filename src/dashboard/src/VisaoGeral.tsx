@@ -16,6 +16,7 @@ import {
   refugios,
   type Refugio,
 } from "@solaris/compartilhado";
+import type { CSSProperties } from "react";
 
 /** Uma linha da tabela, com os valores já calculados. */
 interface LinhaRefugio {
@@ -41,13 +42,13 @@ export function VisaoGeral() {
   const linhas = montarLinhas();
   return (
     <>
-      <header className="cabecalho">
+      <header className="cabecalho revela">
         <p className="painel-texto-sobrelinha sobrelinha">Hoje, 29/10/2026</p>
         <h1 className="painel-texto-titulo">Visão geral dos refúgios</h1>
         <p className="painel-texto-tabela apoio">Base do protótipo · dados simulados · atualizado às {horaDe(AGORA)}</p>
       </header>
 
-      <div className="tabela-rolavel">
+      <div className="tabela-rolavel revela" style={{ "--i": 1 } as CSSProperties}>
         <table className="tabela painel-texto-tabela">
           <thead>
             <tr>
@@ -61,8 +62,8 @@ export function VisaoGeral() {
             </tr>
           </thead>
           <tbody>
-            {linhas.map(({ refugio, codigo, nivel, status, desatualizada }) => (
-              <tr key={refugio.id}>
+            {linhas.map(({ refugio, codigo, nivel, status, desatualizada }, i) => (
+              <tr key={refugio.id} className="revela-linha" style={{ "--i": i } as CSSProperties}>
                 <td className="painel-texto-tabela-forte">{refugio.nome}</td>
                 <td>{codigo}</td>
                 <td>
