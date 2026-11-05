@@ -564,11 +564,13 @@ As mudanças atribuíveis à solução concentram-se na avaliação do refúgio 
 &emsp;Este registro mostra ao SEMASA de onde veio cada decisão da jornada futura e do storyboard e o que recebeu apoio de inteligência artificial (IA). A construção partiu de três bases: a persona da Dona Cida (Seção 3.2.1, Figura 6), as cinco fases definidas no [levantamento das jornadas](outros/levantamento-jornada-usuario.md) e os requisitos das Seções 3.3.1 e 3.3.2. O grupo manteve as fases da jornada atual para que a comparação fase a fase não dependesse de um recorte diferente.
 
 &emsp;A ordem de trabalho seguiu essas bases. Primeiro, o grupo listou os pontos de contato, para que cada interação tivesse um requisito que a sustentasse. Depois, escreveu a tabela da jornada futura, em que a coluna "Pico ou vale" indica onde a solução muda a experiência e onde a frustração continua. O mapa da Figura 10 usa o modelo da Figura 9 e a mesma escala de 1 a 5, para que as duas curvas possam ser comparadas diretamente. Por fim, o roteiro do storyboard separou ambiente, decisão da Dona Cida e reação do sistema, para mostrar o que o dispositivo faz e o que continua sendo escolha dela, e a Figura 11 ilustrou esse roteiro.
+
 &emsp;A IA foi usada em duas etapas. O assistente de IA Claude apoiou a redação dos textos e do roteiro a partir das bases citadas e escreveu os scripts em Python que desenharam a Figura 10 e a Figura 11, sem uso de gerador de imagens. As decisões foram do grupo: a persona principal, as fases, o modelo visual e a separação entre o que pertence ao dispositivo e o que pertence ao aplicativo. Textos e figuras foram revisados por outra integrante do grupo antes de entrarem na documentação.
 
 &emsp;Essa revisão mudou o conteúdo em três pontos. A primeira versão do mapa colocava a fase F04 no nível 5, que representa alívio com confiança, embora a própria fase descrevesse LED vermelho e aviso sonoro; ela também tratava a fase F02 como neutra, enquanto o texto a incluía entre os vales. Com a correção, a curva passou a 2, 2, 4, 4, 3. O botão de silêncio virou um comando local, porque a BOM (Seção 3.1.7) trata os botões do Wokwi como controles de teste. A água deixou de aparecer como garantida e passou a depender de o ponto ter esse recurso (RF020 e RN13). Depois, quando o grupo confirmou que o aplicativo faz parte da solução, o texto e a Figura 11 passaram a atribuir essas interações ao dispositivo, e não ao Solaris como um todo.
 
 &emsp;Como ganho, o SEMASA pode seguir cada fase, quadro e figura até a persona e o requisito de origem e saber quais partes tiveram apoio de IA e o que a revisão do grupo corrigiu.
+
 ## 3.3. Solução Técnica	
 
 ### 3.3.1. Requisitos Funcionais (sprint 1, refinar e atualizar até sprint 5)
