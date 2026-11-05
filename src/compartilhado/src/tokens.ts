@@ -5,6 +5,10 @@
  * (`npm run tokens`) e um teste confere que os dois continuam iguais. Os nomes são os mesmos do Figma.
  * Fonte de referência: `assets/prototipos/especificacoes.md`.
  *
+ * ATENÇÃO: as FONTES do código são diferentes das do Figma (decisão para o código, sem mudar o Figma): o Figma usa
+ * DM Sans, Fraunces e Bricolage Grotesque; aqui são Source Sans 3, Source Serif 4 e Atkinson Hyperlegible Next.
+ * Cores, medidas, tamanhos e alturas de linha continuam os do Figma.
+ *
  * Os dois protótipos têm estilos próprios, por decisão do grupo: o app prioriza a leitura ao sol
  * e o dashboard segue o estilo da prefeitura. Os NOMES dos níveis e dos status são iguais; os valores
  * de cor, não.
@@ -120,13 +124,13 @@ export interface EstiloTexto {
   espacamentoEmPercentual?: boolean;
 }
 
-/** Estilos de texto do app (prefixo "Solaris/" no Figma). Fontes: Bricolage Grotesque e Atkinson Hyperlegible Next. */
+/** Estilos de texto do app (prefixo "Solaris/" no Figma). Fonte: Atkinson Hyperlegible Next (pensada para leitura, também ao sol). */
 export const estilosTextoApp = {
-  numero: { familia: "Bricolage Grotesque", peso: 800, tamanho: 88, linha: 88, espacamento: -2, espacamentoEmPercentual: true },
-  "titulo-grande": { familia: "Bricolage Grotesque", peso: 800, tamanho: 44, linha: 36, espacamento: -1, espacamentoEmPercentual: true },
-  titulo: { familia: "Bricolage Grotesque", peso: 800, tamanho: 32, linha: 36, espacamento: -1, espacamentoEmPercentual: true },
-  subtitulo: { familia: "Bricolage Grotesque", peso: 700, tamanho: 22, linha: 26, espacamento: 0 },
-  marca: { familia: "Bricolage Grotesque", peso: 800, tamanho: 24, linha: 26, espacamento: -1, espacamentoEmPercentual: true },
+  numero: { familia: "Atkinson Hyperlegible Next", peso: 800, tamanho: 88, linha: 88, espacamento: 0 },
+  "titulo-grande": { familia: "Atkinson Hyperlegible Next", peso: 800, tamanho: 44, linha: 36, espacamento: 0 },
+  titulo: { familia: "Atkinson Hyperlegible Next", peso: 800, tamanho: 32, linha: 36, espacamento: 0 },
+  subtitulo: { familia: "Atkinson Hyperlegible Next", peso: 700, tamanho: 22, linha: 26, espacamento: 0 },
+  marca: { familia: "Atkinson Hyperlegible Next", peso: 800, tamanho: 24, linha: 26, espacamento: 0 },
   corpo: { familia: "Atkinson Hyperlegible Next", peso: 400, tamanho: 18, linha: 26, espacamento: 0 },
   "corpo-forte": { familia: "Atkinson Hyperlegible Next", peso: 700, tamanho: 18, linha: 26, espacamento: 0 },
   "corpo-pequeno-forte": { familia: "Atkinson Hyperlegible Next", peso: 700, tamanho: 14, linha: 26, espacamento: 0 },
@@ -138,19 +142,19 @@ export const estilosTextoApp = {
   rotulo: { familia: "Atkinson Hyperlegible Next", peso: 700, tamanho: 13, linha: 16, espacamento: 8, espacamentoEmPercentual: true },
 } as const satisfies Record<string, EstiloTexto>;
 
-/** Estilos de texto do dashboard (prefixos "Painel/" e "Comum/" no Figma). Fontes: DM Sans e Fraunces. */
+/** Estilos de texto do dashboard (prefixos "Painel/" e "Comum/" no Figma). Fontes: Source Sans 3 e Source Serif 4. */
 export const estilosTextoPainel = {
-  indicador: { familia: "DM Sans", peso: 700, tamanho: 36, linha: 40, espacamento: 0 },
-  titulo: { familia: "Fraunces", peso: 600, tamanho: 32, linha: 38, espacamento: 0 },
-  "titulo-grande": { familia: "Fraunces", peso: 600, tamanho: 44, linha: 50, espacamento: 0 },
-  secao: { familia: "DM Sans", peso: 600, tamanho: 20, linha: 28, espacamento: 0 },
-  "corpo-grande": { familia: "DM Sans", peso: 400, tamanho: 18, linha: 24, espacamento: 0 },
-  corpo: { familia: "DM Sans", peso: 400, tamanho: 16, linha: 24, espacamento: 0 },
-  "corpo-forte": { familia: "DM Sans", peso: 600, tamanho: 16, linha: 24, espacamento: 0 },
-  tabela: { familia: "DM Sans", peso: 400, tamanho: 14, linha: 20, espacamento: 0 },
-  "tabela-forte": { familia: "DM Sans", peso: 600, tamanho: 14, linha: 20, espacamento: 0 },
-  "rotulo-pequeno": { familia: "DM Sans", peso: 700, tamanho: 12, linha: 20, espacamento: 6, espacamentoEmPercentual: true },
-  "rotulo-medio": { familia: "DM Sans", peso: 700, tamanho: 13, linha: 20, espacamento: 6, espacamentoEmPercentual: true },
-  sobrelinha: { familia: "DM Sans", peso: 700, tamanho: 14, linha: 20, espacamento: 1.5 },
-  marca: { familia: "Fraunces", peso: 600, tamanho: 24, linha: 30, espacamento: 0 },
+  indicador: { familia: "Source Sans 3", peso: 700, tamanho: 36, linha: 40, espacamento: 0 },
+  titulo: { familia: "Source Serif 4", peso: 600, tamanho: 32, linha: 38, espacamento: 0 },
+  "titulo-grande": { familia: "Source Serif 4", peso: 600, tamanho: 44, linha: 50, espacamento: 0 },
+  secao: { familia: "Source Sans 3", peso: 600, tamanho: 20, linha: 28, espacamento: 0 },
+  "corpo-grande": { familia: "Source Sans 3", peso: 400, tamanho: 18, linha: 24, espacamento: 0 },
+  corpo: { familia: "Source Sans 3", peso: 400, tamanho: 16, linha: 24, espacamento: 0 },
+  "corpo-forte": { familia: "Source Sans 3", peso: 600, tamanho: 16, linha: 24, espacamento: 0 },
+  tabela: { familia: "Source Sans 3", peso: 400, tamanho: 14, linha: 20, espacamento: 0 },
+  "tabela-forte": { familia: "Source Sans 3", peso: 600, tamanho: 14, linha: 20, espacamento: 0 },
+  "rotulo-pequeno": { familia: "Source Sans 3", peso: 700, tamanho: 12, linha: 20, espacamento: 6, espacamentoEmPercentual: true },
+  "rotulo-medio": { familia: "Source Sans 3", peso: 700, tamanho: 13, linha: 20, espacamento: 6, espacamentoEmPercentual: true },
+  sobrelinha: { familia: "Source Sans 3", peso: 700, tamanho: 14, linha: 20, espacamento: 1.5 },
+  marca: { familia: "Source Serif 4", peso: 600, tamanho: 24, linha: 30, espacamento: 0 },
 } as const satisfies Record<string, EstiloTexto>;
