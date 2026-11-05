@@ -8,10 +8,12 @@ Os dois protótipos usam **dados simulados** e não têm backend nem MQTT, que f
 
 | Item | Link |
 |---|---|
-| Arquivo do Figma (páginas **App (Solaris)** e **Dashboard**) | [Abrir no Figma](https://www.figma.com/design/lizQkKEP0O4rI6byw5lk88/) (em construção) |
-| Protótipo navegável do app | [Abrir o protótipo](https://www.figma.com/proto/lizQkKEP0O4rI6byw5lk88/Solaris?page-id=85%3A74&node-id=93-573&starting-point-node-id=93-573) (página App (Solaris)) |
+| Arquivo do Figma (páginas **App (Solaris)** e **Dashboard**) | [Abrir no Figma](https://www.figma.com/design/lizQkKEP0O4rI6byw5lk88/) |
+| Protótipo navegável do app | [Abrir o protótipo](https://www.figma.com/proto/lizQkKEP0O4rI6byw5lk88/Solaris?page-id=85%3A74&node-id=159-1190&starting-point-node-id=159-1190) (página App (Solaris); começa em "Primeiro acesso: pedir localização") |
 | Protótipo navegável do dashboard | [Abrir o protótipo](https://www.figma.com/proto/lizQkKEP0O4rI6byw5lk88/Solaris?page-id=3%3A31776&node-id=74-1666&starting-point-node-id=74-1666) (página Dashboard) |
-| Exportações das telas | `assets/prototipos/` |
+| Exportações das telas | `assets/prototipos/` (PNGs das telas, [`icones/`](../assets/prototipos/icones/) do app e os vídeos dos fluxos) |
+| Checklist de consistência entre app e dashboard | [`assets/prototipos/checklist-consistencia.md`](../assets/prototipos/checklist-consistencia.md) |
+| Especificações para o desenvolvimento (tokens, estilos, componentes e estados) | [`assets/prototipos/especificacoes.md`](../assets/prototipos/especificacoes.md) |
 
 A página **Leia-me** do Figma resume o estado final. As páginas **Arquivo — App (versão azul)**, **Arquivo — App (DS)** e **Arquivo — Dashboard (Solaris 1440)** guardam versões anteriores e não valem como referência.
 
@@ -42,7 +44,7 @@ O vídeo [`assets/prototipos/dashboard-fluxo.mp4`](../assets/prototipos/dashboar
    - **Segurança:** como o .apk vem de fora das lojas, a página de instalação avisa que o arquivo só deve ser baixado do site oficial.
    - **App Store (depois):** a versão iOS exige um Mac com Xcode, e o mesmo código web serve de base. Isso será confirmado quando a publicação nas lojas for decidida.
 4. **Nada do que o TAPI proíbe entra nos protótipos:** sem alerta oficial (os alertas são da Defesa Civil, RN06), sem dado pessoal de quem usa os refúgios, sem monitoramento individual e sem localização em ambientes internos.
-5. **A stack e o comando para rodar** serão definidos no card da base do código e registrados na seção "Como rodar", abaixo.
+5. **A stack e o comando para rodar** estão nas seções "Como rodar" e "Stack", abaixo: aplicativo web (Vite, React e TypeScript) com dados simulados, um comando por protótipo.
 
 ## Telas do app (população)
 
@@ -51,7 +53,7 @@ Persona principal: Dona Cida, aposentada de 68 anos, letramento digital de níve
 | Tela | Objetivo | Origem |
 |---|---|---|
 | A1. Mapa e lista de refúgios próximos | Mostrar os refúgios no mapa e em uma lista por distância, com o nível de conforto e o status de cada um, e filtros de "abertos agora" e de tipo (aberto ou fechado) | Objetivos 1.1; desafio do kickoff sobre localização e conforto dos refúgios; RN02, RN03 e RN18 |
-| A2. Escolha do bairro | Alternativa à localização: a pessoa escolhe o bairro e a lista é ordenada por ele | RN18 |
+| A2. Permissão da localização e escolha do bairro | Pergunta "Usar sua localização?" (Permitir ou Agora não); ao negar, a pessoa escolhe o bairro e a lista é ordenada por ele, sem mostrar distância | RN18 |
 | A3. Detalhe do refúgio | Mostrar nome, tipo, bairro, distância, nível com temperatura e umidade, data e hora da leitura e orientações nos níveis atenção e grave, com o aviso de que não é alerta oficial | RN02, RN03, RN04, RN06 e RN21 |
 | A4. Estados e exceções | Tratar permissão de localização negada, sem conexão (último dado não confirmado), leitura desatualizada, dispositivo sem comunicação ou com falha de sensor, lista vazia e carregamento | RN05, RN11, RN17 e RN20 |
 | A5. Sobre, privacidade e instalação | Dizer em uma frase que a localização fica só no celular e mostrar o aviso de que o app não substitui o alerta oficial. A página de instalação é universal: leva à Google Play, à App Store (ambas "em breve") ou ao download do instalador Android pelo site, com as telas de baixando e de instalado | RN06 e RN18 |
@@ -71,7 +73,7 @@ Personas: Alice Nunes, gestora ambiental, e Willy Moussa, técnico de manutenç�
 | P4. Histórico | Gráficos de temperatura e umidade por refúgio, com filtro de período e ocorrências; leitura inválida aparece como lacuna, com os campos nulos | RF016, RF017, RN08, RN09, RN10 e RN16 |
 | P5. Dispositivos | Lista de dispositivos com status, bateria e sinal, destacando os que têm falha de sensor ou estão sem comunicação; detalhe do dispositivo (também sem comunicação e em manutenção) e a credencial, com rotacionar e revogar a chave, só para a administração | RF012, RF018, RF019, RN11 e RN21 |
 | P6. Cadastro | Cadastrar o refúgio e o dispositivo vinculado a um único refúgio, só para a administração. A localização do refúgio é buscada e confirmada no mapa (buscando, encontrada e não encontrada), e a latitude e a longitude aparecem nos campos, que também podem ser preenchidos à mão. Estados de erro de vínculo e de concluído, e a lista de vínculos com a opção de desvincular | RF011, RF012, RN07 e RN12 |
-| P7. Manutenção | Relatório dos componentes com defeito, com prioridade e exportação, e o chamado de manutenção de cada dispositivo | RF019 e RN17 |
+| P7. Manutenção | Relatório dos componentes com defeito, com prioridade e exportação, e o chamado de manutenção de cada dispositivo com problema, em manutenção ou aberto pela gestão | RF019 e RN17 |
 | P8. Perfil e configurações | Nome, e-mail institucional e senha (alterar senha) de quem usa o painel, só os dados da Tabela 3 da LGPD, sem foto, telefone, cargo, setor ou preferências; o nome aparece no menu lateral, junto do botão de sair | RF014 e RN12 |
 
 ## Fora dos protótipos
@@ -79,6 +81,9 @@ Personas: Alice Nunes, gestora ambiental, e Willy Moussa, técnico de manutenç�
 - Cadastro de usuários do dashboard (RN12): fica para a Sprint 3.
 - Backend, banco de dados, MQTT e autenticação real: Sprint 3.
 - Alertas oficiais, notificações e qualquer dado pessoal de quem usa os refúgios.
+- Foto, telefone, cargo, setor e preferências no perfil do painel: o perfil tem só nome, e-mail institucional e senha, os dados da Tabela 3 da LGPD.
+- Troca de perfil dentro do protótipo: a tela "Você não tem acesso a esta área" (perfil de consulta tentando cadastrar) é um fluxo de exceção com ponto de início próprio.
+- Ícones do dashboard em SVG: não foram exportados em lote; use o Dev Mode do Figma (ver `assets/prototipos/especificacoes.md`).
 - Dados reais de refúgios: os locais ainda serão definidos pelo município, então os protótipos usam locais fictícios.
 
 ## Contrato de dados
@@ -125,6 +130,7 @@ O contrato descreve os dados simulados. Os nomes dos campos são os mesmos nos d
 | `sinal_wifi_dbm` | número ou nulo | Intensidade do sinal Wi-Fi; nulo sem sinal |
 | `firmware` | texto | Versão do firmware instalado |
 | `proxima_manutencao` | data | Próxima manutenção prevista |
+| `chave_final` | texto | Final mascarado da chave, como `•••• 4F2A`; a chave inteira nunca existe nos dados (RF012 e RN21) |
 
 A chave (token) do dispositivo **nunca aparece em claro** (RF012 e RN21). O dashboard mostra só o final mascarado, como `•••• 4F2A`, para o perfil de administração, com as ações de rotacionar e de revogar. O app não mostra nada disso.
 
@@ -137,7 +143,7 @@ A chave (token) do dispositivo **nunca aparece em claro** (RF012 e RN21). O dash
 | `componente` | texto | O que está com defeito, como bateria ou módulo Wi-Fi |
 | `diagnostico` | texto | O que o dispositivo informou |
 | `aberto_em` | data e hora | Quando o chamado foi aberto, manual ou automaticamente |
-| `prazo` | data | Prazo para resolver |
+| `prazo` | data ou nulo | Prazo para resolver; nulo enquanto não for definido |
 | `equipe` | texto ou nulo | Equipe de campo; nulo enquanto não for atribuída |
 
 ### Histórico (só no dashboard)
@@ -208,20 +214,158 @@ Um refúgio com falha de sensor tem a leitura com valores nulos:
 
 ## Como rodar
 
-A ser preenchido no card da base do código, com a stack escolhida e o comando para abrir cada protótipo.
+Os dois protótipos são aplicativos web (Vite + React + TypeScript) que leem **dados simulados**: não precisam de backend, banco nem internet para funcionar (só as fontes vêm da internet).
 
-## Estrutura planejada
+**Requisitos:** [Node.js](https://nodejs.org) 20.19 ou mais novo (testado com o 24) e o npm, que vem com o Node. Para baixar o vídeo do fluxo, o `git-lfs` (já vem no Git for Windows).
+
+A partir da pasta **`src/`** do repositório (todo o código dos protótipos fica nela):
+
+```bash
+cd src
+npm install          # só na primeira vez: baixa as dependências
+npm run dashboard    # abre o dashboard em http://localhost:5173
+npm run app          # abre o app em http://localhost:5174
+```
+
+Os dois podem rodar ao mesmo tempo, cada um em um terminal: as portas são fixas e diferentes. Cada comando abre o navegador sozinho; para parar, `Ctrl + C` no terminal.
+
+| Comando (dentro de `src/`) | O que faz |
+|---|---|
+| `npm run dashboard` | Abre o protótipo do dashboard (porta 5173) |
+| `npm run app` | Abre o protótipo do app (porta 5174) |
+| `npm test` | Roda os testes das regras, dos dados simulados e dos tokens |
+| `npm run tipos` | Confere os tipos do TypeScript nos três pacotes |
+| `npm run build` | Gera a versão de produção dos dois protótipos em `src/dashboard/dist/` e `src/app/dist/` (pastas ignoradas pelo Git, como a `node_modules/`) |
+| `npm run tokens` | Gera `src/compartilhado/src/tokens.css` a partir de `tokens.ts` |
+| `npm run dados` | Gera os dados simulados (`src/compartilhado/src/dados/*.json`) |
+
+**Abrir o app no celular:** com o computador e o celular na mesma rede Wi-Fi, rode `npm run app -- --host` e abra no celular o endereço "Network" que o terminal mostra.
+
+**Problemas comuns**
+
+- *"Port 5173 is already in use"*: já há um dashboard aberto (ou outro programa usa a porta). Feche o outro terminal ou programa; a porta é fixa de propósito, para o endereço ser sempre o mesmo.
+- *Erro de versão do Node* ao instalar ou rodar: atualize o Node para 20.19 ou mais novo (`node -v` mostra a versão).
+- *As fontes parecem diferentes* sem internet: o layout é o mesmo, mas o navegador usa a fonte padrão do sistema no lugar das fontes do Figma (DM Sans, Fraunces, Bricolage Grotesque e Atkinson Hyperlegible Next).
+
+## Stack
+
+| Tecnologia | Para quê | Por que foi escolhida |
+|---|---|---|
+| Node.js e npm workspaces | Um repositório com três pacotes (`compartilhado`, `dashboard` e `app`) instalados com um só `npm install` | O código compartilhado fica em um lugar só, sem copiar arquivos entre os protótipos |
+| Vite | Servidor de desenvolvimento e build | Abre rápido e quase não precisa de configuração |
+| React 18 e TypeScript | Telas e tipos do contrato de dados | O TypeScript acusa na hora um campo errado ou ausente do contrato |
+| CSS puro com variáveis | Estilo das telas | Os tokens do Figma viram variáveis CSS; não há biblioteca de componentes para aprender nem para divergir do Figma |
+| Vitest | Testes | Roda no mesmo ambiente do Vite, sem configuração extra |
+| tsx | Scripts em TypeScript (gerar tokens e dados) | Roda `.ts` direto, sem etapa de compilação |
+
+O app é um **site responsivo pensado primeiro para o celular**. O instalador Android (.apk) será gerado depois com o **Capacitor**, a partir do mesmo código (ver a Decisão 3). Não há backend: os dados vêm de arquivos JSON, e o "agora" é fixo (29/10/2026, 14:35).
+
+## Estrutura
 
 ```text
 src/
   README.md             este arquivo
-  firmware/             já existe na dev, é a parte do dispositivo e não faz parte dos protótipos
-  compartilhado/        tokens do design, dados simulados e funções de nível, status e distância
-  dashboard/            protótipo do dashboard
-  app/                  protótipo do app
-assets/
-  prototipos/           exportações das telas, vídeos e evidências
+  package.json          scripts (um comando por protótipo) e lista dos pacotes (workspaces)
+  package-lock.json     versões exatas das dependências (fica no Git, para todos instalarem o mesmo)
+  tsconfig.base.json    configuração do TypeScript compartilhada
+  .gitignore            ignora node_modules e dist
+  compartilhado/        pacote @solaris/compartilhado: o que os dois protótipos usam
+    src/tipos.ts          tipos do contrato de dados
+    src/regras.ts         nível, status, leitura desatualizada, distância, funcionamento e formatação
+    src/agora.ts          o "agora" simulado e a posição padrão do app
+    src/tokens.ts         design tokens do Figma (fonte única)
+    src/tokens.css        variáveis e classes de texto, GERADO a partir de tokens.ts
+    src/dados/            dados simulados em JSON, GERADOS, e index.ts com os tipos
+    scripts/              gerar-tokens.ts e gerar-dados.ts
+    src/*.test.ts         testes
+  dashboard/            protótipo do dashboard (Vite + React), porta 5173
+  app/                  protótipo do app (Vite + React), porta 5174
+  firmware/             parte do dispositivo; não faz parte dos protótipos
+assets/prototipos/      exportações das telas, checklist, especificações, ícones e vídeos
 ```
+
+Regras de organização:
+
+- As telas **só importam** de `@solaris/compartilhado`. O dashboard não importa do app, nem o contrário.
+- **Nada de cor, espaçamento ou fonte solta** no CSS das telas: use as variáveis dos tokens.
+- Regras de negócio (nível, status, distância) ficam em `regras.ts`, nunca dentro de uma tela.
+
+## Design tokens
+
+Os tokens vêm do Figma (variáveis e estilos de texto) e estão listados em [`assets/prototipos/especificacoes.md`](../assets/prototipos/especificacoes.md). No código:
+
+- **Fonte única:** `src/compartilhado/src/tokens.ts`, com os mesmos nomes do Figma (cores, medidas e estilos de texto do dashboard e do app).
+- **CSS gerado:** `tokens.css` tem uma variável por token e uma classe por estilo de texto. Os dois protótipos o carregam em `main.tsx` (`import "@solaris/compartilhado/tokens.css"`).
+- **Nomes das variáveis:** `--painel-cor-grave`, `--painel-espaco-4`, `--painel-raio-medio` (dashboard) e `--app-cor-conf`, `--app-esp-4`, `--app-alvo-toque` (app). Classes de texto: `.painel-texto-corpo`, `.app-texto-titulo`.
+- **Para mudar um token:** edite `tokens.ts`, rode `npm run tokens` e confira `assets/prototipos/especificacoes.md`. O teste `tokens.test.ts` falha se o `tokens.css` não estiver igual ao gerado, então ninguém esquece de gerar. Não edite o `tokens.css` à mão.
+- O app e o dashboard têm estilos visuais próprios (decisão do grupo): os nomes dos níveis e dos status são iguais, os valores de cor não (ver `assets/prototipos/checklist-consistencia.md`).
+
+## Dados simulados
+
+Ficam em `src/compartilhado/src/dados/` (`refugios.json`, `dispositivos.json`, `historico.json`, `chamados.json` e `usuarios.json`) e seguem o **Contrato de dados** acima. Eles são **gerados** por `npm run dados` (script `scripts/gerar-dados.ts`): a geração é determinística, então rodar de novo produz os mesmos arquivos. Para mudar um caso, edite o script e gere de novo; não edite os JSON à mão.
+
+Nos protótipos, importe de `@solaris/compartilhado`: `refugios`, `dispositivos`, `historico`, `chamados`, `usuarios`, `AGORA` e as regras.
+
+**Cobertura** (conferida pelos testes em `dados.test.ts`): 14 refúgios, com os três níveis, os três status e leituras desatualizadas.
+
+| Refúgio | Dispositivo | Caso que cobre |
+|---|---|---|
+| Praça do Carmo | RC-01 | Nível **grave** (32,4 °C), online; no histórico, uma falha de sensor em 25/10, das 13:20 às 13:40 |
+| Praça IV Centenário, Parque Campestre | RC-12, RC-02 | Nível **atenção** por temperatura; o RC-02 tem bateria baixa (18%) e sinal fraco, com o chamado #12 aberto |
+| Parque Celso Daniel | RC-06 | Nível **atenção** por umidade (37%, abaixo de 40%) |
+| Sala Fresca Centro, Biblioteca Utinga, Paço Municipal, Praça Vila Luzita, Terminal Vila Luzita, Quadra Coberta Vila Nova | RC-03, RC-04, RC-07, RC-13, RC-08, RC-14 | Nível **confortável**; os refúgios fechados (Sala Fresca Centro, Biblioteca Utinga, Paço Municipal e Quadra Coberta Vila Nova) têm horário de funcionamento |
+| Parque Central | RC-10 | **Falha de sensor** atual desde 13:52 (valores nulos, nenhum nível); chamado #14 |
+| Centro Esportivo Jardim, Escola Vila Luzita | RC-05, RC-11 | **Sem comunicação** (última leitura às 13:02 e às 09:47), **leitura desatualizada**; a escola só abre aos sábados e domingos |
+| Praça Quarto Centenário | RC-09 | Dispositivo **em manutenção** (desligado às 11:40), sem bateria e sem sinal; sem comunicação |
+
+O **histórico** tem leituras de hora em hora dos 5 dias anteriores a 29/10/2026 e de hoje até a última leitura (cerca de 130 por refúgio), em ordem cronológica (RN10). Há 5 chamados de manutenção (#11 a #15) e 2 usuários simulados (um de cada perfil).
+
+**Sem dado pessoal e sem segredo:**
+
+- Os usuários só têm id, nome, e-mail fictício (domínio reservado `exemplo.invalid`) e perfil: não há senha, foto, telefone, cargo nem setor. O login será uma simulação (card do login); nenhuma senha real entra no código.
+- O responsável do refúgio é sempre um setor ("Equipe de gestão ambiental"), nunca uma pessoa.
+- A chave do dispositivo **não existe** nos dados: só o final mascarado (`chave_final`, como `•••• 4F2A`), conforme a RF012 e a RN21.
+- Nomes de locais, endereços e coordenadas são fictícios (as coordenadas ficam em volta do centro de Santo André).
+
+## Regras compartilhadas
+
+Em `src/compartilhado/src/regras.ts`. Todas recebem o instante atual como parâmetro (as telas passam `AGORA`), então o resultado não muda com o relógio.
+
+| Função | O que faz | Regra |
+|---|---|---|
+| `calcularNivel(leitura)` | Nível `grave`, `atencao` ou `confortavel`; nulo sem leitura ou com falha de sensor | RN02, RN17 |
+| `leituraDesatualizada(leitura, intervalo, agora)` | Verdadeira quando passou mais de 2× o intervalo de envio sem nova mensagem (exatamente 2× ainda é atual) | RN05 |
+| `calcularStatus(leitura, dispositivo, agora)` | Status `online`, `sem_comunicacao` ou `falha_sensor` | RN11 |
+| `distanciaKm(a, b)` | Distância entre duas posições, em km com uma casa; calculada no aparelho | RN18 |
+| `abertoAgora(funcionamento, agora)` | Se o refúgio está aberto naquele instante (horário de Brasília); base do filtro "abertos agora" | |
+| `textoFuncionamento`, `horaDe`, `formatarNumero` | Textos curtos e números com vírgula | |
+| `ROTULO_NIVEL`, `ROTULO_STATUS` | Os mesmos nomes dos níveis e dos status nas duas interfaces | RN02, RN11 |
+
+"Desatualizada" não é um status (é a marca da leitura), e "em manutenção" também não (é a `situacao` do cadastro do dispositivo).
+
+## Testes
+
+`npm test` roda 44 testes (Vitest) em três arquivos de `src/compartilhado/src/`:
+
+- `regras.test.ts`: os limites de cada nível (incluindo 32 °C, 29 °C, 30% e 40%), o limite exato de 2× o intervalo, os três status, a distância e o filtro de funcionamento.
+- `dados.test.ts`: a cobertura dos casos (níveis, status, desatualizada, manutenção), o contrato (um dispositivo por refúgio, campos válidos, chave só mascarada), o histórico (5 dias, em ordem, com a lacuna de falha) e a ausência de dado pessoal.
+- `tokens.test.ts`: o `tokens.css` em dia com `tokens.ts`, cores válidas e a mesma escala de espaçamento nos dois protótipos.
+
+Para uma regra nova, escreva o teste ao lado em `regras.test.ts`, com um caso feliz e um caso de borda.
+
+## Convenções do código
+
+- **Nomes descritivos em português**, iguais aos do contrato de dados (`temperatura_c`, `coletada_em`, `intervalo_envio_s`).
+- **Comentário em cada função e em cada tipo**: o que faz e, quando existe, a regra (RN02, RN05, RN11…) de onde vem.
+- **Tipos sempre** (TypeScript estrito): os dados entram tipados por `src/dados/index.ts`.
+- **O instante atual é parâmetro**, nunca `new Date()` dentro de uma regra.
+- **Datas em ISO 8601 com fuso** (`2026-10-29T14:34:00-03:00`).
+- Sem valores soltos de cor, espaçamento ou fonte: use os tokens.
+- Nenhuma chave, senha ou dado pessoal real no código, nos dados ou nos testes.
+
+## O que esta base ainda não tem
+
+Esta é a **base** dos dois protótipos: os dois abrem, mostram os dados simulados e usam os tokens e as regras compartilhadas, com uma tela inicial simples. As telas completas do Figma (mapa, detalhe, histórico, cadastro, manutenção e os estados de exceção), o login e o controle de acesso por perfil, a permissão da localização e a escolha do bairro entram nos cards seguintes, sobre esta mesma base.
 
 ## Acessibilidade dos protótipos (card #68)
 

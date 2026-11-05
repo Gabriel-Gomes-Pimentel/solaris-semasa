@@ -1,0 +1,6 @@
+# Protótipos web (Node): dependências e arquivos gerados
+node_modules/
+dist/
+*.tsbuildinfo
+.vite/
+npm-debug.log*

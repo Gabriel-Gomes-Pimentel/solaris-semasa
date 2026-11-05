@@ -1,0 +1,310 @@
+/* GERADO por `npm run tokens` a partir de src/tokens.ts. Não edite à mão. */
+:root {
+  /* Dashboard: cores */
+  --painel-cor-fundo: #F1F6ED;
+  --painel-cor-superficie: #FFFFFF;
+  --painel-cor-superficie-suave: #E4EDE2;
+  --painel-cor-texto: #0E1F2A;
+  --painel-cor-texto-apoio: #3E5247;
+  --painel-cor-borda: #CFDDD2;
+  --painel-cor-borda-controle: #6E8A77;
+  --painel-cor-acao: #2E6B45;
+  --painel-cor-acao-pressionada: #17402B;
+  --painel-cor-sobre-acao: #FFFFFF;
+  --painel-cor-foco: #17402B;
+  --painel-cor-destaque: #F2B540;
+  --painel-cor-painel-menu: #17402B;
+  --painel-cor-texto-sobre-menu: #F1F6ED;
+  --painel-cor-confortavel: #2E6B45;
+  --painel-cor-sobre-confortavel: #FFFFFF;
+  --painel-cor-confortavel-suave: #E3F1E4;
+  --painel-cor-confortavel-texto: #1F5C36;
+  --painel-cor-atencao: #F2B540;
+  --painel-cor-sobre-atencao: #0E1F2A;
+  --painel-cor-atencao-suave: #FDF1D6;
+  --painel-cor-atencao-texto: #7A5200;
+  --painel-cor-grave: #B23A1E;
+  --painel-cor-sobre-grave: #FFFFFF;
+  --painel-cor-grave-suave: #FCE6DF;
+  --painel-cor-grave-texto: #A8361B;
+  --painel-cor-sem-nivel: #4F5B55;
+  --painel-cor-sobre-sem-nivel: #FFFFFF;
+  --painel-cor-sem-nivel-suave: #ECEEEC;
+  --painel-cor-sem-nivel-texto: #4F5B55;
+  --painel-cor-temp-refugio: #2E6B45;
+  --painel-cor-temp-cidade: #3E5247;
+  --painel-cor-grafico-umidade: #8A5A00;
+  --painel-cor-grafico-grade: #E4EDE2;
+
+  /* Dashboard: medidas */
+  --painel-espaco-1: 4px;
+  --painel-espaco-2: 8px;
+  --painel-espaco-3: 12px;
+  --painel-espaco-4: 16px;
+  --painel-espaco-5: 24px;
+  --painel-espaco-6: 32px;
+  --painel-espaco-7: 48px;
+  --painel-alvo-toque-app: 56px;
+  --painel-alvo-toque-painel: 40px;
+  --painel-raio-pequeno: 8px;
+  --painel-raio-medio: 12px;
+  --painel-raio-grande: 16px;
+  --painel-raio-pilula: 999px;
+
+  /* App: cores */
+  --app-cor-papel: #FAF4E6;
+  --app-cor-superficie: #FFFFFF;
+  --app-cor-linha: #DDD5C0;
+  --app-cor-tinta: #14221A;
+  --app-cor-tinta-suave: #435046;
+  --app-cor-floresta: #0B4A2B;
+  --app-cor-folha: #1F7A47;
+  --app-cor-sol: #F5A11D;
+  --app-cor-sol-claro: #FFC857;
+  --app-cor-sobre-floresta: #FFFFFF;
+  --app-cor-floresta-suave: #E3EDDF;
+  --app-cor-conf: #1B7F46;
+  --app-cor-sobre-conf: #FFFFFF;
+  --app-cor-conf-suave: #E1F0E5;
+  --app-cor-atencao: #F7B500;
+  --app-cor-sobre-atencao: #14221A;
+  --app-cor-atencao-suave: #FFF1C7;
+  --app-cor-grave: #C23B1A;
+  --app-cor-sobre-grave: #FFFFFF;
+  --app-cor-grave-suave: #FBE3DB;
+  --app-cor-sem-nivel: #5B6660;
+  --app-cor-sobre-sem-nivel: #FFFFFF;
+  --app-cor-sem-nivel-suave: #E8E4D8;
+  --app-cor-mapa-base: #EFE9D6;
+  --app-cor-mapa-agua: #C9DDE0;
+  --app-cor-mapa-parque: #D5E3C7;
+  --app-cor-mapa-via: #FFFFFF;
+
+  /* App: medidas */
+  --app-esp-1: 4px;
+  --app-esp-2: 8px;
+  --app-esp-3: 12px;
+  --app-esp-4: 16px;
+  --app-esp-5: 24px;
+  --app-esp-6: 32px;
+  --app-esp-7: 48px;
+  --app-alvo-toque: 56px;
+  --app-raio-pequeno: 6px;
+  --app-raio-medio: 12px;
+}
+
+.painel-texto-indicador {
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 40px;
+  letter-spacing: 0px;
+}
+
+.painel-texto-titulo {
+  font-family: "Fraunces", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 38px;
+  letter-spacing: 0px;
+}
+
+.painel-texto-titulo-grande {
+  font-family: "Fraunces", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 44px;
+  line-height: 50px;
+  letter-spacing: 0px;
+}
+
+.painel-texto-secao {
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: 0px;
+}
+
+.painel-texto-corpo-grande {
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: 0px;
+}
+
+.painel-texto-corpo {
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0px;
+}
+
+.painel-texto-corpo-forte {
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0px;
+}
+
+.painel-texto-tabela {
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
+}
+
+.painel-texto-tabela-forte {
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
+}
+
+.painel-texto-rotulo-pequeno {
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 20px;
+  letter-spacing: 0.06em;
+}
+
+.painel-texto-rotulo-medio {
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 20px;
+  letter-spacing: 0.06em;
+}
+
+.painel-texto-sobrelinha {
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 1.5px;
+}
+
+.painel-texto-marca {
+  font-family: "Fraunces", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 30px;
+  letter-spacing: 0px;
+}
+
+.app-texto-numero {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 88px;
+  line-height: 88px;
+  letter-spacing: -0.02em;
+}
+
+.app-texto-titulo-grande {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 44px;
+  line-height: 36px;
+  letter-spacing: -0.01em;
+}
+
+.app-texto-titulo {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 32px;
+  line-height: 36px;
+  letter-spacing: -0.01em;
+}
+
+.app-texto-subtitulo {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 26px;
+  letter-spacing: 0px;
+}
+
+.app-texto-marca {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 24px;
+  line-height: 26px;
+  letter-spacing: -0.01em;
+}
+
+.app-texto-corpo {
+  font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 26px;
+  letter-spacing: 0px;
+}
+
+.app-texto-corpo-forte {
+  font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 26px;
+  letter-spacing: 0px;
+}
+
+.app-texto-corpo-pequeno-forte {
+  font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 26px;
+  letter-spacing: 0px;
+}
+
+.app-texto-apoio {
+  font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: 0px;
+}
+
+.app-texto-apoio-forte {
+  font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: 0px;
+}
+
+.app-texto-apoio-pequeno {
+  font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 22px;
+  letter-spacing: 0px;
+}
+
+.app-texto-apoio-pequeno-forte {
+  font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 22px;
+  letter-spacing: 0px;
+}
+
+.app-texto-apoio-medio-forte {
+  font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 22px;
+  letter-spacing: 0px;
+}
+
+.app-texto-rotulo {
+  font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+}

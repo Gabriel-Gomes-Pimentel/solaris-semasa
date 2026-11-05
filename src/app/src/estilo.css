@@ -1,0 +1,112 @@
+/* Estilo da base do app, pensado primeiro para celular. Só usa os tokens do Figma (variáveis --app-*). */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--app-cor-papel);
+  color: var(--app-cor-tinta);
+  font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+}
+
+/* Coluna única de celular; em telas grandes fica centralizada. */
+.tela {
+  max-width: 480px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 0 var(--app-esp-4) var(--app-esp-6);
+  background: var(--app-cor-papel);
+}
+
+.topo {
+  padding: var(--app-esp-3) 0;
+}
+
+.marca {
+  margin: 0;
+  color: var(--app-cor-floresta);
+}
+
+h1 {
+  margin: var(--app-esp-4) 0 var(--app-esp-1);
+  color: var(--app-cor-floresta);
+}
+
+.apoio {
+  margin: 0;
+  color: var(--app-cor-tinta-suave);
+}
+
+.lista {
+  margin: var(--app-esp-4) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  min-height: var(--app-alvo-toque);
+  margin-bottom: var(--app-esp-3);
+  padding: var(--app-esp-3) var(--app-esp-4);
+  background: var(--app-cor-superficie);
+  border: 1px solid var(--app-cor-linha);
+  border-left-width: 6px;
+  border-radius: var(--app-raio-medio);
+}
+
+.linha-topo {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--app-esp-3);
+}
+
+/* Nível: cor + palavra (nunca só a cor), com contraste para leitura ao sol. */
+.nivel-confortavel {
+  border-left-color: var(--app-cor-conf);
+}
+
+.nivel-atencao {
+  border-left-color: var(--app-cor-atencao);
+}
+
+.nivel-grave {
+  border-left-color: var(--app-cor-grave);
+}
+
+.nivel-sem-nivel {
+  border-left-color: var(--app-cor-sem-nivel);
+}
+
+.selo {
+  display: inline-block;
+  margin-top: var(--app-esp-2);
+  padding: var(--app-esp-1) var(--app-esp-3);
+  border-radius: var(--app-raio-pequeno);
+}
+
+.selo-confortavel {
+  background: var(--app-cor-conf);
+  color: var(--app-cor-sobre-conf);
+}
+
+.selo-atencao {
+  background: var(--app-cor-atencao);
+  color: var(--app-cor-sobre-atencao);
+}
+
+.selo-grave {
+  background: var(--app-cor-grave);
+  color: var(--app-cor-sobre-grave);
+}
+
+.selo-sem-nivel {
+  background: var(--app-cor-sem-nivel);
+  color: var(--app-cor-sobre-sem-nivel);
+}
+
+.aviso {
+  padding: var(--app-esp-3);
+  background: var(--app-cor-sem-nivel-suave);
+  border-radius: var(--app-raio-pequeno);
+  text-align: center;
+}
