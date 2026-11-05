@@ -1,0 +1,51 @@
+import { describe, expect, it } from "vitest";
+import { contar, filtrarDispositivos, sensoresDe, sinalDe, todasAsLinhasDeDispositivos } from "./logica.ts";
+
+const linhas = todasAsLinhasDeDispositivos();
+const codigos = (l: typeof linhas) => l.map((x) => x.dispositivo.id);
+
+describe("lista de dispositivos", () => {
+  it("traz os 14 dispositivos, cada um ligado ao seu refúgio", () => {
+    expect(linhas).toHaveLength(14);
+    linhas.forEach((l) => expect(l.refugio.id).toBe(l.dispositivo.refugio_id));
+  });
+
+  it("CR01: conta por status sem tratar a manutenção como problema de comunicação (RN11)", () => {
+    const c = contar(linhas);
+    expect(c).toMatchObject({ total: 14, online: 10, falhaSensor: 1, semComunicacao: 2, emManutencao: 1, bateriaBaixa: 1, enviando: 11, comProblema: 3 });
+  });
+
+  it("CR01: coloca primeiro os que têm falha ou estão sem comunicação, depois a manutenção e a bateria baixa", () => {
+    expect(linhas.slice(0, 3).every((l) => l.comProblema)).toBe(true);
+    expect(codigos(linhas.slice(0, 3)).sort()).toEqual(["RC-05", "RC-10", "RC-11"]);
+    expect(linhas[3]!.dispositivo.id).toBe("RC-09"); // em manutenção
+    expect(linhas[4]!.dispositivo.id).toBe("RC-02"); // bateria em 18%
+  });
+
+  it("filtra por problema e por manutenção, e busca por refúgio ou código sem depender de acento", () => {
+    expect(filtrarDispositivos(linhas, "problema", "")).toHaveLength(3);
+    expect(codigos(filtrarDispositivos(linhas, "manutencao", ""))).toEqual(["RC-09"]);
+    expect(codigos(filtrarDispositivos(linhas, "todos", "rc-04"))).toEqual(["RC-04"]);
+    expect(filtrarDispositivos(linhas, "todos", "praca").length).toBeGreaterThan(0);
+    expect(filtrarDispositivos(linhas, "problema", "utinga")).toHaveLength(0);
+  });
+});
+
+describe("sinal e sensores", () => {
+  it("classifica o sinal Wi-Fi pelos limites", () => {
+    expect(sinalDe(-67)).toBe("Bom");
+    expect(sinalDe(-68)).toBe("Regular");
+    expect(sinalDe(-75)).toBe("Regular");
+    expect(sinalDe(-76)).toBe("Fraco");
+    expect(sinalDe(null)).toBe("Sem sinal");
+  });
+
+  it("com falha de sensor, os sensores aparecem com defeito e o Wi-Fi continua funcionando", () => {
+    const rc10 = linhas.find((l) => l.dispositivo.id === "RC-10")!;
+    const [temp, umid, wifi] = sensoresDe(rc10);
+    expect(temp!.defeito).toBe(true);
+    expect(umid!.defeito).toBe(true);
+    expect(wifi!.defeito).toBe(false);
+    expect(sensoresDe(linhas.find((l) => l.dispositivo.id === "RC-01")!).some((s) => s.defeito)).toBe(false);
+  });
+});
