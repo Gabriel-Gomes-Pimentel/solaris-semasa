@@ -499,7 +499,7 @@ A Figura 9 reúne as cinco fases da jornada atual no mesmo modelo visual previst
 
 &emsp;Na jornada futura, a Dona Cida encontra o Solaris em seis pontos de contato no próprio dispositivo, sem celular ou cadastro, já que a solução não coleta dados pessoais (RN18). O primeiro é o display, que mostra a temperatura, a umidade e o nível de conforto em linguagem simples (RF005 e RN03). O segundo é o LED, que acende em verde, amarelo ou vermelho conforme o nível (RF005) e permite entender a condição do refúgio sem ler os números. O terceiro são as orientações no display nos níveis de atenção e grave, como procurar sombra e se hidratar (RF006 e RN04). O quarto é o aviso sonoro do nível grave, que pode ser silenciado por um comando local (RF007 e RN15); no protótipo do Wokwi esse comando é um botão de teste, e a forma do comando na configuração física ainda não foi definida (Seção 3.1.7). O quinto é a indicação de falha, em que o display mostra "--" e o LED sinaliza que a leitura não está disponível, para que nenhum dado errado seja apresentado (RF003). O sexto é complementar e vale apenas nos refúgios com ponto de hidratação e medição de água instalada: a indicação de que há água disponível para beber (RF020 e RN13). Esses pontos continuam funcionando sem internet (RN20) e não são apresentados como alerta oficial (RN06).
 
-&emsp;A jornada futura acompanha a Dona Cida no mesmo trajeto a pé pelo Centro de Santo André, no fim da manhã de um dia quente, agora com o Solaris instalado no Ponto de Sombra. O início e o fim são os mesmos da jornada atual: começa quando ela percebe que precisa sair do calor e termina quando deixa o espaço e retoma o trajeto, nas mesmas cinco fases. Como na jornada atual, as situações e os pensamentos são uma representação construída a partir da persona e dos requisitos da solução, e não falas coletadas com munícipes. Na tabela abaixo, a coluna "Pico ou vale" indica o momento de maior satisfação ou a frustração que ainda resta em cada fase.
+&emsp;A jornada futura acompanha a Dona Cida no mesmo trajeto a pé pelo Centro de Santo André, no fim da manhã de um dia quente, agora com o dispositivo do Solaris instalado no Ponto de Sombra. O início e o fim são os mesmos da jornada atual: começa quando ela percebe que precisa sair do calor e termina quando deixa o espaço e retoma o trajeto, nas mesmas cinco fases. Como na jornada atual, as situações e os pensamentos são uma representação construída a partir da persona e dos requisitos da solução, e não falas coletadas com munícipes. Na tabela abaixo, a coluna "Pico ou vale" indica o momento de maior satisfação ou a frustração que ainda resta em cada fase.
 
 | Fase | Ação de Dona Cida | Pensamento ilustrativo | Sentimento | Ponto de contato com o Solaris | Pico ou vale |
 |---|---|---|---|---|---|
@@ -511,7 +511,7 @@ A Figura 9 reúne as cinco fases da jornada atual no mesmo modelo visual previst
 
 <p align="center"><sup>Fonte: Autoria própria, com base na persona da Figura 6 e nos requisitos das Seções 3.3.1 e 3.3.2.</sup></p>
 
-&emsp;Comparada à jornada atual, a mudança se concentra nas fases F03 e F04, em que a Dona Cida passa da dúvida sobre as condições do refúgio para uma decisão apoiada na medição local. As fases F01, F02 e F05 continuam marcadas pelo calor na rua, porque o Solaris atua apenas dentro do refúgio; esses vales indicam onde a experiência ainda depende de ações fora do escopo do dispositivo.
+&emsp;Comparada à jornada atual, a mudança se concentra nas fases F03 e F04, em que a Dona Cida passa da dúvida sobre as condições do refúgio para uma decisão apoiada na medição local. As fases F01, F02 e F05 continuam marcadas pelo calor na rua, porque o dispositivo atua apenas dentro do refúgio; esses vales indicam onde a experiência ainda depende de ações fora do escopo do dispositivo. O Solaris também prevê um aplicativo complementar para ajudar a população a encontrar os refúgios, mas ele não faz parte desta jornada, porque a ficha da Dona Cida registra que ela não instala aplicativos (Figura 6).
 
 &emsp;A Figura 10 apresenta a jornada futura no mesmo modelo visual da jornada atual (Figura 9). A curva emocional fica em 2 nas fases F01 e F02, que continuam sob o calor da rua, sobe para 4 na chegada e na permanência, quando a Dona Cida decide com base na medição local, e volta a 3 na saída. A permanência não chega a 5 porque, nos níveis de atenção e grave, a informação dá segurança para decidir, mas não o alívio completo. Para cada fase, o mapa também registra uma oportunidade de melhoria que permanece mesmo com a solução.
 
@@ -519,9 +519,63 @@ A Figura 9 reúne as cinco fases da jornada atual no mesmo modelo visual previst
 <p align="center"><img src="../assets/jornada-futura-dona-cida.png" alt="Mapa vertical da jornada futura de Dona Cida em cinco fases, com ações, pensamentos, sentimentos, pontos de contato com o Solaris, oportunidades e curva emocional com picos na chegada e na permanência no refúgio" width="90%"></p>
 <p align="center">Fonte: Autoria própria, com base na persona da Figura 6, nos requisitos das Seções 3.3.1 e 3.3.2 e no modelo da Figura 9.</p>
 
+#### Comparação fase a fase das jornadas
+
+A comparação mantém o mesmo início, o mesmo fim e as fases F01 a F05 nas duas jornadas. Em cada fase, a tabela relaciona o que Dona Cida faz e pensa, como se sente, os pontos de contato e a mudança na curva emocional. Os valores expressam uma interpretação do grupo a partir da persona e dos requisitos; não são resultados observados com munícipes. Uma diferença causada apenas pelo cenário narrado não é atribuída ao Solaris.
+
+| Fase | Ações e pensamentos: atual e futura | Sentimentos e curva: atual → futura | Pontos de contato, mudança e limite |
+|---|---|---|---|
+| F01 — Percepção da necessidade de proteção | Hoje, Dona Cida sente o calor na caminhada e pensa que precisa sair do sol para descansar. Na jornada futura, decide ir a um Ponto de Sombra que já conhece e pensa que poderá avaliar o local ao chegar. | A preocupação com o calor continua; 2 → 2. | A calçada permanece como ponto de contato. Não há interação com o Solaris nessa fase. Conhecer previamente o destino é uma premissa da cena futura, não um efeito do dispositivo. |
+| F02 — Busca e deslocamento até um local de proteção | Hoje, ela observa o entorno e se pergunta se encontrará sombra sem caminhar muito mais. Na jornada futura, segue até o ponto conhecido e pensa que logo poderá sentar. | A insegurança durante a busca dá lugar à expectativa de chegada; 1 → 2. | O percurso a pé e os elementos visíveis do espaço continuam sendo os pontos de contato, sem uso do Solaris. A melhora na expectativa decorre do conhecimento prévio do destino e não de uma função de localização da solução. O calor da rua permanece. |
+| F03 — Chegada e avaliação do local | Hoje, ela observa a sombra e os bancos, compara a sensação com a da rua e se pergunta se o lugar está mesmo agradável. Na jornada futura ilustrada, consulta o LED e o display, encontra a indicação de nível confortável e entende que sua impressão foi confirmada pela leitura local. | O alívio acompanhado de dúvida passa a alívio com mais confiança na avaliação; 2 → 4. | A estrutura física continua presente, mas o display e o LED acrescentam uma informação medida no próprio refúgio (RF001, RF002, RF004, RF005 e RN03). A classificação segue os parâmetros demonstrativos da RN02, ainda sujeitos a validação; a informação não significa que a instalação do dispositivo resfriou o espaço. |
+| F04 — Permanência e decisão | Hoje, ela descansa e se pergunta se já pode continuar. Na jornada futura, acompanha o nível no dispositivo e, se ele indicar condição grave, pensa que é melhor esperar antes de voltar ao sol. As orientações e a indicação de água dependem das condições previstas para cada função. | O alívio com incerteza passa a uma decisão mais informada, mas sem alívio completo; 3 → 4. O aviso sonoro pode causar um susto momentâneo. | Sombra e assento continuam importantes. Display, LED e aviso sonoro acrescentam informação local (RF005, RF007 e RN15). As orientações do RF006 e da RN04 estão planejadas; a indicação de água do RF020 e da RN13 só cabe onde houver medição compatível. Se o sensor falhar, o RF003 impede apresentar uma leitura inválida como atual e a dúvida retorna. |
+| F05 — Saída e continuidade do trajeto | Hoje, Dona Cida deixa o espaço com cautela e pensa em buscar outra pausa se o calor voltar a incomodá-la. Na jornada futura, consulta uma última vez a informação local, bebe água se ela estiver disponível no ponto e pensa que pode seguir com cuidado. | A cautela permanece, acompanhada de mais segurança sobre a decisão de sair; 2 → 3. | A saída e a calçada encerram ambas as jornadas. O display e o LED são consultados ainda no refúgio (RF005). A água pode ser consumida quando existir no ponto; sua indicação no dispositivo depende de medição compatível (RF020 e RN13). O dispositivo não informa as condições da rua nem elimina a exposição ao calor após a saída. |
+
+As mudanças atribuíveis à solução concentram-se na avaliação do refúgio e na decisão de permanecer ou sair, quando Dona Cida pode consultar a informação local. O aumento de F02 não deve ser usado como evidência de que o Solaris ajuda a encontrar um ponto, pois as duas jornadas não apresentam essa função. Em F03, F04 e F05, a curva futura descreve uma experiência esperada: depende de leitura válida, da compreensão da interface e, no caso das orientações e da água, de funções ainda planejadas ou condicionais.
+
+#### Oportunidades de melhoria e insights da comparação
+
+As oportunidades abaixo partem das dificuldades representadas em cada fase da jornada atual e consideram o que permanece sem solução na jornada futura. Elas indicam necessidades e direções de melhoria, não novas funções aprovadas para o Solaris. Já os insights são conclusões da comparação entre os dois cenários; os níveis emocionais são ilustrativos e ainda não foram validados com munícipes.
+
+Em F01, Dona Cida sente o calor e o cansaço antes de saber onde poderá fazer uma pausa; o nível emocional permanece em 2 nas duas jornadas. A oportunidade é facilitar o reconhecimento de alternativas de proteção ao longo do trajeto, antes que o desconforto se agrave. Como o dispositivo fica dentro do refúgio, essa necessidade depende de comunicação e de condições do espaço urbano que vão além da leitura local.
+
+Em F02, o vale principal da jornada atual, a busca por sombra prolonga a exposição ao calor e traz a dúvida sobre encontrar um lugar próximo. A oportunidade é tornar os refúgios mais fáceis de identificar e alcançar também para quem ainda não conhece um deles, sem depender de celular. A melhora ilustrada de 1 para 2 na jornada futura decorre do destino já conhecido por Dona Cida; não demonstra que o Solaris localiza refúgios ou reduz o percurso.
+
+Em F03, Dona Cida chega ao ponto e vê a sombra, mas não sabe se as condições do local são mais favoráveis. A oportunidade é tornar a avaliação do ambiente compreensível e confiável logo na chegada, inclusive quando uma leitura não estiver disponível. Na jornada futura, o display e o LED oferecem uma resposta para parte dessa dúvida, representada pela passagem de 2 para 4. Ainda é necessário verificar com pessoas usuárias se elas entendem os níveis, as cores e a indicação de falha sem ajuda; a medição não altera por si só a temperatura do espaço.
+
+Em F04, o descanso traz algum alívio, mas permanece a incerteza sobre continuar ou esperar. A oportunidade é apoiar essa decisão com informação que não gere falsa segurança nem confusão diante de uma condição grave ou de falha do sensor. A passagem ilustrativa de 3 para 4 considera que Dona Cida compreende a sinalização local; o aviso sonoro pode causar susto, as orientações ainda estão planejadas e a indicação de água só cabe nos pontos com medição compatível. O acesso físico a sombra, assento e água, quando houver, continua relevante independentemente do dispositivo.
+
+Em F05, o segundo vale da jornada atual, Dona Cida volta à rua e retoma a exposição ao calor. A oportunidade é ajudá-la a reconhecer que a avaliação feita no refúgio não descreve o trajeto seguinte e que outras pausas de proteção podem ser necessárias. A consulta antes da saída justifica apenas uma expectativa de decisão mais informada, de 2 para 3, não a conclusão de que o caminho esteja seguro ou tenha ficado mais fresco.
+
+A comparação mostra que o maior benefício esperado do Solaris está em reduzir a incerteza *dentro* do refúgio, sobretudo na chegada e durante a permanência. Ela também separa esse benefício da experiência de encontrar o ponto: conhecer previamente o destino melhora a expectativa em F02, mas não é um efeito da solução. Assim, divulgar e tornar acessíveis os refúgios é uma frente complementar de melhoria, não uma capacidade demonstrada pelo dispositivo.
+
+Outro insight é que informação ambiental e proteção física não são equivalentes. Uma leitura válida e compreensível pode apoiar a decisão de Dona Cida, mas não resfria o espaço, garante água nem protege a caminhada após a saída. Por isso, a avaliação futura da experiência precisa considerar tanto a compreensão da sinalização por pessoas usuárias quanto os limites da medição local e da infraestrutura disponível. Esses pontos continuam como necessidades a validar, e não como resultados já observados.
+
 #### Storyboard
 
-&emsp;O storyboard mostra, em quadros sequenciais, como a Dona Cida, persona principal do projeto (Figura 6), usa o Solaris em um dia de onda de calor no Centro de Santo André. Ela foi escolhida porque representa a população que a solução deve proteger e porque é quem lê a interface local do dispositivo no Ponto de Sombra. Para o SEMASA, o storyboard torna concreto como o dispositivo comunica a quem está no refúgio o nível de conforto térmico (confortável, atenção ou grave, conforme o RF004) e indica os momentos em que essa sinalização precisa ser entendida sem ajuda. Cada quadro registra o ambiente e a circunstância, a ação ou decisão da Dona Cida e a reação do sistema.
+&emsp;O storyboard mostra, em quadros sequenciais, como a Dona Cida, persona principal do projeto (Figura 6), usa o Solaris em um dia quente no Centro de Santo André. Ela foi escolhida porque representa a população que a solução deve proteger e porque é quem lê a interface local do dispositivo no Ponto de Sombra. Para o SEMASA, o storyboard torna concreto como o dispositivo comunica a quem está no refúgio o nível de conforto térmico (confortável, atenção ou grave, conforme o RF004) e indica os momentos em que essa sinalização precisa ser entendida sem ajuda. Cada quadro registra o ambiente e a circunstância, a ação ou decisão da Dona Cida e a reação do sistema.
+
+&emsp;O roteiro da tabela abaixo segue a ordem das fases da jornada futura, com um quadro por fase e três na F04, porque é nela que o nível muda e que a Dona Cida decide com base na medição. O quadro 6 é uma variação do quadro 5 e mostra a falha do sensor, para que a sequência cubra todos os estados que a interface local apresenta a ela. As temperaturas e as umidades são exemplos ilustrativos, escolhidos dentro das faixas demonstrativas da RN02, e não medições reais. As reações descrevem o comportamento previsto da solução, inclusive as que ainda estão planejadas, como as orientações (RF006) e a indicação de água (RF020).
+
+| Quadro | Fase | Ambiente e circunstância | Ação ou decisão da Dona Cida | Reação do sistema |
+|---|---|---|---|---|
+| 1 | F01 | Calçada do Centro, no fim da manhã de um dia quente. Dona Cida caminha sob o sol. | Sente o cansaço causado pelo calor e decide ir ao Ponto de Sombra que já conhece. | Nenhuma reação visível: o dispositivo fica no refúgio, onde continua medindo sem identificar quem passa (RF001, RF002 e RN18). |
+| 2 | F02 | Percurso a pé até o Ponto de Sombra próximo à praça da UBS, ainda sob o calor da rua. | Segue pelo caminho até avistar o refúgio. | Nenhuma reação visível: o dispositivo não atua fora do refúgio, e a informação dele só fica disponível no local (RF005). |
+| 3 | F03 | Ponto de Sombra com o dispositivo instalado; o refúgio está a 27 °C, com 45% de umidade. | Entra, olha a luz e o display e decide sentar para descansar. | O display mostra os valores e o nível confortável, e o LED acende em verde (RF004, RF005 e RN03). |
+| 4 | F04 | Pouco depois, o ambiente muda para 30 °C e 38% de umidade. | Percebe a mudança de cor, lê as orientações e decide continuar na sombra; bebe água se o ponto indicar água disponível. | O nível passa a atenção, o LED acende em amarelo e o display orienta a procurar sombra e se hidratar (RF005, RF006 e RN04). Onde houver medição instalada, o dispositivo indica a água disponível (RF020 e RN13). |
+| 5 | F04 | Perto do meio-dia, o refúgio chega a 33 °C, com 36% de umidade. | Leva um susto com o som, usa o comando local para silenciá-lo e decide esperar mais um pouco em vez de voltar ao sol. | O nível passa a grave, o LED acende em vermelho, o aviso sonoro toca e as orientações continuam no display. O comando silencia apenas a ocorrência atual (RF005, RF006, RF007 e RN15). O aviso não se apresenta como alerta oficial (RN06). |
+| 6 | F04 (variação) | No mesmo momento do quadro 5, o sensor deixa de retornar uma leitura válida. | Vê o "--" no display e, sem o nível, decide ficar ou sair pela própria percepção. | O display mostra "--" no lugar dos valores, o LED sinaliza a falha e nenhuma classificação é apresentada (RF003 e RN01). |
+| 7 | F05 | Mais tarde, o refúgio volta a 28 °C, com 42% de umidade; na rua, o calor continua. | Confere o display uma última vez, bebe água se o ponto tiver água disponível e decide retomar o trajeto com mais cuidado. | O display mostra o nível confortável e o LED acende em verde (RF005 e RN03). O aviso sonoro só volta a tocar em uma nova entrada no nível grave (RN15). |
+
+<p align="center"><sup>Fonte: Autoria própria, com base na persona da Figura 6, na jornada futura desta seção e nos requisitos das Seções 3.3.1 e 3.3.2.</sup></p>
+
+&emsp;A Figura 11 ilustra os sete quadros do roteiro na mesma identidade visual dos mapas das jornadas. A Dona Cida mantém os traços da persona da Figura 6, e o dispositivo aparece com o display, os três LEDs, o aviso sonoro e o comando de silêncio previstos nos requisitos. O display usa a organização de linhas do protótipo da Seção 3.4.1, sem acentos, com os níveis e as orientações definidos no RF004 e no RF006. A faixa de cada quadro segue a cor dos mapas: verde nos momentos em que a medição apoia a decisão e laranja naqueles em que a experiência ainda depende da própria percepção ou do calor da rua.
+
+<p align="center">Figura 11 – Storyboard da Dona Cida com o Solaris no Ponto de Sombra</p>
+<p align="center"><img src="../assets/storyboard-dona-cida.png" alt="Storyboard em sete quadros: Dona Cida caminha sob o sol, segue até o Ponto de Sombra, confere o dispositivo em verde, permanece com o aviso em amarelo, silencia o aviso sonoro no nível grave em vermelho, vê a falha do sensor com dois traços no display e retoma o trajeto após conferir o nível" width="90%"></p>
+<p align="center">Fonte: Autoria própria, com base na persona da Figura 6, no roteiro desta seção e nos requisitos das Seções 3.3.1 e 3.3.2.</p>
+
+&emsp;Todas essas reações acontecem no próprio dispositivo e continuam sem internet (RN20). Como ganho, o roteiro define o que cada quadro da ilustração precisa mostrar e aponta ao SEMASA os três momentos a validar com munícipes: a leitura das cores, a reação ao aviso sonoro e o entendimento da falha "--".
 
 ## 3.3. Solução Técnica	
 
@@ -634,17 +688,17 @@ As oito características da ISO/IEC 25010:2011 têm um requisito cada uma, do RN
 
 ### 3.3.4. Matriz de Rastreabilidade (RTM) (sprints 1 a 5)
 
-A matriz relaciona as personas da Seção 3.2.1 aos requisitos funcionais, às regras de negócio e aos casos especificados no [planejamento de testes](outros/planejamento-rn-rtm.md). Os casos CT-RN verificam diretamente cada regra de negócio, enquanto os casos CT-RF complementam os comportamentos funcionais que não são totalmente cobertos por uma RN isolada. No protótipo Wokwi, CT01, CT03, CT07 e CT09 têm capturas nas Figuras 13 a 16; CT02, CT04, CT05, CT06, CT08 e CT10 têm resultados registrados no Monitor Serial na Seção 3.4.1. A matriz identifica as evidências disponíveis para cada requisito e mantém como planejados os testes de integração e de sprints futuras.
+A matriz relaciona as personas da Seção 3.2.1 aos requisitos funcionais, às regras de negócio e aos casos especificados no [planejamento de testes](outros/planejamento-rn-rtm.md). Os casos CT-RN verificam diretamente cada regra de negócio, enquanto os casos CT-RF complementam os comportamentos funcionais que não são totalmente cobertos por uma RN isolada. No protótipo Wokwi, CT01, CT03, CT07 e CT09 têm capturas nas Figuras 14 a 17; CT02, CT04, CT05, CT06, CT08 e CT10 têm resultados registrados no Monitor Serial na Seção 3.4.1. A matriz identifica as evidências disponíveis para cada requisito e mantém como planejados os testes de integração e de sprints futuras.
 
 | Persona | RF | RN aplicável | Caso de Teste | Evidência ou status da evidência |
 |---------|----|-------------|---------------|---------------------------------|
-| Dona Cida | RF001 | RN01 e RN19 | CT-RN01 e CT-RN19; cobertura Wokwi em CT01 e CT09 | CT01: Figura 13; CT09: Figura 16. |
-| Dona Cida | RF002 | RN01 e RN19 | CT-RN01 e CT-RN19; cobertura Wokwi em CT01 e CT09 | CT01: Figura 13; CT09: Figura 16. |
-| Dona Cida e Willy Moussa | RF003 | RN01 e RN09 | CT-RN01 e CT-RN09; cobertura Wokwi em CT09 e CT10 | CT09: Figura 16; CT10: registro do Monitor Serial na Seção 3.4.1. |
-| Dona Cida | RF004 | RN01, RN02, RN06 e RN19 | CT-RN01, CT-RN02, CT-RN06 e CT-RN19; cobertura Wokwi em CT01 a CT06 | CT01: Figura 13; CT03: Figura 14 e log de 32,0 °C; CT02 e CT04–CT06: registros do Monitor Serial na Seção 3.4.1. |
-| Dona Cida | RF005 | RN03, RN06, RN19 e RN21 | CT-RN03, CT-RN06, CT-RN19 e CT-RN21; cobertura Wokwi em CT01 a CT06, CT09 e CT10 | CT01: Figura 13; CT09: Figura 16; CT02–CT06 e CT10: registros do Monitor Serial na Seção 3.4.1. Integrações permanecem planejadas para a Sprint 3. |
+| Dona Cida | RF001 | RN01 e RN19 | CT-RN01 e CT-RN19; cobertura Wokwi em CT01 e CT09 | CT01: Figura 14; CT09: Figura 17. |
+| Dona Cida | RF002 | RN01 e RN19 | CT-RN01 e CT-RN19; cobertura Wokwi em CT01 e CT09 | CT01: Figura 14; CT09: Figura 17. |
+| Dona Cida e Willy Moussa | RF003 | RN01 e RN09 | CT-RN01 e CT-RN09; cobertura Wokwi em CT09 e CT10 | CT09: Figura 17; CT10: registro do Monitor Serial na Seção 3.4.1. |
+| Dona Cida | RF004 | RN01, RN02, RN06 e RN19 | CT-RN01, CT-RN02, CT-RN06 e CT-RN19; cobertura Wokwi em CT01 a CT06 | CT01: Figura 14; CT03: Figura 15 e log de 32,0 °C; CT02 e CT04–CT06: registros do Monitor Serial na Seção 3.4.1. |
+| Dona Cida | RF005 | RN03, RN06, RN19 e RN21 | CT-RN03, CT-RN06, CT-RN19 e CT-RN21; cobertura Wokwi em CT01 a CT06, CT09 e CT10 | CT01: Figura 14; CT09: Figura 17; CT02–CT06 e CT10: registros do Monitor Serial na Seção 3.4.1. Integrações permanecem planejadas para a Sprint 3. |
 | Dona Cida | RF006 | RN04, RN06 e RN21 | CT-RN04, CT-RN06 e CT-RN21 | Orientações planejadas para a Sprint 2 e restrições de integração para a Sprint 3; sem evidência disponível. |
-| Dona Cida | RF007 | RN15 | CT-RN15; cobertura Wokwi em CT07 e CT08 | CT07: Figura 15; CT08: registro de silenciamento, recuperação e rearme do alarme no Monitor Serial na Seção 3.4.1. |
+| Dona Cida | RF007 | RN15 | CT-RN15; cobertura Wokwi em CT07 e CT08 | CT07: Figura 16; CT08: registro de silenciamento, recuperação e rearme do alarme no Monitor Serial na Seção 3.4.1. |
 | Dona Cida e Willy Moussa | RF008 | RN20 | CT-RN20 | Planejada para a Sprint 3; sem evidência disponível. |
 | Willy Moussa e Alice Nunes | RF009 | RN08, RN09, RN16 e RN18 | CT-RN08, CT-RN09, CT-RN16 e CT-RN18 | Planejada para a Sprint 3; sem evidência disponível. |
 | Willy Moussa e Alice Nunes | RF010 | RN20 | CT-RN20 e CT-RF010 | Planejada para a Sprint 3; sem evidência disponível. |
@@ -719,26 +773,26 @@ O protótipo inicial — monitoramento do refúgio climático — está disponí
 
 O DHT22 é o sensor utilizado no protótipo e está disponível no Wokwi, permitindo testar no simulador a leitura de temperatura e umidade relativa prevista para a montagem física. Assim, o comportamento demonstrado no circuito corresponde às funções básicas de monitoramento ambiental do sistema.
 
-A **Figura 11** mostra o circuito. Nele, o DHT22 está no GPIO 13; os botões de silenciar e de falha, nos GPIOs 2 e 4; o buzzer, no GPIO 15; os LEDs verde, amarelo e vermelho, nos GPIOs 14, 26 e 33. O LCD usa I2C nos GPIOs SDA 32 e SCL 25, endereço 0x27. O firmware tem `setup()` e `loop()`, define as classes `Botao` e `MonitorClima` e usa a instância global `monitor`: `setup()` inicia o monitor e `loop()` atualiza botões, leituras e saídas. Métodos auxiliares tratam leitura do sensor, botões, classificação do estado e atualização do LCD/LEDs/buzzer.
+A **Figura 12** mostra o circuito. Nele, o DHT22 está no GPIO 13; os botões de silenciar e de falha, nos GPIOs 2 e 4; o buzzer, no GPIO 15; os LEDs verde, amarelo e vermelho, nos GPIOs 14, 26 e 33. O LCD usa I2C nos GPIOs SDA 32 e SCL 25, endereço 0x27. O firmware tem `setup()` e `loop()`, define as classes `Botao` e `MonitorClima` e usa a instância global `monitor`: `setup()` inicia o monitor e `loop()` atualiza botões, leituras e saídas. Métodos auxiliares tratam leitura do sensor, botões, classificação do estado e atualização do LCD/LEDs/buzzer.
 
 O escopo do projeto também inclui o receptor GPS/GNSS GY-NEO6MV2, previsto para integrar a solução física e fornecer informação de localização. Esse módulo não está representado no circuito do Wokwi, que documenta apenas os componentes disponíveis e utilizados na simulação inicial.
 
 Os limites usados nesta versão demonstrativa são: **confortável** quando a temperatura é inferior a 29 °C e a umidade é de pelo menos 40%; **atenção** quando, sem condição grave, a temperatura é de pelo menos 29 °C ou a umidade fica abaixo de 40%; **grave** quando a temperatura é de pelo menos 32 °C ou a umidade fica abaixo de 30%. Assim, uma temperatura de 30 °C até abaixo de 32 °C corresponde a atenção se a umidade não atingir o critério grave; exatamente 32 °C já corresponde a grave. O estado grave prevalece sobre atenção. No estado grave, o LED vermelho fica aceso e o buzzer soa continuamente até ser silenciado ou o ciclo grave terminar. O silenciamento vale apenas para o ciclo em andamento; após a recuperação e um novo evento grave, o buzzer volta a tocar. Na falha de leitura, o sistema não usa valores inválidos para gerar alarme de calor: mostra a falha, pisca o LED amarelo e mantém o buzzer desligado. Esses limites são parâmetros de demonstração do protótipo, não critérios clínicos ou alertas meteorológicos oficiais.
 
 <div align="center">
-  <sub>Figura 11 – Circuito do protótipo inicial simulado no Wokwi.</sub><br>
+  <sub>Figura 12 – Circuito do protótipo inicial simulado no Wokwi.</sub><br>
   <img src="assets/wokwi/esquema_eletrico_wokwi.png" width="100%" alt="Circuito do protótipo inicial no simulador Wokwi, com ESP32-S3, DHT22, LCD 20x4, LEDs, buzzer e botões"><br>
   <sup>Fonte: Autoria própria.</sup>
 </div>
 
 #### Esquema elétrico completo da solução
 
-Além do circuito funcional demonstrado no Wokwi, o projeto possui um esquema elétrico completo para orientar a montagem física. A **Figura 12** apresenta esse esquema. Ele detalha a alimentação e os componentes da solução. Na alimentação pela rede, a fonte chaveada recebe 220 V~ da tomada e fornece 12 V; um conversor step-down LM2596 reduz essa tensão para 5 V. Como alternativa, uma bateria de 9 V alimenta um segundo step-down, também ajustado para 5 V. Uma chave seleciona entre as duas fontes, e uma chave geral liga ou desliga o circuito após essa seleção.
+Além do circuito funcional demonstrado no Wokwi, o projeto possui um esquema elétrico completo para orientar a montagem física. A **Figura 13** apresenta esse esquema. Ele detalha a alimentação e os componentes da solução. Na alimentação pela rede, a fonte chaveada recebe 220 V~ da tomada e fornece 12 V; um conversor step-down LM2596 reduz essa tensão para 5 V. Como alternativa, uma bateria de 9 V alimenta um segundo step-down, também ajustado para 5 V. Uma chave seleciona entre as duas fontes, e uma chave geral liga ou desliga o circuito após essa seleção.
 
 No circuito completo, a parte de monitoramento inclui a ESP32-S3, o buzzer, três LEDs com resistores, o sensor DHT22 para temperatura e umidade relativa, o receptor GPS/GNSS GY-NEO6MV2 e o sensor de vazão YF-S201, destinado ao monitoramento do fluxo de água. O esquema também representa um display LCD TFT de 2,8 polegadas. Sua implementação deverá ser decidida após avaliar alimentação, interface, disponibilidade de pinos e integração com o firmware. O protótipo Wokwi documentado acima usa um LCD 20×4 por I2C. A etapa de alimentação por rede/bateria e as chaves do esquema completo não são simuladas no Wokwi.
 
 <div align="center">
-  <sub>Figura 12 – Esquema elétrico completo previsto para a solução física.</sub><br>
+  <sub>Figura 13 – Esquema elétrico completo previsto para a solução física.</sub><br>
   <img src="assets/esquema_eletrico_completo.png" width="100%" alt="Esquema elétrico completo da solução, com alimentação selecionável pela rede ou bateria, conversores step-down, chave geral e circuito de monitoramento"><br>
   <sup>Fonte: Autoria própria.</sup>
 </div>
@@ -758,33 +812,33 @@ Os casos abaixo usam os controles de temperatura e umidade do DHT22 no Wokwi. Pa
 | CT09 | Falha simulada do sensor | Botão de falha do sensor | Pressionar uma vez para ativar a simulação de falha | LED amarelo, buzzer, LCD e Serial | Amarelo piscante; buzzer desligado; LCD mostra `--` nas leituras e `FALHA SIMULADA`; Serial registra a falha | Representa uma entrada indisponível e confirma que leituras inválidas não são apresentadas como medições nem acionam alarme de calor. |
 | CT10 | Recuperação após falha simulada | Botão de falha e DHT22 | Pressionar novamente o botão de falha; manter 25 °C/50% | LEDs, buzzer, LCD e Serial | Amarelo deixa de piscar; verde aceso; buzzer desligado; leituras e `CONFORTAVEL` voltam a ser exibidos | Confirma que, ao encerrar a falha simulada, o protótipo retoma a leitura e a sinalização normal. |
 
-As **Figuras 13 a 16** registram quatro situações complementares da tabela. A Figura 13 apresenta a operação confortável, sem alerta indevido; a Figura 14 mostra o estado grave por temperatura; a Figura 15 evidencia o silenciamento do buzzer com a indicação visual vermelha mantida; e a Figura 16 mostra a falha simulada, com valores indisponíveis e aviso no LCD e no Monitor Serial. Foram escolhidos por cobrirem a operação nominal, o alerta prioritário, a interação da pessoa usuária e o tratamento de uma entrada indisponível. Os demais casos da Sprint 1 foram executados no simulador e seus resultados estão registrados na tabela complementar de logs abaixo.
+As **Figuras 14 a 17** registram quatro situações complementares da tabela. A Figura 14 apresenta a operação confortável, sem alerta indevido; a Figura 15 mostra o estado grave por temperatura; a Figura 16 evidencia o silenciamento do buzzer com a indicação visual vermelha mantida; e a Figura 17 mostra a falha simulada, com valores indisponíveis e aviso no LCD e no Monitor Serial. Foram escolhidos por cobrirem a operação nominal, o alerta prioritário, a interação da pessoa usuária e o tratamento de uma entrada indisponível. Os demais casos da Sprint 1 foram executados no simulador e seus resultados estão registrados na tabela complementar de logs abaixo.
 
 <div align="center">
-  <sub>Figura 13 – CT01: condição confortável, com LED verde aceso e leitura de 25,6 °C e 50% de umidade no LCD.</sub><br>
+  <sub>Figura 14 – CT01: condição confortável, com LED verde aceso e leitura de 25,6 °C e 50% de umidade no LCD.</sub><br>
   <img src="assets/wokwi/ct_01.png" width="100%" alt="Captura do Wokwi no CT01: ESP32-S3, DHT22, LCD com temperatura de 25,6 graus Celsius, umidade de 50 por cento e estado confortável; LED verde aceso"><br>
   <sup>Fonte: Autoria própria, captura do simulador Wokwi (2026).</sup>
 </div>
 
 <div align="center">
-  <sub>Figura 14 – CT03: condição grave por temperatura; a captura registra 32,4 °C, acima do limite configurado de 32 °C, com LED vermelho e alarme ativo.</sub><br>
+  <sub>Figura 15 – CT03: condição grave por temperatura; a captura registra 32,4 °C, acima do limite configurado de 32 °C, com LED vermelho e alarme ativo.</sub><br>
   <img src="assets/wokwi/ct_03.png" width="100%" alt="Captura do Wokwi no CT03: temperatura de 32,4 graus Celsius, umidade de 50 por cento, estado grave com alarme ativo no LCD, LED vermelho aceso e buzzer sinalizando"><br>
   <sup>Fonte: Autoria própria, captura do simulador Wokwi (2026).</sup>
 </div>
 
 <div align="center">
-  <sub>Figura 15 – CT07: alarme grave silenciado pelo botão; o LCD informa o silenciamento e o LED vermelho permanece aceso.</sub><br>
+  <sub>Figura 16 – CT07: alarme grave silenciado pelo botão; o LCD informa o silenciamento e o LED vermelho permanece aceso.</sub><br>
   <img src="assets/wokwi/ct_07.png" width="100%" alt="Captura do Wokwi no CT07: temperatura de 43,5 graus Celsius, estado grave silenciado no LCD, LED vermelho permanece aceso e Monitor Serial registra o silenciamento do alarme"><br>
   <sup>Fonte: Autoria própria, captura do simulador Wokwi (2026).</sup>
 </div>
 
 <div align="center">
-  <sub>Figura 16 – CT09: falha simulada do sensor, indicada por leituras indisponíveis no LCD, aviso no Monitor Serial e LED amarelo piscante.</sub><br>
+  <sub>Figura 17 – CT09: falha simulada do sensor, indicada por leituras indisponíveis no LCD, aviso no Monitor Serial e LED amarelo piscante.</sub><br>
   <img src="assets/wokwi/ct_09.png" width="100%" alt="Captura do Wokwi no CT09: LCD mostra temperatura e umidade indisponíveis e falha simulada, Monitor Serial registra a falha e LED amarelo aparece aceso durante a piscada"><br>
   <sup>Fonte: Autoria própria, captura do simulador Wokwi (2026).</sup>
 </div>
 
-Além das quatro capturas, os casos restantes foram executados no mesmo projeto Wokwi. A **Tabela 6** registra as entradas ajustadas e os resultados observados no Monitor Serial; para CT08 e CT10, também registra as mensagens de transição após a ação no botão. O CT03 foi repetido em 32,0 °C para verificar o limite exato, pois a captura da Figura 14 registra 32,4 °C.
+Além das quatro capturas, os casos restantes foram executados no mesmo projeto Wokwi. A **Tabela 6** registra as entradas ajustadas e os resultados observados no Monitor Serial; para CT08 e CT10, também registra as mensagens de transição após a ação no botão. O CT03 foi repetido em 32,0 °C para verificar o limite exato, pois a captura da Figura 15 registra 32,4 °C.
 
 <div align="center"><sub>Tabela 6 – Registros complementares de execução dos casos de teste no Wokwi</sub></div>
 

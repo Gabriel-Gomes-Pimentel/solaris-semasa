@@ -1,0 +1,47 @@
+[
+  {
+    "id": "#11",
+    "dispositivo_id": "RC-09",
+    "componente": "Manutenção programada",
+    "diagnostico": "Desligado às 11:40 para manutenção programada",
+    "aberto_em": "2026-10-29T11:35:00-03:00",
+    "prazo": "2026-10-29",
+    "equipe": "Equipe de campo"
+  },
+  {
+    "id": "#12",
+    "dispositivo_id": "RC-02",
+    "componente": "Bateria",
+    "diagnostico": "Carga em 18%, abaixo do limite de 20%",
+    "aberto_em": "2026-10-26T08:15:00-03:00",
+    "prazo": "2026-10-30",
+    "equipe": null
+  },
+  {
+    "id": "#13",
+    "dispositivo_id": "RC-05",
+    "componente": "Módulo Wi-Fi",
+    "diagnostico": "Sem comunicação desde 13:02",
+    "aberto_em": "2026-10-29T13:03:00-03:00",
+    "prazo": "2026-10-30",
+    "equipe": null
+  },
+  {
+    "id": "#14",
+    "dispositivo_id": "RC-10",
+    "componente": "Sensor de temperatura e umidade",
+    "diagnostico": "Sem resposta (erro E02)",
+    "aberto_em": "2026-10-29T13:53:00-03:00",
+    "prazo": "2026-10-30",
+    "equipe": null
+  },
+  {
+    "id": "#15",
+    "dispositivo_id": "RC-01",
+    "componente": "A definir",
+    "diagnostico": "Aberto pela gestão",
+    "aberto_em": "2026-10-29T14:35:00-03:00",
+    "prazo": null,
+    "equipe": null
+  }
+]

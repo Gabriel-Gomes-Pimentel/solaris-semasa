@@ -1,0 +1,17 @@
+{
+  "name": "@solaris/compartilhado",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Código usado pelo dashboard e pelo app: tokens do Figma, tipos do contrato, regras de nível e status e dados simulados.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./tokens.css": "./src/tokens.css"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "tokens": "tsx scripts/gerar-tokens.ts",
+    "dados": "tsx scripts/gerar-dados.ts",
+    "tipos": "tsc -p tsconfig.json"
+  }
+}
