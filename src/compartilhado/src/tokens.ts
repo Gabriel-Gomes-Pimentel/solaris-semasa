@@ -122,11 +122,11 @@ export interface EstiloTexto {
 
 /** Estilos de texto do app (prefixo "Solaris/" no Figma). Fontes: Bricolage Grotesque e Atkinson Hyperlegible Next. */
 export const estilosTextoApp = {
-  numero: { familia: "Bricolage Grotesque", peso: 800, tamanho: 88, linha: 88, espacamento: -2 },
+  numero: { familia: "Bricolage Grotesque", peso: 800, tamanho: 88, linha: 88, espacamento: -2, espacamentoEmPercentual: true },
   "titulo-grande": { familia: "Bricolage Grotesque", peso: 800, tamanho: 44, linha: 36, espacamento: -1, espacamentoEmPercentual: true },
-  titulo: { familia: "Bricolage Grotesque", peso: 800, tamanho: 32, linha: 36, espacamento: -1 },
+  titulo: { familia: "Bricolage Grotesque", peso: 800, tamanho: 32, linha: 36, espacamento: -1, espacamentoEmPercentual: true },
   subtitulo: { familia: "Bricolage Grotesque", peso: 700, tamanho: 22, linha: 26, espacamento: 0 },
-  marca: { familia: "Bricolage Grotesque", peso: 800, tamanho: 24, linha: 26, espacamento: -1 },
+  marca: { familia: "Bricolage Grotesque", peso: 800, tamanho: 24, linha: 26, espacamento: -1, espacamentoEmPercentual: true },
   corpo: { familia: "Atkinson Hyperlegible Next", peso: 400, tamanho: 18, linha: 26, espacamento: 0 },
   "corpo-forte": { familia: "Atkinson Hyperlegible Next", peso: 700, tamanho: 18, linha: 26, espacamento: 0 },
   "corpo-pequeno-forte": { familia: "Atkinson Hyperlegible Next", peso: 700, tamanho: 14, linha: 26, espacamento: 0 },
@@ -135,7 +135,7 @@ export const estilosTextoApp = {
   "apoio-pequeno": { familia: "Atkinson Hyperlegible Next", peso: 400, tamanho: 14, linha: 22, espacamento: 0 },
   "apoio-pequeno-forte": { familia: "Atkinson Hyperlegible Next", peso: 600, tamanho: 14, linha: 22, espacamento: 0 },
   "apoio-medio-forte": { familia: "Atkinson Hyperlegible Next", peso: 600, tamanho: 15, linha: 22, espacamento: 0 },
-  rotulo: { familia: "Atkinson Hyperlegible Next", peso: 700, tamanho: 13, linha: 16, espacamento: 8 },
+  rotulo: { familia: "Atkinson Hyperlegible Next", peso: 700, tamanho: 13, linha: 16, espacamento: 8, espacamentoEmPercentual: true },
 } as const satisfies Record<string, EstiloTexto>;
 
 /** Estilos de texto do dashboard (prefixos "Painel/" e "Comum/" no Figma). Fontes: DM Sans e Fraunces. */

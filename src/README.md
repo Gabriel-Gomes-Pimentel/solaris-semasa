@@ -8,10 +8,12 @@ Os dois protótipos usam **dados simulados** e não têm backend nem MQTT, que f
 
 | Item | Link |
 |---|---|
-| Arquivo do Figma (páginas **App (Solaris)** e **Dashboard**) | [Abrir no Figma](https://www.figma.com/design/lizQkKEP0O4rI6byw5lk88/) (em construção) |
-| Protótipo navegável do app | [Abrir o protótipo](https://www.figma.com/proto/lizQkKEP0O4rI6byw5lk88/Solaris?page-id=85%3A74&node-id=93-573&starting-point-node-id=93-573) (página App (Solaris)) |
+| Arquivo do Figma (páginas **App (Solaris)** e **Dashboard**) | [Abrir no Figma](https://www.figma.com/design/lizQkKEP0O4rI6byw5lk88/) |
+| Protótipo navegável do app | [Abrir o protótipo](https://www.figma.com/proto/lizQkKEP0O4rI6byw5lk88/Solaris?page-id=85%3A74&node-id=159-1190&starting-point-node-id=159-1190) (página App (Solaris); começa em "Primeiro acesso: pedir localização") |
 | Protótipo navegável do dashboard | [Abrir o protótipo](https://www.figma.com/proto/lizQkKEP0O4rI6byw5lk88/Solaris?page-id=3%3A31776&node-id=74-1666&starting-point-node-id=74-1666) (página Dashboard) |
-| Exportações das telas | `assets/prototipos/` |
+| Exportações das telas | `assets/prototipos/` (PNGs das telas, [`icones/`](../assets/prototipos/icones/) do app e os vídeos dos fluxos) |
+| Checklist de consistência entre app e dashboard | [`assets/prototipos/checklist-consistencia.md`](../assets/prototipos/checklist-consistencia.md) |
+| Especificações para o desenvolvimento (tokens, estilos, componentes e estados) | [`assets/prototipos/especificacoes.md`](../assets/prototipos/especificacoes.md) |
 
 A página **Leia-me** do Figma resume o estado final. As páginas **Arquivo — App (versão azul)**, **Arquivo — App (DS)** e **Arquivo — Dashboard (Solaris 1440)** guardam versões anteriores e não valem como referência.
 
@@ -51,7 +53,7 @@ Persona principal: Dona Cida, aposentada de 68 anos, letramento digital de níve
 | Tela | Objetivo | Origem |
 |---|---|---|
 | A1. Mapa e lista de refúgios próximos | Mostrar os refúgios no mapa e em uma lista por distância, com o nível de conforto e o status de cada um, e filtros de "abertos agora" e de tipo (aberto ou fechado) | Objetivos 1.1; desafio do kickoff sobre localização e conforto dos refúgios; RN02, RN03 e RN18 |
-| A2. Escolha do bairro | Alternativa à localização: a pessoa escolhe o bairro e a lista é ordenada por ele | RN18 |
+| A2. Permissão da localização e escolha do bairro | Pergunta "Usar sua localização?" (Permitir ou Agora não); ao negar, a pessoa escolhe o bairro e a lista é ordenada por ele, sem mostrar distância | RN18 |
 | A3. Detalhe do refúgio | Mostrar nome, tipo, bairro, distância, nível com temperatura e umidade, data e hora da leitura e orientações nos níveis atenção e grave, com o aviso de que não é alerta oficial | RN02, RN03, RN04, RN06 e RN21 |
 | A4. Estados e exceções | Tratar permissão de localização negada, sem conexão (último dado não confirmado), leitura desatualizada, dispositivo sem comunicação ou com falha de sensor, lista vazia e carregamento | RN05, RN11, RN17 e RN20 |
 | A5. Sobre, privacidade e instalação | Dizer em uma frase que a localização fica só no celular e mostrar o aviso de que o app não substitui o alerta oficial. A página de instalação é universal: leva à Google Play, à App Store (ambas "em breve") ou ao download do instalador Android pelo site, com as telas de baixando e de instalado | RN06 e RN18 |
@@ -71,7 +73,7 @@ Personas: Alice Nunes, gestora ambiental, e Willy Moussa, técnico de manutenç�
 | P4. Histórico | Gráficos de temperatura e umidade por refúgio, com filtro de período e ocorrências; leitura inválida aparece como lacuna, com os campos nulos | RF016, RF017, RN08, RN09, RN10 e RN16 |
 | P5. Dispositivos | Lista de dispositivos com status, bateria e sinal, destacando os que têm falha de sensor ou estão sem comunicação; detalhe do dispositivo (também sem comunicação e em manutenção) e a credencial, com rotacionar e revogar a chave, só para a administração | RF012, RF018, RF019, RN11 e RN21 |
 | P6. Cadastro | Cadastrar o refúgio e o dispositivo vinculado a um único refúgio, só para a administração. A localização do refúgio é buscada e confirmada no mapa (buscando, encontrada e não encontrada), e a latitude e a longitude aparecem nos campos, que também podem ser preenchidos à mão. Estados de erro de vínculo e de concluído, e a lista de vínculos com a opção de desvincular | RF011, RF012, RN07 e RN12 |
-| P7. Manutenção | Relatório dos componentes com defeito, com prioridade e exportação, e o chamado de manutenção de cada dispositivo | RF019 e RN17 |
+| P7. Manutenção | Relatório dos componentes com defeito, com prioridade e exportação, e o chamado de manutenção de cada dispositivo com problema, em manutenção ou aberto pela gestão | RF019 e RN17 |
 | P8. Perfil e configurações | Nome, e-mail institucional e senha (alterar senha) de quem usa o painel, só os dados da Tabela 3 da LGPD, sem foto, telefone, cargo, setor ou preferências; o nome aparece no menu lateral, junto do botão de sair | RF014 e RN12 |
 
 ## Fora dos protótipos
@@ -79,6 +81,9 @@ Personas: Alice Nunes, gestora ambiental, e Willy Moussa, técnico de manutenç�
 - Cadastro de usuários do dashboard (RN12): fica para a Sprint 3.
 - Backend, banco de dados, MQTT e autenticação real: Sprint 3.
 - Alertas oficiais, notificações e qualquer dado pessoal de quem usa os refúgios.
+- Foto, telefone, cargo, setor e preferências no perfil do painel: o perfil tem só nome, e-mail institucional e senha, os dados da Tabela 3 da LGPD.
+- Troca de perfil dentro do protótipo: a tela "Você não tem acesso a esta área" (perfil de consulta tentando cadastrar) é um fluxo de exceção com ponto de início próprio.
+- Ícones do dashboard em SVG: não foram exportados em lote; use o Dev Mode do Figma (ver `assets/prototipos/especificacoes.md`).
 - Dados reais de refúgios: os locais ainda serão definidos pelo município, então os protótipos usam locais fictícios.
 
 ## Contrato de dados

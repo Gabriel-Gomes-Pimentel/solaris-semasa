@@ -237,11 +237,11 @@
     "id": "refugio-010",
     "nome": "Parque Central",
     "tipo": "aberto",
-    "bairro": "Centro",
-    "latitude": -23.65156,
-    "longitude": -46.53335,
+    "bairro": "Vila Nova",
+    "latitude": -23.68742,
+    "longitude": -46.52472,
     "funcionamento": "24h",
-    "endereco": "Parque Central, alameda principal, Centro (fictício)",
+    "endereco": "Parque Central, alameda principal, Vila Nova (fictício)",
     "responsavel": "Equipe de gestão ambiental",
     "comodidades": [
       "Sombra",
@@ -334,8 +334,8 @@
     "nome": "Quadra Coberta Vila Nova",
     "tipo": "fechado",
     "bairro": "Vila Nova",
-    "latitude": -23.68742,
-    "longitude": -46.52472,
+    "latitude": -23.68953,
+    "longitude": -46.52718,
     "funcionamento": {
       "dias": [
         "seg",
