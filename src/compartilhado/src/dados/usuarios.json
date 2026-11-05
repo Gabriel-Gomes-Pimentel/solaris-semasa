@@ -1,0 +1,14 @@
+[
+  {
+    "id": "usuario-001",
+    "nome": "Alice Nunes",
+    "email": "alice.nunes@exemplo.invalid",
+    "perfil": "administracao"
+  },
+  {
+    "id": "usuario-002",
+    "nome": "Willy Moussa",
+    "email": "willy.moussa@exemplo.invalid",
+    "perfil": "consulta"
+  }
+]

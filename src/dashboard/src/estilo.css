@@ -1,0 +1,104 @@
+/* Estilo da base do dashboard. Só usa os tokens do Figma (variáveis --painel-*), nunca valores soltos. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--painel-cor-fundo);
+  color: var(--painel-cor-texto);
+  font-family: "DM Sans", system-ui, sans-serif;
+}
+
+.pagina {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--painel-espaco-6) var(--painel-espaco-5);
+}
+
+.cabecalho h1 {
+  margin: var(--painel-espaco-1) 0;
+}
+
+.sobrelinha {
+  margin: 0;
+  color: var(--painel-cor-acao);
+  text-transform: uppercase;
+}
+
+.apoio {
+  margin: 0;
+  color: var(--painel-cor-texto-apoio);
+}
+
+.tabela {
+  width: 100%;
+  margin-top: var(--painel-espaco-5);
+  border-collapse: collapse;
+  background: var(--painel-cor-superficie);
+  border: 1px solid var(--painel-cor-borda);
+  border-radius: var(--painel-raio-medio);
+  overflow: hidden;
+}
+
+.tabela th,
+.tabela td {
+  padding: var(--painel-espaco-3) var(--painel-espaco-4);
+  text-align: left;
+  border-bottom: 1px solid var(--painel-cor-borda);
+}
+
+.tabela th {
+  background: var(--painel-cor-superficie-suave);
+  color: var(--painel-cor-texto-apoio);
+}
+
+.numero {
+  text-align: right !important;
+}
+
+/* Nível: cor + palavra (nunca só a cor). */
+.selo {
+  display: inline-block;
+  padding: var(--painel-espaco-1) var(--painel-espaco-3);
+  border-radius: var(--painel-raio-pilula);
+  font-weight: 600;
+}
+
+.selo-confortavel {
+  background: var(--painel-cor-confortavel-suave);
+  color: var(--painel-cor-confortavel-texto);
+}
+
+.selo-atencao {
+  background: var(--painel-cor-atencao-suave);
+  color: var(--painel-cor-atencao-texto);
+}
+
+.selo-grave {
+  background: var(--painel-cor-grave-suave);
+  color: var(--painel-cor-grave-texto);
+}
+
+.selo-sem-nivel {
+  background: var(--painel-cor-sem-nivel-suave);
+  color: var(--painel-cor-sem-nivel-texto);
+}
+
+/* Status do dispositivo (RN11). */
+.selo-status-online {
+  background: var(--painel-cor-confortavel-suave);
+  color: var(--painel-cor-confortavel-texto);
+}
+
+.selo-status-sem_comunicacao,
+.selo-status-falha_sensor {
+  background: var(--painel-cor-grave-suave);
+  color: var(--painel-cor-grave-texto);
+}
+
+/* Marca de leitura desatualizada: não é um status (RN05). */
+.marca {
+  color: var(--painel-cor-atencao-texto);
+  font-weight: 600;
+}
