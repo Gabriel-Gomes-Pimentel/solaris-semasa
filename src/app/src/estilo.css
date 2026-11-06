@@ -1,4 +1,7 @@
-/* Estilo da base do app, pensado primeiro para celular. Só usa os tokens do Figma (variáveis --app-*). */
+/*
+ * Estilo do app (Figma A1, card #70). Site pensado primeiro para o celular: ocupa a largura toda até 480 px
+ * e, em tela maior, fica numa coluna centralizada com o papel em volta. Só usa os tokens do Figma (--app-*).
+ */
 * {
   box-sizing: border-box;
 }
@@ -26,95 +29,368 @@ p {
   background: color-mix(in srgb, var(--app-cor-folha) 28%, transparent);
 }
 
-/* Coluna única de celular; em telas grandes fica centralizada. */
-.tela {
-  max-width: 480px;
-  min-height: 100vh;
-  margin: 0 auto;
-  padding: 0 max(var(--app-esp-4), env(safe-area-inset-right)) calc(var(--app-esp-6) + env(safe-area-inset-bottom)) max(var(--app-esp-4), env(safe-area-inset-left));
-  background: var(--app-cor-papel);
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-align: inherit;
 }
 
-.topo {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  padding: calc(var(--app-esp-3) + env(safe-area-inset-top)) 0 var(--app-esp-3);
-  background: var(--app-cor-papel);
-}
-
-.marca {
+h1,
+h2,
+p {
   margin: 0;
-  color: var(--app-cor-floresta);
 }
 
-h1 {
-  margin: var(--app-esp-4) 0 var(--app-esp-1);
-  color: var(--app-cor-floresta);
+img {
+  display: block;
+}
+
+/* Foco visível em todos os controles (card #68): anel verde-escuro afastado do elemento. */
+:focus-visible {
+  outline: var(--app-foco-anel) solid var(--app-cor-foco);
+  outline-offset: var(--app-foco-anel);
 }
 
 .apoio {
-  margin: 0;
   color: var(--app-cor-tinta-suave);
 }
 
-.lista {
-  margin: var(--app-esp-4) 0;
-  padding: 0;
-  list-style: none;
+/* Coluna do app: cabeçalho e conteúdo em cima, aviso e barra inferior fixos embaixo. */
+.tela {
+  display: flex;
+  flex-direction: column;
+  max-width: 480px;
+  min-width: 320px;
+  height: 100dvh;
+  margin: 0 auto;
+  background: var(--app-cor-papel);
 }
 
-.item {
-  min-height: var(--app-alvo-toque);
-  margin-bottom: var(--app-esp-3);
-  padding: var(--app-esp-3) var(--app-esp-4);
+.conteudo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* Cabeçalho */
+.cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--app-esp-2) var(--app-margem-tela);
   background: var(--app-cor-superficie);
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: var(--app-esp-faixa);
+}
+
+.marca-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--app-esp-4);
+  background: var(--app-cor-superficie);
+  object-fit: cover;
+}
+
+.marca-nome {
+  color: var(--app-cor-floresta);
+}
+
+.contexto {
+  color: var(--app-cor-tinta-suave);
+  text-transform: uppercase;
+}
+
+/* Faixa de instalação */
+.faixa-instalar {
+  display: flex;
+  align-items: center;
+  gap: var(--app-esp-faixa);
+  width: 100%;
+  min-height: var(--app-alvo-minimo);
+  padding: var(--app-esp-faixa) var(--app-margem-tela);
+  background: var(--app-cor-floresta-suave);
+  color: var(--app-cor-floresta);
+}
+
+.faixa-texto {
+  flex: 1;
+}
+
+.faixa-acao {
+  text-decoration: underline;
+}
+
+/* Título */
+.titulo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--app-esp-1) var(--app-margem-tela) 0;
+}
+
+.titulo h1 {
+  color: var(--app-cor-floresta);
+}
+
+.titulo-linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.link {
+  min-height: var(--app-alvo-minimo);
+  color: var(--app-cor-floresta);
+  text-decoration: underline;
+}
+
+/* Mapa (Leaflet + OpenStreetMap, Mapa.tsx): estica na largura; a altura é a do Figma. O Leaflet posiciona os
+   pinos sozinho, então os ícones não usam transform. "isolation" segura as camadas do Leaflet dentro do mapa. */
+.mapa {
+  position: relative;
+  flex: none;
+  height: var(--app-altura-mapa);
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--app-cor-mapa-base);
+}
+
+.mapa-leaflet {
+  width: 100%;
+  height: 100%;
+  background: var(--app-cor-mapa-base);
+  font: inherit;
+}
+
+/* O anel de foco do mapa fica por dentro, porque a borda do mapa corta o que passa dela. */
+.mapa-leaflet:focus-visible {
+  outline-offset: calc(-2 * var(--app-foco-anel));
+}
+
+/* Botões de zoom com alvo de 48 px (card #68) e cores do app. */
+.mapa .leaflet-bar {
   border: 1px solid var(--app-cor-linha);
-  border-left-width: 6px;
-  border-radius: var(--app-raio-medio);
-  box-shadow: 0 1px 2px rgb(20 34 26 / 6%);
+  border-radius: var(--app-raio-pequeno);
+}
+
+.mapa .leaflet-bar a,
+.mapa.mapa .leaflet-touch .leaflet-bar a {
+  width: var(--app-alvo-minimo);
+  height: var(--app-alvo-minimo);
+  line-height: var(--app-alvo-minimo);
+  background: var(--app-cor-superficie);
+  color: var(--app-cor-tinta);
+}
+
+.mapa .leaflet-bar a.leaflet-disabled {
+  background: var(--app-cor-sem-nivel-suave);
+  color: var(--app-cor-tinta-suave);
+}
+
+.mapa .leaflet-control-zoom {
+  margin: var(--app-esp-2);
+}
+
+/* Atribuição exigida pelo OpenStreetMap, sempre visível. */
+.mapa .leaflet-control-attribution {
+  padding: 0 var(--app-esp-1);
+  background: color-mix(in srgb, var(--app-cor-superficie) 85%, transparent);
+  color: var(--app-cor-tinta);
+}
+
+.mapa .leaflet-control-attribution a {
+  color: var(--app-cor-floresta);
+}
+
+.pino {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: var(--app-foco-anel) solid var(--app-cor-superficie);
+  border-radius: 50%;
+  color: var(--app-cor-superficie);
+}
+
+.pino-grave {
+  background: var(--app-cor-grave);
+}
+
+.pino-confortavel {
+  background: var(--app-cor-conf);
+}
+
+.pino-atencao {
+  background: var(--app-cor-atencao);
+  color: var(--app-cor-tinta);
+}
+
+.pino-sem-nivel {
+  background: var(--app-cor-sem-nivel);
+}
+
+/* Pino do refúgio selecionado: anel verde-escuro em volta do branco. */
+.pino-selecionado {
+  box-shadow: 0 0 0 var(--app-foco-anel) var(--app-cor-floresta);
+}
+
+.mapa-voce {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--app-cor-sol) 30%, transparent);
+}
+
+.mapa-voce-ponto {
+  width: 16px;
+  height: 16px;
+  border: var(--app-foco-anel) solid var(--app-cor-superficie);
+  border-radius: 50%;
+  background: var(--app-cor-sol);
+}
+
+/* Rótulo "Você" à direita do ponto. */
+.mapa-voce-rotulo {
+  position: absolute;
+  left: calc(100% - var(--app-esp-1));
+  padding: 0 var(--app-esp-2);
+  border-radius: var(--app-raio-pequeno);
+  background: var(--app-cor-superficie);
+  color: var(--app-cor-tinta);
+  white-space: nowrap;
+}
+
+/* Filtros */
+/* Como no Figma, os filtros quebram linha: "Funcionando agora" e "Ao ar livre" na primeira e "Local fechado"
+   na segunda, com 8 px entre as linhas e entre os filtros. */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--app-esp-2);
+  padding: var(--app-esp-2) var(--app-margem-tela);
+}
+
+.filtro {
+  min-height: var(--app-alvo-minimo);
+  padding: 0 var(--app-esp-4);
+  border: 1.5px solid var(--app-cor-floresta);
+  border-radius: var(--app-raio-pequeno);
+  background: var(--app-cor-superficie);
+  color: var(--app-cor-tinta);
+  white-space: nowrap;
+}
+
+.filtro[aria-pressed="true"] {
+  background: var(--app-cor-floresta);
+  color: var(--app-cor-sobre-floresta);
+}
+
+/* Lista */
+.lista-titulo {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--app-esp-3);
+  white-space: nowrap;
+  padding: var(--app-esp-2) var(--app-margem-tela);
+  border-top: 1px solid var(--app-cor-linha);
+  border-bottom: 1px solid var(--app-cor-linha);
+  background: var(--app-cor-superficie);
+  color: var(--app-cor-tinta-suave);
+  text-transform: uppercase;
+}
+
+.lista {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  background: var(--app-cor-superficie);
+}
+
+.linha {
+  display: flex;
+  gap: var(--app-esp-linha);
+  width: 100%;
+  padding: var(--app-esp-linha) var(--app-margem-tela);
+  border-bottom: 1px solid var(--app-cor-linha);
+}
+
+/* Linha do refúgio selecionado no mapa ou na lista. */
+.linha-selecionada {
+  background: var(--app-cor-floresta-suave);
+}
+
+.barra-nivel {
+  flex: none;
+  width: var(--app-barra-nivel);
+  border-radius: 3px;
+}
+
+.barra-confortavel {
+  background: var(--app-cor-conf);
+}
+
+.barra-atencao {
+  background: var(--app-cor-atencao);
+}
+
+.barra-grave {
+  background: var(--app-cor-grave);
+}
+
+.barra-sem-nivel {
+  background: var(--app-cor-sem-nivel);
+}
+
+.linha-conteudo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
 }
 
 .linha-topo {
   display: flex;
+  align-items: baseline;
   justify-content: space-between;
   gap: var(--app-esp-3);
 }
 
-/* Nível: cor + palavra (nunca só a cor), com contraste para leitura ao sol. */
-.nivel-confortavel {
-  border-left-color: var(--app-cor-conf);
+.distancia {
+  color: var(--app-cor-floresta);
+  white-space: nowrap;
 }
 
-.nivel-atencao {
-  border-left-color: var(--app-cor-atencao);
+.linha-selo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--app-esp-faixa);
 }
 
-.nivel-grave {
-  border-left-color: var(--app-cor-grave);
-}
-
-.nivel-sem-nivel {
-  border-left-color: var(--app-cor-sem-nivel);
-}
-
+/* Selo do nível: cor, palavra e ícone, nunca só a cor (CR02, card #68). */
 .selo {
   display: inline-flex;
   align-items: center;
   gap: var(--app-esp-2);
-  margin-top: var(--app-esp-2);
-  padding: var(--app-esp-1) var(--app-esp-3);
+  padding: 6px var(--app-esp-3);
   border-radius: var(--app-raio-pequeno);
-}
-
-/* O ponto repete a cor do nível; a palavra continua sendo o que vale (nunca só a cor). */
-.selo::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: currentcolor;
-  opacity: 0.85;
 }
 
 .selo-confortavel {
@@ -137,67 +413,309 @@ h1 {
   color: var(--app-cor-sobre-sem-nivel);
 }
 
+/* Aviso e barra inferior */
 .aviso {
-  padding: var(--app-esp-3);
-  background: var(--app-cor-sem-nivel-suave);
-  border-radius: var(--app-raio-pequeno);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--app-esp-2);
+  padding: var(--app-esp-faixa) var(--app-margem-tela);
+  background: var(--app-cor-papel);
+  color: var(--app-cor-tinta-suave);
   text-align: center;
 }
 
-/* Movimento curto e suave; some para quem prefere menos movimento. */
-main {
-  animation: aparecer 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+.navegacao-inferior {
+  display: flex;
+  flex: none;
+  height: var(--app-altura-barra-inferior);
+  border-top: 1px solid var(--app-cor-linha);
+  background: var(--app-cor-superficie);
 }
 
-/* Os cartões entram um depois do outro. */
-.item {
-  animation: aparecer 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+.aba {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--app-esp-1);
+  padding: var(--app-esp-faixa) var(--app-esp-2);
+  border-top: var(--app-esp-1) solid transparent;
+  color: var(--app-cor-tinta-suave);
 }
 
-.item:nth-child(2) { animation-delay: 60ms; }
-.item:nth-child(3) { animation-delay: 120ms; }
-.item:nth-child(4) { animation-delay: 180ms; }
-.item:nth-child(5) { animation-delay: 240ms; }
-.item:nth-child(n + 6) { animation-delay: 300ms; }
-
-.item {
-  transition: border-color 500ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 500ms cubic-bezier(0.16, 1, 0.3, 1), transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+.aba-ativa {
+  border-top-color: var(--app-cor-sol);
+  color: var(--app-cor-floresta);
 }
 
-.item:active {
-  transform: scale(0.992);
+/* Escolha do bairro (EscolherBairro.tsx): <dialog> nativo sobre a tela. */
+.janela-bairro {
+  width: min(100% - 2 * var(--app-margem-tela), var(--app-largura-coluna-lista));
+  max-height: 80dvh;
+  padding: 0;
+  border: 0;
+  border-radius: var(--app-raio-medio);
+  background: var(--app-cor-superficie);
+  color: var(--app-cor-tinta);
 }
 
-/* Distâncias alinhadas em coluna. */
-.linha-topo span:last-child {
-  font-variant-numeric: tabular-nums;
+.janela-bairro::backdrop {
+  background: color-mix(in srgb, var(--app-cor-tinta) 55%, transparent);
 }
 
-@keyframes aparecer {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
+.janela-bairro-conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-esp-2);
+  padding: var(--app-esp-4) var(--app-margem-tela) var(--app-esp-5);
+}
+
+.janela-bairro-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--app-esp-3);
+}
+
+.janela-bairro-topo h2 {
+  color: var(--app-cor-floresta);
+}
+
+.bairros {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bairro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--app-esp-3);
+  width: 100%;
+  min-height: var(--app-alvo-minimo);
+  padding: var(--app-esp-2) var(--app-esp-3);
+  border-bottom: 1px solid var(--app-cor-linha);
+}
+
+.bairro[aria-current="true"] {
+  background: var(--app-cor-floresta-suave);
+  color: var(--app-cor-floresta);
+}
+
+.bairro-marca {
+  color: var(--app-cor-floresta);
+}
+
+/* Texto só para leitor de tela (anúncio do carregamento). */
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Carregando (Figma 93:573): esqueleto da lista. */
+.carregando {
+  flex: 1;
+  min-height: 0;
+  margin-top: var(--app-esp-4);
+  background: var(--app-cor-superficie);
+}
+
+.esqueleto {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.esqueleto-linha {
+  display: flex;
+  gap: var(--app-esp-linha);
+  padding: var(--app-esp-4) var(--app-margem-tela);
+  border-bottom: 1px solid var(--app-cor-linha);
+}
+
+.esqueleto-barra {
+  flex: none;
+  width: var(--app-barra-nivel);
+  height: 70px;
+  border-radius: 3px;
+  background: var(--app-cor-linha);
+}
+
+.esqueleto-blocos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-esp-faixa);
+}
+
+.esqueleto-bloco {
+  border-radius: var(--app-raio-pequeno);
+  background: var(--app-cor-sem-nivel-suave);
+}
+
+.esqueleto-nome {
+  width: 200px;
+  height: 16px;
+}
+
+.esqueleto-bairro {
+  width: 150px;
+  height: 16px;
+}
+
+.esqueleto-selo {
+  width: 96px;
+  height: 26px;
+}
+
+/* Lista vazia (Figma 93:524): os filtros zeraram a lista. */
+.vazio {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--app-esp-4);
+  padding: var(--app-esp-7) var(--app-margem-tela);
+  text-align: center;
+}
+
+.vazio-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: var(--app-cor-floresta-suave);
+}
+
+.vazio-titulo {
+  margin: 0;
+  color: var(--app-cor-floresta);
+}
+
+.botao-principal {
+  width: 100%;
+  min-height: var(--app-alvo-toque);
+  border-radius: var(--app-raio-medio);
+  background: var(--app-cor-floresta);
+  color: var(--app-cor-sobre-floresta);
+  text-align: center;
+}
+
+
+/* Navegação no cabeçalho: só no computador. Sem refúgios, o mapa só aparece no computador. */
+.navegacao-cabecalho,
+.mapa-sem-pinos {
+  display: none;
+}
+
+/* Tablet (768 a 1023 px): uma coluna de até 720 px, com o mapa mais alto. */
+@media (min-width: 768px) {
+  .tela {
+    max-width: var(--app-largura-tablet);
   }
 
-  to {
-    opacity: 1;
-    transform: none;
+  .mapa {
+    height: var(--app-altura-mapa-tablet);
   }
 }
 
-/* Quem prefere menos movimento recebe só o fade, sem deslocamento. */
-@media (prefers-reduced-motion: reduce) {
-  @keyframes aparecer {
-    from {
-      opacity: 0;
-    }
-
-    to {
-      opacity: 1;
-    }
+/*
+ * Computador (a partir de 1024 px): a tela inteira, até 1440 px. A navegação vai para o cabeçalho e a área
+ * abaixo da faixa vira duas colunas: a lista (com título, filtros e aviso) à esquerda e o mapa à direita,
+ * na altura toda. Não há tela de computador no Figma; os componentes e os tokens são os mesmos do celular.
+ */
+@media (min-width: 1024px) {
+  .tela {
+    display: grid;
+    grid-template-areas:
+      "cabecalho cabecalho"
+      "faixa faixa"
+      "titulo mapa"
+      "filtros mapa"
+      "lista-titulo mapa"
+      "lista mapa"
+      "aviso mapa";
+    grid-template-rows: auto auto auto auto auto 1fr auto;
+    grid-template-columns: var(--app-largura-coluna-lista) 1fr;
+    max-width: var(--app-largura-computador);
   }
 
-  .item {
-    transition: none;
+  /* Os filhos de <main> entram direto na grade da tela. */
+  .conteudo {
+    display: contents;
+  }
+
+  .cabecalho {
+    grid-area: cabecalho;
+    border-bottom: 1px solid var(--app-cor-linha);
+  }
+
+  .navegacao-inferior {
+    display: none;
+  }
+
+  .navegacao-cabecalho {
+    display: flex;
+    gap: var(--app-esp-2);
+  }
+
+  .navegacao-cabecalho .aba {
+    flex: none;
+    flex-direction: row;
+    gap: var(--app-esp-2);
+    min-height: var(--app-alvo-minimo);
+    padding: var(--app-esp-2) var(--app-esp-4);
+    border-top: 0;
+    border-bottom: var(--app-esp-1) solid transparent;
+  }
+
+  .navegacao-cabecalho .aba-ativa {
+    border-bottom-color: var(--app-cor-sol);
+  }
+
+  .faixa-instalar {
+    grid-area: faixa;
+  }
+
+  .titulo {
+    grid-area: titulo;
+  }
+
+  .filtros {
+    grid-area: filtros;
+  }
+
+  .lista-titulo {
+    grid-area: lista-titulo;
+  }
+
+  .lista,
+  .vazio,
+  .carregando {
+    grid-area: lista;
+  }
+
+  .carregando {
+    margin-top: var(--app-esp-4);
+  }
+
+  .aviso {
+    grid-area: aviso;
+    border-top: 1px solid var(--app-cor-linha);
+  }
+
+  .mapa,
+  .mapa-sem-pinos {
+    display: block;
+    grid-area: mapa;
+    height: auto;
+    border-left: 1px solid var(--app-cor-linha);
   }
 }

@@ -3,6 +3,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { AGORA, POSICAO_PADRAO } from "./agora.ts";
+import { BAIRROS } from "./bairros.ts";
 import { chamados, dispositivoDoRefugio, dispositivos, historico, refugios, usuarios } from "./dados/index.ts";
 import { calcularNivel, calcularStatus, distanciaKm, leituraDesatualizada } from "./regras.ts";
 
@@ -50,6 +51,16 @@ describe("dados simulados: cobertura", () => {
 });
 
 describe("dados simulados: contrato", () => {
+  it("todo bairro dos refúgios está na lista de bairros escolhíveis, sem nome repetido (RN18)", () => {
+    const nomes = BAIRROS.map((b) => b.nome);
+    expect(new Set(nomes).size).toBe(nomes.length);
+    for (const r of refugios) expect(nomes).toContain(r.bairro);
+  });
+  it("os bairros ficam em volta de Santo André", () => {
+    for (const b of BAIRROS) {
+      expect(distanciaKm(POSICAO_PADRAO, b)).toBeLessThan(8);
+    }
+  });
   it("cada refúgio tem um único dispositivo e cada dispositivo um único refúgio (RN07)", () => {
     const ids = dispositivos.map((d) => d.id);
     expect(new Set(ids).size).toBe(ids.length);

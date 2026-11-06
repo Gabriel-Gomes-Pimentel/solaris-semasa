@@ -81,6 +81,8 @@ export const coresApp = {
   "mapa-agua": "#C9DDE0",
   "mapa-parque": "#D5E3C7",
   "mapa-via": "#FFFFFF",
+  /** Anel de foco visível (card #68): o mesmo verde-escuro do dashboard, 11,6:1 sobre fundo claro. */
+  foco: "#17402B",
 } as const;
 
 /** Medidas do dashboard (coleção "Solaris — medidas"), em pixels. */
@@ -110,6 +112,25 @@ export const medidasApp = {
   "esp-6": 32,
   "esp-7": 48,
   "alvo-toque": 56,
+  /** Altura mínima de controles secundários (filtros, links, faixa), card #68. */
+  "alvo-minimo": 48,
+  /** Margem lateral das telas do app no Figma. */
+  "margem-tela": 20,
+  /** Espaços intermediários usados nas telas do Figma (faixa, linhas da lista e selo). */
+  "esp-faixa": 10,
+  "esp-linha": 14,
+  /** Largura da barra de cor do nível nas linhas da lista. */
+  "barra-nivel": 6,
+  /** Anel de foco: espessura e afastamento (card #68). */
+  "foco-anel": 3,
+  /** Alturas da tela de refúgios: mapa no celular (Figma A1) e no tablet, e barra inferior. */
+  "altura-mapa": 140,
+  "altura-mapa-tablet": 240,
+  "altura-barra-inferior": 76,
+  /** Larguras do layout responsivo do app (site): coluna no tablet, coluna da lista e tela no computador. */
+  "largura-tablet": 720,
+  "largura-coluna-lista": 440,
+  "largura-computador": 1440,
   "raio-pequeno": 6,
   "raio-medio": 12,
 } as const;
@@ -139,7 +160,7 @@ export const estilosTextoApp = {
   "apoio-pequeno": { familia: "Atkinson Hyperlegible Next", peso: 400, tamanho: 14, linha: 22, espacamento: 0 },
   "apoio-pequeno-forte": { familia: "Atkinson Hyperlegible Next", peso: 600, tamanho: 14, linha: 22, espacamento: 0 },
   "apoio-medio-forte": { familia: "Atkinson Hyperlegible Next", peso: 600, tamanho: 15, linha: 22, espacamento: 0 },
-  rotulo: { familia: "Atkinson Hyperlegible Next", peso: 700, tamanho: 13, linha: 16, espacamento: 8, espacamentoEmPercentual: true },
+  rotulo: { familia: "Atkinson Hyperlegible Next", peso: 700, tamanho: 14, linha: 16, espacamento: 8, espacamentoEmPercentual: true },
 } as const satisfies Record<string, EstiloTexto>;
 
 /** Estilos de texto do dashboard (prefixos "Painel/" e "Comum/" no Figma). Fontes: Manrope e Playfair Display. */

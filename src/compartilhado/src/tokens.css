@@ -79,6 +79,7 @@
   --app-cor-mapa-agua: #C9DDE0;
   --app-cor-mapa-parque: #D5E3C7;
   --app-cor-mapa-via: #FFFFFF;
+  --app-cor-foco: #17402B;
 
   /* App: medidas */
   --app-esp-1: 4px;
@@ -89,6 +90,18 @@
   --app-esp-6: 32px;
   --app-esp-7: 48px;
   --app-alvo-toque: 56px;
+  --app-alvo-minimo: 48px;
+  --app-margem-tela: 20px;
+  --app-esp-faixa: 10px;
+  --app-esp-linha: 14px;
+  --app-barra-nivel: 6px;
+  --app-foco-anel: 3px;
+  --app-altura-mapa: 140px;
+  --app-altura-mapa-tablet: 240px;
+  --app-altura-barra-inferior: 76px;
+  --app-largura-tablet: 720px;
+  --app-largura-coluna-lista: 440px;
+  --app-largura-computador: 1440px;
   --app-raio-pequeno: 6px;
   --app-raio-medio: 12px;
 }
@@ -304,7 +317,7 @@
 .app-texto-rotulo {
   font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif;
   font-weight: 700;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 16px;
   letter-spacing: 0.08em;
 }

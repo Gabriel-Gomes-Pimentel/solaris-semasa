@@ -9,12 +9,16 @@ import {
   calcularNivel,
   calcularStatus,
   distanciaKm,
+  filtrarRefugios,
   formatarNumero,
   horaDe,
   leituraDesatualizada,
+  ordenarPorDistancia,
+  posicaoDoBairro,
   textoFuncionamento,
 } from "./regras.ts";
-import type { Dispositivo, Leitura } from "./tipos.ts";
+import { BAIRROS } from "./bairros.ts";
+import type { Dispositivo, Leitura, Refugio } from "./tipos.ts";
 
 /** Monta uma leitura válida para os testes. */
 function leitura(t: number | null, u: number | null, coletada = "2026-10-29T14:34:00-03:00", estado: Leitura["estado_operacional"] = "em_operacao"): Leitura {
@@ -122,5 +126,56 @@ describe("abertoAgora e textos", () => {
     expect(horaDe("2026-10-29T14:34:00-03:00")).toBe("14:34");
     expect(textoFuncionamento("24h")).toBe("24h");
     expect(textoFuncionamento({ dias: ["seg", "ter", "qua"], abre: "09:00", fecha: "17:00" })).toBe("seg–qua, 09:00–17:00");
+  });
+});
+
+/** Monta um refúgio mínimo para os testes de ordenação e filtro. */
+function refugio(id: string, latitude: number, tipo: Refugio["tipo"] = "aberto", funcionamento: Refugio["funcionamento"] = "24h"): Refugio {
+  return { id, nome: id, tipo, bairro: "Centro", latitude, longitude: -46.53, funcionamento, leitura: null };
+}
+
+describe("ordenarPorDistancia (US-10, CR01 do #70)", () => {
+  const posicao = { latitude: -23.66, longitude: -46.53 };
+  it("ordena do mais perto para o mais longe sem alterar a lista recebida", () => {
+    const lista = [refugio("longe", -23.69), refugio("perto", -23.661), refugio("meio", -23.67)];
+    expect(ordenarPorDistancia(lista, posicao).map((r) => r.id)).toEqual(["perto", "meio", "longe"]);
+    expect(lista.map((r) => r.id)).toEqual(["longe", "perto", "meio"]);
+  });
+  it("mantém a ordem original entre refúgios à mesma distância", () => {
+    const lista = [refugio("b", -23.67), refugio("a", -23.67), refugio("c", -23.65)];
+    expect(ordenarPorDistancia(lista, posicao).map((r) => r.id)).toEqual(["b", "a", "c"]);
+  });
+});
+
+describe("filtrarRefugios (US-10, CR03 do #70)", () => {
+  // 29/10/2026 é quinta-feira, 14:35 em Brasília.
+  const lista = [
+    refugio("praca", -23.66, "aberto"),
+    refugio("biblioteca", -23.66, "fechado", { dias: ["seg", "ter", "qua", "qui", "sex"], abre: "08:00", fecha: "18:00" }),
+    refugio("escola", -23.66, "fechado", { dias: ["sab", "dom"], abre: "08:00", fecha: "17:00" }),
+  ];
+  it("sem filtros devolve todos, na mesma ordem", () => {
+    expect(filtrarRefugios(lista, { abertos: false, tipo: null }, AGORA).map((r) => r.id)).toEqual(["praca", "biblioteca", "escola"]);
+  });
+  it("filtra os abertos agora e o tipo, combinados", () => {
+    expect(filtrarRefugios(lista, { abertos: true, tipo: null }, AGORA).map((r) => r.id)).toEqual(["praca", "biblioteca"]);
+    expect(filtrarRefugios(lista, { abertos: false, tipo: "fechado" }, AGORA).map((r) => r.id)).toEqual(["biblioteca", "escola"]);
+    expect(filtrarRefugios(lista, { abertos: true, tipo: "fechado" }, AGORA).map((r) => r.id)).toEqual(["biblioteca"]);
+  });
+  it("devolve lista vazia quando nenhum refúgio atende aos filtros", () => {
+    expect(filtrarRefugios([lista[2]], { abertos: true, tipo: null }, AGORA)).toEqual([]);
+  });
+});
+
+describe("posicaoDoBairro (RN18, escolha do bairro do #70)", () => {
+  it("acha o bairro pelo nome, sem ligar para acento, maiúscula ou espaço", () => {
+    expect(posicaoDoBairro("  vila   assuncao ")).toEqual(BAIRROS.find((b) => b.nome === "Vila Assunção"));
+    expect(posicaoDoBairro("CAMILÓPOLIS")?.nome).toBe("Camilópolis");
+  });
+  it("devolve null para nome vazio ou fora da lista", () => {
+    expect(posicaoDoBairro("")).toBeNull();
+    expect(posicaoDoBairro("   ")).toBeNull();
+    expect(posicaoDoBairro("Copacabana")).toBeNull();
+    expect(posicaoDoBairro("Centro", [])).toBeNull();
   });
 });
