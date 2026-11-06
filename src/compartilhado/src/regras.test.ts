@@ -12,10 +12,13 @@ import {
   filtrarRefugios,
   formatarNumero,
   horaDe,
+  LIMITE_DADO_RECENTE_S,
+  ORIENTACAO_NIVEL,
   leituraDesatualizada,
   ordenarPorDistancia,
   posicaoDoBairro,
   textoFuncionamento,
+  ultimoSinalRecente,
 } from "./regras.ts";
 import { BAIRROS } from "./bairros.ts";
 import type { Dispositivo, Leitura, Refugio } from "./tipos.ts";
@@ -177,5 +180,25 @@ describe("posicaoDoBairro (RN18, escolha do bairro do #70)", () => {
     expect(posicaoDoBairro("   ")).toBeNull();
     expect(posicaoDoBairro("Copacabana")).toBeNull();
     expect(posicaoDoBairro("Centro", [])).toBeNull();
+  });
+});
+
+describe("orientações e último sinal (RN04, RN05 e RN17, detalhe do #74)", () => {
+  it("RN04: atenção e grave orientam sombra, água ou local fresco; o confortável só diz que pode ficar", () => {
+    expect(ORIENTACAO_NIVEL.atencao).toMatch(/água/);
+    expect(ORIENTACAO_NIVEL.atencao).toMatch(/sombra/);
+    expect(ORIENTACAO_NIVEL.grave).toMatch(/fresco/);
+    expect(ORIENTACAO_NIVEL.confortavel).toBe("Pode ficar aqui.");
+  });
+
+  it("a leitura de 93 min atrás ainda é último sinal; a de 3 h exatas também; a de 3 h e 1 min é sem dado recente", () => {
+    expect(ultimoSinalRecente(leitura(29.4, 41, "2026-10-29T13:02:00-03:00"), AGORA)).toBe(true);
+    expect(ultimoSinalRecente(leitura(29.4, 41, "2026-10-29T11:35:00-03:00"), AGORA)).toBe(true);
+    expect(ultimoSinalRecente(leitura(29.4, 41, "2026-10-29T11:34:00-03:00"), AGORA)).toBe(false);
+    expect(LIMITE_DADO_RECENTE_S).toBe(10800);
+  });
+
+  it("sem leitura nunca é recente", () => {
+    expect(ultimoSinalRecente(null, AGORA)).toBe(false);
   });
 });
