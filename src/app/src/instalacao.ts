@@ -14,8 +14,11 @@ export const VERSAO_DO_APP = "1.0";
 
 /**
  * Endereço do site oficial do app, usado no link, na mensagem e no QR code do "Compartilhar".
- * Troque pelo endereço real na hora de publicar (variável `VITE_URL_DO_SITE` no build). O padrão usa o domínio
- * reservado `.invalid`, que nunca abre, para o protótipo não apontar para um site que não é nosso.
+ * AINDA NÃO HÁ SITE PUBLICADO: o endereço real só deve existir na Sprint 5. Até lá, o padrão é o domínio
+ * reservado `.invalid`, que nunca abre, para o protótipo não apontar para um site que não é nosso. Enquanto isso,
+ * o link, o QR code e a mensagem do "Compartilhar" são só um exemplo (não levam a lugar nenhum) e o download pela
+ * página "Instalar" só funciona se o `solaris.apk` estiver no mesmo site; o instalador de teste está no Drive
+ * (seção 2.1 do `src/README.md`). Quando o site existir, defina `VITE_URL_DO_SITE` no build.
  */
 export const URL_DO_SITE: string = import.meta.env.VITE_URL_DO_SITE ?? "https://solaris.exemplo.invalid/";
 
