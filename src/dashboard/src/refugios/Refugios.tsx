@@ -140,8 +140,7 @@ export function Refugios({ vista, aoMudarVista, filtros, aoMudarFiltros }: Props
                     <td>
                       <SeloStatus status={x.status} />
                       <span className="sublinha">
-                        Última leitura {l ? horaDe(l.coletada_em) : "—"}
-                        {x.desatualizada ? " · desatualizada" : ""}
+                        {l ? `Última leitura ${horaDe(l.coletada_em)}${x.desatualizada ? " · desatualizada" : ""}` : "Aguardando a primeira leitura"}
                       </span>
                     </td>
                   </tr>

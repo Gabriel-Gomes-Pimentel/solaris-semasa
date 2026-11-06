@@ -283,6 +283,11 @@ src/
     src/acesso/           login simulado, sessão, perfis e rotas (ver "Login e perfis do dashboard")
     src/refugios/         lista, mapa e detalhe dos refúgios (ver "Refúgios no dashboard")
     src/historico/        histórico em gráficos com filtro de período (ver "Histórico no dashboard")
+    src/dispositivos/     lista e detalhe dos dispositivos (ver "Dispositivos, manutenção, cadastro e perfil")
+    src/manutencao/       relatório dos chamados de manutenção
+    src/cadastro/         cadastro de refúgio e dispositivo
+    src/perfil/           configurações do perfil
+    src/dados/            dados da sessão (o que o cadastro grava)
   app/                  protótipo do app (Vite + React), porta 5174
   firmware/             parte do dispositivo; não faz parte dos protótipos
 assets/prototipos/      exportações das telas, checklist, especificações, ícones e vídeos
@@ -350,7 +355,7 @@ Em `src/compartilhado/src/regras.ts`. Todas recebem o instante atual como parâm
 
 ## Testes
 
-`npm test` roda os testes do pacote compartilhado (44, em três arquivos de `src/compartilhado/src/`) e os do dashboard (33): 10 do acesso (`acesso/autenticacao.test.ts`: login, sessão de 30 minutos e perfis), 10 dos refúgios (`refugios/logica.test.ts`: ordem, RN05, RN11, RN17, busca e filtros) e 13 do histórico (`historico/logica.test.ts`: período, refúgio, ordem cronológica, médias e falha de sensor como lacuna):
+`npm test` roda os testes do pacote compartilhado (44, em três arquivos de `src/compartilhado/src/`) e os do dashboard (61): 10 do acesso (`acesso/autenticacao.test.ts`: login, sessão de 30 minutos e perfis), 10 dos refúgios (`refugios/logica.test.ts`: ordem, RN05, RN11, RN17, busca e filtros) 13 do histórico (`historico/logica.test.ts`: período, refúgio, ordem cronológica, médias e falha de sensor como lacuna), 7 dos dispositivos, 6 da manutenção, 11 do cadastro e da sessão e 4 do perfil:
 
 - `regras.test.ts`: os limites de cada nível (incluindo 32 °C, 29 °C, 30% e 40%), o limite exato de 2× o intervalo, os três status, a distância e o filtro de funcionamento.
 - `dados.test.ts`: a cobertura dos casos (níveis, status, desatualizada, manutenção), o contrato (um dispositivo por refúgio, campos válidos, chave só mascarada), o histórico (5 dias, em ordem, com a lacuna de falha) e a ausência de dado pessoal.
@@ -420,6 +425,21 @@ A tela **Histórico** (`#/historico`, ou `#/historico/<id>` a partir de "Ver his
 - **Código:** a lógica (janela do período, recorte por refúgio, médias, horas e ocorrências) fica em `historico/logica.ts`, sem nada de tela, e é a parte testada. As telas são `Historico.tsx` e `GraficoHistorico.tsx`; o estilo, em `historico/historico.css`.
 - **Fora deste card:** "Por dia" (agrupamento diário), exportar CSV, imprimir relatório e o limite de datas além dos 5 dias simulados.
 
+## Dispositivos, manutenção, cadastro e perfil
+
+Com estas telas o menu lateral abre **todas** as telas do dashboard (não há mais esqueleto "em breve").
+
+**Dispositivos** (`#/dispositivos`, P5): resumo (online, falha de sensor, sem comunicação e bateria baixa) e a lista de todos os dispositivos com status, última leitura, bateria, sinal Wi-Fi e próxima manutenção. Os que têm **problema** (falha de sensor ou sem comunicação) vêm primeiro e em destaque, e dá para filtrar por "Com problema" e "Em manutenção" e buscar por refúgio ou código (RF018 e RF019). O status segue a RN11. **"Em manutenção" é a situação do cadastro, não um status**: o dispositivo desligado de propósito não entra na contagem de falha de comunicação. O **detalhe** (`#/dispositivos/<id>`) mostra os sensores (com falha de sensor, temperatura e umidade aparecem com defeito e o Wi-Fi continua funcionando), os dados do equipamento e o chamado. A **credencial** (rotacionar e revogar a chave, com confirmação) só aparece para a administração, e a chave nunca é mostrada inteira, nem na tela nem no console: só o final mascarado (RN12 e RN21).
+
+**Manutenção** (`#/manutencao`, P7): os chamados dos dispositivos, da prioridade mais alta para a mais baixa. A **prioridade é calculada** (os dados não a trazem): alta se o dispositivo está sem comunicação ou com falha de sensor, média com bateria abaixo de 20%, baixa nos demais casos. Mostra o resumo, o prazo e a equipe (ou "Sem responsável") e exporta o relatório em **CSV** (sem a chave e sem dado pessoal, e com proteção contra fórmula de planilha).
+
+**Cadastro** (`#/cadastro`, P6, só administração): cadastra o refúgio e o dispositivo vinculado a ele. A localização se escolhe **no mapa** (clicar ou arrastar o pino) ou se digita; a latitude e a longitude alimentam o mapa. Validações: campos obrigatórios, coordenadas válidas **e dentro de Santo André**, nome de refúgio único, código no formato `RC-00` e **identificador único** ("RC-03 já está vinculado a Sala Fresca Centro. Um dispositivo só pode ter um refúgio", RN07), horário de abertura antes do de fechamento e intervalo de envio entre 10 e 3600 s. **Onde grava:** só nos dados simulados da **sessão** do navegador (`dados/armazem.ts`, no `sessionStorage`): o refúgio novo aparece na lista, no mapa, na visão geral e nos dispositivos, mas some ao fechar a aba e **não altera o app nem o repositório** (o app roda em outra porta e não compartilha esse armazenamento; a integração real é do backend, Sprint 3). O refúgio novo nasce sem leitura, então aparece "Sem comunicação" até a primeira.
+
+**Configurações do perfil** (`#/configuracoes`, P8): nome, e-mail institucional (só leitura) e troca de senha, só os dados da Tabela 3 da LGPD, sem foto, telefone, cargo ou setor. É uma **simulação**: o nome novo aparece no menu lateral só nesta sessão e a senha nova **não é guardada em lugar nenhum** (a senha de demonstração continua valendo). A troca confere a senha atual, 8 caracteres ou mais, diferente da atual e confirmação igual.
+
+- **Código:** a lógica (status e ordem, prioridade e CSV, validação do cadastro e do perfil, dados da sessão) fica em `dispositivos/logica.ts`, `manutencao/logica.ts`, `cadastro/validacao.ts`, `perfil/logica.ts` e `dados/armazem.ts`, sem nada de tela, e é a parte testada. As telas são `Dispositivos.tsx`, `DetalheDispositivo.tsx`, `Manutencao.tsx`, `Cadastro.tsx` (com `MapaDeLocalizacao.tsx`) e `Perfil.tsx`; o estilo, em `gestao.css`.
+- **Fora dos protótipos:** cadastro de usuários do dashboard (Sprint 3), desvincular dispositivo, busca de endereço por texto no mapa, atribuir equipe a um chamado e abrir chamado (o Figma mostra os botões; aqui são só leitura).
+
 ## O que esta base ainda não tem
 
-Esta é a **base** dos dois protótipos: os dois abrem, mostram os dados simulados e usam os tokens e as regras compartilhadas, com uma tela inicial simples. As telas completas do Figma que faltam (dispositivos, manutenção e cadastro), a permissão da localização e a escolha do bairro entram nos cards seguintes, sobre esta mesma base. O login e o controle de acesso por perfil do dashboard já estão prontos (seção acima).
+Esta é a **base** dos dois protótipos: os dois abrem, mostram os dados simulados e usam os tokens e as regras compartilhadas, com uma tela inicial simples. Todas as telas do dashboard do Figma já existem (seções acima). No app, a permissão da localização e a escolha do bairro entram nos cards seguintes, sobre esta mesma base. O login e o controle de acesso por perfil do dashboard já estão prontos (seção acima).

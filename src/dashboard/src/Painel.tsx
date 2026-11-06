@@ -3,7 +3,7 @@
  * O item "Cadastro" só aparece para o perfil de administração; as ações de administração ficam escondidas da consulta (RN12).
  */
 import { motion } from "framer-motion";
-import { useLayoutEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { MOLA } from "./movimento.ts";
 import { podeAcessar, type Rota, type Sessao } from "./acesso/autenticacao.ts";
 
@@ -74,15 +74,5 @@ export function Painel({ sessao, rota, subtela = null, aoSair, children }: Props
         </div>
       </main>
     </div>
-  );
-}
-
-/** Tela ainda não implementada: o menu já leva a ela, e ela explica que vem em um card seguinte. */
-export function EmBreve({ titulo }: { titulo: string }) {
-  return (
-    <>
-      <h1 className="painel-texto-titulo revela">{titulo}</h1>
-      <p className="painel-texto-corpo apoio revela" style={{ "--i": 1 } as CSSProperties}>Esta tela entra nos próximos cards do dashboard, sobre a mesma base.</p>
-    </>
   );
 }
