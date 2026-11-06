@@ -127,6 +127,33 @@ export function posicaoDoBairro(nome: string, bairros: readonly Bairro[] = BAIRR
   return bairros.find((bairro) => normalizarNome(bairro.nome) === procurado) ?? null;
 }
 
+/** Nome mostrado para a posição que vem do aparelho (card #72). */
+export const NOME_POSICAO_APARELHO = "Sua localização";
+
+/**
+ * Casas decimais mantidas na posição do aparelho (RN18, card #72). Três casas dão cerca de 100 m: basta para
+ * ordenar os refúgios por distância e evita guardar, mesmo na memória, a posição exata da pessoa.
+ */
+export const CASAS_POSICAO_APARELHO = 3;
+
+/**
+ * Transforma a latitude e a longitude lidas pelo navegador na posição usada para ordenar a lista (RN18,
+ * card #72). Arredonda para `CASAS_POSICAO_APARELHO` casas e devolve `null` se o valor não for uma coordenada
+ * válida (não numérico, infinito ou fora da faixa), caso em que a tela oferece escolher o bairro.
+ */
+export function posicaoDoAparelho(latitude: number, longitude: number): Posicao | null {
+  const valida =
+    Number.isFinite(latitude) &&
+    Number.isFinite(longitude) &&
+    Math.abs(latitude) <= 90 &&
+    Math.abs(longitude) <= 180;
+  if (!valida) return null;
+  const fator = 10 ** CASAS_POSICAO_APARELHO;
+  // `+ 0` troca um eventual -0 por 0.
+  const arredondar = (graus: number) => Math.round(graus * fator) / fator + 0;
+  return { latitude: arredondar(latitude), longitude: arredondar(longitude), nome: NOME_POSICAO_APARELHO };
+}
+
 const DIAS: DiaSemana[] = ["dom", "seg", "ter", "qua", "qui", "sex", "sab"];
 
 /**

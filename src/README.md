@@ -275,6 +275,7 @@ src/
     src/regras.ts         nível, status, leitura desatualizada, distância, funcionamento e formatação
     src/agora.ts          o "agora" simulado e a posição padrão do app
     src/bairros.ts        bairros de Santo André com o centro aproximado (escolha do bairro, RN18)
+    src/localizacao.ts    leitura da localização no aparelho, uma vez, sem guardar nem enviar (RN18)
     src/tokens.ts         design tokens do Figma (fonte única)
     src/tokens.css        variáveis e classes de texto, GERADO a partir de tokens.ts
     src/dados/            dados simulados em JSON, GERADOS, e index.ts com os tipos
@@ -350,8 +351,12 @@ Em `src/compartilhado/src/regras.ts`. Todas recebem o instante atual como parâm
 | `distanciaKm(a, b)` | Distância entre duas posições, em km com uma casa; calculada no aparelho | RN18 |
 | `abertoAgora(funcionamento, agora)` | Se o refúgio está aberto naquele instante (horário de Brasília); base do filtro "Funcionando agora" | |
 | `posicaoDoBairro(nome)` | Acha um bairro de `BAIRROS` pelo nome, sem ligar para acento ou maiúscula; o centro aproximado dele vira a posição usada na lista | RN18 |
+| `posicaoDoAparelho(latitude, longitude)` | Valida e arredonda a posição lida pelo navegador para três casas (cerca de 100 m); `null` se a coordenada for inválida | RN18 |
+| `lerLocalizacao(navigator.geolocation)` (em `localizacao.ts`) | Pede a posição ao navegador uma única vez (precisão baixa, sem posição antiga) e devolve a posição arredondada ou `null` em qualquer falha, sem rejeitar nem registrar o erro | RN18 |
 | `textoFuncionamento`, `horaDe`, `formatarNumero` | Textos curtos e números com vírgula | |
 | `ROTULO_NIVEL`, `ROTULO_STATUS` | Os mesmos nomes dos níveis e dos status nas duas interfaces | RN02, RN11 |
+
+**Localização no aparelho (card #72).** O app abre com a pergunta "Usar sua localização?" (Figma 159:1190). O navegador só pede a permissão depois de "Permitir". Com a posição, a lista é ordenada por ela e o cabeçalho mostra "Perto de você". Com "Agora não" ou se o aparelho não entregar a posição, aparece "Escolha seu bairro" (sem erro técnico), com "Escolher bairro" e "Tentar de novo". As duas telas dizem "Sua posição não é enviada nem guardada." A posição fica só na memória da tela: não é enviada a servidor, não é gravada em armazenamento do navegador, não é registrada em log nem entra no endereço da página (RN18). O bairro escolhido vale mais que a posição do aparelho. O mapa do OpenStreetMap baixa as imagens da região em volta, então o servidor de mapas pode ver a área aproximada que a pessoa está olhando, mas não recebe as coordenadas dela. **Privacidade do mapa (RN18):** o pedido das imagens revela ao servidor de mapas a área em exibição e o IP, por isso a frase não promete que "nada sai do celular". O mesmo vale para o mapa do dashboard. Alternativa para o grupo avaliar: enquadrar o mapa só nos refúgios e desenhar o "Você" por cima. Sem internet, o mapa fica em branco e a lista continua funcionando.
 
 `BAIRROS` (em `src/compartilhado/src/bairros.ts`) é a lista fixa de bairros de Santo André, com o centro aproximado de cada um, usada em "Escolher bairro" no app. As coordenadas servem só para ordenar por distância no protótipo; todo bairro dos dados simulados precisa estar nela (`dados.test.ts` confere).
 
@@ -359,10 +364,11 @@ Em `src/compartilhado/src/regras.ts`. Todas recebem o instante atual como parâm
 
 ## Testes
 
-`npm test` roda os testes do pacote compartilhado (53, em três arquivos de `src/compartilhado/src/`) e os do dashboard (61): 10 do acesso (`acesso/autenticacao.test.ts`: login, sessão de 30 minutos e perfis), 10 dos refúgios (`refugios/logica.test.ts`: ordem, RN05, RN11, RN17, busca e filtros) 13 do histórico (`historico/logica.test.ts`: período, refúgio, ordem cronológica, médias e falha de sensor como lacuna), 7 dos dispositivos, 6 da manutenção, 11 do cadastro e da sessão e 4 do perfil:
+`npm test` roda os testes do pacote compartilhado (62, em quatro arquivos de `src/compartilhado/src/`) e os do dashboard (61): 10 do acesso (`acesso/autenticacao.test.ts`: login, sessão de 30 minutos e perfis), 10 dos refúgios (`refugios/logica.test.ts`: ordem, RN05, RN11, RN17, busca e filtros) 13 do histórico (`historico/logica.test.ts`: período, refúgio, ordem cronológica, médias e falha de sensor como lacuna), 7 dos dispositivos, 6 da manutenção, 11 do cadastro e da sessão e 4 do perfil:
 
 - `regras.test.ts`: os limites de cada nível (incluindo 32 °C, 29 °C, 30% e 40%), o limite exato de 2× o intervalo, os três status, a distância, a ordenação, os filtros, o funcionamento e a busca do bairro.
 - `dados.test.ts`: a cobertura dos casos (níveis, status, desatualizada, manutenção), o contrato (um dispositivo por refúgio, campos válidos, chave só mascarada, bairros dos refúgios na lista de bairros), o histórico (5 dias, em ordem, com a lacuna de falha) e a ausência de dado pessoal.
+- `localizacao.test.ts`: a leitura da posição (sucesso arredondado, leitura única com precisão baixa, falha e navegador sem suporte viram `null` sem log, desistência depois do tempo limite, nada gravado nem enviado) e uma varredura do código do app que proíbe armazenamento, envio de dados, endereço da página, `console` e `watchPosition` (CR02 do #72). Ela ignora comentários e é só uma trava contra regressão: não enxerga o que o Leaflet pede por dentro, então a conferência na aba Rede continua valendo.
 - `tokens.test.ts`: o `tokens.css` em dia com `tokens.ts`, cores válidas e a mesma escala de espaçamento nos dois protótipos.
 
 Para uma regra nova, escreva o teste ao lado em `regras.test.ts`, com um caso feliz e um caso de borda.
@@ -446,11 +452,11 @@ Com estas telas o menu lateral abre **todas** as telas do dashboard (não há ma
 
 ## O que esta base ainda não tem
 
-Os dois protótipos abrem, mostram os dados simulados e usam os tokens e as regras compartilhadas. No app, a tela inicial de refúgios (A1) já está pronta (card #70), no celular, no tablet e no computador: mapa do OpenStreetMap (Leaflet, sem chave nem servidor) com os pinos, lista por distância, filtros, estados de carregamento e de lista vazia, e a escolha do bairro. No dashboard, todas as telas do Figma já existem (seções acima), com o login e o controle de acesso por perfil.
+Os dois protótipos abrem, mostram os dados simulados e usam os tokens e as regras compartilhadas. No app, a tela inicial de refúgios (A1) já está pronta (card #70), no celular, no tablet e no computador: mapa do OpenStreetMap (Leaflet, sem chave nem servidor) com os pinos, lista por distância, filtros, estados de carregamento e de lista vazia, a escolha do bairro e a localização no aparelho, com a pergunta de permissão e a escolha do bairro quando ela é negada ou falha (A2, card #72). No dashboard, todas as telas do Figma já existem (seções acima), com o login e o controle de acesso por perfil.
 
 Ainda faltam, nos cards seguintes e sobre esta mesma base:
 
-- No app: a permissão da localização no aparelho (#72), o detalhe do refúgio (#74), as telas Sobre e Instalar e os demais estados de exceção.
+- No app: o detalhe do refúgio (#74), as telas Sobre e Instalar e os demais estados de exceção.
 
 ## Acessibilidade dos protótipos (card #68)
 
