@@ -1,8 +1,9 @@
 /**
- * Casos de teste do app (card #78, CT-A01 a CT-A09). Cada caso diz o RF/RN que verifica no título.
+ * Casos de teste do app (card #78, CT-A01 a CT-A11). Cada caso diz o RF/RN que verifica no título.
  * A execução fica registrada em `assets/prototipos/evidencias/log-app.txt` (saída do `npm test`).
- * Os casos que dependem de telas ainda não existentes nesta versão (localização, sem conexão) estão
- * em `assets/prototipos/evidencias/casos-de-teste.md` como "não executado".
+ * A localização no aparelho (card #72) é conferida pela função `lerLocalizacao` (CT-A10 e CT-A11), com o
+ * navegador simulado. Os casos que dependem de telas fora desta branch (sem conexão, detalhe) estão em
+ * `assets/prototipos/evidencias/casos-de-teste.md` como "não executado".
  */
 import { describe, expect, it } from "vitest";
 import {
@@ -10,7 +11,9 @@ import {
   POSICAO_PADRAO,
   abertoAgora,
   calcularNivel,
+  distanciaKm,
   filtrarRefugios,
+  lerLocalizacao,
   posicaoDoBairro,
   refugios,
 } from "@solaris/compartilhado";
@@ -27,11 +30,14 @@ describe("app: lista e distância (US-10, CR01 do #70; RN18)", () => {
     expect(itens.map((i) => i.numero)).toEqual(itens.map((_, i) => i + 1));
   });
 
-  it("CT-A02 ao escolher o bairro Vila Assunção, a lista é refeita a partir dele (o primeiro fica no bairro ou perto)", () => {
+  it("CT-A02 ao escolher o bairro Vila Assunção, a lista é refeita a partir dele: o primeiro é o refúgio mais perto do bairro", () => {
     const bairro = posicaoDoBairro("vila assuncao")!;
     expect(bairro.nome).toBe("Vila Assunção");
     const itens = montarItens(refugios, SEM_FILTRO, bairro, AGORA);
-    expect(itens[0].distanciaKm).toBeLessThanOrEqual(itens[itens.length - 1].distanciaKm);
+    // O primeiro da lista é o refúgio mais perto do bairro, calculado à parte com `distanciaKm`.
+    const maisPerto = refugios.reduce((a, b) => (distanciaKm(bairro, b) < distanciaKm(bairro, a) ? b : a));
+    expect(itens[0].refugio.id).toBe(maisPerto.id);
+    expect(itens[0].distanciaKm).toBeCloseTo(distanciaKm(bairro, maisPerto), 6);
     expect(itens[0].distanciaKm).not.toBe(montarItens(refugios, SEM_FILTRO, POSICAO_PADRAO, AGORA)[0].distanciaKm);
   });
 
@@ -39,6 +45,26 @@ describe("app: lista e distância (US-10, CR01 do #70; RN18)", () => {
     expect(posicaoDoBairro("  PARAÍSO ")?.nome).toBe("Paraíso");
     expect(posicaoDoBairro("Bairro Inventado")).toBeNull();
     expect(posicaoDoBairro("   ")).toBeNull();
+  });
+});
+
+describe("app: localização no aparelho (US-10, CR02 do #72; RN18)", () => {
+  it("CT-A10 localização concedida: a posição lida (arredondada) ordena a lista a partir do aparelho", async () => {
+    const geo = { getCurrentPosition: (ok: (l: { coords: { latitude: number; longitude: number } }) => void) => ok({ coords: { latitude: -23.668321, longitude: -46.534187 } }) };
+    const posicao = await lerLocalizacao(geo);
+    expect(posicao).toMatchObject({ latitude: -23.668, longitude: -46.534 });
+    const itens = montarItens(refugios, SEM_FILTRO, posicao!, AGORA);
+    const distancias = itens.map((i) => i.distanciaKm);
+    expect([...distancias].sort((a, b) => a - b)).toEqual(distancias);
+    const maisPerto = refugios.reduce((a, b) => (distanciaKm(posicao!, b) < distanciaKm(posicao!, a) ? b : a));
+    expect(itens[0].refugio.id).toBe(maisPerto.id);
+  });
+
+  it("CT-A11 localização negada ou sem suporte: devolve nulo, e o bairro escolhido à mão continua ordenando (CT-A02)", async () => {
+    const negada = { getCurrentPosition: (_ok: unknown, erro?: ((f: unknown) => void) | null) => erro?.({ code: 1 }) };
+    await expect(lerLocalizacao(negada)).resolves.toBeNull();
+    await expect(lerLocalizacao(undefined)).resolves.toBeNull();
+    expect(posicaoDoBairro("Centro")).not.toBeNull();
   });
 });
 

@@ -4,7 +4,7 @@ Casos escritos no padrão dos casos do protótipo Wokwi (pré-condição, proced
 
 ## Como foram executados
 
-- **Casos automatizados (21):** cada caso é um teste do Vitest, com o ID no nome (`CT-A01` a `CT-A09` no app, `CT-D01` a `CT-D12` no dashboard). Os testes chamam as mesmas regras e funções das telas (`@solaris/compartilhado`, `app/src/itens.ts`, `dashboard/src/**/logica.ts`), com a data de referência `AGORA` (29/10/2026, 14:35).
+- **Casos automatizados (23):** cada caso é um teste do Vitest, com o ID no nome (`CT-A01` a `CT-A11` no app, `CT-D01` a `CT-D12` no dashboard). Os testes chamam as mesmas regras e funções das telas (`@solaris/compartilhado`, `app/src/itens.ts`, `dashboard/src/**/logica.ts`), com a data de referência `AGORA` (29/10/2026, 14:35).
 - **Registro:** a saída completa fica em `log-app.txt` e `log-dashboard.txt` (modo `verbose`), com `log-tipos.txt` e `log-build.txt`. Os arquivos terminam com `exit=0`.
 - **Limite:** esses casos conferem a regra que a tela usa, não o clique na tela. Os casos de tela que dependem de interação (login digitado, mapa, botões) estão na seção "Não executados" e precisam de execução manual no navegador.
 - **Sem capturas e sem vídeo** nesta rodada. As evidências são os logs.
@@ -13,7 +13,7 @@ Casos escritos no padrão dos casos do protótipo Wokwi (pré-condição, proced
 
 | Protótipo | Casos escritos | Executados (passaram) | Falharam | Não executados |
 |---|---|---|---|---|
-| App | 9 automatizados + 4 de tela | 9 | 0 | 4 |
+| App | 11 automatizados + 2 de tela | 11 | 0 | 2 |
 | Dashboard | 12 automatizados + 2 de tela | 12 | 0 | 2 |
 
 Nenhum caso executado falhou. Os não executados estão listados abaixo, com o motivo.
@@ -23,7 +23,7 @@ Nenhum caso executado falhou. Os não executados estão listados abaixo, com o m
 | ID | RF / RN | Pré-condição | Procedimento | Pós-condição | Resultado esperado | Resultado observado |
 |---|---|---|---|---|---|---|
 | CT-A01 | US-10 (#70 CR01); RN18 | Dados simulados; posição padrão (Centro) | Montar a lista sem filtro | Lista ordenada | Distâncias não decrescentes; números 1 a n | Passou (`log-app.txt`) |
-| CT-A02 | US-10 (#70 CR01); RN18 | Idem | Escolher o bairro Vila Assunção | Lista refeita a partir do bairro | Primeiro item com distância ≤ último; ordem diferente da posição padrão | Passou |
+| CT-A02 | US-10 (#70 CR01); RN18 | Idem | Escolher o bairro Vila Assunção | Lista refeita a partir do bairro | Primeiro item é o refúgio mais perto do bairro (conferido à parte com `distanciaKm`); ordem diferente da posição padrão | Passou |
 | CT-A03 | RN18 | Idem | Buscar "  PARAÍSO " e "Bairro Inventado" e "   " | Bairro achado ou nulo | Paraíso acha o bairro; inexistente e vazio dão nulo | Passou |
 | CT-A04 | US-10 (#70 CR03) | Horário de Brasília 14:35 | Ligar "Funcionando agora" | Lista só com abertos | Todos abertos; menos que o total | Passou |
 | CT-A05 | US-10 (#70 CR03) | Idem | Filtrar tipo "Local fechado" | Lista só de fechados | Todos com tipo fechado, e há pelo menos um | Passou |
@@ -31,6 +31,8 @@ Nenhum caso executado falhou. Os não executados estão listados abaixo, com o m
 | CT-A07 | RN01, RN17 | Parque Central (RC-10) com falha de sensor | Montar a lista | Status e nível do refúgio | Status falha de sensor; nível nulo | Passou |
 | CT-A08 | RN05, RN11 | Centro Esportivo Jardim, última leitura 13:02 | Montar a lista | Status e nível | Sem comunicação; nível nulo | Passou |
 | CT-A09 | RN02, RN11 | Praça do Carmo, online, 32,4 °C | Montar a lista | Status e nível | Online; nível grave | Passou |
+| CT-A10 | US-10 (#72 CR02); RN18 | Navegador simulado que concede a posição (-23,668321; -46,534187) | Ler a localização e montar a lista a partir dela | Lista ordenada pela posição do aparelho | Posição arredondada a 3 casas; primeiro item é o refúgio mais perto; distâncias não decrescentes | Passou |
+| CT-A11 | US-10 (#72 CR02); RN18 | Navegador simulado que nega a permissão; e navegador sem suporte | Ler a localização | Posição nula | Devolve nulo nos dois casos, sem erro; o bairro escolhido à mão segue disponível (CT-A02) | Passou |
 
 ## Casos do dashboard
 
@@ -51,14 +53,13 @@ Nenhum caso executado falhou. Os não executados estão listados abaixo, com o m
 
 ## Não executados nesta versão
 
-Estes casos não foram executados. O motivo está em cada linha. Os que dependem de tela ou de função ainda não feita devem virar issue no GitLab, com o card de origem.
+Estes casos não foram executados. O motivo está em cada linha. Os que dependem de tela ou de outra branch devem virar issue no GitLab, com o card de origem.
 
 | Protótipo | Caso | Motivo | Onde fica |
 |---|---|---|---|
-| App | Localização concedida (ordenar pela posição do aparelho) | A localização pelo aparelho é o card #72, ainda não implementado | Card #72 |
-| App | Localização negada (pede o bairro) | Mesmo motivo (card #72). O bairro à mão já é coberto por CT-A02 e CT-A03 | Card #72 |
 | App | Sem conexão (último dado não confirmado) e dado desatualizado no detalhe | O detalhe do refúgio é o card #74, em outra branch | Card #74 |
 | App | Instalação pelo .apk no Android | Depende do instalador e de um aparelho Android, fora do repositório | Manual |
+| App | Localização concedida e negada pela tela (botão "Permitir", pergunta do navegador) | A função de leitura é coberta por CT-A10 e CT-A11; o clique e a pergunta do navegador precisam de execução manual | Manual (card #72) |
 | Dashboard | Login e sessão expirada pela tela, e perfil sem permissão pela tela | Os casos lógicos estão em CT-D01 a CT-D05; a tela precisa de execução manual no navegador | Manual |
 
 ## Casos da Seção 3.4.1 (Wokwi)
