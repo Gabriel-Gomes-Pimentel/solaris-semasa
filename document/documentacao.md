@@ -991,6 +991,93 @@ Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esq
 _Registre as situações de uso do sistema revisadas utilizando a modelagem UML para descrever os fluxos de teste. <br>
 Também inclua figuras da versão final do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo._
 
+### 3.4.6. Protótipos digitais do dashboard e do app (sprint 2)
+
+Esta seção descreve os dois protótipos digitais da solução: o painel de gestão, usado pelo SEMASA, e o aplicativo da população. Os dois foram desenhados no Figma, com as telas do arquivo de design, e implementados como aplicações web com dados simulados. Eles complementam o protótipo físico das Seções 3.4.1 a 3.4.5: o painel mostra o que chega ao SEMASA, e o app mostra à população o que o refúgio informa no local. Os dois não dependem do hardware, e nenhum dado pessoal de quem usa os refúgios é coletado ou exibido (RN18 e RN21).
+
+#### Objetivo, usuários e requisitos atendidos
+
+| Protótipo | Objetivo | Usuários (Seção 3.2.1) | Requisitos e regras que as telas atendem |
+|---|---|---|---|
+| Dashboard (painel do SEMASA) | Acompanhar os refúgios e os dispositivos, ver o histórico, sinalizar a manutenção e cadastrar refúgios e dispositivos | Alice Nunes, gestora ambiental; Willy Moussa, técnico de manutenção urbana | RF011, RF012, RF014, RF015, RF016, RF018 e RF019; RN05, RN07, RN08 a RN12, RN16, RN17 e RN21 |
+| App (população) | Mostrar os refúgios próximos, o nível de conforto de cada um e o que fazer no calor | População em geral. A Dona Cida (Seção 3.2.1) usa o dispositivo no local; o app é uma extensão para quem quer achar o refúgio antes de sair | US-10 e OP4 (mapa ou aplicativo para a população); RN02, RN03, RN04, RN05, RN06, RN11, RN17, RN18, RN20 e RN21. Os requisitos funcionais do app ainda não estão na Seção 3.3.1 |
+
+O painel tem perfis de consulta e de administração (RN12): a consulta vê leituras, históricos e estados, e a administração também cadastra. O app não pede cadastro nem login, e a localização da pessoa fica só no aparelho, como prevê a Seção 3.1.6, sem ser enviada nem guardada. A RN18 garante que o dispositivo e as interfaces não coletam dado pessoal.
+
+#### Telas do dashboard
+
+O dashboard tem oito telas, todas desenhadas no Figma (Seção "Telas do dashboard" de `src/README.md`):
+
+1. **Acesso**: login com credencial individual, erro de credencial, sessão expirada e acesso negado ao perfil de consulta (RF014 e RN12).
+2. **Visão geral**: indicadores e a lista de refúgios com o nível e o status de cada um. Leituras antigas aparecem como desatualizadas, sem nível atual (RF015, RF018, RN05 e RN11).
+3. **Refúgios**: lista e mapa, com filtros, e o detalhe de cada refúgio. Quando a falha de sensor é o estado atual, a última leitura não aparece como atual (RF015, RN05 e RN17).
+4. **Histórico**: gráficos de temperatura e umidade por refúgio, com filtro de período. A falha de sensor aparece como lacuna, sem valor (RF016, RF017, RN08, RN09, RN10 e RN16).
+5. **Dispositivos**: lista com status, bateria e sinal, com os que têm falha ou estão sem comunicação em destaque (RF018, RF019 e RN11).
+6. **Cadastro**: cadastro de refúgio e de dispositivo, com a localização confirmada no mapa. Cada dispositivo fica vinculado a um único refúgio (RF011, RF012 e RN07).
+7. **Manutenção**: relatório dos componentes com defeito, com prioridade e exportação em CSV (RF019 e RN17).
+8. **Perfil e configurações**: nome, e-mail institucional e troca de senha, só com os dados previstos na LGPD (RF014 e RN12).
+
+A Figura 18 mostra o acesso ao painel (login, erro, sessão expirada e acesso negado) e a visão geral. A Figura 19 mostra a tela inicial do app, e a Figura 20, o detalhe do refúgio no app. A Figura 21 mostra o detalhe do refúgio no painel, o histórico, os dispositivos e o cadastro.
+
+#### Telas do app
+
+O app é um site pensado primeiro para o celular, que também pode ser instalado (Seção "Decisões" de `src/README.md`). Ele tem a tela inicial de refúgios, com mapa e lista ordenada pela distância, filtros "Funcionando agora" e de tipo, e a escolha de bairro para quem não compartilha a localização. Ao abrir, o app pergunta se pode usar a localização do aparelho; quem nega escolhe o bairro. A Figura 19 mostra essa tela.
+
+A tela de detalhe do refúgio mostra o nome, o tipo, o bairro e a distância; o nível de conforto, sempre com cor, palavra e ícone, com a temperatura, a umidade e a hora da leitura; a orientação curta do nível (RN04); o aviso "Não é alerta oficial. Alertas: Defesa Civil." (RN06); e o funcionamento. Nos casos em que não há leitura atual (sem comunicação, leitura com mais de 3 horas (limite adotado no protótipo, ainda a confirmar com o SEMASA), falha de sensor ou sem internet), a tela não mostra nível nem temperatura e explica o motivo (RN05, RN11, RN17 e RN20). A Figura 20 mostra esses estados. A tela de detalhe está no card de implementação do app e pode não estar na versão publicada na data desta seção.
+
+#### Fluxos e links dos protótipos navegáveis
+
+Os protótipos navegáveis estão no Figma (arquivo `lizQkKEP0O4rI6byw5lk88`, páginas "App (Solaris)" e "Dashboard"). Os pontos de início dos fluxos principais e de exceção, como login inválido, sessão expirada e perfil sem permissão, estão na seção "Fluxos e vídeo do protótipo do dashboard" de `src/README.md`. Os vídeos dos fluxos estão em `assets/prototipos/`.
+
+#### Como rodar o código
+
+O código está em `src/`, um workspace Node com três pacotes: o pacote de dados e regras compartilhadas, o dashboard e o app. É preciso Node 20.19 ou superior.
+
+```bash
+cd src
+npm ci
+npm run dashboard
+```
+
+O dashboard sobe em `http://localhost:5173`. Em outro terminal, `npm run app` sobe o app em `http://localhost:5174`. Os testes e as verificações ficam em `npm test`, `npm run tipos` e `npm run build`.
+
+#### Casos de teste e evidências
+
+Os casos de teste dos dois protótipos estão em `assets/prototipos/evidencias/casos-de-teste.md`. Ao todo são 21 casos automatizados, com ID, requisito e regra que cada um verifica, pré-condição, procedimento, pós-condição, resultado esperado e resultado observado. Os nove casos do app (CT-A01 a CT-A09) e os doze do dashboard (CT-D01 a CT-D12) passaram. Os logs da execução estão no mesmo diretório. Esses casos conferem as regras que as telas usam; a execução manual das telas, e a tela de sem conexão ainda estão marcadas como não executadas, com o motivo registrado. A localização pelo aparelho (card #72) já está na `dev`, mas seus casos de tela ainda não foram executados e o registro deles será atualizado.
+
+#### O que ficou fora dos protótipos
+
+Ficou para as próximas sprints, ou fora do escopo do projeto, o que está na seção "Fora dos protótipos" de `src/README.md`. Em resumo: backend, banco de dados, MQTT e autenticação real (Sprint 3); o cadastro real de usuários; os casos de tela da localização pelo aparelho e da escolha de bairro; a orientação de calor no display do dispositivo (RF006); alertas oficiais, notificações e reposição de água, que são de outros órgãos ou estão fora do escopo do TAPI. Nada dos protótipos promete alerta oficial, reposição automática de água ou localização de pessoas em ambientes internos.
+
+#### Uso de inteligência artificial
+
+O código dos protótipos e os casos de teste foram escritos com apoio do assistente de IA Claude (Anthropic). O resultado foi conferido pelo grupo: as regras foram checadas contra os requisitos e os testes foram executados, com os logs registrados.
+
+<div align="center">
+  <sub>Figura 18 – Dashboard: acesso (login, erro de credencial, sessão expirada e acesso negado) e visão geral dos refúgios.</sub><br>
+  <img src="../assets/prototipos/dashboard-acesso-visao-geral.png" width="100%" alt="Telas de acesso do dashboard (login, erro, sessão expirada e acesso negado) e a visão geral dos refúgios"><br>
+  <sup>Fonte: Autoria própria (2026).</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 19 – App: mapa e lista de refúgios próximos, ordenados pela distância, com os filtros.</sub><br>
+  <img src="../assets/prototipos/app-mapa-lista.png" width="100%" alt="Tela do app com mapa e lista de refúgios próximos, com o nível de conforto e os filtros"><br>
+  <sup>Fonte: Autoria própria (2026).</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 20 – App: detalhe do refúgio nos níveis confortável, atenção e grave, e nos estados sem dado atual.</sub><br>
+  <img src="../assets/prototipos/app-detalhe-estados.png" width="100%" alt="Telas de detalhe do refúgio do app nos três níveis e nos estados sem dado atual, sem nível"><br>
+  <sup>Fonte: Autoria própria (2026).</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 21 – Dashboard: detalhe do refúgio, histórico em gráficos, dispositivos e cadastro de refúgio e dispositivo.</sub><br>
+  <img src="../assets/prototipos/dashboard-detalhe-historico-cadastro.png" width="100%" alt="Telas do dashboard com o detalhe do refúgio, o histórico em gráficos, os dispositivos e o cadastro"><br>
+  <sup>Fonte: Autoria própria (2026).</sup>
+</div>
+
+
 ## <a name="c4"></a>4. Conclusões e Recomendações
 
 _Escreva, de forma resumida, sobre os principais resultados do seu projeto e faça recomendações formais ao seu parceiro de projeto em relação ao uso dessa solução. Você pode aproveitar este espaço para comentar sobre possíveis materiais extras._
