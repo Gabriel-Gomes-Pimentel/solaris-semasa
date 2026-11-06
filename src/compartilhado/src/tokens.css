@@ -79,6 +79,7 @@
   --app-cor-mapa-agua: #C9DDE0;
   --app-cor-mapa-parque: #D5E3C7;
   --app-cor-mapa-via: #FFFFFF;
+  --app-cor-foco: #17402B;
 
   /* App: medidas */
   --app-esp-1: 4px;
@@ -89,12 +90,24 @@
   --app-esp-6: 32px;
   --app-esp-7: 48px;
   --app-alvo-toque: 56px;
+  --app-alvo-minimo: 48px;
+  --app-margem-tela: 20px;
+  --app-esp-faixa: 10px;
+  --app-esp-linha: 14px;
+  --app-barra-nivel: 6px;
+  --app-foco-anel: 3px;
+  --app-altura-mapa: 140px;
+  --app-altura-mapa-tablet: 240px;
+  --app-altura-barra-inferior: 76px;
+  --app-largura-tablet: 720px;
+  --app-largura-coluna-lista: 440px;
+  --app-largura-computador: 1440px;
   --app-raio-pequeno: 6px;
   --app-raio-medio: 12px;
 }
 
 .painel-texto-indicador {
-  font-family: "DM Sans", system-ui, sans-serif;
+  font-family: "Manrope", system-ui, sans-serif;
   font-weight: 700;
   font-size: 36px;
   line-height: 40px;
@@ -102,7 +115,7 @@
 }
 
 .painel-texto-titulo {
-  font-family: "Fraunces", system-ui, sans-serif;
+  font-family: "Playfair Display", system-ui, sans-serif;
   font-weight: 600;
   font-size: 32px;
   line-height: 38px;
@@ -110,7 +123,7 @@
 }
 
 .painel-texto-titulo-grande {
-  font-family: "Fraunces", system-ui, sans-serif;
+  font-family: "Playfair Display", system-ui, sans-serif;
   font-weight: 600;
   font-size: 44px;
   line-height: 50px;
@@ -118,7 +131,7 @@
 }
 
 .painel-texto-secao {
-  font-family: "DM Sans", system-ui, sans-serif;
+  font-family: "Manrope", system-ui, sans-serif;
   font-weight: 600;
   font-size: 20px;
   line-height: 28px;
@@ -126,7 +139,7 @@
 }
 
 .painel-texto-corpo-grande {
-  font-family: "DM Sans", system-ui, sans-serif;
+  font-family: "Manrope", system-ui, sans-serif;
   font-weight: 400;
   font-size: 18px;
   line-height: 24px;
@@ -134,7 +147,7 @@
 }
 
 .painel-texto-corpo {
-  font-family: "DM Sans", system-ui, sans-serif;
+  font-family: "Manrope", system-ui, sans-serif;
   font-weight: 400;
   font-size: 16px;
   line-height: 24px;
@@ -142,7 +155,7 @@
 }
 
 .painel-texto-corpo-forte {
-  font-family: "DM Sans", system-ui, sans-serif;
+  font-family: "Manrope", system-ui, sans-serif;
   font-weight: 600;
   font-size: 16px;
   line-height: 24px;
@@ -150,7 +163,7 @@
 }
 
 .painel-texto-tabela {
-  font-family: "DM Sans", system-ui, sans-serif;
+  font-family: "Manrope", system-ui, sans-serif;
   font-weight: 400;
   font-size: 14px;
   line-height: 20px;
@@ -158,7 +171,7 @@
 }
 
 .painel-texto-tabela-forte {
-  font-family: "DM Sans", system-ui, sans-serif;
+  font-family: "Manrope", system-ui, sans-serif;
   font-weight: 600;
   font-size: 14px;
   line-height: 20px;
@@ -166,7 +179,7 @@
 }
 
 .painel-texto-rotulo-pequeno {
-  font-family: "DM Sans", system-ui, sans-serif;
+  font-family: "Manrope", system-ui, sans-serif;
   font-weight: 700;
   font-size: 12px;
   line-height: 20px;
@@ -174,7 +187,7 @@
 }
 
 .painel-texto-rotulo-medio {
-  font-family: "DM Sans", system-ui, sans-serif;
+  font-family: "Manrope", system-ui, sans-serif;
   font-weight: 700;
   font-size: 13px;
   line-height: 20px;
@@ -182,7 +195,7 @@
 }
 
 .painel-texto-sobrelinha {
-  font-family: "DM Sans", system-ui, sans-serif;
+  font-family: "Manrope", system-ui, sans-serif;
   font-weight: 700;
   font-size: 14px;
   line-height: 20px;
@@ -190,7 +203,7 @@
 }
 
 .painel-texto-marca {
-  font-family: "Fraunces", system-ui, sans-serif;
+  font-family: "Playfair Display", system-ui, sans-serif;
   font-weight: 600;
   font-size: 24px;
   line-height: 30px;
@@ -198,31 +211,31 @@
 }
 
 .app-texto-numero {
-  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif;
   font-weight: 800;
   font-size: 88px;
   line-height: 88px;
-  letter-spacing: -0.02em;
+  letter-spacing: 0px;
 }
 
 .app-texto-titulo-grande {
-  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif;
   font-weight: 800;
   font-size: 44px;
   line-height: 36px;
-  letter-spacing: -0.01em;
+  letter-spacing: 0px;
 }
 
 .app-texto-titulo {
-  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif;
   font-weight: 800;
   font-size: 32px;
   line-height: 36px;
-  letter-spacing: -0.01em;
+  letter-spacing: 0px;
 }
 
 .app-texto-subtitulo {
-  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif;
   font-weight: 700;
   font-size: 22px;
   line-height: 26px;
@@ -230,11 +243,11 @@
 }
 
 .app-texto-marca {
-  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif;
   font-weight: 800;
   font-size: 24px;
   line-height: 26px;
-  letter-spacing: -0.01em;
+  letter-spacing: 0px;
 }
 
 .app-texto-corpo {
@@ -304,7 +317,7 @@
 .app-texto-rotulo {
   font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif;
   font-weight: 700;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 16px;
   letter-spacing: 0.08em;
 }

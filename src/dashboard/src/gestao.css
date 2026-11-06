@@ -1,0 +1,214 @@
+/* ---------- Dispositivos, manutenção, cadastro e perfil (card #76) ---------- */
+.tabela tbody tr.linha-problema {
+  background: var(--painel-cor-grave-suave);
+}
+
+.tabela tbody tr.linha-problema:hover {
+  background: color-mix(in srgb, var(--painel-cor-grave-suave) 82%, var(--painel-cor-grave));
+}
+
+.texto-grave {
+  color: var(--painel-cor-grave-texto);
+}
+
+.texto-atencao {
+  color: var(--painel-cor-atencao-texto);
+}
+
+.bateria {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--painel-espaco-2);
+}
+
+.bateria-barra {
+  display: inline-block;
+  width: 36px;
+  height: 8px;
+  overflow: hidden;
+  background: var(--painel-cor-grafico-grade);
+  border-radius: var(--painel-raio-pilula);
+}
+
+.bateria-barra i {
+  display: block;
+  height: 100%;
+  background: var(--painel-cor-confortavel);
+  border-radius: inherit;
+}
+
+.bateria-baixa {
+  color: var(--painel-cor-grave-texto);
+  font-weight: 600;
+}
+
+.bateria-baixa .bateria-barra i {
+  background: var(--painel-cor-grave);
+}
+
+/* Prioridade do chamado: cor mais a palavra. */
+.selo-prioridade-alta {
+  background: var(--painel-cor-grave-suave);
+  color: var(--painel-cor-grave-texto);
+}
+
+.selo-prioridade-media {
+  background: var(--painel-cor-atencao-suave);
+  color: var(--painel-cor-atencao-texto);
+}
+
+.selo-prioridade-baixa {
+  background: var(--painel-cor-sem-nivel-suave);
+  color: var(--painel-cor-sem-nivel-texto);
+}
+
+.aviso-sucesso {
+  margin: var(--painel-espaco-4) 0 0;
+  background: var(--painel-cor-confortavel-suave);
+  color: var(--painel-cor-confortavel-texto);
+}
+
+.aviso-sucesso a {
+  color: inherit;
+}
+
+code {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 0.92em;
+}
+
+/* Formulários (cadastro e perfil). */
+.formulario {
+  gap: var(--painel-espaco-2);
+}
+
+.formulario .campo {
+  width: 100%;
+  background-color: var(--painel-cor-superficie);
+  color: var(--painel-cor-texto);
+}
+
+.formulario label {
+  margin-top: var(--painel-espaco-2);
+}
+
+.formulario .botao {
+  align-self: start;
+  margin-top: var(--painel-espaco-3);
+}
+
+.grupo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--painel-espaco-2) var(--painel-espaco-4);
+  margin: var(--painel-espaco-2) 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.grupo legend {
+  width: 100%;
+  padding: 0;
+  margin-bottom: var(--painel-espaco-1);
+}
+
+.opcao {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--painel-espaco-2);
+  margin: 0 !important;
+  min-height: var(--painel-alvo-toque-painel);
+  cursor: pointer;
+}
+
+.opcao input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--painel-cor-acao);
+}
+
+.duas-colunas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--painel-espaco-3);
+}
+
+.duas-colunas label {
+  display: block;
+  margin-bottom: var(--painel-espaco-1);
+}
+
+.cadastro-grade {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--painel-espaco-4);
+  margin-top: var(--painel-espaco-5);
+  align-items: start;
+}
+
+.cadastro-acoes {
+  grid-column: 1 / -1;
+}
+
+.coluna {
+  display: grid;
+  gap: var(--painel-espaco-4);
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--painel-espaco-3);
+  align-items: center;
+}
+
+.confirmacao {
+  display: grid;
+  gap: var(--painel-espaco-2);
+  padding: var(--painel-espaco-3);
+  background: var(--painel-cor-atencao-suave);
+  border-radius: var(--painel-raio-pequeno);
+}
+
+.confirmacao p {
+  margin: 0;
+}
+
+.lista-vinculos {
+  max-height: 260px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.lista-vinculos li {
+  padding: var(--painel-espaco-1) 0;
+  border-top: 1px solid var(--painel-cor-borda);
+}
+
+.mapa-pequeno {
+  height: 300px;
+}
+
+.pino-cadastro-ponto {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  background: var(--painel-cor-acao-pressionada);
+  border: 3px solid var(--painel-cor-superficie);
+  border-radius: 50% 50% 50% 0;
+  box-shadow: var(--sombra-2);
+  transform: translate(-50%, -100%) rotate(-45deg);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+@media (max-width: 1000px) {
+  .cadastro-grade {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

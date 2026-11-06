@@ -5,6 +5,10 @@
  * (`npm run tokens`) e um teste confere que os dois continuam iguais. Os nomes são os mesmos do Figma.
  * Fonte de referência: `assets/prototipos/especificacoes.md`.
  *
+ * ATENÇÃO: as FONTES do código são diferentes das do Figma (decisão para o código, sem mudar o Figma): o Figma usa
+ * DM Sans, Fraunces e Bricolage Grotesque; aqui são Manrope, Playfair Display e Atkinson Hyperlegible Next.
+ * Cores, medidas, tamanhos e alturas de linha continuam os do Figma.
+ *
  * Os dois protótipos têm estilos próprios, por decisão do grupo: o app prioriza a leitura ao sol
  * e o dashboard segue o estilo da prefeitura. Os NOMES dos níveis e dos status são iguais; os valores
  * de cor, não.
@@ -77,6 +81,8 @@ export const coresApp = {
   "mapa-agua": "#C9DDE0",
   "mapa-parque": "#D5E3C7",
   "mapa-via": "#FFFFFF",
+  /** Anel de foco visível (card #68): o mesmo verde-escuro do dashboard, 11,6:1 sobre fundo claro. */
+  foco: "#17402B",
 } as const;
 
 /** Medidas do dashboard (coleção "Solaris — medidas"), em pixels. */
@@ -106,6 +112,25 @@ export const medidasApp = {
   "esp-6": 32,
   "esp-7": 48,
   "alvo-toque": 56,
+  /** Altura mínima de controles secundários (filtros, links, faixa), card #68. */
+  "alvo-minimo": 48,
+  /** Margem lateral das telas do app no Figma. */
+  "margem-tela": 20,
+  /** Espaços intermediários usados nas telas do Figma (faixa, linhas da lista e selo). */
+  "esp-faixa": 10,
+  "esp-linha": 14,
+  /** Largura da barra de cor do nível nas linhas da lista. */
+  "barra-nivel": 6,
+  /** Anel de foco: espessura e afastamento (card #68). */
+  "foco-anel": 3,
+  /** Alturas da tela de refúgios: mapa no celular (Figma A1) e no tablet, e barra inferior. */
+  "altura-mapa": 140,
+  "altura-mapa-tablet": 240,
+  "altura-barra-inferior": 76,
+  /** Larguras do layout responsivo do app (site): coluna no tablet, coluna da lista e tela no computador. */
+  "largura-tablet": 720,
+  "largura-coluna-lista": 440,
+  "largura-computador": 1440,
   "raio-pequeno": 6,
   "raio-medio": 12,
 } as const;
@@ -120,13 +145,13 @@ export interface EstiloTexto {
   espacamentoEmPercentual?: boolean;
 }
 
-/** Estilos de texto do app (prefixo "Solaris/" no Figma). Fontes: Bricolage Grotesque e Atkinson Hyperlegible Next. */
+/** Estilos de texto do app (prefixo "Solaris/" no Figma). Fonte: Atkinson Hyperlegible Next (pensada para leitura, também ao sol). */
 export const estilosTextoApp = {
-  numero: { familia: "Bricolage Grotesque", peso: 800, tamanho: 88, linha: 88, espacamento: -2, espacamentoEmPercentual: true },
-  "titulo-grande": { familia: "Bricolage Grotesque", peso: 800, tamanho: 44, linha: 36, espacamento: -1, espacamentoEmPercentual: true },
-  titulo: { familia: "Bricolage Grotesque", peso: 800, tamanho: 32, linha: 36, espacamento: -1, espacamentoEmPercentual: true },
-  subtitulo: { familia: "Bricolage Grotesque", peso: 700, tamanho: 22, linha: 26, espacamento: 0 },
-  marca: { familia: "Bricolage Grotesque", peso: 800, tamanho: 24, linha: 26, espacamento: -1, espacamentoEmPercentual: true },
+  numero: { familia: "Atkinson Hyperlegible Next", peso: 800, tamanho: 88, linha: 88, espacamento: 0 },
+  "titulo-grande": { familia: "Atkinson Hyperlegible Next", peso: 800, tamanho: 44, linha: 36, espacamento: 0 },
+  titulo: { familia: "Atkinson Hyperlegible Next", peso: 800, tamanho: 32, linha: 36, espacamento: 0 },
+  subtitulo: { familia: "Atkinson Hyperlegible Next", peso: 700, tamanho: 22, linha: 26, espacamento: 0 },
+  marca: { familia: "Atkinson Hyperlegible Next", peso: 800, tamanho: 24, linha: 26, espacamento: 0 },
   corpo: { familia: "Atkinson Hyperlegible Next", peso: 400, tamanho: 18, linha: 26, espacamento: 0 },
   "corpo-forte": { familia: "Atkinson Hyperlegible Next", peso: 700, tamanho: 18, linha: 26, espacamento: 0 },
   "corpo-pequeno-forte": { familia: "Atkinson Hyperlegible Next", peso: 700, tamanho: 14, linha: 26, espacamento: 0 },
@@ -135,22 +160,22 @@ export const estilosTextoApp = {
   "apoio-pequeno": { familia: "Atkinson Hyperlegible Next", peso: 400, tamanho: 14, linha: 22, espacamento: 0 },
   "apoio-pequeno-forte": { familia: "Atkinson Hyperlegible Next", peso: 600, tamanho: 14, linha: 22, espacamento: 0 },
   "apoio-medio-forte": { familia: "Atkinson Hyperlegible Next", peso: 600, tamanho: 15, linha: 22, espacamento: 0 },
-  rotulo: { familia: "Atkinson Hyperlegible Next", peso: 700, tamanho: 13, linha: 16, espacamento: 8, espacamentoEmPercentual: true },
+  rotulo: { familia: "Atkinson Hyperlegible Next", peso: 700, tamanho: 14, linha: 16, espacamento: 8, espacamentoEmPercentual: true },
 } as const satisfies Record<string, EstiloTexto>;
 
-/** Estilos de texto do dashboard (prefixos "Painel/" e "Comum/" no Figma). Fontes: DM Sans e Fraunces. */
+/** Estilos de texto do dashboard (prefixos "Painel/" e "Comum/" no Figma). Fontes: Manrope e Playfair Display. */
 export const estilosTextoPainel = {
-  indicador: { familia: "DM Sans", peso: 700, tamanho: 36, linha: 40, espacamento: 0 },
-  titulo: { familia: "Fraunces", peso: 600, tamanho: 32, linha: 38, espacamento: 0 },
-  "titulo-grande": { familia: "Fraunces", peso: 600, tamanho: 44, linha: 50, espacamento: 0 },
-  secao: { familia: "DM Sans", peso: 600, tamanho: 20, linha: 28, espacamento: 0 },
-  "corpo-grande": { familia: "DM Sans", peso: 400, tamanho: 18, linha: 24, espacamento: 0 },
-  corpo: { familia: "DM Sans", peso: 400, tamanho: 16, linha: 24, espacamento: 0 },
-  "corpo-forte": { familia: "DM Sans", peso: 600, tamanho: 16, linha: 24, espacamento: 0 },
-  tabela: { familia: "DM Sans", peso: 400, tamanho: 14, linha: 20, espacamento: 0 },
-  "tabela-forte": { familia: "DM Sans", peso: 600, tamanho: 14, linha: 20, espacamento: 0 },
-  "rotulo-pequeno": { familia: "DM Sans", peso: 700, tamanho: 12, linha: 20, espacamento: 6, espacamentoEmPercentual: true },
-  "rotulo-medio": { familia: "DM Sans", peso: 700, tamanho: 13, linha: 20, espacamento: 6, espacamentoEmPercentual: true },
-  sobrelinha: { familia: "DM Sans", peso: 700, tamanho: 14, linha: 20, espacamento: 1.5 },
-  marca: { familia: "Fraunces", peso: 600, tamanho: 24, linha: 30, espacamento: 0 },
+  indicador: { familia: "Manrope", peso: 700, tamanho: 36, linha: 40, espacamento: 0 },
+  titulo: { familia: "Playfair Display", peso: 600, tamanho: 32, linha: 38, espacamento: 0 },
+  "titulo-grande": { familia: "Playfair Display", peso: 600, tamanho: 44, linha: 50, espacamento: 0 },
+  secao: { familia: "Manrope", peso: 600, tamanho: 20, linha: 28, espacamento: 0 },
+  "corpo-grande": { familia: "Manrope", peso: 400, tamanho: 18, linha: 24, espacamento: 0 },
+  corpo: { familia: "Manrope", peso: 400, tamanho: 16, linha: 24, espacamento: 0 },
+  "corpo-forte": { familia: "Manrope", peso: 600, tamanho: 16, linha: 24, espacamento: 0 },
+  tabela: { familia: "Manrope", peso: 400, tamanho: 14, linha: 20, espacamento: 0 },
+  "tabela-forte": { familia: "Manrope", peso: 600, tamanho: 14, linha: 20, espacamento: 0 },
+  "rotulo-pequeno": { familia: "Manrope", peso: 700, tamanho: 12, linha: 20, espacamento: 6, espacamentoEmPercentual: true },
+  "rotulo-medio": { familia: "Manrope", peso: 700, tamanho: 13, linha: 20, espacamento: 6, espacamentoEmPercentual: true },
+  sobrelinha: { familia: "Manrope", peso: 700, tamanho: 14, linha: 20, espacamento: 1.5 },
+  marca: { familia: "Playfair Display", peso: 600, tamanho: 24, linha: 30, espacamento: 0 },
 } as const satisfies Record<string, EstiloTexto>;

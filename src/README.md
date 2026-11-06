@@ -52,8 +52,8 @@ Persona principal: Dona Cida, aposentada de 68 anos, letramento digital de níve
 
 | Tela | Objetivo | Origem |
 |---|---|---|
-| A1. Mapa e lista de refúgios próximos | Mostrar os refúgios no mapa e em uma lista por distância, com o nível de conforto e o status de cada um, e filtros de "abertos agora" e de tipo (aberto ou fechado) | Objetivos 1.1; desafio do kickoff sobre localização e conforto dos refúgios; RN02, RN03 e RN18 |
-| A2. Permissão da localização e escolha do bairro | Pergunta "Usar sua localização?" (Permitir ou Agora não); ao negar, a pessoa escolhe o bairro e a lista é ordenada por ele, sem mostrar distância | RN18 |
+| A1. Mapa e lista de refúgios próximos | Mostrar os refúgios no mapa e em uma lista por distância, com o nível de conforto e o status de cada um, e filtros "Funcionando agora" (ligado ao abrir) e de tipo ("Ao ar livre" ou "Local fechado") | Objetivos 1.1; desafio do kickoff sobre localização e conforto dos refúgios; RN02, RN03 e RN18 |
+| A2. Permissão da localização e escolha do bairro | Pergunta "Usar sua localização?" (Permitir ou Agora não); ao negar, a pessoa escolhe o bairro, e a lista é ordenada a partir do centro aproximado dele, mostrando a distância em km a partir do bairro, e o cabeçalho mostra "PERTO DE <bairro>" | RN18 |
 | A3. Detalhe do refúgio | Mostrar nome, tipo, bairro, distância, nível com temperatura e umidade, data e hora da leitura e orientações nos níveis atenção e grave, com o aviso de que não é alerta oficial | RN02, RN03, RN04, RN06 e RN21 |
 | A4. Estados e exceções | Tratar permissão de localização negada, sem conexão (último dado não confirmado), leitura desatualizada, dispositivo sem comunicação ou com falha de sensor, lista vazia e carregamento | RN05, RN11, RN17 e RN20 |
 | A5. Sobre, privacidade e instalação | Dizer em uma frase que a localização fica só no celular e mostrar o aviso de que o app não substitui o alerta oficial. A página de instalação é universal: leva à Google Play, à App Store (ambas "em breve") ou ao download do instalador Android pelo site, com as telas de baixando e de instalado | RN06 e RN18 |
@@ -100,7 +100,7 @@ O contrato descreve os dados simulados. Os nomes dos campos são os mesmos nos d
 | `bairro` | texto | Bairro do refúgio |
 | `latitude` | número | Graus decimais |
 | `longitude` | número | Graus decimais |
-| `funcionamento` | texto ou objeto | `"24h"` ou `{ "dias": ["seg","ter"], "abre": "08:00", "fecha": "18:00" }`, para o filtro "abertos agora" |
+| `funcionamento` | texto ou objeto | `"24h"` ou `{ "dias": ["seg","ter"], "abre": "08:00", "fecha": "18:00" }`, para o filtro "Funcionando agora" |
 | `endereco` | texto | Referência do local, só no dashboard (fictícia nos protótipos) |
 | `responsavel` | texto | Setor responsável pelo refúgio, como "Equipe de gestão ambiental", só no dashboard; nunca o nome de uma pessoa |
 | `comodidades` | lista de textos | O que o local oferece, como sombra, bancos e horário, só no dashboard |
@@ -214,7 +214,7 @@ Um refúgio com falha de sensor tem a leitura com valores nulos:
 
 ## Como rodar
 
-Os dois protótipos são aplicativos web (Vite + React + TypeScript) que leem **dados simulados**: não precisam de backend, banco nem internet para funcionar (só as fontes vêm da internet).
+Os dois protótipos são aplicativos web (Vite + React + TypeScript) que leem **dados simulados**: não precisam de backend, banco nem internet para funcionar (só as fontes e as imagens do mapa do app, do OpenStreetMap, vêm da internet; sem internet, o mapa fica na cor de fundo e a lista funciona igual).
 
 **Requisitos:** [Node.js](https://nodejs.org) 20.19 ou mais novo (testado com o 24) e o npm, que vem com o Node. Para baixar o vídeo do fluxo, o `git-lfs` (já vem no Git for Windows).
 
@@ -255,6 +255,7 @@ Os dois podem rodar ao mesmo tempo, cada um em um terminal: as portas são fixas
 | Vite | Servidor de desenvolvimento e build | Abre rápido e quase não precisa de configuração |
 | React 18 e TypeScript | Telas e tipos do contrato de dados | O TypeScript acusa na hora um campo errado ou ausente do contrato |
 | CSS puro com variáveis | Estilo das telas | Os tokens do Figma viram variáveis CSS; não há biblioteca de componentes para aprender nem para divergir do Figma |
+| Leaflet e react-leaflet 4 | Mapa dos refúgios no dashboard e no app, com as imagens do OpenStreetMap | Livre, sem chave nem servidor próprio; a atribuição "© OpenStreetMap" fica visível no mapa. Para uso real, trocar por um provedor de mapa contratado |
 | Vitest | Testes | Roda no mesmo ambiente do Vite, sem configuração extra |
 | tsx | Scripts em TypeScript (gerar tokens e dados) | Roda `.ts` direto, sem etapa de compilação |
 
@@ -273,12 +274,21 @@ src/
     src/tipos.ts          tipos do contrato de dados
     src/regras.ts         nível, status, leitura desatualizada, distância, funcionamento e formatação
     src/agora.ts          o "agora" simulado e a posição padrão do app
+    src/bairros.ts        bairros de Santo André com o centro aproximado (escolha do bairro, RN18)
     src/tokens.ts         design tokens do Figma (fonte única)
     src/tokens.css        variáveis e classes de texto, GERADO a partir de tokens.ts
     src/dados/            dados simulados em JSON, GERADOS, e index.ts com os tipos
     scripts/              gerar-tokens.ts e gerar-dados.ts
     src/*.test.ts         testes
   dashboard/            protótipo do dashboard (Vite + React), porta 5173
+    src/acesso/           login simulado, sessão, perfis e rotas (ver "Login e perfis do dashboard")
+    src/refugios/         lista, mapa e detalhe dos refúgios (ver "Refúgios no dashboard")
+    src/historico/        histórico em gráficos com filtro de período (ver "Histórico no dashboard")
+    src/dispositivos/     lista e detalhe dos dispositivos (ver "Dispositivos, manutenção, cadastro e perfil")
+    src/manutencao/       relatório dos chamados de manutenção
+    src/cadastro/         cadastro de refúgio e dispositivo
+    src/perfil/           configurações do perfil
+    src/dados/            dados da sessão (o que o cadastro grava)
   app/                  protótipo do app (Vite + React), porta 5174
   firmware/             parte do dispositivo; não faz parte dos protótipos
 assets/prototipos/      exportações das telas, checklist, especificações, ícones e vídeos
@@ -298,6 +308,7 @@ Os tokens vêm do Figma (variáveis e estilos de texto) e estão listados em [`a
 - **CSS gerado:** `tokens.css` tem uma variável por token e uma classe por estilo de texto. Os dois protótipos o carregam em `main.tsx` (`import "@solaris/compartilhado/tokens.css"`).
 - **Nomes das variáveis:** `--painel-cor-grave`, `--painel-espaco-4`, `--painel-raio-medio` (dashboard) e `--app-cor-conf`, `--app-esp-4`, `--app-alvo-toque` (app). Classes de texto: `.painel-texto-corpo`, `.app-texto-titulo`.
 - **Para mudar um token:** edite `tokens.ts`, rode `npm run tokens` e confira `assets/prototipos/especificacoes.md`. O teste `tokens.test.ts` falha se o `tokens.css` não estiver igual ao gerado, então ninguém esquece de gerar. Não edite o `tokens.css` à mão.
+- **As fontes do código são diferentes das do Figma** (decisão para o código; o Figma não foi alterado): o dashboard usa **Manrope** (texto) e **Playfair Display** (títulos), e o app usa só a **Atkinson Hyperlegible Next**, que foi desenhada para leitura difícil, como ao sol. O Figma tem DM Sans, Fraunces e Bricolage Grotesque. Tamanhos, alturas de linha, cores e medidas continuam os do Figma. Os selos do dashboard têm cantos pouco arredondados e os rótulos pequenos não vão em caixa-alta com espaçamento largo.
 - O app e o dashboard têm estilos visuais próprios (decisão do grupo): os nomes dos níveis e dos status são iguais, os valores de cor não (ver `assets/prototipos/checklist-consistencia.md`).
 
 ## Dados simulados
@@ -337,18 +348,21 @@ Em `src/compartilhado/src/regras.ts`. Todas recebem o instante atual como parâm
 | `leituraDesatualizada(leitura, intervalo, agora)` | Verdadeira quando passou mais de 2× o intervalo de envio sem nova mensagem (exatamente 2× ainda é atual) | RN05 |
 | `calcularStatus(leitura, dispositivo, agora)` | Status `online`, `sem_comunicacao` ou `falha_sensor` | RN11 |
 | `distanciaKm(a, b)` | Distância entre duas posições, em km com uma casa; calculada no aparelho | RN18 |
-| `abertoAgora(funcionamento, agora)` | Se o refúgio está aberto naquele instante (horário de Brasília); base do filtro "abertos agora" | |
+| `abertoAgora(funcionamento, agora)` | Se o refúgio está aberto naquele instante (horário de Brasília); base do filtro "Funcionando agora" | |
+| `posicaoDoBairro(nome)` | Acha um bairro de `BAIRROS` pelo nome, sem ligar para acento ou maiúscula; o centro aproximado dele vira a posição usada na lista | RN18 |
 | `textoFuncionamento`, `horaDe`, `formatarNumero` | Textos curtos e números com vírgula | |
 | `ROTULO_NIVEL`, `ROTULO_STATUS` | Os mesmos nomes dos níveis e dos status nas duas interfaces | RN02, RN11 |
+
+`BAIRROS` (em `src/compartilhado/src/bairros.ts`) é a lista fixa de bairros de Santo André, com o centro aproximado de cada um, usada em "Escolher bairro" no app. As coordenadas servem só para ordenar por distância no protótipo; todo bairro dos dados simulados precisa estar nela (`dados.test.ts` confere).
 
 "Desatualizada" não é um status (é a marca da leitura), e "em manutenção" também não (é a `situacao` do cadastro do dispositivo).
 
 ## Testes
 
-`npm test` roda 44 testes (Vitest) em três arquivos de `src/compartilhado/src/`:
+`npm test` roda os testes do pacote compartilhado (53, em três arquivos de `src/compartilhado/src/`) e os do dashboard (61): 10 do acesso (`acesso/autenticacao.test.ts`: login, sessão de 30 minutos e perfis), 10 dos refúgios (`refugios/logica.test.ts`: ordem, RN05, RN11, RN17, busca e filtros) 13 do histórico (`historico/logica.test.ts`: período, refúgio, ordem cronológica, médias e falha de sensor como lacuna), 7 dos dispositivos, 6 da manutenção, 11 do cadastro e da sessão e 4 do perfil:
 
-- `regras.test.ts`: os limites de cada nível (incluindo 32 °C, 29 °C, 30% e 40%), o limite exato de 2× o intervalo, os três status, a distância e o filtro de funcionamento.
-- `dados.test.ts`: a cobertura dos casos (níveis, status, desatualizada, manutenção), o contrato (um dispositivo por refúgio, campos válidos, chave só mascarada), o histórico (5 dias, em ordem, com a lacuna de falha) e a ausência de dado pessoal.
+- `regras.test.ts`: os limites de cada nível (incluindo 32 °C, 29 °C, 30% e 40%), o limite exato de 2× o intervalo, os três status, a distância, a ordenação, os filtros, o funcionamento e a busca do bairro.
+- `dados.test.ts`: a cobertura dos casos (níveis, status, desatualizada, manutenção), o contrato (um dispositivo por refúgio, campos válidos, chave só mascarada, bairros dos refúgios na lista de bairros), o histórico (5 dias, em ordem, com a lacuna de falha) e a ausência de dado pessoal.
 - `tokens.test.ts`: o `tokens.css` em dia com `tokens.ts`, cores válidas e a mesma escala de espaçamento nos dois protótipos.
 
 Para uma regra nova, escreva o teste ao lado em `regras.test.ts`, com um caso feliz e um caso de borda.
@@ -361,8 +375,105 @@ Para uma regra nova, escreva o teste ao lado em `regras.test.ts`, com um caso fe
 - **O instante atual é parâmetro**, nunca `new Date()` dentro de uma regra.
 - **Datas em ISO 8601 com fuso** (`2026-10-29T14:34:00-03:00`).
 - Sem valores soltos de cor, espaçamento ou fonte: use os tokens.
+- **Usabilidade e acessibilidade:** a tipografia usa números alinhados em coluna (`tabular-nums`) nas tabelas, títulos com quebra equilibrada e antialias; os selos de nível e de status têm um ponto de cor além da palavra; o menu marca a tela ativa com uma barra; a tabela rola de lado em telas estreitas. No login há um botão para mostrar a senha, o foco vai para o campo com erro, as contas de demonstração ficam recolhidas com um botão "Usar" que preenche o formulário, e um link "Pular para o conteúdo" aparece ao navegar pelo teclado. No celular, o app respeita as áreas seguras do aparelho (entalhe e barra inferior) e dá retorno ao toque.
+- **Movimento suave e opcional:** o dashboard usa o **framer-motion** (`dashboard/src/movimento.ts`) com uma curva só, um ease-out longo `cubic-bezier(0.16, 1, 0.3, 1)`, como em sites de vitrine. A entrada dos textos e das linhas é CSS puro (classe `.revela`): cada elemento sobe e aparece em sequência (700 ms, com 90 ms entre um e outro; as linhas da tabela em 35 ms). Animar texto por JavaScript fazia cada bloco sumir por um quadro ao terminar. A tela antiga sai na hora; entre as telas do painel o menu fica parado e só o conteúdo troca, enquanto o fundo do item ativo do menu desliza de um item para o outro. Os botões crescem de leve ao passar o mouse e afundam ao clicar, e o cartão de entrada balança quando a senha está errada. No app (CSS puro) os cartões entram em sequência com a mesma curva. **Quem pede "reduzir movimento"** no sistema (no Windows: Configurações > Acessibilidade > Efeitos visuais > Efeitos de animação, desligado) fica só com fades, sem deslocamentos; para ver tudo, deixe essa opção ligada. Para não travar, o movimento mexe só em opacidade e `transform`.
 - Nenhuma chave, senha ou dado pessoal real no código, nos dados ou nos testes.
+
+## Login e perfis do dashboard
+
+O dashboard abre na tela de **entrada** (P1 do Figma). Sem sessão, nenhuma tela interna abre: qualquer endereço interno (`#/cadastro`, `#/refugios`…) leva à entrada. O acesso é uma **simulação**: não há servidor, não há senha real e não há dado pessoal verdadeiro (RF014 e RN12).
+
+**Contas de demonstração** (os usuários vêm dos dados simulados; a tela de entrada também as mostra):
+
+| E-mail | Perfil | O que vê |
+|---|---|---|
+| `alice.nunes@exemplo.invalid` | Administração | Tudo, inclusive o cadastro de refúgios e dispositivos |
+| `willy.moussa@exemplo.invalid` | Consulta | Leituras, históricos e estados; **não** vê o cadastro |
+
+A senha das duas é `solaris-demo`. Ela é **pública de propósito**, igual para todos e não protege nada; fica em `src/dashboard/src/acesso/autenticacao.ts` com o aviso de simulação. No sistema real, o login será feito no servidor, com senha guardada com hash (Sprint 3).
+
+**O que acontece em cada caso**
+
+| Caso | Resultado |
+|---|---|
+| E-mail ou senha errados | Aviso "E-mail ou senha incorretos. Confira e tente de novo." e "Confira o e-mail." e "Confira a senha." nos campos; a mensagem é a mesma para e-mail desconhecido e para senha errada, para não revelar quais e-mails existem |
+| Campo vazio | "Informe o e-mail." ou "Informe a senha." no campo que falta |
+| Sessão expirada | Depois de 30 minutos sem uso (navegar renova o prazo), a entrada mostra "Sua sessão expirou. Entre novamente para continuar." Para ver sem esperar: `http://localhost:5173/#/entrar?motivo=sessao-expirada` |
+| Perfil de consulta abre o cadastro (`#/cadastro`) | Tela "Você não tem acesso a esta área", com o botão "Voltar à visão geral"; o item "Cadastro" nem aparece no menu da consulta |
+| Sair | Apaga a sessão e volta à entrada |
+
+**Como funciona:** a sessão fica no `sessionStorage` do navegador (some ao fechar a aba) e guarda só o id, o nome, o perfil e a hora em que expira (nunca a senha nem o e-mail). As regras (`entrar`, `sessaoValida`, `renovarSessao`, `podeAcessar`) ficam em `acesso/autenticacao.ts` e recebem o instante atual como parâmetro; as telas (`Login.tsx`, `AcessoNegado.tsx`, `Painel.tsx`) só as chamam. As rotas usam o `#` do endereço (`acesso/rotas.ts`), sem biblioteca. O menu lateral e as telas de refúgios, histórico, dispositivos, manutenção, cadastro e configurações já existem como esqueleto e ganham conteúdo nos cards seguintes.
+
+## Refúgios no dashboard
+
+A tela **Refúgios** (`#/refugios`) mostra os 14 refúgios simulados em **lista** ou em **mapa**, com busca (nome, bairro ou endereço, sem depender de acento) e filtros por **nível**, **bairro** e **status do dispositivo** (inclui "Em manutenção", que é a situação do cadastro). "Limpar filtros" volta a tudo, e sem resultado aparece "Nenhum refúgio encontrado". A vista e os filtros ficam guardados ao abrir um detalhe e voltar. Clicar no nome (ou em "Ver detalhes do refúgio", no mapa) abre o **detalhe** em `#/refugios/<id>`.
+
+- **Ordem:** do nível mais grave para o mais confortável; sem nível por último.
+- **Nível (RN02) e leitura desatualizada (RN05):** só há nível com leitura atual. Passou de 2× o intervalo de envio, a leitura é marcada "desatualizada" e some a temperatura atual.
+- **Status (RN11):** online, sem comunicação ou falha de sensor, sempre com palavra (o selo de nível também tem ícone). "Desatualizada" é marca da leitura, não status.
+- **Falha de sensor (RN17):** aparece como o estado atual (aviso no alto do detalhe), sem nível e sem temperatura atual. A **última leitura válida** vem do histórico, com a data original e a marca "desatualizada".
+- **Detalhe:** leitura agora (refúgio, rua, umidade), gráfico "Temperatura hoje" (a falha abre uma lacuna, sem ligar os pontos), cadastro, dispositivo e chamado de manutenção. A chave do dispositivo não aparece (RN21).
+- **Mapa:** é um mapa de verdade: **Leaflet** com os mapas do **OpenStreetMap** (sem chave de acesso e sem cadastro), e um marcador por refúgio **posicionado dinamicamente** pela latitude e longitude dos dados simulados (`refugios.json`). Trocar os dados, ou aplicar um filtro, muda os pontos, e o mapa se enquadra neles. Cada marcador é focável (Tab e Enter) e a cor nunca é a única pista do nível. **Zoom:** de longe (abaixo do nível 14) cada refúgio é um ponto só com a cor; de perto, o ponto vira o cartão com a temperatura e o nome. **Mapa de calor:** é uma terceira vista ("Mapa de calor"), à parte do mapa de pontos, que continua como está. Ela pinta o mapa com a **média ponderada** das temperaturas dos refúgios com leitura atual (peso 1 / distância²), formando focos de calor, e a cor some longe dos sensores para não inventar dado. Refúgios sem comunicação ou com falha de sensor não entram (RN17). O cálculo está em `refugios/calor.ts`. Precisa de internet para carregar o fundo do mapa; sem ela, os marcadores aparecem sobre um fundo vazio. Os endereços dos refúgios são fictícios, mas as coordenadas ficam em Santo André. O fundo não depende do SIGA da prefeitura, cujo uso como camada não foi verificado.
+- **Código:** a lógica (montar, ordenar, filtrar, última leitura válida) fica em `refugios/logica.ts`, sem nada de tela, e é a parte testada. As telas são `Refugios.tsx`, `Mapa.tsx`, `DetalheRefugio.tsx`, `Grafico.tsx` e `Selos.tsx`; o estilo, em `refugios/refugios.css`.
+- **Fora deste card:** exportar CSV, cadastrar refúgio, editar cadastro, abrir chamado, período do gráfico e a tela de histórico completo.
+
+## Histórico no dashboard
+
+A tela **Histórico** (`#/historico`, ou `#/historico/<id>` a partir de "Ver histórico completo" no detalhe de um refúgio) mostra a série de **temperatura** ou de **umidade** de um refúgio, com o **filtro de período** (RF016): 24 horas, 7 dias, 30 dias ou "Escolher datas" (de/até). A tela escreve o período mostrado ("Mostrando 24/10/2026 a 29/10/2026 · 138 leituras") e o intervalo em que há dados simulados.
+
+- **Dados:** o histórico simulado (24/10 a 29/10, uma leitura por hora), em ordem cronológica e **separado por refúgio** (RN10 e RF017). O "agora" é 29/10, 14:35; como só há 5 dias de dados, 7 e 30 dias mostram o mesmo trecho.
+- **Falha de sensor (RN08, RN09 e RN16):** a leitura não tem temperatura nem umidade. No gráfico o traço é **interrompido** (lacuna) e uma faixa "SEM LEITURA" marca o trecho; nada é ligado por cima nem repetido da leitura anterior. Esses registros ficam de fora das médias, e o aviso acima do gráfico diz de quando a quando foi a falha.
+- **Gráfico:** refúgio em linha cheia e, na temperatura, a rua tracejada; faixas de Atenção (amarelo) e Grave (vermelho) com os limites escritos; unidades nos eixos e legenda. Passar o mouse, ou focar o gráfico e usar as setas, mostra a leitura de cada hora (a falha aparece como "sem leitura").
+- **Números do período:** média no refúgio, média na rua, diferença média e horas acima de 32 °C (na umidade: média, mínima, horas abaixo de 40% e abaixo de 30%), e as horas fora do conforto por qualquer motivo.
+- **Ocorrências:** trechos seguidos em Atenção, em Grave ou com falha de sensor, do mais grave para o mais leve, com início, motivo, pior valor e duração.
+- **Código:** a lógica (janela do período, recorte por refúgio, médias, horas e ocorrências) fica em `historico/logica.ts`, sem nada de tela, e é a parte testada. As telas são `Historico.tsx` e `GraficoHistorico.tsx`; o estilo, em `historico/historico.css`.
+- **Fora deste card:** "Por dia" (agrupamento diário), exportar CSV, imprimir relatório e o limite de datas além dos 5 dias simulados.
+
+## Dispositivos, manutenção, cadastro e perfil
+
+Com estas telas o menu lateral abre **todas** as telas do dashboard (não há mais esqueleto "em breve").
+
+**Dispositivos** (`#/dispositivos`, P5): resumo (online, falha de sensor, sem comunicação e bateria baixa) e a lista de todos os dispositivos com status, última leitura, bateria, sinal Wi-Fi e próxima manutenção. Os que têm **problema** (falha de sensor ou sem comunicação) vêm primeiro e em destaque, e dá para filtrar por "Com problema" e "Em manutenção" e buscar por refúgio ou código (RF018 e RF019). O status segue a RN11. **"Em manutenção" é a situação do cadastro, não um status**: o dispositivo desligado de propósito não entra na contagem de falha de comunicação. O **detalhe** (`#/dispositivos/<id>`) mostra os sensores (com falha de sensor, temperatura e umidade aparecem com defeito e o Wi-Fi continua funcionando), os dados do equipamento e o chamado. A **credencial** (rotacionar e revogar a chave, com confirmação) só aparece para a administração, e a chave nunca é mostrada inteira, nem na tela nem no console: só o final mascarado (RN12 e RN21).
+
+**Manutenção** (`#/manutencao`, P7): os chamados dos dispositivos, da prioridade mais alta para a mais baixa. A **prioridade é calculada** (os dados não a trazem): alta se o dispositivo está sem comunicação ou com falha de sensor, média com bateria abaixo de 20%, baixa nos demais casos. Mostra o resumo, o prazo e a equipe (ou "Sem responsável") e exporta o relatório em **CSV** (sem a chave e sem dado pessoal, e com proteção contra fórmula de planilha).
+
+**Cadastro** (`#/cadastro`, P6, só administração): cadastra o refúgio e o dispositivo vinculado a ele. A localização se escolhe **no mapa** (clicar ou arrastar o pino) ou se digita; a latitude e a longitude alimentam o mapa. Validações: campos obrigatórios, coordenadas válidas **e dentro de Santo André**, nome de refúgio único, código no formato `RC-00` e **identificador único** ("RC-03 já está vinculado a Sala Fresca Centro. Um dispositivo só pode ter um refúgio", RN07), horário de abertura antes do de fechamento e intervalo de envio entre 10 e 3600 s. **Onde grava:** só nos dados simulados da **sessão** do navegador (`dados/armazem.ts`, no `sessionStorage`): o refúgio novo aparece na lista, no mapa, na visão geral e nos dispositivos, mas some ao fechar a aba e **não altera o app nem o repositório** (o app roda em outra porta e não compartilha esse armazenamento; a integração real é do backend, Sprint 3). O refúgio novo nasce sem leitura, então aparece "Sem comunicação" até a primeira.
+
+**Configurações do perfil** (`#/configuracoes`, P8): nome, e-mail institucional (só leitura) e troca de senha, só os dados da Tabela 3 da LGPD, sem foto, telefone, cargo ou setor. É uma **simulação**: o nome novo aparece no menu lateral só nesta sessão e a senha nova **não é guardada em lugar nenhum** (a senha de demonstração continua valendo). A troca confere a senha atual, 8 caracteres ou mais, diferente da atual e confirmação igual.
+
+- **Código:** a lógica (status e ordem, prioridade e CSV, validação do cadastro e do perfil, dados da sessão) fica em `dispositivos/logica.ts`, `manutencao/logica.ts`, `cadastro/validacao.ts`, `perfil/logica.ts` e `dados/armazem.ts`, sem nada de tela, e é a parte testada. As telas são `Dispositivos.tsx`, `DetalheDispositivo.tsx`, `Manutencao.tsx`, `Cadastro.tsx` (com `MapaDeLocalizacao.tsx`) e `Perfil.tsx`; o estilo, em `gestao.css`.
+- **Fora dos protótipos:** cadastro de usuários do dashboard (Sprint 3), desvincular dispositivo, busca de endereço por texto no mapa, atribuir equipe a um chamado e abrir chamado (o Figma mostra os botões; aqui são só leitura).
 
 ## O que esta base ainda não tem
 
-Esta é a **base** dos dois protótipos: os dois abrem, mostram os dados simulados e usam os tokens e as regras compartilhadas, com uma tela inicial simples. As telas completas do Figma (mapa, detalhe, histórico, cadastro, manutenção e os estados de exceção), o login e o controle de acesso por perfil, a permissão da localização e a escolha do bairro entram nos cards seguintes, sobre esta mesma base.
+Os dois protótipos abrem, mostram os dados simulados e usam os tokens e as regras compartilhadas. No app, a tela inicial de refúgios (A1) já está pronta (card #70), no celular, no tablet e no computador: mapa do OpenStreetMap (Leaflet, sem chave nem servidor) com os pinos, lista por distância, filtros, estados de carregamento e de lista vazia, e a escolha do bairro. No dashboard, todas as telas do Figma já existem (seções acima), com o login e o controle de acesso por perfil.
+
+Ainda faltam, nos cards seguintes e sobre esta mesma base:
+
+- No app: a permissão da localização no aparelho (#72), o detalhe do refúgio (#74), as telas Sobre e Instalar e os demais estados de exceção.
+
+## Acessibilidade dos protótipos (card #68)
+
+Conferido nos dois protótipos do Figma com a fórmula de contraste do WCAG 2.1 (AA: 4,5:1 para texto normal e 3:1 para texto grande).
+
+### O que foi ajustado
+
+**App (28 telas, 508 textos)**
+- Contraste: só os números dos passos em "Baixar para Android" falhavam (laranja #F5A11D sobre branco, 2,1:1). Agora usam a nova cor `sol-texto` #A86400 (4,7:1). Os demais textos e selos ficam entre 5,0:1 e 16,5:1.
+- Fonte: os 23 textos de 13 px passaram para 14 px. Mínimo do app: 14 px para texto de apoio e 16 px para o texto principal. Títulos e temperatura vão de 22 a 88 px.
+- Alvo de toque: no mínimo 48 px de altura em "Escolher bairro", "Trocar bairro", "Voltar", filtros e faixa "Instale o Solaris". Botões (56 px), linhas da lista (62 a 127 px) e abas (75 px) já passavam.
+- Nível de conforto: o selo tem cor, palavra e ícone (Grave, Atenção, Confortável, Sem nível) na lista, no detalhe e nos estados.
+
+**Dashboard (43 telas)**
+- Contraste: nenhum texto ou selo abaixo do AA. A menor razão é 5,3:1.
+- Teclado e foco: seção P9 no Figma e prancha `assets/prototipos/dashboard-teclado-foco.png` (P1 Acesso, P2 Visão geral, P3 Refúgios lista). O Tab segue a ordem numerada: pular para o conteúdo, menu lateral de cima para baixo, depois o conteúdo da esquerda para a direita e de cima para baixo. O botão desativado ("Anterior") fica fora da ordem.
+- Foco visível: anel de 3 px afastado 3 px. Verde #17402B sobre fundo claro (11,6:1) e amarelo #F2B540 sobre o menu verde (6,3:1).
+- Teclas: Enter ativa botões e links, as setas trocam Lista/Mapa e o período, e Esc fecha diálogos e devolve o foco a quem os abriu.
+- Nome e papel para leitor de tela: os elementos interativos do painel já têm papel e nome nas camadas (ex.: "Botão — Entrar", "Campo — E-mail", "Link — Ver histórico completo").
+
+### Fica para a Sprint 3
+- Pinos do mapa do app: o pino mostra número e cor. A palavra e o ícone do nível estão na linha da lista com o mesmo número. Avaliar um ícone dentro do pino.
+- Camadas do app com papel e nome (ex.: "Botão — Voltar") e texto alternativo do mapa.
+- Textos de 12 px do painel (legendas e eixos do gráfico): avaliar 14 px.
+- Ordem de foco das telas P4 a P8 do painel, no mesmo padrão.
+- Teste com leitor de tela (TalkBack e NVDA) e com pessoas idosas.
