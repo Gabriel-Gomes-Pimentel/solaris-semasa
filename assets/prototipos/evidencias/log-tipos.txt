@@ -1,0 +1,21 @@
+Data: 2026-11-06 14:26:05 -0300
+Commit: 4d51b7f
+Comando: npm run tipos
+
+
+> solaris-prototipos@0.1.0 tipos
+> npm run tipos -w @solaris/compartilhado && npm run tipos -w @solaris/dashboard && npm run tipos -w @solaris/app
+
+
+> @solaris/compartilhado@0.1.0 tipos
+> tsc -p tsconfig.json
+
+
+> @solaris/dashboard@0.1.0 tipos
+> tsc -p tsconfig.json
+
+
+> @solaris/app@0.1.0 tipos
+> tsc -p tsconfig.json
+
+exit=0

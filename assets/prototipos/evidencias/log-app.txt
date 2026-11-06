@@ -1,0 +1,41 @@
+Data: 2026-11-06 14:26:05 -0300
+Commit: 4d51b7f
+Comando: npm run test -w @solaris/app -- --reporter=verbose
+
+
+> @solaris/app@0.1.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v4.1.12 src/app
+
+ ✓ src/casos.test.ts > app: lista e distância (US-10, CR01 do #70; RN18) > CT-A01 ordena por proximidade da posição padrão, do mais perto ao mais longe, com números 1..n 3ms
+ ✓ src/casos.test.ts > app: lista e distância (US-10, CR01 do #70; RN18) > CT-A02 ao escolher o bairro Vila Assunção, a lista é refeita a partir dele: o primeiro é o refúgio mais perto do bairro 1ms
+ ✓ src/casos.test.ts > app: lista e distância (US-10, CR01 do #70; RN18) > CT-A03 busca de bairro sem acento e sem maiúscula acha o bairro; nome inexistente devolve nulo (RN18) 0ms
+ ✓ src/casos.test.ts > app: localização no aparelho (US-10, CR02 do #72; RN18) > CT-A10 localização concedida: a posição lida (arredondada) ordena a lista a partir do aparelho 1ms
+ ✓ src/casos.test.ts > app: localização no aparelho (US-10, CR02 do #72; RN18) > CT-A11 localização negada ou sem suporte: devolve nulo, e o bairro escolhido à mão continua ordenando (CT-A02) 1ms
+ ✓ src/casos.test.ts > app: filtros da lista (US-10, CR03 do #70) > CT-A04 'Funcionando agora' deixa só refúgios abertos no instante de referência 0ms
+ ✓ src/casos.test.ts > app: filtros da lista (US-10, CR03 do #70) > CT-A05 filtro de tipo 'Local fechado' deixa só refúgios fechados (tipo fechado) 0ms
+ ✓ src/casos.test.ts > app: nível de conforto e exceções (RN02, RN05, RN11, RN17) > CT-A06 as faixas da RN02 nas fronteiras: 28,9/40 confortável; 29/40 atenção; 32/50 grave; 25/29 grave 0ms
+ ✓ src/casos.test.ts > app: nível de conforto e exceções (RN02, RN05, RN11, RN17) > CT-A07 refúgio com sensor com falha (Parque Central, RC-10) não mostra nível (RN01, RN17) 0ms
+ ✓ src/casos.test.ts > app: nível de conforto e exceções (RN02, RN05, RN11, RN17) > CT-A08 refúgio sem comunicação há mais de 2× o intervalo (Centro Esportivo Jardim) não mostra nível (RN05, RN11) 0ms
+ ✓ src/casos.test.ts > app: nível de conforto e exceções (RN02, RN05, RN11, RN17) > CT-A09 refúgio online (Praça do Carmo) mostra o nível grave da leitura, sem inventar outro 0ms
+ ✓ src/detalhe.test.ts > detalhe com dado atual (CR01, RN02, RN04) > confortável: temperatura, umidade, hora e a frase 'Pode ficar aqui.' 14ms
+ ✓ src/detalhe.test.ts > detalhe com dado atual (CR01, RN02, RN04) > atenção e grave trazem a orientação do nível 1ms
+ ✓ src/detalhe.test.ts > campo ausente na leitura atual (nunca vira 0) > umidade ou temperatura sem medida aparecem como '—', não como 0 0ms
+ ✓ src/detalhe.test.ts > exceções: nunca aparecem como condição atual (CR02, RN05, RN11, RN17, RN20) > sem comunicação recente mostra o último sinal e nenhum nível 0ms
+ ✓ src/detalhe.test.ts > exceções: nunca aparecem como condição atual (CR02, RN05, RN11, RN17, RN20) > leitura de mais de 3 h vira 'Sem dado recente', sem nível 0ms
+ ✓ src/detalhe.test.ts > exceções: nunca aparecem como condição atual (CR02, RN05, RN11, RN17, RN20) > falha de sensor não mostra temperatura nem nível, e não repete a última leitura 0ms
+ ✓ src/detalhe.test.ts > exceções: nunca aparecem como condição atual (CR02, RN05, RN11, RN17, RN20) > sem conexão, até o refúgio online vira 'não confirmado', sem nível e sem temperatura 0ms
+ ✓ src/detalhe.test.ts > exceções: nunca aparecem como condição atual (CR02, RN05, RN11, RN17, RN20) > sem conexão, quem já estava sem comunicação continua com o texto do próprio status 0ms
+ ✓ src/detalhe.test.ts > sem dado técnico (CR03, RN21) > nenhum texto do detalhe cita código, chave, bateria, sinal ou firmware, em nenhuma situação 1ms
+ ✓ src/detalhe.test.ts > mapa de calor do detalhe (RN05, RN11, RN17) > só entram refúgios online, com temperatura atual 1ms
+ ✓ src/detalhe.test.ts > mapa de calor do detalhe (RN05, RN11, RN17) > refúgio sem comunicação, sem dado recente ou com falha de sensor fica de fora 0ms
+ ✓ src/detalhe.test.ts > mapa de calor do detalhe (RN05, RN11, RN17) > sem refúgio com leitura atual não há pontos de calor 0ms
+
+ Test Files  2 passed (2)
+      Tests  23 passed (23)
+   Start at  14:26:05
+   Duration  393ms (transform 243ms, setup 0ms, import 345ms, tests 27ms, environment 0ms)
+
+exit=0
