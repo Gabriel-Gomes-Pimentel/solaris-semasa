@@ -63,6 +63,8 @@ export const coresApp = {
   folha: "#1F7A47",
   sol: "#F5A11D",
   "sol-claro": "#FFC857",
+  /** Laranja do sol para TEXTO sobre fundo claro (4,7:1 sobre branco); o `sol` só serve para barras e preenchimentos. */
+  "sol-texto": "#A86400",
   "sobre-floresta": "#FFFFFF",
   "floresta-suave": "#E3EDDF",
   conf: "#1B7F46",

@@ -44,6 +44,7 @@ O app e o dashboard têm estilos visuais próprios, por decisão do grupo: o app
 | tinta-suave | #435046 | floresta | #0B4A2B |
 | folha | #1F7A47 | sol | #F5A11D |
 | sol-claro | #FFC857 | floresta-suave | #E3EDDF |
+| sol-texto | #A86400 | | |
 | sobre-floresta | #FFFFFF | conf | #1B7F46 |
 | conf-suave | #E1F0E5 | sobre-conf | #FFFFFF |
 | atencao | #F7B500 | atencao-suave | #FFF1C7 |
@@ -129,7 +130,7 @@ A fonte de verdade do código é `src/compartilhado/src/tokens.ts`. Quem for com
 | Segmento (filtro) | Ativo, Inativo |
 | Barra inferior | Refúgios, Sobre, Instalar |
 | Barra inferior (instalado) | Refúgios, Sobre, Compartilhar |
-| Botão de instalação | Google Play, App Store, Pelo site |
+| Botão de instalação | Google Play, App Store, Pelo site (no código só existe "Pelo site": as lojas ficam fora do escopo do MVP) |
 | Aviso fixo | "Não é alerta oficial. Alertas: Defesa Civil." (único) |
 | Linha de refúgio | Nome, distância, tipo, selo de nível e funcionamento (único) |
 
