@@ -6,7 +6,7 @@
  * diz "Agora não" ou o navegador não entrega a posição, a saída é a mesma, escolher o bairro.
  * Ao abrir, o foco vai para o título, para o leitor de tela anunciar a tela nova.
  */
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import iconeCadeado from "../assets/icone-cadeado.svg";
 import iconeLocal from "../assets/icone-local.svg";
 import { AvisoOficial, Cabecalho } from "./Moldura.tsx";
@@ -83,16 +83,20 @@ interface PropsLocalizacaoNegada {
 
 /**
  * Localização não usada (recusada ou sem resposta do aparelho): oferece escolher o bairro ou tentar de novo.
- * Quando a leitura falhou, o leitor de tela ouve uma frase simples, sem o motivo técnico.
+ * Quando a leitura falhou, o leitor de tela ouve uma frase simples, sem o motivo técnico. A região de aviso
+ * já existe vazia quando a tela abre e a frase entra depois, porque leitor de tela costuma ignorar um
+ *  que nasce com o texto pronto.
  */
 export function LocalizacaoNegada({ falhou, aoEscolherBairro, aoTentarDeNovo }: PropsLocalizacaoNegada) {
+  const [aviso, definirAviso] = useState('');
+  useEffect(() => {
+    definirAviso(falhou ? 'Não deu para achar sua localização.' : '');
+  }, [falhou]);
   return (
     <TelaLocalizacao titulo="Escolha seu bairro" apoio="Sem usar sua localização.">
-      {falhou && (
-        <p className="visualmente-oculto" role="status">
-          Não deu para achar sua localização.
-        </p>
-      )}
+      <p className="visualmente-oculto" role="status">
+        {aviso}
+      </p>
       <button
         type="button"
         className="botao-principal app-texto-corpo-forte"
