@@ -4,3 +4,9 @@ dist/
 *.tsbuildinfo
 .vite/
 npm-debug.log*
+# Instalador Android e chaves de assinatura (card #77): nunca vão para o Git
+*.apk
+*.aab
+*.jks
+*.keystore
+app/dist-inst/
