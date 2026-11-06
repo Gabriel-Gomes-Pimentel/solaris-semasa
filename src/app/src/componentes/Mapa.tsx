@@ -13,8 +13,9 @@
 import { divIcon, latLng, latLngBounds, point } from "leaflet";
 import { useEffect, useMemo } from "react";
 import { MapContainer, Marker, TileLayer, useMap } from "react-leaflet";
-import { ROTULO_NIVEL, ROTULO_STATUS, type Posicao } from "@solaris/compartilhado";
+import { ROTULO_NIVEL, ROTULO_STATUS, pontosDeCalor, type Posicao } from "@solaris/compartilhado";
 import type { ItemRefugio } from "../itens.ts";
+import { CamadaDeCalor } from "./CalorDoRefugio.tsx";
 
 /** Endereço das imagens do mapa e atribuição exigida pelo OpenStreetMap. */
 const TILES_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
@@ -45,6 +46,8 @@ interface PropsMapa {
   /** Refúgio selecionado (pino destacado e linha destacada na lista). */
   selecionado?: string | null;
   aoSelecionar?: (refugioId: string) => void;
+  /** Pinta o mapa de calor do dashboard sob os pinos (só refúgios com leitura atual). */
+  calor?: boolean;
 }
 
 /** Ícone da marca "Você": o ponto de sol com o rótulo ao lado. */
@@ -123,7 +126,7 @@ function AjustarMapa() {
   return null;
 }
 
-export function Mapa({ itens, posicao, selecionado = null, aoSelecionar }: PropsMapa) {
+export function Mapa({ itens, posicao, selecionado = null, aoSelecionar, calor = false }: PropsMapa) {
   const pontos = useMemo(() => [posicao, ...itens.map((i) => i.refugio)], [posicao, itens]);
   const itemSelecionado = itens.find((i) => i.refugio.id === selecionado) ?? null;
   const descricao =
@@ -148,6 +151,7 @@ export function Mapa({ itens, posicao, selecionado = null, aoSelecionar }: Props
         <Enquadrar pontos={pontos} />
         <MostrarSelecionado ponto={itemSelecionado?.refugio ?? null} />
         <AjustarMapa />
+        {calor && <CamadaDeCalor pontos={pontosDeCalor(itens)} />}
         <Marker
           position={latLng(posicao.latitude, posicao.longitude)}
           icon={ICONE_VOCE}

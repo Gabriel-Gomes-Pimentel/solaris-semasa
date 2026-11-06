@@ -206,3 +206,28 @@ export const ROTULO_STATUS: Record<StatusDispositivo, string> = {
   sem_comunicacao: "Sem comunicação",
   falha_sensor: "Falha de sensor",
 };
+
+/**
+ * Orientação curta de cada nível, para quem está no refúgio (RN04). Nos níveis atenção e grave a frase manda
+ * buscar sombra, se hidratar ou reduzir a exposição ao calor; no confortável diz só que pode ficar. A frase do
+ * nível grave cita o 192 (SAMU) para quem passar mal; ela não é alerta oficial (RN06). Textos do Figma A3,
+ * ainda a validar com o SEMASA e a Secretaria de Saúde.
+ */
+export const ORIENTACAO_NIVEL: Record<Nivel, string> = {
+  confortavel: "Pode ficar aqui.",
+  atencao: "Beba água. Fique na sombra.",
+  grave: "Fique em local fresco. Passou mal? Ligue 192.",
+};
+
+/** Tempo, em segundos, a partir do qual uma leitura antiga deixa de ser "último sinal" e vira "sem dado recente" (3 h). */
+export const LIMITE_DADO_RECENTE_S = 3 * 60 * 60;
+
+/**
+ * Diz se a leitura é recente o bastante para ser mostrada como "último sinal" do refúgio sem comunicação
+ * (RN05 e RN11, A4 do Figma). Passou de 3 h, o app diz "Sem dado recente". Sem leitura, nunca é recente.
+ * Isto só muda o texto da tela: o status continua sendo o de `calcularStatus`, e nenhuma das duas situações
+ * mostra nível (RN17).
+ */
+export function ultimoSinalRecente(leitura: Leitura | null, agora: string): boolean {
+  return leitura !== null && segundosDesde(leitura.coletada_em, agora) <= LIMITE_DADO_RECENTE_S;
+}
