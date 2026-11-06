@@ -885,18 +885,22 @@ img {
 }
 
 .calor-legenda {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: var(--app-esp-1) var(--app-esp-4);
   color: var(--app-cor-tinta-suave);
 }
 
-.calor-legenda span:last-child {
-  text-align: right;
+.calor-legenda p {
+  flex-basis: 100%;
+  margin: 0;
 }
 
 .calor-barra {
-  grid-column: 1 / -1;
+  flex-basis: 100%;
+  width: 160px;
+  max-width: 100%;
   height: 10px;
   border-radius: 999px;
   background: linear-gradient(90deg, var(--app-cor-conf), var(--app-cor-atencao), var(--app-cor-grave));

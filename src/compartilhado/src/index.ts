@@ -8,6 +8,7 @@
 export * from "./tipos.ts";
 export * from "./regras.ts";
 export * from "./bairros.ts";
+export * from "./calor.ts";
 export * from "./tokens.ts";
 export * from "./agora.ts";
 export * from "./dados/index.ts";

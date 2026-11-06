@@ -3,8 +3,7 @@
  * conexão, e cada exceção tem o seu texto, sem nível e sem dado técnico (RN05, RN11, RN17, RN20 e RN21).
  */
 import { describe, expect, it } from "vitest";
-import { AGORA, POSICAO_PADRAO, refugios } from "@solaris/compartilhado";
-import { pontosDeCalor } from "./pontosCalor.ts";
+import { AGORA, POSICAO_PADRAO, pontosDeCalor, refugios } from "@solaris/compartilhado";
 import { montarDetalhe } from "./detalhe.ts";
 import { montarItens } from "./itens.ts";
 

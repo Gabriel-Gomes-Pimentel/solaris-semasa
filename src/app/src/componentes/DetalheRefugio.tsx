@@ -8,10 +8,9 @@
  * aparece (RN21) e o aviso de que não é alerta oficial fica no rodapé (RN06).
  */
 import { useEffect, useRef } from "react";
-import { abertoAgora, formatarNumero, textoFuncionamento } from "@solaris/compartilhado";
+import { abertoAgora, formatarNumero, pontosDeCalor, textoFuncionamento } from "@solaris/compartilhado";
 import { montarDetalhe, type SituacaoDetalhe } from "../detalhe.ts";
 import type { ItemRefugio } from "../itens.ts";
-import { pontosDeCalor } from "../pontosCalor.ts";
 import { CalorDoRefugio } from "./CalorDoRefugio.tsx";
 import { AvisoOficial } from "./Moldura.tsx";
 

@@ -6,8 +6,8 @@
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { useEffect, useRef, useState } from "react";
-import { POSICAO_PADRAO, formatarNumero, horaDe, ROTULO_NIVEL, ROTULO_STATUS } from "@solaris/compartilhado";
-import { camadaDeCalor } from "./calor.ts";
+import { LEGENDA_CALOR, POSICAO_PADRAO, formatarNumero, horaDe, pontosDeCalor, ROTULO_NIVEL, ROTULO_STATUS } from "@solaris/compartilhado";
+import { camadaDeCalor } from "@solaris/compartilhado/calor-leaflet";
 import { precisamDeAtencao, type LinhaRefugio } from "./logica.ts";
 import { SeloNivel, SeloStatus } from "./Selos.tsx";
 
@@ -116,7 +116,7 @@ export function Mapa({ linhas, modo }: Props) {
   useEffect(() => {
     const m = mapa.current;
     if (!m || modo !== "calor") return;
-    const calor = camadaDeCalor(linhas, m).addTo(m);
+    const calor = camadaDeCalor(pontosDeCalor(linhas), m, ["--painel-cor-confortavel", "--painel-cor-atencao", "--painel-cor-grave"]).addTo(m);
     return () => {
       calor.remove();
     };
@@ -139,10 +139,10 @@ export function Mapa({ linhas, modo }: Props) {
         {modo === "calor" ? (
           <div className="legenda-calor painel-texto-tabela">
             <span className="legenda-calor-barra" aria-hidden="true" />
-            <span>Mais fresco (até 26 °C)</span>
-            <span>29 °C: Atenção</span>
-            <span>32 °C ou mais: Grave</span>
-            <p className="apoio">Média das temperaturas dos refúgios com leitura atual; a cor some longe dos sensores. Sem comunicação e falha de sensor não entram.</p>
+            <span>{LEGENDA_CALOR.fresco}</span>
+            <span>{LEGENDA_CALOR.atencao}</span>
+            <span>{LEGENDA_CALOR.grave}</span>
+            <p className="apoio">{LEGENDA_CALOR.nota}</p>
           </div>
         ) : null}
         <ul className="legenda painel-texto-tabela" aria-label="Legenda do mapa">

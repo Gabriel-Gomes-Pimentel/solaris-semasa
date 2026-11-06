@@ -1,6 +1,7 @@
 /**
  * Mapa de calor no detalhe do refúgio (card #74): um mapa pequeno do OpenStreetMap, centrado no refúgio, com a
- * temperatura média ponderada dos refúgios com leitura atual pintada por cima, do verde ao vermelho.
+ * temperatura média ponderada dos refúgios com leitura atual pintada por cima, do verde ao vermelho. A camada, o
+ * cálculo, as cores e a legenda são os mesmos do mapa de calor do dashboard (`@solaris/compartilhado`).
  *
  * Só aparece quando o refúgio tem nível atual. Sem comunicação, sem dado recente, falha de sensor ou sem
  * internet, o detalhe não mostra temperatura e este mapa também não aparece (CR02, RN05, RN11, RN17 e RN20).
@@ -10,9 +11,8 @@
 import { divIcon, latLng } from "leaflet";
 import { useEffect } from "react";
 import { MapContainer, Marker, TileLayer, useMap } from "react-leaflet";
-import type { Nivel } from "@solaris/compartilhado";
-import { camadaDeCalor } from "../calor.ts";
-import type { PontoCalor } from "../pontosCalor.ts";
+import { LEGENDA_CALOR, type Nivel, type PontoCalor } from "@solaris/compartilhado";
+import { camadaDeCalor } from "@solaris/compartilhado/calor-leaflet";
 
 const TILES_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 const ATRIBUICAO = '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
@@ -32,7 +32,7 @@ interface PropsCalor {
 function Calor({ pontos }: { pontos: PontoCalor[] }) {
   const mapa = useMap();
   useEffect(() => {
-    const camada = camadaDeCalor(pontos, mapa).addTo(mapa);
+    const camada = camadaDeCalor(pontos, mapa, ["--app-cor-conf", "--app-cor-atencao", "--app-cor-grave"]).addTo(mapa);
     return () => {
       camada.remove();
     };
@@ -68,10 +68,11 @@ export function CalorDoRefugio({ nome, latitude, longitude, nivel, pontos }: Pro
       </MapContainer>
       <div className="calor-legenda app-texto-apoio-pequeno">
         <span className="calor-barra" aria-hidden="true" />
-        <span>Mais fresco</span>
-        <span>Mais quente</span>
+        <span>{LEGENDA_CALOR.fresco}</span>
+        <span>{LEGENDA_CALOR.atencao}</span>
+        <span>{LEGENDA_CALOR.grave}</span>
+        <p className="apoio">{LEGENDA_CALOR.nota}</p>
       </div>
-      <p className="apoio app-texto-apoio-pequeno">Média da temperatura dos refúgios com leitura atual. Não é alerta oficial.</p>
     </section>
   );
 }
