@@ -183,7 +183,7 @@
   isolation: isolate; /* as camadas do mapa ficam dentro da caixa e não passam por cima do menu */
   height: 560px;
   overflow: hidden;
-  background: #e9efe6;
+  background: var(--painel-cor-superficie-suave);
   border: 1px solid var(--painel-cor-borda);
   border-radius: var(--painel-raio-medio);
 }
@@ -508,4 +508,9 @@ select.campo {
   background-position: right 16px center;
   background-size: 12px 8px;
   cursor: pointer;
+}
+
+/* Aviso de que o nível não é alerta oficial, no fim das telas que mostram o nível (RN06). */
+.aviso-oficial {
+  margin-top: var(--painel-espaco-5);
 }

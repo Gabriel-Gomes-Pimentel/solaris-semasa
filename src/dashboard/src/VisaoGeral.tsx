@@ -15,7 +15,7 @@ import {
   type Refugio,
 } from "@solaris/compartilhado";
 import type { CSSProperties } from "react";
-import { SeloNivel, SeloStatus } from "./refugios/Selos.tsx";
+import { AvisoOficial, SeloNivel, SeloStatus } from "./refugios/Selos.tsx";
 
 /** Uma linha da tabela, com os valores já calculados. */
 interface LinhaRefugio {
@@ -84,6 +84,7 @@ export function VisaoGeral() {
           </tbody>
         </table>
       </div>
+      <AvisoOficial />
     </>
   );
 }
