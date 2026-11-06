@@ -863,3 +863,41 @@ img {
   color: var(--app-cor-floresta);
   text-align: center;
 }
+
+/* Mapa de calor do detalhe (card #74): mapa pequeno e parado, com a rampa verde, amarelo e vermelho embaixo. */
+.calor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-esp-2);
+  padding: var(--app-esp-4) var(--app-margem-tela) 0;
+}
+
+.calor-titulo {
+  color: var(--app-cor-tinta-suave);
+  text-transform: uppercase;
+}
+
+.calor-mapa {
+  height: 160px;
+  border: 1px solid var(--app-cor-linha);
+  border-radius: var(--app-raio-medio);
+  background: var(--app-cor-mapa-base);
+}
+
+.calor-legenda {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--app-esp-1) var(--app-esp-4);
+  color: var(--app-cor-tinta-suave);
+}
+
+.calor-legenda span:last-child {
+  text-align: right;
+}
+
+.calor-barra {
+  grid-column: 1 / -1;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--app-cor-conf), var(--app-cor-atencao), var(--app-cor-grave));
+}

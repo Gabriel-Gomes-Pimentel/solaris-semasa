@@ -4,6 +4,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { AGORA, POSICAO_PADRAO, refugios } from "@solaris/compartilhado";
+import { pontosDeCalor } from "./pontosCalor.ts";
 import { montarDetalhe } from "./detalhe.ts";
 import { montarItens } from "./itens.ts";
 
@@ -62,5 +63,25 @@ describe("sem dado técnico (CR03, RN21)", () => {
         expect(texto).not.toMatch(/RC-\d|chave|••|bateria|wi-?fi|firmware|dBm/i);
       }
     }
+  });
+});
+
+describe("mapa de calor do detalhe (RN05, RN11, RN17)", () => {
+  const pontos = pontosDeCalor(itens);
+
+  it("só entram refúgios online, com temperatura atual", () => {
+    expect(pontos).toHaveLength(itens.filter((i) => i.status === "online").length);
+    pontos.forEach((p) => expect(Number.isFinite(p.t)).toBe(true));
+  });
+
+  it("refúgio sem comunicação, sem dado recente ou com falha de sensor fica de fora", () => {
+    for (const nome of ["Centro Esportivo Jardim", "Escola Vila Luzita", "Parque Central"]) {
+      const { latitude, longitude } = de(nome).refugio;
+      expect(pontos.some((p) => p.lat === latitude && p.lng === longitude)).toBe(false);
+    }
+  });
+
+  it("sem refúgio com leitura atual não há pontos de calor", () => {
+    expect(pontosDeCalor([de("Parque Central"), de("Escola Vila Luzita")])).toEqual([]);
   });
 });

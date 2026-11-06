@@ -11,10 +11,14 @@ import { useEffect, useRef } from "react";
 import { abertoAgora, formatarNumero, textoFuncionamento } from "@solaris/compartilhado";
 import { montarDetalhe, type SituacaoDetalhe } from "../detalhe.ts";
 import type { ItemRefugio } from "../itens.ts";
+import { pontosDeCalor } from "../pontosCalor.ts";
+import { CalorDoRefugio } from "./CalorDoRefugio.tsx";
 import { AvisoOficial } from "./Moldura.tsx";
 
 interface PropsDetalhe {
   item: ItemRefugio;
+  /** Todos os refúgios, para o mapa de calor (só os com leitura atual entram). */
+  todos: ItemRefugio[];
   agora: string;
   semConexao: boolean;
   /** Volta para a lista. */
@@ -60,7 +64,7 @@ function Icone({ situacao, nivel }: { situacao: SituacaoDetalhe; nivel: string |
   );
 }
 
-export function DetalheRefugio({ item, agora, semConexao, aoVoltar }: PropsDetalhe) {
+export function DetalheRefugio({ item, todos, agora, semConexao, aoVoltar }: PropsDetalhe) {
   const { refugio, distanciaKm } = item;
   const detalhe = montarDetalhe(item, semConexao, agora);
   const tom = detalhe.nivel ?? "sem-nivel";
@@ -119,6 +123,16 @@ export function DetalheRefugio({ item, agora, semConexao, aoVoltar }: PropsDetal
           )}
           <p className="app-texto-apoio">{detalhe.apoio}</p>
         </header>
+
+        {detalhe.nivel && (
+          <CalorDoRefugio
+            nome={refugio.nome}
+            latitude={refugio.latitude}
+            longitude={refugio.longitude}
+            nivel={detalhe.nivel}
+            pontos={pontosDeCalor(todos)}
+          />
+        )}
 
         <section className="detalhe-corpo" aria-label="O que fazer">
           <p className="detalhe-orientacao app-texto-corpo-forte">{detalhe.orientacao}</p>

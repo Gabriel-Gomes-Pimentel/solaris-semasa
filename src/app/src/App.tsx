@@ -116,7 +116,7 @@ export function App() {
   // Detalhe do refúgio (Figma A3 e A4, card #74): ocupa a tela toda; "Voltar" devolve à lista.
   const itemAberto = aberto ? itens.find((i) => i.refugio.id === aberto) : undefined;
   if (itemAberto) {
-    return <DetalheRefugio item={itemAberto} agora={AGORA} semConexao={semConexao} aoVoltar={() => setAberto(null)} />;
+    return <DetalheRefugio item={itemAberto} todos={montarItens(refugios, SEM_FILTROS, posicao, AGORA)} agora={AGORA} semConexao={semConexao} aoVoltar={() => setAberto(null)} />;
   }
 
   // Lista vazia (Figma 93:524): sem o contexto do cabeçalho, a faixa de instalação e o "Escolher bairro".
