@@ -3,11 +3,14 @@
  * "Ao ar livre" e "Local fechado" se excluem; tocar de novo no filtro ativo desfaz. Os filtros mudam
  * a lista e o mapa.
  */
-import type { FiltrosRefugio, TipoRefugio } from "@solaris/compartilhado";
+import { LEGENDA_CALOR, type FiltrosRefugio, type TipoRefugio } from "@solaris/compartilhado";
 
 interface PropsFiltros {
   filtros: FiltrosRefugio;
   aoMudar: (filtros: FiltrosRefugio) => void;
+  /** Mapa de calor ligado (o mesmo do dashboard): pinta a temperatura no mapa. */
+  calor?: boolean;
+  aoMudarCalor?: (ligado: boolean) => void;
 }
 
 const TIPOS: { tipo: TipoRefugio; rotulo: string }[] = [
@@ -15,9 +18,9 @@ const TIPOS: { tipo: TipoRefugio; rotulo: string }[] = [
   { tipo: "fechado", rotulo: "Local fechado" },
 ];
 
-export function Filtros({ filtros, aoMudar }: PropsFiltros) {
+export function Filtros({ filtros, aoMudar, calor = false, aoMudarCalor }: PropsFiltros) {
   return (
-    <div className="filtros" role="group" aria-label="Filtros dos refúgios">
+    <div className="filtros" role="group" aria-label="Filtros e mapa de calor">
       <button
         type="button"
         className="filtro app-texto-apoio-forte"
@@ -37,6 +40,25 @@ export function Filtros({ filtros, aoMudar }: PropsFiltros) {
           {rotulo}
         </button>
       ))}
+      {aoMudarCalor && (
+        <button
+          type="button"
+          className="filtro app-texto-apoio-forte"
+          aria-pressed={calor}
+          onClick={() => aoMudarCalor(!calor)}
+        >
+          Mapa de calor
+        </button>
+      )}
+      {calor && (
+        <div className="calor-legenda app-texto-apoio-pequeno">
+          <span className="calor-barra" aria-hidden="true" />
+          <span>{LEGENDA_CALOR.fresco}</span>
+          <span>{LEGENDA_CALOR.atencao}</span>
+          <span>{LEGENDA_CALOR.grave}</span>
+          <p className="apoio">{LEGENDA_CALOR.nota}</p>
+        </div>
+      )}
     </div>
   );
 }

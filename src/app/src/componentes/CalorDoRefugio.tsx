@@ -28,8 +28,8 @@ interface PropsCalor {
   pontos: PontoCalor[];
 }
 
-/** Põe a camada de calor sob o pino enquanto o mapa existe. */
-function Calor({ pontos }: { pontos: PontoCalor[] }) {
+/** Põe a camada de calor do dashboard sob os pinos enquanto o mapa existe (usada aqui e no mapa da tela inicial). */
+export function CamadaDeCalor({ pontos }: { pontos: PontoCalor[] }) {
   const mapa = useMap();
   useEffect(() => {
     const camada = camadaDeCalor(pontos, mapa, ["--app-cor-conf", "--app-cor-atencao", "--app-cor-grave"]).addTo(mapa);
@@ -63,7 +63,7 @@ export function CalorDoRefugio({ nome, latitude, longitude, nivel, pontos }: Pro
         keyboard={false}
       >
         <TileLayer url={TILES_URL} attribution={ATRIBUICAO} />
-        <Calor pontos={pontos} />
+        <CamadaDeCalor pontos={pontos} />
         <Marker position={centro} icon={icone} interactive={false} keyboard={false} />
       </MapContainer>
       <div className="calor-legenda app-texto-apoio-pequeno">

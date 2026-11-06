@@ -59,6 +59,8 @@ export function App() {
   /** Bairro escolhido; nulo enquanto vale a posição padrão (RN18). */
   const [bairro, setBairro] = useState<Bairro | null>(null);
   const [escolhendoBairro, setEscolhendoBairro] = useState(false);
+  /** Mapa de calor ligado na tela inicial (o mesmo do dashboard, card #74). */
+  const [calor, setCalor] = useState(false);
   /** Refúgio aberto no detalhe (card #74); nulo mostra a lista. */
   const [aberto, setAberto] = useState<string | null>(null);
   const semConexao = useSemConexao();
@@ -148,8 +150,8 @@ export function App() {
             )}
           </div>
         </div>
-        <Mapa itens={itens} posicao={posicao} selecionado={selecionadoVisivel} aoSelecionar={setSelecionado} />
-        <Filtros filtros={filtros} aoMudar={setFiltros} />
+        <Mapa itens={itens} posicao={posicao} selecionado={selecionadoVisivel} aoSelecionar={setSelecionado} calor={calor && !semConexao} />
+        <Filtros filtros={filtros} aoMudar={setFiltros} calor={calor && !semConexao} aoMudarCalor={semConexao ? undefined : setCalor} />
         {!vazia ? (
           <>
             <div className="lista-titulo app-texto-rotulo">
