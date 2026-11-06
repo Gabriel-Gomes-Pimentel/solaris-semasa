@@ -42,11 +42,9 @@
 #define UMID_GRAVE 30.0
 
 #define INTERVALO_LEITURA 2000
-#define INTERVALO_ATUALIZACAO_TELAS 500
 #define INTERVALO_PISCADA 400
 #define INTERVALO_REINICIO_SENSOR 5000
 #define INTERVALO_VERIFICACAO_TELAS 5000
-#define INTERVALO_DADOS_GPS 3000
 
 LiquidCrystal_I2C lcd27(ENDERECO_LCD_1, COLUNAS_LCD, LINHAS_LCD);
 LiquidCrystal_I2C lcd3F(ENDERECO_LCD_2, COLUNAS_LCD, LINHAS_LCD);
@@ -73,21 +71,16 @@ bool sensorDisponivel = false;
 bool lcdDisponivel = false;
 bool oledDisponivel = false;
 bool amareloPiscando = false;
-bool ledsInicializados = false;
 
 uint8_t enderecoLCD = 0;
 uint8_t enderecoOLED = 0;
 
 EstadoClima estadoAtual = FALHA_SENSOR;
-EstadoClima estadoAnteriorLED = FALHA_SENSOR;
 
 unsigned long ultimaLeitura = 0;
-unsigned long ultimaAtualizacaoTelas = 0;
 unsigned long ultimaPiscada = 0;
 unsigned long ultimaTentativaSensor = 0;
 unsigned long ultimaVerificacaoTelas = 0;
-unsigned long ultimaAtividadeGPS = 0;
-unsigned long bytesGPSRecebidos = 0;
 
 bool dispositivoPresente(TwoWire& barramento, uint8_t endereco) {
   barramento.beginTransmission(endereco);
@@ -120,22 +113,16 @@ const char* nomeEstado() {
 }
 
 bool gpsRecebendoDados() {
-  return bytesGPSRecebidos > 0 &&
-         millis() - ultimaAtividadeGPS <= INTERVALO_DADOS_GPS;
+  return gps.charsProcessed() > 20;
 }
 
 bool gpsTemPosicaoAtual() {
-  return gpsRecebendoDados() &&
-         gps.location.isValid() &&
-         gps.location.age() < 5000;
+  return gps.location.isValid() && gps.location.age() < 5000;
 }
 
 void lerGPS() {
   while (Serial2.available() > 0) {
-    char caractere = static_cast<char>(Serial2.read());
-    ultimaAtividadeGPS = millis();
-    bytesGPSRecebidos++;
-    gps.encode(caractere);
+    gps.encode(Serial2.read());
   }
 }
 
@@ -146,7 +133,7 @@ void iniciarSensor() {
   if (sensorDisponivel) {
     Serial.println("AHT10 inicializado em 0x38.");
   } else {
-    Serial.println("AHT10 indisponivel; nova tentativa em 5 segundos.");
+    Serial.println("Falha ao inicializar o AHT10.");
   }
 }
 
@@ -158,8 +145,6 @@ void lerSensor() {
 
   if (!sensorDisponivel) {
     leituraValida = false;
-    temperatura = NAN;
-    umidade = NAN;
     return;
   }
 
@@ -172,10 +157,7 @@ void lerSensor() {
   if (!recebeuLeitura) {
     leituraValida = false;
     sensorDisponivel = false;
-    ultimaTentativaSensor = millis();
-    temperatura = NAN;
-    umidade = NAN;
-    Serial.println("Falha na leitura do AHT10; tentando reconectar.");
+    Serial.println("AHT10 detectado, mas a leitura falhou.");
     return;
   }
 
@@ -187,14 +169,6 @@ void lerSensor() {
     isfinite(umidade) &&
     umidade >= 0.0 &&
     umidade <= 100.0;
-
-  if (!leituraValida) {
-    sensorDisponivel = false;
-    ultimaTentativaSensor = millis();
-    temperatura = NAN;
-    umidade = NAN;
-    Serial.println("Leitura invalida do AHT10; tentando reconectar.");
-  }
 }
 
 void definirEstado() {
@@ -211,13 +185,6 @@ void definirEstado() {
 }
 
 void atualizarLEDs() {
-  if (!ledsInicializados || estadoAtual != estadoAnteriorLED) {
-    ledsInicializados = true;
-    estadoAnteriorLED = estadoAtual;
-    ultimaPiscada = millis();
-    amareloPiscando = estadoAtual == FALHA_SENSOR;
-  }
-
   digitalWrite(PIN_LED_VERDE, LOW);
   digitalWrite(PIN_LED_AMARELO, LOW);
   digitalWrite(PIN_LED_VERMELHO, LOW);
@@ -387,20 +354,9 @@ void atualizarOLED() {
   oled.print(nomeEstado());
 
   oled.setCursor(0, 56);
-
+  
 
   oled.display();
-}
-
-// Atualiza os displays separadamente da leitura do sensor.
-void atualizarTelas() {
-  if (millis() - ultimaAtualizacaoTelas < INTERVALO_ATUALIZACAO_TELAS) {
-    return;
-  }
-
-  ultimaAtualizacaoTelas = millis();
-  atualizarLCD();
-  atualizarOLED();
 }
 
 void verificarTelas() {
@@ -441,15 +397,10 @@ void imprimirSerial() {
     Serial.print(", ");
     Serial.println(gps.location.lng(), 6);
   } else if (gpsRecebendoDados()) {
-    Serial.print("GPS recebe dados, aguardando posicao valida. Bytes: ");
-    Serial.print(bytesGPSRecebidos);
-    Serial.print(" | Frases validas: ");
-    Serial.print(gps.passedChecksum());
-    Serial.print(" | Frases com erro: ");
-    Serial.println(gps.failedChecksum());
+    Serial.println("GPS recebe dados, aguardando posicao valida.");
   } else {
-    Serial.print("GPS sem dados UART recentes. Bytes recebidos desde a inicializacao: ");
-    Serial.println(bytesGPSRecebidos);
+    Serial.print("GPS sem dados UART. Caracteres recebidos: ");
+    Serial.println(gps.charsProcessed());
   }
 }
 
@@ -490,8 +441,9 @@ void loop() {
     lerSensor();
     definirEstado();
     imprimirSerial();
+    atualizarLCD();
+    atualizarOLED();
   }
 
   atualizarLEDs();
-  atualizarTelas();
 }
