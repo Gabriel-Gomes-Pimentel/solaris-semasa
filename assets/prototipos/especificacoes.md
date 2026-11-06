@@ -106,6 +106,18 @@ A coluna "Letra" é o espaçamento entre letras: em **%** do tamanho da fonte qu
 
 O app usa os estilos **Solaris/…** e o dashboard usa **Painel/…** e **Comum/…**. Todos os textos das telas finais têm um desses estilos vinculados. Os estilos **App/…** (DM Sans) são da versão anterior do app e não são usados nas telas finais.
 
+### Fontes no código
+
+As famílias da tabela acima são as do **Figma**. No **código** (escolha do desenvolvedor no card #71, sem mudar o Figma) elas são trocadas, e todo o resto (tamanho, altura de linha, espaçamento, cores e medidas) continua o da tabela:
+
+| No Figma | No código | Onde |
+|---|---|---|
+| Bricolage Grotesque (estilos Solaris/…; a Atkinson do Figma continua) | Atkinson Hyperlegible Next | app |
+| DM Sans (estilos Painel/… e Comum/…) | Manrope | dashboard |
+| Fraunces (estilos Painel/… e Comum/…) | Playfair Display | dashboard |
+
+A fonte de verdade do código é `src/compartilhado/src/tokens.ts`. Quem for comparar o código com o Figma deve esperar só essa diferença de fonte.
+
 ## Componentes e estados
 
 ### App (página App (Solaris))

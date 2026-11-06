@@ -1,0 +1,56 @@
+/* ---------- Histórico: gráfico por período (card #75) ---------- */
+.periodo-mostrado {
+  margin: var(--painel-espaco-4) 0 0;
+}
+
+.detalhe-grade-historico {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+}
+
+.tabela-interna {
+  margin-top: var(--painel-espaco-2);
+  box-shadow: none;
+}
+
+.tabela-interna .tabela {
+  min-width: 0;
+}
+
+.tabela-interna .tabela th,
+.tabela-interna .tabela td {
+  padding: var(--painel-espaco-2) var(--painel-espaco-3);
+}
+
+.grafico-historico {
+  margin-top: var(--painel-espaco-2);
+}
+
+.grafico-leitura {
+  min-height: 1.6em;
+  margin: 0 0 var(--painel-espaco-2);
+  color: var(--painel-cor-texto);
+  font-variant-numeric: tabular-nums;
+}
+
+.grafico-foco {
+  border-radius: var(--painel-raio-pequeno);
+}
+
+.grafico-foco:focus-visible {
+  outline: 3px solid var(--painel-cor-foco);
+  outline-offset: 3px;
+}
+
+.grafico-faixa-atencao { fill: var(--painel-cor-atencao-suave); }
+.grafico-faixa-grave { fill: var(--painel-cor-grave-suave); }
+.grafico-lacuna { fill: var(--painel-cor-sem-nivel-suave); stroke: var(--painel-cor-borda-controle); stroke-dasharray: 3 3; }
+.grafico-texto-grave { fill: var(--painel-cor-grave-texto); }
+.grafico-texto-atencao { fill: var(--painel-cor-atencao-texto); }
+.grafico-ponto { fill: var(--painel-cor-superficie); stroke: var(--painel-cor-temp-refugio); stroke-width: 2.4; }
+.traco-lacuna { color: var(--painel-cor-borda-controle); border-top-style: dashed; border-top-width: 6px; opacity: 0.5; }
+
+@media (max-width: 1000px) {
+  .detalhe-grade-historico {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
