@@ -36,44 +36,70 @@ O **Solaris** é a solução de Internet das Coisas (IoT) que o grupo Ampareli d
 
 Santo André enfrenta ondas de calor cada vez mais frequentes e intensas, que ameaçam sobretudo idosos, crianças, pessoas com doenças crônicas e trabalhadores que ficam ao ar livre. Para proteger essa população, o município amplia Pontos de Sombra, pontos de hidratação e outros espaços que funcionam como refúgios climáticos. A efetividade desses espaços, porém, depende de conhecer as condições de cada um, e hoje as estações meteorológicas da cidade não medem o que acontece dentro dos refúgios.
 
-O Solaris é um dispositivo instalado em cada refúgio que mede de forma contínua a temperatura e a umidade do ar e as traduz em um nível de conforto térmico: confortável, atenção ou grave. A informação chega a dois públicos. No próprio refúgio, a população vê a condição do ambiente por uma sinalização simples, com display e LEDs, sem precisar de celular ou cadastro. Em um painel em nuvem, o SEMASA acompanha cada ponto, forma o histórico de cada refúgio e identifica os dispositivos com falha ou sem comunicação para a manutenção.
+O Solaris é um dispositivo instalado em cada refúgio que mede de forma contínua a temperatura e a umidade do ar e as traduz em um nível de conforto térmico: confortável, atenção ou grave. A informação chega a dois públicos. No próprio refúgio, a população vê a condição do ambiente por uma sinalização simples, com display e LEDs, sem precisar de celular ou cadastro. Em um painel em nuvem, o SEMASA acompanha cada ponto, forma o histórico de cada refúgio e identifica os dispositivos com falha ou sem comunicação para a manutenção. Um aplicativo opcional da população complementa a sinalização: tudo funciona sem ele, e ele existe para orientar quem quiser achar o refúgio mais próximo.
 
-A solução respeita os limites definidos pelo parceiro: não coleta dados pessoais, não aciona a reposição de água e não substitui os alertas oficiais da Defesa Civil. Na Sprint 1, o grupo trabalhou no contexto de negócio, nas personas, nos requisitos e no protótipo inicial no simulador Wokwi, com ESP32, sensor de temperatura e umidade, display, LEDs e buzzer. A documentação completa está em [document/documentacao.md](document/documentacao.md).
+A solução respeita os limites definidos pelo parceiro: não coleta dados pessoais, não aciona a reposição de água e não substitui os alertas oficiais da Defesa Civil. Na Sprint 1, o grupo trabalhou no contexto de negócio, nas personas, nos requisitos e no protótipo inicial no simulador Wokwi, com ESP32, sensor de temperatura e umidade, display, LEDs e buzzer. Na Sprint 2, desenvolveu os protótipos web do painel de gestão (dashboard) e do aplicativo da população, com dados simulados, o instalador Android de teste, os casos de teste e a atualização dos requisitos, das regras e da política de privacidade. A documentação completa está em [document/documentacao.md](document/documentacao.md).
 
 <b>Link para o vídeo demonstrativo:</b> será adicionado na entrega final do projeto (Sprint 5).
 
 
 ## 📁 Estrutura de pastas
 
-Dentre os arquivos e pastas presentes na raiz do projeto, definem-se:
+Visão geral do que há na raiz do projeto:
 
-- <b>assets</b>: aqui estão os arquivos relacionados a parte gráfica do projeto, ou seja, as imagens e vídeos que os representam (O logo do grupo pode ser adicionado nesta pasta).
+```text
+.
+├── assets/                  imagens do projeto (personas, jornada, SWOT, VPC e matriz de riscos)
+│   └── prototipos/          telas do Figma, ícones, vídeos dos fluxos, especificações e evidências de teste
+├── document/
+│   ├── documentacao.md      documentação completa do projeto (seções 1 a 5)
+│   ├── outros/              levantamentos, planejamento de testes e mapa dos requisitos não funcionais
+│   └── assets/              figuras usadas na documentação (esquema elétrico e capturas do Wokwi)
+├── src/
+│   ├── compartilhado/       tipos, regras, tokens e dados simulados usados pelo app e pelo dashboard
+│   ├── dashboard/           protótipo web do painel de gestão do SEMASA
+│   ├── app/                 protótipo web do app da população e projeto Android (Capacitor)
+│   ├── firmware/            código do dispositivo (versão da Sprint 1 no simulador Wokwi)
+│   └── README.md            guia dos protótipos: como rodar, instalar o app, regras e testes
+└── README.md                este arquivo
+```
 
-- <b>document</b>: aqui estão todos os documentos do projeto, incluindo o manual de instruções (se aplicável). Há também uma pasta denominada <b>outros</b> onde estão presentes outros documentos complementares.
+- <b>assets</b>: a parte gráfica do projeto. Em <b>prototipos</b> ficam as exportações das telas do Figma, os ícones, os vídeos dos fluxos, as especificações de design e os casos de teste com as evidências.
 
-- <b>src</b>: Todo o código fonte criado para o desenvolvimento do projeto, incluindo firmware, notebooks, backend e frontend, se aplicáveis.
+- <b>document</b>: os documentos do projeto. A <b>documentacao.md</b> é o documento principal, e a pasta <b>outros</b> reúne os documentos complementares.
 
-- <b>README.md</b>: arquivo que serve como guia e explicação geral sobre o projeto (o mesmo que você está lendo agora).
+- <b>src</b>: todo o código fonte: os dois protótipos web com o pacote que eles compartilham e o firmware do dispositivo. O guia de cada um está em [src/README.md](src/README.md).
+
+- <b>README.md</b>: o guia geral sobre o projeto (o mesmo que você está lendo agora).
 
 ## 🔧 Instalação
 
-Acrescentar as informações necessárias sobre pré-requisitos (IDEs, serviços etc.) e instalação básica do projeto, descrevendo as versões utilizadas.
+Os protótipos web (dashboard e app) rodam com [Node.js](https://nodejs.org) 20.19 ou mais novo, com dados simulados e sem backend:
+
+```bash
+cd src
+npm install
+npm run dashboard    # http://localhost:5173
+npm run app          # http://localhost:5174
+```
+
+O passo a passo, as contas de demonstração do dashboard e o [instalador Android de teste do app](src/README.md#21-baixar-o-app-para-android) (versão de depuração, sem assinatura de release) estão em [src/README.md](src/README.md). O protótipo inicial do dispositivo roda no simulador Wokwi (Seção 3.4.1 da documentação).
 
 Posicione aqui um link para o Manual de Instruções. (Link do Template: https://docs.google.com/document/d/1HqNJ_Ex2HnDIw98rVrJIXhpvu9lmujeO/edit) (Sprint 4)
 
 
 ## 🗃 Histórico de lançamentos
 
-* 0.5.0 - XX/XX/2023
-    * 
-* 0.4.0 - XX/XX/2023
-    * 
-* 0.3.0 - XX/XX/2023
-    * 
-* 0.2.0 - XX/XX/2023
-    * 
-* 0.1.0 - XX/XX/2023
-    *
+* 0.2.0 - 06/11/2026 (Sprint 2)
+    * Protótipos web com dados simulados: o <b>dashboard</b> do SEMASA (login e perfis, visão geral, refúgios com mapa e mapa de calor, histórico em gráficos, dispositivos, manutenção, cadastro e perfil) e o <b>app da população</b> (refúgios por proximidade, localização só no aparelho ou escolha do bairro, detalhe com nível de conforto e orientações, estados sem conexão e telas Sobre, Instalar e Compartilhar).
+    * Instalador Android de teste do app (.apk, gerado com o Capacitor), em versão de depuração e sem assinatura de release.
+    * Protótipos e especificações de design no Figma, com os tokens, os ícones e o checklist de consistência.
+    * Casos de teste automatizados dos dois protótipos e conferências à mão do app com capturas de tela.
+    * Documentação: jornada do usuário e storyboard, requisitos não funcionais (ISO/IEC 25010), requisitos e regras do app, matriz de rastreabilidade, política de privacidade com o app e o protótipo físico offline (componentes, pinagem e casos de teste).
+* 0.1.0 - 23/10/2026 (Sprint 1)
+    * Contexto de negócio: setor, análise SWOT, matriz de riscos, Value Proposition Canvas e lista de materiais (BOM).
+    * Personas, requisitos funcionais, regras de negócio e política de privacidade de acordo com a LGPD.
+    * Protótipo inicial no simulador Wokwi (ESP32, sensor de temperatura e umidade, display, LEDs e buzzer), com os casos de teste.
 
 ## 📋 Licença/License
 
