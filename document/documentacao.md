@@ -580,15 +580,15 @@ As regras propostas a seguir traduzem as diretrizes do TAPI para o tratamento da
 
 ### 3.3.4. Matriz de Rastreabilidade (RTM) (sprints 1 a 5)
 
-A matriz relaciona as personas da Seção 3.2.1 aos requisitos funcionais, às regras de negócio e aos casos especificados no [planejamento de testes](outros/planejamento-rn-rtm.md). Os casos CT-RN verificam diretamente cada regra de negócio, enquanto os casos CT-RF complementam os comportamentos funcionais que não são totalmente cobertos por uma RN isolada. No protótipo Wokwi, CT01, CT03, CT07 e CT09 têm capturas nas Figuras 11 a 14; CT02, CT04, CT05, CT06, CT08 e CT10 têm resultados registrados no Monitor Serial na Seção 3.4.1. O mapeamento complementar abaixo relaciona os CTs físicos CT11–CT22 às funções verificadas. Como ainda não há resultados ou evidências de execução física registrados, todos permanecem pendentes. Os CTs de GPS também evidenciam uma lacuna: o escopo inclui localização, mas ainda não há RF específico para essa função.
+A matriz relaciona as personas da Seção 3.2.1 aos requisitos funcionais, às regras de negócio e aos casos especificados no [planejamento de testes](outros/planejamento-rn-rtm.md). Os casos CT-RN verificam diretamente cada regra de negócio, enquanto os casos CT-RF complementam os comportamentos funcionais que não são totalmente cobertos por uma RN isolada. No protótipo Wokwi, CT01, CT03, CT07 e CT09 têm capturas nas Figuras 11 a 14; CT02, CT04, CT05, CT06, CT08 e CT10 têm resultados registrados no Monitor Serial na Seção 3.4.1. O mapeamento complementar abaixo relaciona os CTs físicos CT11–CT22 às funções verificadas. Há evidências de execução física para CT11, CT17 e CT19 registradas na Seção 3.4.2. CT12–CT16, CT18 e CT20–CT22 permanecem pendentes. Os CTs de GPS também evidenciam uma lacuna: o escopo inclui localização, mas ainda não há RF específico para essa função.
 
 | Persona | RF | RN aplicável | Caso de Teste | Evidência ou status da evidência |
 |---------|----|-------------|---------------|---------------------------------|
-| Dona Cida | RF001 | RN01 e RN19 | CT-RN01 e CT-RN19; Wokwi CT01 e CT09; físico CT11, CT12, CT14 e CT16; continuidade de leitura em CT18, CT19 e CT22 | Wokwi: CT01 Figura 11 e CT09 Figura 14; demais evidências físicas pendentes na Seção 3.4.2. |
-| Dona Cida | RF002 | RN01 e RN19 | CT-RN01 e CT-RN19; Wokwi CT01 e CT09; físico CT11, CT13, CT15 e CT16; continuidade de leitura em CT18, CT19 e CT22 | Wokwi: CT01 Figura 11 e CT09 Figura 14; demais evidências físicas pendentes na Seção 3.4.2. |
-| Dona Cida e Willy Moussa | RF003 | RN01 e RN09 | CT-RN01 e CT-RN09; Wokwi CT09 e CT10; físico CT17 | Wokwi: CT09 Figura 14 e CT10 registro do Monitor Serial na Seção 3.4.1; CT17 físico pendente na Seção 3.4.2. |
-| Dona Cida | RF004 | RN01, RN02, RN06 e RN19 | CT-RN01, CT-RN02, CT-RN06 e CT-RN19; Wokwi CT01–CT06; físico CT11–CT16; continuidade do estado climático em CT18, CT19 e CT22 | Wokwi: CT01 Figura 11; CT03 Figura 12 e log de 32,0 °C; CT02 e CT04–CT06 registros do Monitor Serial na Seção 3.4.1. CTs físicos pendentes na Seção 3.4.2. |
-| Dona Cida | RF005 | RN03, RN06, RN19 e RN21 | CT-RN03, CT-RN06, CT-RN19 e CT-RN21; Wokwi CT01–CT06, CT09 e CT10; físico CT11–CT22 | Wokwi: CT01 Figura 11, CT09 Figura 14 e registros do Monitor Serial na Seção 3.4.1. CTs físicos pendentes na Seção 3.4.2. |
+| Dona Cida | RF001 | RN01 e RN19 | CT-RN01 e CT-RN19; Wokwi CT01 e CT09; físico CT11, CT12, CT14 e CT16; continuidade de leitura em CT18, CT19 e CT22 | Wokwi: CT01 Figura 11 e CT09 Figura 14; CT11: Figura 15 e vídeo dos CT11 e CT19 na Seção 3.4.2; estado confortável, LED verde e leituras em faixa compatível, com valores registrados em momentos próximos; outros CTs pendentes. |
+| Dona Cida | RF002 | RN01 e RN19 | CT-RN01 e CT-RN19; Wokwi CT01 e CT09; físico CT11, CT13, CT15 e CT16; continuidade de leitura em CT18, CT19 e CT22 | Wokwi: CT01 Figura 11 e CT09 Figura 14; CT11: Figura 15 e vídeo dos CT11 e CT19 na Seção 3.4.2; displays mostram aproximadamente 23,1 °C e 52% UR, e o Serial registra cerca de 23,06 °C e 51,67% UR em momentos próximos. |
+| Dona Cida e Willy Moussa | RF003 | RN01 e RN09 | CT-RN01 e CT-RN09; Wokwi CT09 e CT10; físico CT17 | Wokwi: CT09 Figura 14 e CT10 registro do Monitor Serial na Seção 3.4.1; CT17: vídeo na Seção 3.4.2 registra a falha do AHT10 indicada no OLED e pelo LED amarelo, seguida pela retomada da leitura após a reconexão/reinicialização. |
+| Dona Cida | RF004 | RN01, RN02, RN06 e RN19 | CT-RN01, CT-RN02, CT-RN06 e CT-RN19; Wokwi CT01–CT06; físico CT11–CT16; continuidade do estado climático em CT18, CT19 e CT22 | Wokwi: CT01 Figura 11; CT03 Figura 12 e log de 32,0 °C; CT02 e CT04–CT06 registros do Monitor Serial na Seção 3.4.1. CT11: Figura 15 e vídeo na Seção 3.4.2 mostram o estado CONFORTAVEL, LED verde e leituras climáticas na faixa esperada. CT19 registra continuidade das leituras durante ausência de dados UART do GPS; CTs restantes pendentes. |
+| Dona Cida | RF005 | RN03, RN06, RN19 e RN21 | CT-RN03, CT-RN06, CT-RN19 e CT-RN21; Wokwi CT01–CT06, CT09 e CT10; físico CT11–CT22 | Wokwi: CT01 Figura 11, CT09 Figura 14 e registros do Monitor Serial na Seção 3.4.1. CT11: Figura 15 e vídeo na Seção 3.4.2 confirmam CONFORTAVEL e LED verde; as leituras mostradas nos displays e Serial são compatíveis por arredondamento nos momentos registrados. CT17 e CT19 têm evidências em vídeo; os demais CTs físicos permanecem pendentes. |
 | Dona Cida | RF006 | RN04, RN06 e RN21 | CT-RN04, CT-RN06 e CT-RN21 | Orientações planejadas para a Sprint 2 e restrições de integração para a Sprint 3; sem evidência disponível. |
 | Dona Cida | RF007 | RN15 | CT-RN15; cobertura Wokwi em CT07 e CT08 | CT07: Figura 13; CT08: registro de silenciamento, recuperação e rearme do alarme no Monitor Serial na Seção 3.4.1. |
 | Dona Cida e Willy Moussa | RF008 | RN20 | CT-RN20 | Planejada para a Sprint 3; sem evidência disponível. |
@@ -612,19 +612,19 @@ A matriz relaciona as personas da Seção 3.2.1 aos requisitos funcionais, às r
 
 #### Mapeamento dos casos de teste físicos
 
-Na coluna de evidência, “pendente” significa que o CT está especificado na Seção 3.4.2, mas ainda não há registro comprovando sua execução física. Os CTs que verificam o GPS são mantidos na matriz como lacuna de rastreabilidade funcional: o módulo está no escopo e no protótipo, mas não há RF de localização ao qual atribuí-los sem ampliar formalmente os requisitos.
+Na coluna de evidência, “pendente” significa que o CT está especificado na Seção 3.4.2, mas ainda não há registro comprovando sua execução física. CT11, CT17 e CT19 têm registros audiovisuais nessa seção; os demais casos permanecem pendentes. Os CTs que verificam o GPS são mantidos na matriz como lacuna de rastreabilidade funcional: o módulo está no escopo e no protótipo, mas não há RF de localização ao qual atribuí-los sem ampliar formalmente os requisitos.
 
 | CT físico | RF verificado | RN aplicável | Evidência ou status |
 |-----------|---------------|--------------|---------------------|
-| CT11 | RF001, RF002, RF004 e RF005 | RN02 e RN03 | Pendente de execução e evidência física. |
+| CT11 | RF001, RF002, RF004 e RF005 | RN02 e RN03 | Execução registrada na Figura 15 e no vídeo [CT11 e CT19](../assets/CT11_CT-19.mp4): displays indicam aproximadamente 23,1 °C, 52% UR e CONFORTAVEL, com LED verde; o Serial registra cerca de 23,06 °C e 51,67% UR em momento próximo. A gravação não mostra todas as saídas simultaneamente. |
 | CT12 | RF001, RF004 e RF005 | RN02 e RN03 | Pendente de execução e evidência física. |
 | CT13 | RF002, RF004 e RF005 | RN02 e RN03 | Pendente de execução e evidência física. |
 | CT14 | RF001, RF004 e RF005 | RN02 e RN03 | Pendente de execução e evidência física. |
 | CT15 | RF002, RF004 e RF005 | RN02 e RN03 | Pendente de execução e evidência física. |
 | CT16 | RF001, RF002, RF004 e RF005 | RN02 e RN03 | Pendente de execução e evidência física. |
-| CT17 | RF003 e RF005 | — | Pendente de execução e evidência física. |
+| CT17 | RF003 e RF005 | — | Vídeo [CT17](../assets/CT-17.mp4): OLED indica falha do AHT10/FALHA SENSOR e LED amarelo sinaliza a falha; a sequência registra a retomada das leituras após reconexão/reinicialização. |
 | CT18 | RF001, RF002 e RF005 para a continuidade do monitoramento; GPS sem RF específico | — | Pendente de execução e evidência física; RF de localização a formalizar. |
-| CT19 | RF001, RF002 e RF005 para a continuidade do monitoramento; GPS sem RF específico | — | Pendente de execução e evidência física; RF de localização a formalizar. |
+| CT19 | RF001, RF002 e RF005 para a continuidade do monitoramento; GPS sem RF específico | — | Vídeo [CT11 e CT19](../assets/CT11_CT-19.mp4): Serial indica “GPS sem dados UART. Caracteres recebidos: 1” enquanto temperatura, umidade, estado e sinalização climática continuam atualizados. |
 | CT20 | RF005 | — | Pendente de execução e evidência física. |
 | CT21 | RF005 | — | Pendente de execução e evidência física. |
 | CT22 | RF001, RF002, RF004 e RF005 para a continuidade do monitoramento; GPS sem RF específico | — | Pendente de execução e evidência física; RF de localização a formalizar. |
@@ -771,67 +771,101 @@ Nesta versão, o código comanda LEDs, buzzer e LCD, mas não mede eletricamente
 
 #### Componentes e pinagem da montagem
 
-O protótipo físico offline usa a ESP32-S3 DevKitC-1 N16R8 e troca o DHT22 do Wokwi pelo sensor AHT10, que mede temperatura e umidade relativa por I2C. Soma-se a ele o receptor GPS GY-GPS6MV2 (GY-NEO6MV2), ligado por UART, que não existia na simulação. Os três LEDs de estado e o display LCD 20×4 por I2C seguem a função que tinham no Wokwi. A **Tabela 7** lista os componentes com a interface e a alimentação de cada um, e a **Tabela 8** registra a pinagem definida para a montagem.
+Na montagem física registrada em 06/11, a placa ESP32 DevKit está conectada ao sensor AHT10, ao receptor GPS GY-GPS6MV2 (GY-NEO6MV2), a três LEDs, a um OLED SSD1306 e a um LCD I2C 16×2. O modelo exato da placa não está identificado no registro, por isso esta seção descreve a placa como ESP32 DevKit e usa a pinagem do firmware anexado. O AHT10 e o LCD compartilham o barramento I2C nos GPIOs 22 e 23; o OLED usa um segundo barramento nos GPIOs 16 e 17; o GPS comunica pela UART nos GPIOs 19 e 18. A **Tabela 7** lista os componentes, e a **Tabela 8** registra a pinagem.
 
 <div align="center"><sub>Tabela 7 – Componentes do protótipo físico offline</sub></div>
 
 | Componente | Função | Interface | Alimentação | Observação |
 |------------|--------|-----------|-------------|------------|
-| ESP32-S3 DevKitC-1 N16R8 | Microcontrolador | — | 5 V pela USB; lógica de 3,3 V | Na variante N16R8, os GPIOs 26 a 32 são da flash e da PSRAM e os GPIOs 33 a 37 são da PSRAM octal, por isso não podem ser usados. Os GPIOs 43 e 44 são o console serial (UART0), os 19 e 20 são a USB, e os 0, 3, 45 e 46 são de boot. |
-| AHT10 | Temperatura e umidade relativa | I2C, endereço 0x38 | 3,3 V | Lógica de 3,3 V, compatível com a ESP32-S3. |
-| GY-GPS6MV2 (NEO-6M) | Localização | UART, 9600 baud | 3,3 V | A saída TX é de 3,3 V. A primeira posição pode demorar alguns minutos e exige céu aberto. |
-| LED verde, amarelo e vermelho | Estado do ambiente | Saída digital | Resistor de 220 Ω em série com cada LED | Mesmas funções do Wokwi: confortável, atenção e grave. |
-| Display LCD 20×4 com módulo I2C | Leituras e estado no local | I2C, endereço 0x27 | 5 V | Os pull-ups do módulo costumam ir a 5 V. Antes de energizar, é preciso conferir se o módulo não leva 5 V às linhas SDA e SCL, que são de 3,3 V na ESP32-S3. |
+| ESP32 DevKit | Microcontrolador | GPIO e I2C/UART por software | Alimentação USB de 5 V observada na montagem; lógica de 3,3 V | O modelo comercial exato não foi identificado. Os pinos abaixo seguem as definições do firmware usado na montagem fotografada. |
+| AHT10 | Temperatura e umidade relativa | I2C, endereço 0x38 | 3,3 V | Lógica de 3,3 V, compatível com a placa ESP32 usada. |
+| GY-GPS6MV2 (NEO-6M) | Localização | UART, 9600 baud | Conforme ligação da montagem | A obtenção de posição válida depende de recepção adequada de satélites; a foto atual não comprova um fix GPS. |
+| LED verde, amarelo e vermelho | Estado do ambiente | Saída digital | Resistor em série com cada LED | Pinos e cores correspondem ao firmware: verde confortável, amarelo atenção/falha e vermelho grave. |
+| Display LCD 16×2 com módulo I2C | Temperatura, umidade e estado | I2C, endereço 0x27 ou 0x3F | Conforme ligação da montagem | Compartilha SDA/SCL com o AHT10. |
+| OLED SSD1306 128×64 | Leituras e representação visual do estado | Segundo barramento I2C, endereço 0x3C ou 0x3D | Conforme ligação da montagem | Usa GPIOs separados do barramento do AHT10 e do LCD. |
 
 <div align="center"><sup>Fonte: Autoria própria (2026).</sup></div>
 
-O AHT10 e o display dividem o mesmo barramento I2C, o que não gera conflito porque os endereços são diferentes (0x38 e 0x27). Os pinos do Wokwi, como os GPIOs 25, 26, 32 e 33, não existem ou são reservados na placa física, então a montagem usa pinos livres da ESP32-S3.
+O AHT10 e o LCD dividem o mesmo barramento I2C nos GPIOs 22 (SDA) e 23 (SCL), com endereços distintos: 0x38 para o AHT10 e 0x27 ou 0x3F para o LCD. O OLED usa um barramento I2C separado nos GPIOs 16 (SDA) e 17 (SCL), com endereço 0x3C ou 0x3D. O GPS usa UART a 9600 baud: TX do módulo vai ao GPIO 19 (RX do ESP32) e RX do módulo ao GPIO 18 (TX do ESP32). O Monitor Serial opera a 115200 baud.
 
 <div align="center"><sub>Tabela 8 – Pinagem da montagem do protótipo físico</sub></div>
 
-| Sinal | Componente | Pino da ESP32-S3 | Observação |
+| Sinal | Componente | Pino do ESP32 | Observação |
 |-------|------------|------------------|------------|
 | 3V3 | AHT10 e GY-GPS6MV2 | 3V3 | Alimentação de 3,3 V. |
 | 5V | Display LCD | 5V | Alimentação do display. |
 | GND | Todos os componentes | GND | Referência comum a todos os módulos. |
-| SDA | AHT10 e display LCD | GPIO 8 | I2C compartilhado entre os dois. |
-| SCL | AHT10 e display LCD | GPIO 9 | Saída, nunca um pino somente de entrada. |
-| TX do GPS | GY-GPS6MV2 | GPIO 16 (RX da ESP32-S3) | O TX do GPS vai ao RX da placa. |
-| RX do GPS | GY-GPS6MV2 | GPIO 17 (TX da ESP32-S3) | O RX do GPS vai ao TX da placa. |
-| LED verde | LED + resistor de 220 Ω | GPIO 4 | Estado confortável. |
-| LED amarelo | LED + resistor de 220 Ω | GPIO 5 | Estado de atenção. |
-| LED vermelho | LED + resistor de 220 Ω | GPIO 6 | Estado grave. |
+| SDA principal | AHT10 e LCD 16×2 | GPIO 22 | Barramento compartilhado; endereços diferentes. |
+| SCL principal | AHT10 e LCD 16×2 | GPIO 23 | Barramento compartilhado. |
+| SDA OLED | OLED SSD1306 | GPIO 16 | Segundo barramento I2C. |
+| SCL OLED | OLED SSD1306 | GPIO 17 | Segundo barramento I2C. |
+| TX do GPS | GY-GPS6MV2 | GPIO 19 (RX do ESP32) | TX do módulo conectado ao RX configurado na UART2. |
+| RX do GPS | GY-GPS6MV2 | GPIO 18 (TX do ESP32) | RX do módulo conectado ao TX configurado na UART2. |
+| LED verde | LED + resistor em série | GPIO 4 | Estado confortável. |
+| LED amarelo | LED + resistor em série | GPIO 2 | Estado de atenção e sinalização de falha. |
+| LED vermelho | LED + resistor em série | GPIO 15 | Estado grave. |
+| Monitor Serial | USB/Serial | 115200 baud | Leituras ambientais e estado GPS são informados no Serial. |
 
 <div align="center"><sup>Fonte: Autoria própria (2026).</sup></div>
 
-Antes de energizar, a ligação deve ser conferida em três pontos: o cruzamento entre TX e RX do GPS, a alimentação de cada módulo (3,3 V ou 5 V) e o nível das linhas I2C no módulo do display. Esse mapa é a base da montagem e da estrutura do firmware.
+O buzzer consta no protótipo Wokwi e no esquema completo, mas não aparece instalado nesta montagem física; por isso, os CTs físicos não registram saída sonora como componente executado. A **Figura 15** mostra a montagem energizada e a **Figura 16** a montagem desligada. Os vídeos das execuções dos CT11, CT17 e CT19 são relacionados após a Tabela 9.
+
+<p align="center">Figura 15 – Protótipo físico energizado em 06/11, com ESP32, AHT10, GPS, OLED, LCD 16×2 e LEDs; o estado confortável é indicado nos displays e pelo LED verde.</p>
+<p align="center">
+  <img src="assets/prototipo_fisico/prototipo-fisico-on.jpeg" width="100%" alt="Protótipo físico energizado em protoboard com ESP32, GPS, AHT10, OLED, LCD 16x2 e LEDs; os displays indicam condição confortável e o LED verde está aceso">
+</p>
+<p align="center">Fonte: Registro dos autores (2026).</p>
+
+<p align="center">Figura 16 – Protótipo físico montado, mas desligado, com os displays apagados, antes da energização e da execução dos testes.</p>
+<p align="center">
+  <img src="assets/prototipo_fisico/prototipo-fisico-off.jpeg" width="100%" alt="Protótipo físico montado em protoboard e desligado, com ESP32, GPS, AHT10, OLED, LCD 16x2 e LEDs">
+</p>
+<p align="center">Fonte: Registro dos autores (2026).</p>
 
 #### Casos de teste do protótipo físico
 
-Os casos abaixo especificam verificações reproduzíveis para a montagem offline. Os valores exemplificativos representam leituras do AHT10; as saídas são verificadas nos LEDs, no LCD e no Monitor Serial. No CT16, os limiares são verificados pelas leituras reais que cruzam cada faixa, sem exigir setpoints exatos. A classificação segue a lógica do projeto: **CONFORTAVEL** quando a temperatura está abaixo de 29 °C e a umidade é igual ou superior a 40%; **ATENCAO** quando a temperatura está entre 29 °C e menos de 32 °C ou a umidade fica abaixo de 40%; e **GRAVE** quando a temperatura é igual ou superior a 32 °C ou a umidade fica abaixo de 30%. O estado grave tem precedência sobre atenção.
+Os casos abaixo especificam verificações reproduzíveis para a montagem offline. As entradas são lidas pelo AHT10; as saídas podem ser observadas nos LEDs, no LCD 16×2, no OLED e no Monitor Serial. No CT16, os limiares são verificados com leituras reais que cruzam cada faixa, sem exigir setpoints decimais exatos. A classificação segue a lógica do projeto: **CONFORTAVEL** quando a temperatura está abaixo de 29 °C e a umidade é igual ou superior a 40%; **ATENCAO** quando a temperatura é igual ou superior a 29 °C e menor que 32 °C, ou a umidade fica abaixo de 40%; e **GRAVE** quando a temperatura é igual ou superior a 32 °C ou a umidade fica abaixo de 30%. O estado grave tem precedência sobre atenção.
 
-Os CTs estão especificados, mas seus resultados físicos ainda precisam ser registrados após a execução. Para cada teste, anotar a leitura recebida, o estado observado, eventuais divergências e a evidência fotográfica ou em vídeo. Sem realimentação elétrica dos LEDs ou do LCD, o firmware pode não detectar que um componente deixou de acender ou exibir.
+CT11, CT17 e CT19 foram executados e têm registros audiovisuais relacionados após a Tabela 9. Os demais casos continuam como procedimentos planejados, sem resultado atribuído. No CT11, os displays mostram valores arredondados próximos aos do Serial e o mesmo estado confortável; a gravação alterna entre a montagem e o Monitor Serial, sem exibir todas as saídas no mesmo quadro. No CT17, a falha do AHT10 é sinalizada no OLED e pelo LED amarelo, e a sequência registra a retomada da leitura. No CT19, o Serial indica ausência de dados UART do GPS enquanto o monitoramento climático continua. Sem realimentação elétrica dos LEDs ou dos displays, o firmware não detecta se um componente de saída deixou de acender ou exibir.
 
 <div align="center"><sub>Tabela 9 – Casos de teste do protótipo físico offline</sub></div>
 
 | CT | Entradas previstas e objetivo | Pré-condição | Procedimento | Pós-condição e saídas esperadas |
 |----|-------------------------------|--------------|--------------|---------------------------------|
-| CT11 | AHT10: 25,6 °C e 50% UR; verificar condição confortável. | Protótipo montado, alimentado e inicializado; sensor, LEDs, LCD e Serial conectados. | Aguardar uma leitura completa e registrar os valores. | LED verde aceso; LCD e Serial indicam aproximadamente 25,6 °C, 50% e CONFORTAVEL. |
-| CT12 | AHT10: 30,0 °C e 50% UR; atenção somente por temperatura. | Sistema em funcionamento e leitura válida. | Aguardar a próxima atualização e observar as saídas. | LED amarelo aceso; LCD e Serial indicam 30,0 °C, 50% e ATENCAO; LEDs verde e vermelho apagados. |
-| CT13 | AHT10: 28,0 °C e 38% UR; atenção somente por umidade. | Sistema em funcionamento e leitura válida. | Aguardar a próxima atualização e registrar leitura e estado. | LED amarelo aceso; LCD e Serial indicam aproximadamente 28,0 °C, 38% e ATENCAO. |
-| CT14 | AHT10: 32,4 °C e 50% UR; estado grave por temperatura. | Sistema em funcionamento e leitura válida. | Aguardar a leitura e comparar LED, LCD e Serial. | LED vermelho aceso; LCD e Serial indicam aproximadamente 32,4 °C, 50% e GRAVE; demais LEDs apagados. |
-| CT15 | AHT10: 26,0 °C e 29% UR; estado grave por umidade. | Sistema em funcionamento e leitura válida. | Aguardar a atualização e observar se a baixa umidade basta para classificar a condição. | LED vermelho aceso; LCD e Serial indicam aproximadamente 26,0 °C, 29% e GRAVE. |
-| CT16 | Verificar as transições das faixas de temperatura e umidade usando leituras reais do AHT10, sem tentar impor valores decimais exatos nos limiares. | Sistema em funcionamento; AHT10, LCD e Serial operacionais; condição do sensor pode ser alterada gradualmente. | Com umidade mantida acima de 40%, elevar a temperatura devagar e registrar a última leitura abaixo e a primeira leitura igual ou acima de 29 °C; continuar até cruzar 32 °C. Depois, com temperatura abaixo de 29 °C, alterar gradualmente a umidade e registrar as leituras que cruzam 40% e 30% UR. Anotar os valores realmente exibidos pelo AHT10. | Abaixo de 29 °C e com umidade de pelo menos 40%: CONFORTAVEL; a partir de 29 °C e abaixo de 32 °C: ATENCAO; a partir de 32 °C: GRAVE. Com temperatura abaixo de 29 °C, abaixo de 40% UR: ATENCAO; abaixo de 30% UR: GRAVE. Cada estado deve corresponder à leitura real registrada no LCD e no Serial. |
-| CT17 | Falha e recuperação do AHT10: sensor desconectado e reconectado. | Desligar antes de alterar a conexão; manter LCD conectado ao barramento I2C. | Desconectar somente o AHT10, religar e observar; desligar, reconectar e reiniciar ou aguardar a retomada prevista. | Durante a falha, não apresentar leitura inválida como válida; LCD e Serial informam indisponibilidade e LED amarelo sinaliza falha. Após reconexão, leituras e classificação retornam; registrar se exige reinicialização. |
-| CT18 | GPS recebe sentenças, mas não tem posição válida, cenário possível em ambiente fechado. | AHT10 funcionando; GPS e UART conectados; protótipo inicializado. | Manter o receptor sem visão adequada do céu e acompanhar LCD e Serial, verificando as leituras climáticas. | GPS indicado como aguardando posição ou sem fix, sem coordenadas inválidas; estado do AHT10 e LEDs continuam atualizados. Ausência de fix não é falha do sensor climático. |
-| CT19 | Perda da comunicação UART do GPS, sem dados recebidos. | Desligar antes de desconectar o GPS; manter AHT10, LCD e LEDs conectados. | Desconectar o GPS, ligar e observar a localização e a continuidade do monitoramento climático. | Localização indicada como indisponível ou aguardando, sem coordenadas antigas como atuais; leituras climáticas continuam no LCD, LEDs e Serial. Registrar se o firmware diferencia ausência de bytes de sentenças sem fix. |
-| CT20 | Falha de saída do LCD. | Desligar antes da intervenção; manter sensor, LEDs e Serial conectados. | Isolar somente o LCD, religar e conferir se as demais saídas continuam. | A leitura permanece no Serial e o LED do estado fica aceso; LCD sem informação. Registrar a falha. Sem retorno elétrico do display, detecção automática não é esperada. |
-| CT21 | Falha de saída de LED. | Desligar antes da intervenção; manter sensor, LCD e Serial conectados. | Abrir o circuito de um LED por vez, religar e criar o estado correspondente; repetir para as três cores. | LCD e Serial indicam o estado correto; LED desconectado não acende. Registrar que o circuito não permite ao firmware confirmar eletricamente a falha. |
-| CT22 | Recuperação das conexões e obtenção de posição GPS válida. | AHT10, GPS, LCD e LEDs conectados; antena GPS instalada; dispositivo em local aberto com visão ampla do céu. | Desligar antes de restaurar conexões. Reiniciar o protótipo, mantê-lo parado sob céu aberto e aguardar até o receptor obter fix válido; acompanhar o LCD e o Serial durante a espera. | O GPS apresenta latitude e longitude de um fix válido, sem permanecer em “aguardando posição”; as leituras do AHT10, o estado climático e o LED correspondente continuam atualizados. Registrar os valores e evidência após o fix. |
+| CT11 | AHT10: leitura válida na faixa confortável (temperatura abaixo de 29 °C e umidade a partir de 40%). | Protótipo montado, alimentado e inicializado; sensor, LEDs, LCD, OLED e Serial conectados. | Aguardar leitura completa e registrar o mesmo ciclo no Serial e nos dois displays, além do LED correspondente. | LED verde aceso; LCD e OLED indicam valores compatíveis com a faixa confortável e CONFORTAVEL; Serial registra a mesma leitura. |
+| CT12 | AHT10: leitura na faixa de 29 °C a menos de 32 °C, com umidade acima de 40%; verificar atenção somente por temperatura. | Sistema em funcionamento e leitura válida. | Aguardar a leitura real cruzar 29 °C e observar as saídas. | LED amarelo aceso; displays e Serial indicam ATENCAO; LEDs verde e vermelho apagados. |
+| CT13 | AHT10: 28,0 °C e 38% UR; atenção somente por umidade. | Sistema em funcionamento e leitura válida. | Aguardar a próxima atualização e registrar leitura e estado. | LED amarelo aceso; LCD, OLED e Serial indicam aproximadamente 28,0 °C, 38% e ATENCAO. |
+| CT14 | AHT10: 32,4 °C e 50% UR; estado grave por temperatura. | Sistema em funcionamento e leitura válida. | Aguardar a leitura e comparar LED, LCD, OLED e Serial. | LED vermelho aceso; LCD, OLED e Serial indicam aproximadamente 32,4 °C, 50% e GRAVE; demais LEDs apagados. |
+| CT15 | AHT10: 26,0 °C e 29% UR; estado grave por umidade. | Sistema em funcionamento e leitura válida. | Aguardar a atualização e observar se a baixa umidade basta para classificar a condição. | LED vermelho aceso; LCD, OLED e Serial indicam aproximadamente 26,0 °C, 29% e GRAVE. |
+| CT16 | Verificar as transições das faixas de temperatura e umidade usando leituras reais do AHT10, sem tentar impor valores decimais exatos nos limiares. | Sistema em funcionamento; AHT10, LCD, OLED e Serial operacionais; condição do sensor pode ser alterada gradualmente. | Com umidade mantida acima de 40%, elevar a temperatura devagar e registrar a última leitura abaixo e a primeira leitura igual ou acima de 29 °C; continuar até cruzar 32 °C. Depois, com temperatura abaixo de 29 °C, alterar gradualmente a umidade e registrar as leituras que cruzam 40% e 30% UR. Anotar os valores realmente exibidos pelo AHT10. | Abaixo de 29 °C e com umidade de pelo menos 40%: CONFORTAVEL; a partir de 29 °C e abaixo de 32 °C: ATENCAO; a partir de 32 °C: GRAVE. Com temperatura abaixo de 29 °C, abaixo de 40% UR: ATENCAO; abaixo de 30% UR: GRAVE. Cada estado deve corresponder à leitura real registrada no LCD, OLED e Serial. |
+| CT17 | Falha e recuperação do AHT10: sensor desconectado e reconectado. | Desligar antes de alterar a conexão; manter LCD e OLED conectados. | Desconectar somente o AHT10, religar e observar; desligar, reconectar e reiniciar ou aguardar a retomada prevista. | Durante a falha, não apresentar leitura inválida como válida; LCD, OLED e Serial informam indisponibilidade e LED amarelo sinaliza falha. Após reconexão, leituras e classificação retornam; registrar se exige reinicialização. |
+| CT18 | GPS recebe sentenças, mas não tem posição válida, cenário possível em ambiente fechado. | AHT10 funcionando; GPS e UART conectados; protótipo inicializado. | Manter o receptor sem visão adequada do céu e acompanhar Serial, LCD e OLED, verificando a continuidade das leituras climáticas. | GPS indicado no Serial como aguardando posição ou sem fix, sem coordenadas inválidas; displays e LEDs continuam atualizados. Ausência de fix não é falha do sensor climático. |
+| CT19 | Ausência de fluxo útil de sentenças NMEA na UART do GPS; o monitoramento climático deve continuar. | AHT10, displays e LEDs funcionais; GPS e UART configurados, sem caracteres NMEA suficientes para formar uma posição. | Acompanhar o Monitor Serial e as saídas climáticas enquanto o GPS permanece sem fluxo útil de dados UART. | Serial informa GPS sem dados UART/sem posição, sem apresentar coordenadas antigas como atuais; temperatura, umidade, estado e LED climático continuam atualizados. O caso registrado mostra 1 caractere processado. |
+| CT20 | Falha de saída do LCD. | Desligar antes da intervenção; manter sensor, OLED, LEDs e Serial conectados. | Isolar somente o LCD, religar e conferir se as demais saídas continuam. | OLED, Serial e LED do estado continuam funcionando; LCD sem informação. Registrar a falha. Sem retorno elétrico do display, detecção automática não é esperada. |
+| CT21 | Falha de saída de LED. | Desligar antes da intervenção; manter sensor, LCD, OLED e Serial conectados. | Abrir o circuito de um LED por vez, religar e criar o estado correspondente; repetir para as três cores. | LCD, OLED e Serial indicam o estado correto; LED desconectado não acende. Registrar que o circuito não permite ao firmware confirmar eletricamente a falha. |
+| CT22 | Recuperação das conexões e obtenção de posição GPS válida. | AHT10, GPS, LCD, OLED e LEDs conectados; antena GPS instalada; dispositivo em local aberto com visão ampla do céu. | Desligar antes de restaurar conexões. Reiniciar o protótipo, mantê-lo parado sob céu aberto e aguardar até o receptor obter fix válido; acompanhar o Serial e as leituras climáticas nos displays. | O GPS apresenta latitude e longitude de um fix válido no Serial, sem permanecer em “aguardando posição”; as leituras do AHT10, o estado climático e o LED correspondente continuam atualizados. Registrar os valores e evidência após o fix. |
 
 <div align="center"><sup>Fonte: Autoria própria (2026).</sup></div>
 
-Após executar os testes, relacionar os resultados observados e as evidências de cada CT na RTM, preservando os identificadores. Fotografias e gravações devem mostrar a montagem e, quando aplicável, LCD, LEDs e Monitor Serial.
+#### Resultados observados e evidências audiovisuais
+
+**CT11 — condição confortável.** No vídeo, os displays mostram leituras próximas de 23,1 °C e 52% UR, com o estado CONFORTAVEL e o LED verde aceso. Em momento próximo, o Monitor Serial registra aproximadamente 23,06 °C e 51,67% UR, também como CONFORTAVEL. As pequenas diferenças são compatíveis com arredondamento e com a atualização das leituras em instantes diferentes; a gravação não enquadra displays e Serial simultaneamente.
+
+**CT19 — ausência de dados úteis na UART do GPS.** O Monitor Serial informa “GPS sem dados UART. Caracteres recebidos: 1”; durante o mesmo registro, as leituras de temperatura e umidade e o estado climático continuam sendo atualizados. Essa evidência corresponde ao CT19. O CT18, que requer sentenças do GPS recebidas sem posição válida, permanece pendente.
+
+<p align="center"><strong>Registro audiovisual dos CT11 e CT19 — monitoramento confortável e ausência de dados UART do GPS</strong></p>
+<p align="center"><a href="../assets/CT11_CT-19.mp4">Abrir vídeo dos CT11 e CT19</a></p>
+<p align="center">Fonte: Registro audiovisual dos autores (2026).</p>
+
+**CT17 — falha e recuperação do AHT10.** Durante a falha, o OLED informa “Falha AHT10” e “FALHA SENSOR”, e o LED amarelo sinaliza a indisponibilidade. Na sequência, após o restabelecimento da conexão e a reinicialização do sensor, o Monitor Serial registra a inicialização do AHT10 e as leituras climáticas voltam a aparecer.
+
+<p align="center"><strong>Registro audiovisual do CT17 — falha e recuperação do AHT10</strong></p>
+<p align="center"><a href="../assets/CT-17.mp4">Abrir vídeo do CT17</a></p>
+<p align="center">Fonte: Registro audiovisual dos autores (2026).</p>
+
+As Figuras 15 e 16 documentam a montagem energizada e desligada. As execuções comprovadas dos CT11, CT17 e CT19 estão descritas acima. CT12–CT16, CT18 e CT20–CT22 continuam pendentes de execução e evidência.
+
+Após executar os testes, relacionar os resultados observados e as evidências de cada CT na RTM, preservando os identificadores. Fotografias e gravações devem mostrar a montagem e, quando aplicável, LCD, OLED, LEDs e Monitor Serial.
 
 ### 3.4.3. Protótipo do Projeto com MQTT e I2C (sprint 3)	
 
