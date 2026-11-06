@@ -465,6 +465,21 @@ O app web é embrulhado pelo **Capacitor 7**, que põe o resultado do `npm run b
 
 **Offline (RN20):** como a estrutura e os dados simulados estão dentro do .apk, o app abre sem rede e mostra o último dado salvo, que é o do arquivo, com a faixa "Sem internet. Dados podem estar antigos." e o nível **não confirmado** (tela de detalhe, card #74). Sem rede, o mapa fica sem as imagens do OpenStreetMap e a fonte cai para a do sistema. Quando houver servidor (Sprint 3), é preciso guardar a última resposta no aparelho, **sem a posição**.
 
+**Instalar o .apk de teste (para quem só quer ver o app no celular):** [Baixar o Solaris 1.0 (.apk), no Google Drive](https://drive.google.com/file/d/1ehXnhriVjh2rooV3ZTBzN7WqwDAg7DUH/view?usp=sharing). É o mesmo código deste repositório, já compilado, para dispensar o JDK e o Android SDK.
+
+> **Atenção: esta ainda não é uma versão assinada para distribuição.** É um `.apk` de **depuração**, assinado só com a chave de depuração pública do Android (a que qualquer ferramenta do Android gera). Serve apenas para **testar e avaliar o protótipo**. **Não repasse o arquivo, não o publique em loja nem em outro site, e baixe-o só pelo link acima**: como o instalador não vem de uma loja, o Android não tem como garantir de onde ele veio.
+>
+> O link está aberto a qualquer pessoa que o tenha (só leitura). Não o divulgue fora do grupo e de quem avalia o projeto.
+
+Como instalar (Android 6.0 ou mais novo; **não funciona no iPhone**, onde o app se usa pelo navegador):
+
+1. Abra o link no navegador do celular e baixe o arquivo `solaris-1.0-debug.apk`. O navegador pode avisar que um `.apk` pode ser perigoso: isso é esperado para qualquer instalador fora de loja, e a opção é manter o download.
+2. Abra o arquivo baixado. Se o Android pedir, **permita a instalação de apps deste navegador** (ou do Drive) e volte.
+3. O Play Protect pode avisar que o app não é reconhecido ou que não foi verificado, porque ele não vem da Google Play. Escolha "Instalar mesmo assim" (ou "Mais detalhes" e depois instalar).
+4. Abra o Solaris pelo ícone. Para ver o funcionamento sem internet, ligue o modo avião e reabra o app. Depois do teste, tire a permissão de instalar apps do navegador, nas configurações do Android.
+
+O app usa só os dados simulados do protótipo e **não envia nem guarda a sua posição**; a localização só é pedida depois do "Permitir" do app, com precisão baixa. Se o código do repositório mudar, o arquivo do Drive deixa de ser igual a ele até ser gerado e enviado de novo (passos abaixo).
+
 **Como gerar o .apk** (JDK 21 e o Android SDK instalados; `ANDROID_HOME` e `JAVA_HOME` apontando para eles, ou o `sdk.dir` em `src/app/android/local.properties`, que não vai para o Git):
 
 ```bash
