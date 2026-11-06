@@ -983,10 +983,10 @@ Esta seção descreve os dois protótipos digitais da solução: o painel de ges
 
 | Protótipo | Objetivo | Usuários (Seção 3.2.1) | Requisitos e regras que as telas atendem |
 |---|---|---|---|
-| Dashboard (painel do SEMASA) | Acompanhar os refúgios e os dispositivos, ver o histórico, sinalizar a manutenção e cadastrar refúgios e dispositivos | Alice Nunes, gestora ambiental; Willy Moussa, técnico de manutenção urbana | RF011 a RF019, RF014 e RF016; RN05, RN07, RN08 a RN12, RN16, RN17 e RN21 |
-| App (população) | Mostrar os refúgios próximos, o nível de conforto de cada um e o que fazer no calor | Dona Cida, aposentada, usuária principal do app | RF004 e RF005 (no local); RN02, RN03, RN04, RN05, RN06, RN11, RN17, RN18, RN20 e RN21 |
+| Dashboard (painel do SEMASA) | Acompanhar os refúgios e os dispositivos, ver o histórico, sinalizar a manutenção e cadastrar refúgios e dispositivos | Alice Nunes, gestora ambiental; Willy Moussa, técnico de manutenção urbana | RF011, RF012, RF014, RF015, RF016, RF018 e RF019; RN05, RN07, RN08 a RN12, RN16, RN17 e RN21 |
+| App (população) | Mostrar os refúgios próximos, o nível de conforto de cada um e o que fazer no calor | População em geral. A Dona Cida (Seção 3.2.1) usa o dispositivo no local; o app é uma extensão para quem quer achar o refúgio antes de sair | US-10 e OP4 (mapa ou aplicativo para a população); RN02, RN03, RN04, RN05, RN06, RN11, RN17, RN18, RN20 e RN21. Os requisitos funcionais do app ainda não estão na Seção 3.3.1 |
 
-O painel tem perfis de consulta e de administração (RN12): a consulta vê leituras, históricos e estados, e a administração também cadastra. O app não pede cadastro nem login, e a localização da pessoa fica só no aparelho (RN18).
+O painel tem perfis de consulta e de administração (RN12): a consulta vê leituras, históricos e estados, e a administração também cadastra. O app não pede cadastro nem login, e a localização da pessoa fica só no aparelho, como prevê a Seção 3.1.6, sem ser enviada nem guardada. A RN18 garante que o dispositivo e as interfaces não coletam dado pessoal.
 
 #### Telas do dashboard
 
@@ -1001,13 +1001,13 @@ O dashboard tem oito telas, todas desenhadas no Figma (Seção "Telas do dashboa
 7. **Manutenção**: relatório dos componentes com defeito, com prioridade e exportação em CSV (RF019 e RN17).
 8. **Perfil e configurações**: nome, e-mail institucional e troca de senha, só com os dados previstos na LGPD (RF014 e RN12).
 
-A Figura 18 mostra o acesso ao painel (login, erro, sessão expirada e acesso negado) e a visão geral; a Figura 21 mostra o detalhe do refúgio, o histórico, os dispositivos e o cadastro.
+A Figura 18 mostra o acesso ao painel (login, erro, sessão expirada e acesso negado) e a visão geral. A Figura 19 mostra a tela inicial do app, e a Figura 20, o detalhe do refúgio no app. A Figura 21 mostra o detalhe do refúgio no painel, o histórico, os dispositivos e o cadastro.
 
 #### Telas do app
 
-O app é um site pensado primeiro para o celular, que também pode ser instalado (Seção "Decisões" de `src/README.md`). Ele tem a tela inicial de refúgios, com mapa e lista ordenada pela distância, filtros "Funcionando agora" e de tipo, e a escolha de bairro para quem não compartilha a localização. A Figura 19 mostra essa tela.
+O app é um site pensado primeiro para o celular, que também pode ser instalado (Seção "Decisões" de `src/README.md`). Ele tem a tela inicial de refúgios, com mapa e lista ordenada pela distância, filtros "Funcionando agora" e de tipo, e a escolha de bairro para quem não compartilha a localização. Ao abrir, o app pergunta se pode usar a localização do aparelho; quem nega escolhe o bairro. A Figura 19 mostra essa tela.
 
-A tela de detalhe do refúgio mostra o nome, o tipo, o bairro e a distância; o nível de conforto, sempre com cor, palavra e ícone, com a temperatura, a umidade e a hora da leitura; a orientação curta do nível (RN04); o aviso "Não é alerta oficial. Alertas: Defesa Civil." (RN06); e o funcionamento. Nos casos em que não há leitura atual (sem comunicação, leitura com mais de 3 horas, falha de sensor ou sem internet), a tela não mostra nível nem temperatura e explica o motivo (RN05, RN11, RN17 e RN20). A Figura 20 mostra esses estados. A tela de detalhe está no card de implementação do app e pode não estar na versão publicada na data desta seção.
+A tela de detalhe do refúgio mostra o nome, o tipo, o bairro e a distância; o nível de conforto, sempre com cor, palavra e ícone, com a temperatura, a umidade e a hora da leitura; a orientação curta do nível (RN04); o aviso "Não é alerta oficial. Alertas: Defesa Civil." (RN06); e o funcionamento. Nos casos em que não há leitura atual (sem comunicação, leitura com mais de 3 horas (limite adotado no protótipo, ainda a confirmar com o SEMASA), falha de sensor ou sem internet), a tela não mostra nível nem temperatura e explica o motivo (RN05, RN11, RN17 e RN20). A Figura 20 mostra esses estados. A tela de detalhe está no card de implementação do app e pode não estar na versão publicada na data desta seção.
 
 #### Fluxos e links dos protótipos navegáveis
 
@@ -1027,11 +1027,11 @@ O dashboard sobe em `http://localhost:5173`. Em outro terminal, `npm run app` so
 
 #### Casos de teste e evidências
 
-Os casos de teste dos dois protótipos estão em `assets/prototipos/evidencias/casos-de-teste.md`. Ao todo são 21 casos automatizados, com ID, requisito e regra que cada um verifica, pré-condição, procedimento, pós-condição, resultado esperado e resultado observado. Os nove casos do app (CT-A01 a CT-A09) e os doze do dashboard (CT-D01 a CT-D12) passaram. Os logs da execução estão no mesmo diretório. Esses casos conferem as regras que as telas usam; a execução manual das telas, a localização pelo aparelho (card de localização) e a tela de sem conexão ainda estão marcadas como não executadas, com o motivo registrado.
+Os casos de teste dos dois protótipos estão em `assets/prototipos/evidencias/casos-de-teste.md`. Ao todo são 21 casos automatizados, com ID, requisito e regra que cada um verifica, pré-condição, procedimento, pós-condição, resultado esperado e resultado observado. Os nove casos do app (CT-A01 a CT-A09) e os doze do dashboard (CT-D01 a CT-D12) passaram. Os logs da execução estão no mesmo diretório. Esses casos conferem as regras que as telas usam; a execução manual das telas, e a tela de sem conexão ainda estão marcadas como não executadas, com o motivo registrado. A localização pelo aparelho (card #72) já está na `dev`, mas seus casos de tela ainda não foram executados e o registro deles será atualizado.
 
 #### O que ficou fora dos protótipos
 
-Ficou para as próximas sprints, ou fora do escopo do projeto, o que está na seção "Fora dos protótipos" de `src/README.md`. Em resumo: backend, banco de dados, MQTT e autenticação real (Sprint 3); o cadastro real de usuários; a localização pelo aparelho e a escolha de bairro nos casos de tela; a orientação de calor no display do dispositivo (RF006); alertas oficiais, notificações e reposição de água, que são de outros órgãos ou estão fora do escopo do TAPI. Nada dos protótipos promete alerta oficial, reposição automática de água ou localização de pessoas em ambientes internos.
+Ficou para as próximas sprints, ou fora do escopo do projeto, o que está na seção "Fora dos protótipos" de `src/README.md`. Em resumo: backend, banco de dados, MQTT e autenticação real (Sprint 3); o cadastro real de usuários; os casos de tela da localização pelo aparelho e da escolha de bairro; a orientação de calor no display do dispositivo (RF006); alertas oficiais, notificações e reposição de água, que são de outros órgãos ou estão fora do escopo do TAPI. Nada dos protótipos promete alerta oficial, reposição automática de água ou localização de pessoas em ambientes internos.
 
 #### Uso de inteligência artificial
 
