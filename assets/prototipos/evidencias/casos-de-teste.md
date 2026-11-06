@@ -7,13 +7,14 @@ Casos escritos no padrão dos casos do protótipo Wokwi (pré-condição, proced
 - **Casos automatizados (23):** cada caso é um teste do Vitest, com o ID no nome (`CT-A01` a `CT-A11` no app, `CT-D01` a `CT-D12` no dashboard). Os testes chamam as mesmas regras e funções das telas (`@solaris/compartilhado`, `app/src/itens.ts`, `dashboard/src/**/logica.ts`), com a data de referência `AGORA` (29/10/2026, 14:35).
 - **Registro:** a saída completa fica em `log-app.txt` e `log-dashboard.txt` (modo `verbose`), com `log-tipos.txt` e `log-build.txt`. Cada log começa com a data, o hash do commit em que foi gerado e o comando, e termina com `exit=0`. Os caminhos da máquina foram retirados.
 - **Limite:** esses casos conferem a regra que a tela usa, não o clique na tela. Os casos de tela que dependem de interação (login digitado, mapa, botões) estão na seção "Não executados" e precisam de execução manual no navegador.
-- **Sem capturas e sem vídeo** nesta rodada. As evidências são os logs.
+- **Conferidos à mão:** dois casos de tela do app foram conferidos em 06/11/2026, no emulador Android 15, sem captura nem vídeo (seção "Conferidos à mão").
+- **Sem capturas e sem vídeo** nesta rodada. As evidências são os logs e, nos casos conferidos à mão, o relato da seção correspondente.
 
 ## Resumo
 
 | Protótipo | Casos escritos | Executados (passaram) | Falharam | Não executados |
 |---|---|---|---|---|
-| App | 11 automatizados + 2 de tela | 11 | 0 | 2 |
+| App | 11 automatizados + 4 de tela | 11 + 2 à mão | 0 | 2 |
 | Dashboard | 12 automatizados + 2 de tela | 12 | 0 | 2 |
 
 Nenhum caso executado falhou. Os não executados estão listados abaixo, com o motivo.
@@ -51,14 +52,22 @@ Nenhum caso executado falhou. Os não executados estão listados abaixo, com o m
 | CT-D11 | RN07; RF011 | Idem | Usar código RC-01 (já vinculado) e latitude -10,0 | Erros | Código "já está vinculado"; latitude "fora de Santo André" | Passou |
 | CT-D12 | RN07 | Dados simulados | Listar os dispositivos | 14 linhas | 14 linhas, cada uma com o seu refúgio | Passou |
 
+## Conferidos à mão
+
+Casos de tela que dependem de interação e foram conferidos por uma pessoa, sem captura nem vídeo. O comportamento de cada tela também tem testes automatizados em `src/app/src/detalhe.test.ts` (12 testes do texto do detalhe em cada situação).
+
+| Protótipo | Caso | Como foi conferido | Resultado |
+|---|---|---|---|
+| App | Sem conexão: último dado não confirmado, na lista e no detalhe (RN20, RN28) | Em 06/11/2026, no emulador Android 15 (API 35), com o modo avião ligado e o app aberto de novo | Passou. A lista mostra a faixa "Sem internet. Dados podem estar antigos." e o refúgio com "Sem nível" e "Dado das 14:33"; o detalhe mostra "Nível não confirmado" e "Sem internet. Último dado · 14:33", sem nível nem temperatura |
+| App | Instalação pelo `.apk` de depuração e uso como aplicativo | Em 06/11/2026, no emulador Android 15 (API 35): instalar com `adb install`, abrir, escolher o bairro, abrir Sobre e Compartilhar | Passou. O app abre em tela cheia, sem a barra do navegador; Sobre mostra a versão 1.0; Compartilhar copia o link, mostra o QR code e abre a folha de envio do Android. Falta repetir em um celular físico |
+
 ## Não executados nesta versão
 
-Estes casos não foram executados. O motivo está em cada linha. Os que dependem de tela ou de outra branch devem virar issue no GitLab, com o card de origem.
+Estes casos não foram executados. O motivo está em cada linha. Os que dependem de tela ou de um aparelho físico devem virar issue no GitLab, com o card de origem.
 
 | Protótipo | Caso | Motivo | Onde fica |
 |---|---|---|---|
-| App | Sem conexão (último dado não confirmado) e dado desatualizado no detalhe | O detalhe do refúgio é o card #74, em outra branch | Card #74 |
-| App | Instalação pelo .apk no Android | Depende do instalador e de um aparelho Android, fora do repositório | Manual |
+| App | Instalação pelo .apk em um celular Android físico | A instalação foi conferida no emulador (seção "Conferidos à mão"); falta um aparelho físico | Manual |
 | App | Localização concedida e negada pela tela (botão "Permitir", pergunta do navegador) | A função de leitura é coberta por CT-A10 e CT-A11; o clique e a pergunta do navegador precisam de execução manual | Manual (card #72) |
 | Dashboard | Login e sessão expirada pela tela, e perfil sem permissão pela tela | Os casos lógicos estão em CT-D01 a CT-D05; a tela precisa de execução manual no navegador | Manual |
 

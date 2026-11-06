@@ -1072,7 +1072,7 @@ O dashboard sobe em `http://localhost:5173`. Em outro terminal, `npm run app` so
 
 #### Casos de teste e evidências
 
-Os casos de teste dos dois protótipos estão em `assets/prototipos/evidencias/casos-de-teste.md`. Ao todo são 23 casos automatizados, com ID, requisito e regra que cada um verifica, pré-condição, procedimento, pós-condição, resultado esperado e resultado observado. Os onze casos do app (CT-A01 a CT-A11) e os doze do dashboard (CT-D01 a CT-D12) passaram. Os logs da execução estão no mesmo diretório. Esses casos conferem as regras que as telas usam; a execução manual das telas, e a tela de sem conexão ainda estão marcadas como não executadas, com o motivo registrado. A localização pelo aparelho (card #72) já está na `dev`: a função de leitura tem os casos CT-A10 e CT-A11, e o clique em "Permitir" e a pergunta do navegador ainda precisam de execução manual.
+Os casos de teste dos dois protótipos estão em `assets/prototipos/evidencias/casos-de-teste.md`. Ao todo são 23 casos automatizados, com ID, requisito e regra que cada um verifica, pré-condição, procedimento, pós-condição, resultado esperado e resultado observado. Os onze casos do app (CT-A01 a CT-A11) e os doze do dashboard (CT-D01 a CT-D12) passaram. Os logs da execução estão no mesmo diretório. Esses casos conferem as regras que as telas usam. A tela de sem conexão e a instalação do `.apk` no emulador Android foram conferidas à mão, sem captura; a execução manual das demais telas, a instalação em celular físico e o clique em "Permitir" da localização (cuja função de leitura tem os casos CT-A10 e CT-A11) ainda estão marcados como não executados, com o motivo registrado.
 
 #### O que ficou fora dos protótipos
 
