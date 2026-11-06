@@ -5,7 +5,7 @@
  */
 import { useState, type CSSProperties } from "react";
 import { AGORA, LIMITES, formatarNumero, refugios } from "@solaris/compartilhado";
-import { SeloNivel } from "../refugios/Selos.tsx";
+import { AvisoOficial, SeloNivel } from "../refugios/Selos.tsx";
 import { GraficoHistorico } from "./GraficoHistorico.tsx";
 import {
   dataCompleta,
@@ -197,6 +197,7 @@ export function Historico({ refugioInicial }: { refugioInicial: string | null })
           <p className="painel-texto-tabela apoio">Escolha outro período ou outro refúgio.</p>
         </section>
       ) : null}
+      <AvisoOficial />
     </>
   );
 }

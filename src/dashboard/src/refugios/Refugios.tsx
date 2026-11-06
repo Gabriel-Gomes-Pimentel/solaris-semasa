@@ -5,7 +5,7 @@
 import type { CSSProperties } from "react";
 import { AGORA, formatarNumero, horaDe } from "@solaris/compartilhado";
 import { Mapa } from "./Mapa.tsx";
-import { SeloNivel, SeloStatus } from "./Selos.tsx";
+import { AvisoOficial, SeloNivel, SeloStatus } from "./Selos.tsx";
 import { bairros, filtrar, SEM_FILTROS, temFiltro, todasAsLinhas, type Filtros, type FiltroNivel, type FiltroStatus } from "./logica.ts";
 
 export type Vista = "lista" | "mapa" | "calor";
@@ -150,6 +150,7 @@ export function Refugios({ vista, aoMudarVista, filtros, aoMudarFiltros }: Props
           </table>
         </div>
       )}
+      <AvisoOficial />
     </>
   );
 }

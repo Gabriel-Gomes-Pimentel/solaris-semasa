@@ -45,3 +45,8 @@ export function SeloNivel({ nivel }: { nivel: Nivel | null }) {
 export function SeloStatus({ status }: { status: StatusDispositivo }) {
   return <span className={`selo selo-status-${status}`}>{ROTULO_STATUS[status]}</span>;
 }
+
+/** Aviso das telas que mostram nível de calor: o dashboard não é alerta oficial (RN06). */
+export function AvisoOficial() {
+  return <p className="aviso-oficial painel-texto-tabela apoio">Não é alerta oficial. Alertas: Defesa Civil.</p>;
+}

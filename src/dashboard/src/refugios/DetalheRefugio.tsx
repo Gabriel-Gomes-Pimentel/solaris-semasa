@@ -6,7 +6,7 @@
 import type { CSSProperties } from "react";
 import { AGORA, abertoAgora, chamadosDoDispositivo, formatarNumero, horaDe, refugios, textoFuncionamento } from "@solaris/compartilhado";
 import { Grafico } from "./Grafico.tsx";
-import { SeloNivel, SeloStatus } from "./Selos.tsx";
+import { AvisoOficial, SeloNivel, SeloStatus } from "./Selos.tsx";
 import { dataHoraDe, haQuanto, leiturasDeHoje, montarLinha, ultimaLeituraValida } from "./logica.ts";
 
 const SITUACAO = { ativo: "Ativo", inativo: "Inativo", em_manutencao: "Em manutenção" } as const;
@@ -136,6 +136,7 @@ export function DetalheRefugio({ id }: { id: string }) {
           )}
         </section>
       </div>
+      <AvisoOficial />
     </>
   );
 }
