@@ -477,7 +477,7 @@ A jornada atual acompanha Dona Cida, apresentada na Figura 6, em um trajeto a p�
 
 ##### Curva emocional e vales de frustração
 
-A curva emocional usa a mesma escala qualitativa de 1 a 5 em todas as fases. O nível 1 representa uma experiência muito desconfortável; o 2, desconforto; o 3, uma experiência mista, com alívio e dúvida; o 4, predomínio de alívio; e o 5, alívio acompanhado de confiança. Os níveis indicam uma interpretação da jornada construída a partir da persona, das ações e dos sentimentos descritos acima. Não representam respostas de entrevistas nem medições feitas com munícipes.
+A curva emocional usa a mesma escala qualitativa de 1 a 5 em todas as fases. O nível 1 representa uma experiência muito desconfortável; o 2, desconforto que pode ter algum alívio, mas ainda sem segurança; o 3, uma experiência mista, com alívio e dúvida; o 4, predomínio de alívio; e o 5, alívio acompanhado de confiança. Assim, F01 e F03 podem ter o mesmo nível 2 por motivos diferentes: na primeira fase predomina o calor da caminhada, enquanto na chegada há alívio parcial, mas falta informação sobre o ambiente. Os níveis indicam uma interpretação da jornada construída a partir da persona, das ações e dos sentimentos descritos acima. Não representam respostas de entrevistas nem medições feitas com munícipes.
 
 | Fase | Nível emocional | Relação com a experiência descrita |
 |---|---:|---|
@@ -489,7 +489,7 @@ A curva emocional usa a mesma escala qualitativa de 1 a 5 em todas as fases. O n
 
 Do início ao fim, a curva segue a sequência 2 → 1 → 2 → 3 → 2. O vale principal está em F02: o desconforto da caminhada se soma à incerteza de encontrar um local de proteção sem prolongar o trajeto. A chegada em F03 melhora a experiência, mas não elimina a dúvida sobre as condições do refúgio, por isso a recuperação é parcial. A segunda queda ocorre em F05, quando Dona Cida deixa a sombra e volta a se expor ao calor. Cada mudança na curva corresponde à ação e ao sentimento registrados na mesma fase; não foram acrescentadas dificuldades apenas para acentuar os vales.
 
-A Figura 9 reúne as cinco fases da jornada atual no mesmo modelo visual previsto para a jornada futura. Ela mostra as ações, os pensamentos ilustrativos, os sentimentos, os pontos de contato, as oportunidades de melhoria e a curva emocional. As oportunidades indicam possibilidades de aprimoramento, não funcionalidades já implementadas. O vale principal aparece na busca pelo refúgio (F02), e a segunda queda ocorre no retorno à rua (F05).
+A Figura 9 reúne as cinco fases da jornada atual no modelo visual também usado na Figura 10. Nos dois mapas, o cabeçalho identifica o início e o fim da experiência, a curva usa a escala de 1 a 5 e cada fase apresenta ação, pensamento ilustrativo, sentimento, ponto de contato e oportunidade de melhoria. A cor laranja destaca os vales de cada cenário, e não um valor fixo da escala: na jornada atual, o vale principal aparece na busca pelo refúgio (F02), e a segunda queda ocorre no retorno à rua (F05). As oportunidades indicam possibilidades de aprimoramento, não funcionalidades já implementadas.
 
 <p align="center">Figura 9 – Mapa da jornada atual da Dona Cida</p>
 <p align="center"><img src="../assets/jornada-atual-dona-cida.png" alt="Mapa vertical da jornada atual de Dona Cida em cinco fases, com ações, pensamentos, sentimentos, pontos de contato, oportunidades e curva emocional 2, 1, 2, 3, 2; vales em F02 e F05" width="90%"></p>
