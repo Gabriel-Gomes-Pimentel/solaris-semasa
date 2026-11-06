@@ -89,18 +89,25 @@ describe("lerLocalizacao (RN18, card #72)", () => {
   });
 });
 
-/** Todos os arquivos de código do app (`app/src`), com o caminho e o conteúdo. */
+/** Tira os comentários, para a varredura olhar só o código (um comentário que cita `fetch(` não é uso). */
+function semComentarios(texto: string): string {
+  return texto.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/[^\n]*/g, "$1");
+}
+
+/** Todos os arquivos de código do app (`app/src`), com o caminho e o conteúdo, sem os comentários. */
 function codigoDoApp(): { arquivo: string; texto: string }[] {
   const raiz = join(import.meta.dirname, "..", "..", "app", "src");
   return readdirSync(raiz, { recursive: true, encoding: "utf8" })
     .filter((arquivo) => /\.(ts|tsx)$/.test(arquivo))
-    .map((arquivo) => ({ arquivo, texto: readFileSync(join(raiz, arquivo), "utf8") }));
+    .map((arquivo) => ({ arquivo, texto: semComentarios(readFileSync(join(raiz, arquivo), "utf8")) }));
 }
 
 describe("o app não tira a localização do aparelho (RN18, CR02 do card #72)", () => {
   it("o código do app não usa armazenamento, envio de dados, endereço da página nem log", () => {
-    // Qualquer uso destes recursos poderia levar a posição para fora da memória da tela.
-    const proibidos = [
+    // Qualquer uso destes recursos poderia levar a posição para fora da memória da tela. É uma trava contra
+    // regressão no código do app, não uma prova de que nada sai do aparelho: não enxerga o que o Leaflet pede
+    // por dentro (para isso vale a conferência na aba Rede, descrita no README).
+    const proibidos: (string | RegExp)[] = [
       "localStorage",
       "sessionStorage",
       "indexedDB",
@@ -111,12 +118,14 @@ describe("o app não tira a localização do aparelho (RN18, CR02 do card #72)",
       "WebSocket",
       "pushState",
       "replaceState",
-      "location.",
+      /(?<![\w.])location\./, // não pega `navigator.geolocation.`
       "console.",
       "watchPosition",
     ];
     const achados = codigoDoApp().flatMap(({ arquivo, texto }) =>
-      proibidos.filter((termo) => texto.includes(termo)).map((termo) => `${arquivo}: ${termo}`),
+      proibidos
+        .filter((termo) => (typeof termo === "string" ? texto.includes(termo) : termo.test(texto)))
+        .map((termo) => `${arquivo}: ${termo}`),
     );
     expect(achados).toEqual([]);
   });

@@ -368,7 +368,7 @@ Em `src/compartilhado/src/regras.ts`. Todas recebem o instante atual como parâm
 
 - `regras.test.ts`: os limites de cada nível (incluindo 32 °C, 29 °C, 30% e 40%), o limite exato de 2× o intervalo, os três status, a distância, a ordenação, os filtros, o funcionamento e a busca do bairro.
 - `dados.test.ts`: a cobertura dos casos (níveis, status, desatualizada, manutenção), o contrato (um dispositivo por refúgio, campos válidos, chave só mascarada, bairros dos refúgios na lista de bairros), o histórico (5 dias, em ordem, com a lacuna de falha) e a ausência de dado pessoal.
-- `localizacao.test.ts`: a leitura da posição (sucesso arredondado, leitura única com precisão baixa, falha e navegador sem suporte viram `null` sem log, desistência depois do tempo limite, nada gravado nem enviado) e uma varredura do código do app que proíbe armazenamento, envio de dados, endereço da página, `console` e `watchPosition` (CR02 do #72).
+- `localizacao.test.ts`: a leitura da posição (sucesso arredondado, leitura única com precisão baixa, falha e navegador sem suporte viram `null` sem log, desistência depois do tempo limite, nada gravado nem enviado) e uma varredura do código do app que proíbe armazenamento, envio de dados, endereço da página, `console` e `watchPosition` (CR02 do #72). Ela ignora comentários e é só uma trava contra regressão: não enxerga o que o Leaflet pede por dentro, então a conferência na aba Rede continua valendo.
 - `tokens.test.ts`: o `tokens.css` em dia com `tokens.ts`, cores válidas e a mesma escala de espaçamento nos dois protótipos.
 
 Para uma regra nova, escreva o teste ao lado em `regras.test.ts`, com um caso feliz e um caso de borda.
