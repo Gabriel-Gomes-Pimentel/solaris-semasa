@@ -1,0 +1,66 @@
+# Casos de teste dos protótipos (card #78)
+
+Casos escritos no padrão dos casos do protótipo Wokwi (pré-condição, procedimento, pós-condição e resultado esperado). Cada caso aponta os RF e RN que verifica e tem o resultado observado.
+
+## Como foram executados
+
+- **Casos automatizados (21):** cada caso é um teste do Vitest, com o ID no nome (`CT-A01` a `CT-A09` no app, `CT-D01` a `CT-D12` no dashboard). Os testes chamam as mesmas regras e funções das telas (`@solaris/compartilhado`, `app/src/itens.ts`, `dashboard/src/**/logica.ts`), com a data de referência `AGORA` (29/10/2026, 14:35).
+- **Registro:** a saída completa fica em `log-app.txt` e `log-dashboard.txt` (modo `verbose`), com `log-tipos.txt` e `log-build.txt`. Os arquivos terminam com `exit=0`.
+- **Limite:** esses casos conferem a regra que a tela usa, não o clique na tela. Os casos de tela que dependem de interação (login digitado, mapa, botões) estão na seção "Não executados" e precisam de execução manual no navegador.
+- **Sem capturas e sem vídeo** nesta rodada. As evidências são os logs.
+
+## Resumo
+
+| Protótipo | Casos escritos | Executados (passaram) | Falharam | Não executados |
+|---|---|---|---|---|
+| App | 9 automatizados + 4 de tela | 9 | 0 | 4 |
+| Dashboard | 12 automatizados + 2 de tela | 12 | 0 | 2 |
+
+Nenhum caso executado falhou. Os não executados estão listados abaixo, com o motivo.
+
+## Casos do app
+
+| ID | RF / RN | Pré-condição | Procedimento | Pós-condição | Resultado esperado | Resultado observado |
+|---|---|---|---|---|---|---|
+| CT-A01 | US-10 (#70 CR01); RN18 | Dados simulados; posição padrão (Centro) | Montar a lista sem filtro | Lista ordenada | Distâncias não decrescentes; números 1 a n | Passou (`log-app.txt`) |
+| CT-A02 | US-10 (#70 CR01); RN18 | Idem | Escolher o bairro Vila Assunção | Lista refeita a partir do bairro | Primeiro item com distância ≤ último; ordem diferente da posição padrão | Passou |
+| CT-A03 | RN18 | Idem | Buscar "  PARAÍSO " e "Bairro Inventado" e "   " | Bairro achado ou nulo | Paraíso acha o bairro; inexistente e vazio dão nulo | Passou |
+| CT-A04 | US-10 (#70 CR03) | Horário de Brasília 14:35 | Ligar "Funcionando agora" | Lista só com abertos | Todos abertos; menos que o total | Passou |
+| CT-A05 | US-10 (#70 CR03) | Idem | Filtrar tipo "Local fechado" | Lista só de fechados | Todos com tipo fechado, e há pelo menos um | Passou |
+| CT-A06 | RN02 | — | Aplicar 28,9/40; 29/40; 32/50; 25/29 | Nível por refúgio | Confortável; atenção; grave; grave | Passou |
+| CT-A07 | RN01, RN17 | Parque Central (RC-10) com falha de sensor | Montar a lista | Status e nível do refúgio | Status falha de sensor; nível nulo | Passou |
+| CT-A08 | RN05, RN11 | Centro Esportivo Jardim, última leitura 13:02 | Montar a lista | Status e nível | Sem comunicação; nível nulo | Passou |
+| CT-A09 | RN02, RN11 | Praça do Carmo, online, 32,4 °C | Montar a lista | Status e nível | Online; nível grave | Passou |
+
+## Casos do dashboard
+
+| ID | RF / RN | Pré-condição | Procedimento | Pós-condição | Resultado esperado | Resultado observado |
+|---|---|---|---|---|---|---|
+| CT-D01 | RF014; RN12 | Usuário administração cadastrado (e-mail de exemplo) | Entrar com e-mail em maiúscula e senha de demonstração | Sessão criada | Entra com o perfil do usuário | Passou |
+| CT-D02 | RF014 | Idem | Entrar com senha errada; depois com e-mail desconhecido | Login recusado | Mesmo motivo nos dois casos (não revela e-mails) | Passou |
+| CT-D03 | RF014 | — | Entrar com e-mail vazio | Login não tentado | Motivo "campos vazios" e aponta o e-mail | Passou |
+| CT-D04 | RN12 | Perfil de consulta | Verificar acesso ao cadastro e ao histórico | Acesso decidido | Cadastro negado; histórico liberado; administração abre o cadastro | Passou |
+| CT-D05 | RF014 | Sessão criada agora | Verificar a validade em 30 min − 1 ms e em 30 min | Sessão válida ou não | Válida até o fim; expirada no instante de 30 min | Passou |
+| CT-D06 | RF015; RN05; RN11 | Centro Esportivo Jardim, última leitura 13:02 | Montar a linha do refúgio | Linha com status | Desatualizada; sem comunicação; sem nível | Passou |
+| CT-D07 | RF003; RN09; RN17 | RC-10 com falha de sensor | Montar a linha do dispositivo e do refúgio | Linha com status | Falha de sensor; conta como problema; sem nível | Passou |
+| CT-D08 | RF016; RN10 | Histórico simulado | Ler o período de 24 h do refúgio 001; testar datas invertidas | Leituras do período | Só do refúgio; em ordem; datas invertidas não viram período | Passou |
+| CT-D09 | RN08; RN09; RN16 | Refúgio 010 com falhas no histórico | Ler o período de 7 dias | Lacunas | Há falha; temperatura e umidade nulas nas falhas | Passou |
+| CT-D10 | RF011 | Dados simulados | Validar um cadastro completo | Sem erros | Nenhum erro | Passou |
+| CT-D11 | RN07; RF011 | Idem | Usar código RC-01 (já vinculado) e latitude -10,0 | Erros | Código "já está vinculado"; latitude "fora de Santo André" | Passou |
+| CT-D12 | RN07 | Dados simulados | Listar os dispositivos | 14 linhas | 14 linhas, cada uma com o seu refúgio | Passou |
+
+## Não executados nesta versão
+
+Estes casos não foram executados. O motivo está em cada linha. Os que dependem de tela ou de função ainda não feita devem virar issue no GitLab, com o card de origem.
+
+| Protótipo | Caso | Motivo | Onde fica |
+|---|---|---|---|
+| App | Localização concedida (ordenar pela posição do aparelho) | A localização pelo aparelho é o card #72, ainda não implementado | Card #72 |
+| App | Localização negada (pede o bairro) | Mesmo motivo (card #72). O bairro à mão já é coberto por CT-A02 e CT-A03 | Card #72 |
+| App | Sem conexão (último dado não confirmado) e dado desatualizado no detalhe | O detalhe do refúgio é o card #74, em outra branch | Card #74 |
+| App | Instalação pelo .apk no Android | Depende do instalador e de um aparelho Android, fora do repositório | Manual |
+| Dashboard | Login e sessão expirada pela tela, e perfil sem permissão pela tela | Os casos lógicos estão em CT-D01 a CT-D05; a tela precisa de execução manual no navegador | Manual |
+
+## Casos da Seção 3.4.1 (Wokwi)
+
+Os casos CT01 a CT10 do protótipo Wokwi continuam na Seção 3.4.1 da documentação. Eles não são repetidos aqui.
