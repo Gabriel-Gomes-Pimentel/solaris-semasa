@@ -1,5 +1,5 @@
 /**
- * Casos de teste do dashboard (card #78, CT-D01 a CT-D09). Cada caso diz o RF/RN que verifica no título.
+ * Casos de teste do dashboard (card #78, CT-D01 a CT-D12). Cada caso diz o RF/RN que verifica no título.
  * A execução fica registrada em `assets/prototipos/evidencias/log-dashboard.txt` (saída do `npm test`).
  */
 import { describe, expect, it } from "vitest";
@@ -67,7 +67,12 @@ describe("dashboard: histórico por período (RF016, RN08, RN09, RN16)", () => {
     const horas = leituras.map((l) => Date.parse(l.coletada_em));
     expect([...horas].sort((a, b) => a - b)).toEqual(horas);
     expect(janelaDe("datas", "2026-10-27", "2026-10-25")).toBeNull();
-    expect(historico["refugio-001"]!.length).toBeGreaterThan(0);
+    // Todas as leituras devolvidas pertencem ao refúgio escolhido e estão dentro da janela (RF016, RN10).
+    const dosDados = historico["refugio-001"]!.filter((l) => {
+      const t = Date.parse(l.coletada_em);
+      return t >= janela.de && t <= janela.ate;
+    });
+    expect(leituras).toEqual(dosDados);
   });
 
   it("CT-D09 leitura de falha de sensor vira lacuna no histórico, sem valor (RN08, RN09)", () => {
@@ -104,6 +109,11 @@ describe("dashboard: cadastro (RF011, RN07)", () => {
   });
 
   it("CT-D12 a lista de dispositivos traz as 14 linhas, cada uma com o seu refúgio (RN07)", () => {
-    expect(todasAsLinhasDeDispositivos(AGORA)).toHaveLength(14);
+    const linhas = todasAsLinhasDeDispositivos(AGORA);
+    expect(linhas).toHaveLength(14);
+    // Um dispositivo por refúgio (RN07): cada linha aponta para o refúgio do seu dispositivo, sem repetir refúgio.
+    linhas.forEach((l) => expect(l.refugio.id).toBe(l.dispositivo.refugio_id));
+    expect(new Set(linhas.map((l) => l.refugio.id)).size).toBe(14);
+    expect(new Set(linhas.map((l) => l.dispositivo.id)).size).toBe(14);
   });
 });
