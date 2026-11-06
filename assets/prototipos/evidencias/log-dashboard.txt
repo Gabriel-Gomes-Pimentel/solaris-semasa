@@ -1,87 +1,91 @@
+Data: 2026-11-06 13:13:08 -0300
+Commit: 96b4eda
+Comando: npm run test -w @solaris/dashboard -- --reporter=verbose
+
 
 > @solaris/dashboard@0.1.0 test
 > vitest run --reporter=verbose
 
 
- RUN  v4.1.12 C:/Users/kaylan/Documents/g03/src/dashboard
+ RUN  v4.1.12 src/dashboard
 
- ✓ src/acesso/autenticacao.test.ts > entrar > entra com e-mail e senha de demonstração, e o perfil vem do usuário 2ms
- ✓ src/acesso/autenticacao.test.ts > entrar > não diferencia maiúsculas no e-mail e ignora espaços nas pontas 0ms
- ✓ src/acesso/autenticacao.test.ts > entrar > recusa senha errada e e-mail desconhecido com o mesmo motivo (não revela quais e-mails existem) 0ms
- ✓ src/acesso/autenticacao.test.ts > entrar > recusa campos vazios e aponta qual campo falta 0ms
- ✓ src/acesso/autenticacao.test.ts > sessão (30 minutos sem uso) > vale até o instante de expiração e não depois 0ms
+ ✓ src/manutencao/logica.test.ts > manutenção > traz os cinco chamados, cada um ligado ao seu dispositivo 6ms
+ ✓ src/manutencao/logica.test.ts > manutenção > calcula a prioridade: alta para falha e sem comunicação, média para bateria baixa, baixa para o resto 1ms
+ ✓ src/manutencao/logica.test.ts > manutenção > ordena da prioridade mais alta para a mais baixa 0ms
+ ✓ src/manutencao/logica.test.ts > manutenção > descreve a situação do chamado e resume 1ms
+ ✓ src/manutencao/logica.test.ts > exportação em CSV > tem cabeçalho e uma linha por chamado, com as aspas certas 2ms
+ ✓ src/manutencao/logica.test.ts > exportação em CSV > nunca leva a chave do dispositivo (RN21) 0ms
+ ✓ src/acesso/autenticacao.test.ts > entrar > entra com e-mail e senha de demonstração, e o perfil vem do usuário 8ms
+ ✓ src/acesso/autenticacao.test.ts > entrar > não diferencia maiúsculas no e-mail e ignora espaços nas pontas 1ms
+ ✓ src/acesso/autenticacao.test.ts > entrar > recusa senha errada e e-mail desconhecido com o mesmo motivo (não revela quais e-mails existem) 1ms
+ ✓ src/acesso/autenticacao.test.ts > entrar > recusa campos vazios e aponta qual campo falta 1ms
+ ✓ src/acesso/autenticacao.test.ts > sessão (30 minutos sem uso) > vale até o instante de expiração e não depois 1ms
  ✓ src/acesso/autenticacao.test.ts > sessão (30 minutos sem uso) > sem sessão não vale 0ms
  ✓ src/acesso/autenticacao.test.ts > sessão (30 minutos sem uso) > cada uso renova o prazo 0ms
  ✓ src/acesso/autenticacao.test.ts > sessão (30 minutos sem uso) > a sessão guarda só id, nome, perfil e prazo (nada de senha ou e-mail) 0ms
- ✓ src/acesso/autenticacao.test.ts > podeAcessar (RN12) > a consulta abre as telas de leitura, mas não o cadastro 0ms
- ✓ src/acesso/autenticacao.test.ts > podeAcessar (RN12) > a administração abre tudo, inclusive o cadastro 0ms
- ✓ src/manutencao/logica.test.ts > manutenção > traz os cinco chamados, cada um ligado ao seu dispositivo 2ms
- ✓ src/manutencao/logica.test.ts > manutenção > calcula a prioridade: alta para falha e sem comunicação, média para bateria baixa, baixa para o resto 0ms
- ✓ src/manutencao/logica.test.ts > manutenção > ordena da prioridade mais alta para a mais baixa 0ms
- ✓ src/manutencao/logica.test.ts > manutenção > descreve a situação do chamado e resume 1ms
- ✓ src/manutencao/logica.test.ts > exportação em CSV > tem cabeçalho e uma linha por chamado, com as aspas certas 1ms
- ✓ src/manutencao/logica.test.ts > exportação em CSV > nunca leva a chave do dispositivo (RN21) 0ms
- ✓ src/perfil/logica.test.ts > perfil > valida o nome 2ms
- ✓ src/perfil/logica.test.ts > perfil > aceita a troca de senha certa 1ms
- ✓ src/perfil/logica.test.ts > perfil > recusa senha atual errada, nova curta ou igual à atual, e confirmação diferente 0ms
- ✓ src/perfil/logica.test.ts > perfil > recusa campos vazios, um erro por campo 0ms
- ✓ src/dispositivos/logica.test.ts > lista de dispositivos > traz os 14 dispositivos, cada um ligado ao seu refúgio 3ms
- ✓ src/dispositivos/logica.test.ts > lista de dispositivos > CR01: conta por status sem tratar a manutenção como problema de comunicação (RN11) 1ms
- ✓ src/dispositivos/logica.test.ts > lista de dispositivos > CR01: coloca primeiro os que têm falha ou estão sem comunicação, depois a manutenção e a bateria baixa 0ms
- ✓ src/dispositivos/logica.test.ts > lista de dispositivos > filtra por problema e por manutenção, e busca por refúgio ou código sem depender de acento 1ms
- ✓ src/dispositivos/logica.test.ts > sinal e sensores > classifica o sinal Wi-Fi pelos limites 0ms
- ✓ src/dispositivos/logica.test.ts > sinal e sensores > com falha de sensor, os sensores aparecem com defeito e o Wi-Fi continua funcionando 0ms
+ ✓ src/acesso/autenticacao.test.ts > podeAcessar (RN12) > a consulta abre as telas de leitura, mas não o cadastro 1ms
+ ✓ src/acesso/autenticacao.test.ts > podeAcessar (RN12) > a administração abre tudo, inclusive o cadastro 1ms
+ ✓ src/dispositivos/logica.test.ts > lista de dispositivos > traz os 14 dispositivos, cada um ligado ao seu refúgio 5ms
+ ✓ src/dispositivos/logica.test.ts > lista de dispositivos > CR01: conta por status sem tratar a manutenção como problema de comunicação (RN11) 4ms
+ ✓ src/dispositivos/logica.test.ts > lista de dispositivos > CR01: coloca primeiro os que têm falha ou estão sem comunicação, depois a manutenção e a bateria baixa 1ms
+ ✓ src/dispositivos/logica.test.ts > lista de dispositivos > filtra por problema e por manutenção, e busca por refúgio ou código sem depender de acento 2ms
+ ✓ src/dispositivos/logica.test.ts > sinal e sensores > classifica o sinal Wi-Fi pelos limites 1ms
+ ✓ src/dispositivos/logica.test.ts > sinal e sensores > com falha de sensor, os sensores aparecem com defeito e o Wi-Fi continua funcionando 1ms
  ✓ src/dispositivos/logica.test.ts > falha de sensor atual > diz desde quando a falha dura (primeira leitura sem valor da sequência) e é nulo sem falha 0ms
- ✓ src/refugios/logica.test.ts > visão geral dos refúgios > traz os 14 refúgios, do mais grave para o mais confortável, com sem nível por último 4ms
+ ✓ src/perfil/logica.test.ts > perfil > valida o nome 4ms
+ ✓ src/perfil/logica.test.ts > perfil > aceita a troca de senha certa 2ms
+ ✓ src/perfil/logica.test.ts > perfil > recusa senha atual errada, nova curta ou igual à atual, e confirmação diferente 1ms
+ ✓ src/perfil/logica.test.ts > perfil > recusa campos vazios, um erro por campo 1ms
+ ✓ src/refugios/logica.test.ts > visão geral dos refúgios > traz os 14 refúgios, do mais grave para o mais confortável, com sem nível por último 9ms
  ✓ src/refugios/logica.test.ts > visão geral dos refúgios > CR01: a leitura passa a ser desatualizada só depois de 2× o intervalo e não vira nível (RN05) 1ms
  ✓ src/refugios/logica.test.ts > visão geral dos refúgios > CR02: falha de sensor é o estado atual, sem nível, e a última leitura válida mantém a data original (RN11 e RN17) 1ms
  ✓ src/refugios/logica.test.ts > filtros > sem filtro devolve tudo e temFiltro é falso 1ms
  ✓ src/refugios/logica.test.ts > filtros > CR03: filtra por nível, incluindo sem nível, e limpar volta a tudo 1ms
- ✓ src/refugios/logica.test.ts > filtros > filtra por status e por manutenção do cadastro, que não é status 0ms
- ✓ src/refugios/logica.test.ts > filtros > busca por nome, bairro ou endereço sem depender de acento nem de caixa 1ms
- ✓ src/refugios/logica.test.ts > filtros > combina filtros 0ms
- ✓ src/refugios/logica.test.ts > apoio da tela > lista primeiro quem está sem comunicação ou com falha, depois grave e atenção 0ms
- ✓ src/refugios/logica.test.ts > apoio da tela > formata data e tempo no horário de Brasília 0ms
- ✓ src/cadastro/validacao.test.ts > validação do cadastro > aceita um cadastro completo 2ms
+ ✓ src/refugios/logica.test.ts > filtros > filtra por status e por manutenção do cadastro, que não é status 1ms
+ ✓ src/refugios/logica.test.ts > filtros > busca por nome, bairro ou endereço sem depender de acento nem de caixa 2ms
+ ✓ src/refugios/logica.test.ts > filtros > combina filtros 1ms
+ ✓ src/refugios/logica.test.ts > apoio da tela > lista primeiro quem está sem comunicação ou com falha, depois grave e atenção 1ms
+ ✓ src/refugios/logica.test.ts > apoio da tela > formata data e tempo no horário de Brasília 1ms
+ ✓ src/cadastro/validacao.test.ts > validação do cadastro > aceita um cadastro completo 4ms
  ✓ src/cadastro/validacao.test.ts > validação do cadastro > recusa campos obrigatórios vazios 1ms
- ✓ src/cadastro/validacao.test.ts > validação do cadastro > CR02: não deixa repetir o identificador, e diz a quem ele já está vinculado (RN07) 0ms
+ ✓ src/cadastro/validacao.test.ts > validação do cadastro > CR02: não deixa repetir o identificador, e diz a quem ele já está vinculado (RN07) 1ms
  ✓ src/cadastro/validacao.test.ts > validação do cadastro > exige o formato RC-00 0ms
  ✓ src/cadastro/validacao.test.ts > validação do cadastro > recusa nome repetido, sem depender de acento nem de caixa 0ms
- ✓ src/cadastro/validacao.test.ts > validação do cadastro > recusa coordenadas inválidas ou fora de Santo André, e aceita vírgula decimal 0ms
- ✓ src/cadastro/validacao.test.ts > validação do cadastro > confere o horário e o intervalo de envio 0ms
+ ✓ src/cadastro/validacao.test.ts > validação do cadastro > recusa coordenadas inválidas ou fora de Santo André, e aceita vírgula decimal 1ms
+ ✓ src/cadastro/validacao.test.ts > validação do cadastro > confere o horário e o intervalo de envio 1ms
  ✓ src/cadastro/validacao.test.ts > criação dos registros > cria o refúgio novo e o dispositivo vinculado a ele, sem leitura ainda 1ms
- ✓ src/cadastro/validacao.test.ts > criação dos registros > CR03: a chave só existe como final mascarado de quatro caracteres 0ms
- ✓ src/cadastro/validacao.test.ts > dados da sessão > CR04: o refúgio cadastrado entra nas listas e volta depois de recarregar a aba 2ms
+ ✓ src/cadastro/validacao.test.ts > criação dos registros > CR03: a chave só existe como final mascarado de quatro caracteres 1ms
+ ✓ src/cadastro/validacao.test.ts > dados da sessão > CR04: o refúgio cadastrado entra nas listas e volta depois de recarregar a aba 3ms
  ✓ src/cadastro/validacao.test.ts > dados da sessão > rotaciona e revoga a chave, sempre só com o final mascarado 1ms
- ✓ src/historico/logica.test.ts > período > 24 horas, 7 dias e 30 dias terminam no agora simulado 2ms
- ✓ src/historico/logica.test.ts > período > CR02: as datas escolhidas viram o intervalo, e datas inválidas não viram janela 0ms
- ✓ src/historico/logica.test.ts > período > o histórico simulado vai de 24/10 a 29/10 2ms
- ✓ src/historico/logica.test.ts > leituras do período > CR01: são do refúgio escolhido e estão em ordem cronológica 14ms
+ ✓ src/casos.test.ts > dashboard: acesso (RF014, RN12) > CT-D01 login válido com e-mail em maiúscula e senha de demonstração entra com o perfil do usuário 5ms
+ ✓ src/casos.test.ts > dashboard: acesso (RF014, RN12) > CT-D02 login inválido: senha errada e e-mail desconhecido dão o mesmo motivo, sem revelar qual e-mail existe 4ms
+ ✓ src/casos.test.ts > dashboard: acesso (RF014, RN12) > CT-D03 campos vazios: o login não tenta e aponta o campo que falta 1ms
+ ✓ src/casos.test.ts > dashboard: acesso (RF014, RN12) > CT-D04 perfil de consulta não abre o cadastro, mas abre as telas de leitura (RN12) 0ms
+ ✓ src/casos.test.ts > dashboard: acesso (RF014, RN12) > CT-D05 sessão expira depois de 30 min sem uso e cada uso a renova 0ms
+ ✓ src/casos.test.ts > dashboard: leitura e falha de sensor (RF015, RN05, RN17) > CT-D06 refúgio com leitura de 2 h atrás (Centro Esportivo Jardim) é marcado desatualizado e sem comunicação, sem nível 1ms
+ ✓ src/casos.test.ts > dashboard: leitura e falha de sensor (RF015, RN05, RN17) > CT-D07 dispositivo com falha de sensor (RC-10) aparece como problema, com falha e sem nível (RF003, RN09, RN17) 1ms
+ ✓ src/casos.test.ts > dashboard: histórico por período (RF016, RN08, RN09, RN16) > CT-D08 período de 24 h traz só as leituras do refúgio escolhido, em ordem, e 'datas invertidas' não viram período 1ms
+ ✓ src/casos.test.ts > dashboard: histórico por período (RF016, RN08, RN09, RN16) > CT-D09 leitura de falha de sensor vira lacuna no histórico, sem valor (RN08, RN09) 1ms
+ ✓ src/casos.test.ts > dashboard: cadastro (RF011, RN07) > CT-D10 cadastro válido não gera erro 1ms
+ ✓ src/casos.test.ts > dashboard: cadastro (RF011, RN07) > CT-D11 cadastro inválido: código já vinculado a outro refúgio e latitude fora de Santo André são recusados (RN07) 1ms
+ ✓ src/casos.test.ts > dashboard: cadastro (RF011, RN07) > CT-D12 a lista de dispositivos traz as 14 linhas, cada uma com o seu refúgio (RN07) 16ms
+ ✓ src/historico/logica.test.ts > período > 24 horas, 7 dias e 30 dias terminam no agora simulado 7ms
+ ✓ src/historico/logica.test.ts > período > CR02: as datas escolhidas viram o intervalo, e datas inválidas não viram janela 1ms
+ ✓ src/historico/logica.test.ts > período > o histórico simulado vai de 24/10 a 29/10 4ms
+ ✓ src/historico/logica.test.ts > leituras do período > CR01: são do refúgio escolhido e estão em ordem cronológica 39ms
  ✓ src/historico/logica.test.ts > leituras do período > CR02: um período menor traz menos pontos 1ms
  ✓ src/historico/logica.test.ts > leituras do período > refúgio que não existe devolve lista vazia 0ms
  ✓ src/historico/logica.test.ts > falha de sensor (RN08, RN09 e RN16) > CR03: a leitura com falha não tem valor (lacuna), nem para temperatura nem para umidade 0ms
  ✓ src/historico/logica.test.ts > falha de sensor (RN08, RN09 e RN16) > não entra nas médias e não vira zero nem repete a leitura anterior 1ms
- ✓ src/historico/logica.test.ts > falha de sensor (RN08, RN09 e RN16) > aparece como ocorrência e o aviso do período diz de quando a quando 1ms
+ ✓ src/historico/logica.test.ts > falha de sensor (RN08, RN09 e RN16) > aparece como ocorrência e o aviso do período diz de quando a quando 2ms
  ✓ src/historico/logica.test.ts > resumo e ocorrências > a diferença média é a média de refúgio menos rua e só existe para temperatura 1ms
  ✓ src/historico/logica.test.ts > resumo e ocorrências > conta as horas fora do conforto e as horas em Grave 1ms
  ✓ src/historico/logica.test.ts > resumo e ocorrências > lista as ocorrências do mais grave para o mais leve, com duração 1ms
  ✓ src/historico/logica.test.ts > formatação > duração 0ms
- ✓ src/casos.test.ts > dashboard: acesso (RF014, RN12) > CT-D01 login válido com e-mail em maiúscula e senha de demonstração entra com o perfil do usuário 2ms
- ✓ src/casos.test.ts > dashboard: acesso (RF014, RN12) > CT-D02 login inválido: senha errada e e-mail desconhecido dão o mesmo motivo, sem revelar qual e-mail existe 1ms
- ✓ src/casos.test.ts > dashboard: acesso (RF014, RN12) > CT-D03 campos vazios: o login não tenta e aponta o campo que falta 0ms
- ✓ src/casos.test.ts > dashboard: acesso (RF014, RN12) > CT-D04 perfil de consulta não abre o cadastro, mas abre as telas de leitura (RN12) 0ms
- ✓ src/casos.test.ts > dashboard: acesso (RF014, RN12) > CT-D05 sessão expira depois de 30 min sem uso e cada uso a renova 0ms
- ✓ src/casos.test.ts > dashboard: leitura e falha de sensor (RF015, RN05, RN17) > CT-D06 refúgio com leitura de 2 h atrás (Centro Esportivo Jardim) é marcado desatualizado e sem comunicação, sem nível 0ms
- ✓ src/casos.test.ts > dashboard: leitura e falha de sensor (RF015, RN05, RN17) > CT-D07 dispositivo com falha de sensor (RC-10) aparece como problema, com falha e sem nível (RF003, RN09, RN17) 0ms
- ✓ src/casos.test.ts > dashboard: histórico por período (RF016, RN08, RN09, RN16) > CT-D08 período de 24 h traz só as leituras do refúgio escolhido, em ordem, e 'datas invertidas' não viram período 1ms
- ✓ src/casos.test.ts > dashboard: histórico por período (RF016, RN08, RN09, RN16) > CT-D09 leitura de falha de sensor vira lacuna no histórico, sem valor (RN08, RN09) 1ms
- ✓ src/casos.test.ts > dashboard: cadastro (RF011, RN07) > CT-D10 cadastro válido não gera erro 1ms
- ✓ src/casos.test.ts > dashboard: cadastro (RF011, RN07) > CT-D11 cadastro inválido: código já vinculado a outro refúgio e latitude fora de Santo André são recusados (RN07) 0ms
- ✓ src/casos.test.ts > dashboard: cadastro (RF011, RN07) > CT-D12 a lista de dispositivos traz as 14 linhas, cada uma com o seu refúgio (RN07) 9ms
 
  Test Files  8 passed (8)
       Tests  73 passed (73)
-   Start at  10:42:50
-   Duration  602ms (transform 908ms, setup 0ms, import 1.65s, tests 93ms, environment 1ms)
+   Start at  13:13:13
+   Duration  1.34s (transform 2.15s, setup 0ms, import 3.86s, tests 203ms, environment 2ms)
 
 exit=0

@@ -5,7 +5,7 @@ Casos escritos no padrão dos casos do protótipo Wokwi (pré-condição, proced
 ## Como foram executados
 
 - **Casos automatizados (23):** cada caso é um teste do Vitest, com o ID no nome (`CT-A01` a `CT-A11` no app, `CT-D01` a `CT-D12` no dashboard). Os testes chamam as mesmas regras e funções das telas (`@solaris/compartilhado`, `app/src/itens.ts`, `dashboard/src/**/logica.ts`), com a data de referência `AGORA` (29/10/2026, 14:35).
-- **Registro:** a saída completa fica em `log-app.txt` e `log-dashboard.txt` (modo `verbose`), com `log-tipos.txt` e `log-build.txt`. Os arquivos terminam com `exit=0`.
+- **Registro:** a saída completa fica em `log-app.txt` e `log-dashboard.txt` (modo `verbose`), com `log-tipos.txt` e `log-build.txt`. Cada log começa com a data, o hash do commit em que foi gerado e o comando, e termina com `exit=0`. Os caminhos da máquina foram retirados.
 - **Limite:** esses casos conferem a regra que a tela usa, não o clique na tela. Os casos de tela que dependem de interação (login digitado, mapa, botões) estão na seção "Não executados" e precisam de execução manual no navegador.
 - **Sem capturas e sem vídeo** nesta rodada. As evidências são os logs.
 
