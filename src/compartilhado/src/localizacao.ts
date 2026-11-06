@@ -39,10 +39,11 @@ export interface Geolocalizacao {
 export const TEMPO_LIMITE_LOCALIZACAO_MS = 10_000;
 
 /**
- * Folga, em ms, além do tempo limite. Alguns navegadores não respondem quando a pessoa fecha a pergunta de
- * permissão sem escolher; depois da folga, a leitura desiste e a tela oferece o bairro.
+ * Folga, em ms, além do tempo limite. O tempo limite do navegador só conta depois da permissão, então a folga
+ * cobre o tempo que a pessoa leva para ler a pergunta (30 s). Alguns navegadores não respondem quando ela fecha
+ * a pergunta sem escolher; depois da folga, a leitura desiste e a tela oferece o bairro.
  */
-export const FOLGA_LOCALIZACAO_MS = 2_000;
+export const FOLGA_LOCALIZACAO_MS = 30_000;
 
 /**
  * Opções da leitura: precisão baixa (basta para ordenar e gasta menos bateria), tempo limite e nenhuma posição

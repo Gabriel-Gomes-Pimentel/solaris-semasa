@@ -96,6 +96,8 @@ export function App() {
     const lida = await lerLocalizacao(navigator.geolocation);
     setPosicaoAparelho(lida);
     setLeituraFalhou(lida === null);
+    // A busca da posição já fez a pessoa esperar: não repete o "Buscando…" simulado da lista.
+    if (lida) setCarregando(false);
     setEtapa(lida ? "lista" : "negada");
   }
 
