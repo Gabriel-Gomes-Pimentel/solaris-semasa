@@ -1,26 +1,26 @@
-# Evidências do protótipo físico offline (Seção 3.4.2)
+# Evidências complementares do protótipo físico (Seção 3.4.2)
 
-Registro da montagem e dos casos de teste físicos CT11 a CT22, preparado para o card #88. Este arquivo é separado do `documentacao.md`, e a integração fica com o William. Cada afirmação abaixo vem das fotos desta pasta ou de informação dada pelo autor, como os dias em que as fotos foram tiradas (as fotos não trazem data gravada). O que as fotos não mostram está marcado como não verificado.
+Este arquivo reúne duas fotos complementares da montagem e consolida o estado dos casos CT11 a CT22 com a documentação da Seção 3.4.2 na `dev`. Os registros audiovisuais dos CTs executados estão na pasta `assets/` do repositório. As figuras abaixo têm numeração local e não substituem as Figuras 18 e 19 da documentação principal.
 
 ## 1. Montagem
 
 <div align="center">
-  <sub>Figura 1 – Protótipo físico em operação na quinta-feira (05/11), com o LCD e o OLED mostrando a leitura e o estado.</sub><br>
-  <img src="montagem/montagem-vista-superior.jpeg" width="100%" alt="Vista superior do protótipo no protoboard, com ESP32, GPS, AHT10, OLED, LEDs e LCD; o LCD mostra T:23.9C U:52% e CONFORTAVEL"><br>
-  <sup>Fonte: Autoria própria.</sup>
+  <sub>Figura 1 – Registro complementar do protótipo em operação; a data de 05/11 foi informada pelo autor e não está gravada na imagem.</sub><br>
+  <img src="montagem/montagem-vista-superior.jpeg" width="100%" alt="Vista superior do protótipo no protoboard; LCD e OLED mostram 23,9 graus Celsius, 52 por cento de umidade e CONFORTAVEL, com o OLED indicando GPS sem dados"><br>
+  <sup>Fonte: Registro dos autores (2026).</sup>
 </div>
 
 <div align="center">
-  <sub>Figura 2 – Protótipo físico montado na terça-feira (03/11), com os dois displays acesos e o LCD mostrando a mensagem de falha do sensor.</sub><br>
-  <img src="montagem/montagem-vista-lateral.jpeg" width="100%" alt="Vista lateral do protótipo no protoboard com o LCD mostrando FALHA SENSOR e Temperatura --"><br>
-  <sup>Fonte: Autoria própria.</sup>
+  <sub>Figura 2 – Registro complementar com indicação de falha no LCD; a data de 03/11 foi informada pelo autor e não está gravada na imagem.</sub><br>
+  <img src="montagem/montagem-vista-lateral.jpeg" width="100%" alt="Vista lateral da montagem; o LCD indica FALHA SENSOR e temperatura indisponível, enquanto o OLED ainda mostra CONFORTAVEL"><br>
+  <sup>Fonte: Registro dos autores (2026).</sup>
 </div>
 
-A numeração das figuras é local a este arquivo e deve ser ajustada quando o William integrar à documentação.
+A Figura 1 é uma foto distinta da montagem energizada registrada em 06/11 na Figura 18 da documentação principal. A Figura 2 é um registro pontual: o LCD indica falha do sensor, mas o OLED ainda exibe conforto. Portanto, ela documenta uma divergência visual entre saídas e, isoladamente, não comprova o procedimento completo nem a recuperação do CT17.
 
 ### Convenção de cores dos fios
 
-Os fios seguem uma convenção de cores criada pelo grupo, que não é o padrão comercial, para facilitar a visualização da montagem:
+Os fios seguem uma convenção criada pelo grupo para facilitar a visualização da montagem; as cores não representam um padrão comercial:
 
 | Cor | Função |
 |-----|--------|
@@ -31,56 +31,42 @@ Os fios seguem uma convenção de cores criada pelo grupo, que não é o padrão
 
 ### O que as fotos mostram
 
-- Protoboard com a placa do microcontrolador (etiqueta "T28-G3"), o módulo GPS GY-GPS6MV2 (NEO-6M) com antena cerâmica externa, o sensor AHT10, um display OLED pequeno, três LEDs (verde, amarelo e vermelho) com resistores e um display LCD com módulo I2C fora do protoboard, ligado por fios.
-- A placa está alimentada por cabo USB.
-- Quinta-feira (05/11), com o protótipo em operação (Figura 1):
-  - LCD: "T:23.9C U:52%" na primeira linha e "CONFORTAVEL" na segunda.
-  - OLED: "T:23.9C U:52%", "CONFORTAVEL" e "GPS: sem dados".
-  - LED verde aceso. Os LEDs amarelo e vermelho não se distinguem com segurança como acesos ou apagados.
-- Terça-feira (03/11), com falha do sensor (Figura 2):
-  - LCD: "FALHA SENSOR" e "Temperatura: --".
-  - Os três LEDs aparecem apagados.
-- Não há buzzer na montagem.
+- Protoboard com placa ESP32 identificada pela etiqueta “T28-G3”, receptor GPS GY-GPS6MV2 (NEO-6M) com antena cerâmica, sensor AHT10, OLED, três LEDs com resistores e LCD com módulo I2C conectado por fios.
+- Alimentação da placa por USB e ausência de buzzer na montagem fotografada.
+- Na Figura 1, LCD e OLED mostram aproximadamente 23,9 °C, 52% e `CONFORTAVEL`; o OLED também indica `GPS: sem dados`. O LED verde está aceso; não é possível determinar com segurança, pela foto, o estado dos LEDs amarelo e vermelho.
+- Na Figura 2, o LCD mostra `FALHA SENSOR` e temperatura indisponível, enquanto o OLED continua indicando `CONFORTAVEL`; os LEDs não aparecem acesos com clareza.
 
-### Divergências em relação à documentação
+### Alinhamento com a montagem descrita na Seção 3.4.2
 
-| Item | Documentação (Seção 3.4.2) | Observado nas fotos |
-|------|----------------------------|---------------------|
-| Display LCD | LCD 20×4 com módulo I2C | LCD com duas linhas de texto (aparenta ser 16×2). |
-| Display extra | Não previsto | Um display OLED no protoboard, que mostra temperatura, umidade, estado e situação do GPS. |
-| Placa | ESP32-S3 DevKitC-1 N16R8 | Placa com a etiqueta "T28-G3". O modelo exato não dá para confirmar pela foto. |
+| Item | Documentação atual | O que as fotos permitem confirmar |
+|------|--------------------|-----------------------------------|
+| LCD | LCD 16×2 com módulo I2C | LCD de duas linhas, compatível visualmente com 16×2; endereço e barramento não são verificáveis pela imagem. |
+| OLED | OLED SSD1306 128×64 em barramento separado | Há um OLED pequeno; modelo, resolução e pinagem não podem ser confirmados apenas pelas fotos. |
+| Placa | ESP32 DevKit; variante exata não identificada | A etiqueta “T28-G3” identifica o conjunto do grupo, não o modelo exato da placa. |
+| Sensor e receptor | AHT10 e GPS GY-GPS6MV2 (GY-NEO6MV2) | Os módulos são visíveis na montagem. A imagem não comprova o funcionamento do GPS. |
+| Saídas | LEDs verde, amarelo e vermelho | Os três LEDs e seus resistores estão presentes; a foto de operação confirma o verde aceso. |
 
-### Não verificado pelas fotos
-
-- Pinagem real (GPIOs de SDA, SCL, UART do GPS e LEDs) comparada com a Tabela 8.
-- Tensão de alimentação de cada módulo e nível das linhas I2C.
-- Se o GPS recebe sentenças: o OLED indica "GPS: sem dados".
-- O que foi corrigido entre a terça-feira (falha do sensor) e a quinta-feira (leitura normal).
+A pinagem documentada na Tabela 13 e no firmware é: AHT10 e LCD no I2C principal (SDA 22, SCL 23), OLED em barramento separado (SDA 16, SCL 17), GPS na UART (TX do módulo no GPIO 19 e RX no GPIO 18), LEDs verde no GPIO 4, amarelo no GPIO 2 e vermelho no GPIO 15. As fotos mostram os fios, mas não permitem rastrear com segurança cada ligação até o GPIO; por isso, a correspondência física da pinagem não é declarada como verificada aqui. A documentação principal também registra que as tensões individuais dos módulos não foram confirmadas.
 
 ## 2. Casos de teste físicos
 
-Estados possíveis: aprovado, reprovado, inconclusivo e não executado. Não há registro de execução dos procedimentos, com valores de entrada controlados e saídas anotadas, então nenhum CT está aprovado.
+Os estados abaixo acompanham a Seção 3.4.2 da `dev`: “Executado” significa que há registro audiovisual do procedimento e das saídas observadas; não implica aprovação formal do CT nem comprova aspectos que o vídeo não mostra. Os demais casos permanecem pendentes, sem resultado atribuído.
 
-| CT | Estado | Evidência | Observação |
-|----|--------|-----------|------------|
-| CT11 | Inconclusivo | [montagem-vista-superior.jpeg](montagem/montagem-vista-superior.jpeg) | A foto mostra CONFORTAVEL com 23,9 °C e 52%, LED verde aceso. O estado é o esperado, mas a leitura difere da prevista no CT11 (25,6 °C e 50%), o Monitor Serial não foi registrado e o procedimento não foi anotado. |
-| CT12 | Não executado | — | Sem registro de leitura nem de estado. |
-| CT13 | Não executado | — | Sem registro de leitura nem de estado. |
-| CT14 | Não executado | — | Sem registro de leitura nem de estado. |
-| CT15 | Não executado | — | Sem registro de leitura nem de estado. |
-| CT16 | Não executado | — | Sem registro das transições. |
-| CT17 | Não executado | [montagem-vista-lateral.jpeg](montagem/montagem-vista-lateral.jpeg) | O LCD mostra "FALHA SENSOR" e "Temperatura: --", mas o procedimento do CT17 (desconectar e reconectar o AHT10) não foi registrado. A foto não prova o resultado nem a recuperação. |
-| CT18 | Não executado | [montagem-vista-superior.jpeg](montagem/montagem-vista-superior.jpeg) | O OLED mostra "GPS: sem dados" com as leituras climáticas ativas. Isso é compatível com o cenário, mas o ambiente, o tempo de espera e o procedimento não foram registrados. |
-| CT19 | Não executado | — | Sem registro da desconexão do GPS. |
-| CT20 | Não executado | — | Sem registro. |
-| CT21 | Não executado | — | Sem registro. |
-| CT22 | Não executado | — | Sem registro de fix GPS. |
+| CT | Estado | Evidência | Resultado observado ou pendência |
+|----|--------|-----------|----------------------------------|
+| CT11 | Executado | [Vídeo dos CT11 e CT19](../../../assets/CT11_CT-19.mp4) e Figura 1 | Displays indicam valores próximos de 23,1 °C e 52% UR e `CONFORTAVEL`, com LED verde aceso. Em momento próximo, o Serial registra cerca de 23,06 °C e 51,67% UR. A gravação alterna entre montagem e Serial, sem mostrar todas as saídas no mesmo quadro. A foto complementar registra 23,9 °C e 52%. |
+| CT12 | Não executado | — | Pendente: atenção por temperatura entre 29 °C e menos de 32 °C. |
+| CT13 | Não executado | — | Pendente: atenção por umidade abaixo de 40%, sem condição grave. |
+| CT14 | Não executado | — | Pendente: estado grave por temperatura a partir de 32 °C. |
+| CT15 | Não executado | — | Pendente: estado grave por umidade abaixo de 30%. |
+| CT16 | Não executado | — | Pendente: transições das faixas com leituras reais do AHT10, sem exigir setpoints decimais exatos. |
+| CT17 | Executado | [Vídeo do CT17](../../../assets/CT-17.mp4); Figura 2 é complementar | O vídeo registra falha do AHT10 sinalizada no OLED e pelo LED amarelo e, após reconexão e reinicialização do sensor, o retorno das leituras no Serial. A foto da Figura 2, por si só, mostra divergência entre LCD e OLED e não comprova a recuperação. |
+| CT18 | Não executado | — | Pendente: receber sentenças do GPS sem obter fix válido. A indicação `GPS: sem dados` nas fotos não comprova recebimento de sentenças sem fix. |
+| CT19 | Executado | [Vídeo dos CT11 e CT19](../../../assets/CT11_CT-19.mp4) | Serial informa `GPS sem dados UART. Caracteres recebidos: 1`, enquanto temperatura, umidade e estado climático continuam sendo atualizados. O registro não deve ser confundido com CT18, que exige sentenças recebidas sem fix. |
+| CT20 | Não executado | — | Pendente: verificar continuidade das demais saídas durante falha do LCD; o próprio firmware não confirma eletricamente se o display está funcionando. |
+| CT21 | Não executado | — | Pendente: abrir o circuito de cada LED, um por vez, e registrar as demais saídas e a ausência de acendimento do LED interrompido. |
+| CT22 | Não executado | — | Pendente: obter e registrar fix GPS válido com latitude e longitude, mantendo a atualização climática. |
 
-## 3. Pendências para o William
+### Pendências de execução
 
-- Executar os CT12 a CT22 e repetir o CT11 com os valores previstos, registrando leituras, saídas e estado de cada um.
-- Registrar o Monitor Serial junto às fotos de cada CT.
-- Atualizar a Tabela 7 com o OLED e confirmar o modelo da placa e o tamanho do LCD.
-- Registrar a pinagem real e compará-la com a Tabela 8.
-- Esclarecer a mensagem "FALHA SENSOR" da terça-feira: se foi uma desconexão intencional ou uma falha de leitura, e o que foi feito até o sensor voltar a ler na quinta-feira.
-- Os CTs seguem como pendentes na RTM até haver evidência.
+Executar e registrar os CT12–CT16, CT18 e CT20–CT22 conforme os procedimentos da Tabela 14 da Seção 3.4.2. Os resultados devem incluir somente valores e saídas efetivamente observados. Para CT18, registrar sentenças recebidas sem fix; para CT22, registrar coordenadas de fix válido. Não atribuir evidência de recuperação do sensor à foto estática da Figura 2: essa evidência está no vídeo do CT17.
