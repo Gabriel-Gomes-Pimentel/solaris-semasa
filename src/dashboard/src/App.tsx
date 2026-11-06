@@ -13,6 +13,7 @@ import { Login } from "./acesso/Login.tsx";
 import { guardarSessao, lerSessao, podeAcessar, renovarSessao, sessaoValida, type Sessao } from "./acesso/autenticacao.ts";
 import { ir, lerRota, telaInterna, type RotaAtual } from "./acesso/rotas.ts";
 import { EmBreve, Painel } from "./Painel.tsx";
+import { Historico } from "./historico/Historico.tsx";
 import { DetalheRefugio } from "./refugios/DetalheRefugio.tsx";
 import { Refugios, type Vista } from "./refugios/Refugios.tsx";
 import { SEM_FILTROS, type Filtros } from "./refugios/logica.ts";
@@ -115,6 +116,7 @@ export function App() {
     if (r.tela === "refugios") {
       return r.refugioId ? <DetalheRefugio id={r.refugioId} /> : <Refugios vista={vista} aoMudarVista={setVista} filtros={filtros} aoMudarFiltros={setFiltros} />;
     }
+    if (r.tela === "historico") return <Historico refugioInicial={r.refugioId} />;
     return <EmBreve titulo={tituloDe(r.tela)} />;
   }
 }
@@ -130,7 +132,6 @@ function Pagina({ children }: { children: ReactNode }) {
 function tituloDe(tela: string): string {
   const titulos: Record<string, string> = {
     refugios: "Refúgios",
-    historico: "Histórico",
     dispositivos: "Dispositivos",
     manutencao: "Manutenção",
     cadastro: "Cadastro de refúgio e dispositivo",
