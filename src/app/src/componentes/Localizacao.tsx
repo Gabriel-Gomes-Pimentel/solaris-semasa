@@ -2,7 +2,7 @@
  * Telas da localização no aparelho (card #72, RN18): a pergunta do primeiro acesso (Figma 159:1190) e a
  * escolha do bairro quando a localização não é usada (prancha `app-detalhe-estados.png`).
  *
- * As duas dizem em uma frase que a localização fica só no celular. Nenhuma mostra erro técnico: se a pessoa
+ * As duas dizem em uma frase que a posição não é enviada nem guardada. Nenhuma mostra erro técnico: se a pessoa
  * diz "Agora não" ou o navegador não entrega a posição, a saída é a mesma, escolher o bairro.
  * Ao abrir, o foco vai para o título, para o leitor de tela anunciar a tela nova.
  */
@@ -16,7 +16,7 @@ function SoNoCelular() {
   return (
     <p className="so-no-celular app-texto-apoio-forte">
       <img src={iconeCadeado} alt="" width={20} height={20} />
-      Localização só no seu celular.
+      Sua posição não é enviada nem guardada.
     </p>
   );
 }
