@@ -443,3 +443,29 @@ Com estas telas o menu lateral abre **todas** as telas do dashboard (não há ma
 ## O que esta base ainda não tem
 
 Esta é a **base** dos dois protótipos: os dois abrem, mostram os dados simulados e usam os tokens e as regras compartilhadas, com uma tela inicial simples. Todas as telas do dashboard do Figma já existem (seções acima). No app, a permissão da localização e a escolha do bairro entram nos cards seguintes, sobre esta mesma base. O login e o controle de acesso por perfil do dashboard já estão prontos (seção acima).
+
+## Acessibilidade dos protótipos (card #68)
+
+Conferido nos dois protótipos do Figma com a fórmula de contraste do WCAG 2.1 (AA: 4,5:1 para texto normal e 3:1 para texto grande).
+
+### O que foi ajustado
+
+**App (28 telas, 508 textos)**
+- Contraste: só os números dos passos em "Baixar para Android" falhavam (laranja #F5A11D sobre branco, 2,1:1). Agora usam a nova cor `sol-texto` #A86400 (4,7:1). Os demais textos e selos ficam entre 5,0:1 e 16,5:1.
+- Fonte: os 23 textos de 13 px passaram para 14 px. Mínimo do app: 14 px para texto de apoio e 16 px para o texto principal. Títulos e temperatura vão de 22 a 88 px.
+- Alvo de toque: no mínimo 48 px de altura em "Escolher bairro", "Trocar bairro", "Voltar", filtros e faixa "Instale o Solaris". Botões (56 px), linhas da lista (62 a 127 px) e abas (75 px) já passavam.
+- Nível de conforto: o selo tem cor, palavra e ícone (Grave, Atenção, Confortável, Sem nível) na lista, no detalhe e nos estados.
+
+**Dashboard (43 telas)**
+- Contraste: nenhum texto ou selo abaixo do AA. A menor razão é 5,3:1.
+- Teclado e foco: seção P9 no Figma e prancha `assets/prototipos/dashboard-teclado-foco.png` (P1 Acesso, P2 Visão geral, P3 Refúgios lista). O Tab segue a ordem numerada: pular para o conteúdo, menu lateral de cima para baixo, depois o conteúdo da esquerda para a direita e de cima para baixo. O botão desativado ("Anterior") fica fora da ordem.
+- Foco visível: anel de 3 px afastado 3 px. Verde #17402B sobre fundo claro (11,6:1) e amarelo #F2B540 sobre o menu verde (6,3:1).
+- Teclas: Enter ativa botões e links, as setas trocam Lista/Mapa e o período, e Esc fecha diálogos e devolve o foco a quem os abriu.
+- Nome e papel para leitor de tela: os elementos interativos do painel já têm papel e nome nas camadas (ex.: "Botão — Entrar", "Campo — E-mail", "Link — Ver histórico completo").
+
+### Fica para a Sprint 3
+- Pinos do mapa do app: o pino mostra número e cor. A palavra e o ícone do nível estão na linha da lista com o mesmo número. Avaliar um ícone dentro do pino.
+- Camadas do app com papel e nome (ex.: "Botão — Voltar") e texto alternativo do mapa.
+- Textos de 12 px do painel (legendas e eixos do gráfico): avaliar 14 px.
+- Ordem de foco das telas P4 a P8 do painel, no mesmo padrão.
+- Teste com leitor de tela (TalkBack e NVDA) e com pessoas idosas.
