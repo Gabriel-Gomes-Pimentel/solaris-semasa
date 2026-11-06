@@ -580,15 +580,15 @@ As regras propostas a seguir traduzem as diretrizes do TAPI para o tratamento da
 
 ### 3.3.4. Matriz de Rastreabilidade (RTM) (sprints 1 a 5)
 
-A matriz relaciona as personas da Seção 3.2.1 aos requisitos funcionais, às regras de negócio e aos casos especificados no [planejamento de testes](outros/planejamento-rn-rtm.md). Os casos CT-RN verificam diretamente cada regra de negócio, enquanto os casos CT-RF complementam os comportamentos funcionais que não são totalmente cobertos por uma RN isolada. No protótipo Wokwi, CT01, CT03, CT07 e CT09 têm capturas nas Figuras 11 a 14; CT02, CT04, CT05, CT06, CT08 e CT10 têm resultados registrados no Monitor Serial na Seção 3.4.1. A matriz identifica as evidências disponíveis para cada requisito e mantém como planejados os testes de integração e de sprints futuras.
+A matriz relaciona as personas da Seção 3.2.1 aos requisitos funcionais, às regras de negócio e aos casos especificados no [planejamento de testes](outros/planejamento-rn-rtm.md). Os casos CT-RN verificam diretamente cada regra de negócio, enquanto os casos CT-RF complementam os comportamentos funcionais que não são totalmente cobertos por uma RN isolada. No protótipo Wokwi, CT01, CT03, CT07 e CT09 têm capturas nas Figuras 11 a 14; CT02, CT04, CT05, CT06, CT08 e CT10 têm resultados registrados no Monitor Serial na Seção 3.4.1. O mapeamento complementar abaixo relaciona os CTs físicos CT11–CT22 às funções verificadas. Como ainda não há resultados ou evidências de execução física registrados, todos permanecem pendentes. Os CTs de GPS também evidenciam uma lacuna: o escopo inclui localização, mas ainda não há RF específico para essa função.
 
 | Persona | RF | RN aplicável | Caso de Teste | Evidência ou status da evidência |
 |---------|----|-------------|---------------|---------------------------------|
-| Dona Cida | RF001 | RN01 e RN19 | CT-RN01 e CT-RN19; cobertura Wokwi em CT01 e CT09 | CT01: Figura 11; CT09: Figura 14. |
-| Dona Cida | RF002 | RN01 e RN19 | CT-RN01 e CT-RN19; cobertura Wokwi em CT01 e CT09 | CT01: Figura 11; CT09: Figura 14. |
-| Dona Cida e Willy Moussa | RF003 | RN01 e RN09 | CT-RN01 e CT-RN09; cobertura Wokwi em CT09 e CT10 | CT09: Figura 14; CT10: registro do Monitor Serial na Seção 3.4.1. |
-| Dona Cida | RF004 | RN01, RN02, RN06 e RN19 | CT-RN01, CT-RN02, CT-RN06 e CT-RN19; cobertura Wokwi em CT01 a CT06 | CT01: Figura 11; CT03: Figura 12 e log de 32,0 °C; CT02 e CT04–CT06: registros do Monitor Serial na Seção 3.4.1. |
-| Dona Cida | RF005 | RN03, RN06, RN19 e RN21 | CT-RN03, CT-RN06, CT-RN19 e CT-RN21; cobertura Wokwi em CT01 a CT06, CT09 e CT10 | CT01: Figura 11; CT09: Figura 14; CT02–CT06 e CT10: registros do Monitor Serial na Seção 3.4.1. Integrações permanecem planejadas para a Sprint 3. |
+| Dona Cida | RF001 | RN01 e RN19 | CT-RN01 e CT-RN19; Wokwi CT01 e CT09; físico CT11, CT12, CT14 e CT16; continuidade de leitura em CT18, CT19 e CT22 | Wokwi: CT01 Figura 11 e CT09 Figura 14; demais evidências físicas pendentes na Seção 3.4.2. |
+| Dona Cida | RF002 | RN01 e RN19 | CT-RN01 e CT-RN19; Wokwi CT01 e CT09; físico CT11, CT13, CT15 e CT16; continuidade de leitura em CT18, CT19 e CT22 | Wokwi: CT01 Figura 11 e CT09 Figura 14; demais evidências físicas pendentes na Seção 3.4.2. |
+| Dona Cida e Willy Moussa | RF003 | RN01 e RN09 | CT-RN01 e CT-RN09; Wokwi CT09 e CT10; físico CT17 | Wokwi: CT09 Figura 14 e CT10 registro do Monitor Serial na Seção 3.4.1; CT17 físico pendente na Seção 3.4.2. |
+| Dona Cida | RF004 | RN01, RN02, RN06 e RN19 | CT-RN01, CT-RN02, CT-RN06 e CT-RN19; Wokwi CT01–CT06; físico CT11–CT16; continuidade do estado climático em CT18, CT19 e CT22 | Wokwi: CT01 Figura 11; CT03 Figura 12 e log de 32,0 °C; CT02 e CT04–CT06 registros do Monitor Serial na Seção 3.4.1. CTs físicos pendentes na Seção 3.4.2. |
+| Dona Cida | RF005 | RN03, RN06, RN19 e RN21 | CT-RN03, CT-RN06, CT-RN19 e CT-RN21; Wokwi CT01–CT06, CT09 e CT10; físico CT11–CT22 | Wokwi: CT01 Figura 11, CT09 Figura 14 e registros do Monitor Serial na Seção 3.4.1. CTs físicos pendentes na Seção 3.4.2. |
 | Dona Cida | RF006 | RN04, RN06 e RN21 | CT-RN04, CT-RN06 e CT-RN21 | Orientações planejadas para a Sprint 2 e restrições de integração para a Sprint 3; sem evidência disponível. |
 | Dona Cida | RF007 | RN15 | CT-RN15; cobertura Wokwi em CT07 e CT08 | CT07: Figura 13; CT08: registro de silenciamento, recuperação e rearme do alarme no Monitor Serial na Seção 3.4.1. |
 | Dona Cida e Willy Moussa | RF008 | RN20 | CT-RN20 | Planejada para a Sprint 3; sem evidência disponível. |
@@ -609,6 +609,25 @@ A matriz relaciona as personas da Seção 3.2.1 aos requisitos funcionais, às r
 | Willy Moussa e Alice Nunes | RF023 | RN23 | CT-RN23 | Planejada para a Sprint 4; sem evidência disponível. |
 | Alice Nunes e Willy Moussa | RF024 | RN23 | CT-RN23 e CT-RF024 | Planejada para a Sprint 4; sem evidência disponível. |
 | Willy Moussa e Alice Nunes | RF025 | RN22 | CT-RN22 | Planejada para a Sprint 4; sem evidência disponível. |
+
+#### Mapeamento dos casos de teste físicos
+
+Na coluna de evidência, “pendente” significa que o CT está especificado na Seção 3.4.2, mas ainda não há registro comprovando sua execução física. Os CTs que verificam o GPS são mantidos na matriz como lacuna de rastreabilidade funcional: o módulo está no escopo e no protótipo, mas não há RF de localização ao qual atribuí-los sem ampliar formalmente os requisitos.
+
+| CT físico | RF verificado | RN aplicável | Evidência ou status |
+|-----------|---------------|--------------|---------------------|
+| CT11 | RF001, RF002, RF004 e RF005 | RN02 e RN03 | Pendente de execução e evidência física. |
+| CT12 | RF001, RF004 e RF005 | RN02 e RN03 | Pendente de execução e evidência física. |
+| CT13 | RF002, RF004 e RF005 | RN02 e RN03 | Pendente de execução e evidência física. |
+| CT14 | RF001, RF004 e RF005 | RN02 e RN03 | Pendente de execução e evidência física. |
+| CT15 | RF002, RF004 e RF005 | RN02 e RN03 | Pendente de execução e evidência física. |
+| CT16 | RF001, RF002, RF004 e RF005 | RN02 e RN03 | Pendente de execução e evidência física. |
+| CT17 | RF003 e RF005 | — | Pendente de execução e evidência física. |
+| CT18 | RF001, RF002 e RF005 para a continuidade do monitoramento; GPS sem RF específico | — | Pendente de execução e evidência física; RF de localização a formalizar. |
+| CT19 | RF001, RF002 e RF005 para a continuidade do monitoramento; GPS sem RF específico | — | Pendente de execução e evidência física; RF de localização a formalizar. |
+| CT20 | RF005 | — | Pendente de execução e evidência física. |
+| CT21 | RF005 | — | Pendente de execução e evidência física. |
+| CT22 | RF001, RF002, RF004 e RF005 para a continuidade do monitoramento; GPS sem RF específico | — | Pendente de execução e evidência física; RF de localização a formalizar. |
 
 
 ### 3.3.5. Arquitetura da Solução (sprint 3)
