@@ -40,7 +40,7 @@ O vídeo [`assets/prototipos/dashboard-fluxo.mp4`](../assets/prototipos/dashboar
 2. **A localização da pessoa fica só no aparelho.** Ela é usada para ordenar os refúgios por distância e não é enviada, gravada, registrada em log nem colocada no endereço da página (RN18). Quem não quiser compartilhar a localização escolhe o bairro à mão.
 3. **O app é um site que também pode ser instalado.** A pessoa usa pelo navegador e, se quiser, instala: primeiro por um instalador Android baixado direto do site, e depois pela Google Play e pela App Store, que no protótipo aparecem como "em breve". Quando o app está instalado, o lugar do botão de instalar passa a ser "Compartilhar".
    - **Como o instalador Android (.apk) é gerado:** com o **Capacitor**, que embrulha o app web num projeto Android compilado no Android Studio, e funciona com dados locais, sem servidor. O **Electron não serve** para isso, porque só empacota para computador (Windows, macOS e Linux).
-   - **Requisitos para compilar:** Android Studio na máquina de quem gera o .apk e uma chave de assinatura do pacote.
+   - **Requisitos para compilar:** JDK 21 e o Android SDK (plataforma 35 e build-tools 35.0.0), que o Android Studio instala, ou só as ferramentas de linha de comando; e, para um instalador que seja publicado, uma chave de assinatura do pacote (ver "App instalado no Android"). O Capacitor 7 funciona com o Node 20.19 ou mais novo, como o resto do código.
    - **Segurança:** como o .apk vem de fora das lojas, a página de instalação avisa que o arquivo só deve ser baixado do site oficial.
    - **App Store (depois):** a versão iOS exige um Mac com Xcode, e o mesmo código web serve de base. Isso será confirmado quando a publicação nas lojas for decidida.
 4. **Nada do que o TAPI proíbe entra nos protótipos:** sem alerta oficial (os alertas são da Defesa Civil, RN06), sem dado pessoal de quem usa os refúgios, sem monitoramento individual e sem localização em ambientes internos.
@@ -259,7 +259,7 @@ Os dois podem rodar ao mesmo tempo, cada um em um terminal: as portas são fixas
 | Vitest | Testes | Roda no mesmo ambiente do Vite, sem configuração extra |
 | tsx | Scripts em TypeScript (gerar tokens e dados) | Roda `.ts` direto, sem etapa de compilação |
 
-O app é um **site responsivo pensado primeiro para o celular**. O instalador Android (.apk) será gerado depois com o **Capacitor**, a partir do mesmo código (ver a Decisão 3). Não há backend: os dados vêm de arquivos JSON, e o "agora" é fixo (29/10/2026, 14:35).
+O app é um **site responsivo pensado primeiro para o celular**. O instalador Android (.apk) é gerado com o **Capacitor**, a partir do mesmo código (ver a Decisão 3 e "App instalado no Android"). Não há backend: os dados vêm de arquivos JSON, e o "agora" é fixo (29/10/2026, 14:35).
 
 ## Estrutura
 
@@ -364,7 +364,7 @@ Em `src/compartilhado/src/regras.ts`. Todas recebem o instante atual como parâm
 
 ## Testes
 
-`npm test` roda os testes do pacote compartilhado (70, em cinco arquivos de `src/compartilhado/src/`), os do app (23: 12 em `app/src/detalhe.test.ts`, o texto do detalhe em cada situação, sem nível e sem dado técnico, e 11 casos de teste do card #78 em `app/src/casos.test.ts`, CT-A01 a CT-A11) e os do dashboard (73): 10 do acesso (`acesso/autenticacao.test.ts`: login, sessão de 30 minutos e perfis), 10 dos refúgios (`refugios/logica.test.ts`: ordem, RN05, RN11, RN17, busca e filtros) 13 do histórico (`historico/logica.test.ts`: período, refúgio, ordem cronológica, médias e falha de sensor como lacuna), 7 dos dispositivos, 6 da manutenção, 11 do cadastro e da sessão, 4 do perfil e 12 casos de teste do card #78 (`casos.test.ts`, CT-D01 a CT-D12). Os 11 do app são os casos CT-A01 a CT-A11 (`app/src/casos.test.ts`). Os casos estão descritos em `assets/prototipos/evidencias/casos-de-teste.md`:
+`npm test` roda os testes do pacote compartilhado (70, em cinco arquivos de `src/compartilhado/src/`), os do app (27: 4 em `app/src/instalacao.test.ts` (o app só é "instalado" dentro do Capacitor, o link compartilhado é o do site, sem posição, e o instalador é um `.apk` do mesmo site), 12 em `app/src/detalhe.test.ts`, o texto do detalhe em cada situação, sem nível e sem dado técnico, e 11 casos de teste do card #78 em `app/src/casos.test.ts`, CT-A01 a CT-A11) e os do dashboard (73): 10 do acesso (`acesso/autenticacao.test.ts`: login, sessão de 30 minutos e perfis), 10 dos refúgios (`refugios/logica.test.ts`: ordem, RN05, RN11, RN17, busca e filtros) 13 do histórico (`historico/logica.test.ts`: período, refúgio, ordem cronológica, médias e falha de sensor como lacuna), 7 dos dispositivos, 6 da manutenção, 11 do cadastro e da sessão, 4 do perfil e 12 casos de teste do card #78 (`casos.test.ts`, CT-D01 a CT-D12). Os 11 do app são os casos CT-A01 a CT-A11 (`app/src/casos.test.ts`). Os casos estão descritos em `assets/prototipos/evidencias/casos-de-teste.md`:
 
 - `regras.test.ts`: os limites de cada nível (incluindo 32 °C, 29 °C, 30% e 40%), o limite exato de 2× o intervalo, os três status, a distância, a ordenação, os filtros, o funcionamento e a busca do bairro.
 - `dados.test.ts`: a cobertura dos casos (níveis, status, desatualizada, manutenção), o contrato (um dispositivo por refúgio, campos válidos, chave só mascarada, bairros dos refúgios na lista de bairros), o histórico (5 dias, em ordem, com a lacuna de falha) e a ausência de dado pessoal.
@@ -450,13 +450,48 @@ Com estas telas o menu lateral abre **todas** as telas do dashboard (não há ma
 - **Código:** a lógica (status e ordem, prioridade e CSV, validação do cadastro e do perfil, dados da sessão) fica em `dispositivos/logica.ts`, `manutencao/logica.ts`, `cadastro/validacao.ts`, `perfil/logica.ts` e `dados/armazem.ts`, sem nada de tela, e é a parte testada. As telas são `Dispositivos.tsx`, `DetalheDispositivo.tsx`, `Manutencao.tsx`, `Cadastro.tsx` (com `MapaDeLocalizacao.tsx`) e `Perfil.tsx`; o estilo, em `gestao.css`.
 - **Fora dos protótipos:** cadastro de usuários do dashboard (Sprint 3), desvincular dispositivo, busca de endereço por texto no mapa, atribuir equipe a um chamado e abrir chamado (o Figma mostra os botões; aqui são só leitura).
 
+## App instalado no Android (card #77)
+
+O app web é embrulhado pelo **Capacitor 7**, que põe o resultado do `npm run build` (a pasta `dist`) dentro de um projeto Android em `src/app/android/`. O instalador (.apk) abre o app como aplicativo independente, sem a barra do navegador, e não precisa de servidor: a estrutura e os dados simulados vão dentro do arquivo. Quem usa vê o mesmo app; o que muda é só a barra inferior e a tela Sobre.
+
+**Telas novas** (Figma A5 e A6, em `src/app/src/componentes/Instalacao.tsx`; as abas da barra inferior agora navegam):
+- **Sobre:** a privacidade ("Sua posição não é enviada nem guardada"), o aviso de que não é alerta oficial e as luzes no refúgio; no app instalado, também a versão e o botão "Compartilhar o Solaris".
+- **Instalar** (só no site): Google Play e App Store como "em breve" (não levam a lugar nenhum) e o **instalador Android, baixado direto do site**. A tela "Baixar para Android" mostra os três passos e o aviso de que, fora das lojas, **o arquivo só deve ser baixado do site oficial**.
+- **Compartilhar** (só no app instalado, no lugar de "Instalar"): copiar o link, enviar por mensagem (folha de envio do Android, pelo `@capacitor/share`) e mostrar o QR code do link do site. O link é só o do site (`URL_DO_SITE` em `instalacao.ts`, ou `VITE_URL_DO_SITE` no build); nenhuma posição vai junto.
+
+**Divergências do Figma:** a frase de privacidade da tela Sobre é a do card #72, e as telas "Baixando" (62%) e "Solaris instalado" não existem no app, porque o download e a instalação são feitos pelo navegador e pelo Android.
+
+**Como o app sabe que está instalado:** `estaInstalado()` (em `instalacao.ts`) usa o `Capacitor.isNativePlatform()`. Para ver as telas do app instalado no navegador, gere o build com `VITE_APP_INSTALADO=1` (só para conferir o visual).
+
+**Offline (RN20):** como a estrutura e os dados simulados estão dentro do .apk, o app abre sem rede e mostra o último dado salvo, que é o do arquivo, com a faixa "Sem internet. Dados podem estar antigos." e o nível **não confirmado** (tela de detalhe, card #74). Sem rede, o mapa fica sem as imagens do OpenStreetMap e a fonte cai para a do sistema. Quando houver servidor (Sprint 3), é preciso guardar a última resposta no aparelho, **sem a posição**.
+
+**Como gerar o .apk** (JDK 21 e o Android SDK instalados; `ANDROID_HOME` e `JAVA_HOME` apontando para eles, ou o `sdk.dir` em `src/app/android/local.properties`, que não vai para o Git):
+
+```bash
+cd src
+npm ci
+npm run build -w @solaris/app          # compila o app para a pasta dist
+cd app
+npx cap sync android                   # copia o dist para o projeto Android
+cd android
+./gradlew assembleDebug                # no Windows: gradlew.bat assembleDebug
+```
+
+O arquivo sai em `src/app/android/app/build/outputs/apk/debug/app-debug.apk` (cerca de 5 MB). Para a página de instalação baixá-lo, ele precisa ficar no mesmo site do app com o nome `solaris.apk` (por exemplo, em `src/app/public/`, que o Vite copia para o `dist`). O .apk **não é versionado** no Git (`*.apk` está no `.gitignore`).
+
+**Assinatura (para publicar):** o .apk de debug é assinado com a chave de depuração do Android e serve para testar. Para distribuir pelo site ou pela Google Play é preciso um `.apk` ou `.aab` de **release**, assinado com uma chave própria do grupo: gerar um *keystore* com `keytool -genkeypair -v -keystore solaris.jks -alias solaris -keyalg RSA -keysize 2048 -validity 10000`, configurar o `signingConfigs` em `android/app/build.gradle` com a senha em variável de ambiente e rodar `./gradlew assembleRelease` (ou `bundleRelease` para a Google Play). **O keystore e as senhas nunca vão para o Git**; quem perde a chave não consegue mais atualizar o app publicado. O `appId` (`br.edu.inteli.solaris`, em `capacitor.config.ts`) identifica o app nas lojas e não muda depois de publicado: confirme-o antes.
+
+**O que a permissão de localização faz:** o `AndroidManifest.xml` declara a localização aproximada e a precisa porque o Android 11 e anteriores exigem as duas para o WebView; o app só pede depois do "Permitir" da tela de pergunta, com precisão baixa, e arredonda a posição para cerca de 100 m (card #72). `allowBackup` está desligado: o app não guarda nada no aparelho.
+
+**iOS (App Store), para decidir depois:** o mesmo código web serve de base, mas gerar o app para iPhone exige um Mac com o Xcode, uma conta paga no Apple Developer Program e a revisão da Apple; por isso a App Store aparece como "em breve". O Electron foi descartado para este fim porque só empacota para computador (Windows, macOS e Linux), não para celular.
+
 ## O que esta base ainda não tem
 
 Os dois protótipos abrem, mostram os dados simulados e usam os tokens e as regras compartilhadas. No app, a tela inicial de refúgios (A1) já está pronta (card #70), no celular, no tablet e no computador: mapa do OpenStreetMap (Leaflet, sem chave nem servidor) com os pinos, lista por distância, filtros, estados de carregamento e de lista vazia, a escolha do bairro e a localização no aparelho, com a pergunta de permissão e a escolha do bairro quando ela é negada ou falha (A2, card #72). O detalhe do refúgio (A3, card #74) abre ao tocar numa linha da lista: nível com temperatura, umidade e hora, orientação curta (RN04), mapa de calor ao redor do refúgio (o mesmo do dashboard, só com leitura atual), funcionamento, "Como chegar" e o aviso de que não é alerta oficial; sem comunicação, sem dado recente (leitura com mais de 3 h), falha de sensor e sem internet, a tela não mostra nível nem temperatura e explica o motivo (RN05, RN11, RN17 e RN20). No dashboard, todas as telas do Figma já existem (seções acima), com o login e o controle de acesso por perfil.
 
 Ainda faltam, nos cards seguintes e sobre esta mesma base:
 
-- No app: as telas Sobre e Instalar e os demais estados de exceção.
+- No app: os demais estados de exceção.
 
 ## Acessibilidade dos protótipos (card #68)
 
