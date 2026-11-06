@@ -11,6 +11,22 @@ body {
   background: var(--app-cor-papel);
   color: var(--app-cor-tinta);
   font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+  font-variant-numeric: lining-nums;
+}
+
+h1 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--app-cor-folha) 28%, transparent);
 }
 
 button {
