@@ -477,7 +477,7 @@ A jornada atual acompanha Dona Cida, apresentada na Figura 6, em um trajeto a p�
 
 ##### Curva emocional e vales de frustração
 
-A curva emocional usa a mesma escala qualitativa de 1 a 5 em todas as fases. O nível 1 representa uma experiência muito desconfortável; o 2, desconforto; o 3, uma experiência mista, com alívio e dúvida; o 4, predomínio de alívio; e o 5, alívio acompanhado de confiança. Os níveis indicam uma interpretação da jornada construída a partir da persona, das ações e dos sentimentos descritos acima. Não representam respostas de entrevistas nem medições feitas com munícipes.
+A curva emocional usa a mesma escala qualitativa de 1 a 5 em todas as fases. O nível 1 representa uma experiência muito desconfortável; o 2, desconforto que pode ter algum alívio, mas ainda sem segurança; o 3, uma experiência mista, com alívio e dúvida; o 4, predomínio de alívio; e o 5, alívio acompanhado de confiança. Assim, F01 e F03 podem ter o mesmo nível 2 por motivos diferentes: na primeira fase predomina o calor da caminhada, enquanto na chegada há alívio parcial, mas falta informação sobre o ambiente. Os níveis indicam uma interpretação da jornada construída a partir da persona, das ações e dos sentimentos descritos acima. Não representam respostas de entrevistas nem medições feitas com munícipes.
 
 | Fase | Nível emocional | Relação com a experiência descrita |
 |---|---:|---|
@@ -489,7 +489,7 @@ A curva emocional usa a mesma escala qualitativa de 1 a 5 em todas as fases. O n
 
 Do início ao fim, a curva segue a sequência 2 → 1 → 2 → 3 → 2. O vale principal está em F02: o desconforto da caminhada se soma à incerteza de encontrar um local de proteção sem prolongar o trajeto. A chegada em F03 melhora a experiência, mas não elimina a dúvida sobre as condições do refúgio, por isso a recuperação é parcial. A segunda queda ocorre em F05, quando Dona Cida deixa a sombra e volta a se expor ao calor. Cada mudança na curva corresponde à ação e ao sentimento registrados na mesma fase; não foram acrescentadas dificuldades apenas para acentuar os vales.
 
-A Figura 9 reúne as cinco fases da jornada atual no mesmo modelo visual previsto para a jornada futura. Ela mostra as ações, os pensamentos ilustrativos, os sentimentos, os pontos de contato, as oportunidades de melhoria e a curva emocional. As oportunidades indicam possibilidades de aprimoramento, não funcionalidades já implementadas. O vale principal aparece na busca pelo refúgio (F02), e a segunda queda ocorre no retorno à rua (F05).
+A Figura 9 reúne as cinco fases da jornada atual no modelo visual também usado na Figura 10. Nos dois mapas, o cabeçalho identifica o início e o fim da experiência, a curva usa a escala de 1 a 5 e cada fase apresenta ação, pensamento ilustrativo, sentimento, ponto de contato e oportunidade de melhoria. A cor laranja destaca os vales de cada cenário, e não um valor fixo da escala: na jornada atual, o vale principal aparece na busca pelo refúgio (F02), e a segunda queda ocorre no retorno à rua (F05). As oportunidades indicam possibilidades de aprimoramento, não funcionalidades já implementadas.
 
 <p align="center">Figura 9 – Mapa da jornada atual da Dona Cida</p>
 <p align="center"><img src="../assets/jornada-atual-dona-cida.png" alt="Mapa vertical da jornada atual de Dona Cida em cinco fases, com ações, pensamentos, sentimentos, pontos de contato, oportunidades e curva emocional 2, 1, 2, 3, 2; vales em F02 e F05" width="90%"></p>
@@ -551,6 +551,16 @@ A comparação mostra que o maior benefício esperado do Solaris está em reduzi
 
 Outro insight é que informação ambiental e proteção física não são equivalentes. Uma leitura válida e compreensível pode apoiar a decisão de Dona Cida, mas não resfria o espaço, garante água nem protege a caminhada após a saída. Por isso, a avaliação futura da experiência precisa considerar tanto a compreensão da sinalização por pessoas usuárias quanto os limites da medição local e da infraestrutura disponível. Esses pontos continuam como necessidades a validar, e não como resultados já observados.
 
+#### Processo de construção da jornada atual e uso de IA
+
+A construção da jornada atual foi conduzida por Mariana a partir da persona Dona Cida (Figura 6), do TAPI, do projeto-piloto *Santo André contra o calor extremo* (SEMASA, 2026a, 2026b) e das Seções 1.1 a 1.3. Essas bases foram reunidas no levantamento da jornada, que delimitou o início, o fim e as cinco fases F01 a F05 antes de detalhar a experiência. Ana Alícia revisou essa estrutura inicial e solicitou ajustes de linguagem e de escopo. As fases também foram compartilhadas com Gabriel, responsável pela jornada futura, para manter o mesmo recorte nas duas versões.
+
+Depois, foram descritos para cada fase a ação, o pensamento ilustrativo, o sentimento e o ponto de contato da Dona Cida. A curva emocional foi construída na escala qualitativa de 1 a 5, com a sequência 2, 1, 2, 3 e 2, e os vales foram ligados às dificuldades já descritas. O template visual foi montado no Figma e usado nos dois mapas, que foram comparados fase a fase. Dessa comparação vieram as oportunidades de melhoria e os insights registrados acima. O cenário e os níveis emocionais são interpretações baseadas na persona e nos documentos do projeto, não relatos de entrevistas ou medições com munícipes.
+
+Um assistente de IA foi usado em tarefas delimitadas da documentação: apoiou a redação de trechos da jornada atual, da comparação e dos insights, conferiu a correspondência entre os nomes das fases, os níveis da curva e os requisitos citados e ajudou a padronizar a linguagem. O template editável foi composto no Figma, e os mapas foram incluídos na documentação como imagens. A IA não foi fonte de dados sobre munícipes nem substituiu a análise dos materiais do projeto.
+
+A consistência do texto foi conferida com a persona, o levantamento, os materiais do parceiro, os requisitos das Seções 3.3.1 e 3.3.2 e os dois mapas. Essa verificação confirmou a correspondência das fases e da curva emocional, a distinção entre o conhecimento prévio do destino em F02 e os efeitos esperados do Solaris em F03 e F04, e a indicação de água apenas quando houver medição compatível. Ana Alícia revisou a estrutura da jornada. Essa conferência documental não substitui uma avaliação da experiência com munícipes.
+
 #### Storyboard
 
 &emsp;O storyboard mostra, em quadros sequenciais, como a Dona Cida, persona principal do projeto (Figura 6), usa o Solaris em um dia quente no Centro de Santo André. Ela foi escolhida porque representa a população que a solução deve proteger e porque é quem lê a interface local do dispositivo no Ponto de Sombra. Para o SEMASA, o storyboard torna concreto como o dispositivo comunica a quem está no refúgio o nível de conforto térmico (confortável, atenção ou grave, conforme o RF004) e indica os momentos em que essa sinalização precisa ser entendida sem ajuda. Cada quadro registra o ambiente e a circunstância, a ação ou decisão da Dona Cida e a reação do sistema.
@@ -576,6 +586,18 @@ Outro insight é que informação ambiental e proteção física não são equiv
 <p align="center">Fonte: Autoria própria, com base na persona da Figura 6, no roteiro desta seção e nos requisitos das Seções 3.3.1 e 3.3.2.</p>
 
 &emsp;Todas essas reações acontecem no próprio dispositivo e continuam sem internet (RN20). Como ganho, o roteiro define o que cada quadro da ilustração precisa mostrar e aponta ao SEMASA os três momentos a validar com munícipes: a leitura das cores, a reação ao aviso sonoro e o entendimento da falha "--".
+
+#### Processo de construção da jornada futura e do storyboard
+
+&emsp;Este registro mostra ao SEMASA de onde veio cada decisão da jornada futura e do storyboard e o que recebeu apoio de inteligência artificial (IA). A construção partiu de três bases: a persona da Dona Cida (Seção 3.2.1, Figura 6), as cinco fases definidas no [levantamento das jornadas](outros/levantamento-jornada-usuario.md) e os requisitos das Seções 3.3.1 e 3.3.2. O grupo manteve as fases da jornada atual para que a comparação fase a fase não dependesse de um recorte diferente.
+
+&emsp;A ordem de trabalho seguiu essas bases. Primeiro, o grupo listou os pontos de contato, para que cada interação tivesse um requisito que a sustentasse. Depois, escreveu a tabela da jornada futura, em que a coluna "Pico ou vale" indica onde a solução muda a experiência e onde a frustração continua. O mapa da Figura 10 usa o modelo da Figura 9 e a mesma escala de 1 a 5, para que as duas curvas possam ser comparadas diretamente. Por fim, o roteiro do storyboard separou ambiente, decisão da Dona Cida e reação do sistema, para mostrar o que o dispositivo faz e o que continua sendo escolha dela, e a Figura 11 ilustrou esse roteiro.
+
+&emsp;A IA foi usada em duas etapas. O assistente de IA Claude apoiou a redação dos textos e do roteiro a partir das bases citadas e escreveu os scripts em Python que desenharam a Figura 10 e a Figura 11, sem uso de gerador de imagens. As decisões foram do grupo: a persona principal, as fases, o modelo visual e a separação entre o que pertence ao dispositivo e o que pertence ao aplicativo. Textos e figuras foram revisados por outra integrante do grupo antes de entrarem na documentação.
+
+&emsp;Essa revisão mudou o conteúdo em três pontos. A primeira versão do mapa colocava a fase F04 no nível 5, que representa alívio com confiança, embora a própria fase descrevesse LED vermelho e aviso sonoro; ela também tratava a fase F02 como neutra, enquanto o texto a incluía entre os vales. Com a correção, a curva passou a 2, 2, 4, 4, 3. O botão de silêncio virou um comando local, porque a BOM (Seção 3.1.7) trata os botões do Wokwi como controles de teste. A água deixou de aparecer como garantida e passou a depender de o ponto ter esse recurso (RF020 e RN13). Depois, quando o grupo confirmou que o aplicativo faz parte da solução, o texto e a Figura 11 passaram a atribuir essas interações ao dispositivo, e não ao Solaris como um todo.
+
+&emsp;Como ganho, o SEMASA pode seguir cada fase, quadro e figura até a persona e o requisito de origem e saber quais partes tiveram apoio de IA e o que a revisão do grupo corrigiu.
 
 ## 3.3. Solução Técnica	
 
