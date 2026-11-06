@@ -7,14 +7,14 @@ Casos escritos no padrão dos casos do protótipo Wokwi (pré-condição, proced
 - **Casos automatizados (23):** cada caso é um teste do Vitest, com o ID no nome (`CT-A01` a `CT-A11` no app, `CT-D01` a `CT-D12` no dashboard). Os testes chamam as mesmas regras e funções das telas (`@solaris/compartilhado`, `app/src/itens.ts`, `dashboard/src/**/logica.ts`), com a data de referência `AGORA` (29/10/2026, 14:35).
 - **Registro:** a saída completa fica em `log-app.txt` e `log-dashboard.txt` (modo `verbose`), com `log-tipos.txt` e `log-build.txt`. Cada log começa com a data, o hash do commit em que foi gerado e o comando, e termina com `exit=0`. Os caminhos da máquina foram retirados.
 - **Limite:** esses casos conferem a regra que a tela usa, não o clique na tela. Os casos de tela que dependem de interação (login digitado, mapa, botões) estão na seção "Não executados" e precisam de execução manual no navegador.
-- **Conferidos à mão:** dois casos de tela do app foram conferidos em 06/11/2026, no emulador Android 15, sem captura nem vídeo (seção "Conferidos à mão").
-- **Sem capturas e sem vídeo** nesta rodada. As evidências são os logs e, nos casos conferidos à mão, o relato da seção correspondente.
+- **Conferidos à mão:** três casos de tela do app foram conferidos em 06/11/2026, no emulador Android 15, com capturas de tela e o log dos comandos (seção "Conferidos à mão").
+- **Sem vídeo** nesta rodada. As evidências dos casos automatizados são os logs; as dos conferidos à mão são as imagens e o `log-apk-emulador.txt`.
 
 ## Resumo
 
 | Protótipo | Casos escritos | Executados (passaram) | Falharam | Não executados |
 |---|---|---|---|---|
-| App | 11 automatizados + 4 de tela | 11 + 2 à mão | 0 | 2 |
+| App | 11 automatizados + 4 de tela | 11 + 3 à mão | 0 | 1 |
 | Dashboard | 12 automatizados + 2 de tela | 12 | 0 | 2 |
 
 Nenhum caso executado falhou. Os não executados estão listados abaixo, com o motivo.
@@ -54,12 +54,14 @@ Nenhum caso executado falhou. Os não executados estão listados abaixo, com o m
 
 ## Conferidos à mão
 
-Casos de tela que dependem de interação e foram conferidos por uma pessoa, sem captura nem vídeo. O comportamento de cada tela também tem testes automatizados em `src/app/src/detalhe.test.ts` (12 testes do texto do detalhe em cada situação).
+Casos de tela conferidos por uma pessoa em 06/11/2026, no **emulador Android 15 (API 35)**, com o instalador de depuração `solaris-1.0-debug.apk` (SHA-256 `d6c2add5ed068b065ef2359f5d72eb327366608f427a62e95b5a12e1fa7396ac`, o mesmo arquivo do Google Drive). Cada caso tem uma imagem com as telas, e os comandos e as respostas estão em [`log-apk-emulador.txt`](log-apk-emulador.txt). O comportamento de cada tela também tem testes automatizados (`src/app/src/detalhe.test.ts`, 12 testes do detalhe).
 
-| Protótipo | Caso | Como foi conferido | Resultado |
-|---|---|---|---|
-| App | Sem conexão: último dado não confirmado, na lista e no detalhe (RN20, RN28) | Em 06/11/2026, no emulador Android 15 (API 35), com o modo avião ligado e o app aberto de novo | Passou. A lista mostra a faixa "Sem internet. Dados podem estar antigos." e o refúgio com "Sem nível" e "Dado das 14:33"; o detalhe mostra "Nível não confirmado" e "Sem internet. Último dado · 14:33", sem nível nem temperatura |
-| App | Instalação pelo `.apk` de depuração e uso como aplicativo | Em 06/11/2026, no emulador Android 15 (API 35): instalar com `adb install`, abrir, escolher o bairro, abrir Sobre e Compartilhar | Passou. O app abre em tela cheia, sem a barra do navegador; Sobre mostra a versão 1.0; Compartilhar copia o link, mostra o QR code e abre a folha de envio do Android. Falta repetir em um celular físico |
+| Protótipo | Caso | Como foi conferido | Resultado | Evidência |
+|---|---|---|---|---|
+| App | Instalação pelo `.apk` e uso como aplicativo | `adb install` (resposta `Success`), abrir o app, abrir Sobre e Compartilhar | Passou. O app abre em tela cheia, sem a barra do navegador; Sobre mostra a versão 1.0; Compartilhar mostra o QR code do link e abre a folha de envio do Android | [`app-instalacao-apk.jpg`](app-instalacao-apk.jpg) e o log |
+| App | Sem conexão, na lista e no detalhe (RN20, RN28) | Modo avião ligado (o log mostra `Active default network: none`), app aberto de novo e "Permitir" | Passou. A lista mostra a faixa "Sem internet. Dados podem estar antigos." e os refúgios com "Sem nível" e "Dado das 14:34"; o detalhe mostra "Nível não confirmado" e "Sem internet. Último dado · 14:34", sem nível nem temperatura | [`app-sem-conexao.jpg`](app-sem-conexao.jpg) e o log |
+
+Limites: foi um emulador, não um celular físico, e o app é a versão de depuração. Antes de configurar o provedor de teste, a leitura esgotou o tempo e o app mostrou "Escolha seu bairro", sem erro técnico.
 
 ## Não executados nesta versão
 
@@ -68,7 +70,6 @@ Estes casos não foram executados. O motivo está em cada linha. Os que dependem
 | Protótipo | Caso | Motivo | Onde fica |
 |---|---|---|---|
 | App | Instalação pelo .apk em um celular Android físico | A instalação foi conferida no emulador (seção "Conferidos à mão"); falta um aparelho físico | Manual |
-| App | Localização concedida e negada pela tela (botão "Permitir", pergunta do navegador) | A função de leitura é coberta por CT-A10 e CT-A11; o clique e a pergunta do navegador precisam de execução manual | Manual (card #72) |
 | Dashboard | Login e sessão expirada pela tela, e perfil sem permissão pela tela | Os casos lógicos estão em CT-D01 a CT-D05; a tela precisa de execução manual no navegador | Manual |
 
 ## Casos da Seção 3.4.1 (Wokwi)
