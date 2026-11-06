@@ -1,96 +1,125 @@
 /**
- * Tela inicial da BASE do dashboard.
+ * Raiz do dashboard: decide qual tela mostrar a partir do endereço (`#/...`) e da sessão simulada.
  *
- * Mostra a lista de refúgios com nível, status do dispositivo e a marca de leitura desatualizada, calculados
- * pelas regras compartilhadas a partir dos dados simulados. Serve para provar que a base funciona (tokens,
- * dados e regras vêm de `@solaris/compartilhado`); as telas completas do Figma entram nos cards seguintes
- * (login e perfis, visão geral, refúgios, histórico, dispositivos, cadastro e manutenção).
+ * Regras (RF014 e RN12):
+ * - Sem sessão válida, nenhuma tela interna abre: a pessoa vai para a entrada.
+ * - Sessão que passou de 30 minutos sem uso: a entrada avisa que a sessão expirou.
+ * - O perfil de consulta que tenta abrir o cadastro vai para "Você não tem acesso a esta área".
  */
-import {
-  AGORA,
-  ROTULO_NIVEL,
-  ROTULO_STATUS,
-  calcularNivel,
-  calcularStatus,
-  dispositivoDoRefugio,
-  formatarNumero,
-  horaDe,
-  leituraDesatualizada,
-  refugios,
-  type Refugio,
-} from "@solaris/compartilhado";
+import { MotionConfig } from "framer-motion";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { AcessoNegado } from "./acesso/AcessoNegado.tsx";
+import { Login } from "./acesso/Login.tsx";
+import { guardarSessao, lerSessao, podeAcessar, renovarSessao, sessaoValida, type Sessao } from "./acesso/autenticacao.ts";
+import { ir, lerRota, telaInterna, type RotaAtual } from "./acesso/rotas.ts";
+import { EmBreve, Painel } from "./Painel.tsx";
+import { VisaoGeral } from "./VisaoGeral.tsx";
 
-/** Uma linha da tabela, com os valores já calculados. */
-interface LinhaRefugio {
-  refugio: Refugio;
-  codigo: string;
-  nivel: ReturnType<typeof calcularNivel>;
-  status: ReturnType<typeof calcularStatus>;
-  desatualizada: boolean;
-}
-
-/** Calcula nível, status e desatualizada de cada refúgio. Com falha de sensor ou sem comunicação não há nível atual (RN17). */
-function montarLinhas(): LinhaRefugio[] {
-  return refugios.map((refugio) => {
-    const dispositivo = dispositivoDoRefugio(refugio.id)!;
-    const status = calcularStatus(refugio.leitura, dispositivo, AGORA);
-    const desatualizada = leituraDesatualizada(refugio.leitura, dispositivo.intervalo_envio_s, AGORA);
-    const nivel = status === "online" ? calcularNivel(refugio.leitura) : null;
-    return { refugio, codigo: dispositivo.id, nivel, status, desatualizada };
-  });
-}
+/** De quanto em quanto tempo a tela confere se a sessão expirou (ms). */
+const CONFERENCIA_MS = 15_000;
 
 export function App() {
-  const linhas = montarLinhas();
-  return (
-    <div className="pagina">
-      <header className="cabecalho">
-        <div>
-          <p className="painel-texto-sobrelinha sobrelinha">SEMASA · Prefeitura de Santo André</p>
-          <h1 className="painel-texto-titulo">Solaris — refúgios climáticos</h1>
-          <p className="painel-texto-tabela apoio">
-            Base do protótipo do dashboard · dados simulados · agora: 29/10/2026, {horaDe(AGORA)}
-          </p>
-        </div>
-      </header>
+  const [rota, setRota] = useState<RotaAtual>(() => lerRota(window.location.hash));
+  const [sessao, setSessao] = useState<Sessao | null>(() => lerSessao());
 
-      <main>
-        <table className="tabela painel-texto-tabela">
-          <thead>
-            <tr>
-              <th>Refúgio</th>
-              <th>Código</th>
-              <th>Nível</th>
-              <th>Status do dispositivo</th>
-              <th className="numero">No refúgio</th>
-              <th className="numero">Na rua</th>
-              <th>Última leitura</th>
-            </tr>
-          </thead>
-          <tbody>
-            {linhas.map(({ refugio, codigo, nivel, status, desatualizada }) => (
-              <tr key={refugio.id}>
-                <td className="painel-texto-tabela-forte">{refugio.nome}</td>
-                <td>{codigo}</td>
-                <td>
-                  <span className={`selo selo-${nivel ?? "sem-nivel"}`}>{nivel ? ROTULO_NIVEL[nivel] : "Sem nível"}</span>
-                </td>
-                <td>
-                  <span className={`selo selo-status-${status}`}>{ROTULO_STATUS[status]}</span>
-                  {desatualizada && status !== "sem_comunicacao" ? <span className="marca"> Desatualizada</span> : null}
-                </td>
-                <td className="numero">
-                  {status === "online" && refugio.leitura?.temperatura_c != null ? `${formatarNumero(refugio.leitura.temperatura_c)} °C` : "—"}
-                </td>
-                <td className="numero">
-                  {status === "online" && refugio.leitura?.temperatura_rua_c != null ? `${formatarNumero(refugio.leitura.temperatura_rua_c)} °C` : "—"}
-                </td>
-                <td>{refugio.leitura ? `${horaDe(refugio.leitura.coletada_em)}${desatualizada ? " (desatualizada)" : ""}` : "—"}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </main>
-    </div>
+  /** Apaga a sessão e volta à entrada, com o aviso de sessão expirada se for o caso. */
+  const encerrar = useCallback((expirada: boolean) => {
+    guardarSessao(null);
+    setSessao(null);
+    ir("entrar", expirada ? "sessao-expirada" : undefined);
+  }, []);
+
+  useEffect(() => {
+    const aoMudar = () => {
+      setRota(lerRota(window.location.hash));
+      // Navegar conta como uso: renova a sessão ainda válida.
+      setSessao((atual) => {
+        if (!sessaoValida(atual, Date.now())) return atual;
+        const renovada = renovarSessao(atual, Date.now());
+        guardarSessao(renovada);
+        return renovada;
+      });
+    };
+    window.addEventListener("hashchange", aoMudar);
+    return () => window.removeEventListener("hashchange", aoMudar);
+  }, []);
+
+  // Confere de tempos em tempos se a sessão expirou, mesmo sem a pessoa clicar em nada.
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      if (sessao && !sessaoValida(sessao, Date.now())) encerrar(true);
+    }, CONFERENCIA_MS);
+    return () => window.clearInterval(id);
+  }, [sessao, encerrar]);
+
+  const agora = Date.now();
+  const valida = sessaoValida(sessao, agora);
+
+  // Guardas de acesso: rodam antes de desenhar qualquer tela interna.
+  useEffect(() => {
+    // Lê o endereço de novo, em vez de usar o estado `rota`: depois de `encerrar` o estado pode estar um passo atrás
+    // e redirecionaria uma segunda vez, perdendo o aviso de sessão expirada.
+    const atual = lerRota(window.location.hash);
+    if (telaInterna(atual.tela) && !valida) encerrar(sessao !== null);
+    else if (telaInterna(atual.tela) && valida && !podeAcessar(sessao.perfil, atual.tela)) ir("acesso-negado");
+    else if (atual.tela === "entrar" && valida && atual.motivo === null) ir("visao-geral");
+    else if (atual.tela === "acesso-negado" && !valida) encerrar(sessao !== null);
+  }, [rota, valida, sessao, encerrar]);
+
+  return (
+    // "user": quem pede menos movimento no sistema fica só com os fades, sem deslocamentos.
+    <MotionConfig reducedMotion="user">
+      {telaAtual()}
+    </MotionConfig>
   );
+
+  /** A tela da vez, dentro de um envoltório animado; trocar de tela (entrada, painel, acesso negado) cruza as duas. */
+  function telaAtual(): ReactNode {
+    if (rota.tela === "entrar") {
+      return (
+        <Pagina key="entrar">
+          <Login
+            motivo={rota.motivo}
+            aoEntrar={(nova) => {
+              guardarSessao(nova);
+              setSessao(nova);
+              ir("visao-geral");
+            }}
+          />
+        </Pagina>
+      );
+    }
+    if (!valida) return null; // a guarda acima já está redirecionando para a entrada
+    if (rota.tela === "acesso-negado") return <Pagina key="acesso-negado"><AcessoNegado /></Pagina>;
+    if (!podeAcessar(sessao.perfil, rota.tela)) return null; // a guarda acima redireciona
+
+    // A mesma chave para todas as telas internas: o menu fica parado e só o conteúdo muda (ver `Painel`).
+    return (
+      <Pagina key="painel">
+        <Painel sessao={sessao} rota={rota.tela} aoSair={() => encerrar(false)}>
+          {rota.tela === "visao-geral" ? <VisaoGeral /> : <EmBreve titulo={tituloDe(rota.tela)} />}
+        </Painel>
+      </Pagina>
+    );
+  }
+}
+
+/** Envoltório de cada tela (a chave faz a tela nova remontar e repetir a entrada). */
+function Pagina({ children }: { children: ReactNode }) {
+  return (
+    <div className="pagina-animada">{children}</div>
+  );
+}
+
+/** Título das telas que ainda não existem. */
+function tituloDe(tela: string): string {
+  const titulos: Record<string, string> = {
+    refugios: "Refúgios",
+    historico: "Histórico",
+    dispositivos: "Dispositivos",
+    manutencao: "Manutenção",
+    cadastro: "Cadastro de refúgio e dispositivo",
+    configuracoes: "Configurações do perfil",
+  };
+  return titulos[tela] ?? tela;
 }

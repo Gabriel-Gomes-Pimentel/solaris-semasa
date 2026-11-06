@@ -15,7 +15,7 @@
   "scripts": {
     "dashboard": "npm run dev -w @solaris/dashboard",
     "app": "npm run dev -w @solaris/app",
-    "test": "npm run test -w @solaris/compartilhado",
+    "test": "npm run test -w @solaris/compartilhado && npm run test -w @solaris/dashboard",
     "tokens": "npm run tokens -w @solaris/compartilhado",
     "dados": "npm run dados -w @solaris/compartilhado",
     "build": "npm run build -w @solaris/dashboard && npm run build -w @solaris/app",
