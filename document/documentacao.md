@@ -748,15 +748,15 @@ As oito características da ISO/IEC 25010:2011 têm um requisito cada uma, do RN
 
 ### 3.3.4. Matriz de Rastreabilidade (RTM) (sprints 1 a 5)
 
-A matriz relaciona as personas da Seção 3.2.1 aos requisitos funcionais, às regras de negócio e aos casos especificados no [planejamento de testes](outros/planejamento-rn-rtm.md). Os casos CT-RN verificam diretamente cada regra de negócio, enquanto os casos CT-RF complementam os comportamentos funcionais que não são totalmente cobertos por uma RN isolada. No protótipo Wokwi, CT01, CT03, CT07 e CT09 têm capturas nas Figuras 14 a 17; CT02, CT04, CT05, CT06, CT08 e CT10 têm resultados registrados no Monitor Serial na Seção 3.4.1. CT07 e CT08 cobriam o aviso sonoro retirado e ficam apenas como registro da Sprint 1. A matriz identifica as evidências disponíveis para cada requisito e mantém como planejados os testes de integração e de sprints futuras. Os requisitos não funcionais da Seção 3.3.3 aparecem em uma segunda tabela, depois da tabela de RF, cada um com o caso CT-RNF que verifica a sua métrica. Os requisitos do aplicativo (RF026 a RF032) e o cadastro de refúgios com coordenadas (RF011) já têm como evidência os casos automatizados dos protótipos web, CT-A e CT-D, descritos em [casos-de-teste.md](../assets/prototipos/evidencias/casos-de-teste.md).
+A matriz relaciona as personas da Seção 3.2.1 aos requisitos funcionais, às regras de negócio e aos casos especificados no [planejamento de testes](outros/planejamento-rn-rtm.md). Os casos CT-RN verificam diretamente cada regra de negócio, enquanto os casos CT-RF complementam os comportamentos funcionais que não são totalmente cobertos por uma RN isolada. No protótipo Wokwi, CT01, CT03, CT07 e CT09 têm capturas nas Figuras 14 a 17; CT02, CT04, CT05, CT06, CT08 e CT10 têm resultados registrados no Monitor Serial na Seção 3.4.1. CT07 e CT08 cobriam o aviso sonoro retirado e ficam apenas como registro da Sprint 1. Os CTs físicos CT11–CT22 complementam esse rastreamento na Sprint 2 e permanecem pendentes de execução, sem resultado observado ou evidência registrada. A matriz identifica as evidências disponíveis para cada requisito e mantém como planejados os testes de integração e de sprints futuras. Os requisitos não funcionais da Seção 3.3.3 aparecem em uma segunda tabela, depois da tabela de RF, cada um com o caso CT-RNF que verifica a sua métrica. Os requisitos do aplicativo (RF026 a RF032) e o cadastro de refúgios com coordenadas (RF011) já têm como evidência os casos automatizados dos protótipos web, CT-A e CT-D, descritos em [casos-de-teste.md](../assets/prototipos/evidencias/casos-de-teste.md).
 
 | Persona | RF | RN aplicável | Caso de Teste | Evidência ou status da evidência |
 |---------|----|-------------|---------------|---------------------------------|
-| Dona Cida | RF001 | RN01 e RN19 | CT-RN01 e CT-RN19; cobertura Wokwi em CT01 e CT09 | CT01: Figura 14; CT09: Figura 17. |
-| Dona Cida | RF002 | RN01 e RN19 | CT-RN01 e CT-RN19; cobertura Wokwi em CT01 e CT09 | CT01: Figura 14; CT09: Figura 17. |
-| Dona Cida e Willy Moussa | RF003 | RN01 e RN09 | CT-RN01 e CT-RN09; cobertura Wokwi em CT09 e CT10 | CT09: Figura 17; CT10: registro do Monitor Serial na Seção 3.4.1. |
-| Dona Cida | RF004 | RN01, RN02, RN06 e RN19 | CT-RN01, CT-RN02, CT-RN06 e CT-RN19; cobertura Wokwi em CT01 a CT06 | CT01: Figura 14; CT03: Figura 15 e log de 32,0 °C; CT02 e CT04–CT06: registros do Monitor Serial na Seção 3.4.1. |
-| Dona Cida | RF005 | RN03, RN06, RN19 e RN21 | CT-RN03, CT-RN06, CT-RN19 e CT-RN21; cobertura Wokwi em CT01 a CT06, CT09 e CT10 | CT01: Figura 14; CT09: Figura 17; CT02–CT06 e CT10: registros do Monitor Serial na Seção 3.4.1. Integrações permanecem planejadas para a Sprint 3. |
+| Dona Cida | RF001 | RN01 e RN19 | CT-RN01 e CT-RN19; cobertura Wokwi em CT01 e CT09; cobertura física em CT11–CT20 e CT22 | CT01: Figura 14; CT09: Figura 17. CT11–CT20 e CT22: pendentes de execução, sem evidência registrada. |
+| Dona Cida | RF002 | RN01 e RN19 | CT-RN01 e CT-RN19; cobertura Wokwi em CT01 e CT09; cobertura física em CT11–CT20 e CT22 | CT01: Figura 14; CT09: Figura 17. CT11–CT20 e CT22: pendentes de execução, sem evidência registrada. |
+| Dona Cida e Willy Moussa | RF003 | RN01 e RN09 | CT-RN01 e CT-RN09; cobertura Wokwi em CT09 e CT10; cobertura física em CT17 | CT09: Figura 17; CT10: registro do Monitor Serial na Seção 3.4.1. CT17: pendente de execução, sem evidência registrada. |
+| Dona Cida | RF004 | RN01, RN02, RN06 e RN19 | CT-RN01, CT-RN02, CT-RN06 e CT-RN19; cobertura Wokwi em CT01 a CT06; cobertura física em CT11–CT16 | CT01: Figura 14; CT03: Figura 15 e log de 32,0 °C; CT02 e CT04–CT06: registros do Monitor Serial na Seção 3.4.1. CT11–CT16: pendentes de execução, sem evidência registrada. |
+| Dona Cida | RF005 | RN03, RN06, RN19 e RN21 | CT-RN03, CT-RN06, CT-RN19 e CT-RN21; cobertura Wokwi em CT01 a CT06, CT09 e CT10; cobertura física em CT11–CT22 | CT01: Figura 14; CT09: Figura 17; CT02–CT06 e CT10: registros do Monitor Serial na Seção 3.4.1. CT11–CT22: pendentes de execução, sem evidência registrada. CT20 verifica a continuidade das leituras no Serial e da sinalização por LED durante a falha do LCD; não comprova o funcionamento do display nem pressupõe detecção elétrica da desconexão. CT21 verifica a sinalização por LED. As integrações permanecem planejadas para a Sprint 3. |
 | Dona Cida | RF006 | RN04, RN06 e RN21 | CT-RN04, CT-RN06 e CT-RN21 | Orientações planejadas para a Sprint 2 e restrições de integração para a Sprint 3; sem evidência disponível. |
 | Dona Cida e Willy Moussa | RF008 | RN20 | CT-RN20 | Planejada para a Sprint 3; sem evidência disponível. |
 | Willy Moussa e Alice Nunes | RF009 | RN08, RN09, RN16 e RN18 | CT-RN08, CT-RN09, CT-RN16 e CT-RN18 | Planejada para a Sprint 3; sem evidência disponível. |
@@ -795,6 +795,29 @@ A matriz relaciona as personas da Seção 3.2.1 aos requisitos funcionais, às r
 | Willy Moussa | RNF07 | RF001 a RF004; RN01 e RN02 | CT-RNF07 | A troca do DHT22 pelo AHT10 (Seção 3.4.2) será o primeiro caso conferido; sem evidência disponível. |
 | Willy Moussa e Alice Nunes | RNF08 | RF008, RF011 e RF012 | CT-RNF08 | Planejada para o protótipo físico e o manual; sem evidência disponível. |
 
+
+#### Rastreabilidade reversa dos casos físicos
+
+A tabela abaixo permite partir de cada CT físico para os requisitos que ele verifica. Os resultados e as evidências permanecem pendentes até a execução documentada do protótipo; as saídas indicadas nos casos da Seção 3.4.2 são expectativas, não resultados observados.
+
+| CT físico | RF verificado | RN aplicável | Evidência / resultado observado |
+|-----------|---------------|--------------|---------------------------------|
+| CT11 | RF001, RF002, RF004 e RF005 | RN01, RN02 e RN03 | Pendente de execução; sem captura ou log. |
+| CT12 | RF001, RF002, RF004 e RF005 | RN02 e RN03 | Pendente de execução; sem captura ou log. |
+| CT13 | RF001, RF002, RF004 e RF005 | RN02 e RN03 | Pendente de execução; sem captura ou log. |
+| CT14 | RF001, RF002, RF004 e RF005 | RN02 e RN03 | Pendente de execução; sem captura ou log. |
+| CT15 | RF001, RF002, RF004 e RF005 | RN02 e RN03 | Pendente de execução; sem captura ou log. |
+| CT16 | RF001, RF002, RF004 e RF005 | RN02 e RN03 | Pendente de execução; sem captura ou log. |
+| CT17 | RF001, RF002, RF003 e RF005 | RN01 e RN03 | Pendente de execução; sem captura ou log. |
+| CT18 | RF001, RF002 e RF005, quanto à continuidade do monitoramento ambiental | RN03 | Pendente de execução; sem captura ou log. O comportamento de posição sem fix não tem RF/RN específico cadastrado. |
+| CT19 | RF001, RF002 e RF005, quanto à continuidade do monitoramento ambiental | RN03 | Pendente de execução; sem captura ou log. A ausência de dados UART do GPS não tem RF/RN específico cadastrado. |
+| CT20 | RF001, RF002 e RF005, quanto à continuidade das saídas independentes do LCD | RN01 e RN03 | Pendente de execução; sem captura ou log. |
+| CT21 | RF005, quanto à sinalização local por LED | RN03 | Pendente de execução; sem captura ou log. |
+| CT22 | RF001, RF002 e RF005, quanto à continuidade do monitoramento ambiental após fix GPS | RN03 | Pendente de execução; sem captura ou log. O comportamento de posicionamento não tem RF/RN específico cadastrado. |
+
+CT18, CT19 e CT22 também avaliam o estado do GPS: CT18 trata da ausência de fix, CT19 da ausência de dados UART e CT22 da obtenção de fix válido. A Seção 3.3.1 não define RF de posicionamento ou diagnóstico do receptor; por isso, a matriz associa esses casos apenas à continuidade do monitoramento ambiental (RF001, RF002 e RF005), sem atribuir o comportamento de posição a um requisito que não o descreve. O RF011 trata do cadastro do dispositivo com localização descritiva e não valida a integração do GPS. Se a localização GNSS permanecer como comportamento funcional do produto, será necessário definir o RF/RN correspondente.
+
+CT20 verifica somente a continuidade das leituras no Serial e da sinalização por LED durante a falha do LCD. O teste não comprova o funcionamento do próprio display nem pressupõe que o circuito detecte eletricamente sua desconexão.
 
 ### 3.3.5. Arquitetura da Solução (sprint 3)
 
