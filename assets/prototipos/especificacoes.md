@@ -44,6 +44,7 @@ O app e o dashboard têm estilos visuais próprios, por decisão do grupo: o app
 | tinta-suave | #435046 | floresta | #0B4A2B |
 | folha | #1F7A47 | sol | #F5A11D |
 | sol-claro | #FFC857 | floresta-suave | #E3EDDF |
+| sol-texto | #A86400 | | |
 | sobre-floresta | #FFFFFF | conf | #1B7F46 |
 | conf-suave | #E1F0E5 | sobre-conf | #FFFFFF |
 | atencao | #F7B500 | atencao-suave | #FFF1C7 |

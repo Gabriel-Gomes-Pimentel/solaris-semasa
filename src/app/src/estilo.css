@@ -967,3 +967,259 @@ img {
     border-top: 0;
   }
 }
+
+/*
+ * Sobre, Instalar, Baixar para Android e Compartilhar (Figma A5 e A6, card #77): uma coluna só, centralizada,
+ * com a barra inferior no celular e as abas no cabeçalho no computador. `.tela.tela-info` desfaz a grade de
+ * duas colunas da tela inicial.
+ */
+.tela.tela-info {
+  display: flex;
+  max-width: var(--app-largura-tablet);
+}
+
+.info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.info-titulo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--app-esp-linha) var(--app-margem-tela);
+}
+
+.info-titulo h1 {
+  color: var(--app-cor-floresta);
+}
+
+.info-voltar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  min-height: var(--app-alvo-minimo);
+  padding: 0 var(--app-margem-tela);
+  color: var(--app-cor-floresta);
+}
+
+/* Sobre: pontos em linhas brancas separadas por um fio. */
+.info-pontos {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--app-cor-superficie);
+  border-top: 1px solid var(--app-cor-linha);
+}
+
+.info-ponto {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--app-esp-4);
+  padding: 18px var(--app-margem-tela);
+  border-bottom: 1px solid var(--app-cor-linha);
+}
+
+.info-ponto-texto {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.info-acao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-esp-3);
+  padding: var(--app-margem-tela);
+}
+
+.info-acao .botao-principal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.info-aviso {
+  padding: var(--app-esp-3) var(--app-esp-4);
+  border-left: 4px solid var(--app-cor-sol);
+  background: var(--app-cor-superficie);
+  color: var(--app-cor-tinta);
+}
+
+/* Instalar: três botões de 68 px, as lojas escuras com a tag "Em breve" e o instalador verde. */
+.opcoes-instalar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-esp-linha);
+  padding: var(--app-esp-3) var(--app-esp-5);
+}
+
+.opcao-instalar {
+  display: flex;
+  align-items: center;
+  gap: var(--app-esp-linha);
+  width: 100%;
+  min-height: 68px;
+  padding: 0 18px;
+  border-radius: var(--app-raio-medio);
+  color: var(--app-cor-sobre-floresta);
+  text-align: left;
+}
+
+.opcao-loja {
+  background: var(--app-cor-tinta);
+}
+
+.opcao-site {
+  background: var(--app-cor-floresta);
+}
+
+.opcao-texto {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.opcao-linha1 {
+  letter-spacing: 0.08em;
+}
+
+.opcao-linha2 {
+  line-height: 26px;
+}
+
+.tag-em-breve {
+  padding: var(--app-esp-1) 10px;
+  border-radius: 6px;
+  background: var(--app-cor-sol-claro);
+  color: var(--app-cor-tinta);
+  white-space: nowrap;
+}
+
+.opcoes-ou {
+  display: flex;
+  align-items: center;
+  gap: var(--app-esp-3);
+  color: var(--app-cor-tinta-suave);
+}
+
+.opcoes-ou::before,
+.opcoes-ou::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--app-cor-linha);
+}
+
+.info-nota {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: var(--app-esp-2) var(--app-esp-5);
+}
+
+/* Baixar para Android: arquivo, passos numerados e o botão de baixar. */
+.info-arquivo {
+  display: flex;
+  align-items: center;
+  gap: var(--app-esp-linha);
+  padding: var(--app-esp-4) var(--app-margem-tela);
+  border-top: 1px solid var(--app-cor-linha);
+  border-bottom: 1px solid var(--app-cor-linha);
+  background: var(--app-cor-superficie);
+}
+
+.info-arquivo-icone {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--app-raio-medio);
+  background: var(--app-cor-floresta-suave);
+}
+
+.info-arquivo-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.passos {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--app-cor-superficie);
+}
+
+.passo {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: var(--app-esp-4) var(--app-margem-tela);
+  border-bottom: 1px solid var(--app-cor-linha);
+  color: var(--app-cor-tinta);
+}
+
+.passo-numero {
+  min-width: 1ch;
+  color: var(--app-cor-sol-texto);
+}
+
+/* Compartilhar (app instalado): três linhas de 68 px com seta, e o QR code abaixo. */
+.opcoes-compartilhar {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--app-cor-superficie);
+  border-top: 1px solid var(--app-cor-linha);
+}
+
+.opcao-compartilhar {
+  display: flex;
+  align-items: center;
+  gap: var(--app-esp-4);
+  width: 100%;
+  height: 68px;
+  padding: 0 var(--app-margem-tela);
+  border-bottom: 1px solid var(--app-cor-linha);
+  color: var(--app-cor-tinta);
+  text-align: left;
+}
+
+.opcao-compartilhar-rotulo {
+  flex: 1;
+}
+
+.info-aviso-copia {
+  min-height: var(--app-alvo-minimo);
+  margin: 0;
+  padding: var(--app-esp-3) var(--app-margem-tela) 0;
+  color: var(--app-cor-floresta);
+}
+
+.qr-caixa {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--app-esp-3);
+  padding: var(--app-esp-3) var(--app-margem-tela) var(--app-esp-5);
+  text-align: center;
+}
+
+.qr {
+  width: min(240px, 70%);
+  height: auto;
+  border: 1px solid var(--app-cor-linha);
+  border-radius: var(--app-raio-medio);
+}

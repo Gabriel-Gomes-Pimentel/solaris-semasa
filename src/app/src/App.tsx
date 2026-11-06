@@ -12,8 +12,11 @@
  * Tocar num refúgio da lista abre o detalhe (card #74). Sem internet, aparece a faixa "Sem internet" e os
  * níveis ficam não confirmados (RN20).
  * Trocar o bairro recentraliza o mapa e recalcula a lista e as distâncias, sempre no próprio aparelho.
+ *
+ * As abas da barra inferior navegam (card #77): Refúgios, Sobre e Instalar (no app instalado, Compartilhar).
+ * A aba aberta é só um estado desta tela, sem mexer no endereço da página (RN18).
  */
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   AGORA,
   POSICAO_PADRAO,
@@ -32,17 +35,20 @@ import { Filtros } from "./componentes/Filtros.tsx";
 import { LocalizacaoNegada, PedirLocalizacao } from "./componentes/Localizacao.tsx";
 import { ListaRefugios } from "./componentes/ListaRefugios.tsx";
 import { Mapa } from "./componentes/Mapa.tsx";
-import { AvisoOficial, BarraInferior, Cabecalho } from "./componentes/Moldura.tsx";
+import { Compartilhar, Instalar, Sobre } from "./componentes/Instalacao.tsx";
+import { AvisoOficial, BarraInferior, Cabecalho, ProvedorNavegacao, useNavegacao, type Aba } from "./componentes/Moldura.tsx";
+import { estaInstalado } from "./instalacao.ts";
 import { montarItens } from "./itens.ts";
 import { useSemConexao } from "./useConexao.ts";
 
 /** Filtros ao abrir o app: "Funcionando agora" ligado, de qualquer tipo. */
 const FILTROS_INICIAIS: FiltrosRefugio = { abertos: true, tipo: null };
 
-/** Faixa que convida a instalar o app; a instalação é de outro card, então ainda não navega. */
+/** Faixa que convida a instalar o app e leva à página de instalação (card #77); some no app instalado. */
 function FaixaInstalar() {
+  const { irPara } = useNavegacao();
   return (
-    <button type="button" className="faixa-instalar">
+    <button type="button" className="faixa-instalar" onClick={() => irPara("instalar")}>
       <img src={iconeInstalar} alt="" width={20} height={20} />
       <span className="faixa-texto app-texto-apoio-medio-forte">Instale o Solaris no celular</span>
       <span className="faixa-acao app-texto-apoio-medio-forte">Instalar</span>
@@ -66,6 +72,18 @@ const ESPERA_CARREGAMENTO_MS = 600;
 type Etapa = "pedir" | "buscando" | "negada" | "lista";
 
 export function App() {
+  const [aba, setAba] = useState<Aba>("refugios");
+  const instalado = useMemo(estaInstalado, []);
+  const navegacao = useMemo(() => ({ aba, instalado, irPara: setAba }), [aba, instalado]);
+  return (
+    <ProvedorNavegacao value={navegacao}>
+      <Principal />
+    </ProvedorNavegacao>
+  );
+}
+
+function Principal() {
+  const { aba, instalado } = useNavegacao();
   const [etapa, setEtapa] = useState<Etapa>("pedir");
   /** Se a última leitura da posição falhou (a tela de bairro avisa o leitor de tela). */
   const [leituraFalhou, setLeituraFalhou] = useState(false);
@@ -159,6 +177,11 @@ export function App() {
     );
   }
 
+  // Sobre, Instalar e Compartilhar (card #77): trocam a tela inteira, e a posição continua guardada só no estado.
+  if (aba === "sobre") return <Sobre />;
+  if (aba === "instalar") return <Instalar />;
+  if (aba === "compartilhar") return <Compartilhar />;
+
   if (etapa === "buscando" || carregando) {
     return (
       <div className="tela">
@@ -195,7 +218,7 @@ export function App() {
             Sem internet. Dados podem estar antigos.
           </p>
         )}
-        {!vazia && <FaixaInstalar />}
+        {!vazia && !instalado && <FaixaInstalar />}
         <div className="titulo">
           <h1 className="app-texto-titulo">Refúgios perto de você</h1>
           <div className="titulo-linha">
