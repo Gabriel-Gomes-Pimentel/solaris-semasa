@@ -464,7 +464,9 @@ A fonte bivolt de 12 V alimenta um conversor LM2596 ajustado para 5 V; um segund
 
 #### Jornada atual da Dona Cida
 
-A jornada atual acompanha Dona Cida, apresentada na Figura 6, em um trajeto a pé pelo Centro de Santo André no fim da manhã de um dia quente. Ela procura um Ponto de Sombra para fazer uma pausa antes de continuar seu caminho. O percurso começa quando percebe que precisa sair do calor e termina quando deixa o espaço e retoma o trajeto. As cinco fases mantêm a mesma ordem e os mesmos limites previstos para a comparação com a jornada futura. As situações e os pensamentos a seguir são uma representação construída a partir da persona e do contexto do parceiro, não observações ou falas coletadas diretamente com munícipes. Esta é a experiência anterior à solução: Dona Cida não dispõe de uma medição das condições dentro do refúgio para apoiar sua decisão.
+A jornada atual acompanha Dona Cida, apresentada na Figura 6, em um trajeto a pé pelo Centro de Santo André no fim da manhã de um dia quente. Ela procura um Ponto de Sombra para fazer uma pausa antes de continuar seu caminho. O percurso começa quando percebe que precisa sair do calor e termina quando deixa o espaço e retoma o trajeto. As cinco fases mantêm a mesma ordem e os mesmos limites previstos para a comparação com a jornada futura. As situações e os pensamentos a seguir são uma representação construída a partir da persona e do contexto do parceiro, não observações ou falas coletadas diretamente com munícipes. Esta é a experiência anterior à solução: Dona Cida não dispõe de uma medição das condições dentro do refúgio para apoiar sua decisão. A Tabela 6 descreve cada fase.
+
+<p align="center"><sub>Tabela 6 – Jornada atual da Dona Cida por fase</sub></p>
 
 | Fase | Ação de Dona Cida | Pensamento ilustrativo | Sentimento | Ponto de contato atual |
 |---|---|---|---|---|
@@ -474,9 +476,13 @@ A jornada atual acompanha Dona Cida, apresentada na Figura 6, em um trajeto a p�
 | F04 — Permanência e decisão | Faz uma pausa na sombra, senta-se se houver lugar e considera se já está em condições de continuar. Se houver água no local, aproveita para se hidratar. | “Já descansei o suficiente ou é melhor esperar mais um pouco?” | Algum alívio durante o descanso, mas incerteza ao decidir quanto tempo permanecer. | Sombra, assento quando disponível e acesso à água quando existente. |
 | F05 — Saída e continuidade do trajeto | Decide deixar o Ponto de Sombra e retoma a caminhada para seus compromissos. | “Vou seguir agora e procurar outra pausa se o calor voltar a me incomodar.” | Cautela ao voltar para a rua, pois a exposição ao calor continua no trajeto. | Saída do espaço e calçada por onde o deslocamento prossegue. |
 
+<p align="center"><sup>Fonte: Autoria própria, com base na persona da Figura 6 e no contexto do parceiro.</sup></p>
+
 ##### Curva emocional e vales de frustração
 
-A curva emocional usa a mesma escala qualitativa de 1 a 5 em todas as fases. O nível 1 representa uma experiência muito desconfortável; o 2, desconforto que pode ter algum alívio, mas ainda sem segurança; o 3, uma experiência mista, com alívio e dúvida; o 4, predomínio de alívio; e o 5, alívio acompanhado de confiança. Assim, F01 e F03 podem ter o mesmo nível 2 por motivos diferentes: na primeira fase predomina o calor da caminhada, enquanto na chegada há alívio parcial, mas falta informação sobre o ambiente. Os níveis indicam uma interpretação da jornada construída a partir da persona, das ações e dos sentimentos descritos acima. Não representam respostas de entrevistas nem medições feitas com munícipes.
+A curva emocional usa a mesma escala qualitativa de 1 a 5 em todas as fases. O nível 1 representa uma experiência muito desconfortável; o 2, desconforto que pode ter algum alívio, mas ainda sem segurança; o 3, uma experiência mista, com alívio e dúvida; o 4, predomínio de alívio; e o 5, alívio acompanhado de confiança. Assim, F01 e F03 podem ter o mesmo nível 2 por motivos diferentes: na primeira fase predomina o calor da caminhada, enquanto na chegada há alívio parcial, mas falta informação sobre o ambiente. Os níveis indicam uma interpretação da jornada construída a partir da persona, das ações e dos sentimentos descritos acima. Não representam respostas de entrevistas nem medições feitas com munícipes. A Tabela 7 apresenta o nível de cada fase.
+
+<p align="center"><sub>Tabela 7 – Nível emocional da jornada atual por fase</sub></p>
 
 | Fase | Nível emocional | Relação com a experiência descrita |
 |---|---:|---|
@@ -485,6 +491,8 @@ A curva emocional usa a mesma escala qualitativa de 1 a 5 em todas as fases. O n
 | F03 — Chegada e avaliação do local | 2 | Sair do sol traz alívio inicial, mas ela ainda não sabe se as condições do espaço são de fato melhores. |
 | F04 — Permanência e decisão | 3 | A pausa traz algum alívio, embora permaneça a dúvida sobre quanto tempo ficar antes de seguir. |
 | F05 — Saída e continuidade do trajeto | 2 | Ao voltar para a rua, ela retoma a exposição ao calor e segue com cautela. |
+
+<p align="center"><sup>Fonte: Autoria própria, com base na Tabela 6.</sup></p>
 
 Do início ao fim, a curva segue a sequência 2 → 1 → 2 → 3 → 2. O vale principal está em F02: o desconforto da caminhada se soma à incerteza de encontrar um local de proteção sem prolongar o trajeto. A chegada em F03 melhora a experiência, mas não elimina a dúvida sobre as condições do refúgio, por isso a recuperação é parcial. A segunda queda ocorre em F05, quando Dona Cida deixa a sombra e volta a se expor ao calor. Cada mudança na curva corresponde à ação e ao sentimento registrados na mesma fase; não foram acrescentadas dificuldades apenas para acentuar os vales.
 
@@ -498,7 +506,9 @@ A Figura 9 reúne as cinco fases da jornada atual no modelo visual também usado
 
 &emsp;Na jornada futura, a Dona Cida encontra o Solaris em cinco pontos de contato no próprio dispositivo, sem celular ou cadastro, já que a solução não coleta dados pessoais (RN18). O primeiro é o display, que mostra a temperatura, a umidade e o nível de conforto em linguagem simples (RF005 e RN03). O segundo é o LED, que acende em verde, amarelo ou vermelho conforme o nível (RF005) e permite entender a condição do refúgio sem ler os números. O terceiro são as orientações no display nos níveis de atenção e grave, como procurar sombra e se hidratar (RF006 e RN04). O quarto é a indicação de falha, em que o display mostra "--" e o LED sinaliza que a leitura não está disponível, para que nenhum dado errado seja apresentado (RF003). O quinto é complementar e vale apenas nos refúgios com ponto de hidratação e medição de água instalada: a indicação de que há água disponível para beber (RF020 e RN13). Esses pontos continuam funcionando sem internet (RN20) e não são apresentados como alerta oficial (RN06).
 
-&emsp;A jornada futura acompanha a Dona Cida no mesmo trajeto a pé pelo Centro de Santo André, no fim da manhã de um dia quente, agora com o dispositivo do Solaris instalado no Ponto de Sombra. O início e o fim são os mesmos da jornada atual: começa quando ela percebe que precisa sair do calor e termina quando deixa o espaço e retoma o trajeto, nas mesmas cinco fases. Como na jornada atual, as situações e os pensamentos são uma representação construída a partir da persona e dos requisitos da solução, e não falas coletadas com munícipes. Na tabela abaixo, a coluna "Pico ou vale" indica o momento de maior satisfação ou a frustração que ainda resta em cada fase.
+&emsp;A jornada futura acompanha a Dona Cida no mesmo trajeto a pé pelo Centro de Santo André, no fim da manhã de um dia quente, agora com o dispositivo do Solaris instalado no Ponto de Sombra. O início e o fim são os mesmos da jornada atual: começa quando ela percebe que precisa sair do calor e termina quando deixa o espaço e retoma o trajeto, nas mesmas cinco fases. Como na jornada atual, as situações e os pensamentos são uma representação construída a partir da persona e dos requisitos da solução, e não falas coletadas com munícipes. Na Tabela 8, a coluna "Pico ou vale" indica o momento de maior satisfação ou a frustração que ainda resta em cada fase.
+
+<p align="center"><sub>Tabela 8 – Jornada futura da Dona Cida com o Solaris</sub></p>
 
 | Fase | Ação de Dona Cida | Pensamento ilustrativo | Sentimento | Ponto de contato com o Solaris | Pico ou vale |
 |---|---|---|---|---|---|
@@ -520,7 +530,9 @@ A Figura 9 reúne as cinco fases da jornada atual no modelo visual também usado
 
 #### Comparação fase a fase das jornadas
 
-A comparação mantém o mesmo início, o mesmo fim e as fases F01 a F05 nas duas jornadas. Em cada fase, a tabela relaciona o que Dona Cida faz e pensa, como se sente, os pontos de contato e a mudança na curva emocional. Os valores expressam uma interpretação do grupo a partir da persona e dos requisitos; não são resultados observados com munícipes. Uma diferença causada apenas pelo cenário narrado não é atribuída ao Solaris.
+A comparação mantém o mesmo início, o mesmo fim e as fases F01 a F05 nas duas jornadas. Em cada fase, a Tabela 9 relaciona o que Dona Cida faz e pensa, como se sente, os pontos de contato e a mudança na curva emocional. Os valores expressam uma interpretação do grupo a partir da persona e dos requisitos; não são resultados observados com munícipes. Uma diferença causada apenas pelo cenário narrado não é atribuída ao Solaris.
+
+<p align="center"><sub>Tabela 9 – Comparação fase a fase das jornadas atual e futura</sub></p>
 
 | Fase | Ações e pensamentos: atual e futura | Sentimentos e curva: atual → futura | Pontos de contato, mudança e limite |
 |---|---|---|---|
@@ -529,6 +541,8 @@ A comparação mantém o mesmo início, o mesmo fim e as fases F01 a F05 nas dua
 | F03 — Chegada e avaliação do local | Hoje, ela observa a sombra e os bancos, compara a sensação com a da rua e se pergunta se o lugar está mesmo agradável. Na jornada futura ilustrada, consulta o LED e o display, encontra a indicação de nível confortável e entende que sua impressão foi confirmada pela leitura local. | O alívio acompanhado de dúvida passa a alívio com mais confiança na avaliação; 2 → 4. | A estrutura física continua presente, mas o display e o LED acrescentam uma informação medida no próprio refúgio (RF001, RF002, RF004, RF005 e RN03). A classificação segue os parâmetros demonstrativos da RN02, ainda sujeitos a validação; a informação não significa que a instalação do dispositivo resfriou o espaço. |
 | F04 — Permanência e decisão | Hoje, ela descansa e se pergunta se já pode continuar. Na jornada futura, acompanha o nível no dispositivo e, se ele indicar condição grave, pensa que é melhor esperar antes de voltar ao sol. As orientações e a indicação de água dependem das condições previstas para cada função. | O alívio com incerteza passa a uma decisão mais informada, mas sem alívio completo; 3 → 4. | Sombra e assento continuam importantes. Display e LED acrescentam informação local (RF005). As orientações do RF006 e da RN04 estão planejadas; a indicação de água do RF020 e da RN13 só cabe onde houver medição compatível. Se o sensor falhar, o RF003 impede apresentar uma leitura inválida como atual e a dúvida retorna. |
 | F05 — Saída e continuidade do trajeto | Hoje, Dona Cida deixa o espaço com cautela e pensa em buscar outra pausa se o calor voltar a incomodá-la. Na jornada futura, consulta uma última vez a informação local, bebe água se ela estiver disponível no ponto e pensa que pode seguir com cuidado. | A cautela permanece, acompanhada de mais segurança sobre a decisão de sair; 2 → 3. | A saída e a calçada encerram ambas as jornadas. O display e o LED são consultados ainda no refúgio (RF005). A água pode ser consumida quando existir no ponto; sua indicação no dispositivo depende de medição compatível (RF020 e RN13). O dispositivo não informa as condições da rua nem elimina a exposição ao calor após a saída. |
+
+<p align="center"><sup>Fonte: Autoria própria, com base nas Tabelas 6 e 8 e nas Figuras 9 e 10.</sup></p>
 
 As mudanças atribuíveis à solução concentram-se na avaliação do refúgio e na decisão de permanecer ou sair, quando Dona Cida pode consultar a informação local. O aumento de F02 não deve ser usado como evidência de que o Solaris ajuda a encontrar um ponto, pois as duas jornadas não apresentam essa função. Em F03, F04 e F05, a curva futura descreve uma experiência esperada: depende de leitura válida, da compreensão da interface e, no caso das orientações e da água, de funções ainda planejadas ou condicionais.
 
@@ -564,7 +578,9 @@ A consistência do texto foi conferida com a persona, o levantamento, os materia
 
 &emsp;O storyboard mostra, em quadros sequenciais, como a Dona Cida, persona principal do projeto (Figura 6), usa o Solaris em um dia quente no Centro de Santo André. Ela foi escolhida porque representa a população que a solução deve proteger e porque é quem lê a interface local do dispositivo no Ponto de Sombra. Para o SEMASA, o storyboard torna concreto como o dispositivo comunica a quem está no refúgio o nível de conforto térmico (confortável, atenção ou grave, conforme o RF004) e indica os momentos em que essa sinalização precisa ser entendida sem ajuda. Cada quadro registra o ambiente e a circunstância, a ação ou decisão da Dona Cida e a reação do sistema.
 
-&emsp;O roteiro da tabela abaixo segue a ordem das fases da jornada futura, com um quadro por fase e três na F04, porque é nela que o nível muda e que a Dona Cida decide com base na medição. O quadro 6 é uma variação do quadro 5 e mostra a falha do sensor, para que a sequência cubra todos os estados que a interface local apresenta a ela. As temperaturas e as umidades são exemplos ilustrativos, escolhidos dentro das faixas demonstrativas da RN02, e não medições reais. As reações descrevem o comportamento previsto da solução, inclusive as que ainda estão planejadas, como as orientações (RF006) e a indicação de água (RF020).
+&emsp;O roteiro da Tabela 10 segue a ordem das fases da jornada futura, com um quadro por fase e três na F04, porque é nela que o nível muda e que a Dona Cida decide com base na medição. O quadro 6 é uma variação do quadro 5 e mostra a falha do sensor, para que a sequência cubra todos os estados que a interface local apresenta a ela. As temperaturas e as umidades são exemplos ilustrativos, escolhidos dentro das faixas demonstrativas da RN02, e não medições reais. As reações descrevem o comportamento previsto da solução, inclusive as que ainda estão planejadas, como as orientações (RF006) e a indicação de água (RF020).
+
+<p align="center"><sub>Tabela 10 – Roteiro do storyboard da Dona Cida</sub></p>
 
 | Quadro | Fase | Ambiente e circunstância | Ação ou decisão da Dona Cida | Reação do sistema |
 |---|---|---|---|---|
@@ -820,7 +836,7 @@ Os limites usados nesta versão demonstrativa são: **confortável** quando a te
 
 #### Esquema elétrico completo da Sprint 1 (versão histórica)
 
-Além do circuito funcional demonstrado no Wokwi, o grupo elaborou na Sprint 1 um esquema elétrico completo para orientar a montagem física. A **Figura 13** registra essa versão, anterior à retirada do aviso sonoro e à troca do DHT22 pelo AHT10, e por isso não representa a configuração física atual, descrita nas Tabelas 7 e 8 da Seção 3.4.2. O esquema detalha a alimentação e os componentes da solução. Na alimentação pela rede, a fonte chaveada recebe 220 V~ da tomada e fornece 12 V; um conversor step-down LM2596 reduz essa tensão para 5 V. Como alternativa, uma bateria de 9 V alimenta um segundo step-down, também ajustado para 5 V. Uma chave seleciona entre as duas fontes, e uma chave geral liga ou desliga o circuito após essa seleção.
+Além do circuito funcional demonstrado no Wokwi, o grupo elaborou na Sprint 1 um esquema elétrico completo para orientar a montagem física. A **Figura 13** registra essa versão, anterior à retirada do aviso sonoro e à troca do DHT22 pelo AHT10, e por isso não representa a configuração física atual, descrita nas Tabelas 12 e 13 da Seção 3.4.2. O esquema detalha a alimentação e os componentes da solução. Na alimentação pela rede, a fonte chaveada recebe 220 V~ da tomada e fornece 12 V; um conversor step-down LM2596 reduz essa tensão para 5 V. Como alternativa, uma bateria de 9 V alimenta um segundo step-down, também ajustado para 5 V. Uma chave seleciona entre as duas fontes, e uma chave geral liga ou desliga o circuito após essa seleção.
 
 No circuito completo dessa versão, a parte de monitoramento incluía a ESP32-S3, o buzzer, três LEDs com resistores, o sensor DHT22 para temperatura e umidade relativa, o receptor GPS/GNSS GY-NEO6MV2 e o sensor de vazão YF-S201, destinado ao monitoramento do fluxo de água. O esquema também representava um display LCD TFT de 2,8 polegadas, cuja implementação dependeria de avaliar alimentação, interface, disponibilidade de pinos e integração com o firmware. O protótipo Wokwi documentado acima usa um LCD 20×4 por I2C. A etapa de alimentação por rede/bateria e as chaves do esquema completo não são simuladas no Wokwi. Na configuração atual, o buzzer saiu da solução e o sensor passou a ser o AHT10 (Seção 3.4.2).
 
@@ -871,9 +887,9 @@ As **Figuras 14 a 17** registram quatro situações complementares da tabela. A 
   <sup>Fonte: Autoria própria, captura do simulador Wokwi (2026).</sup>
 </div>
 
-Além das quatro capturas, os casos restantes foram executados no mesmo projeto Wokwi. A **Tabela 6** registra as entradas ajustadas e os resultados observados no Monitor Serial; para CT08 e CT10, também registra as mensagens de transição após a ação no botão. O CT03 foi repetido em 32,0 °C para verificar o limite exato, pois a captura da Figura 15 registra 32,4 °C.
+Além das quatro capturas, os casos restantes foram executados no mesmo projeto Wokwi. A **Tabela 11** registra as entradas ajustadas e os resultados observados no Monitor Serial; para CT08 e CT10, também registra as mensagens de transição após a ação no botão. O CT03 foi repetido em 32,0 °C para verificar o limite exato, pois a captura da Figura 15 registra 32,4 °C.
 
-<div align="center"><sub>Tabela 6 – Registros complementares de execução dos casos de teste no Wokwi</sub></div>
+<div align="center"><sub>Tabela 11 – Registros complementares de execução dos casos de teste no Wokwi</sub></div>
 
 | Caso | Entrada e ação executadas | Resultado observado no Monitor Serial | Verificação |
 |------|---------------------------|---------------------------------------|-------------|
@@ -893,9 +909,9 @@ Nesta versão, o código comanda LEDs, buzzer e LCD, mas não mede eletricamente
 
 #### Componentes e pinagem da montagem
 
-O protótipo físico offline usa a ESP32-S3 DevKitC-1 N16R8 e troca o DHT22 do Wokwi pelo sensor AHT10, que mede temperatura e umidade relativa por I2C. Soma-se a ele o receptor GPS GY-GPS6MV2 (GY-NEO6MV2), ligado por UART, que não existia na simulação. Os três LEDs de estado e o display LCD 20×4 por I2C seguem a função que tinham no Wokwi. A **Tabela 7** lista os componentes com a interface e a alimentação de cada um, e a **Tabela 8** registra a pinagem definida para a montagem.
+O protótipo físico offline usa a ESP32-S3 DevKitC-1 N16R8 e troca o DHT22 do Wokwi pelo sensor AHT10, que mede temperatura e umidade relativa por I2C. Soma-se a ele o receptor GPS GY-GPS6MV2 (GY-NEO6MV2), ligado por UART, que não existia na simulação. Os três LEDs de estado e o display LCD 20×4 por I2C seguem a função que tinham no Wokwi. A **Tabela 12** lista os componentes com a interface e a alimentação de cada um, e a **Tabela 13** registra a pinagem definida para a montagem.
 
-<div align="center"><sub>Tabela 7 – Componentes do protótipo físico offline</sub></div>
+<div align="center"><sub>Tabela 12 – Componentes do protótipo físico offline</sub></div>
 
 | Componente | Função | Interface | Alimentação | Observação |
 |------------|--------|-----------|-------------|------------|
@@ -909,7 +925,7 @@ O protótipo físico offline usa a ESP32-S3 DevKitC-1 N16R8 e troca o DHT22 do W
 
 O AHT10 e o display dividem o mesmo barramento I2C, o que não gera conflito porque os endereços são diferentes (0x38 e 0x27). Os pinos do Wokwi, como os GPIOs 25, 26, 32 e 33, não existem ou são reservados na placa física, então a montagem usa pinos livres da ESP32-S3.
 
-<div align="center"><sub>Tabela 8 – Pinagem da montagem do protótipo físico</sub></div>
+<div align="center"><sub>Tabela 13 – Pinagem da montagem do protótipo físico</sub></div>
 
 | Sinal | Componente | Pino da ESP32-S3 | Observação |
 |-------|------------|------------------|------------|
@@ -934,7 +950,7 @@ Os casos abaixo especificam verificações reproduzíveis para a montagem offlin
 
 Os CTs estão especificados, mas seus resultados físicos ainda precisam ser registrados após a execução. Para cada teste, anotar a leitura recebida, o estado observado, eventuais divergências e a evidência fotográfica ou em vídeo. Sem realimentação elétrica dos LEDs ou do LCD, o firmware pode não detectar que um componente deixou de acender ou exibir.
 
-<div align="center"><sub>Tabela 9 – Casos de teste do protótipo físico offline</sub></div>
+<div align="center"><sub>Tabela 14 – Casos de teste do protótipo físico offline</sub></div>
 
 | CT | Entradas previstas e objetivo | Pré-condição | Procedimento | Pós-condição e saídas esperadas |
 |----|-------------------------------|--------------|--------------|---------------------------------|
