@@ -1052,7 +1052,7 @@ img {
   color: var(--app-cor-tinta);
 }
 
-/* Instalar: três botões de 68 px, as lojas escuras com a tag "Em breve" e o instalador verde. */
+/* Instalar: um botão de 68 px para o instalador Android, verde. */
 .opcoes-instalar {
   display: flex;
   flex-direction: column;
@@ -1072,10 +1072,6 @@ img {
   text-align: left;
 }
 
-.opcao-loja {
-  background: var(--app-cor-tinta);
-}
-
 .opcao-site {
   background: var(--app-cor-floresta);
 }
@@ -1093,29 +1089,6 @@ img {
 
 .opcao-linha2 {
   line-height: 26px;
-}
-
-.tag-em-breve {
-  padding: var(--app-esp-1) 10px;
-  border-radius: 6px;
-  background: var(--app-cor-sol-claro);
-  color: var(--app-cor-tinta);
-  white-space: nowrap;
-}
-
-.opcoes-ou {
-  display: flex;
-  align-items: center;
-  gap: var(--app-esp-3);
-  color: var(--app-cor-tinta-suave);
-}
-
-.opcoes-ou::before,
-.opcoes-ou::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: var(--app-cor-linha);
 }
 
 .info-nota {

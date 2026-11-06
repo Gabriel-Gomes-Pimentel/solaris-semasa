@@ -1,13 +1,14 @@
 /**
  * Telas Sobre, Instalar, Baixar para Android e Compartilhar (Figma A5 e A6, card #77, US-10).
  *
- * No site, "Instalar" leva à página de instalação universal: Google Play e App Store aparecem como "em breve" e
- * o instalador Android (.apk) é baixado direto do site, com o aviso de que o arquivo só deve vir do site
- * oficial. No app instalado, "Compartilhar" no lugar de "Instalar" envia o link do site, sem posição (RN18).
+ * No site, "Instalar" leva à página de instalação: o instalador Android (.apk) é baixado direto do site, com o
+ * aviso de que o arquivo só deve vir do site oficial. Google Play e App Store ficam fora do escopo do MVP, então
+ * não há botão de loja. No app instalado, "Compartilhar" no lugar de "Instalar" envia o link do site, sem
+ * posição (RN18).
  *
  * Divergências do Figma: a frase de privacidade da tela Sobre é a do card #72 ("Sua posição não é enviada nem
- * guardada"), e as telas "Baixando" e "Solaris instalado" não existem aqui, porque o download e a instalação
- * são feitos pelo navegador e pelo Android, não pelo app. Ao abrir cada tela, o foco vai para o título.
+ * guardada"), a tela Instalar não tem os botões da Google Play e da App Store, e as telas "Baixando" e "Solaris
+ * instalado" não existem aqui, porque o download e a instalação são feitos pelo navegador e pelo Android. Ao abrir cada tela, o foco vai para o título.
  */
 import { Share } from "@capacitor/share";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -19,10 +20,8 @@ import iconeGlobo from "../assets/icone-globo.svg";
 import iconeInfoNota from "../assets/icone-info-nota.svg";
 import iconeInfo from "../assets/icone-info-28.svg";
 import iconeLink from "../assets/icone-link.svg";
-import iconeLoja from "../assets/icone-loja.svg";
 import iconeMensagem from "../assets/icone-mensagem.svg";
 import iconePin from "../assets/icone-pin-28.svg";
-import iconePlay from "../assets/icone-play.svg";
 import iconeQr from "../assets/icone-qr.svg";
 import iconeSetaDireita from "../assets/icone-seta-direita.svg";
 import iconeSetaEscura from "../assets/icone-seta-escura.svg";
@@ -115,32 +114,13 @@ export function Sobre() {
   );
 }
 
-/** Botão de loja ainda indisponível: aparece, mas não leva a lugar nenhum ("Em breve"). */
-function LojaEmBreve({ icone, linha1, linha2 }: { icone: string; linha1: string; linha2: string }) {
-  return (
-    <div className="opcao-instalar opcao-loja" role="group" aria-label={`${linha1} ${linha2}, em breve`}>
-      <img src={icone} alt="" width={30} height={30} />
-      <span className="opcao-texto">
-        <span className="opcao-linha1 app-texto-apoio-pequeno-forte">{linha1}</span>
-        <span className="opcao-linha2 app-texto-subtitulo">{linha2}</span>
-      </span>
-      <span className="tag-em-breve app-texto-apoio-pequeno-forte">Em breve</span>
-    </div>
-  );
-}
-
-/** Instalar (A5): escolhe onde instalar. Só o instalador Android, baixado do site, funciona nesta versão. */
+/** Instalar (A5): só o instalador Android, baixado do site (as lojas ficam fora do escopo do MVP). */
 export function Instalar() {
   const [baixando, setBaixando] = useState(false);
   if (baixando) return <BaixarAndroid aoVoltar={() => setBaixando(false)} />;
   return (
-    <TelaInfo titulo="Instale o Solaris" apoio="Escolha onde instalar.">
+    <TelaInfo titulo="Instale o Solaris" apoio="Baixe o instalador para Android.">
       <div className="opcoes-instalar">
-        <LojaEmBreve icone={iconePlay} linha1="DISPONÍVEL NO" linha2="Google Play" />
-        <LojaEmBreve icone={iconeLoja} linha1="BAIXAR NA" linha2="App Store" />
-        <div className="opcoes-ou app-texto-apoio" aria-hidden="true">
-          ou
-        </div>
         <button type="button" className="opcao-instalar opcao-site" onClick={() => setBaixando(true)}>
           <img src={iconeGlobo} alt="" width={30} height={30} />
           <span className="opcao-texto">
@@ -187,10 +167,10 @@ function BaixarAndroid({ aoVoltar }: { aoVoltar: () => void }) {
         <a className="botao-principal app-texto-corpo-forte" href={ARQUIVO_DO_APK} download>
           Baixar instalador
         </a>
-        <p className="apoio app-texto-apoio">Baixe só deste site. iPhone: use a App Store.</p>
+        <p className="apoio app-texto-apoio">Só para Android. No iPhone, abra o Solaris pelo navegador.</p>
         <p className="info-aviso app-texto-apoio-forte">
-          Fora das lojas, o arquivo só deve ser baixado do site oficial do Solaris. De outro lugar, não instale.
-          O Android pode pedir para permitir a instalação por este site.
+          Este instalador não vem de uma loja: o arquivo só deve ser baixado do site oficial do Solaris. De outro
+          lugar, não instale. O Android pode pedir para permitir a instalação por este site.
         </p>
       </div>
     </TelaInfo>

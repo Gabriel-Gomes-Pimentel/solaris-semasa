@@ -130,7 +130,7 @@ A fonte de verdade do código é `src/compartilhado/src/tokens.ts`. Quem for com
 | Segmento (filtro) | Ativo, Inativo |
 | Barra inferior | Refúgios, Sobre, Instalar |
 | Barra inferior (instalado) | Refúgios, Sobre, Compartilhar |
-| Botão de instalação | Google Play, App Store, Pelo site |
+| Botão de instalação | Google Play, App Store, Pelo site (no código só existe "Pelo site": as lojas ficam fora do escopo do MVP) |
 | Aviso fixo | "Não é alerta oficial. Alertas: Defesa Civil." (único) |
 | Linha de refúgio | Nome, distância, tipo, selo de nível e funcionamento (único) |
 
