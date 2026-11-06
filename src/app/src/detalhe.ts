@@ -77,8 +77,8 @@ export function montarDetalhe(item: ItemRefugio, semConexao: boolean, agora: str
     situacao: "nivel",
     nivel,
     titulo: ROTULO_NIVEL[nivel],
-    temperatura: formatarNumero(leitura.temperatura_c ?? 0),
-    apoio: `Umidade ${Math.round(leitura.umidade_pct ?? 0)}% · às ${hora}`,
+    temperatura: leitura.temperatura_c === null ? "—" : formatarNumero(leitura.temperatura_c),
+    apoio: `Umidade ${leitura.umidade_pct === null ? "—" : `${Math.round(leitura.umidade_pct)}%`} · às ${hora}`,
     orientacao: ORIENTACAO_NIVEL[nivel],
   };
 }

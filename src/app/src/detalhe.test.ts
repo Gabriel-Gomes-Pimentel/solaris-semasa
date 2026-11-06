@@ -26,6 +26,16 @@ describe("detalhe com dado atual (CR01, RN02, RN04)", () => {
   });
 });
 
+describe("campo ausente na leitura atual (nunca vira 0)", () => {
+  it("umidade ou temperatura sem medida aparecem como '—', não como 0", () => {
+    const base = de("Sala Fresca Centro");
+    const semUmidade = { ...base, refugio: { ...base.refugio, leitura: { ...base.refugio.leitura!, umidade_pct: null } } };
+    const d = montarDetalhe(semUmidade, false, AGORA);
+    expect(d.apoio).toBe("Umidade — · às 14:34");
+    expect(d.apoio).not.toMatch(/0%/);
+  });
+});
+
 describe("exceções: nunca aparecem como condição atual (CR02, RN05, RN11, RN17, RN20)", () => {
   it("sem comunicação recente mostra o último sinal e nenhum nível", () => {
     const d = montarDetalhe(de("Centro Esportivo Jardim"), false, AGORA);
