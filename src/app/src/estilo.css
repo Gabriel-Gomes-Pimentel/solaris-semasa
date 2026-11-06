@@ -854,6 +854,45 @@ img {
   text-decoration: none;
 }
 
+/*
+ * Localização no aparelho (card #72, Figma 159:1190 e localização negada): uma coluna com o ícone de local no
+ * círculo de sol, o título, as duas ações e a frase de privacidade. Sem a barra de abas, como no Figma, e
+ * sem a grade de duas colunas no computador.
+ */
+.localizacao {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--app-esp-5);
+  padding: var(--app-esp-6) var(--app-margem-tela);
+}
+
+.localizacao-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: var(--app-cor-sol-claro);
+}
+
+.localizacao-texto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-esp-2);
+}
+
+.localizacao-texto h1 {
+  color: var(--app-cor-floresta);
+}
+
+.localizacao-acoes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-esp-5);
+}
+
 .botao-secundario {
   width: 100%;
   min-height: var(--app-alvo-toque);
@@ -904,4 +943,27 @@ img {
   height: 10px;
   border-radius: 999px;
   background: linear-gradient(90deg, var(--app-cor-conf), var(--app-cor-atencao), var(--app-cor-grave));
+}
+
+.so-no-celular {
+  display: flex;
+  align-items: center;
+  gap: var(--app-esp-3);
+  color: var(--app-cor-tinta-suave);
+}
+
+@media (min-width: 1024px) {
+  .tela.tela-localizacao {
+    display: flex;
+    max-width: var(--app-largura-tablet);
+  }
+
+  /* Como no Figma, estas telas só têm a marca no cabeçalho: sem abas. */
+  .tela-localizacao .navegacao-cabecalho {
+    display: none;
+  }
+
+  .tela-localizacao .aviso {
+    border-top: 0;
+  }
 }

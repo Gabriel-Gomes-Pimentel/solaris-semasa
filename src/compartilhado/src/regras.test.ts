@@ -16,9 +16,11 @@ import {
   ORIENTACAO_NIVEL,
   leituraDesatualizada,
   ordenarPorDistancia,
+  posicaoDoAparelho,
   posicaoDoBairro,
   textoFuncionamento,
   ultimoSinalRecente,
+  NOME_POSICAO_APARELHO,
 } from "./regras.ts";
 import { BAIRROS } from "./bairros.ts";
 import type { Dispositivo, Leitura, Refugio } from "./tipos.ts";
@@ -200,5 +202,23 @@ describe("orientações e último sinal (RN04, RN05 e RN17, detalhe do #74)", ()
 
   it("sem leitura nunca é recente", () => {
     expect(ultimoSinalRecente(null, AGORA)).toBe(false);
+  });
+});
+
+describe("posicaoDoAparelho (RN18, localização no aparelho do #72)", () => {
+  it("arredonda para três casas (cerca de 100 m) e dá o nome da posição", () => {
+    expect(posicaoDoAparelho(-23.654321, -46.531987)).toEqual({
+      latitude: -23.654,
+      longitude: -46.532,
+      nome: NOME_POSICAO_APARELHO,
+    });
+  });
+  it("aceita os extremos e devolve null para coordenada inválida", () => {
+    expect(posicaoDoAparelho(90, -180)).toEqual({ latitude: 90, longitude: -180, nome: NOME_POSICAO_APARELHO });
+    expect(Object.is(posicaoDoAparelho(-0.0001, 0)?.latitude, -0)).toBe(false);
+    expect(posicaoDoAparelho(Number.NaN, -46.53)).toBeNull();
+    expect(posicaoDoAparelho(-23.65, Number.POSITIVE_INFINITY)).toBeNull();
+    expect(posicaoDoAparelho(90.1, 0)).toBeNull();
+    expect(posicaoDoAparelho(0, -180.5)).toBeNull();
   });
 });

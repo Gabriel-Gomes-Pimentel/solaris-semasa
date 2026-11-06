@@ -18,7 +18,6 @@ Este mapa demonstra como cada regra de negócio da Seção 3.3.2 pode ser conver
 | RN12 | Tentar acessar o dashboard sem cadastro, com perfil de consulta e com perfil de administração. | O acesso não cadastrado é negado; consulta apenas visualiza dados; administração também pode cadastrar usuários e dispositivos vinculados a refúgios existentes. | CT-RN12 |
 | RN13 | Consultar a disponibilidade de água em um ponto sem mecanismo de medição e em outro com mecanismo compatível. | O primeiro não apresenta disponibilidade calculada; o segundo pode apresentar o estado medido. | CT-RN13 |
 | RN14 | Simular falta de água e solicitar uma ação automática de reabastecimento. | O sistema pode informar a condição, mas não aciona bomba, reposição ou outro mecanismo automático. | CT-RN14 |
-| RN15 | Entrar no nível grave, silenciar o buzzer, permanecer nesse nível, sair dele e entrar novamente. | O buzzer permanece silenciado apenas na ocorrência atual e volta a tocar na nova entrada no nível grave. | CT-RN15 |
 | RN16 | Enviar à plataforma um registro `em operação` sem uma medição obrigatória e um registro `falha de sensor` com as duas medições nulas, ambos com identificador e momento da coleta. | O registro operacional incompleto é rejeitado e o registro de falha com campos nulos é aceito. | CT-RN16 |
 | RN17 | Armazenar uma leitura válida e, depois, receber uma mensagem de falha do mesmo dispositivo. | O dashboard mostra a falha como estado atual e pode conservar visível a leitura anterior com data e hora originais, desde que a marque como desatualizada. | CT-RN17 |
 | RN18 | Tentar incluir nome, documento, imagem ou outro identificador de munícipe na coleta, no payload e no dashboard. | Nenhum dado pessoal é coletado, armazenado, transmitido ou exibido pelas interfaces da solução. | CT-RN18 |
@@ -70,4 +69,3 @@ Parte do comportamento planejado já é exercitada pelos casos descritos na Seç
 |---|---|---|
 | CT-RN01 e CT-RN09 | CT09 e CT10 | Falha da leitura, bloqueio da classificação com valores inválidos e recuperação do sensor. |
 | CT-RN02 | CT01 a CT06 | Classificação confortável e fronteiras dos níveis de atenção e grave. |
-| CT-RN15 | CT07 e CT08 | Silenciamento durante a ocorrência grave e novo acionamento após a recuperação. |
