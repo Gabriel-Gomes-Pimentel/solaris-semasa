@@ -255,6 +255,7 @@ Os dois podem rodar ao mesmo tempo, cada um em um terminal: as portas são fixas
 | Vite | Servidor de desenvolvimento e build | Abre rápido e quase não precisa de configuração |
 | React 18 e TypeScript | Telas e tipos do contrato de dados | O TypeScript acusa na hora um campo errado ou ausente do contrato |
 | CSS puro com variáveis | Estilo das telas | Os tokens do Figma viram variáveis CSS; não há biblioteca de componentes para aprender nem para divergir do Figma |
+| Leaflet e OpenStreetMap | Mapa dos refúgios no dashboard (e, combinado com a Kaylan, também no app) | Mapa de verdade com pontos desenhados por cima, sem chave de acesso, cadastro ou cobrança; é o que o protótipo precisa. Para uso real, trocar por um provedor de mapa contratado |
 | Vitest | Testes | Roda no mesmo ambiente do Vite, sem configuração extra |
 | tsx | Scripts em TypeScript (gerar tokens e dados) | Roda `.ts` direto, sem etapa de compilação |
 
@@ -280,6 +281,7 @@ src/
     src/*.test.ts         testes
   dashboard/            protótipo do dashboard (Vite + React), porta 5173
     src/acesso/           login simulado, sessão, perfis e rotas (ver "Login e perfis do dashboard")
+    src/refugios/         lista, mapa e detalhe dos refúgios (ver "Refúgios no dashboard")
   app/                  protótipo do app (Vite + React), porta 5174
   firmware/             parte do dispositivo; não faz parte dos protótipos
 assets/prototipos/      exportações das telas, checklist, especificações, ícones e vídeos
@@ -347,7 +349,7 @@ Em `src/compartilhado/src/regras.ts`. Todas recebem o instante atual como parâm
 
 ## Testes
 
-`npm test` roda os testes do pacote compartilhado (44, em três arquivos de `src/compartilhado/src/`) e os do acesso do dashboard (10, em `src/dashboard/src/acesso/autenticacao.test.ts`: login, sessão de 30 minutos e perfis):
+`npm test` roda os testes do pacote compartilhado (44, em três arquivos de `src/compartilhado/src/`) e os do dashboard (20): 10 do acesso (`acesso/autenticacao.test.ts`: login, sessão de 30 minutos e perfis) e 10 dos refúgios (`refugios/logica.test.ts`: ordem, RN05, RN11, RN17, busca e filtros):
 
 - `regras.test.ts`: os limites de cada nível (incluindo 32 °C, 29 °C, 30% e 40%), o limite exato de 2× o intervalo, os três status, a distância e o filtro de funcionamento.
 - `dados.test.ts`: a cobertura dos casos (níveis, status, desatualizada, manutenção), o contrato (um dispositivo por refúgio, campos válidos, chave só mascarada), o histórico (5 dias, em ordem, com a lacuna de falha) e a ausência de dado pessoal.
@@ -392,6 +394,19 @@ A senha das duas é `solaris-demo`. Ela é **pública de propósito**, igual par
 
 **Como funciona:** a sessão fica no `sessionStorage` do navegador (some ao fechar a aba) e guarda só o id, o nome, o perfil e a hora em que expira (nunca a senha nem o e-mail). As regras (`entrar`, `sessaoValida`, `renovarSessao`, `podeAcessar`) ficam em `acesso/autenticacao.ts` e recebem o instante atual como parâmetro; as telas (`Login.tsx`, `AcessoNegado.tsx`, `Painel.tsx`) só as chamam. As rotas usam o `#` do endereço (`acesso/rotas.ts`), sem biblioteca. O menu lateral e as telas de refúgios, histórico, dispositivos, manutenção, cadastro e configurações já existem como esqueleto e ganham conteúdo nos cards seguintes.
 
+## Refúgios no dashboard
+
+A tela **Refúgios** (`#/refugios`) mostra os 14 refúgios simulados em **lista** ou em **mapa**, com busca (nome, bairro ou endereço, sem depender de acento) e filtros por **nível**, **bairro** e **status do dispositivo** (inclui "Em manutenção", que é a situação do cadastro). "Limpar filtros" volta a tudo, e sem resultado aparece "Nenhum refúgio encontrado". A vista e os filtros ficam guardados ao abrir um detalhe e voltar. Clicar no nome (ou em "Ver detalhes do refúgio", no mapa) abre o **detalhe** em `#/refugios/<id>`.
+
+- **Ordem:** do nível mais grave para o mais confortável; sem nível por último.
+- **Nível (RN02) e leitura desatualizada (RN05):** só há nível com leitura atual. Passou de 2× o intervalo de envio, a leitura é marcada "desatualizada" e some a temperatura atual.
+- **Status (RN11):** online, sem comunicação ou falha de sensor, sempre com palavra (o selo de nível também tem ícone). "Desatualizada" é marca da leitura, não status.
+- **Falha de sensor (RN17):** aparece como o estado atual (aviso no alto do detalhe), sem nível e sem temperatura atual. A **última leitura válida** vem do histórico, com a data original e a marca "desatualizada".
+- **Detalhe:** leitura agora (refúgio, rua, umidade), gráfico "Temperatura hoje" (a falha abre uma lacuna, sem ligar os pontos), cadastro, dispositivo e chamado de manutenção. A chave do dispositivo não aparece (RN21).
+- **Mapa:** é um mapa de verdade: **Leaflet** com os mapas do **OpenStreetMap** (sem chave de acesso e sem cadastro), e um marcador por refúgio **posicionado dinamicamente** pela latitude e longitude dos dados simulados (`refugios.json`). Trocar os dados, ou aplicar um filtro, muda os pontos, e o mapa se enquadra neles. Cada marcador é focável (Tab e Enter) e a cor nunca é a única pista do nível. **Zoom:** de longe (abaixo do nível 14) cada refúgio é um ponto só com a cor; de perto, o ponto vira o cartão com a temperatura e o nome. **Mapa de calor:** é uma terceira vista ("Mapa de calor"), à parte do mapa de pontos, que continua como está. Ela pinta o mapa com a **média ponderada** das temperaturas dos refúgios com leitura atual (peso 1 / distância²), formando focos de calor, e a cor some longe dos sensores para não inventar dado. Refúgios sem comunicação ou com falha de sensor não entram (RN17). O cálculo está em `refugios/calor.ts`. Precisa de internet para carregar o fundo do mapa; sem ela, os marcadores aparecem sobre um fundo vazio. Os endereços dos refúgios são fictícios, mas as coordenadas ficam em Santo André. O fundo não depende do SIGA da prefeitura, cujo uso como camada não foi verificado.
+- **Código:** a lógica (montar, ordenar, filtrar, última leitura válida) fica em `refugios/logica.ts`, sem nada de tela, e é a parte testada. As telas são `Refugios.tsx`, `Mapa.tsx`, `DetalheRefugio.tsx`, `Grafico.tsx` e `Selos.tsx`; o estilo, em `refugios/refugios.css`.
+- **Fora deste card:** exportar CSV, cadastrar refúgio, editar cadastro, abrir chamado, período do gráfico e a tela de histórico completo.
+
 ## O que esta base ainda não tem
 
-Esta é a **base** dos dois protótipos: os dois abrem, mostram os dados simulados e usam os tokens e as regras compartilhadas, com uma tela inicial simples. As telas completas do Figma (mapa, detalhe, histórico, cadastro, manutenção e os estados de exceção), a permissão da localização e a escolha do bairro entram nos cards seguintes, sobre esta mesma base. O login e o controle de acesso por perfil do dashboard já estão prontos (seção acima).
+Esta é a **base** dos dois protótipos: os dois abrem, mostram os dados simulados e usam os tokens e as regras compartilhadas, com uma tela inicial simples. As telas completas do Figma que faltam (histórico, dispositivos, manutenção e cadastro), a permissão da localização e a escolha do bairro entram nos cards seguintes, sobre esta mesma base. O login e o controle de acesso por perfil do dashboard já estão prontos (seção acima).

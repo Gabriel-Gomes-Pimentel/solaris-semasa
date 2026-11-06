@@ -5,8 +5,6 @@
  */
 import {
   AGORA,
-  ROTULO_NIVEL,
-  ROTULO_STATUS,
   calcularNivel,
   calcularStatus,
   dispositivoDoRefugio,
@@ -17,6 +15,7 @@ import {
   type Refugio,
 } from "@solaris/compartilhado";
 import type { CSSProperties } from "react";
+import { AvisoOficial, SeloNivel, SeloStatus } from "./refugios/Selos.tsx";
 
 /** Uma linha da tabela, com os valores já calculados. */
 interface LinhaRefugio {
@@ -64,13 +63,13 @@ export function VisaoGeral() {
           <tbody>
             {linhas.map(({ refugio, codigo, nivel, status, desatualizada }, i) => (
               <tr key={refugio.id} className="revela-linha" style={{ "--i": i } as CSSProperties}>
-                <td className="painel-texto-tabela-forte">{refugio.nome}</td>
+                <td><a className="link-linha painel-texto-tabela-forte" href={`#/refugios/${refugio.id}`}>{refugio.nome}</a></td>
                 <td>{codigo}</td>
                 <td>
-                  <span className={`selo selo-${nivel ?? "sem-nivel"}`}>{nivel ? ROTULO_NIVEL[nivel] : "Sem nível"}</span>
+                  <SeloNivel nivel={nivel} />
                 </td>
                 <td>
-                  <span className={`selo selo-status-${status}`}>{ROTULO_STATUS[status]}</span>
+                  <SeloStatus status={status} />
                   {desatualizada && status !== "sem_comunicacao" ? <span className="marca"> Desatualizada</span> : null}
                 </td>
                 <td className="numero">
@@ -85,6 +84,7 @@ export function VisaoGeral() {
           </tbody>
         </table>
       </div>
+      <AvisoOficial />
     </>
   );
 }
