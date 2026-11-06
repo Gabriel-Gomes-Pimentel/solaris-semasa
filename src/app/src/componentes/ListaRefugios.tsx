@@ -5,7 +5,7 @@
  * (nunca só a cor). Sem leitura confiável, o selo mostra o status (sem comunicação ou falha de sensor) e
  * nunca um nível antigo (RN05, RN11 e RN17).
  *
- * A linha do refúgio selecionado (no mapa ou na própria lista) fica destacada e a lista rola até ela.
+ * Tocar na linha abre o detalhe do refúgio (card #74). A linha do refúgio selecionado (no mapa ou na própria lista) fica destacada e a lista rola até ela.
  */
 import { useEffect, useRef } from "react";
 import { ROTULO_NIVEL, ROTULO_STATUS, abertoAgora, formatarNumero, horaDe } from "@solaris/compartilhado";
@@ -23,12 +23,17 @@ interface PropsLista {
   /** Refúgio selecionado: a linha fica destacada e visível. */
   selecionado?: string | null;
   aoSelecionar?: (refugioId: string) => void;
+  /** Abre o detalhe do refúgio (card #74). */
+  aoAbrir?: (refugioId: string) => void;
+  /** Sem internet, o nível some e a linha diz "Dado das HH:MM", sem confirmar (RN20). */
+  semConexao?: boolean;
 }
 
 /** Texto ao lado do selo: funcionamento e hora da leitura, último sinal ou ausência de leitura válida. */
-function textoSituacao({ refugio, status }: ItemRefugio, agora: string): string {
+function textoSituacao({ refugio, status }: ItemRefugio, agora: string, semConexao: boolean): string {
   if (status === "falha_sensor") return "Sem leitura válida";
   const hora = refugio.leitura ? horaDe(refugio.leitura.coletada_em) : "";
+  if (semConexao && status === "online") return `Dado das ${hora}`;
   if (status === "sem_comunicacao") return hora ? `Sinal · ${hora}` : "Sem sinal";
   return `${abertoAgora(refugio.funcionamento, agora) ? "Aberto" : "Fechado"} · ${hora}`;
 }
@@ -46,7 +51,7 @@ function Selo({ nivel, status }: Pick<ItemRefugio, "nivel" | "status">) {
   );
 }
 
-export function ListaRefugios({ itens, agora, selecionado = null, aoSelecionar }: PropsLista) {
+export function ListaRefugios({ itens, agora, selecionado = null, aoSelecionar, aoAbrir, semConexao = false }: PropsLista) {
   const linhas = useRef(new Map<string, HTMLButtonElement>());
 
   // Rola só o necessário para a linha selecionada aparecer (sem pular se ela já está visível).
@@ -58,20 +63,25 @@ export function ListaRefugios({ itens, agora, selecionado = null, aoSelecionar }
   return (
     <ul className="lista">
       {itens.map((item) => {
-        const { refugio, nivel, distanciaKm } = item;
+        const { refugio, distanciaKm } = item;
+        // Sem internet o nível não é confirmado: a linha mostra "Sem nível" (RN20).
+        const nivel = semConexao ? null : item.nivel;
         const ativo = refugio.id === selecionado;
         return (
           <li key={refugio.id}>
-            {/* O detalhe do refúgio é o card #74: por enquanto a linha só seleciona o pino no mapa. */}
             <button
               type="button"
               className={`linha${ativo ? " linha-selecionada" : ""}`}
+              data-refugio={refugio.id}
               aria-current={ativo ? "true" : undefined}
               ref={(elemento) => {
                 if (elemento) linhas.current.set(refugio.id, elemento);
                 else linhas.current.delete(refugio.id);
               }}
-              onClick={() => aoSelecionar?.(refugio.id)}
+              onClick={() => {
+                aoSelecionar?.(refugio.id);
+                aoAbrir?.(refugio.id);
+              }}
             >
               <span className={`barra-nivel barra-${nivel ?? "sem-nivel"}`} aria-hidden="true" />
               <span className="linha-conteudo">
@@ -84,7 +94,7 @@ export function ListaRefugios({ itens, agora, selecionado = null, aoSelecionar }
                 </span>
                 <span className="linha-selo">
                   <Selo nivel={nivel} status={item.status} />
-                  <span className="apoio app-texto-apoio">{textoSituacao(item, agora)}</span>
+                  <span className="apoio app-texto-apoio">{textoSituacao(item, agora, semConexao)}</span>
                 </span>
               </span>
             </button>

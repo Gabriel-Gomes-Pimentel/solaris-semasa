@@ -364,7 +364,7 @@ Em `src/compartilhado/src/regras.ts`. Todas recebem o instante atual como parâm
 
 ## Testes
 
-`npm test` roda os testes do pacote compartilhado (62, em quatro arquivos de `src/compartilhado/src/`) os do dashboard (73) e os do app (11): 10 do acesso (`acesso/autenticacao.test.ts`: login, sessão de 30 minutos e perfis), 10 dos refúgios (`refugios/logica.test.ts`: ordem, RN05, RN11, RN17, busca e filtros) 13 do histórico (`historico/logica.test.ts`: período, refúgio, ordem cronológica, médias e falha de sensor como lacuna), 7 dos dispositivos, 6 da manutenção, 11 do cadastro e da sessão, 4 do perfil e 12 casos de teste do card #78 (`casos.test.ts`, CT-D01 a CT-D12). Os 11 do app são os casos CT-A01 a CT-A11 (`app/src/casos.test.ts`). Os casos estão descritos em `assets/prototipos/evidencias/casos-de-teste.md`:
+`npm test` roda os testes do pacote compartilhado (70, em cinco arquivos de `src/compartilhado/src/`), os do app (23: 12 em `app/src/detalhe.test.ts`, o texto do detalhe em cada situação, sem nível e sem dado técnico, e 11 casos de teste do card #78 em `app/src/casos.test.ts`, CT-A01 a CT-A11) e os do dashboard (73): 10 do acesso (`acesso/autenticacao.test.ts`: login, sessão de 30 minutos e perfis), 10 dos refúgios (`refugios/logica.test.ts`: ordem, RN05, RN11, RN17, busca e filtros) 13 do histórico (`historico/logica.test.ts`: período, refúgio, ordem cronológica, médias e falha de sensor como lacuna), 7 dos dispositivos, 6 da manutenção, 11 do cadastro e da sessão, 4 do perfil e 12 casos de teste do card #78 (`casos.test.ts`, CT-D01 a CT-D12). Os 11 do app são os casos CT-A01 a CT-A11 (`app/src/casos.test.ts`). Os casos estão descritos em `assets/prototipos/evidencias/casos-de-teste.md`:
 
 - `regras.test.ts`: os limites de cada nível (incluindo 32 °C, 29 °C, 30% e 40%), o limite exato de 2× o intervalo, os três status, a distância, a ordenação, os filtros, o funcionamento e a busca do bairro.
 - `dados.test.ts`: a cobertura dos casos (níveis, status, desatualizada, manutenção), o contrato (um dispositivo por refúgio, campos válidos, chave só mascarada, bairros dos refúgios na lista de bairros), o histórico (5 dias, em ordem, com a lacuna de falha) e a ausência de dado pessoal.
@@ -452,11 +452,11 @@ Com estas telas o menu lateral abre **todas** as telas do dashboard (não há ma
 
 ## O que esta base ainda não tem
 
-Os dois protótipos abrem, mostram os dados simulados e usam os tokens e as regras compartilhadas. No app, a tela inicial de refúgios (A1) já está pronta (card #70), no celular, no tablet e no computador: mapa do OpenStreetMap (Leaflet, sem chave nem servidor) com os pinos, lista por distância, filtros, estados de carregamento e de lista vazia, a escolha do bairro e a localização no aparelho, com a pergunta de permissão e a escolha do bairro quando ela é negada ou falha (A2, card #72). No dashboard, todas as telas do Figma já existem (seções acima), com o login e o controle de acesso por perfil.
+Os dois protótipos abrem, mostram os dados simulados e usam os tokens e as regras compartilhadas. No app, a tela inicial de refúgios (A1) já está pronta (card #70), no celular, no tablet e no computador: mapa do OpenStreetMap (Leaflet, sem chave nem servidor) com os pinos, lista por distância, filtros, estados de carregamento e de lista vazia, a escolha do bairro e a localização no aparelho, com a pergunta de permissão e a escolha do bairro quando ela é negada ou falha (A2, card #72). O detalhe do refúgio (A3, card #74) abre ao tocar numa linha da lista: nível com temperatura, umidade e hora, orientação curta (RN04), mapa de calor ao redor do refúgio (o mesmo do dashboard, só com leitura atual), funcionamento, "Como chegar" e o aviso de que não é alerta oficial; sem comunicação, sem dado recente (leitura com mais de 3 h), falha de sensor e sem internet, a tela não mostra nível nem temperatura e explica o motivo (RN05, RN11, RN17 e RN20). No dashboard, todas as telas do Figma já existem (seções acima), com o login e o controle de acesso por perfil.
 
 Ainda faltam, nos cards seguintes e sobre esta mesma base:
 
-- No app: o detalhe do refúgio (#74), as telas Sobre e Instalar e os demais estados de exceção.
+- No app: as telas Sobre e Instalar e os demais estados de exceção.
 
 ## Acessibilidade dos protótipos (card #68)
 

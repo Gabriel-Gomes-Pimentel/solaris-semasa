@@ -9,9 +9,11 @@
  * o navegador pede a permissão e lê a posição uma vez (`lerLocalizacao`). Com "Agora não" ou se a leitura
  * falhar, a pessoa escolhe o bairro, sem mensagem técnica. A posição (do aparelho ou do bairro) fica só no
  * estado desta tela: não é enviada, gravada, registrada em log nem posta no endereço (RN18, CR02 do #72).
+ * Tocar num refúgio da lista abre o detalhe (card #74). Sem internet, aparece a faixa "Sem internet" e os
+ * níveis ficam não confirmados (RN20).
  * Trocar o bairro recentraliza o mapa e recalcula a lista e as distâncias, sempre no próprio aparelho.
  */
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   AGORA,
   POSICAO_PADRAO,
@@ -23,6 +25,7 @@ import {
   type Posicao,
 } from "@solaris/compartilhado";
 import iconeInstalar from "./assets/icone-instalar-faixa.svg";
+import { DetalheRefugio } from "./componentes/DetalheRefugio.tsx";
 import { EscolherBairro } from "./componentes/EscolherBairro.tsx";
 import { Carregando, ListaVazia } from "./componentes/Estados.tsx";
 import { Filtros } from "./componentes/Filtros.tsx";
@@ -31,6 +34,7 @@ import { ListaRefugios } from "./componentes/ListaRefugios.tsx";
 import { Mapa } from "./componentes/Mapa.tsx";
 import { AvisoOficial, BarraInferior, Cabecalho } from "./componentes/Moldura.tsx";
 import { montarItens } from "./itens.ts";
+import { useSemConexao } from "./useConexao.ts";
 
 /** Filtros ao abrir o app: "Funcionando agora" ligado, de qualquer tipo. */
 const FILTROS_INICIAIS: FiltrosRefugio = { abertos: true, tipo: null };
@@ -72,6 +76,11 @@ export function App() {
   /** Bairro escolhido; quando existe, vale mais que a posição do aparelho (RN18). */
   const [bairro, setBairro] = useState<Bairro | null>(null);
   const [escolhendoBairro, setEscolhendoBairro] = useState(false);
+  /** Mapa de calor ligado na tela inicial (o mesmo do dashboard, card #74). */
+  const [calor, setCalor] = useState(false);
+  /** Refúgio aberto no detalhe (card #74); nulo mostra a lista. */
+  const [aberto, setAberto] = useState<string | null>(null);
+  const semConexao = useSemConexao();
   /** Refúgio selecionado no mapa ou na lista. */
   const [selecionado, setSelecionado] = useState<string | null>(null);
   const posicao = bairro ?? posicaoAparelho ?? POSICAO_PADRAO;
@@ -85,6 +94,20 @@ export function App() {
     setSelecionado(null);
     setEscolhendoBairro(false);
     setEtapa("lista");
+  }
+
+  // Ao voltar do detalhe, o foco volta para a linha do refúgio que estava aberto.
+  const ultimoAberto = useRef<string | null>(null);
+  useEffect(() => {
+    if (aberto !== null || ultimoAberto.current === null) return;
+    document.querySelector<HTMLElement>(`[data-refugio="${ultimoAberto.current}"]`)?.focus();
+    ultimoAberto.current = null;
+  }, [aberto]);
+
+  /** Abre o detalhe do refúgio e guarda qual foi, para devolver o foco ao voltar. */
+  function abrir(id: string) {
+    ultimoAberto.current = id;
+    setAberto(id);
   }
 
   /**
@@ -154,6 +177,12 @@ export function App() {
     );
   }
 
+  // Detalhe do refúgio (Figma A3 e A4, card #74): ocupa a tela toda; "Voltar" devolve à lista.
+  const itemAberto = aberto ? itens.find((i) => i.refugio.id === aberto) : undefined;
+  if (itemAberto) {
+    return <DetalheRefugio item={itemAberto} todos={montarItens(refugios, SEM_FILTROS, posicao, AGORA)} agora={AGORA} semConexao={semConexao} aoVoltar={() => setAberto(null)} />;
+  }
+
   // Lista vazia (Figma 93:524): sem o contexto do cabeçalho, a faixa de instalação e o "Escolher bairro".
   const vazia = itens.length === 0;
 
@@ -161,6 +190,11 @@ export function App() {
     <div className="tela">
       <Cabecalho contexto={vazia ? undefined : bairro ? `Perto de ${bairro.nome}` : "Perto de você"} />
       <main className="conteudo">
+        {semConexao && (
+          <p className="faixa-sem-internet app-texto-apoio-forte" role="status">
+            Sem internet. Dados podem estar antigos.
+          </p>
+        )}
         {!vazia && <FaixaInstalar />}
         <div className="titulo">
           <h1 className="app-texto-titulo">Refúgios perto de você</h1>
@@ -178,8 +212,8 @@ export function App() {
             )}
           </div>
         </div>
-        <Mapa itens={itens} posicao={posicao} selecionado={selecionadoVisivel} aoSelecionar={setSelecionado} />
-        <Filtros filtros={filtros} aoMudar={setFiltros} />
+        <Mapa itens={itens} posicao={posicao} selecionado={selecionadoVisivel} aoSelecionar={setSelecionado} calor={calor && !semConexao} />
+        <Filtros filtros={filtros} aoMudar={setFiltros} calor={calor && !semConexao} aoMudarCalor={semConexao ? undefined : setCalor} />
         {!vazia ? (
           <>
             <div className="lista-titulo app-texto-rotulo">
@@ -193,6 +227,8 @@ export function App() {
               agora={AGORA}
               selecionado={selecionadoVisivel}
               aoSelecionar={setSelecionado}
+              aoAbrir={abrir}
+              semConexao={semConexao}
             />
           </>
         ) : (
