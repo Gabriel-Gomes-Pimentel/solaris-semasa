@@ -1,0 +1,671 @@
+/* Estilo da base do dashboard. Só usa os tokens do Figma (variáveis --painel-*), nunca valores soltos. */
+:root {
+  /* Movimento: curto e suave. Todas as transições do painel usam esta mesma curva. */
+  --curva: cubic-bezier(0.16, 1, 0.3, 1); /* ease out longo: sai rápido e pousa devagar */
+  --transicao: 500ms var(--curva);
+  --largura-menu: clamp(200px, 18vw, 260px);
+
+  /* Elevação: sombras bem leves, em duas camadas, no tom do texto (nada de sombra preta pesada). */
+  --sombra-1: 0 1px 2px rgb(14 31 42 / 6%), 0 1px 1px rgb(14 31 42 / 4%);
+  --sombra-2: 0 6px 16px rgb(14 31 42 / 9%), 0 1px 3px rgb(14 31 42 / 6%);
+}
+
+html {
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--painel-cor-acao) 24%, transparent);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#raiz {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--painel-cor-fundo);
+  color: var(--painel-cor-texto);
+  font-family: "Manrope", system-ui, sans-serif;
+  /* Texto mais nítido e regular: antialias, kerning e números alinhados em coluna. */
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+  font-optical-sizing: auto;
+  font-variant-numeric: lining-nums;
+}
+
+h1,
+h2 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.numero,
+.tabela td {
+  font-variant-numeric: tabular-nums;
+}
+
+.pagina {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--painel-espaco-6) var(--painel-espaco-5);
+}
+
+.cabecalho {
+  padding-bottom: var(--painel-espaco-4);
+  border-bottom: 1px solid var(--painel-cor-borda);
+}
+
+.cabecalho h1 {
+  margin: var(--painel-espaco-1) 0;
+  letter-spacing: -0.005em;
+}
+
+.sobrelinha {
+  margin: 0;
+  color: var(--painel-cor-acao);
+}
+
+.apoio {
+  margin: 0;
+  color: var(--painel-cor-texto-apoio);
+}
+
+.tabela-rolavel {
+  margin-top: var(--painel-espaco-5);
+  overflow-x: auto;
+  background: var(--painel-cor-superficie);
+  border: 1px solid var(--painel-cor-borda);
+  border-radius: var(--painel-raio-medio);
+  box-shadow: var(--sombra-1);
+}
+
+.tabela {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+}
+
+.tabela tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.tabela th,
+.tabela td {
+  padding: var(--painel-espaco-3) var(--painel-espaco-4);
+  text-align: left;
+  border-bottom: 1px solid var(--painel-cor-borda);
+}
+
+.tabela tbody tr {
+  transition: background-color var(--transicao);
+}
+
+.tabela tbody tr:hover {
+  background: var(--painel-cor-superficie-suave);
+}
+
+.tabela th {
+  background: var(--painel-cor-superficie-suave);
+  color: var(--painel-cor-texto-apoio);
+}
+
+.numero {
+  text-align: right !important;
+}
+
+/* Nível: cor + palavra (nunca só a cor). */
+.selo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--painel-espaco-2);
+  padding: 2px var(--painel-espaco-3);
+  border-radius: 6px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+/* O ponto repete a cor do selo: o nível nunca depende só da cor, mas ela ajuda a ler a lista de relance. */
+.selo::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentcolor;
+  opacity: 0.85;
+}
+
+.selo-confortavel {
+  background: var(--painel-cor-confortavel-suave);
+  color: var(--painel-cor-confortavel-texto);
+}
+
+.selo-atencao {
+  background: var(--painel-cor-atencao-suave);
+  color: var(--painel-cor-atencao-texto);
+}
+
+.selo-grave {
+  background: var(--painel-cor-grave-suave);
+  color: var(--painel-cor-grave-texto);
+}
+
+.selo-sem-nivel {
+  background: var(--painel-cor-sem-nivel-suave);
+  color: var(--painel-cor-sem-nivel-texto);
+}
+
+/* Status do dispositivo (RN11). */
+.selo-status-online {
+  background: var(--painel-cor-confortavel-suave);
+  color: var(--painel-cor-confortavel-texto);
+}
+
+.selo-status-sem_comunicacao,
+.selo-status-falha_sensor {
+  background: var(--painel-cor-grave-suave);
+  color: var(--painel-cor-grave-texto);
+}
+
+/* Marca de leitura desatualizada: não é um status (RN05). */
+.marca {
+  color: var(--painel-cor-atencao-texto);
+  font-weight: 600;
+}
+
+/* Moldura do painel: menu lateral fixo e conteúdo à direita. */
+/* A página inteira cabe na janela: o menu não se mexe e só o conteúdo rola. */
+.painel {
+  display: grid;
+  grid-template-columns: var(--largura-menu) minmax(0, 1fr);
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--painel-espaco-5);
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--painel-espaco-5) var(--painel-espaco-4);
+  background: var(--painel-cor-painel-menu);
+  color: var(--painel-cor-texto-sobre-menu);
+}
+
+.menu-marca,
+.menu-sobrelinha {
+  margin: 0;
+}
+
+.menu-sobrelinha {
+  color: var(--painel-cor-destaque);
+}
+
+.menu-itens {
+  margin: var(--painel-espaco-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-item {
+  display: block;
+  width: 100%;
+  min-height: var(--painel-alvo-toque-painel);
+  padding: var(--painel-espaco-2) var(--painel-espaco-3);
+  border: 0;
+  border-radius: var(--painel-raio-pequeno);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transicao);
+}
+
+.menu-item:hover {
+  background: rgb(255 255 255 / 10%);
+}
+
+.menu-item {
+  position: relative;
+}
+
+/* Fundo e barrinha do item ativo: um só elemento que desliza de um item para outro. */
+.menu-indicador {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--painel-raio-pequeno);
+  background: rgb(255 255 255 / 14%);
+}
+
+.menu-indicador::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 0;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--painel-cor-destaque);
+}
+
+.menu-rotulo {
+  position: relative;
+}
+
+/* Anel de foco: 3 px de contorno a 3 px de distância. Amarelo sobre o menu verde (6,3:1), verde sobre o fundo claro (11,6:1). */
+.menu-item:focus-visible {
+  outline: 3px solid var(--painel-cor-destaque);
+  outline-offset: 3px;
+}
+
+.botao:focus-visible {
+  outline: 3px solid var(--painel-cor-foco);
+  outline-offset: 3px;
+}
+
+/* O foco do campo muda a borda e acende um anel, em vez de um contorno que pula. */
+.campo:focus-visible {
+  outline: none;
+  border-color: var(--painel-cor-foco);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--painel-cor-foco) 22%, transparent);
+}
+
+.menu-usuario p {
+  margin: 0 var(--painel-espaco-3);
+}
+
+.menu-perfil {
+  margin-bottom: var(--painel-espaco-3) !important;
+  color: var(--painel-cor-destaque);
+}
+
+.conteudo {
+  min-height: 0;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--painel-cor-borda-controle) transparent;
+}
+
+.conteudo:focus {
+  outline: none; /* recebe o foco só pelo link "Pular para o conteúdo" */
+}
+
+/* O movimento de entrada e saída das telas vem do framer-motion (`movimento.ts`). */
+.conteudo-interno {
+  max-width: 1200px;
+  padding: var(--painel-espaco-6) var(--painel-espaco-5);
+}
+
+/* Entrada no painel e "acesso negado". */
+.entrada {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+
+.entrada-lado {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--painel-espaco-6);
+  background: var(--painel-cor-painel-menu);
+  color: var(--painel-cor-texto-sobre-menu);
+}
+
+.entrada-marca,
+.entrada-sobrelinha,
+.entrada-texto h1 {
+  margin: 0;
+}
+
+.entrada-sobrelinha {
+  color: var(--painel-cor-destaque);
+}
+
+.entrada-texto {
+  display: grid;
+  gap: var(--painel-espaco-4);
+  max-width: 520px;
+}
+
+.entrada-formulario {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--painel-espaco-5);
+  padding: var(--painel-espaco-6);
+}
+
+.entrada-negado {
+  grid-column: 1 / -1;
+}
+
+.cartao-entrada {
+  display: grid;
+  gap: var(--painel-espaco-3);
+  width: 100%;
+  max-width: 420px;
+  padding: var(--painel-espaco-5);
+  background: var(--painel-cor-superficie);
+  border: 1px solid var(--painel-cor-borda);
+  border-radius: var(--painel-raio-medio);
+  box-shadow: var(--sombra-2);
+}
+
+.cartao-entrada h1,
+.cartao-entrada h2,
+.cartao-entrada p {
+  margin: 0;
+}
+
+.campo {
+  min-height: var(--painel-alvo-toque-painel);
+  padding: var(--painel-espaco-2) var(--painel-espaco-3);
+  border: 1px solid var(--painel-cor-borda-controle);
+  border-radius: var(--painel-raio-pequeno);
+  font: inherit;
+  transition: border-color var(--transicao), box-shadow var(--transicao);
+}
+
+.campo:hover {
+  border-color: var(--painel-cor-acao);
+}
+
+.campo-erro {
+  border-color: var(--painel-cor-grave);
+}
+
+.erro-campo {
+  color: var(--painel-cor-grave-texto);
+}
+
+.botao {
+  min-height: var(--painel-alvo-toque-painel);
+  padding: var(--painel-espaco-2) var(--painel-espaco-4);
+  border: 0;
+  border-radius: var(--painel-raio-pequeno);
+  cursor: pointer;
+  transition: background-color var(--transicao), transform 120ms var(--curva);
+}
+
+.botao:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.botao-primario {
+  background: var(--painel-cor-acao);
+  color: var(--painel-cor-sobre-acao);
+}
+
+.botao-primario:hover {
+  background: var(--painel-cor-acao-pressionada);
+}
+
+.menu-sair {
+  margin-top: var(--painel-espaco-1);
+  font: inherit;
+}
+
+.aviso {
+  padding: var(--painel-espaco-3);
+  border-radius: var(--painel-raio-pequeno);
+}
+
+.aviso-atencao {
+  background: var(--painel-cor-atencao-suave);
+  color: var(--painel-cor-atencao-texto);
+}
+
+.aviso-grave {
+  background: var(--painel-cor-grave-suave);
+  color: var(--painel-cor-grave-texto);
+}
+
+.demonstracao {
+  width: 100%;
+  max-width: 420px;
+  padding: var(--painel-espaco-3) var(--painel-espaco-4);
+  border: 1px dashed var(--painel-cor-borda-controle);
+  border-radius: var(--painel-raio-pequeno);
+  color: var(--painel-cor-texto-apoio);
+}
+
+.demonstracao p {
+  margin: 0 0 var(--painel-espaco-1);
+}
+
+.demonstracao ul {
+  margin: 0;
+  padding-left: var(--painel-espaco-4);
+}
+
+/* Telas estreitas: a entrada empilha e o menu vira uma barra no alto, que também não rola com a página. */
+@media (max-width: 800px) {
+  .entrada {
+    grid-template-columns: 1fr;
+  }
+
+  .painel {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .menu {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--painel-espaco-4);
+    padding: var(--painel-espaco-2) var(--painel-espaco-3);
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .menu > div {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--painel-espaco-3);
+  }
+
+  .menu-itens {
+    display: flex;
+    gap: var(--painel-espaco-1);
+    margin: 0;
+  }
+
+  .menu-item {
+    width: auto;
+    white-space: nowrap;
+  }
+
+  .menu-sobrelinha {
+    display: none;
+  }
+
+  .menu-usuario p {
+    margin: 0;
+  }
+
+  .menu-perfil {
+    margin: 0 !important;
+  }
+
+  .conteudo-interno {
+    padding: var(--painel-espaco-5) var(--painel-espaco-3);
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Quem prefere menos movimento fica sem deslocamentos e sem rolagem suave; as telas só aparecem com fade (`MotionConfig`). */
+@media (prefers-reduced-motion: reduce) {
+  .conteudo {
+    scroll-behavior: auto;
+  }
+
+  .demonstracao[open] > :not(summary) {
+    animation: none;
+  }
+}
+
+/* Botão de texto (mostrar senha, usar conta): sem caixa, com sublinhado que aparece. */
+.botao-texto {
+  padding: var(--painel-espaco-1) var(--painel-espaco-2);
+  border: 0;
+  border-radius: var(--painel-raio-pequeno);
+  background: transparent;
+  color: var(--painel-cor-acao);
+  text-decoration: underline transparent;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color var(--transicao), text-decoration-color var(--transicao), background-color var(--transicao);
+}
+
+.botao-texto:hover {
+  color: var(--painel-cor-acao-pressionada);
+  text-decoration-color: currentcolor;
+}
+
+.botao-texto:focus-visible {
+  outline: 3px solid var(--painel-cor-foco);
+  outline-offset: 3px;
+}
+
+.campo-com-botao {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.campo-com-botao .campo {
+  flex: 1;
+  padding-right: 5rem;
+}
+
+.campo-com-botao .botao-texto {
+  position: absolute;
+  right: var(--painel-espaco-2);
+}
+
+/* Contas de demonstração: recolhidas por padrão, com um botão que preenche o formulário. */
+.demonstracao summary {
+  cursor: pointer;
+  border-radius: var(--painel-raio-pequeno);
+  transition: color var(--transicao);
+}
+
+.demonstracao summary:hover {
+  color: var(--painel-cor-texto);
+}
+
+.demonstracao[open] > :not(summary) {
+  animation: aparecer 260ms var(--curva) both;
+}
+
+.demonstracao ul {
+  display: grid;
+  gap: var(--painel-espaco-2);
+  margin-top: var(--painel-espaco-2);
+  padding: 0;
+  list-style: none;
+}
+
+.demonstracao li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--painel-espaco-3);
+}
+
+/* Link para pular o menu: só aparece quando recebe o foco do teclado. */
+.pular {
+  position: absolute;
+  top: calc(-1 * var(--painel-alvo-toque-painel) - var(--painel-espaco-3));
+  left: var(--painel-espaco-3);
+  z-index: 10;
+  padding: var(--painel-espaco-2) var(--painel-espaco-4);
+  background: var(--painel-cor-superficie);
+  color: var(--painel-cor-texto);
+  border-radius: var(--painel-raio-pequeno);
+  box-shadow: var(--sombra-2);
+  transition: top var(--transicao);
+}
+
+.pular:focus {
+  top: var(--painel-espaco-3);
+}
+
+/*
+ * Entrada dos textos e das linhas, em CSS puro: cada elemento sobe 20 px e aparece, em sequência (`--i` é a posição).
+ * Só `backwards`: depois de terminar o elemento volta ao estilo normal, sem camada nem valor preso. Quem pede menos
+ * movimento recebe só o fade.
+ */
+.revela {
+  animation: revelar 700ms var(--curva) backwards;
+  animation-delay: calc(var(--i, 0) * 90ms + 60ms);
+}
+
+.revela-linha {
+  animation: revelar-linha 550ms var(--curva) backwards;
+  animation-delay: calc(var(--i, 0) * 35ms + 260ms);
+}
+
+@keyframes revelar {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+@keyframes revelar-linha {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @keyframes revelar {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes revelar-linha {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+/* Envoltório animado de cada tela (entrada, acesso negado, painel). */
+.pagina-animada {
+  min-height: 100dvh;
+}

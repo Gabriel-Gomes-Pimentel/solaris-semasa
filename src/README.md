@@ -1,0 +1,323 @@
+# Protótipos do Solaris: dashboard e app
+
+Código dos dois protótipos do **Solaris**: o **dashboard** da prefeitura (gestão do SEMASA) e o **app** da população. Eles usam **dados simulados** e não têm backend nem MQTT. Os requisitos (RF) e as regras de negócio (RN) citados estão nas Seções 3.3.1 e 3.3.2 de [`document/documentacao.md`](../document/documentacao.md).
+
+## Índice
+
+Atalho: **[baixar o app para Android (.apk de teste)](#21-baixar-o-app-para-android)**.
+
+- **[1. Visão geral](#1-visão-geral)**
+  - [1.1 Links](#11-links)
+  - [1.2 Decisões](#12-decisões)
+- **[2. App da população](#2-app-da-população)**
+  - [2.1 Baixar o app para Android](#21-baixar-o-app-para-android) — download do instalador de teste
+  - [2.2 Telas do app](#22-telas-do-app)
+  - [2.3 Localização e privacidade](#23-localização-e-privacidade)
+  - [2.4 Gerar o instalador Android](#24-gerar-o-instalador-android)
+- **[3. Dashboard da gestão](#3-dashboard-da-gestão)**
+  - [3.1 Telas do dashboard](#31-telas-do-dashboard)
+  - [3.2 Acesso de demonstração](#32-acesso-de-demonstração)
+  - [3.3 Fluxos e vídeo do protótipo do dashboard](#33-fluxos-e-vídeo-do-protótipo-do-dashboard)
+- **[4. Dados e regras](#4-dados-e-regras)**
+  - [4.1 Contrato de dados](#41-contrato-de-dados)
+  - [4.2 Regras compartilhadas](#42-regras-compartilhadas)
+  - [4.3 Design tokens](#43-design-tokens)
+- **[5. Desenvolvimento](#5-desenvolvimento)**
+  - [5.1 Como rodar](#51-como-rodar)
+  - [5.2 Stack](#52-stack)
+  - [5.3 Estrutura](#53-estrutura)
+  - [5.4 Testes](#54-testes)
+  - [5.5 Convenções](#55-convenções)
+- **[6. Acessibilidade](#6-acessibilidade)**
+- **[7. Fora dos protótipos](#7-fora-dos-protótipos)**
+
+## 1. Visão geral
+
+### 1.1 Links
+
+| Item | Link |
+|---|---|
+| Arquivo do Figma (páginas **App (Solaris)** e **Dashboard**) | [Abrir no Figma](https://www.figma.com/design/lizQkKEP0O4rI6byw5lk88/) |
+| Protótipo navegável do app | [Abrir](https://www.figma.com/proto/lizQkKEP0O4rI6byw5lk88/Solaris?page-id=85%3A74&node-id=159-1190&starting-point-node-id=159-1190) |
+| Protótipo navegável do dashboard | [Abrir](https://www.figma.com/proto/lizQkKEP0O4rI6byw5lk88/Solaris?page-id=3%3A31776&node-id=74-1666&starting-point-node-id=74-1666) |
+| Instalador Android de teste (.apk) | [Baixar](#21-baixar-o-app-para-android), com os avisos de uso |
+| Exportações das telas, ícones e vídeos dos fluxos | [`assets/prototipos/`](../assets/prototipos/) (os vídeos ficam no Git LFS: é preciso o `git-lfs` para baixá-los) |
+| Tokens, estilos, componentes e estados | [`assets/prototipos/especificacoes.md`](../assets/prototipos/especificacoes.md) |
+| Consistência entre app e dashboard | [`assets/prototipos/checklist-consistencia.md`](../assets/prototipos/checklist-consistencia.md) |
+| Casos de teste e evidências | [`assets/prototipos/evidencias/casos-de-teste.md`](../assets/prototipos/evidencias/casos-de-teste.md) |
+
+As outras páginas do Figma (versões anteriores) não valem como referência; a página **Leia-me** resume o estado final.
+
+### 1.2 Decisões
+
+1. **O app é complementar.** O display e os LEDs do refúgio continuam sendo a interface que não exige celular, cadastro nem aplicativo. O app ajuda a **achar** o refúgio mais próximo e a ver como ele está.
+2. **A localização fica só no aparelho** (RN18): ordena a lista por distância e não é enviada, gravada, registrada em log nem colocada no endereço. Quem não quiser compartilhá-la escolhe o bairro.
+3. **O app é um site que também pode ser instalado.** O instalador Android (.apk) é baixado direto do site e gerado com o **Capacitor**, a partir do mesmo código. O Electron foi descartado porque só empacota para computador.
+4. **Nada do que o TAPI proíbe:** sem alerta oficial (os alertas são da Defesa Civil, RN06), sem dado pessoal de quem usa os refúgios e sem monitoramento individual.
+
+## 2. App da população
+
+### 2.1 Baixar o app para Android
+
+O instalador de teste fica no Google Drive do grupo: **[Baixar o Solaris 1.0 (.apk)](https://drive.google.com/file/d/1ehXnhriVjh2rooV3ZTBzN7WqwDAg7DUH/view?usp=sharing)**. É o mesmo código deste repositório, já compilado, para dispensar o JDK e o Android SDK.
+
+> **Atenção: esta ainda não é uma versão assinada para distribuição.** É um `.apk` de **depuração**, assinado só com a chave de depuração pública do Android. Serve apenas para **testar e avaliar o protótipo**. **Não repasse o arquivo, não o publique em loja nem em outro site, e baixe-o só pelo link acima**: como o instalador não vem de uma loja, o Android não tem como garantir de onde ele veio.
+>
+> O link está aberto a qualquer pessoa que o tenha (só leitura). Não o divulgue fora do grupo e de quem avalia o projeto.
+
+**Como instalar** (Android 6.0 ou mais novo; **não funciona no iPhone**, onde o app se usa pelo navegador):
+
+1. Abra o link no navegador do celular e baixe o arquivo `solaris-1.0-debug.apk`. O navegador pode avisar que um `.apk` pode ser perigoso: isso é esperado para instalador fora de loja; mantenha o download.
+2. Abra o arquivo. Se o Android pedir, **permita a instalação de apps deste navegador** (ou do Drive) e volte.
+3. O Play Protect pode avisar que o app não é reconhecido, porque ele não vem da Google Play. Escolha "Instalar mesmo assim".
+4. Abra o Solaris pelo ícone. Para ver o funcionamento sem internet, ligue o modo avião e reabra o app. Depois do teste, tire a permissão de instalar apps do navegador.
+
+O arquivo do Drive só é igual ao código do repositório até o código mudar; depois disso é preciso gerar e enviar de novo (seção 2.4).
+
+> **O site oficial do app ainda não existe:** o endereço só deve ser publicado na Sprint 5. Até lá, **o Drive é o único lugar de download** do instalador. A tela "Instalar" do app e o "Compartilhar" (link, mensagem e QR code) usam um endereço de exemplo (`solaris.exemplo.invalid`) que não abre: servem para mostrar o fluxo, não para distribuir.
+
+### 2.2 Telas do app
+
+Persona principal: Dona Cida, que quer "uma cor e uma palavra" para entender na hora.
+
+| Tela | O que faz | Regras |
+|---|---|---|
+| **Mapa e lista** | Refúgios no mapa e em lista por distância, com nível de conforto e status, e filtros "Funcionando agora" e de tipo. Há um mapa de calor | RN02, RN03, RN18 |
+| **Localização e bairro** | Pergunta "Usar sua localização?"; sem ela, a pessoa escolhe o bairro | RN18 |
+| **Detalhe do refúgio** | Nível com temperatura, umidade e hora da leitura, orientação curta, funcionamento e "Como chegar". Sem leitura atual (sem comunicação, sem dado recente, falha de sensor ou sem internet), não mostra nível nem temperatura e explica o motivo | RN02, RN04, RN05, RN06, RN11, RN17, RN20 |
+| **Estados** | Carregando, lista vazia e sem internet (faixa "Sem internet" e nível não confirmado) | RN05, RN11, RN17, RN20 |
+| **Sobre** | Privacidade, aviso de que não é alerta oficial e as luzes no refúgio | RN06, RN18 |
+| **Instalar** (só no site) | Download do instalador Android, com os três passos e o aviso de que o arquivo só deve ser baixado do site oficial | RN06 |
+| **Compartilhar** (só no app instalado, no lugar de "Instalar") | Copiar o link, enviar por mensagem e mostrar o QR code do link do site | RN18 |
+
+O app instalado mostra a versão na tela Sobre. Divergências com o Figma: não há botões da Google Play e da App Store (fora do escopo), a frase de privacidade é a da seção 2.3 e as telas "Baixando" e "Solaris instalado" não existem, porque o download e a instalação são feitos pelo navegador e pelo Android.
+
+### 2.3 Localização e privacidade
+
+- A posição só é pedida **depois do "Permitir"** do app, lida uma vez, com precisão baixa, e arredondada para cerca de 100 m (`lerLocalizacao`). Falha, "Agora não" e navegador sem suporte levam à escolha do bairro, sem erro técnico.
+- A posição fica **só na memória da tela**: não é enviada, gravada, registrada em log nem colocada no endereço (RN18). Um teste varre o código do app e falha se ele usar armazenamento, envio de dados, `console` ou `watchPosition`. É uma trava contra regressão: não enxerga o que o Leaflet pede por dentro.
+- **O mapa não é 100% local:** o OpenStreetMap recebe o pedido das imagens da região em volta, então o servidor de mapas vê a área aproximada e o IP, mas não as coordenadas. Por isso as telas dizem "Sua posição não é enviada nem guardada" e não "nada sai do celular". O mesmo vale para o mapa do dashboard. Alternativa a avaliar: enquadrar o mapa só nos refúgios e desenhar o "Você" por cima.
+- O link compartilhado é só o do site (`URL_DO_SITE`, ou `VITE_URL_DO_SITE` no build); nenhuma posição vai junto. Como o site ainda não existe (previsto para a Sprint 5), hoje ele é um endereço de exemplo que não abre.
+
+### 2.4 Gerar o instalador Android
+
+O **Capacitor 7** põe o resultado do `npm run build` (a pasta `dist`) num projeto Android em `src/app/android/`. O app abre em tela cheia, sem a barra do navegador, e **funciona sem internet**: a estrutura e os dados simulados vão dentro do arquivo. Sem rede, o mapa perde as imagens do OpenStreetMap e a fonte cai para a do sistema.
+
+**Requisitos:** JDK 21 e o Android SDK (plataforma 35 e build-tools 35.0.0), pelo Android Studio ou só pelas ferramentas de linha de comando, com `ANDROID_HOME` e `JAVA_HOME` apontando para eles (ou `sdk.dir` em `src/app/android/local.properties`, que não vai para o Git).
+
+```bash
+cd src
+npm ci
+npm run build -w @solaris/app          # compila o app para a pasta dist
+cd app
+npx cap sync android                   # copia o dist para o projeto Android
+cd android
+./gradlew assembleDebug                # no Windows: gradlew.bat assembleDebug
+```
+
+O arquivo sai em `src/app/android/app/build/outputs/apk/debug/app-debug.apk` (cerca de 5 MB). Para a página "Instalar" baixá-lo, ele precisa estar no mesmo site com o nome `solaris.apk` (por exemplo, em `src/app/public/`); isso só será possível quando o site for publicado, na Sprint 5. Até lá, o download é pelo Drive (seção 2.1). O `.apk` **não é versionado** no Git.
+
+- **Detecção do app instalado:** `estaInstalado()` (em `src/app/src/instalacao.ts`) usa `Capacitor.isNativePlatform()`. Para ver no navegador as telas do app instalado, gere o build com `VITE_APP_INSTALADO=1`.
+- **Assinatura para distribuir:** o `.apk` de debug só serve para testar. Para distribuir é preciso um de **release**, assinado com uma chave do grupo: gerar o *keystore* com `keytool -genkeypair -v -keystore solaris.jks -alias solaris -keyalg RSA -keysize 2048 -validity 10000`, configurar o `signingConfigs` em `android/app/build.gradle` com a senha em variável de ambiente e rodar `./gradlew assembleRelease`. **O keystore e as senhas nunca vão para o Git**; sem a chave não há como atualizar o app instalado.
+- **`appId`:** `br.edu.inteli.solaris` (em `capacitor.config.ts`); não deve mudar depois que houver gente com o app instalado.
+- **Permissões** (`AndroidManifest.xml`): internet, estado da rede (sem ela o WebView nunca avisa que ficou sem internet) e localização aproximada e precisa (o Android 11 ou anterior exige as duas para o WebView; o app pede só depois do "Permitir"). `allowBackup` está desligado.
+- **Fora do escopo:** publicar na Google Play e na App Store, e o app para iPhone (exigiria um Mac com Xcode e conta paga da Apple).
+
+## 3. Dashboard da gestão
+
+### 3.1 Telas do dashboard
+
+Personas: Alice Nunes, gestora ambiental, e Willy Moussa, técnico de manutenção urbana. As rotas usam o `#` do endereço (`#/refugios`, `#/historico/<id>`...).
+
+| Tela | O que faz | Regras |
+|---|---|---|
+| **Acesso** | Login, erro de credencial, sessão expirada e acesso negado | RF014, RN12 |
+| **Visão geral** | Lista de refúgios com nível, status do dispositivo e a marca "Desatualizada" | RF015, RF018, RN05, RN11 |
+| **Refúgios** (`#/refugios`) | Lista, mapa (pontos de longe, cartões de perto) e mapa de calor; busca e filtros de nível, bairro e status; detalhe com leitura agora, gráfico do dia, dispositivo e chamado | RF015, RN02, RN05, RN11, RN17 |
+| **Histórico** (`#/historico`) | Temperatura ou umidade por refúgio, com período de 24 h, 7 dias, 30 dias ou datas; a falha de sensor aparece como lacuna, fora das médias; ocorrências | RF016, RF017, RN08, RN09, RN10, RN16 |
+| **Dispositivos** (`#/dispositivos`) | Status, bateria e sinal, com os que têm problema em destaque; detalhe com sensores e credencial (rotacionar e revogar a chave, só administração; a chave nunca aparece inteira) | RF012, RF018, RF019, RN11, RN21 |
+| **Manutenção** (`#/manutencao`) | Chamados por prioridade (calculada: alta se sem comunicação ou falha de sensor, média com bateria abaixo de 20%) e exportação em CSV, sem a chave | RF019, RN17 |
+| **Cadastro** (`#/cadastro`, só administração) | Cadastra refúgio e dispositivo, com a localização escolhida no mapa; valida o código `RC-00` único, as coordenadas dentro de Santo André e o vínculo de um dispositivo por refúgio. **Grava só na sessão do navegador** (`sessionStorage`): some ao fechar a aba e não altera o app | RF011, RF012, RN07, RN12 |
+| **Perfil** (`#/configuracoes`) | Nome, e-mail institucional (só leitura) e troca de senha simulada, só com os dados da LGPD | RF014, RN12 |
+
+Regras que valem em todas as telas: **só há nível com leitura atual**; leitura com mais de 2× o intervalo de envio é "desatualizada" e some a temperatura atual; **falha de sensor** é o estado atual, sem nível e sem temperatura; "em manutenção" é a situação do cadastro, não um status.
+
+### 3.2 Acesso de demonstração
+
+O acesso é uma **simulação**: não há servidor, senha real nem dado pessoal. Sem sessão, nenhuma tela interna abre.
+
+| E-mail | Perfil | O que vê |
+|---|---|---|
+| `alice.nunes@exemplo.invalid` | Administração | Tudo, inclusive o cadastro |
+| `willy.moussa@exemplo.invalid` | Consulta | Leituras, históricos e estados; **não** vê o cadastro |
+
+A senha das duas é `solaris-demo`: **pública de propósito**, igual para todos e não protege nada (fica em `src/dashboard/src/acesso/autenticacao.ts`). A sessão dura 30 minutos sem uso e fica no `sessionStorage` (só id, nome, perfil e validade). Para ver a sessão expirada sem esperar: `http://localhost:5173/#/entrar?motivo=sessao-expirada`.
+
+### 3.3 Fluxos e vídeo do protótipo do dashboard
+
+O protótipo do Figma tem pontos de início para os fluxos principais e de exceção (modo Apresentar). Abra os links em um computador:
+
+| Fluxo | Link |
+|---|---|
+| Entrar no painel | [Abrir](https://www.figma.com/proto/lizQkKEP0O4rI6byw5lk88/Solaris?page-id=3%3A31776&node-id=74-1666&starting-point-node-id=74-1666) |
+| Visão geral | [Abrir](https://www.figma.com/proto/lizQkKEP0O4rI6byw5lk88/Solaris?page-id=3%3A31776&node-id=74-1861&starting-point-node-id=74-1861) |
+| Refúgios (lista) | [Abrir](https://www.figma.com/proto/lizQkKEP0O4rI6byw5lk88/Solaris?page-id=3%3A31776&node-id=74-2065&starting-point-node-id=74-2065) |
+| Dispositivo com defeito | [Abrir](https://www.figma.com/proto/lizQkKEP0O4rI6byw5lk88/Solaris?page-id=3%3A31776&node-id=88-829&starting-point-node-id=88-829) |
+| Cadastro de refúgio e dispositivo | [Abrir](https://www.figma.com/proto/lizQkKEP0O4rI6byw5lk88/Solaris?page-id=3%3A31776&node-id=128-1234&starting-point-node-id=128-1234) |
+| Login inválido | [Abrir](https://www.figma.com/proto/lizQkKEP0O4rI6byw5lk88/Solaris?page-id=3%3A31776&node-id=74-1704&starting-point-node-id=74-1704) |
+| Sessão expirada | [Abrir](https://www.figma.com/proto/lizQkKEP0O4rI6byw5lk88/Solaris?page-id=3%3A31776&node-id=74-1760&starting-point-node-id=74-1760) |
+| Perfil sem permissão | [Abrir](https://www.figma.com/proto/lizQkKEP0O4rI6byw5lk88/Solaris?page-id=3%3A31776&node-id=74-1804&starting-point-node-id=74-1804) |
+
+O vídeo [`assets/prototipos/dashboard-fluxo.mp4`](../assets/prototipos/dashboard-fluxo.mp4) mostra, em cerca de 2 minutos, o login, a visão geral, os refúgios com problema, o detalhe e o histórico, o cadastro de um dispositivo e os fluxos de exceção. Ele fica no Git LFS (`*.mp4`): é preciso ter o `git-lfs` instalado para baixá-lo junto com o repositório.
+
+## 4. Dados e regras
+
+### 4.1 Contrato de dados
+
+Os nomes dos campos são os mesmos nos dois protótipos e **nenhum campo é dado pessoal**. Os dados simulados ficam em `src/compartilhado/src/dados/` e são **gerados** por `npm run dados` (determinístico; não edite os JSON à mão).
+
+| Entidade | Campos principais |
+|---|---|
+| **Refúgio** | `id`, `nome`, `tipo` (`aberto`/`fechado`), `bairro`, `latitude`, `longitude`, `funcionamento` (`"24h"` ou dias e horários), `leitura`; no dashboard também `endereco`, `responsavel` (sempre um setor) e `comodidades` |
+| **Leitura** | `temperatura_c` e `umidade_pct` (nulos na falha de sensor, RN08 e RN09), `coletada_em` (ISO 8601 com fuso), `estado_operacional` (`em_operacao`/`falha_sensor`), `temperatura_rua_c` (só no dashboard) |
+| **Dispositivo** (dashboard) | `id` (`RC-01`), `refugio_id` (um dispositivo por refúgio, RN07), `situacao`, `intervalo_envio_s`, `bateria_pct`, `sinal_wifi_dbm`, `firmware`, `proxima_manutencao` e `chave_final` (só o final mascarado, como `•••• 4F2A`: a chave inteira não existe nos dados, RF012 e RN21) |
+| **Chamado** (dashboard) | `id`, `dispositivo_id`, `componente`, `diagnostico`, `aberto_em`, `prazo` e `equipe` (os dois últimos podem ser nulos) |
+| **Histórico** (dashboard) | Leituras por refúgio, em ordem cronológica (RN10) |
+| **Usuário** (dashboard) | `id`, `nome` fictício, `email` em `exemplo.invalid` e `perfil` (`consulta`/`administracao`); sem foto, telefone, cargo, setor nem senha em claro |
+
+**Valores calculados** (não são guardados):
+
+- **`nivel`** (RN02, só com leitura válida): `grave` com temperatura ≥ 32 °C ou umidade < 30%; `atencao` com temperatura ≥ 29 °C ou umidade < 40%; `confortavel` nos demais casos; nulo na falha de sensor. Os limites são provisórios, até a validação do SEMASA.
+- **`desatualizada`** (RN05): a diferença entre o instante atual e `coletada_em` é maior que 2× `intervalo_envio_s`.
+- **`status`** (RN11): `online`, `falha_sensor` (leitura recente que informa falha) ou `sem_comunicacao` (passou de 2× o intervalo sem leitura).
+- **`distancia_km`** (só no app): calculada no aparelho a partir da posição ou do bairro.
+
+Para o resultado não mudar com o relógio, os protótipos usam um **instante atual simulado fixo**: 29/10/2026, 14:35 (`AGORA`). Os 14 refúgios simulados cobrem os três níveis, os três status, leitura desatualizada, falha de sensor e dispositivo em manutenção; os locais e as coordenadas (em volta do centro de Santo André) são fictícios.
+
+### 4.2 Regras compartilhadas
+
+Em `src/compartilhado/src/regras.ts`. Todas recebem o instante atual como parâmetro, então o resultado não muda com o relógio.
+
+| Função | O que faz | Regra |
+|---|---|---|
+| `calcularNivel(leitura)` | Nível `grave`, `atencao` ou `confortavel`; nulo sem leitura ou com falha | RN02, RN17 |
+| `leituraDesatualizada(leitura, intervalo, agora)` | Mais de 2× o intervalo sem nova mensagem (exatamente 2× ainda é atual) | RN05 |
+| `calcularStatus(leitura, dispositivo, agora)` | `online`, `sem_comunicacao` ou `falha_sensor` | RN11 |
+| `distanciaKm(a, b)` | Distância em km com uma casa, calculada no aparelho | RN18 |
+| `abertoAgora(funcionamento, agora)` | Se o refúgio está aberto (horário de Brasília); base do filtro "Funcionando agora" | |
+| `posicaoDoBairro(nome)` | Acha o bairro em `BAIRROS` (sem ligar para acento); o centro dele vira a posição | RN18 |
+| `posicaoDoAparelho(lat, lng)` | Valida e arredonda a posição lida para 3 casas; `null` se inválida | RN18 |
+| `lerLocalizacao(navigator.geolocation)` | Leitura única, precisão baixa; devolve a posição ou `null` em qualquer falha, sem registrar o erro | RN18 |
+| `pontosDeCalor(linhas)` | Refúgios com leitura atual, que alimentam o mapa de calor | RN17 |
+| `ROTULO_NIVEL`, `ROTULO_STATUS` | Os mesmos nomes nas duas interfaces | RN02, RN11 |
+
+`BAIRROS` (`src/compartilhado/src/bairros.ts`) é a lista fixa de bairros de Santo André com o centro aproximado de cada um; todo bairro dos dados simulados precisa estar nela.
+
+### 4.3 Design tokens
+
+- **Fonte única:** `src/compartilhado/src/tokens.ts`, com os nomes do Figma. O `tokens.css` (uma variável por token e uma classe por estilo de texto) é **gerado** por `npm run tokens`: não o edite à mão (o teste falha se estiver diferente).
+- **Nomes:** `--painel-cor-grave`, `--painel-espaco-4` (dashboard); `--app-cor-conf`, `--app-esp-4`, `--app-alvo-toque` (app). Classes de texto: `.painel-texto-corpo`, `.app-texto-titulo`.
+- **As fontes do código diferem das do Figma:** o dashboard usa Manrope e Playfair Display, e o app usa Atkinson Hyperlegible Next (feita para leitura difícil, como ao sol). O Figma tem DM Sans, Fraunces e Bricolage Grotesque. Tamanhos, alturas de linha, cores e medidas são os do Figma.
+- O app e o dashboard têm estilos visuais próprios: os nomes dos níveis e dos status são iguais, os valores de cor não.
+
+## 5. Desenvolvimento
+
+### 5.1 Como rodar
+
+**Requisitos:** [Node.js](https://nodejs.org) 20.19 ou mais novo e o npm. Os protótipos não precisam de backend nem de internet (só as fontes e as imagens do mapa vêm da internet; sem ela, o mapa fica na cor de fundo e a lista funciona igual).
+
+```bash
+cd src
+npm install          # só na primeira vez
+npm run dashboard    # http://localhost:5173
+npm run app          # http://localhost:5174
+```
+
+| Comando (dentro de `src/`) | O que faz |
+|---|---|
+| `npm run dashboard` / `npm run app` | Abre o protótipo (portas fixas 5173 e 5174; podem rodar juntos) |
+| `npm test` | Roda os testes dos três pacotes (seção 5.4) |
+| `npm run tipos` | Confere os tipos do TypeScript nos três pacotes |
+| `npm run build` | Gera a versão de produção em `dashboard/dist/` e `app/dist/` (ignoradas pelo Git) |
+| `npm run tokens` | Gera `tokens.css` a partir de `tokens.ts` |
+| `npm run dados` | Gera os dados simulados |
+
+Para abrir o app no celular, com os dois na mesma rede: `npm run app -- --host` e abra o endereço "Network". Se aparecer *"Port 5173 is already in use"*, já há um dashboard aberto: a porta é fixa de propósito.
+
+### 5.2 Stack
+
+| Tecnologia | Para quê |
+|---|---|
+| Node.js e npm workspaces | Três pacotes (`compartilhado`, `dashboard`, `app`) com um só `npm install`; o código comum fica em um lugar só |
+| Vite, React 18 e TypeScript | Servidor, build e telas; o TypeScript acusa um campo errado do contrato |
+| CSS puro com variáveis | Os tokens do Figma viram variáveis CSS, sem biblioteca de componentes |
+| Leaflet e react-leaflet 4 | Mapas com imagens do OpenStreetMap (sem chave nem servidor). Para uso real, trocar por um provedor contratado |
+| Capacitor 7 | Embrulha o app como instalador Android (seção 2.4) |
+| `qrcode-generator` | QR code do link do site, desenhado em SVG |
+| framer-motion | Animações do dashboard (menu, botões e erro de login) |
+| Vitest e `tsx` | Testes e scripts em TypeScript (tokens e dados) |
+
+### 5.3 Estrutura
+
+```text
+src/
+  package.json          scripts e lista dos pacotes (workspaces)
+  package-lock.json     versões exatas das dependências (fica no Git)
+  compartilhado/        pacote @solaris/compartilhado: o que os dois protótipos usam
+    src/tipos.ts          tipos do contrato de dados
+    src/regras.ts         nível, status, desatualizada, distância e funcionamento
+    src/localizacao.ts    leitura da localização no aparelho (RN18)
+    src/bairros.ts        bairros de Santo André
+    src/calor.ts          cálculo do mapa de calor (a camada do Leaflet fica em calorLeaflet.ts)
+    src/tokens.ts         design tokens (fonte única); tokens.css é gerado
+    src/dados/            dados simulados em JSON (gerados)
+  dashboard/            protótipo do dashboard, porta 5173 (acesso, refugios, historico, dispositivos, manutencao, cadastro, perfil)
+  app/                  protótipo do app, porta 5174
+    capacitor.config.ts   configuração do Capacitor
+    android/              projeto Android gerado pelo Capacitor
+    src/componentes/      telas do app (lista, mapa, detalhe, localização, Sobre, Instalar, Compartilhar)
+    src/instalacao.ts     detecção do app instalado, link do site e nome do .apk
+  firmware/             parte do dispositivo; não faz parte dos protótipos
+```
+
+As telas **só importam** de `@solaris/compartilhado` (o dashboard não importa do app, nem o contrário). Regras de negócio ficam em `regras.ts`, nunca dentro de uma tela, e **nada de cor, espaçamento ou fonte solta** no CSS: use os tokens.
+
+### 5.4 Testes
+
+`npm test` roda os testes dos três pacotes:
+
+| Pacote | Testes | O que cobre |
+|---|---|---|
+| `compartilhado` | 70 | Limites de cada nível, o limite exato de 2× o intervalo, os três status, distância, filtros, bairros, a leitura da localização (e a varredura de privacidade do app), o mapa de calor, os dados simulados (cobertura, contrato, ausência de dado pessoal) e os tokens |
+| `app` | 27 | Instalação e compartilhamento, texto do detalhe em cada situação e casos de teste CT-A01 a CT-A11 |
+| `dashboard` | 73 | Acesso, refúgios, histórico, dispositivos, manutenção, cadastro, perfil e casos de teste CT-D01 a CT-D12 |
+
+Para uma regra nova, escreva o teste ao lado, com um caso feliz e um de borda. Os casos CT estão descritos em [`casos-de-teste.md`](../assets/prototipos/evidencias/casos-de-teste.md).
+
+### 5.5 Convenções
+
+- **Nomes descritivos em português**, iguais aos do contrato de dados (`temperatura_c`, `coletada_em`).
+- **Comentário em cada função e tipo**: o que faz e, quando existe, a regra (RN02, RN05, RN11…) de onde vem.
+- **TypeScript estrito**; **o instante atual é parâmetro**, nunca `new Date()` dentro de uma regra; **datas em ISO 8601 com fuso**.
+- **Movimento suave e opcional:** a entrada dos textos e das linhas é CSS puro (animar texto por JavaScript fazia o bloco piscar); o framer-motion fica só no menu, nos botões e no erro de login. Quem pede "reduzir movimento" no sistema fica só com fades.
+- Nenhuma chave, senha ou dado pessoal real no código, nos dados ou nos testes.
+
+## 6. Acessibilidade
+
+Conferida nos dois protótipos com a fórmula de contraste do WCAG 2.1 (AA: 4,5:1 para texto normal e 3:1 para texto grande).
+
+- **Contraste:** nenhum texto ou selo abaixo do AA. O laranja do sol só serve para barras; texto laranja usa o token `sol-texto` (#A86400, 4,7:1).
+- **Tamanho e toque:** mínimo de 14 px no app (16 px no texto principal) e alvo de toque de pelo menos 48 px.
+- **Cor nunca é a única pista:** o nível tem cor, palavra e ícone.
+- **Teclado e foco:** anel de foco de 3 px afastado 3 px, ordem de Tab lógica, "Pular para o conteúdo" e Esc fecha diálogos devolvendo o foco. O título de cada tela nova recebe o foco ao abrir.
+- **Leitor de tela:** botões, campos e links do painel têm papel e nome.
+- **Pendente:** ícone do nível dentro do pino do mapa, texto alternativo do mapa, textos de 12 px do painel, ordem de foco de algumas telas do painel e teste com leitor de tela (TalkBack e NVDA) e com pessoas idosas.
+
+## 7. Fora dos protótipos
+
+- **Fora dos protótipos:** backend, banco de dados, MQTT e autenticação real; cadastro de usuários do dashboard; alertas oficiais e notificações; dado pessoal de quem usa os refúgios; Google Play, App Store e iOS.
+- **Dados:** os locais dos refúgios são fictícios (serão definidos pelo município). O cadastro grava só na sessão do navegador e não chega ao app.
+- **Offline:** o "último dado salvo" do app instalado é o dos dados simulados que vão dentro do arquivo. Com servidor, será preciso guardar a última resposta no aparelho, sem a posição.
+- **A validar com o SEMASA:** os limites dos níveis, o texto de orientação do nível grave (cita o 192) e as 3 horas que separam "Sem comunicação" de "Sem dado recente" no app.
+- **Site oficial:** ainda não existe; o endereço só deve ser publicado na Sprint 5. Até lá, o link, o QR code e a mensagem do "Compartilhar" usam um endereço de exemplo que não abre, e a página "Instalar" não consegue entregar o `.apk` (o download é pelo Drive, seção 2.1).
+- **Para distribuir o app:** gerar o `.apk` de release (seção 2.4), publicar o site e definir o endereço real no build (`VITE_URL_DO_SITE`).

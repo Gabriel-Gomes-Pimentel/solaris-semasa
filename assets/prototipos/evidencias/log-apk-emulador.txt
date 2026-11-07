@@ -1,0 +1,76 @@
+Evidência da conferência à mão do app instalado. Gerado em 2026-11-06 16:19:12  (hora local).
+Emulador: Android 15, API 35, sdk_gphone64_x86_64 (x86_64)
+Arquivo: solaris-1.0-debug.apk  SHA-256 d6c2add5ed068b065ef2359f5d72eb327366608f427a62e95b5a12e1fa7396ac  (5008821 bytes)
+É o mesmo arquivo do Google Drive (instalador de teste, versão de depuração).
+
+package: name='br.edu.inteli.solaris' versionCode='1' versionName='1.0' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+targetSdkVersion:'35'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.ACCESS_NETWORK_STATE'
+uses-permission: name='android.permission.ACCESS_COARSE_LOCATION'
+uses-permission: name='android.permission.ACCESS_FINE_LOCATION'
+uses-permission: name='br.edu.inteli.solaris.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+application-label:'Solaris'
+
+$ adb uninstall br.edu.inteli.solaris
+Success
+
+$ adb install -r solaris-1.0-debug.apk
+Performing Streamed Install
+Success
+
+$ adb shell pm list packages br.edu.inteli.solaris
+package:br.edu.inteli.solaris
+
+versionCode=1 minSdk=23 targetSdk=35
+versionName=1.0
+
+--- Localização: Permitir ---
+$ adb emu geo fix -46.534187 -23.668321
+OK
+
+(posição simulada do emulador: latitude -23,668321 e longitude -46,534187, a mesma do caso CT-A10)
+
+--- Privacidade: a posição não é guardada (conferido depois de usar a posição, com o app instalado) ---
+O app é de depuração, então 'run-as' lê os dados dele. O WebView guarda os dados em app_webview e cache.
+$ adb shell run-as br.edu.inteli.solaris sh -c 'ls -laR "app_webview/Default/Local Storage"'
+app_webview/Default/Local Storage:
+total 24
+drwx------ 3 u0_a210 u0_a210 4096 2026-11-06 19:21 .
+drwx------ 8 u0_a210 u0_a210 4096 2026-11-06 19:23 ..
+drwx------ 2 u0_a210 u0_a210 4096 2026-11-06 19:23 leveldb
+
+app_webview/Default/Local Storage/leveldb:
+total 56
+drwx------ 2 u0_a210 u0_a210 4096 2026-11-06 19:23 .
+drwx------ 3 u0_a210 u0_a210 4096 2026-11-06 19:21 ..
+-rw------- 1 u0_a210 u0_a210    0 2026-11-06 19:21 000003.log
+-rw------- 1 u0_a210 u0_a210   16 2026-11-06 19:21 CURRENT
+-rw------- 1 u0_a210 u0_a210    0 2026-11-06 19:21 LOCK
+-rw------- 1 u0_a210 u0_a210  320 2026-11-06 19:23 LOG
+-rw------- 1 u0_a210 u0_a210  277 2026-11-06 19:21 LOG.old
+-rw------- 1 u0_a210 u0_a210   41 2026-11-06 19:21 MANIFEST-000001
+
+$ adb shell run-as br.edu.inteli.solaris sh -c 'grep -r -a -l -e "-23.668" -e "23.668" -e "-46.534" -e "46.534" . 2>&1 | head -20'
+(nenhum arquivo de dados do app contém a posição 23.668 / 46.534)
+
+Controle: o mesmo grep, procurando 'localhost' (texto que existe nos dados), encontra arquivos:
+$ adb shell run-as br.edu.inteli.solaris sh -c 'grep -r -a -l localhost . 2>&1 | head -5'
+./cache/WebView/Default/HTTP Cache/Code Cache/js/86cfa1925bdfb77e_0
+./app_webview/Default/Session Storage/000003.log
+
+--- Telas do app instalado ---
+--- Sem conexão (RN20, RN28) ---
+$ adb shell cmd connectivity airplane-mode enable ; svc wifi disable ; svc data disable
+$ adb shell "dumpsys connectivity | grep -m1 'Active default network'"
+Active default network: none
+
+--- Observações ---
+- A posição usada em 'Permitir' vem de um provedor de localização de teste do emulador (cmd location providers add-test-provider), com latitude -23,668321 e longitude -46,534187. Não é GPS real. O 'adb emu geo fix' sozinho não bastou, porque o WebView pede a localização de rede com precisão baixa.
+- Sem a posição (tempo esgotado), o app mostrou 'Escolha seu bairro' sem erro técnico, como previsto (RN26).
+- 'Agora não' e 'Don't allow' do Android levam à mesma tela, 'Escolha seu bairro', sem erro técnico (RN26). A captura mostra o caso do Android; o 'Agora não' foi conferido na mesma execução e não tem captura própria, porque a tela é a mesma.
+- O teste foi feito em emulador, não em celular físico. Não há captura de um aparelho real.
+--- Localização negada ---
+$ adb shell pm clear br.edu.inteli.solaris
+Success
+
