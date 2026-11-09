@@ -120,7 +120,7 @@ As pastas `assets/prototipos/` e `document/outros/evidencias-fisicas/` deixam de
 | `assets/prototipos/icones/` (23 SVG) | `assets/design/icones/` | `assets/prototipos/especificacoes.md`, `assets/prototipos/checklist-consistencia.md` |
 | `assets/prototipos/evidencias/log-*.txt` (5 arquivos) | `document/outros/evidencias/prototipo-web/` | `casos-de-teste.md`, `src/app/src/casos.test.ts`, `src/dashboard/src/casos.test.ts` |
 | `src/app/`, `src/dashboard/`, `src/compartilhado/` | `src/web/app/`, `src/web/dashboard/`, `src/web/compartilhado/` | `src/README.md`, `document/documentacao.md`, `document/outros/planejamento-rn-rtm.md`, `casos-de-teste.md`, `especificacoes.md` |
-| `src/placeholder.md`, `src/firmware/placeholder.md`, `document/outros/placeholder.md` | apagar (ver seção 7) | ninguém |
+| `src/placeholder.md`, `src/firmware/placeholder.md`, `document/outros/placeholder.md` | apagados neste card (seção 7) | ninguém |
 
 Os arquivos que não aparecem na tabela ficam onde estão. `src/package.json`, `src/package-lock.json` e `src/tsconfig.base.json` continuam em `src/`, para os comandos `cd src`, `npm install` e `npm run ...` não mudarem.
 
@@ -147,9 +147,14 @@ Depois de mover, o card #154 precisa rodar `npm install`, `npm test`, `npm run b
 2. **Conflito com MRs.** Nenhum MR está aberto agora. O card #154 deve ser feito em uma única janela, avisando o grupo para não abrir MR que mexa em `assets/`, `document/` ou `src/` até o merge.
 3. **Dependências dos outros cards.** O banco (#157) e o manual (#164) usam as pastas novas (`src/banco/` e `document/assets/prototipo-fisico/`). Por isso a reorganização vem antes deles, no mesmo dia (09/11).
 
-## 7. Decisões pendentes (grupo)
+## 7. Decisões do grupo
 
-1. **Os três `placeholder.md`.** Sugestão: apagar, pois as pastas já têm conteúdo e o próprio arquivo pede para apagar ao final.
-2. **Os três arquivos sem citação** (`dashboard-teclado-foco.png`, `template-persona.html`, `template-persona.png`). Sugestão: mover sem apagar, e deixar a decisão de apagar para quem os criou.
+Decididas em 09/11/2026 e já executadas neste card, porque nenhum arquivo é citado por outro e não há link a atualizar:
+
+1. **Os três `placeholder.md`** (`src/`, `src/firmware/` e `document/outros/`) foram apagados.
+2. **Os três arquivos sem citação foram movidos, sem apagar:** `dashboard-teclado-foco.png` para `assets/design/`, e `template-persona.html` e `template-persona.png` para `document/assets/usuario/`. Eles saem da tabela da seção 4 como pendentes: o resto da movimentação é o card #154.
+
+Ainda pendentes:
+
 3. **Mover o código para `src/web/`.** Reduz as pastas de `src/`, mas muda os caminhos citados na documentação. Se o grupo preferir manter `app/`, `dashboard/` e `compartilhado/` em `src/`, o resto da proposta não muda.
 4. **Link da evidência de localização.** A linha "Localização concedida e negada pela tela" sumiu da tabela "Conferidos à mão" do `casos-de-teste.md` na `dev`. A imagem `app-localizacao.jpg` ficou sem citação. É um defeito do `casos-de-teste.md`, não da organização das pastas, e deve ser corrigido à parte.
