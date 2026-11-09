@@ -32,7 +32,7 @@ A estrutura que o Inteli pede é: **`assets/` com os arquivos gerais do projeto*
 - **`assets/` = arquivos gerais do projeto**, usados pelo README e por mais de um lugar: o logo do Inteli e as exportações de design do Figma (telas, ícones e vídeos dos fluxos).
 - **`document/assets/` = arquivos da documentação**, separados **por seção** da `documentacao.md`: negócio (3.1), usuário (3.2) e protótipo físico (3.4).
 - **`document/outros/` = textos de apoio**: levantamentos, especificações do design e evidências de teste (com os logs e as capturas de cada teste ao lado do texto).
-- **`src/` = um grupo por tipo de código:** `web/`, `firmware/` e `banco/`.
+- **`src/` = só o `README.md` e uma pasta por tipo de código** (`web/`, `firmware/` e `banco/`). Tudo o que configura os protótipos web (`package.json`, `tsconfig.base.json`, o lockfile e o `.gitignore`) vai para `src/web/`.
 - **Menos pastas na raiz de cada uma:** `assets/` fica só com o logo e uma pasta, `document/assets/` com 3 pastas, e `src/` com 3.
 - **Nomes de arquivos não mudam**, só a pasta. Assim o histórico do Git e os nomes citados no texto continuam valendo.
 - **Fica onde está:** `README.md`, `document/documentacao.md`, `document/TemplateManual.md` (o manual novo entra ao lado dele), os levantamentos em `document/outros/` e `assets/inteli.png`.
@@ -60,9 +60,10 @@ A estrutura que o Inteli pede é: **`assets/` com os arquivos gerais do projeto*
 │       └── evidencias/
 │           ├── prototipo-web/       casos-de-teste.md, logs e capturas
 │           └── prototipo-fisico/    evidencias-fisicas.md
-└── src/
-    ├── README.md, package.json, package-lock.json, tsconfig.base.json
+└── src/                           só o README e uma pasta por tipo de código
+    ├── README.md
     ├── web/                       protótipos web (um só conjunto de código)
+    │   ├── package.json, package-lock.json, tsconfig.base.json, .gitignore
     │   ├── app/                     app da população e projeto Android
     │   ├── dashboard/               painel do SEMASA
     │   └── compartilhado/           tipos, regras, tokens e dados usados pelos dois
@@ -120,9 +121,12 @@ As pastas `assets/prototipos/` e `document/outros/evidencias-fisicas/` deixam de
 | `assets/prototipos/icones/` (23 SVG) | `assets/design/icones/` | `assets/prototipos/especificacoes.md`, `assets/prototipos/checklist-consistencia.md` |
 | `assets/prototipos/evidencias/log-*.txt` (5 arquivos) | `document/outros/evidencias/prototipo-web/` | `casos-de-teste.md`, `src/app/src/casos.test.ts`, `src/dashboard/src/casos.test.ts` |
 | `src/app/`, `src/dashboard/`, `src/compartilhado/` | `src/web/app/`, `src/web/dashboard/`, `src/web/compartilhado/` | `src/README.md`, `document/documentacao.md`, `document/outros/planejamento-rn-rtm.md`, `casos-de-teste.md`, `especificacoes.md` |
+| `src/package.json`, `src/package-lock.json`, `src/tsconfig.base.json`, `src/.gitignore` | `src/web/` (mesmos nomes) | os comandos `cd src` do `README.md`, `document/documentacao.md` e `src/README.md` |
 | `src/placeholder.md`, `src/firmware/placeholder.md`, `document/outros/placeholder.md` | apagados neste card (seção 7) | ninguém |
 
-Os arquivos que não aparecem na tabela ficam onde estão. `src/package.json`, `src/package-lock.json` e `src/tsconfig.base.json` continuam em `src/`, para os comandos `cd src`, `npm install` e `npm run ...` não mudarem.
+Os arquivos que não aparecem na tabela ficam onde estão. `src/package.json`, `src/package-lock.json`, `src/tsconfig.base.json` e `src/.gitignore` vão para `src/web/`, junto do código que configuram. Os comandos passam a rodar em `src/web`: `cd src/web`, `npm install` e `npm run ...`.
+
+**`.gitignore`:** o da raiz (do modelo do curso) fica como está. O de `src/` (`node_modules/`, `dist/`, `*.apk`, chaves de assinatura) só vale para o código web, então vai para `src/web/.gitignore`; os padrões são relativos à pasta e continuam corretos (inclusive `app/dist-inst/`). O banco (`src/banco/`) terá o próprio `.gitignore`, com `.env`, no card #157.
 
 ## 5. O que quebra ao mover (a atualizar no card #154)
 
@@ -134,12 +138,11 @@ Os arquivos que não aparecem na tabela ficam onde estão. `src/package.json`, `
 | `casos-de-teste.md`, `especificacoes.md`, `checklist-consistencia.md`, `evidencias-fisicas.md` | Links relativos entre si e para as imagens, vídeos e logs (cada um vai para uma pasta diferente) |
 | `document/outros/planejamento-rn-rtm.md` | Link para `casos-de-teste.md` e 4 citações de arquivos de teste em `src/` |
 | Comentários de 5 arquivos em `src/` | Caminhos de `especificacoes.md` e dos `log-*.txt` |
-| `src/package.json` | `workspaces`: de `compartilhado`, `dashboard` e `app` para `web/compartilhado`, `web/dashboard` e `web/app` (os nomes dos pacotes, `@solaris/...`, não mudam) |
-| `src/web/*/tsconfig.json` | `extends`: de `../tsconfig.base.json` para `../../tsconfig.base.json` |
-| `src/package-lock.json` | Regerado pelo `npm install` (só os caminhos dos pacotes mudam) |
+| `cd src` nos comandos | `README.md` (linha 80), `document/documentacao.md` (1124) e `src/README.md` (109 e 230) passam a `cd src/web` |
+| `package.json`, `tsconfig.base.json` e `package-lock.json` | **Nada a editar.** Eles movem junto com os três pacotes, então os `workspaces` (`compartilhado`, `dashboard`, `app`) e o `extends` dos `tsconfig.json` (`../tsconfig.base.json`) continuam relativos e corretos |
 | Ícones do app | `src/app/src/assets/` tem os ícones usados no código, e `assets/prototipos/icones/` tem os do Figma. São conjuntos diferentes e nada no código aponta para os do Figma |
 
-Depois de mover, o card #154 precisa rodar `npm install`, `npm test`, `npm run build` e uma varredura de links nos `.md`. O projeto Android (`src/app/android/`) segue o `app/` para `src/web/app/android/`, e a compilação do `.apk` deve ser conferida uma vez (o `capacitor.config.ts` usa só caminhos relativos ao próprio pacote).
+Depois de mover, o card #154 precisa rodar `npm install` (em `src/web`), `npm test`, `npm run build` e uma varredura de links nos `.md`. O projeto Android (`src/app/android/`) segue o `app/` para `src/web/app/android/`, e a compilação do `.apk` deve ser conferida uma vez (o `capacitor.config.ts` usa só caminhos relativos ao próprio pacote).
 
 ## 6. Cuidados
 
@@ -154,7 +157,5 @@ Decididas em 09/11/2026 e já executadas neste card, porque nenhum arquivo é ci
 1. **Os três `placeholder.md`** (`src/`, `src/firmware/` e `document/outros/`) foram apagados.
 2. **Os três arquivos sem citação foram movidos, sem apagar:** `dashboard-teclado-foco.png` para `assets/design/`, e `template-persona.html` e `template-persona.png` para `document/assets/usuario/`. Eles saem da tabela da seção 4 como pendentes: o resto da movimentação é o card #154.
 
-Ainda pendentes:
-
-3. **Mover o código para `src/web/`.** Reduz as pastas de `src/`, mas muda os caminhos citados na documentação. Se o grupo preferir manter `app/`, `dashboard/` e `compartilhado/` em `src/`, o resto da proposta não muda.
-4. **Link da evidência de localização.** A linha "Localização concedida e negada pela tela" sumiu da tabela "Conferidos à mão" do `casos-de-teste.md` na `dev`. A imagem `app-localizacao.jpg` ficou sem citação. É um defeito do `casos-de-teste.md`, não da organização das pastas, e deve ser corrigido à parte.
+3. **Código em `src/web/`** (decidido em 09/11/2026): os três pacotes, o `package.json`, o `tsconfig.base.json`, o lockfile e o `.gitignore` vão para `src/web/`. Em `src/` ficam só o `README.md` e as pastas `web/`, `firmware/` e `banco/`. A movimentação é do card #154.
+4. **Linha sumida da evidência de localização** no `casos-de-teste.md`: corrigida em 09/11/2026, em commit à parte neste mesmo branch.
