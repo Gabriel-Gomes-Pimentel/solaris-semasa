@@ -1118,7 +1118,7 @@ Os protótipos navegáveis estão no Figma (arquivo `lizQkKEP0O4rI6byw5lk88`, p�
 
 #### Como rodar o código
 
-O código está em `src/`, um workspace Node com três pacotes: o pacote de dados e regras compartilhadas, o dashboard e o app. É preciso Node 20.19 ou superior.
+O código está em `src/web/`, um workspace Node com três pacotes: o pacote de dados e regras compartilhadas, o dashboard e o app. É preciso Node 20.19 ou superior.
 
 ```bash
 cd src/web
