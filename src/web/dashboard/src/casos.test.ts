@@ -1,6 +1,6 @@
 /**
  * Casos de teste do dashboard (card #78, CT-D01 a CT-D12). Cada caso diz o RF/RN que verifica no título.
- * A execução fica registrada em `assets/prototipos/evidencias/log-dashboard.txt` (saída do `npm test`).
+ * A execução fica registrada em `document/outros/evidencias/prototipo-web/log-dashboard.txt` (saída do `npm test`).
  */
 import { describe, expect, it } from "vitest";
 import { AGORA, historico } from "@solaris/compartilhado";

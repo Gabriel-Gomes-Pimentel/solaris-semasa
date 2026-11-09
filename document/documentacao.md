@@ -102,7 +102,7 @@ _Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvi
 
 <div align="center">
   <sub>Figura 1 – Cinco forças de Porter aplicadas ao SEMASA</sub><br>
-  <img src="../assets/cinco-forcas-semasa.png" width="100%" alt="Diagrama das cinco forças de Porter do SEMASA, com a rivalidade entre concorrentes no centro e, ao redor, fornecedores, novos entrantes, clientes e substitutos, cada um com seu nível e três evidências"><br>
+  <img src="assets/negocio/cinco-forcas-semasa.png" width="100%" alt="Diagrama das cinco forças de Porter do SEMASA, com a rivalidade entre concorrentes no centro e, ao redor, fornecedores, novos entrantes, clientes e substitutos, cada um com seu nível e três evidências"><br>
   <sup>Fonte: Autoria própria, adaptado do template da turma, com base nas referências citadas nesta seção.</sup>
 </div>
 
@@ -142,7 +142,7 @@ _Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvi
 
 <div align="center">
   <sub>Figura 2 – Análise SWOT do SEMASA</sub><br>
-  <img src="../assets/swot-semasa.png" width="100%" alt="Quadrante SWOT do SEMASA com forças, fraquezas, oportunidades e ameaças"><br>
+  <img src="assets/negocio/swot-semasa.png" width="100%" alt="Quadrante SWOT do SEMASA com forças, fraquezas, oportunidades e ameaças"><br>
   <sup>Fonte: Autoria própria, adaptado do template da turma, com base nas referências citadas nesta seção.</sup>
 </div>
 
@@ -233,13 +233,13 @@ _Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvi
 
 <div align="center">
   <sub>Figura 3 – Value Proposition Canvas do segmento de munícipes e usuários dos espaços públicos</sub><br>
-  <img src="../assets/vpc-municipe.png" width="100%" alt="Value Proposition Canvas do segmento de munícipes e usuários dos espaços públicos, com produtos e serviços, criadores de ganho e aliviadores de dor de um lado, e ganhos, dores e tarefas do cliente do outro"><br>
+  <img src="assets/negocio/vpc-municipe.png" width="100%" alt="Value Proposition Canvas do segmento de munícipes e usuários dos espaços públicos, com produtos e serviços, criadores de ganho e aliviadores de dor de um lado, e ganhos, dores e tarefas do cliente do outro"><br>
   <sup>Fonte: Autoria própria, adaptado do template da turma, com base em SEMASA (2026a).</sup>
 </div>
 
 <div align="center">
   <sub>Figura 4 – Value Proposition Canvas do segmento de SEMASA e gestão municipal, com as equipes de manutenção</sub><br>
-  <img src="../assets/vpc-semasa.png" width="100%" alt="Value Proposition Canvas do segmento de SEMASA e gestão municipal, com produtos e serviços, criadores de ganho e aliviadores de dor de um lado, e ganhos, dores e tarefas do cliente do outro"><br>
+  <img src="assets/negocio/vpc-semasa.png" width="100%" alt="Value Proposition Canvas do segmento de SEMASA e gestão municipal, com produtos e serviços, criadores de ganho e aliviadores de dor de um lado, e ganhos, dores e tarefas do cliente do outro"><br>
   <sup>Fonte: Autoria própria, adaptado do template da turma, com base em SEMASA (2026a).</sup>
 </div>
 
@@ -257,7 +257,7 @@ _Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvi
 
 <div align="center">
   <sub>Figura 5 – Matriz de Riscos do projeto</sub><br>
-  <img src="../assets/matriz-riscos.png" width="100%" alt="Matriz de Riscos com as ameaças R1 a R11 e as oportunidades OP1 a OP4 posicionadas por probabilidade e impacto"><br>
+  <img src="assets/negocio/matriz-riscos.png" width="100%" alt="Matriz de Riscos com as ameaças R1 a R11 e as oportunidades OP1 a OP4 posicionadas por probabilidade e impacto"><br>
   <sup>Fonte: Autoria própria, no template da turma.</sup>
 </div>
 
@@ -446,19 +446,19 @@ A fonte bivolt de 12 V alimenta um conversor LM2596 ajustado para 5 V; um segund
 
 <div align="center">
   <sub>Figura 6 – Persona 1: Dona Cida, usuária do Ponto de Sombra</sub><br>
-  <img src="../assets/persona-usuario.png" width="100%" alt="Ficha da persona Maria Aparecida, a Dona Cida, aposentada de 68 anos do Centro de Santo André"><br>
+  <img src="assets/usuario/persona-usuario.png" width="100%" alt="Ficha da persona Maria Aparecida, a Dona Cida, aposentada de 68 anos do Centro de Santo André"><br>
   <sup>Fonte: Autoria própria, com base em SEMASA (2026a, 2026b); imagem gerada com ChatGPT e editada no Canva.</sup>
 </div>
 
 <div align="center">
   <sub>Figura 7 – Persona 2: Alice Nunes, gestora ambiental do SEMASA</sub><br>
-  <img src="../assets/persona-gestora.png" width="100%" alt="Ficha da persona Alice Nunes, engenheira ambiental de 41 anos e gestora ambiental do SEMASA"><br>
+  <img src="assets/usuario/persona-gestora.png" width="100%" alt="Ficha da persona Alice Nunes, engenheira ambiental de 41 anos e gestora ambiental do SEMASA"><br>
   <sup>Fonte: Autoria própria, com base em SEMASA (2026a, 2026b); imagem gerada com ChatGPT e editada no Canva.</sup>
 </div>
 
 <div align="center">
   <sub>Figura 8 – Persona 3: Willy Moussa, técnico de manutenção urbana</sub><br>
-  <img src="../assets/persona-tecnico.png" width="100%" alt="Ficha da persona Willy Moussa, técnico de manutenção urbana de 34 anos da Secretaria de Obras e Serviços Urbanos"><br>
+  <img src="assets/usuario/persona-tecnico.png" width="100%" alt="Ficha da persona Willy Moussa, técnico de manutenção urbana de 34 anos da Secretaria de Obras e Serviços Urbanos"><br>
   <sup>Fonte: Autoria própria, com base em SEMASA (2026a, 2026b); imagem gerada com ChatGPT e editada no Canva.</sup>
 </div>
 
@@ -501,7 +501,7 @@ Do início ao fim, a curva segue a sequência 2 → 1 → 2 → 3 → 2. O vale 
 A Figura 9 reúne as cinco fases da jornada atual no modelo visual também usado na Figura 10. Nos dois mapas, o cabeçalho identifica o início e o fim da experiência, a curva usa a escala de 1 a 5 e cada fase apresenta ação, pensamento ilustrativo, sentimento, ponto de contato e oportunidade de melhoria. A cor laranja destaca os vales de cada cenário, e não um valor fixo da escala: na jornada atual, o vale principal aparece na busca pelo refúgio (F02), e a segunda queda ocorre no retorno à rua (F05). As oportunidades indicam possibilidades de aprimoramento, não funcionalidades já implementadas.
 
 <p align="center">Figura 9 – Mapa da jornada atual da Dona Cida</p>
-<p align="center"><img src="../assets/jornada-atual-dona-cida.png" alt="Mapa vertical da jornada atual de Dona Cida em cinco fases, com ações, pensamentos, sentimentos, pontos de contato, oportunidades e curva emocional 2, 1, 2, 3, 2; vales em F02 e F05" width="90%"></p>
+<p align="center"><img src="assets/usuario/jornada-atual-dona-cida.png" alt="Mapa vertical da jornada atual de Dona Cida em cinco fases, com ações, pensamentos, sentimentos, pontos de contato, oportunidades e curva emocional 2, 1, 2, 3, 2; vales em F02 e F05" width="90%"></p>
 <p align="center">Fonte: Autoria própria, com base na persona da Figura 6 e na descrição desta seção.</p>
 
 #### Jornada futura
@@ -527,7 +527,7 @@ A Figura 9 reúne as cinco fases da jornada atual no modelo visual também usado
 &emsp;A Figura 10 apresenta a jornada futura no mesmo modelo visual da jornada atual (Figura 9). A curva emocional fica em 2 nas fases F01 e F02, que continuam sob o calor da rua, sobe para 4 na chegada e na permanência, quando a Dona Cida decide com base na medição local, e volta a 3 na saída. A permanência não chega a 5 porque, nos níveis de atenção e grave, a informação dá segurança para decidir, mas não o alívio completo. Para cada fase, o mapa também registra uma oportunidade de melhoria que permanece mesmo com a solução. Como ganho, a jornada futura aponta ao SEMASA onde o Solaris melhora a experiência e onde ela ainda depende de ações fora do dispositivo.
 
 <p align="center">Figura 10 – Mapa da jornada futura da Dona Cida</p>
-<p align="center"><img src="../assets/jornada-futura-dona-cida.png" alt="Mapa vertical da jornada futura de Dona Cida em cinco fases, com ações, pensamentos, sentimentos, pontos de contato com o Solaris, oportunidades e curva emocional com picos na chegada e na permanência no refúgio" width="90%"></p>
+<p align="center"><img src="assets/usuario/jornada-futura-dona-cida.png" alt="Mapa vertical da jornada futura de Dona Cida em cinco fases, com ações, pensamentos, sentimentos, pontos de contato com o Solaris, oportunidades e curva emocional com picos na chegada e na permanência no refúgio" width="90%"></p>
 <p align="center">Fonte: Autoria própria, com base na persona da Figura 6, nos requisitos das Seções 3.3.1 e 3.3.2 e no modelo da Figura 9.</p>
 
 #### Comparação fase a fase das jornadas
@@ -599,7 +599,7 @@ A consistência do texto foi conferida com a persona, o levantamento, os materia
 &emsp;A Figura 11 ilustra os sete quadros do roteiro na mesma identidade visual dos mapas das jornadas. A Dona Cida mantém os traços da persona da Figura 6, e o dispositivo aparece com o display e os três LEDs previstos nos requisitos. O display usa a organização de linhas do protótipo da Seção 3.4.1, sem acentos, com os níveis e as orientações definidos no RF004 e no RF006. A faixa de cada quadro segue a cor dos mapas: verde nos momentos em que a medição apoia a decisão e laranja naqueles em que a experiência ainda depende da própria percepção ou do calor da rua.
 
 <p align="center">Figura 11 – Storyboard da Dona Cida com o Solaris no Ponto de Sombra</p>
-<p align="center"><img src="../assets/storyboard-dona-cida.png" alt="Storyboard em sete quadros: Dona Cida caminha sob o sol, segue até o Ponto de Sombra, confere o dispositivo em verde, permanece com as orientações no display com o LED amarelo aceso, decide esperar ao ver o nível grave em vermelho, vê a falha do sensor com dois traços no display e retoma o trajeto após conferir o nível" width="90%"></p>
+<p align="center"><img src="assets/usuario/storyboard-dona-cida.png" alt="Storyboard em sete quadros: Dona Cida caminha sob o sol, segue até o Ponto de Sombra, confere o dispositivo em verde, permanece com as orientações no display com o LED amarelo aceso, decide esperar ao ver o nível grave em vermelho, vê a falha do sensor com dois traços no display e retoma o trajeto após conferir o nível" width="90%"></p>
 <p align="center">Fonte: Autoria própria, com base na persona da Figura 6, no roteiro desta seção e nos requisitos das Seções 3.3.1 e 3.3.2.</p>
 
 &emsp;Todas essas reações acontecem no próprio dispositivo e continuam sem internet (RN20). Como ganho, o roteiro define o que cada quadro da ilustração precisa mostrar e aponta ao SEMASA os dois momentos a validar com munícipes: a leitura das cores e o entendimento da falha "--".
@@ -748,7 +748,7 @@ As oito características da ISO/IEC 25010:2011 têm um requisito cada uma, do RN
 
 ### 3.3.4. Matriz de Rastreabilidade (RTM) (sprints 1 a 5)
 
-A matriz relaciona as personas da Seção 3.2.1 aos requisitos funcionais, às regras de negócio e aos casos especificados no [planejamento de testes](outros/planejamento-rn-rtm.md). Os casos CT-RN verificam diretamente cada regra de negócio, enquanto os casos CT-RF complementam os comportamentos funcionais que não são totalmente cobertos por uma RN isolada. No protótipo Wokwi, CT01, CT03, CT07 e CT09 têm capturas nas Figuras 14 a 17; CT02, CT04, CT05, CT06, CT08 e CT10 têm resultados registrados no Monitor Serial na Seção 3.4.1. CT07 e CT08 documentam a versão da Sprint 1, que ainda incluía aviso sonoro. Os CTs físicos CT11–CT22 complementam o rastreamento na Sprint 2. Há evidências de execução física para CT11, CT17 e CT19 na Seção 3.4.2; CT12–CT16, CT18 e CT20–CT22 permanecem pendentes. A tabela também mantém visível a lacuna de rastreabilidade do GPS: o módulo está no escopo, mas ainda não há RF específico para posição ou diagnóstico do receptor. A matriz identifica as evidências disponíveis e mantém como planejados os testes de integração e de sprints futuras. Os requisitos não funcionais da Seção 3.3.3 aparecem em uma segunda tabela, cada um com o caso CT-RNF que verifica sua métrica. Os requisitos do aplicativo (RF026 a RF032) e o cadastro de refúgios com coordenadas (RF011) têm como evidência os casos automatizados dos protótipos web CT-A e CT-D, descritos em [casos-de-teste.md](../assets/prototipos/evidencias/casos-de-teste.md).
+A matriz relaciona as personas da Seção 3.2.1 aos requisitos funcionais, às regras de negócio e aos casos especificados no [planejamento de testes](outros/planejamento-rn-rtm.md). Os casos CT-RN verificam diretamente cada regra de negócio, enquanto os casos CT-RF complementam os comportamentos funcionais que não são totalmente cobertos por uma RN isolada. No protótipo Wokwi, CT01, CT03, CT07 e CT09 têm capturas nas Figuras 14 a 17; CT02, CT04, CT05, CT06, CT08 e CT10 têm resultados registrados no Monitor Serial na Seção 3.4.1. CT07 e CT08 documentam a versão da Sprint 1, que ainda incluía aviso sonoro. Os CTs físicos CT11–CT22 complementam o rastreamento na Sprint 2. Há evidências de execução física para CT11, CT17 e CT19 na Seção 3.4.2; CT12–CT16, CT18 e CT20–CT22 permanecem pendentes. A tabela também mantém visível a lacuna de rastreabilidade do GPS: o módulo está no escopo, mas ainda não há RF específico para posição ou diagnóstico do receptor. A matriz identifica as evidências disponíveis e mantém como planejados os testes de integração e de sprints futuras. Os requisitos não funcionais da Seção 3.3.3 aparecem em uma segunda tabela, cada um com o caso CT-RNF que verifica sua métrica. Os requisitos do aplicativo (RF026 a RF032) e o cadastro de refúgios com coordenadas (RF011) têm como evidência os casos automatizados dos protótipos web CT-A e CT-D, descritos em [casos-de-teste.md](outros/evidencias/prototipo-web/casos-de-teste.md).
 
 | Persona | RF | RN aplicável | Caso de Teste | Evidência ou status da evidência |
 |---------|----|-------------|---------------|---------------------------------|
@@ -761,7 +761,7 @@ A matriz relaciona as personas da Seção 3.2.1 aos requisitos funcionais, às r
 | Dona Cida e Willy Moussa | RF008 | RN20 | CT-RN20 | Planejada para a Sprint 3; sem evidência disponível. |
 | Willy Moussa e Alice Nunes | RF009 | RN08, RN09, RN16 e RN18 | CT-RN08, CT-RN09, CT-RN16 e CT-RN18 | Planejada para a Sprint 3; sem evidência disponível. |
 | Willy Moussa e Alice Nunes | RF010 | RN20 e RN24 | CT-RN20, CT-RN24 e CT-RF010 | Planejada para a Sprint 3; sem evidência disponível. |
-| Alice Nunes e Willy Moussa | RF011 | RN07, RN12 e RN29 | CT-RN07, CT-RN12 e CT-RN29 | Planejada para a Sprint 3 na plataforma. Protótipo web: cadastro com coordenadas em CT-D10 e CT-D11 ([casos de teste](../assets/prototipos/evidencias/casos-de-teste.md)). |
+| Alice Nunes e Willy Moussa | RF011 | RN07, RN12 e RN29 | CT-RN07, CT-RN12 e CT-RN29 | Planejada para a Sprint 3 na plataforma. Protótipo web: cadastro com coordenadas em CT-D10 e CT-D11 ([casos de teste](outros/evidencias/prototipo-web/casos-de-teste.md)). |
 | Alice Nunes e Willy Moussa | RF012 | RN07, RN16 e RN21 | CT-RN07, CT-RN16 e CT-RN21 | Planejada para a Sprint 3; sem evidência disponível. |
 | Willy Moussa e Alice Nunes | RF013 | RN08, RN09, RN11 e RN17 | CT-RN08, CT-RN09, CT-RN11 e CT-RN17 | Planejada para a Sprint 3; sem evidência disponível. |
 | Alice Nunes | RF014 | RN12 e RN21 | CT-RN12 e CT-RN21 | Planejada para a Sprint 3; sem evidência disponível. |
@@ -776,13 +776,13 @@ A matriz relaciona as personas da Seção 3.2.1 aos requisitos funcionais, às r
 | Willy Moussa e Alice Nunes | RF023 | RN23 | CT-RN23 | Planejada para a Sprint 4; sem evidência disponível. |
 | Alice Nunes e Willy Moussa | RF024 | RN23 | CT-RN23 e CT-RF024 | Planejada para a Sprint 4; sem evidência disponível. |
 | Willy Moussa e Alice Nunes | RF025 | RN22 | CT-RN22 | Planejada para a Sprint 4; sem evidência disponível. |
-| Dona Cida e a população em geral | RF026 | RN18 e RN27 | CT-RN27 | Protótipo web: CT-A01, CT-A02 e CT-A10 ([casos de teste](../assets/prototipos/evidencias/casos-de-teste.md)). |
-| Dona Cida e a população em geral | RF027 | RN18 e RN25 | CT-RN25 | Protótipo web: CT-A10 e CT-A11 ([casos de teste](../assets/prototipos/evidencias/casos-de-teste.md)). A varredura de privacidade do código do app está em `src/compartilhado/src/localizacao.test.ts`. |
-| Dona Cida e a população em geral | RF028 | RN18 e RN26 | CT-RN26 | Protótipo web: CT-A02, CT-A03 e CT-A11 ([casos de teste](../assets/prototipos/evidencias/casos-de-teste.md)). |
-| Dona Cida e a população em geral | RF029 | RN02 e RN31 | CT-RN31 e CT-RF029 | Protótipo web: CT-A04 e CT-A05 ([casos de teste](../assets/prototipos/evidencias/casos-de-teste.md)). O mapa e o mapa de calor foram conferidos no navegador, sem captura. |
-| Dona Cida e a população em geral | RF030 | RN02, RN21 e RN28 | CT-RN28 e CT-RF030 | Protótipo web: CT-A06 a CT-A09 ([casos de teste](../assets/prototipos/evidencias/casos-de-teste.md)). O texto do detalhe em cada situação está em `src/app/src/detalhe.test.ts`. |
-| Dona Cida e a população em geral | RF031 | RN04, RN06 e RN30 | CT-RN30 | Protótipo web: orientação de cada nível em `src/app/src/detalhe.test.ts`. O texto ainda precisa ser validado com o SEMASA. |
-| Dona Cida e a população em geral | RF032 | RN05, RN11, RN17, RN20 e RN28 | CT-RN28 | Protótipo web: CT-A07 e CT-A08 ([casos de teste](../assets/prototipos/evidencias/casos-de-teste.md)). Sem internet e dado antigo em `src/app/src/detalhe.test.ts`. |
+| Dona Cida e a população em geral | RF026 | RN18 e RN27 | CT-RN27 | Protótipo web: CT-A01, CT-A02 e CT-A10 ([casos de teste](outros/evidencias/prototipo-web/casos-de-teste.md)). |
+| Dona Cida e a população em geral | RF027 | RN18 e RN25 | CT-RN25 | Protótipo web: CT-A10 e CT-A11 ([casos de teste](outros/evidencias/prototipo-web/casos-de-teste.md)). A varredura de privacidade do código do app está em `src/web/compartilhado/src/localizacao.test.ts`. |
+| Dona Cida e a população em geral | RF028 | RN18 e RN26 | CT-RN26 | Protótipo web: CT-A02, CT-A03 e CT-A11 ([casos de teste](outros/evidencias/prototipo-web/casos-de-teste.md)). |
+| Dona Cida e a população em geral | RF029 | RN02 e RN31 | CT-RN31 e CT-RF029 | Protótipo web: CT-A04 e CT-A05 ([casos de teste](outros/evidencias/prototipo-web/casos-de-teste.md)). O mapa e o mapa de calor foram conferidos no navegador, sem captura. |
+| Dona Cida e a população em geral | RF030 | RN02, RN21 e RN28 | CT-RN28 e CT-RF030 | Protótipo web: CT-A06 a CT-A09 ([casos de teste](outros/evidencias/prototipo-web/casos-de-teste.md)). O texto do detalhe em cada situação está em `src/web/app/src/detalhe.test.ts`. |
+| Dona Cida e a população em geral | RF031 | RN04, RN06 e RN30 | CT-RN30 | Protótipo web: orientação de cada nível em `src/web/app/src/detalhe.test.ts`. O texto ainda precisa ser validado com o SEMASA. |
+| Dona Cida e a população em geral | RF032 | RN05, RN11, RN17, RN20 e RN28 | CT-RN28 | Protótipo web: CT-A07 e CT-A08 ([casos de teste](outros/evidencias/prototipo-web/casos-de-teste.md)). Sem internet e dado antigo em `src/web/app/src/detalhe.test.ts`. |
 
 | Persona | RNF | RF e RN relacionados | Caso de Teste | Evidência ou status da evidência |
 |---------|-----|----------------------|---------------|---------------------------------|
@@ -802,15 +802,15 @@ A tabela abaixo permite partir de cada CT físico para os requisitos que ele ver
 
 | CT físico | RF verificado | RN aplicável | Evidência / resultado observado |
 |-----------|---------------|--------------|---------------------------------|
-| CT11 | RF001, RF002, RF004 e RF005 | RN02 e RN03 | Execução registrada na Figura 18 e no vídeo [CT11 e CT19](../assets/CT11_CT-19.mp4): displays indicam aproximadamente 23,1 °C, 52% UR e CONFORTAVEL, com LED verde; o Serial registra cerca de 23,06 °C e 51,67% UR em momento próximo. A gravação não mostra todas as saídas simultaneamente. |
+| CT11 | RF001, RF002, RF004 e RF005 | RN02 e RN03 | Execução registrada na Figura 18 e no vídeo [CT11 e CT19](assets/prototipo-fisico/videos/CT11_CT-19.mp4): displays indicam aproximadamente 23,1 °C, 52% UR e CONFORTAVEL, com LED verde; o Serial registra cerca de 23,06 °C e 51,67% UR em momento próximo. A gravação não mostra todas as saídas simultaneamente. |
 | CT12 | RF001, RF004 e RF005 | RN02 e RN03 | Pendente de execução e evidência física. |
 | CT13 | RF002, RF004 e RF005 | RN02 e RN03 | Pendente de execução e evidência física. |
 | CT14 | RF001, RF004 e RF005 | RN02 e RN03 | Pendente de execução e evidência física. |
 | CT15 | RF002, RF004 e RF005 | RN02 e RN03 | Pendente de execução e evidência física. |
 | CT16 | RF001, RF002, RF004 e RF005 | RN02 e RN03 | Pendente de execução e evidência física. |
-| CT17 | RF003 e RF005 | — | Vídeo [CT17](../assets/CT-17.mp4): OLED indica falha do AHT10/FALHA SENSOR e LED amarelo sinaliza a falha; a sequência registra a retomada das leituras após reconexão/reinicialização. |
+| CT17 | RF003 e RF005 | — | Vídeo [CT17](assets/prototipo-fisico/videos/CT-17.mp4): OLED indica falha do AHT10/FALHA SENSOR e LED amarelo sinaliza a falha; a sequência registra a retomada das leituras após reconexão/reinicialização. |
 | CT18 | RF001, RF002 e RF005 para a continuidade do monitoramento; GPS sem RF específico | — | Pendente de execução e evidência física; RF de localização a formalizar. |
-| CT19 | RF001, RF002 e RF005 para a continuidade do monitoramento; GPS sem RF específico | — | Vídeo [CT11 e CT19](../assets/CT11_CT-19.mp4): Serial indica “GPS sem dados UART. Caracteres recebidos: 1” enquanto temperatura, umidade, estado e sinalização climática continuam atualizados. |
+| CT19 | RF001, RF002 e RF005 para a continuidade do monitoramento; GPS sem RF específico | — | Vídeo [CT11 e CT19](assets/prototipo-fisico/videos/CT11_CT-19.mp4): Serial indica “GPS sem dados UART. Caracteres recebidos: 1” enquanto temperatura, umidade, estado e sinalização climática continuam atualizados. |
 | CT20 | RF005 | — | Pendente de execução e evidência física. |
 | CT21 | RF005 | — | Pendente de execução e evidência física. |
 | CT22 | RF001, RF002, RF004 e RF005 para a continuidade do monitoramento; GPS sem RF específico | — | Pendente de execução e evidência física; RF de localização a formalizar. |
@@ -883,7 +883,7 @@ Os limites usados nesta versão demonstrativa são: **confortável** quando a te
 
 <div align="center">
   <sub>Figura 12 – Circuito do protótipo inicial simulado no Wokwi.</sub><br>
-  <img src="assets/wokwi/esquema_eletrico_wokwi.png" width="100%" alt="Circuito do protótipo inicial no simulador Wokwi, com ESP32-S3, DHT22, LCD 20x4, LEDs, buzzer e botões"><br>
+  <img src="assets/prototipo-fisico/esquemas/esquema_eletrico_wokwi.png" width="100%" alt="Circuito do protótipo inicial no simulador Wokwi, com ESP32-S3, DHT22, LCD 20x4, LEDs, buzzer e botões"><br>
   <sup>Fonte: Autoria própria.</sup>
 </div>
 
@@ -895,7 +895,7 @@ No circuito completo dessa versão, a parte de monitoramento incluía a ESP32-S3
 
 <div align="center">
   <sub>Figura 13 – Esquema elétrico completo da Sprint 1, versão anterior à retirada do aviso sonoro.</sub><br>
-  <img src="assets/esquema_eletrico_completo.png" width="100%" alt="Esquema elétrico completo da Sprint 1, ainda com buzzer, com alimentação selecionável pela rede ou bateria, conversores step-down, chave geral e circuito de monitoramento"><br>
+  <img src="assets/prototipo-fisico/esquemas/esquema_eletrico_completo.png" width="100%" alt="Esquema elétrico completo da Sprint 1, ainda com buzzer, com alimentação selecionável pela rede ou bateria, conversores step-down, chave geral e circuito de monitoramento"><br>
   <sup>Fonte: Autoria própria.</sup>
 </div>
 
@@ -918,25 +918,25 @@ As **Figuras 14 a 17** registram quatro situações complementares da tabela. A 
 
 <div align="center">
   <sub>Figura 14 – CT01: condição confortável, com LED verde aceso e leitura de 25,6 °C e 50% de umidade no LCD.</sub><br>
-  <img src="assets/wokwi/ct_01.png" width="100%" alt="Captura do Wokwi no CT01: ESP32-S3, DHT22, LCD com temperatura de 25,6 graus Celsius, umidade de 50 por cento e estado confortável; LED verde aceso"><br>
+  <img src="assets/prototipo-fisico/wokwi/ct_01.png" width="100%" alt="Captura do Wokwi no CT01: ESP32-S3, DHT22, LCD com temperatura de 25,6 graus Celsius, umidade de 50 por cento e estado confortável; LED verde aceso"><br>
   <sup>Fonte: Autoria própria, captura do simulador Wokwi (2026).</sup>
 </div>
 
 <div align="center">
   <sub>Figura 15 – CT03: condição grave por temperatura; a captura registra 32,4 °C, acima do limite configurado de 32 °C, com LED vermelho e alarme ativo.</sub><br>
-  <img src="assets/wokwi/ct_03.png" width="100%" alt="Captura do Wokwi no CT03: temperatura de 32,4 graus Celsius, umidade de 50 por cento, estado grave com alarme ativo no LCD, LED vermelho aceso e buzzer sinalizando"><br>
+  <img src="assets/prototipo-fisico/wokwi/ct_03.png" width="100%" alt="Captura do Wokwi no CT03: temperatura de 32,4 graus Celsius, umidade de 50 por cento, estado grave com alarme ativo no LCD, LED vermelho aceso e buzzer sinalizando"><br>
   <sup>Fonte: Autoria própria, captura do simulador Wokwi (2026).</sup>
 </div>
 
 <div align="center">
   <sub>Figura 16 – CT07: alarme grave silenciado pelo botão; o LCD informa o silenciamento e o LED vermelho permanece aceso.</sub><br>
-  <img src="assets/wokwi/ct_07.png" width="100%" alt="Captura do Wokwi no CT07: temperatura de 43,5 graus Celsius, estado grave silenciado no LCD, LED vermelho permanece aceso e Monitor Serial registra o silenciamento do alarme"><br>
+  <img src="assets/prototipo-fisico/wokwi/ct_07.png" width="100%" alt="Captura do Wokwi no CT07: temperatura de 43,5 graus Celsius, estado grave silenciado no LCD, LED vermelho permanece aceso e Monitor Serial registra o silenciamento do alarme"><br>
   <sup>Fonte: Autoria própria, captura do simulador Wokwi (2026).</sup>
 </div>
 
 <div align="center">
   <sub>Figura 17 – CT09: falha simulada do sensor, indicada por leituras indisponíveis no LCD, aviso no Monitor Serial e LED amarelo piscante.</sub><br>
-  <img src="assets/wokwi/ct_09.png" width="100%" alt="Captura do Wokwi no CT09: LCD mostra temperatura e umidade indisponíveis e falha simulada, Monitor Serial registra a falha e LED amarelo aparece aceso durante a piscada"><br>
+  <img src="assets/prototipo-fisico/wokwi/ct_09.png" width="100%" alt="Captura do Wokwi no CT09: LCD mostra temperatura e umidade indisponíveis e falha simulada, Monitor Serial registra a falha e LED amarelo aparece aceso durante a piscada"><br>
   <sup>Fonte: Autoria própria, captura do simulador Wokwi (2026).</sup>
 </div>
 
@@ -1003,13 +1003,13 @@ O buzzer consta no protótipo Wokwi e no esquema completo, mas não aparece inst
 
 <p align="center">Figura 18 – Protótipo físico energizado em 06/11, com ESP32, AHT10, GPS, OLED, LCD 16×2 e LEDs; o estado confortável é indicado nos displays e pelo LED verde.</p>
 <p align="center">
-  <img src="assets/prototipo_fisico/prototipo-fisico-on.jpeg" width="100%" alt="Protótipo físico energizado em protoboard com ESP32, GPS, AHT10, OLED, LCD 16x2 e LEDs; os displays indicam condição confortável e o LED verde está aceso">
+  <img src="assets/prototipo-fisico/fotos/prototipo-fisico-on.jpeg" width="100%" alt="Protótipo físico energizado em protoboard com ESP32, GPS, AHT10, OLED, LCD 16x2 e LEDs; os displays indicam condição confortável e o LED verde está aceso">
 </p>
 <p align="center">Fonte: Registro dos autores (2026).</p>
 
 <p align="center">Figura 19 – Protótipo físico montado, mas desligado, com os displays apagados, antes da energização e da execução dos testes.</p>
 <p align="center">
-  <img src="assets/prototipo_fisico/prototipo-fisico-off.jpeg" width="100%" alt="Protótipo físico montado em protoboard e desligado, com ESP32, GPS, AHT10, OLED, LCD 16x2 e LEDs">
+  <img src="assets/prototipo-fisico/fotos/prototipo-fisico-off.jpeg" width="100%" alt="Protótipo físico montado em protoboard e desligado, com ESP32, GPS, AHT10, OLED, LCD 16x2 e LEDs">
 </p>
 <p align="center">Fonte: Registro dos autores (2026).</p>
 
@@ -1045,13 +1045,13 @@ CT11, CT17 e CT19 foram executados e têm registros audiovisuais relacionados ap
 **CT19 — ausência de dados úteis na UART do GPS.** O Monitor Serial informa “GPS sem dados UART. Caracteres recebidos: 1”; durante o mesmo registro, as leituras de temperatura e umidade e o estado climático continuam sendo atualizados. Essa evidência corresponde ao CT19. O CT18, que requer sentenças do GPS recebidas sem posição válida, permanece pendente.
 
 <p align="center"><strong>Registro audiovisual dos CT11 e CT19 — monitoramento confortável e ausência de dados UART do GPS</strong></p>
-<p align="center"><a href="../assets/CT11_CT-19.mp4">Abrir vídeo dos CT11 e CT19</a></p>
+<p align="center"><a href="assets/prototipo-fisico/videos/CT11_CT-19.mp4">Abrir vídeo dos CT11 e CT19</a></p>
 <p align="center">Fonte: Registro audiovisual dos autores (2026).</p>
 
 **CT17 — falha e recuperação do AHT10.** Durante a falha, o OLED informa “Falha AHT10” e “FALHA SENSOR”, e o LED amarelo sinaliza a indisponibilidade. Na sequência, após o restabelecimento da conexão e a reinicialização do sensor, o Monitor Serial registra a inicialização do AHT10 e as leituras climáticas voltam a aparecer.
 
 <p align="center"><strong>Registro audiovisual do CT17 — falha e recuperação do AHT10</strong></p>
-<p align="center"><a href="../assets/CT-17.mp4">Abrir vídeo do CT17</a></p>
+<p align="center"><a href="assets/prototipo-fisico/videos/CT-17.mp4">Abrir vídeo do CT17</a></p>
 <p align="center">Fonte: Registro audiovisual dos autores (2026).</p>
 
 As Figuras 18 e 19 documentam a montagem energizada e desligada. As execuções comprovadas dos CT11, CT17 e CT19 estão descritas acima. CT12–CT16, CT18 e CT20–CT22 continuam pendentes de execução e evidência.
@@ -1114,14 +1114,14 @@ A tela de detalhe do refúgio mostra o nome, o tipo, o bairro e a distância; o 
 
 #### Fluxos e links dos protótipos navegáveis
 
-Os protótipos navegáveis estão no Figma (arquivo `lizQkKEP0O4rI6byw5lk88`, páginas "App (Solaris)" e "Dashboard"). Os pontos de início dos fluxos principais e de exceção, como login inválido, sessão expirada e perfil sem permissão, estão na seção "Fluxos e vídeo do protótipo do dashboard" de `src/README.md`. Os vídeos dos fluxos estão em `assets/prototipos/`.
+Os protótipos navegáveis estão no Figma (arquivo `lizQkKEP0O4rI6byw5lk88`, páginas "App (Solaris)" e "Dashboard"). Os pontos de início dos fluxos principais e de exceção, como login inválido, sessão expirada e perfil sem permissão, estão na seção "Fluxos e vídeo do protótipo do dashboard" de `src/README.md`. Os vídeos dos fluxos estão em `assets/design/`.
 
 #### Como rodar o código
 
 O código está em `src/`, um workspace Node com três pacotes: o pacote de dados e regras compartilhadas, o dashboard e o app. É preciso Node 20.19 ou superior.
 
 ```bash
-cd src
+cd src/web
 npm ci
 npm run dashboard
 ```
@@ -1130,7 +1130,7 @@ O dashboard sobe em `http://localhost:5173`. Em outro terminal, `npm run app` so
 
 #### Casos de teste e evidências
 
-Os casos de teste dos dois protótipos estão em `assets/prototipos/evidencias/casos-de-teste.md`. Ao todo são 23 casos automatizados, com ID, requisito e regra que cada um verifica, pré-condição, procedimento, pós-condição, resultado esperado e resultado observado. Os onze casos do app (CT-A01 a CT-A11) e os doze do dashboard (CT-D01 a CT-D12) passaram. Os logs da execução estão no mesmo diretório. Esses casos conferem as regras que as telas usam. A tela de sem conexão, a localização (concedida e negada) e a instalação do `.apk` foram conferidas à mão no emulador Android 15, com capturas de tela e o log dos comandos em `assets/prototipos/evidencias/`; a execução manual das telas do dashboard e a instalação em um celular físico ainda estão marcadas como não executadas, com o motivo registrado.
+Os casos de teste dos dois protótipos estão em `document/outros/evidencias/prototipo-web/casos-de-teste.md`. Ao todo são 23 casos automatizados, com ID, requisito e regra que cada um verifica, pré-condição, procedimento, pós-condição, resultado esperado e resultado observado. Os onze casos do app (CT-A01 a CT-A11) e os doze do dashboard (CT-D01 a CT-D12) passaram. Os logs da execução estão no mesmo diretório. Esses casos conferem as regras que as telas usam. A tela de sem conexão, a localização (concedida e negada) e a instalação do `.apk` foram conferidas à mão no emulador Android 15, com capturas de tela e o log dos comandos em `document/outros/evidencias/prototipo-web/`; a execução manual das telas do dashboard e a instalação em um celular físico ainda estão marcadas como não executadas, com o motivo registrado.
 
 #### O que ficou fora dos protótipos
 
@@ -1142,25 +1142,25 @@ O código dos protótipos e os casos de teste foram escritos com apoio do assist
 
 <div align="center">
   <sub>Figura 20 – Dashboard: acesso (login, erro de credencial, sessão expirada e acesso negado) e visão geral dos refúgios.</sub><br>
-  <img src="../assets/prototipos/dashboard-acesso-visao-geral.png" width="100%" alt="Telas de acesso do dashboard (login, erro, sessão expirada e acesso negado) e a visão geral dos refúgios"><br>
+  <img src="../assets/design/dashboard-acesso-visao-geral.png" width="100%" alt="Telas de acesso do dashboard (login, erro, sessão expirada e acesso negado) e a visão geral dos refúgios"><br>
   <sup>Fonte: Autoria própria (2026).</sup>
 </div>
 
 <div align="center">
   <sub>Figura 21 – App: mapa e lista de refúgios próximos, ordenados pela distância, com os filtros.</sub><br>
-  <img src="../assets/prototipos/app-mapa-lista.png" width="100%" alt="Tela do app com mapa e lista de refúgios próximos, com o nível de conforto e os filtros"><br>
+  <img src="../assets/design/app-mapa-lista.png" width="100%" alt="Tela do app com mapa e lista de refúgios próximos, com o nível de conforto e os filtros"><br>
   <sup>Fonte: Autoria própria (2026).</sup>
 </div>
 
 <div align="center">
   <sub>Figura 22 – App: detalhe do refúgio nos níveis confortável, atenção e grave, e nos estados sem dado atual.</sub><br>
-  <img src="../assets/prototipos/app-detalhe-estados.png" width="100%" alt="Telas de detalhe do refúgio do app nos três níveis e nos estados sem dado atual, sem nível"><br>
+  <img src="../assets/design/app-detalhe-estados.png" width="100%" alt="Telas de detalhe do refúgio do app nos três níveis e nos estados sem dado atual, sem nível"><br>
   <sup>Fonte: Autoria própria (2026).</sup>
 </div>
 
 <div align="center">
   <sub>Figura 23 – Dashboard: detalhe do refúgio, histórico em gráficos, dispositivos e cadastro de refúgio e dispositivo.</sub><br>
-  <img src="../assets/prototipos/dashboard-detalhe-historico-cadastro.png" width="100%" alt="Telas do dashboard com o detalhe do refúgio, o histórico em gráficos, os dispositivos e o cadastro"><br>
+  <img src="../assets/design/dashboard-detalhe-historico-cadastro.png" width="100%" alt="Telas do dashboard com o detalhe do refúgio, o histórico em gráficos, os dispositivos e o cadastro"><br>
   <sup>Fonte: Autoria própria (2026).</sup>
 </div>
 

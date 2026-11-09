@@ -41,10 +41,10 @@ Atalho: **[baixar o app para Android (.apk de teste)](#21-baixar-o-app-para-andr
 | Protótipo navegável do app | [Abrir](https://www.figma.com/proto/lizQkKEP0O4rI6byw5lk88/Solaris?page-id=85%3A74&node-id=159-1190&starting-point-node-id=159-1190) |
 | Protótipo navegável do dashboard | [Abrir](https://www.figma.com/proto/lizQkKEP0O4rI6byw5lk88/Solaris?page-id=3%3A31776&node-id=74-1666&starting-point-node-id=74-1666) |
 | Instalador Android de teste (.apk) | [Baixar](#21-baixar-o-app-para-android), com os avisos de uso |
-| Exportações das telas, ícones e vídeos dos fluxos | [`assets/prototipos/`](../assets/prototipos/) (os vídeos ficam no Git LFS: é preciso o `git-lfs` para baixá-los) |
-| Tokens, estilos, componentes e estados | [`assets/prototipos/especificacoes.md`](../assets/prototipos/especificacoes.md) |
-| Consistência entre app e dashboard | [`assets/prototipos/checklist-consistencia.md`](../assets/prototipos/checklist-consistencia.md) |
-| Casos de teste e evidências | [`assets/prototipos/evidencias/casos-de-teste.md`](../assets/prototipos/evidencias/casos-de-teste.md) |
+| Exportações das telas, ícones e vídeos dos fluxos | [`assets/design/`](../assets/design/) (os vídeos ficam no Git LFS: é preciso o `git-lfs` para baixá-los) |
+| Tokens, estilos, componentes e estados | [`document/outros/prototipos/especificacoes.md`](../document/outros/prototipos/especificacoes.md) |
+| Consistência entre app e dashboard | [`document/outros/prototipos/checklist-consistencia.md`](../document/outros/prototipos/checklist-consistencia.md) |
+| Casos de teste e evidências | [`document/outros/evidencias/prototipo-web/casos-de-teste.md`](../document/outros/evidencias/prototipo-web/casos-de-teste.md) |
 
 As outras páginas do Figma (versões anteriores) não valem como referência; a página **Leia-me** resume o estado final.
 
@@ -101,12 +101,12 @@ O app instalado mostra a versão na tela Sobre. Divergências com o Figma: não 
 
 ### 2.4 Gerar o instalador Android
 
-O **Capacitor 7** põe o resultado do `npm run build` (a pasta `dist`) num projeto Android em `src/app/android/`. O app abre em tela cheia, sem a barra do navegador, e **funciona sem internet**: a estrutura e os dados simulados vão dentro do arquivo. Sem rede, o mapa perde as imagens do OpenStreetMap e a fonte cai para a do sistema.
+O **Capacitor 7** põe o resultado do `npm run build` (a pasta `dist`) num projeto Android em `src/web/app/android/`. O app abre em tela cheia, sem a barra do navegador, e **funciona sem internet**: a estrutura e os dados simulados vão dentro do arquivo. Sem rede, o mapa perde as imagens do OpenStreetMap e a fonte cai para a do sistema.
 
-**Requisitos:** JDK 21 e o Android SDK (plataforma 35 e build-tools 35.0.0), pelo Android Studio ou só pelas ferramentas de linha de comando, com `ANDROID_HOME` e `JAVA_HOME` apontando para eles (ou `sdk.dir` em `src/app/android/local.properties`, que não vai para o Git).
+**Requisitos:** JDK 21 e o Android SDK (plataforma 35 e build-tools 35.0.0), pelo Android Studio ou só pelas ferramentas de linha de comando, com `ANDROID_HOME` e `JAVA_HOME` apontando para eles (ou `sdk.dir` em `src/web/app/android/local.properties`, que não vai para o Git).
 
 ```bash
-cd src
+cd src/web
 npm ci
 npm run build -w @solaris/app          # compila o app para a pasta dist
 cd app
@@ -115,9 +115,9 @@ cd android
 ./gradlew assembleDebug                # no Windows: gradlew.bat assembleDebug
 ```
 
-O arquivo sai em `src/app/android/app/build/outputs/apk/debug/app-debug.apk` (cerca de 5 MB). Para a página "Instalar" baixá-lo, ele precisa estar no mesmo site com o nome `solaris.apk` (por exemplo, em `src/app/public/`); isso só será possível quando o site for publicado, na Sprint 5. Até lá, o download é pelo Drive (seção 2.1). O `.apk` **não é versionado** no Git.
+O arquivo sai em `src/web/app/android/app/build/outputs/apk/debug/app-debug.apk` (cerca de 5 MB). Para a página "Instalar" baixá-lo, ele precisa estar no mesmo site com o nome `solaris.apk` (por exemplo, em `src/web/app/public/`); isso só será possível quando o site for publicado, na Sprint 5. Até lá, o download é pelo Drive (seção 2.1). O `.apk` **não é versionado** no Git.
 
-- **Detecção do app instalado:** `estaInstalado()` (em `src/app/src/instalacao.ts`) usa `Capacitor.isNativePlatform()`. Para ver no navegador as telas do app instalado, gere o build com `VITE_APP_INSTALADO=1`.
+- **Detecção do app instalado:** `estaInstalado()` (em `src/web/app/src/instalacao.ts`) usa `Capacitor.isNativePlatform()`. Para ver no navegador as telas do app instalado, gere o build com `VITE_APP_INSTALADO=1`.
 - **Assinatura para distribuir:** o `.apk` de debug só serve para testar. Para distribuir é preciso um de **release**, assinado com uma chave do grupo: gerar o *keystore* com `keytool -genkeypair -v -keystore solaris.jks -alias solaris -keyalg RSA -keysize 2048 -validity 10000`, configurar o `signingConfigs` em `android/app/build.gradle` com a senha em variável de ambiente e rodar `./gradlew assembleRelease`. **O keystore e as senhas nunca vão para o Git**; sem a chave não há como atualizar o app instalado.
 - **`appId`:** `br.edu.inteli.solaris` (em `capacitor.config.ts`); não deve mudar depois que houver gente com o app instalado.
 - **Permissões** (`AndroidManifest.xml`): internet, estado da rede (sem ela o WebView nunca avisa que ficou sem internet) e localização aproximada e precisa (o Android 11 ou anterior exige as duas para o WebView; o app pede só depois do "Permitir"). `allowBackup` está desligado.
@@ -151,7 +151,7 @@ O acesso é uma **simulação**: não há servidor, senha real nem dado pessoal.
 | `alice.nunes@exemplo.invalid` | Administração | Tudo, inclusive o cadastro |
 | `willy.moussa@exemplo.invalid` | Consulta | Leituras, históricos e estados; **não** vê o cadastro |
 
-A senha das duas é `solaris-demo`: **pública de propósito**, igual para todos e não protege nada (fica em `src/dashboard/src/acesso/autenticacao.ts`). A sessão dura 30 minutos sem uso e fica no `sessionStorage` (só id, nome, perfil e validade). Para ver a sessão expirada sem esperar: `http://localhost:5173/#/entrar?motivo=sessao-expirada`.
+A senha das duas é `solaris-demo`: **pública de propósito**, igual para todos e não protege nada (fica em `src/web/dashboard/src/acesso/autenticacao.ts`). A sessão dura 30 minutos sem uso e fica no `sessionStorage` (só id, nome, perfil e validade). Para ver a sessão expirada sem esperar: `http://localhost:5173/#/entrar?motivo=sessao-expirada`.
 
 ### 3.3 Fluxos e vídeo do protótipo do dashboard
 
@@ -168,13 +168,13 @@ O protótipo do Figma tem pontos de início para os fluxos principais e de exce�
 | Sessão expirada | [Abrir](https://www.figma.com/proto/lizQkKEP0O4rI6byw5lk88/Solaris?page-id=3%3A31776&node-id=74-1760&starting-point-node-id=74-1760) |
 | Perfil sem permissão | [Abrir](https://www.figma.com/proto/lizQkKEP0O4rI6byw5lk88/Solaris?page-id=3%3A31776&node-id=74-1804&starting-point-node-id=74-1804) |
 
-O vídeo [`assets/prototipos/dashboard-fluxo.mp4`](../assets/prototipos/dashboard-fluxo.mp4) mostra, em cerca de 2 minutos, o login, a visão geral, os refúgios com problema, o detalhe e o histórico, o cadastro de um dispositivo e os fluxos de exceção. Ele fica no Git LFS (`*.mp4`): é preciso ter o `git-lfs` instalado para baixá-lo junto com o repositório.
+O vídeo [`assets/design/videos/dashboard-fluxo.mp4`](../assets/design/videos/dashboard-fluxo.mp4) mostra, em cerca de 2 minutos, o login, a visão geral, os refúgios com problema, o detalhe e o histórico, o cadastro de um dispositivo e os fluxos de exceção. Ele fica no Git LFS (`*.mp4`): é preciso ter o `git-lfs` instalado para baixá-lo junto com o repositório.
 
 ## 4. Dados e regras
 
 ### 4.1 Contrato de dados
 
-Os nomes dos campos são os mesmos nos dois protótipos e **nenhum campo é dado pessoal**. Os dados simulados ficam em `src/compartilhado/src/dados/` e são **gerados** por `npm run dados` (determinístico; não edite os JSON à mão).
+Os nomes dos campos são os mesmos nos dois protótipos e **nenhum campo é dado pessoal**. Os dados simulados ficam em `src/web/compartilhado/src/dados/` e são **gerados** por `npm run dados` (determinístico; não edite os JSON à mão).
 
 | Entidade | Campos principais |
 |---|---|
@@ -196,7 +196,7 @@ Para o resultado não mudar com o relógio, os protótipos usam um **instante at
 
 ### 4.2 Regras compartilhadas
 
-Em `src/compartilhado/src/regras.ts`. Todas recebem o instante atual como parâmetro, então o resultado não muda com o relógio.
+Em `src/web/compartilhado/src/regras.ts`. Todas recebem o instante atual como parâmetro, então o resultado não muda com o relógio.
 
 | Função | O que faz | Regra |
 |---|---|---|
@@ -211,11 +211,11 @@ Em `src/compartilhado/src/regras.ts`. Todas recebem o instante atual como parâm
 | `pontosDeCalor(linhas)` | Refúgios com leitura atual, que alimentam o mapa de calor | RN17 |
 | `ROTULO_NIVEL`, `ROTULO_STATUS` | Os mesmos nomes nas duas interfaces | RN02, RN11 |
 
-`BAIRROS` (`src/compartilhado/src/bairros.ts`) é a lista fixa de bairros de Santo André com o centro aproximado de cada um; todo bairro dos dados simulados precisa estar nela.
+`BAIRROS` (`src/web/compartilhado/src/bairros.ts`) é a lista fixa de bairros de Santo André com o centro aproximado de cada um; todo bairro dos dados simulados precisa estar nela.
 
 ### 4.3 Design tokens
 
-- **Fonte única:** `src/compartilhado/src/tokens.ts`, com os nomes do Figma. O `tokens.css` (uma variável por token e uma classe por estilo de texto) é **gerado** por `npm run tokens`: não o edite à mão (o teste falha se estiver diferente).
+- **Fonte única:** `src/web/compartilhado/src/tokens.ts`, com os nomes do Figma. O `tokens.css` (uma variável por token e uma classe por estilo de texto) é **gerado** por `npm run tokens`: não o edite à mão (o teste falha se estiver diferente).
 - **Nomes:** `--painel-cor-grave`, `--painel-espaco-4` (dashboard); `--app-cor-conf`, `--app-esp-4`, `--app-alvo-toque` (app). Classes de texto: `.painel-texto-corpo`, `.app-texto-titulo`.
 - **As fontes do código diferem das do Figma:** o dashboard usa Manrope e Playfair Display, e o app usa Atkinson Hyperlegible Next (feita para leitura difícil, como ao sol). O Figma tem DM Sans, Fraunces e Bricolage Grotesque. Tamanhos, alturas de linha, cores e medidas são os do Figma.
 - O app e o dashboard têm estilos visuais próprios: os nomes dos níveis e dos status são iguais, os valores de cor não.
@@ -227,7 +227,7 @@ Em `src/compartilhado/src/regras.ts`. Todas recebem o instante atual como parâm
 **Requisitos:** [Node.js](https://nodejs.org) 20.19 ou mais novo e o npm. Os protótipos não precisam de backend nem de internet (só as fontes e as imagens do mapa vêm da internet; sem ela, o mapa fica na cor de fundo e a lista funciona igual).
 
 ```bash
-cd src
+cd src/web
 npm install          # só na primeira vez
 npm run dashboard    # http://localhost:5173
 npm run app          # http://localhost:5174
@@ -261,23 +261,27 @@ Para abrir o app no celular, com os dois na mesma rede: `npm run app -- --host` 
 
 ```text
 src/
-  package.json          scripts e lista dos pacotes (workspaces)
-  package-lock.json     versões exatas das dependências (fica no Git)
-  compartilhado/        pacote @solaris/compartilhado: o que os dois protótipos usam
-    src/tipos.ts          tipos do contrato de dados
-    src/regras.ts         nível, status, desatualizada, distância e funcionamento
-    src/localizacao.ts    leitura da localização no aparelho (RN18)
-    src/bairros.ts        bairros de Santo André
-    src/calor.ts          cálculo do mapa de calor (a camada do Leaflet fica em calorLeaflet.ts)
-    src/tokens.ts         design tokens (fonte única); tokens.css é gerado
-    src/dados/            dados simulados em JSON (gerados)
-  dashboard/            protótipo do dashboard, porta 5173 (acesso, refugios, historico, dispositivos, manutencao, cadastro, perfil)
-  app/                  protótipo do app, porta 5174
-    capacitor.config.ts   configuração do Capacitor
-    android/              projeto Android gerado pelo Capacitor
-    src/componentes/      telas do app (lista, mapa, detalhe, localização, Sobre, Instalar, Compartilhar)
-    src/instalacao.ts     detecção do app instalado, link do site e nome do .apk
+  README.md             este guia
   firmware/             parte do dispositivo; não faz parte dos protótipos
+  banco/                banco de dados (será criado na Sprint 3)
+  web/                  protótipos web (rode os comandos desta pasta)
+    package.json          scripts e lista dos pacotes (workspaces)
+    package-lock.json     versões exatas das dependências (fica no Git)
+    tsconfig.base.json    configuração do TypeScript, herdada pelos três pacotes
+    compartilhado/        pacote @solaris/compartilhado: o que os dois protótipos usam
+      src/tipos.ts          tipos do contrato de dados
+      src/regras.ts         nível, status, desatualizada, distância e funcionamento
+      src/localizacao.ts    leitura da localização no aparelho (RN18)
+      src/bairros.ts        bairros de Santo André
+      src/calor.ts          cálculo do mapa de calor (a camada do Leaflet fica em calorLeaflet.ts)
+      src/tokens.ts         design tokens (fonte única); tokens.css é gerado
+      src/dados/            dados simulados em JSON (gerados)
+    dashboard/            protótipo do dashboard, porta 5173 (acesso, refugios, historico, dispositivos, manutencao, cadastro, perfil)
+    app/                  protótipo do app, porta 5174
+      capacitor.config.ts   configuração do Capacitor
+      android/              projeto Android gerado pelo Capacitor
+      src/componentes/      telas do app (lista, mapa, detalhe, localização, Sobre, Instalar, Compartilhar)
+      src/instalacao.ts     detecção do app instalado, link do site e nome do .apk
 ```
 
 As telas **só importam** de `@solaris/compartilhado` (o dashboard não importa do app, nem o contrário). Regras de negócio ficam em `regras.ts`, nunca dentro de uma tela, e **nada de cor, espaçamento ou fonte solta** no CSS: use os tokens.
@@ -292,7 +296,7 @@ As telas **só importam** de `@solaris/compartilhado` (o dashboard não importa 
 | `app` | 27 | Instalação e compartilhamento, texto do detalhe em cada situação e casos de teste CT-A01 a CT-A11 |
 | `dashboard` | 73 | Acesso, refúgios, histórico, dispositivos, manutenção, cadastro, perfil e casos de teste CT-D01 a CT-D12 |
 
-Para uma regra nova, escreva o teste ao lado, com um caso feliz e um de borda. Os casos CT estão descritos em [`casos-de-teste.md`](../assets/prototipos/evidencias/casos-de-teste.md).
+Para uma regra nova, escreva o teste ao lado, com um caso feliz e um de borda. Os casos CT estão descritos em [`casos-de-teste.md`](../document/outros/evidencias/prototipo-web/casos-de-teste.md).
 
 ### 5.5 Convenções
 

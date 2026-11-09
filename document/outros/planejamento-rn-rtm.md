@@ -81,15 +81,15 @@ Parte do comportamento planejado já é exercitada pelos casos descritos na Seç
 
 ## Correspondência com os testes dos protótipos web
 
-Os casos abaixo da Seção 3.3.2 que acompanham o aplicativo e o cadastro de refúgios já têm testes automatizados nos protótipos. Os casos CT-A e CT-D estão em [`casos-de-teste.md`](../assets/prototipos/evidencias/casos-de-teste.md) e a matriz de rastreabilidade (Seção 3.3.4) usa essas evidências:
+Os casos abaixo da Seção 3.3.2 que acompanham o aplicativo e o cadastro de refúgios já têm testes automatizados nos protótipos. Os casos CT-A e CT-D estão em [`casos-de-teste.md`](evidencias/prototipo-web/casos-de-teste.md) e a matriz de rastreabilidade (Seção 3.3.4) usa essas evidências:
 
 | Casos planejados | Testes dos protótipos | Cobertura compartilhada |
 |---|---|---|
-| CT-RN25 | CT-A10, CT-A11 e `src/compartilhado/src/localizacao.test.ts` | Leitura única e arredondada, falha que vira posição nula, nada gravado nem enviado e varredura do código do aplicativo. |
+| CT-RN25 | CT-A10, CT-A11 e `src/web/compartilhado/src/localizacao.test.ts` | Leitura única e arredondada, falha que vira posição nula, nada gravado nem enviado e varredura do código do aplicativo. |
 | CT-RN26 | CT-A02, CT-A03 e CT-A11 | Escolha do bairro e lista refeita a partir dele. |
 | CT-RN27 | CT-A01, CT-A02 e CT-A10 | Ordem por distância a partir da posição padrão, do bairro e da posição do aparelho. |
-| CT-RN28 | CT-A07, CT-A08 e `src/app/src/detalhe.test.ts` | Falha de sensor, sem comunicação, leitura antiga e sem internet nunca aparecem como atuais. |
+| CT-RN28 | CT-A07, CT-A08 e `src/web/app/src/detalhe.test.ts` | Falha de sensor, sem comunicação, leitura antiga e sem internet nunca aparecem como atuais. |
 | CT-RN29 | CT-D10 e CT-D11 | Coordenadas válidas aceitas e fora de Santo André recusadas (cadastro do RF011). |
-| CT-RN30 | `src/app/src/detalhe.test.ts` e CT-A06 | Orientação de cada nível e limites dos níveis. |
+| CT-RN30 | `src/web/app/src/detalhe.test.ts` e CT-A06 | Orientação de cada nível e limites dos níveis. |
 | CT-RN31 e CT-RF029 | CT-A04 e CT-A05 | Filtro de refúgios abertos e de tipo. |
-| CT-RF030 | `src/app/src/detalhe.test.ts` e CT-A06 a CT-A09 | Conteúdo do detalhe em cada nível e sem dado técnico. |
+| CT-RF030 | `src/web/app/src/detalhe.test.ts` e CT-A06 a CT-A09 | Conteúdo do detalhe em cada nível e sem dado técnico. |
