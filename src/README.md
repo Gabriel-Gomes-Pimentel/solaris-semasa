@@ -233,7 +233,7 @@ npm run dashboard    # http://localhost:5173
 npm run app          # http://localhost:5174
 ```
 
-| Comando (dentro de `src/`) | O que faz |
+| Comando (dentro de `src/web/`) | O que faz |
 |---|---|
 | `npm run dashboard` / `npm run app` | Abre o protótipo (portas fixas 5173 e 5174; podem rodar juntos) |
 | `npm test` | Roda os testes dos três pacotes (seção 5.4) |
