@@ -84,7 +84,11 @@
 
 # <a name="c2"></a>2. Metodologia (sprint 3)
 
-_Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvimento, citando o referencial teórico. Você deve apenas enunciar os métodos, sem dizer ainda como ele foi aplicado e quais resultados obtidos._
+&emsp;A metodologia mostra ao SEMASA como o grupo organiza a descrição do Solaris, que reúne um dispositivo instalado no refúgio, a comunicação sem fio, uma plataforma em nuvem e as telas usadas pela gestão e pela população. Um sistema com essas partes é distribuído: os componentes ficam em lugares diferentes, podem falhar de forma independente e usam tecnologias distintas, características que a norma de referência aponta como as dificuldades típicas desse tipo de sistema (INTERNATIONAL TELECOMMUNICATION UNION, 1997). Para descrever cada parte sem misturar assuntos, o grupo adota o Modelo de Referência para Processamento Distribuído Aberto, conhecido pela sigla RM-ODP, do inglês *Reference Model of Open Distributed Processing*.
+
+&emsp;O RM-ODP é padronizado em conjunto pela União Internacional de Telecomunicações, nas recomendações ITU-T X.901 a X.904, e pela ISO/IEC, na série 10746. A recomendação X.901, equivalente à ISO/IEC 10746-1, é a visão geral do modelo e apresenta o objetivo e os conceitos principais. Segundo essa recomendação, o modelo não impõe uma ordem de projeto: ele oferece uma estrutura para especificar o sistema por partes, que podem ser trabalhadas separadamente quando são independentes, e deixa claro onde uma decisão limita outra (INTERNATIONAL TELECOMMUNICATION UNION, 1997).
+
+&emsp;A estrutura central do RM-ODP é o ponto de vista, definido como uma subdivisão da especificação do sistema completo que reúne as informações ligadas a uma área de interesse do projeto. A norma define cinco pontos de vista, escolhidos para serem simples e, em conjunto, cobrirem todos os aspectos da arquitetura: empresa, informação, computação, engenharia e tecnologia (INTERNATIONAL TELECOMMUNICATION UNION, 1997). Eles não formam camadas nem seguem uma sequência fixa, e cada um se relaciona com os demais, porque todos descrevem o mesmo sistema. Para o SEMASA, essa divisão faz com que cada tipo de decisão tenha um lugar definido na documentação: o objetivo e as regras do serviço, os dados tratados, as funções do sistema, a comunicação entre as partes e os componentes escolhidos.
 
 # <a name="c3"></a>3. Desenvolvimento e Resultados 
 
@@ -1258,6 +1262,8 @@ IBGE. **Censo Demográfico 2022**: Tabela 9514 – População residente, por se
 INMET. Inmet emite alerta para onda de calor nos próximos dias. **Portal INMET**, Brasília, 8 nov. 2023. Disponível em: https://portal.inmet.gov.br/noticias/inmet-emite-alerta-para-onda-de-calor-nos-pr%C3%B3ximos-dias. Acesso em: 21 out. 2026.
 
 INTERNATIONAL ORGANIZATION FOR STANDARDIZATION. *ISO/IEC 25010:2011*: systems and software engineering: systems and software Quality Requirements and Evaluation (SQuaRE): system and software quality models. 1. ed. Geneva: ISO, 2011. Norma cancelada e substituída pela ISO/IEC 25010:2023. Disponível em: https://www.iso.org/standard/35733.html. Acesso em: 4 nov. 2026.
+
+INTERNATIONAL TELECOMMUNICATION UNION. **ITU-T Recommendation X.901**: information technology: open distributed processing: reference model: overview. Genebra: ITU, 1997. Disponível em: https://www.itu.int/rec/T-REC-X.901-199708-I/en. Acesso em: 9 nov. 2026.
 
 ISC/UFBA. Estudo inédito estima que ondas de calor estiveram associadas a 120 mil mortes no Brasil em duas décadas. **Instituto de Saúde Coletiva da UFBA**, Salvador, 19 jun. 2026. Disponível em: https://isc.ufba.br/estudo-inedito-estima-que-ondas-de-calor-estiveram-associadas-a-120-mil-mortes-no-brasil-em-duas-decadas/. Acesso em: 19 out. 2026. Divulga o relatório *Saúde e Ondas de Calor no Brasil* (MCTI; Fiocruz; ISC/UFBA).
 
