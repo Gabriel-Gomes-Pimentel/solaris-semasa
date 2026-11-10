@@ -1342,7 +1342,8 @@ Um capacitor é um componente formado por duas placas condutoras separadas por u
 Para o capacitor, os dois resistores em paralelo funcionam como um único resistor, chamado de resistência equivalente (*R*<sub>eq</sub>). Em uma ligação em paralelo, o inverso da resistência equivalente é a soma dos inversos de cada resistência (LING; SANNY; MOEBS, 2016). Com dois resistores, a expressão fica assim.
 
 ```math
-R_{eq} = \left(rac{1}{R_1} + rac{1}{R_2}ight)^{-1} = rac{R_1 \, R_2}{R_1 + R_2}
+R_{eq} = \left(rac{1}{R_1} + rac{1}{R_2}
+ight)^{-1} = rac{R_1 \, R_2}{R_1 + R_2}
 ```
 
 O valor de *R*<sub>eq</sub> é sempre menor que o da menor das duas resistências, porque a corrente tem dois caminhos para passar. Com essa troca, o circuito da Figura 24 passa a ter uma fonte, um resistor *R*<sub>eq</sub> e um capacitor em série, que é o circuito RC série dos livros de física.
@@ -1358,7 +1359,8 @@ V_0 - R_{eq} \, rac{dq}{dt} - rac{q}{C} = 0
 Essa é uma equação diferencial, isto é, uma equação que liga a carga à sua taxa de variação. Resolvida com o capacitor descarregado em *t* = 0, ela dá a carga *q*(*t*) = *C* *V*<sub>0</sub> (1 − e<sup>−*t*/τ</sup>). Dividindo a carga pela capacitância, chega-se à tensão no capacitor durante a carga (LING; SANNY; MOEBS, 2016).
 
 ```math
-V_C(t) = V_0 \left(1 - e^{-t/	au}ight), \qquad 	au = R_{eq} \, C
+V_C(t) = V_0 \left(1 - e^{-t/	au}
+ight), \qquad 	au = R_{eq} \, C
 ```
 
 Os símbolos da equação, com o significado e a unidade de cada um, estão na Tabela 15.
@@ -1383,3 +1385,27 @@ A curva de *V*<sub>C</sub>(*t*) é uma exponencial que sobe rápido no início e
 <p align="center">Figura 25 – Tensão no capacitor durante a carga, em porcentagem da tensão da fonte, em função do tempo medido em múltiplos de τ</p>
 <p align="center"><img src="assets/anexos/circuito-rc-curva-carga.svg" alt="Curva exponencial crescente que parte de 0% e se aproxima de 100% da tensão da fonte, com pontos marcados em 63,2% em τ, 86,5% em 2τ, 95,0% em 3τ, 98,2% em 4τ e 99,3% em 5τ, e uma reta tracejada tangente à curva na origem que chega a 100% em τ" width="70%"></p>
 <p align="center">Fonte: Autoria própria, com base em Ling, Sanny e Moebs (2016).</p>
+
+#### 6.1.2. Constante de tempo e seu significado físico
+
+A constante de tempo τ (letra grega tau) é o produto da resistência equivalente pela capacitância, τ = *R*<sub>eq</sub> · *C* (LING; SANNY; MOEBS, 2016). A unidade é o segundo. O ohm equivale a volt por ampère, e o farad equivale a coulomb por volt. Multiplicando os dois, sobra coulomb por ampère, que é o segundo, já que um ampère é um coulomb por segundo.
+
+Fisicamente, τ indica quanto tempo a carga leva. Em *t* = τ, o expoente da equação vale −1, e a tensão no capacitor fica em *V*<sub>C</sub>(τ) = *V*<sub>0</sub> (1 − e<sup>−1</sup>) ≈ 0,632 *V*<sub>0</sub>. Depois de uma constante de tempo, portanto, o capacitor atinge 63,2% da carga total (LING; SANNY; MOEBS, 2016). Como a carga é proporcional à tensão (*q* = *C* *V*<sub>C</sub>), a mesma porcentagem vale para *V*<sub>C</sub>. Com a fonte de 5 V, isso corresponde a cerca de 3,16 V.
+
+O valor de τ também diz se a carga é rápida ou lenta. Um resistor maior limita a corrente e faz a carga chegar mais devagar ao capacitor, e um capacitor maior precisa de mais carga para chegar à mesma tensão. Por isso, quanto maior τ, mais lenta é a carga, e dobrar *R*<sub>eq</sub> ou *C* dobra o tempo necessário para atingir qualquer porcentagem da tensão final.
+
+A inclinação da curva no início traz outra leitura de τ. Em *t* = 0, a corrente é *I*<sub>0</sub> = *V*<sub>0</sub> / *R*<sub>eq</sub> (LING; SANNY; MOEBS, 2016), e a tensão no capacitor sobe a uma taxa de *I*<sub>0</sub> / *C* = *V*<sub>0</sub> / τ. Se essa taxa inicial se mantivesse, o capacitor chegaria à tensão da fonte exatamente em *t* = τ, como mostra a reta tracejada da Figura 25. A subida, porém, desacelera, e em τ a tensão está em 63,2%.
+
+A cada novo intervalo de τ, a diferença que ainda falta para a tensão da fonte cai para cerca de 36,8% (e<sup>−1</sup> ≈ 0,368) do que faltava antes. A Tabela 16 mostra esse avanço nos cinco primeiros múltiplos de τ.
+
+<p align="center">Tabela 16 – Tensão no capacitor em múltiplos da constante de tempo</p>
+
+| Tempo | Fração de *V*<sub>0</sub>, 1 − e<sup>−*t*/τ</sup> | *V*<sub>C</sub> com *V*<sub>0</sub> = 5 V |
+|---|---|---|
+| τ | 63,2% | 3,16 V |
+| 2τ | 86,5% | 4,32 V |
+| 3τ | 95,0% | 4,75 V |
+| 4τ | 98,2% | 4,91 V |
+| 5τ | 99,3% | 4,97 V |
+
+<p align="center">Fonte: Autoria própria, calculado com a equação de *V*<sub>C</sub>(*t*) de Ling, Sanny e Moebs (2016).</p>
