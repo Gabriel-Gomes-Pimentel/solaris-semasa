@@ -1363,7 +1363,7 @@ V_C(t) = V_0 \left(1 - e^{-t/	au}
 ight), \qquad 	au = R_{eq} \, C
 ```
 
-Os símbolos da equação, com o significado e a unidade de cada um, estão na Tabela 15.
+Cada símbolo da equação tem um significado físico e uma unidade no Sistema Internacional (Tabela 15).
 
 <p align="center">Tabela 15 – Símbolos da equação da tensão no capacitor durante a carga</p>
 
@@ -1394,9 +1394,9 @@ Fisicamente, τ indica quanto tempo a carga leva. Em *t* = τ, o expoente da equ
 
 O valor de τ também diz se a carga é rápida ou lenta. Um resistor maior limita a corrente e faz a carga chegar mais devagar ao capacitor, e um capacitor maior precisa de mais carga para chegar à mesma tensão. Por isso, quanto maior τ, mais lenta é a carga, e dobrar *R*<sub>eq</sub> ou *C* dobra o tempo necessário para atingir qualquer porcentagem da tensão final.
 
-A inclinação da curva no início traz outra leitura de τ. Em *t* = 0, a corrente é *I*<sub>0</sub> = *V*<sub>0</sub> / *R*<sub>eq</sub> (LING; SANNY; MOEBS, 2016), e a tensão no capacitor sobe a uma taxa de *I*<sub>0</sub> / *C* = *V*<sub>0</sub> / τ. Se essa taxa inicial se mantivesse, o capacitor chegaria à tensão da fonte exatamente em *t* = τ, como mostra a reta tracejada da Figura 25. A subida, porém, desacelera, e em τ a tensão está em 63,2%.
+A inclinação da curva no início traz outra leitura de τ. Em *t* = 0, a corrente é *I*<sub>0</sub> = *V*<sub>0</sub> / *R*<sub>eq</sub> (LING; SANNY; MOEBS, 2016), e a tensão no capacitor sobe a uma taxa de *I*<sub>0</sub> / *C* = *V*<sub>0</sub> / τ. Se essa taxa inicial se mantivesse, o capacitor chegaria à tensão da fonte exatamente em *t* = τ (reta tracejada da Figura 25). A subida, porém, desacelera, e em τ a tensão está em 63,2%.
 
-A cada novo intervalo de τ, a diferença que ainda falta para a tensão da fonte cai para cerca de 36,8% (e<sup>−1</sup> ≈ 0,368) do que faltava antes. A Tabela 16 mostra esse avanço nos cinco primeiros múltiplos de τ.
+A cada novo intervalo de τ, a diferença que ainda falta para a tensão da fonte cai para cerca de 36,8% (e<sup>−1</sup> ≈ 0,368) do que faltava antes, e a tensão passa de 63,2% em τ para 99,3% em 5τ (Tabela 16).
 
 <p align="center">Tabela 16 – Tensão no capacitor em múltiplos da constante de tempo</p>
 
@@ -1408,4 +1408,10 @@ A cada novo intervalo de τ, a diferença que ainda falta para a tensão da font
 | 4τ | 98,2% | 4,91 V |
 | 5τ | 99,3% | 4,97 V |
 
-<p align="center">Fonte: Autoria própria, calculado com a equação de *V*<sub>C</sub>(*t*) de Ling, Sanny e Moebs (2016).</p>
+<p align="center">Fonte: Autoria própria, com a equação da tensão no capacitor de Ling, Sanny e Moebs (2016).</p>
+
+Depois de 5τ, a tensão passa de 99% do valor final, e a diferença restante fica abaixo de 0,04 V com a fonte de 5 V. O enunciado pede um τ de aproximadamente 60 s (INSTITUTO DE TECNOLOGIA E LIDERANÇA, 2025). Com esse valor, 5τ equivale a 5 min, que é o fim da janela de coleta recomendada para os dados experimentais. A recomendação de concentrar 20 pontos no primeiro minuto acompanha o trecho em que *V*<sub>C</sub> muda mais rápido, já que até τ a tensão sai de 0 V e chega a cerca de 3,16 V.
+
+A propriedade dos 63,2% também permite estimar τ a partir das medidas. Na curva experimental, o instante em que *V*<sub>C</sub> atinge 63,2% da tensão final é uma estimativa direta da constante de tempo do circuito montado, que pode ser comparada com o valor calculado a partir dos componentes.
+
+A equação de *V*<sub>C</sub>(*t*) parte de algumas hipóteses. A fonte mantém *V*<sub>0</sub> constante durante toda a carga, os resistores e o capacitor têm os valores nominais, e o capacitor está totalmente descarregado no início. Na montagem real, a tolerância dos componentes, a resistência interna da fonte e uma carga residual no capacitor podem afastar as medidas desse modelo.
