@@ -117,7 +117,7 @@ As famílias da tabela acima são as do **Figma**. No **código** (escolha do de
 | DM Sans (estilos Painel/… e Comum/…) | Manrope | dashboard |
 | Fraunces (estilos Painel/… e Comum/…) | Playfair Display | dashboard |
 
-A fonte de verdade do código é `src/compartilhado/src/tokens.ts`. Quem for comparar o código com o Figma deve esperar só essa diferença de fonte.
+A fonte de verdade do código é `src/web/compartilhado/src/tokens.ts`. Quem for comparar o código com o Figma deve esperar só essa diferença de fonte.
 
 ## Componentes e estados
 
@@ -156,7 +156,7 @@ Na página **Design System** ficam a fundação e a biblioteca de componentes re
 
 ## Ícones
 
-- **App:** os 23 ícones estão em [`icones/`](icones/) como SVG, com traço de 2,4 px (2,2 px nos de 30 px) e cantos arredondados. Tamanhos: 18, 20, 22, 24, 26, 28, 30 e 38 px. O nome do arquivo é o nome do ícone no Figma, sem o prefixo `icon/`. Cores: as do app (floresta, folha, tinta e branco sobre fundo colorido).
+- **App:** os 23 ícones estão em [`icones/`](../../../assets/design/icones/) como SVG, com traço de 2,4 px (2,2 px nos de 30 px) e cantos arredondados. Tamanhos: 18, 20, 22, 24, 26, 28, 30 e 38 px. O nome do arquivo é o nome do ícone no Figma, sem o prefixo `icon/`. Cores: as do app (floresta, folha, tinta e branco sobre fundo colorido).
 - **Dashboard:** os ícones são vetores de traço fino (busca, setas, chave, alerta, wifi, relógio, bateria, termômetro, gota, planilha e outros) usados como instâncias nas telas. Não foram exportados em lote; use o painel Dev Mode do Figma para copiar o SVG de cada um, ou uma biblioteca de ícones de traço equivalente.
 
 ## Exportações

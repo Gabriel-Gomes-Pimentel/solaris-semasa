@@ -1,9 +1,9 @@
 /**
  * Casos de teste do app (card #78, CT-A01 a CT-A11). Cada caso diz o RF/RN que verifica no título.
- * A execução fica registrada em `assets/prototipos/evidencias/log-app.txt` (saída do `npm test`).
+ * A execução fica registrada em `document/outros/evidencias/prototipo-web/log-app.txt` (saída do `npm test`).
  * A localização no aparelho (card #72) é conferida pela função `lerLocalizacao` (CT-A10 e CT-A11), com o
  * navegador simulado. Os casos que dependem de telas fora desta branch (sem conexão, detalhe) estão em
- * `assets/prototipos/evidencias/casos-de-teste.md` como "não executado".
+ * `document/outros/evidencias/prototipo-web/casos-de-teste.md` como "não executado".
  */
 import { describe, expect, it } from "vitest";
 import {

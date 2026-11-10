@@ -49,26 +49,31 @@ Visão geral do que há na raiz do projeto:
 
 ```text
 .
-├── assets/                  imagens do projeto (personas, jornada, SWOT, VPC e matriz de riscos)
-│   └── prototipos/          telas do Figma, ícones, vídeos dos fluxos, especificações e evidências de teste
+├── assets/                    arquivos gerais do projeto
+│   ├── inteli.png               logo do Inteli
+│   └── design/                  telas do Figma (app e dashboard), ícones e vídeos dos fluxos
 ├── document/
-│   ├── documentacao.md      documentação completa do projeto (seções 1 a 5)
-│   ├── outros/              levantamentos, planejamento de testes e mapa dos requisitos não funcionais
-│   └── assets/              figuras usadas na documentação (esquema elétrico e capturas do Wokwi)
+│   ├── documentacao.md        documentação completa do projeto (seções 1 a 5)
+│   ├── assets/                figuras da documentação, por seção
+│   │   ├── negocio/             cinco forças, SWOT, matriz de riscos e VPCs
+│   │   ├── usuario/             personas, jornadas e storyboard
+│   │   └── prototipo-fisico/    esquemas, fotos, capturas do Wokwi e vídeos dos testes
+│   └── outros/                levantamentos, planejamento de testes e mapa dos requisitos não funcionais
+│       ├── prototipos/          especificações do design e checklist de consistência
+│       └── evidencias/          casos de teste, logs e capturas (prototipo-web/ e prototipo-fisico/)
 ├── src/
-│   ├── compartilhado/       tipos, regras, tokens e dados simulados usados pelo app e pelo dashboard
-│   ├── dashboard/           protótipo web do painel de gestão do SEMASA
-│   ├── app/                 protótipo web do app da população e projeto Android (Capacitor)
-│   ├── firmware/            código do dispositivo (versão da Sprint 1 no simulador Wokwi)
-│   └── README.md            guia dos protótipos: como rodar, instalar o app, regras e testes
-└── README.md                este arquivo
+│   ├── README.md              guia dos protótipos: como rodar, instalar o app, regras e testes
+│   ├── web/                   protótipos web: app/, dashboard/ e compartilhado/ (e os arquivos do npm)
+│   ├── firmware/              código do dispositivo (versão da Sprint 1 no simulador Wokwi)
+│   └── banco/                 banco de dados (será criado na Sprint 3)
+└── README.md                  este arquivo
 ```
 
-- <b>assets</b>: a parte gráfica do projeto. Em <b>prototipos</b> ficam as exportações das telas do Figma, os ícones, os vídeos dos fluxos, as especificações de design e os casos de teste com as evidências.
+- <b>assets</b>: os arquivos gerais do projeto: o logo e, em <b>design</b>, as exportações das telas do Figma, os ícones e os vídeos dos fluxos.
 
-- <b>document</b>: os documentos do projeto. A <b>documentacao.md</b> é o documento principal, e a pasta <b>outros</b> reúne os documentos complementares.
+- <b>document</b>: os documentos do projeto. A <b>documentacao.md</b> é o documento principal, a pasta <b>assets</b> guarda as figuras da documentação organizadas por seção, e a pasta <b>outros</b> reúne os documentos complementares, as especificações de design e as evidências dos testes.
 
-- <b>src</b>: todo o código fonte: os dois protótipos web com o pacote que eles compartilham e o firmware do dispositivo. O guia de cada um está em [src/README.md](src/README.md).
+- <b>src</b>: todo o código fonte, separado por tipo: <b>web</b> (os dois protótipos web com o pacote que eles compartilham), <b>firmware</b> do dispositivo e <b>banco</b> de dados. O guia está em [src/README.md](src/README.md).
 
 - <b>README.md</b>: o guia geral sobre o projeto (o mesmo que você está lendo agora).
 
@@ -77,7 +82,7 @@ Visão geral do que há na raiz do projeto:
 Os protótipos web (dashboard e app) rodam com [Node.js](https://nodejs.org) 20.19 ou mais novo, com dados simulados e sem backend:
 
 ```bash
-cd src
+cd src/web
 npm install
 npm run dashboard    # http://localhost:5173
 npm run app          # http://localhost:5174
