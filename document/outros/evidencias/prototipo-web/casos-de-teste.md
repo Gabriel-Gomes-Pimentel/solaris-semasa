@@ -54,7 +54,7 @@ Nenhum caso executado falhou. Os não executados estão listados abaixo, com o m
 
 ## Conferidos à mão
 
-Casos de tela conferidos por uma pessoa em 06/11/2026, no **emulador Android 15 (API 35)**, com o instalador de depuração `solaris-1.0-debug.apk` (SHA-256 `d6c2add5ed068b065ef2359f5d72eb327366608f427a62e95b5a12e1fa7396ac`, o mesmo arquivo do Google Drive). Cada caso tem uma imagem com as telas, e os comandos e as respostas estão em [`log-apk-emulador.txt`](log-apk-emulador.txt). O comportamento de cada tela também tem testes automatizados (`src/app/src/detalhe.test.ts`, 12 testes do detalhe).
+Casos de tela conferidos por uma pessoa em 06/11/2026, no **emulador Android 15 (API 35)**, com o instalador de depuração `solaris-1.0-debug.apk` (SHA-256 `d6c2add5ed068b065ef2359f5d72eb327366608f427a62e95b5a12e1fa7396ac`, o mesmo arquivo do Google Drive). Cada caso tem uma imagem com as telas, e os comandos e as respostas estão em [`log-apk-emulador.txt`](log-apk-emulador.txt). O comportamento de cada tela também tem testes automatizados (`src/web/app/src/detalhe.test.ts`, 12 testes do detalhe).
 
 | Protótipo | Caso | Como foi conferido | Resultado | Evidência |
 |---|---|---|---|---|

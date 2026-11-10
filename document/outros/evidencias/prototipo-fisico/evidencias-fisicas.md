@@ -6,13 +6,13 @@ Este arquivo reúne duas fotos complementares da montagem e consolida o estado d
 
 <div align="center">
   <sub>Figura 1 – Registro complementar do protótipo em operação; a data de 05/11 foi informada pelo autor e não está gravada na imagem.</sub><br>
-  <img src="montagem/montagem-vista-superior.jpeg" width="100%" alt="Vista superior do protótipo no protoboard; LCD e OLED mostram 23,9 graus Celsius, 52 por cento de umidade e CONFORTAVEL, com o OLED indicando GPS sem dados"><br>
+  <img src="../../../assets/prototipo-fisico/fotos/montagem-vista-superior.jpeg" width="100%" alt="Vista superior do protótipo no protoboard; LCD e OLED mostram 23,9 graus Celsius, 52 por cento de umidade e CONFORTAVEL, com o OLED indicando GPS sem dados"><br>
   <sup>Fonte: Registro dos autores (2026).</sup>
 </div>
 
 <div align="center">
   <sub>Figura 2 – Registro complementar com indicação de falha no LCD; a data de 03/11 foi informada pelo autor e não está gravada na imagem.</sub><br>
-  <img src="montagem/montagem-vista-lateral.jpeg" width="100%" alt="Vista lateral da montagem; o LCD indica FALHA SENSOR e temperatura indisponível, enquanto o OLED ainda mostra CONFORTAVEL"><br>
+  <img src="../../../assets/prototipo-fisico/fotos/montagem-vista-lateral.jpeg" width="100%" alt="Vista lateral da montagem; o LCD indica FALHA SENSOR e temperatura indisponível, enquanto o OLED ainda mostra CONFORTAVEL"><br>
   <sup>Fonte: Registro dos autores (2026).</sup>
 </div>
 
@@ -54,15 +54,15 @@ Os estados abaixo acompanham a Seção 3.4.2 da `dev`: “Executado” significa
 
 | CT | Estado | Evidência | Resultado observado ou pendência |
 |----|--------|-----------|----------------------------------|
-| CT11 | Executado | [Vídeo dos CT11 e CT19](../../../assets/CT11_CT-19.mp4) e Figura 1 | Displays indicam valores próximos de 23,1 °C e 52% UR e `CONFORTAVEL`, com LED verde aceso. Em momento próximo, o Serial registra cerca de 23,06 °C e 51,67% UR. A gravação alterna entre montagem e Serial, sem mostrar todas as saídas no mesmo quadro. A foto complementar registra 23,9 °C e 52%. |
+| CT11 | Executado | [Vídeo dos CT11 e CT19](../../../assets/prototipo-fisico/videos/CT11_CT-19.mp4) e Figura 1 | Displays indicam valores próximos de 23,1 °C e 52% UR e `CONFORTAVEL`, com LED verde aceso. Em momento próximo, o Serial registra cerca de 23,06 °C e 51,67% UR. A gravação alterna entre montagem e Serial, sem mostrar todas as saídas no mesmo quadro. A foto complementar registra 23,9 °C e 52%. |
 | CT12 | Não executado | — | Pendente: atenção por temperatura entre 29 °C e menos de 32 °C. |
 | CT13 | Não executado | — | Pendente: atenção por umidade abaixo de 40%, sem condição grave. |
 | CT14 | Não executado | — | Pendente: estado grave por temperatura a partir de 32 °C. |
 | CT15 | Não executado | — | Pendente: estado grave por umidade abaixo de 30%. |
 | CT16 | Não executado | — | Pendente: transições das faixas com leituras reais do AHT10, sem exigir setpoints decimais exatos. |
-| CT17 | Executado | [Vídeo do CT17](../../../assets/CT-17.mp4); Figura 2 é complementar | O vídeo registra falha do AHT10 sinalizada no OLED e pelo LED amarelo e, após reconexão e reinicialização do sensor, o retorno das leituras no Serial. A foto da Figura 2, por si só, mostra divergência entre LCD e OLED e não comprova a recuperação. |
+| CT17 | Executado | [Vídeo do CT17](../../../assets/prototipo-fisico/videos/CT-17.mp4); Figura 2 é complementar | O vídeo registra falha do AHT10 sinalizada no OLED e pelo LED amarelo e, após reconexão e reinicialização do sensor, o retorno das leituras no Serial. A foto da Figura 2, por si só, mostra divergência entre LCD e OLED e não comprova a recuperação. |
 | CT18 | Não executado | — | Pendente: receber sentenças do GPS sem obter fix válido. A indicação `GPS: sem dados` nas fotos não comprova recebimento de sentenças sem fix. |
-| CT19 | Executado | [Vídeo dos CT11 e CT19](../../../assets/CT11_CT-19.mp4) | Serial informa `GPS sem dados UART. Caracteres recebidos: 1`, enquanto temperatura, umidade e estado climático continuam sendo atualizados. O registro não deve ser confundido com CT18, que exige sentenças recebidas sem fix. |
+| CT19 | Executado | [Vídeo dos CT11 e CT19](../../../assets/prototipo-fisico/videos/CT11_CT-19.mp4) | Serial informa `GPS sem dados UART. Caracteres recebidos: 1`, enquanto temperatura, umidade e estado climático continuam sendo atualizados. O registro não deve ser confundido com CT18, que exige sentenças recebidas sem fix. |
 | CT20 | Não executado | — | Pendente: verificar continuidade das demais saídas durante falha do LCD; o próprio firmware não confirma eletricamente se o display está funcionando. |
 | CT21 | Não executado | — | Pendente: abrir o circuito de cada LED, um por vez, e registrar as demais saídas e a ausência de acendimento do LED interrompido. |
 | CT22 | Não executado | — | Pendente: obter e registrar fix GPS válido com latitude e longitude, mantendo a atualização climática. |

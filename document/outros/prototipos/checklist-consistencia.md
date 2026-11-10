@@ -1,6 +1,6 @@
 # Checklist de consistência entre o app e o dashboard
 
-Conferência feita na entrega da Sprint 2, sobre as páginas **App (Solaris)** e **Dashboard** do Figma, com os requisitos de `document/documentacao.md` (Seções 3.3.1 e 3.3.2) e o contrato de dados de [`src/README.md`](../../src/README.md). Dados simulados: o "agora" é 29/10/2026, 14:35. Resultado: **conferido e sem pendência**; as diferenças que ficam são decisões registradas na seção final.
+Conferência feita na entrega da Sprint 2, sobre as páginas **App (Solaris)** e **Dashboard** do Figma, com os requisitos de `document/documentacao.md` (Seções 3.3.1 e 3.3.2) e o contrato de dados de [`src/README.md`](../../../src/README.md). Dados simulados: o "agora" é 29/10/2026, 14:35. Resultado: **conferido e sem pendência**; as diferenças que ficam são decisões registradas na seção final.
 
 ## 1. Nomes, níveis e status (CR01)
 
@@ -40,7 +40,7 @@ Conferência feita na entrega da Sprint 2, sobre as páginas **App (Solaris)** e
 
 ## 4. Telas e requisitos (CR02)
 
-Cada tela do app (A1 a A6) e do dashboard (P1 a P8) tem o requisito de origem na lista de [`src/README.md`](../../src/README.md). A tela nova de pedir a permissão da localização está em A2 (RN18) e os chamados de manutenção (#11 a #15) estão em P7 (RF019 e RN17).
+Cada tela do app (A1 a A6) e do dashboard (P1 a P8) tem o requisito de origem na lista de [`src/README.md`](../../../src/README.md). A tela nova de pedir a permissão da localização está em A2 (RN18) e os chamados de manutenção (#11 a #15) estão em P7 (RF019 e RN17).
 
 ## 5. Restrições do TAPI (CR04)
 

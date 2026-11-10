@@ -1,6 +1,6 @@
 # Organização de pastas e assets (levantamento e proposta)
 
-Levantamento feito em 09/11/2026 sobre a `dev` (commit `34c1878`), para o card #153. Este documento só **descreve e propõe**: nenhum arquivo foi movido. A movimentação e a atualização dos links são o card #154.
+Levantamento feito em 09/11/2026 sobre a `dev` (commit `34c1878`), para o card #153. Este documento **descreve e propõe**. A movimentação e a atualização dos links foram feitas no card #154 (as seções 3 e 4 descrevem o resultado; os caminhos "atuais" e "antigos" das seções 1, 4 e 5 são os de antes da mudança).
 
 ## 1. Situação atual
 
