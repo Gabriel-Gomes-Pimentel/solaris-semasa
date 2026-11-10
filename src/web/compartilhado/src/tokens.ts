@@ -3,7 +3,7 @@
  *
  * Esta é a ÚNICA fonte dos tokens no código: o arquivo `tokens.css` é gerado a partir daqui
  * (`npm run tokens`) e um teste confere que os dois continuam iguais. Os nomes são os mesmos do Figma.
- * Fonte de referência: `assets/prototipos/especificacoes.md`.
+ * Fonte de referência: `document/outros/prototipos/especificacoes.md`.
  *
  * ATENÇÃO: as FONTES do código são diferentes das do Figma (decisão para o código, sem mudar o Figma): o Figma usa
  * DM Sans, Fraunces e Bricolage Grotesque; aqui são Manrope, Playfair Display e Atkinson Hyperlegible Next.
