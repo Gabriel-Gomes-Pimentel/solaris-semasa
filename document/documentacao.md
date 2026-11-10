@@ -1271,6 +1271,8 @@ JORNAL DA USP. Plataforma de monitoramento das áreas verdes urbanas permite des
 
 LIBELIUM. Libelium releases smart cities sensor platform for precise urban monitoring. **Libelium World**, 5 maio 2015. Disponível em: https://www.libelium.com/libeliumworld/new-smart-cities-platform-air-quality-dust-sound-light-precision-sensors/. Acesso em: 21 out. 2026.
 
+LING, Samuel J.; SANNY, Jeff; MOEBS, William. *University physics*: volume 2. Houston: OpenStax, 2016. Seções 10.2, Resistors in series and parallel, e 10.5, RC circuits. Disponível em: https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits. Acesso em: 10 nov. 2026.
+
 MAKERHERO. **Kit de parafusos Phillips M3 de nylon 6 mm**. [S.l.]: MakerHero, [s.d.]a. Disponível em: https://www.makerhero.com/produto/kit-de-parafusos-phillips-m3-de-nylon-6mm/. Acesso em: 22 out. 2026.
 
 MAKERHERO. **Resistor 220 Ω 1/4 W**. [S.l.]: MakerHero, [s.d.]b. Disponível em: https://www.makerhero.com/produto/resistor-220%CF%89-1-4w/. Acesso em: 22 out. 2026.
@@ -1332,3 +1334,52 @@ O circuito estudado aparece na Figura 24. Uma fonte de 5 V, que no experimento �
 <p align="center">Figura 24 – Circuito RC estudado, com os resistores R1 e R2 em paralelo e em série com o capacitor C</p>
 <p align="center"><img src="assets/anexos/circuito-rc-esquema.svg" alt="Esquema elétrico com uma fonte de 5 V ligada a dois resistores em paralelo, R1 e R2, que estão em série com um capacitor C; a tensão VC é medida nos terminais do capacitor" width="70%"></p>
 <p align="center">Fonte: Autoria própria, com base em Instituto de Tecnologia e Liderança (2025).</p>
+
+#### 6.1.1. Fundamentação teórica
+
+Um capacitor é um componente formado por duas placas condutoras separadas por um material isolante. Ligado a uma fonte, ele acumula carga elétrica nas placas e guarda energia no campo elétrico entre elas. A tensão entre as placas é proporcional à carga acumulada, segundo a relação *C* = *q* / *V*<sub>C</sub>, em que *q* é a carga e *C* é a capacitância, medida em farads (F) (LING; SANNY; MOEBS, 2016).
+
+Para o capacitor, os dois resistores em paralelo funcionam como um único resistor, chamado de resistência equivalente (*R*<sub>eq</sub>). Em uma ligação em paralelo, o inverso da resistência equivalente é a soma dos inversos de cada resistência (LING; SANNY; MOEBS, 2016). Com dois resistores, a expressão fica assim.
+
+```math
+R_{eq} = \left(rac{1}{R_1} + rac{1}{R_2}ight)^{-1} = rac{R_1 \, R_2}{R_1 + R_2}
+```
+
+O valor de *R*<sub>eq</sub> é sempre menor que o da menor das duas resistências, porque a corrente tem dois caminhos para passar. Com essa troca, o circuito da Figura 24 passa a ter uma fonte, um resistor *R*<sub>eq</sub> e um capacitor em série, que é o circuito RC série dos livros de física.
+
+No instante em que o circuito é fechado, o capacitor está descarregado e *V*<sub>C</sub> vale zero. Toda a tensão da fonte fica sobre o resistor, e a corrente começa no seu valor máximo, *I*<sub>0</sub> = *V*<sub>0</sub> / *R*<sub>eq</sub>. À medida que a carga se acumula, *V*<sub>C</sub> sobe e sobra menos tensão para o resistor, o que reduz a corrente. Com menos corrente, a carga chega mais devagar, e *V*<sub>C</sub> cresce cada vez mais lentamente. A tensão no capacitor se aproxima da tensão da fonte sem ultrapassá-la, e a corrente tende a zero (LING; SANNY; MOEBS, 2016).
+
+A lei das malhas de Kirchhoff descreve esse comportamento. Ela diz que a soma das tensões ao longo de um caminho fechado do circuito é zero. Como a corrente é a variação da carga no tempo (*I* = d*q*/d*t*), a malha do circuito RC fica da seguinte forma.
+
+```math
+V_0 - R_{eq} \, rac{dq}{dt} - rac{q}{C} = 0
+```
+
+Essa é uma equação diferencial, isto é, uma equação que liga a carga à sua taxa de variação. Resolvida com o capacitor descarregado em *t* = 0, ela dá a carga *q*(*t*) = *C* *V*<sub>0</sub> (1 − e<sup>−*t*/τ</sup>). Dividindo a carga pela capacitância, chega-se à tensão no capacitor durante a carga (LING; SANNY; MOEBS, 2016).
+
+```math
+V_C(t) = V_0 \left(1 - e^{-t/	au}ight), \qquad 	au = R_{eq} \, C
+```
+
+Os símbolos da equação, com o significado e a unidade de cada um, estão na Tabela 15.
+
+<p align="center">Tabela 15 – Símbolos da equação da tensão no capacitor durante a carga</p>
+
+| Símbolo | Significado | Unidade no SI |
+|---|---|---|
+| *V*<sub>C</sub>(*t*) | Tensão entre os terminais do capacitor no instante *t* | volt (V) |
+| *V*<sub>0</sub> | Tensão da fonte, que é o valor final de *V*<sub>C</sub> (5 V no experimento) | volt (V) |
+| *t* | Tempo contado a partir do fechamento do circuito | segundo (s) |
+| τ | Constante de tempo do circuito, igual a *R*<sub>eq</sub> · *C* | segundo (s) |
+| *R*<sub>eq</sub> | Resistência equivalente de *R*<sub>1</sub> e *R*<sub>2</sub> em paralelo | ohm (Ω) |
+| *C* | Capacitância do capacitor (2200 µF no experimento) | farad (F) |
+| *q*(*t*) | Carga acumulada nas placas do capacitor no instante *t* | coulomb (C) |
+| e | Número de Euler, base do logaritmo natural, aproximadamente 2,718 | adimensional |
+
+<p align="center">Fonte: Autoria própria, com base em Ling, Sanny e Moebs (2016) e Instituto de Tecnologia e Liderança (2025).</p>
+
+A curva de *V*<sub>C</sub>(*t*) é uma exponencial que sobe rápido no início e se achata perto da tensão da fonte (Figura 25). Para que a mesma curva valha para qualquer circuito RC, o tempo aparece em múltiplos de τ e a tensão em porcentagem de *V*<sub>0</sub>.
+
+<p align="center">Figura 25 – Tensão no capacitor durante a carga, em porcentagem da tensão da fonte, em função do tempo medido em múltiplos de τ</p>
+<p align="center"><img src="assets/anexos/circuito-rc-curva-carga.svg" alt="Curva exponencial crescente que parte de 0% e se aproxima de 100% da tensão da fonte, com pontos marcados em 63,2% em τ, 86,5% em 2τ, 95,0% em 3τ, 98,2% em 4τ e 99,3% em 5τ, e uma reta tracejada tangente à curva na origem que chega a 100% em τ" width="70%"></p>
+<p align="center">Fonte: Autoria própria, com base em Ling, Sanny e Moebs (2016).</p>
