@@ -1,6 +1,6 @@
 # Evidências complementares do protótipo físico (Seção 3.4.2)
 
-Este arquivo reúne duas fotos complementares da montagem e consolida o estado dos casos CT11 a CT22 com a documentação da Seção 3.4.2 na `dev`. Os registros audiovisuais dos CTs executados estão na pasta `assets/` do repositório. As figuras abaixo têm numeração local e não substituem as Figuras 18 e 19 da documentação principal.
+Este arquivo reúne duas fotos complementares da montagem e consolida o estado dos casos CT11 a CT22 com a documentação da Seção 3.4.2 na `dev`. Os registros audiovisuais dos CTs executados estão na pasta `assets/` do repositório. As figuras abaixo têm numeração local e não substituem as Figuras 19 e 20 da documentação principal.
 
 ## 1. Montagem
 
@@ -16,7 +16,7 @@ Este arquivo reúne duas fotos complementares da montagem e consolida o estado d
   <sup>Fonte: Registro dos autores (2026).</sup>
 </div>
 
-A Figura 1 é uma foto distinta da montagem energizada registrada em 06/11 na Figura 18 da documentação principal. A Figura 2 é um registro pontual: o LCD indica falha do sensor, mas o OLED ainda exibe conforto. Portanto, ela documenta uma divergência visual entre saídas e, isoladamente, não comprova o procedimento completo nem a recuperação do CT17.
+A Figura 1 é uma foto distinta da montagem energizada registrada em 06/11 na Figura 19 da documentação principal. A Figura 2 é um registro pontual: o LCD indica falha do sensor, mas o OLED ainda exibe conforto. Portanto, ela documenta uma divergência visual entre saídas e, isoladamente, não comprova o procedimento completo nem a recuperação do CT17.
 
 ### Convenção de cores dos fios
 
