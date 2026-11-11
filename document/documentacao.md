@@ -1473,3 +1473,20 @@ R_2 = \frac{27\,273 \times 82\,000}{82\,000 - 27\,273} = \frac{2{,}2364 \times 1
 O mesmo resultado sai pela soma dos inversos. Como 1/*R*<sub>eq</sub> = 1/*R*<sub>1</sub> + 1/*R*<sub>2</sub>, vale 1/*R*<sub>2</sub> = 1/27 273 − 1/82 000 = 3,667 × 10<sup>−5</sup> − 1,220 × 10<sup>−5</sup> = 2,447 × 10<sup>−5</sup> S, e o inverso desse número é *R*<sub>2</sub> ≈ 40,9 kΩ. A unidade S é o siemens, o inverso do ohm.
 
 O enunciado aceita τ entre 50 s e 70 s, e as resistências equivalentes dessa faixa (22,7 kΩ e 31,8 kΩ) levam, pela mesma expressão, a valores de *R*<sub>2</sub> entre cerca de 31,4 kΩ e 52,0 kΩ. Qualquer resistor dessa faixa mantém o circuito dentro da margem do enunciado, e o valor de 40,9 kΩ leva a τ = 60 s.
+
+#### 6.2.3. Escolha do R2 entre os valores disponíveis
+
+O enunciado pede o resistor da Tabela 2 que mais se aproxima do valor calculado, de 40,9 kΩ (INSTITUTO DE TECNOLOGIA E LIDERANÇA, 2025). Para cada candidato, a Tabela 18 mostra a diferença para o valor calculado, a resistência equivalente com *R*<sub>1</sub> = 82 kΩ e a constante de tempo resultante, obtida de τ = *R*<sub>eq</sub> · *C* com *C* = 2,2 × 10<sup>−3</sup> F.
+
+<p align="center">Tabela 18 – Comparação dos valores disponíveis de R2 com o valor calculado</p>
+
+| *R*<sub>2</sub> | Diferença para 40,9 kΩ | *R*<sub>eq</sub> | τ | Diferença para 60 s | Dentro de 50 s a 70 s |
+|---|---|---|---|---|---|
+| 33 kΩ | 7,9 kΩ | 23,5 kΩ | 51,8 s | −8,2 s | Sim |
+| 39 kΩ | 1,9 kΩ | 26,4 kΩ | 58,1 s | −1,9 s | Sim |
+| 43 kΩ | 2,1 kΩ | 28,2 kΩ | 62,1 s | +2,1 s | Sim |
+| 47 kΩ | 6,1 kΩ | 29,9 kΩ | 65,7 s | +5,7 s | Sim |
+
+<p align="center">Fonte: Autoria própria, com base em Instituto de Tecnologia e Liderança (2025) e na expressão de Ling, Sanny e Moebs (2016).</p>
+
+Os quatro valores mantêm τ dentro da margem do enunciado, e a escolha depende apenas da proximidade com o valor calculado. O resistor de 39 kΩ é o mais próximo, com diferença de 1,9 kΩ, seguido pelo de 43 kΩ, com 2,1 kΩ. O grupo seleciona, portanto, *R*<sub>2</sub> = 39 kΩ.
