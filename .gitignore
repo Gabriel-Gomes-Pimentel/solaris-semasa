@@ -39,3 +39,8 @@
 
 # Instruções locais para assistentes de IA
 /AGENTS.md
+
+# Segredos do banco e das chaves (card #156): nunca vão para o Git
+.env
+.env.*
+!.env.example
