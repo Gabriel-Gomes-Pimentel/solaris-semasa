@@ -77,10 +77,10 @@ Restrições: o funcionamento é "24 h" **ou** "dias + abre + fecha" (nunca os d
 | `localizacao_descritiva` | `text` | sim | Onde o aparelho está no refúgio | RF011 |
 | `situacao` | `text` | sim | `ativo`, `inativo` ou `em_manutencao` (padrão `ativo`) | RF011 |
 | `intervalo_envio_s` | `integer` | sim | **Mínimo de 30** (padrão 60) | **RN24**; base de RN05 e RN11 |
-| `firmware` | `text` | não | Versão instalada | Dispositivos |
+| `firmware` | `text` | não | Versão instalada, preenchida à mão no cadastro (não vem na mensagem MQTT) | Dispositivos (seção 8, item 1) |
 | `proxima_manutencao` | `date` | não | Data da próxima manutenção | Dispositivos |
-| `bateria_pct` | `smallint` | não | De 0 a 100; nulo com o aparelho desligado | Dispositivos (ver seção 8, item 1) |
-| `sinal_wifi_dbm` | `smallint` | não | Nulo sem sinal | Dispositivos (ver seção 8, item 1) |
+| `bateria_pct` | `smallint` | não | De 0 a 100; **sem origem no MVP: fica nulo** | Dispositivos (seção 8, item 1) |
+| `sinal_wifi_dbm` | `smallint` | não | Nulo sem sinal; **sem origem no MVP: fica nulo** | Dispositivos (seção 8, item 1) |
 | `criado_em` | `timestamptz` | sim | Padrão `now()` | — |
 
 "Em manutenção" é a **situação do cadastro**, não um status (RN11). O formato `RC-NN` limita a 99 dispositivos; se a rede passar disso, o padrão passa a três dígitos (a regra de formato é uma só, no cadastro).
@@ -108,7 +108,7 @@ Rotacionar a chave troca o hash e o `chave_final`, atualiza `criada_em` e limpa 
 | `estado_operacional` | `text` | sim | `em_operacao` ou `falha_sensor` | RF013, RN08 |
 | `temperatura_c` | `numeric(4,1)` | não | Ver a restrição abaixo | RF001, RN01, RN08 |
 | `umidade_pct` | `numeric(4,1)` | não | Ver a restrição abaixo | RF002, RN01, RN08 |
-| `temperatura_rua_c` | `numeric(4,1)` | não | Temperatura da estação de referência, que **não vem do dispositivo** | Dashboard (ver seção 8, item 2) |
+| `temperatura_rua_c` | `numeric(4,1)` | não | Temperatura da estação de referência, que **não vem do dispositivo**; **sem carga no MVP: fica nulo** | Dashboard (seção 8, item 2) |
 
 Restrições:
 
@@ -130,8 +130,9 @@ Uma leitura pertence a um refúgio **por meio do dispositivo**: como o dispositi
 | `aberto_em` | `timestamptz` | sim | Abertura, manual ou automática (padrão `now()`) | RF019, RN17 |
 | `prazo` | `date` | não | Nulo enquanto não for definido | Manutenção |
 | `equipe` | `text` | não | Equipe de campo; nulo enquanto não for atribuída | Manutenção |
+| `encerrado_em` | `timestamptz` | não | Nulo enquanto o chamado está aberto | Manutenção (seção 8, item 4) |
 
-A **prioridade** e a **situação** do chamado (em manutenção, em andamento, aberto sem responsável) são calculadas, não guardadas. O MVP não tem encerramento de chamado (ver seção 8, item 4).
+A **prioridade** e a **situação** do chamado (em manutenção, em andamento, aberto sem responsável) são calculadas, não guardadas. Chamado aberto é o que tem `encerrado_em` nulo, e a tela de Manutenção lista os abertos. O `encerrado_em` é detalhe do RF019, sem requisito novo (seção 8, item 4).
 
 ### 2.7 `usuario`
 
@@ -146,7 +147,7 @@ A **prioridade** e a **situação** do chamado (em manutenção, em andamento, a
 | `cadastrado_por` | `text` | não | Chave estrangeira de `usuario`: quem autorizou o cadastro | **RN12** |
 | `criado_em` | `timestamptz` | sim | Padrão `now()` | — |
 
-Só `nome`, `email` e a senha existem, como na Tabela 3 da política de privacidade: **sem** foto, telefone, cargo ou setor. Se a autenticação ficar com o serviço de login do Supabase (decisão do #156), `email` e `senha_hash` moram nele, e esta tabela guarda `id`, `nome`, `perfil`, `ativo` e `cadastrado_por`.
+Só `nome`, `email` e a senha existem, como na Tabela 3 da política de privacidade: **sem** foto, telefone, cargo ou setor. A proposta é usar o serviço de login do Supabase (decisão do #156): `email` e `senha_hash` moram nele, e esta tabela guarda `id`, `nome`, `perfil`, `ativo` e `cadastrado_por`.
 
 ### 2.8 `registro_acesso`
 
@@ -236,8 +237,8 @@ Cada tela só usa campos do modelo (critério CR01).
 | Visão geral | `refugio`; `ultima_leitura`; `status` e `desatualizada` calculados | RF015, RF018, RN05, RN11 |
 | Refúgios | `refugio` (inclui `endereco`, `responsavel`, `comodidades`, coordenadas); `ultima_leitura` com `temperatura_rua_c`; `dispositivo`; `chamado` | RF015, RN02, RN05, RN11, RN17 |
 | Histórico | `leitura` por refúgio e período; falha de sensor como lacuna; ocorrências calculadas | RF016, RF017, RN08, RN09, RN10, RN16 |
-| Dispositivos | `dispositivo` (`situacao`, `bateria_pct`, `sinal_wifi_dbm`, `firmware`, `proxima_manutencao`); `credencial_dispositivo.chave_final`; sensores deduzidos do status | RF012, RF018, RF019, RN11, RN21 |
-| Manutenção | `chamado` + `dispositivo`; prioridade calculada; exportação em CSV sem a chave | RF019, RN17 |
+| Dispositivos | `dispositivo` (`situacao`, `bateria_pct`, `sinal_wifi_dbm`, `firmware`, `proxima_manutencao`); `credencial_dispositivo.chave_final`; sensores deduzidos do status; bateria e sinal aparecem como "—" quando nulos | RF012, RF018, RF019, RN11, RN21 |
+| Manutenção | `chamado` abertos (`encerrado_em` nulo) + `dispositivo`; prioridade calculada; exportação em CSV sem a chave | RF019, RN17 |
 | Cadastro | `refugio`, `dispositivo` e `credencial_dispositivo`; validações de RN07, RN24 e RN29 | RF011, RF012, RN07, RN12, RN24, RN29 |
 | Perfil | `usuario` (`nome`, `email`, `senha_hash`) | RF014, RN12 |
 
@@ -274,18 +275,20 @@ Nenhuma restrição foi violada pelos dados simulados.
 
 ## 8. Lacunas e decisões pendentes
 
-Pontos que o levantamento encontrou e que não têm resposta nos requisitos atuais. Cada um precisa de decisão do grupo antes do #157.
+Pontos que o levantamento encontrou e que não têm resposta nos requisitos atuais. Cada linha traz a proposta do modelo e quem decide. **Nenhum bloqueia o #157**: com as propostas, as colunas sem origem ficam opcionais.
 
-1. **Bateria e sinal Wi-Fi (`bateria_pct`, `sinal_wifi_dbm`).** As telas de Dispositivos os mostram, mas a mensagem MQTT do RNF06 tem só cinco campos (identificador, temperatura, umidade, coleta e estado) e nenhum RF os pede. Opções: incluí-los na mensagem (muda o RF013 e o RNF06) ou mantê-los no cadastro, atualizados à parte. Até lá ficam como colunas opcionais de `dispositivo`.
-2. **`temperatura_rua_c`.** O dashboard a mostra no gráfico como "temperatura da cidade", mas ela vem de uma estação de referência, não do dispositivo, e nenhum RF define a fonte. Está ligada à oportunidade OP2 (validar as leituras com a Defesa Civil). Fica opcional em `leitura`; a fonte real é uma decisão futura.
-3. **`recebida_em`.** A RN05 e a RN11 falam em mensagem **recebida**, e o contrato dos protótipos só tem `coletada_em`. Depois de uma queda de WiFi (RN20), os dois momentos diferem. O modelo acrescenta `recebida_em`; o RNF03 também o usa para medir o atraso até o painel.
-4. **Encerramento de chamado.** Os protótipos não têm chamado concluído. O RF019 só pede destacar os dispositivos que precisam de manutenção. Se o grupo quiser histórico de manutenção, `chamado` ganha `encerrado_em`.
-5. **Autenticação.** Se o login ficar com o serviço do Supabase, `usuario.email` e `usuario.senha_hash` saem desta tabela (seção 2.7). Decisão do #156.
-6. **Água (RF020 a RF025, RN13, RN22 e RN23).** Está na Sprint 4 e fora deste modelo. A entidade futura seria `consumo_agua` (`dispositivo_id`, `inicio`, `fim`, `volume_l` nulo sem sensor calibrado).
-7. **Trocar um dispositivo de refúgio.** Não é suportado no MVP (a leitura aponta para o dispositivo, e o refúgio vem dele). Se virar necessidade, `leitura` passa a guardar `refugio_id`.
-8. **Formato `RC-NN`.** Limita a 99 dispositivos (ver a seção 2.3).
-9. **Retenção das leituras.** O RF017 manda guardar durante o "período de retenção configurado", que ainda não foi definido. A política de privacidade diz "enquanto durar o programa". O prazo precisa ser fechado com o SEMASA.
-10. **Código de erro do detalhe do dispositivo.** A tela mostra "Sem resposta (erro E02)" quando há falha de sensor. É texto fixo do protótipo: o dispositivo não envia código de erro (RNF06), então o banco não guarda esse dado. Se o código virar requisito, entra na mensagem e em `leitura`.
+| # | Ponto | Proposta | Quem decide |
+|---|---|---|---|
+| 1 | **Bateria, sinal Wi-Fi e firmware.** As telas de Dispositivos os mostram, mas a mensagem MQTT (RNF06) tem só cinco campos e nenhum RF os pede. A BOM não tem nada que meça a bateria. | Não estender a mensagem agora. `bateria_pct` e `sinal_wifi_dbm` ficam opcionais e nulos (o dashboard mostra "—"); o `firmware` é preenchido no cadastro. Estender a mensagem mudaria o RF013, o RNF06 e a RN08. | Grupo e quem faz o firmware |
+| 2 | **`temperatura_rua_c`.** O dashboard a mostra no gráfico como "temperatura da cidade", mas ela vem de uma estação de referência, não do dispositivo, e nenhum RF define a fonte. Está ligada à OP2 (validar as leituras com a Defesa Civil). | Manter a coluna opcional, sem carga. Sem valor, o gráfico não mostra a linha da cidade. | SEMASA e grupo |
+| 3 | **`recebida_em`.** A RN05 e a RN11 falam em mensagem **recebida**, e o contrato dos protótipos só tem `coletada_em`. Depois de uma queda de WiFi (RN20), os dois momentos diferem. | Manter o campo. O RNF03 também o usa para medir o atraso até o painel. | Grupo |
+| 4 | **Encerramento de chamado.** Os protótipos não têm chamado concluído, e o RF019 só pede destacar os dispositivos que precisam de manutenção. | Acrescentar `chamado.encerrado_em` (nulo = aberto), como detalhe do RF019, sem RF novo. | Grupo |
+| 5 | **Autenticação.** Se o login ficar com o Supabase, `usuario.email` e `usuario.senha_hash` saem desta tabela (seção 2.7). | Usar o login do Supabase e guardar em `usuario` o perfil, o nome, `ativo` e `cadastrado_por`. | Grupo (#156) |
+| 6 | **Água (RF020 a RF025, RN13, RN22 e RN23).** Está na Sprint 4 e fora deste modelo. | Deixar fora até a Sprint 4. A entidade futura seria `consumo_agua` (`dispositivo_id`, `inicio`, `fim`, `volume_l` nulo sem sensor calibrado). | Grupo |
+| 7 | **Trocar um dispositivo de refúgio.** A leitura aponta para o dispositivo, e o refúgio vem dele. | Não suportar no MVP. Se virar necessidade, `leitura` passa a guardar `refugio_id`. | Grupo |
+| 8 | **Formato `RC-NN`.** Limita a 99 dispositivos (seção 2.3). | Manter. Como a coluna é texto, alargar o padrão depois não exige migração. | Grupo |
+| 9 | **Retenção das leituras.** O RF017 manda guardar durante o "período de retenção configurado", ainda não definido. A política de privacidade diz "enquanto durar o programa". | Pedir o prazo ao SEMASA e, até lá, **não apagar leituras**. Ordem de grandeza: com envio a cada 60 s, 14 dispositivos geram cerca de 20 mil leituras por dia (7 milhões por ano); estimando 100 a 150 bytes por leitura com índice, são de 0,7 a 1 GB por ano, acima dos cerca de 500 MB do plano gratuito do Supabase (limite a confirmar). Para o piloto, com 1 a 3 aparelhos, não pesa. Para a rede inteira, seria preciso um intervalo maior (a RN24 só exige 30 s ou mais) ou guardar o dado bruto por um período e agregar por hora. | SEMASA e grupo |
+| 10 | **Código de erro do detalhe do dispositivo.** A tela mostra "Sem resposta (erro E02)" quando há falha de sensor. É texto fixo do protótipo: o dispositivo não envia código de erro (RNF06). | Tirar do detalhe ou manter como texto de demonstração. Não modelar. Se virar requisito, entra na mensagem e em `leitura`. | Grupo |
 
 ## 9. Privacidade (critério CR02)
 
