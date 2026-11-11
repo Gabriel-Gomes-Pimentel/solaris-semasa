@@ -846,6 +846,14 @@ A **Figura 12** apresenta a arquitetura da solução em blocos. No dispositivo, 
   <sup>Fonte: Autoria própria (2026), com base na montagem da Seção 3.4.2.</sup>
 </div>
 
+#### Microcontrolador e sensores
+
+&emsp;O ESP32 é o microcontrolador do dispositivo. É um chip com processador Xtensa LX6 de 32 bits, de um ou dois núcleos, com frequência de até 240 MHz, 520 KB de SRAM e Wi-Fi 802.11 b/g/n na faixa de 2,4 GHz (ESPRESSIF SYSTEMS, 2026). No sistema, ele reúne três funções: ler os sensores, decidir o nível de conforto e comunicar o resultado. A cada 2 s, o firmware lê o AHT10, classifica a condição em confortável, atenção ou grave pelas faixas da RN02 e atualiza o LCD, o OLED e os LEDs. O GPS é lido de forma contínua pela UART, e a situação dele (com posição, recebendo dados sem posição válida ou sem dados) é informada no Monitor Serial a cada ciclo. Se o AHT10 falha, o ESP32 sinaliza a falha nas saídas e tenta reiniciar o sensor a cada 5 s. O envio das leituras ao broker, por Wi-Fi e em MQTT, é a função de comunicação do ESP32 prevista para as próximas sprints (RF008 e RF010).
+
+&emsp;O **AHT10** é o sensor de temperatura e umidade relativa do ar. Mede de −40 °C a +85 °C, com precisão de ±0,3 °C, e de 0% a 100% de umidade relativa, com precisão de ±2% (LCSC ELECTRONICS, [s.d.]). Comunica-se com o ESP32 por I2C, no endereço 0x38 (LINUX KERNEL ORGANIZATION, [s.d.]), pelos GPIOs 22 (SDA) e 23 (SCL). O protótipo o alimenta com 3,3 V, dentro da faixa de 1,8 V a 3,6 V indicada para o componente (LCSC ELECTRONICS, [s.d.]). As leituras do AHT10 são a entrada da classificação de conforto da RN02.
+
+&emsp;O **GPS NEO-6M** é o receptor de posição do dispositivo. O módulo GY-GPS6MV2 usa o chip NEO-6M, da u-blox, que tem 50 canais, usa o sinal GPS L1, atualiza a posição em até 5 Hz e tem erro horizontal de 2,5 m com bom sinal (U-BLOX, 2010). Ele informa a latitude e a longitude ao ESP32 por UART, em sentenças NMEA a 9600 baud, que é a taxa padrão do chip, pelos GPIOs 19 (RX do ESP32) e 18 (TX do ESP32); a UART não usa endereço. O chip opera de 2,7 V a 3,6 V (U-BLOX, 2010), e o protótipo o alimenta com 3,3 V. Em ambiente fechado, o receptor pode ficar sem posição, e nesse caso o monitoramento climático continua, como verificam os casos CT18 e CT19 da Seção 3.4.2. A pinagem completa está na Tabela 13.
+
 ### 3.3.6. Arquitetura do Protótipo(sprint 4)	
 
 _Vídeo de explicação sobre a arquitetura do protótipo físico: (coloque aqui o link do vídeo)_
@@ -1259,6 +1267,8 @@ ELETROGATE. **LED difuso de 5 mm**. [S.l.]: Eletrogate, [s.d.]e. Disponível em:
 
 ELETROGATE. **Mini chave gangorra de 2 terminais**. [S.l.]: Eletrogate, [s.d.]f. Disponível em: https://www.eletrogate.com/mini-chave-gangorra-2-terminais. Acesso em: 22 out. 2026.
 
+ESPRESSIF SYSTEMS. **ESP32 Series Datasheet**: versão 5.3. Xangai: Espressif Systems, 2026. Disponível em: https://documentation.espressif.com/esp32_datasheet_en.pdf. Acesso em: 11 nov. 2026.
+
 FIND COMP ELETRONICS BRAZIL. **Conector IEC C14 para painel, 250 V, 3 pinos**. [S.l.]: Find Comp Electronics Brazil, [s.d.]. Disponível em: https://www.findcomp.com.br/conector-iec-c14-para-painel-250v-3-pinos-adam-tech-iec-a-3. Acesso em: 22 out. 2026.
 
 IBGE. **Censo Demográfico 2022**: Tabela 4714 – População residente, área da unidade territorial e densidade demográfica. Rio de Janeiro: IBGE, 2022a. Disponível em: https://sidra.ibge.gov.br/tabela/4714. Acesso em: 21 out. 2026.
@@ -1275,7 +1285,11 @@ JH ELETRÔNICO. **Cabo de força tripolar CPU 10 A (1,5 m)**. [S.l.]: JH Eletrô
 
 JORNAL DA USP. Plataforma de monitoramento das áreas verdes urbanas permite desenvolvimento colaborativo. **Jornal da USP**, São Paulo, 25 fev. 2025. Disponível em: https://jornal.usp.br/?p=859398. Acesso em: 21 out. 2026.
 
+LCSC ELECTRONICS. **Aosong AHT10**: temperature and humidity sensor. [S.l.]: LCSC Electronics, [s.d.]. Disponível em: https://lcsc.com/product-detail/Temperature-Humidity-Sensors_Aosong-Guangzhou-Elec-AHT10_C368909.html. Acesso em: 11 nov. 2026.
+
 LIBELIUM. Libelium releases smart cities sensor platform for precise urban monitoring. **Libelium World**, 5 maio 2015. Disponível em: https://www.libelium.com/libeliumworld/new-smart-cities-platform-air-quality-dust-sound-light-precision-sensors/. Acesso em: 21 out. 2026.
+
+LINUX KERNEL ORGANIZATION. **Kernel driver aht10**. [S.l.]: The Linux Kernel documentation, [s.d.]. Disponível em: https://docs.kernel.org/6.3/hwmon/aht10.html. Acesso em: 11 nov. 2026.
 
 MAKERHERO. **Kit de parafusos Phillips M3 de nylon 6 mm**. [S.l.]: MakerHero, [s.d.]a. Disponível em: https://www.makerhero.com/produto/kit-de-parafusos-phillips-m3-de-nylon-6mm/. Acesso em: 22 out. 2026.
 
@@ -1318,6 +1332,8 @@ SMART KITS. **Módulo SX1276 LoRa 915 MHz com antena**. [S.l.]: Smart Kits, [s.d
 SMART KITS. **Sensor barométrico / pressão**. [S.l.]: Smart Kits, [s.d.]b. Disponível em: https://www.smartkits.com.br/sensores/barometrico-pressao. Acesso em: 22 out. 2026.
 
 SÓ TUDO. **Caixa Patola PB114**. [S.l.]: Só Tudo, [s.d.]. Disponível em: https://www.sotudo.com.br/produto/caixa-patola-pb-114. Acesso em: 22 out. 2026.
+
+U-BLOX. **NEO-6**: u-blox 6 GPS modules: data sheet. Documento GPS.G6-HW-09005-B1. [S.l.]: u-blox, 2010. Disponível em: https://microcontroller-course.web.cern.ch/Project_Material/resources/NEO6MV2_GPS_Module_Datasheet.pdf. Acesso em: 11 nov. 2026.
 
 USINAINFO. **ESP32-S3 DevKitC-1 N16R8 16 MB USB-C**. [S.l.]: UsinaInfo, [s.d.]a. Disponível em: https://www.usinainfo.com.br/esp32/esp32-s3-devkitc-1-n16r8-16mb-flash-com-wifi-e-bluetooth-com-usb-c-9361.html. Acesso em: 22 out. 2026.
 
