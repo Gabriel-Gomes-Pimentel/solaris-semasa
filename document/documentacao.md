@@ -1449,3 +1449,27 @@ R_{eq} = \frac{\tau}{C} = \frac{60 \ \text{s}}{2{,}2 \times 10^{-3} \ \text{F}} 
 A margem de 10 s do enunciado permite uma faixa de resistência equivalente. Com τ = 50 s, o resultado é *R*<sub>eq</sub> = 50 / (2,2 × 10<sup>−3</sup>) ≈ 22,7 kΩ, e com τ = 70 s, *R*<sub>eq</sub> = 70 / (2,2 × 10<sup>−3</sup>) ≈ 31,8 kΩ. O circuito atende ao enunciado se a resistência equivalente ficar entre 22,7 kΩ e 31,8 kΩ.
 
 Dois resistores em paralelo têm resistência equivalente menor que a de qualquer um deles (LING; SANNY; MOEBS, 2016). Por isso, *R*<sub>2</sub> precisa ser maior que 27,3 kΩ, e o *R*<sub>1</sub> de 82 kΩ já está acima desse valor.
+
+#### 6.2.2. Cálculo do valor de R2
+
+Para chegar ao *R*<sub>2</sub> necessário, a expressão da resistência equivalente é resolvida para *R*<sub>2</sub>. O primeiro passo é multiplicar os dois lados por *R*<sub>1</sub> + *R*<sub>2</sub>, e o segundo é reunir os termos com *R*<sub>2</sub> de um mesmo lado.
+
+```math
+R_{eq} \, (R_1 + R_2) = R_1 \, R_2 \;\Rightarrow\; R_{eq} \, R_1 = R_2 \, (R_1 - R_{eq})
+```
+
+Dividindo os dois lados por *R*<sub>1</sub> − *R*<sub>eq</sub>, obtém-se *R*<sub>2</sub> em função de *R*<sub>1</sub> e da resistência equivalente desejada.
+
+```math
+R_2 = \frac{R_{eq} \, R_1}{R_1 - R_{eq}}
+```
+
+Com *R*<sub>1</sub> = 82 000 Ω e *R*<sub>eq</sub> = 27 273 Ω, que é o valor necessário para τ = 60 s, os passos numéricos são os seguintes.
+
+```math
+R_2 = \frac{27\,273 \times 82\,000}{82\,000 - 27\,273} = \frac{2{,}2364 \times 10^{9}}{54\,727} \approx 40\,864 \ \Omega \approx 40{,}9 \ \text{k}\Omega
+```
+
+O mesmo resultado sai pela soma dos inversos. Como 1/*R*<sub>eq</sub> = 1/*R*<sub>1</sub> + 1/*R*<sub>2</sub>, vale 1/*R*<sub>2</sub> = 1/27 273 − 1/82 000 = 3,667 × 10<sup>−5</sup> − 1,220 × 10<sup>−5</sup> = 2,447 × 10<sup>−5</sup> S, e o inverso desse número é *R*<sub>2</sub> ≈ 40,9 kΩ. A unidade S é o siemens, o inverso do ohm.
+
+O enunciado aceita τ entre 50 s e 70 s, e as resistências equivalentes dessa faixa (22,7 kΩ e 31,8 kΩ) levam, pela mesma expressão, a valores de *R*<sub>2</sub> entre cerca de 31,4 kΩ e 52,0 kΩ. Qualquer resistor dessa faixa mantém o circuito dentro da margem do enunciado, e o valor de 40,9 kΩ leva a τ = 60 s.
