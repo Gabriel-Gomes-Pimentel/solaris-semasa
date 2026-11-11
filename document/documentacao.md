@@ -1033,7 +1033,7 @@ No circuito completo dessa versão, a parte de monitoramento incluía a ESP32-S3
 
 <div align="center">
   <sub>Figura 14 – Esquema elétrico completo da Sprint 1, versão anterior à retirada do aviso sonoro.</sub><br>
-  <img src="assets/prototipo-fisico/esquemas/esquema_eletrico_completo.png" width="100%" alt="Esquema elétrico completo da Sprint 1, ainda com buzzer, com alimentação selecionável pela rede ou bateria, conversores step-down, chave geral e circuito de monitoramento"><br>
+  <img src="assets/prototipo-fisico/esquemas/esquema_eletrico_completo_v1.png" width="100%" alt="Esquema elétrico completo da Sprint 1, ainda com buzzer, com alimentação selecionável pela rede ou bateria, conversores step-down, chave geral e circuito de monitoramento"><br>
   <sup>Fonte: Autoria própria.</sup>
 </div>
 
