@@ -1490,3 +1490,42 @@ O enunciado pede o resistor da Tabela 2 que mais se aproxima do valor calculado,
 <p align="center">Fonte: Autoria própria, com base em Instituto de Tecnologia e Liderança (2025) e na expressão de Ling, Sanny e Moebs (2016).</p>
 
 Os quatro valores mantêm τ dentro da margem do enunciado, e a escolha depende apenas da proximidade com o valor calculado. O resistor de 39 kΩ é o mais próximo, com diferença de 1,9 kΩ, seguido pelo de 43 kΩ, com 2,1 kΩ. O grupo seleciona, portanto, *R*<sub>2</sub> = 39 kΩ.
+
+#### 6.2.4. Constante de tempo teórica do circuito
+
+Com os componentes efetivamente usados, *R*<sub>1</sub> = 82 kΩ, *R*<sub>2</sub> = 39 kΩ e *C* = 2200 µF, a resistência equivalente é a seguinte.
+
+```math
+R_{eq} = \frac{82\,000 \times 39\,000}{82\,000 + 39\,000} = \frac{3{,}198 \times 10^{9}}{121\,000} \approx 26\,430 \ \Omega
+```
+
+Com ela, a constante de tempo teórica do circuito fica assim. A unidade sai em segundos porque ohm vezes farad é segundo, como visto na Seção 6.1.2.
+
+```math
+\tau = R_{eq} \, C = 26\,430 \ \Omega \times 2{,}2 \times 10^{-3} \ \text{F} \approx 58{,}1 \ \text{s}
+```
+
+Esse valor está 1,9 s abaixo dos 60 s do enunciado, uma diferença de 3,1%, e dentro da faixa de 50 s a 70 s (Tabela 19). Como *R*<sub>1</sub> e *R*<sub>2</sub> têm dois algarismos significativos, o resultado vale cerca de 58 s, e o terceiro algarismo é mantido para que os cálculos seguintes não acumulem arredondamento.
+
+<p align="center">Tabela 19 – Valores teóricos do circuito projetado</p>
+
+| Grandeza | Valor |
+|---|---|
+| Resistor *R*<sub>1</sub> | 82 kΩ |
+| Resistor *R*<sub>2</sub> | 39 kΩ |
+| Resistência equivalente *R*<sub>eq</sub> | 26,4 kΩ |
+| Capacitância *C* | 2200 µF |
+| Constante de tempo τ | 58,1 s |
+| Tempo de 5τ | 290,7 s, ou cerca de 4 min 51 s |
+| Tensão no capacitor em τ, 63,2% de 5 V | 3,16 V |
+| Tensão final *V*<sub>0</sub> | 5 V |
+
+<p align="center">Fonte: Autoria própria, com base em Instituto de Tecnologia e Liderança (2025) e na equação de Ling, Sanny e Moebs (2016).</p>
+
+Com τ = 58,1 s, o tempo de 5τ cabe na janela de 5 min recomendada para a coleta de dados, e a tensão teórica em 300 s é de cerca de 4,97 V, o que corresponde a 99,4% da tensão final. A função teórica que será comparada com as medidas é a equação da Seção 6.1.1 com os valores do projeto, com *V*<sub>C</sub> em volts e *t* em segundos.
+
+```math
+V_C(t) = 5 \left(1 - e^{-t/58{,}1}\right)
+```
+
+O enunciado não informa a tolerância dos componentes. Por isso, a constante de tempo do circuito montado pode diferir de 58,1 s, e esse valor serve de referência para a comparação com os dados experimentais.
