@@ -162,7 +162,7 @@ try {
   const porId = Object.fromEntries(painel.map((r) => [r.id, r]));
   const publica = Object.fromEntries((await s.como("anon", null, () => q("select * from refugio_publico"))).map((r) => [r.id, r]));
   for (const e of esperado.refugios)
-    await s.caso({ grupo: G4, rn: "RN02, RN05, RN11, RN17", descricao: `${e.id}: status, desatualizada, nível e diferença de temperatura`, esperado: `${e.status}, desatualizada=${e.desatualizada}, nível ${e.nivel ?? "nulo"}, diferença ${e.diferenca ?? "nula"}` }, async () => {
+    await s.caso({ grupo: G4, rn: "RN02, RN05, RN11, RN17", descricao: `${e.id}: status, desatualizada, nível e diferença de temperatura`, esperado: `${e.status}, desatualizada=${e.desatualizada}, nível ${e.nivel ?? "nulo"}, diferença ${e.diferenca === null ? "nula" : e.diferenca.toFixed(1)}` }, async () => {
       const p = porId[e.id], u = publica[e.id];
       const dif = p.diferenca === null ? null : Number(p.diferenca);
       const ok = p.status === e.status && p.desatualizada === e.desatualizada && p.nivel === e.nivel && (dif === null ? e.diferenca === null : Math.abs(dif - e.diferenca) < 0.051) && u.status === e.status && u.nivel === e.nivel;
