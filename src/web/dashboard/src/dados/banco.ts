@@ -9,7 +9,7 @@
  * só devolve o final do hash, e as funções de gerar e revogar não têm o resultado mostrado em lugar nenhum.
  */
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import { chamados, definirAgora, dispositivos, historico, refugios, type Perfil } from "@solaris/compartilhado";
+import { chamados, definirAgora, dispositivos, historico, refugios, usuarios, type Perfil, type Usuario } from "@solaris/compartilhado";
 import type { FormCadastro } from "../cadastro/validacao.ts";
 import { lerNumero } from "../cadastro/validacao.ts";
 import { chamadoDe, dispositivoDe, historicoDe, paraBrasilia, refugioDe } from "./mapeamento.ts";
@@ -68,13 +68,14 @@ export const chaveRevogadaNoBanco = (id: string) => revogadas.has(id);
 
 /** Troca o conteúdo das listas das telas pelo que está no banco. Chamar depois do login e depois de cada escrita. */
 export async function carregarDoBanco(): Promise<void> {
-  const [agora, refs, disps, cham, hist, cred] = await Promise.all([
+  const [agora, refs, disps, cham, hist, cred, usrs] = await Promise.all([
     banco().rpc("agora"),
     lerTudo("refugio_painel", "id"),
     lerTudo("dispositivo_painel", "id"),
     lerTudo("manutencao_painel", "chamado_id"),
     lerTudo("historico_refugio", "coletada_em"),
     banco().from("credencial_dispositivo").select("dispositivo_id, chave_final, revogada_em"), // só a administração lê
+    banco().from("usuario").select("id, nome, email, perfil").order("id"), // a administração lê todos; a consulta, só a própria
   ]);
   if (agora.error || typeof agora.data !== "string") throw new Error("Não foi possível ler o horário do banco.");
   for (const k of Object.keys(finais)) delete finais[k];
@@ -84,6 +85,7 @@ export async function carregarDoBanco(): Promise<void> {
     if (c.revogada_em) revogadas.add(c.dispositivo_id);
   }
   definirAgora(paraBrasilia(agora.data));
+  usuarios.splice(0, usuarios.length, ...((usrs.data ?? []) as Usuario[]));
   refugios.splice(0, refugios.length, ...refs.map(refugioDe));
   dispositivos.splice(0, dispositivos.length, ...disps.map((d) => dispositivoDe(d, finais)));
   chamados.splice(0, chamados.length, ...cham.map(chamadoDe));
@@ -94,6 +96,7 @@ export async function carregarDoBanco(): Promise<void> {
 const MENSAGENS: Record<string, string> = {
   "23505": "Já existe um refúgio com esse nome ou um dispositivo com esse código.",
   "42501": "Seu perfil não pode fazer esta ação.",
+  "23514": "Algum campo não passou na validação do banco. Confira nome, e-mail e perfil.",
 };
 const mensagemDe = (e: { code?: string } | null) => (e?.code && MENSAGENS[e.code]) || "Não foi possível gravar no banco. Tente de novo.";
 
@@ -143,6 +146,37 @@ export async function cadastrarNoBanco(f: FormCadastro): Promise<{ id: string } 
 export async function trocarChaveNoBanco(id: string, acao: "rotacionar" | "revogar"): Promise<string | null> {
   const { error } = await banco().rpc(acao === "rotacionar" ? "gerar_chave_dispositivo" : "revogar_chave_dispositivo", { p_dispositivo_id: id });
   if (error) return mensagemDe(error);
+  await carregarDoBanco();
+  return null;
+}
+
+/** Salva o nome de quem está logado (a consulta só altera o próprio nome; o banco confere). Devolve a mensagem de erro, se houver. */
+export async function salvarNomeNoBanco(usuarioId: string, nome: string): Promise<string | null> {
+  const { error } = await banco().from("usuario").update({ nome }).eq("id", usuarioId);
+  return error ? mensagemDe(error) : null;
+}
+
+/** Troca a senha de quem está logado. A senha atual é conferida pelo Supabase Auth (entrando de novo com ela). */
+export async function trocarSenhaNoBanco(atual: string, nova: string): Promise<"ok" | "atual_incorreta" | "erro"> {
+  const b = banco();
+  const email = (await b.auth.getUser()).data.user?.email;
+  if (!email) return "erro";
+  if ((await b.auth.signInWithPassword({ email, password: atual })).error) return "atual_incorreta";
+  return (await b.auth.updateUser({ password: nova })).error ? "erro" : "ok";
+}
+
+export interface NovoUsuario {
+  nome: string;
+  email: string;
+  perfil: Perfil;
+  /** Senha INICIAL: a administração a combina com a pessoa, que a troca em Configurações. Não é guardada aqui. */
+  senha: string;
+}
+
+/** A administração cadastra um servidor (login e perfil). Devolve a mensagem de erro, se o banco recusar. */
+export async function cadastrarUsuarioNoBanco(u: NovoUsuario): Promise<string | null> {
+  const { error } = await banco().rpc("criar_usuario", { p_email: u.email, p_senha: u.senha, p_nome: u.nome, p_perfil: u.perfil });
+  if (error) return error.code === "22023" ? "A senha precisa ter ao menos 8 caracteres." : mensagemDe(error);
   await carregarDoBanco();
   return null;
 }

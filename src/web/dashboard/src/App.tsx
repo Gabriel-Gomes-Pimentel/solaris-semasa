@@ -14,6 +14,7 @@ import { MODO_BANCO, carregarDoBanco, sairDoBanco } from "./dados/banco.ts";
 import { guardarSessao, lerSessao, podeAcessar, renovarSessao, sessaoValida, type Sessao } from "./acesso/autenticacao.ts";
 import { ir, lerRota, telaInterna, type RotaAtual } from "./acesso/rotas.ts";
 import { Cadastro } from "./cadastro/Cadastro.tsx";
+import { Usuarios } from "./usuarios/Usuarios.tsx";
 import { DetalheDispositivo } from "./dispositivos/DetalheDispositivo.tsx";
 import { Dispositivos } from "./dispositivos/Dispositivos.tsx";
 import { Manutencao } from "./manutencao/Manutencao.tsx";
@@ -155,6 +156,7 @@ export function App() {
     if (r.tela === "dispositivos") return r.itemId ? <DetalheDispositivo id={r.itemId} perfil={sessao!.perfil} /> : <Dispositivos />;
     if (r.tela === "manutencao") return <Manutencao />;
     if (r.tela === "cadastro") return <Cadastro />;
+    if (r.tela === "usuarios") return <Usuarios />;
     return <Perfil sessao={sessao!} aoMudarNome={mudarNome} />;
   }
 

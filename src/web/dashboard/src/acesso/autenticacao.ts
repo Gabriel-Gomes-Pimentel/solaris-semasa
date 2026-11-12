@@ -34,9 +34,9 @@ export type ResultadoDoLogin =
   | { ok: false; motivo: MotivoDeFalha; campoEmail: boolean; campoSenha: boolean };
 
 /** Telas internas e quem pode abrir cada uma. O cadastro de dispositivos é só da administração (RN12). */
-export type Rota = "visao-geral" | "refugios" | "historico" | "dispositivos" | "manutencao" | "cadastro" | "configuracoes";
+export type Rota = "visao-geral" | "refugios" | "historico" | "dispositivos" | "manutencao" | "cadastro" | "usuarios" | "configuracoes";
 
-const SO_ADMINISTRACAO: Rota[] = ["cadastro"];
+const SO_ADMINISTRACAO: Rota[] = ["cadastro", "usuarios"];
 
 /**
  * Tenta entrar com e-mail e senha. O e-mail não diferencia maiúsculas de minúsculas.

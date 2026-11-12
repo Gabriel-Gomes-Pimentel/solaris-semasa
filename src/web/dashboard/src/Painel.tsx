@@ -14,6 +14,7 @@ const ITENS: { rota: Rota; rotulo: string }[] = [
   { rota: "dispositivos", rotulo: "Dispositivos" },
   { rota: "manutencao", rotulo: "Manutenção" },
   { rota: "cadastro", rotulo: "Cadastro" },
+  { rota: "usuarios", rotulo: "Usuários" },
 ];
 
 interface Props {

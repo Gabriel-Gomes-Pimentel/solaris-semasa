@@ -13,5 +13,7 @@ drop function if exists perfil_atual();
 drop function if exists gerar_chave_dispositivo(text);
 drop function if exists revogar_chave_dispositivo(text);
 drop function if exists usuario_protege_campos();
+drop function if exists criar_usuario(text, text, text, text);
+drop function if exists criar_login_interno(text, text);
 
 commit;
