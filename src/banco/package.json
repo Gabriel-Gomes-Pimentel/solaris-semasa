@@ -4,10 +4,15 @@
   "private": true,
   "description": "Scripts do banco de dados do Solaris (PostgreSQL no Supabase).",
   "type": "module",
-  "engines": { "node": ">=20.19" },
+  "engines": {
+    "node": ">=20.19"
+  },
   "scripts": {
     "criar": "node --env-file=.env executar.mjs criar",
-    "remover": "node --env-file=.env executar.mjs remover --confirmo"
+    "remover": "node --env-file=.env executar.mjs remover --confirmo",
+    "carregar": "node --env-file=.env carregar.mjs"
   },
-  "dependencies": { "pg": "^8.13.0" }
+  "dependencies": {
+    "pg": "^8.13.0"
+  }
 }
