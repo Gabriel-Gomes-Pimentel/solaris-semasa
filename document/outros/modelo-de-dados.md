@@ -91,11 +91,11 @@ Restrições: o funcionamento é "24 h" **ou** "dias + abre + fecha" (nunca os d
 |---|---|:---:|---|---|
 | `dispositivo_id` | `text` | sim | Chave primária e estrangeira de `dispositivo` (uma credencial por device) | RF012 |
 | `chave_hash` | `text` | sim | **Só o hash** da chave; a chave inteira nunca é guardada | RF012, **RN21**, RNF05 |
-| `chave_final` | `char(4)` | sim | Últimos 4 caracteres, só para dizer qual chave está em uso (aparece como `•••• 4F2A`) | Dispositivos |
+| `chave_final` | `char(4)` | gerada | **Coluna gerada: os 4 primeiros caracteres do `chave_hash`**, em maiúsculas. Só serve para dizer qual chave está em uso (aparece como `•••• 4F2A`). **Não é pedaço da chave**: o banco guarda só o hash | Dispositivos |
 | `criada_em` | `timestamptz` | sim | Quando a chave atual foi gerada | Dispositivos |
 | `revogada_em` | `timestamptz` | não | Preenchido quando a chave é revogada | Dispositivos |
 
-Rotacionar a chave troca o hash e o `chave_final`, atualiza `criada_em` e limpa `revogada_em`. A chave aparece uma única vez, na hora de gerar, para ser gravada no aparelho. Só o perfil de administração vê esta tabela.
+Rotacionar a chave troca o hash (e, com ele, o `chave_final`), atualiza `criada_em` e limpa `revogada_em`. A chave aparece uma única vez, na hora de gerar, para ser gravada no aparelho. **Nenhum pedaço da chave fica no banco**, só o hash. Só o perfil de administração vê esta tabela.
 
 ### 2.5 `leitura`
 
