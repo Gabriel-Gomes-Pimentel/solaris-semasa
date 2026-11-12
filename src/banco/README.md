@@ -7,9 +7,9 @@ Scripts do banco do MVP: **PostgreSQL no Supabase** (decisão e regras de acesso
 | Arquivo | O que faz | Depende do Supabase? |
 |---|---|:---:|
 | `esquema.sql` | Tabelas, chaves, restrições e índices | Não (PostgreSQL padrão) |
-| `visoes.sql` | `agora()`, nível, última leitura, status do dispositivo e a visão pública do app | Não |
-| `consultas.sql` | Uma visão por tela do dashboard (refúgios, histórico, dispositivos, manutenção) | Não |
-| `acesso.sql` | Permissões por papel, RLS, funções da chave do dispositivo e o gatilho do usuário | **Sim** (papéis `anon` e `authenticated`, `auth.uid()`) |
+| `visoes.sql` | `agora()`, nível, última leitura, status do dispositivo e a visão pública do app (e um `perfil_atual()` padrão, que devolve ninguém) | Não |
+| `consultas.sql` | Uma visão por tela do dashboard (refúgios, histórico, dispositivos, manutenção), só para quem tem cadastro ativo | Não |
+| `acesso.sql` | Permissões por papel, RLS, o `perfil_atual()` de verdade, funções da chave do dispositivo e o gatilho do usuário | **Sim** (papéis `anon` e `authenticated`, `auth.uid()`) |
 | `remover.sql` | Apaga tudo o que os três criaram, **dados inclusos** | Não |
 | `executar.mjs` | `npm run criar` e `npm run remover`: roda os arquivos acima no banco do `.env` | — |
 | `carregar.mjs` | `npm run carregar`: a carga inicial, a partir dos dados simulados dos protótipos | — |
@@ -48,6 +48,14 @@ As leituras são de 29/10/2026, 14:35, a data fixa dos protótipos. As visões u
 
 Quando chegarem leituras reais, **desligue** (no SQL Editor): `update configuracao set agora_simulado = null;`. Sem isso, as leituras novas (de "hoje") ficariam no futuro e as visões ficariam erradas.
 
+## Login dos servidores (Supabase Auth)
+
+O login dos servidores do SEMASA fica com o **Supabase Auth** (decisão do #156): a senha é guardada em hash por ele, e a tabela `usuario` só liga a conta ao perfil (`auth_id`).
+
+1. **Desligue o cadastro aberto** no painel do Supabase (**Authentication → Sign In / Providers → desative "Allow new users to sign up"**; o nome do botão pode variar). Só a administração cria usuários (RN12). Com o cadastro aberto, qualquer pessoa com a chave pública criaria uma conta.
+2. **Estar logado não basta.** Quem lê o painel precisa ter uma linha **ativa** em `usuario`: as políticas das tabelas e as visões do dashboard exigem `perfil_atual() is not null`. Uma conta sem cadastro, ou de usuário inativo, lê zero linhas, não escreve nada e só vê a visão pública (que é dado público, como no app).
+3. Crie cada usuário em **Authentication → Users** e ligue ao cadastro (`update usuario set auth_id = ...`, como na seção da carga inicial).
+
 ## Consultas por tela
 
 O app lê só `refugio_publico`. O dashboard lê as visões abaixo (só logado). As escritas vão direto nas tabelas, e a chave do dispositivo sempre pelas funções.
@@ -78,11 +86,11 @@ O banco rejeita, sozinho, o que o modelo proíbe: coordenadas fora de Santo Andr
 
 ## Como foi verificado
 
-Em 11/11/2026, no **banco real do Supabase** (PostgreSQL 17):
+Em 12/11/2026, no **banco real do Supabase** (PostgreSQL 17):
 
-- **Esquema e acesso:** `npm run criar` roda do zero, e 108 verificações passaram (dado válido aceito e inválido recusado, limites exatos, o app só lê a visão pública, a consulta não lê a credencial, ninguém altera uma leitura). A mesma bateria, mais o `remover.sql`, passou em um PostgreSQL local com papéis simulados (114).
+- **Esquema e acesso:** `npm run criar` roda do zero, e **145 verificações** passaram: dado válido aceito e inválido recusado (com os limites exatos), o app só lê a visão pública, a consulta não lê a credencial, ninguém altera uma leitura, e **uma conta sem cadastro e um usuário inativo leem zero linhas** do painel (tabelas e visões do dashboard) e não escrevem nada. A mesma bateria, mais o `remover.sql`, passou em um PostgreSQL local com papéis simulados (151).
 - **Carga e consultas, contra os protótipos:** a lógica TypeScript dos protótipos foi executada e comparada com o banco, refúgio por refúgio: status, leitura desatualizada, nível e diferença de temperatura (14 refúgios), status, problema, manutenção, bateria, sinal, início da falha e chamado (14 dispositivos), prioridade, situação e atraso (5 chamados) e a contagem de leituras (1.898). **Tudo igual.** O seed cobre os 3 níveis (1 grave, 3 atenção, 6 confortáveis e 4 sem nível), os 3 status (10 online, 3 sem comunicação e 1 falha de sensor) e leituras desatualizadas.
-- **Permissões com os dados reais:** o app lê a `refugio_publico` (14 linhas) e nenhuma visão do dashboard; a consulta lê as visões do dashboard, mas não a credencial; nenhuma visão tem coluna de chave.
+- **Permissões com os dados reais (32 verificações):** o app lê a `refugio_publico` (14 linhas) e nenhuma visão do dashboard; a consulta lê as visões do dashboard, mas não a credencial; nenhuma visão tem coluna de chave; uma conta sem cadastro lê zero linhas das tabelas e das visões do dashboard.
 - **Índices:** o histórico por período, a última leitura e os chamados abertos usam índice.
 
 Esses scripts de verificação ainda não estão versionados: é o card #159.

@@ -15,7 +15,8 @@ begin;
 -- ---------------------------------------------------------------------------
 
 -- Perfil de quem está logado: 'consulta', 'administracao' ou nulo (sem login, sem cadastro ou inativo).
-create function perfil_atual() returns text
+-- Substitui o padrão de visoes.sql (que devolve nulo para todos) pela leitura do login do Supabase.
+create or replace function perfil_atual() returns text
 language sql stable security definer set search_path = public as $$
   select perfil from usuario where auth_id = auth.uid() and ativo
 $$;
@@ -117,15 +118,18 @@ grant execute on function perfil_atual() to authenticated;
 grant execute on function gerar_chave_dispositivo(text), revogar_chave_dispositivo(text) to authenticated;
 grant usage on sequence refugio_seq, usuario_seq to authenticated;
 
--- Leitura para consulta e administração
+-- Leitura para consulta e administração. "Estar logado" NÃO basta: a conta precisa ter uma linha ATIVA em `usuario` (perfil_atual()
+-- não nulo). Sem isso, quem criasse uma conta no serviço de login (cadastro aberto) leria o painel. Desligue também o cadastro
+-- aberto no Supabase (README). As visões *_painel filtram pelo mesmo critério por dentro (elas ignoram a RLS). As visões de
+-- apoio (ultima_leitura, ultima_leitura_valida, dispositivo_status) NÃO são liberadas: só as outras visões as usam por dentro.
 grant select on bairro, refugio, dispositivo, leitura, chamado,
-                refugio_publico, ultima_leitura, ultima_leitura_valida, dispositivo_status,
+                refugio_publico,
                 refugio_painel, historico_refugio, dispositivo_painel, manutencao_painel to authenticated;
-create policy bairro_ler      on bairro      for select to authenticated using (true);
-create policy refugio_ler     on refugio     for select to authenticated using (true);
-create policy dispositivo_ler on dispositivo for select to authenticated using (true);
-create policy leitura_ler     on leitura     for select to authenticated using (true);
-create policy chamado_ler     on chamado     for select to authenticated using (true);
+create policy bairro_ler      on bairro      for select to authenticated using (true);   -- dado público, como para o app
+create policy refugio_ler     on refugio     for select to authenticated using (perfil_atual() is not null);
+create policy dispositivo_ler on dispositivo for select to authenticated using (perfil_atual() is not null);
+create policy leitura_ler     on leitura     for select to authenticated using (perfil_atual() is not null);
+create policy chamado_ler     on chamado     for select to authenticated using (perfil_atual() is not null);
 
 -- Escrita só da administração. Ninguém apaga nada, e ninguém altera uma leitura (RN10, RN16).
 grant insert, update on refugio, dispositivo, chamado to authenticated;
@@ -142,11 +146,11 @@ create policy credencial_ler on credencial_dispositivo for select to authenticat
 
 -- Usuário: cada um lê e atualiza a própria linha (o gatilho limita a atualização ao nome); a administração, todas.
 grant select, insert, update on usuario to authenticated;
-create policy usuario_ler       on usuario for select to authenticated using (auth_id = auth.uid() or perfil_atual() = 'administracao');
+create policy usuario_ler       on usuario for select to authenticated using (perfil_atual() = 'administracao' or (perfil_atual() is not null and auth_id = auth.uid()));
 create policy usuario_inserir   on usuario for insert to authenticated with check (perfil_atual() = 'administracao');
 create policy usuario_atualizar on usuario for update to authenticated
-  using (auth_id = auth.uid() or perfil_atual() = 'administracao')
-  with check (auth_id = auth.uid() or perfil_atual() = 'administracao');
+  using (perfil_atual() = 'administracao' or (perfil_atual() is not null and auth_id = auth.uid()))
+  with check (perfil_atual() = 'administracao' or (perfil_atual() is not null and auth_id = auth.uid()));
 
 -- Registro de acessos: só a administração lê; quem grava é o servidor.
 grant select on registro_acesso to authenticated;

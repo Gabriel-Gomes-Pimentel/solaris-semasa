@@ -24,6 +24,12 @@ language sql immutable as $$
   end
 $$;
 
+-- Quem é o usuário do painel logado: 'consulta', 'administracao' ou nulo (sem login, sem cadastro ou inativo). Aqui é só um
+-- padrão que devolve nulo (ninguém), para as visões do dashboard existirem em qualquer PostgreSQL. O acesso.sql (Supabase)
+-- redefine esta função com o login de verdade.
+create function perfil_atual() returns text
+language sql stable as $$ select null::text $$;
+
 -- RF015: a leitura mais recente de cada dispositivo.
 create view ultima_leitura as
 select distinct on (dispositivo_id) *

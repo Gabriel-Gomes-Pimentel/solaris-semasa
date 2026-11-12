@@ -3,6 +3,8 @@
 -- A lista de qual consulta atende qual tela está no README.md. O app usa a visão pública refugio_publico (visoes.sql).
 --
 -- Estas visões são do DASHBOARD: o acesso.sql libera só para quem está logado, e nunca para o app (anon).
+-- Elas rodam com as permissões do dono e ignoram a RLS, então cada uma filtra por `perfil_atual() is not null`: só devolve linhas
+-- a quem tem cadastro ativo em `usuario`. Uma conta criada no serviço de login, sem cadastro, lê zero linhas.
 -- Nenhuma tem a credencial do dispositivo: a administração lê chave_final direto na tabela credencial_dispositivo (RN21).
 
 begin;
@@ -45,7 +47,8 @@ join bairro b on b.id = r.bairro_id
 left join dispositivo d          on d.refugio_id = r.id
 left join dispositivo_status s   on s.dispositivo_id = d.id
 left join ultima_leitura ul      on ul.dispositivo_id = d.id
-left join ultima_leitura_valida v on v.dispositivo_id = d.id;
+left join ultima_leitura_valida v on v.dispositivo_id = d.id
+where perfil_atual() is not null;
 
 -- Histórico (RF016, RF017, RN08, RN09, RN10, RN16): as leituras de um refúgio. A tela filtra por refugio_id e pelo período
 -- e ordena por coletada_em. Falha de sensor vem com temperatura e umidade nulas: é lacuna no gráfico, nunca medição.
@@ -59,7 +62,8 @@ select
   l.estado_operacional,
   l.temperatura_rua_c
 from leitura l
-join dispositivo d on d.id = l.dispositivo_id;
+join dispositivo d on d.id = l.dispositivo_id
+where perfil_atual() is not null;
 
 -- Dispositivos (RF012, RF018, RF019, RN11, RN21): status, bateria, sinal, firmware e o que está em destaque.
 -- Os limites de bateria (abaixo de 20%) e de sinal (-67 e -75 dBm) são de apresentação, os mesmos dos protótipos.
@@ -102,7 +106,8 @@ select
 from dispositivo d
 join refugio r on r.id = d.refugio_id
 join bairro b  on b.id = r.bairro_id
-join dispositivo_status s on s.dispositivo_id = d.id;
+join dispositivo_status s on s.dispositivo_id = d.id
+where perfil_atual() is not null;
 
 -- Manutenção (RF019, RN17): os chamados abertos, com a prioridade e a situação calculadas.
 -- Prioridade: alta se o dispositivo está sem comunicação ou com falha (e não em manutenção de propósito); média com bateria
@@ -130,6 +135,6 @@ select
   (c.prazo is not null and c.prazo < (agora() at time zone 'America/Sao_Paulo')::date)      as atrasado
 from chamado c
 join dispositivo_painel p on p.id = c.dispositivo_id
-where c.encerrado_em is null;
+where c.encerrado_em is null and perfil_atual() is not null;
 
 commit;
