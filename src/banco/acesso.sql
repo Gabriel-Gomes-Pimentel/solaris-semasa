@@ -86,9 +86,9 @@ revoke all on all tables    in schema public from anon, authenticated;
 revoke all on all sequences in schema public from anon, authenticated;
 revoke all on all functions in schema public from public, anon, authenticated;
 
--- A visão pública chama nivel_de(), e o PostgreSQL confere a permissão de executar funções de quem CONSULTA a visão
+-- A visão pública chama nivel_de() e agora(), e o PostgreSQL confere a permissão de executar funções de quem CONSULTA a visão
 -- (diferente das tabelas, conferidas no dono da visão). A função é pura e não expõe nada: liberar para quem lê a visão.
-grant execute on function nivel_de(numeric, numeric) to anon, authenticated;
+grant execute on function nivel_de(numeric, numeric), agora() to anon, authenticated;
 
 -- ---------------------------------------------------------------------------
 -- 3. RLS ligada em todas as tabelas
@@ -101,6 +101,7 @@ alter table leitura                enable row level security;
 alter table chamado                enable row level security;
 alter table usuario                enable row level security;
 alter table registro_acesso        enable row level security;
+alter table configuracao           enable row level security;   -- sem política: ninguém lê nem escreve pela API
 
 -- ---------------------------------------------------------------------------
 -- 4. O app (anon): só lê a lista de bairros e a visão pública. CR02: não escreve em nada.
@@ -118,7 +119,8 @@ grant usage on sequence refugio_seq, usuario_seq to authenticated;
 
 -- Leitura para consulta e administração
 grant select on bairro, refugio, dispositivo, leitura, chamado,
-                refugio_publico, ultima_leitura, dispositivo_status to authenticated;
+                refugio_publico, ultima_leitura, ultima_leitura_valida, dispositivo_status,
+                refugio_painel, historico_refugio, dispositivo_painel, manutencao_painel to authenticated;
 create policy bairro_ler      on bairro      for select to authenticated using (true);
 create policy refugio_ler     on refugio     for select to authenticated using (true);
 create policy dispositivo_ler on dispositivo for select to authenticated using (true);

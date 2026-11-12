@@ -2,10 +2,15 @@
 -- PostgreSQL PADRÃO. Nada disso é guardado: é calculado a cada consulta (modelo de dados, seção 5).
 -- Roda depois de esquema.sql e antes de acesso.sql.
 --
--- Estas visões usam now() como "agora". Os protótipos usam um instante simulado fixo (29/10/2026, 14:35);
--- como a carga inicial (#158) alinha esse "agora" com os dados é decisão daquele card.
+-- O "agora" das visões é agora(): now(), ou o instante simulado de `configuracao` (os protótipos usam 29/10/2026, 14:35).
 
 begin;
+
+-- O instante que vale como "agora". É security definer porque quem consulta as visões (como o app) não lê `configuracao`.
+create function agora() returns timestamptz
+language sql stable security definer set search_path = public as $$
+  select coalesce((select agora_simulado from configuracao), now())
+$$;
 
 -- RN02: nível de conforto. Nulo quando falta temperatura ou umidade (falha de sensor).
 -- Os limites são provisórios (a validar com o SEMASA): ficam só aqui, em um lugar.
@@ -25,6 +30,13 @@ select distinct on (dispositivo_id) *
 from leitura
 order by dispositivo_id, coletada_em desc;
 
+-- RN17: a última leitura em operação, mesmo que a mais recente seja uma falha de sensor.
+create view ultima_leitura_valida as
+select distinct on (dispositivo_id) *
+from leitura
+where estado_operacional = 'em_operacao'
+order by dispositivo_id, coletada_em desc;
+
 -- RN05 e RN11: desatualizada e status do dispositivo, pela última mensagem RECEBIDA.
 -- Exatamente 2x o intervalo ainda é atual; passou disso, sem comunicação.
 create view dispositivo_status as
@@ -39,10 +51,10 @@ select
   l.temperatura_c,
   l.umidade_pct,
   (l.recebida_em is null
-     or now() - l.recebida_em > make_interval(secs => 2 * d.intervalo_envio_s)) as desatualizada,
+     or agora() - l.recebida_em > make_interval(secs => 2 * d.intervalo_envio_s)) as desatualizada,
   case
     when l.recebida_em is null
-      or now() - l.recebida_em > make_interval(secs => 2 * d.intervalo_envio_s) then 'sem_comunicacao'
+      or agora() - l.recebida_em > make_interval(secs => 2 * d.intervalo_envio_s) then 'sem_comunicacao'
     when l.estado_operacional = 'falha_sensor' then 'falha_sensor'
     else 'online'
   end as status

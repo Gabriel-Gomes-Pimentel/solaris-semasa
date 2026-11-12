@@ -178,4 +178,14 @@ create table registro_acesso (
 );
 create index registro_acesso_ocorrido_idx on registro_acesso (ocorrido_em);   -- serve à limpeza dos registros antigos
 
+-- ---------------------------------------------------------------------------
+-- configuracao: UMA linha só. Com agora_simulado preenchido, as visões usam esse instante no lugar de now()
+-- ("modo demonstração": os dados simulados são de 29/10/2026, como nos protótipos). Nulo = tempo real.
+-- ---------------------------------------------------------------------------
+create table configuracao (
+  id             boolean primary key default true check (id),
+  agora_simulado timestamptz
+);
+insert into configuracao (id) values (true);
+
 commit;
