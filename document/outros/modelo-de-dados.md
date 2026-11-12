@@ -139,15 +139,25 @@ A **prioridade** e a **situação** do chamado (em manutenção, em andamento, a
 | Campo | Tipo | Obrig. | Regra | Origem |
 |---|---|:---:|---|---|
 | `id` | `text` | sim | Chave primária, formato `usuario-NNN` | Contrato de dados |
+| `auth_id` | `uuid` | não | **Único.** Liga a linha ao login no Supabase Auth; nulo enquanto o login não foi criado | Decisão do #156 |
 | `nome` | `text` | sim | De 2 a 80 caracteres | RF014; Perfil |
-| `email` | `text` | sim | Institucional, **único** (sem diferenciar maiúsculas) | RF014, RN12 |
+| `email` | `text` | sim | E-mail institucional, **único** (sem diferenciar maiúsculas); é o que o Perfil mostra. O login usa o mesmo e-mail, e a administração cadastra os dois juntos | RF014, RN12 |
 | `perfil` | `text` | sim | `consulta` ou `administracao` | **RN12** |
-| `senha_hash` | `text` | sim | **Só o hash** da senha | RNF05, política de privacidade |
 | `ativo` | `boolean` | sim | Padrão `true`; `false` quando o vínculo do servidor termina | Política de privacidade (retenção) |
 | `cadastrado_por` | `text` | não | Chave estrangeira de `usuario`: quem autorizou o cadastro | **RN12** |
 | `criado_em` | `timestamptz` | sim | Padrão `now()` | — |
 
-Só `nome`, `email` e a senha existem, como na Tabela 3 da política de privacidade: **sem** foto, telefone, cargo ou setor. A proposta é usar o serviço de login do Supabase (decisão do #156): `email` e `senha_hash` moram nele, e esta tabela guarda `id`, `nome`, `perfil`, `ativo` e `cadastrado_por`.
+Só o nome e o e-mail existem, como na Tabela 3 da política de privacidade: **sem** foto, telefone, cargo ou setor.
+
+**O login é do Supabase Auth** (decisão do #156). Quem guarda o quê:
+
+| Dado | Onde fica |
+|---|---|
+| E-mail de login, senha (em hash) e sessão | **Supabase Auth.** Não ficam em nenhuma tabela do projeto |
+| `auth_id` | `usuario`: é o vínculo entre a linha e o login (o vínculo é o `auth_id`, não o e-mail, para trocar o e-mail de um lado não quebrar a ligação) |
+| Nome, e-mail institucional, perfil, `ativo` e `cadastrado_por` | `usuario` |
+
+Por isso **não há `senha_hash`** nesta tabela: a senha nunca está nas tabelas do projeto. O e-mail existe nos dois lugares (no Auth, para entrar, e em `usuario.email`, para mostrar e para o RN12); a administração cadastra os dois juntos. Se a hospedagem mudar e o login deixar de ser do Supabase, a tabela ganha o campo da senha (em hash) naquele momento.
 
 ### 2.8 `registro_acesso`
 
@@ -233,14 +243,14 @@ Cada tela só usa campos do modelo (critério CR01).
 
 | Tela | Entidades e campos | Requisitos |
 |---|---|---|
-| Acesso | `usuario` (`email`, `senha_hash`, `perfil`, `ativo`); `registro_acesso` | RF014, RN12, RNF05 |
+| Acesso | login pelo Supabase Auth; `usuario` (`auth_id`, `perfil`, `ativo`); `registro_acesso` | RF014, RN12, RNF05 |
 | Visão geral | `refugio`; `ultima_leitura`; `status` e `desatualizada` calculados | RF015, RF018, RN05, RN11 |
 | Refúgios | `refugio` (inclui `endereco`, `responsavel`, `comodidades`, coordenadas); `ultima_leitura` com `temperatura_rua_c`; `dispositivo`; `chamado` | RF015, RN02, RN05, RN11, RN17 |
 | Histórico | `leitura` por refúgio e período; falha de sensor como lacuna; ocorrências calculadas | RF016, RF017, RN08, RN09, RN10, RN16 |
 | Dispositivos | `dispositivo` (`situacao`, `bateria_pct`, `sinal_wifi_dbm`, `firmware`, `proxima_manutencao`); `credencial_dispositivo.chave_final`; sensores deduzidos do status; bateria e sinal aparecem como "—" quando nulos | RF012, RF018, RF019, RN11, RN21 |
 | Manutenção | `chamado` abertos (`encerrado_em` nulo) + `dispositivo`; prioridade calculada; exportação em CSV sem a chave | RF019, RN17 |
 | Cadastro | `refugio`, `dispositivo` e `credencial_dispositivo`; validações de RN07, RN24 e RN29 | RF011, RF012, RN07, RN12, RN24, RN29 |
-| Perfil | `usuario` (`nome`, `email`, `senha_hash`) | RF014, RN12 |
+| Perfil | `usuario` (`nome` e `email`, só leitura); a troca de senha é do Supabase Auth | RF014, RN12 |
 
 ### App
 
@@ -283,7 +293,7 @@ Pontos que o levantamento encontrou e que não têm resposta nos requisitos atua
 | 2 | **`temperatura_rua_c`.** O dashboard a mostra no gráfico como "temperatura da cidade", mas ela vem de uma estação de referência, não do dispositivo, e nenhum RF define a fonte. Está ligada à OP2 (validar as leituras com a Defesa Civil). | Manter a coluna opcional, sem carga. Sem valor, o gráfico não mostra a linha da cidade. | SEMASA e grupo |
 | 3 | **`recebida_em`.** A RN05 e a RN11 falam em mensagem **recebida**, e o contrato dos protótipos só tem `coletada_em`. Depois de uma queda de WiFi (RN20), os dois momentos diferem. | Manter o campo. O RNF03 também o usa para medir o atraso até o painel. | Grupo |
 | 4 | **Encerramento de chamado.** Os protótipos não têm chamado concluído, e o RF019 só pede destacar os dispositivos que precisam de manutenção. | Acrescentar `chamado.encerrado_em` (nulo = aberto), como detalhe do RF019, sem RF novo. | Grupo |
-| 5 | **Autenticação.** Se o login ficar com o Supabase, `usuario.email` e `usuario.senha_hash` saem desta tabela (seção 2.7). | Usar o login do Supabase e guardar em `usuario` o perfil, o nome, `ativo` e `cadastrado_por`. | Grupo (#156) |
+| 5 | **Autenticação.** Onde ficam o e-mail e a senha dos servidores. | **Decidido no #156:** e-mail de login e senha (em hash) no Supabase Auth. `usuario` guarda `auth_id`, nome, e-mail institucional, perfil, `ativo` e `cadastrado_por`, **sem `senha_hash`** (seção 2.7). | Decidido (#156) |
 | 6 | **Água (RF020 a RF025, RN13, RN22 e RN23).** Está na Sprint 4 e fora deste modelo. | Deixar fora até a Sprint 4. A entidade futura seria `consumo_agua` (`dispositivo_id`, `inicio`, `fim`, `volume_l` nulo sem sensor calibrado). | Grupo |
 | 7 | **Trocar um dispositivo de refúgio.** A leitura aponta para o dispositivo, e o refúgio vem dele. | Não suportar no MVP. Se virar necessidade, `leitura` passa a guardar `refugio_id`. | Grupo |
 | 8 | **Formato `RC-NN`.** Limita a 99 dispositivos (seção 2.3). | Manter. Como a coluna é texto, alargar o padrão depois não exige migração. | Grupo |
@@ -296,7 +306,7 @@ Nenhum campo do modelo guarda dado da população: não há posição, bairro es
 
 | Onde | Dado | Retenção |
 |---|---|---|
-| `usuario` | Nome, e-mail institucional e senha (hash) | Enquanto durar o vínculo do servidor (`ativo`) |
+| `usuario` | Nome e e-mail institucional (a senha fica no Supabase Auth, em hash) | Enquanto durar o vínculo do servidor (`ativo`) |
 | `registro_acesso` | Usuário, data e hora, IP e resultado do acesso | 6 meses |
 
 O endereço IP do mapa do app (OpenStreetMap) não passa pelo banco: fica com o terceiro (seção 3.1.6.9 da documentação).
