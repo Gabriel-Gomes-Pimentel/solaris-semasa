@@ -109,6 +109,7 @@ Ninguém atualiza nem apaga uma `leitura` no MVP: o histórico não é reescrito
 5. **Senhas dos servidores:** ficam com o Supabase Auth, que as guarda em hash. A tabela `usuario` não tem senha. O tamanho mínimo é o do protótipo, 8 caracteres.
 6. **Se um segredo vazar** (por exemplo, subir num commit), a resposta é **trocar o segredo no Supabase na hora**. Apagar o commit não resolve, porque o histórico do Git guarda o valor.
 7. **A senha de demonstração `solaris-demo` não vale para a plataforma real.** Ela é pública de propósito e existe só nos protótipos. Quando o dashboard passar a usar o login do Supabase, os usuários reais são criados com senha própria, e a senha de demonstração sai do código.
+8. **Desligar o cadastro aberto do Supabase** (Authentication → Sign In / Providers → "Allow new users to sign up"; o nome do botão pode variar): só a administração cria usuários (RN12). Com o cadastro aberto, qualquer pessoa com a chave pública criaria uma conta no serviço de login. O banco já só deixa ler o painel quem tem uma linha **ativa** em `usuario` (`perfil_atual()`), mas a conta criada por alguém de fora continuaria existindo. É uma configuração do painel, não do banco.
 
 ## 4. Riscos do plano gratuito
 
@@ -127,7 +128,7 @@ Números consultados em 11/11/2026 nas páginas do Supabase (seção 6). A docum
 
 ## 5. Pendências
 
-1. **Quem cria a conta do Supabase** (DoR do #156): sugestão, um e-mail do grupo, com os integrantes como administradores. E a **região** do projeto: escolher a mais próxima do Brasil que o plano oferecer.
+1. **Conta e região do Supabase:** o projeto já foi criado (11/11/2026) e a conexão foi testada. Falta confirmar a **região** escolhida (a mais próxima do Brasil que o plano oferecer) e que a conta dona do projeto seja a do grupo, com os integrantes como administradores (risco 6 da seção 4).
 2. **Política de privacidade (Seções 3.1.6.6 e 3.1.6.9):** hoje diz que o provedor será definido na arquitetura. Quando o grupo confirmar o Supabase, o texto precisa citá-lo como operador. Este card **não altera** a `documentacao.md`.
 3. **Registro de acessos:** decidir se o `registro_acesso` é preenchido pelo servidor ou se aproveita o registro do próprio Supabase Auth (#157).
 4. **Teste das permissões:** o #159 tem de provar que o app não escreve, que a `consulta` não lê a credencial e que o `administracao` não lê o `chave_hash`.
