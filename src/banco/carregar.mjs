@@ -104,7 +104,7 @@ try {
     );
   }
 
-  // usuários de demonstração: sem senha (senha_hash e auth_id nulos). Para entrar, a administração cria o login no Supabase
+  // usuários de demonstração: sem login ligado (auth_id nulo; a senha nunca fica nas tabelas). Para entrar, a administração cria o login no Supabase
   // Auth e liga ao usuário (ver o README).
   for (const u of usuarios) {
     await client.query("insert into usuario (id, nome, email, perfil) values ($1,$2,$3,$4)", [u.id, u.nome, u.email, u.perfil]);
