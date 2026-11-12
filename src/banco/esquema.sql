@@ -147,11 +147,10 @@ create sequence usuario_seq;
 
 create table usuario (
   id              text primary key default ('usuario-' || lpad(nextval('usuario_seq')::text, 3, '0')),
-  auth_id         uuid unique,    -- id no serviço de login (Supabase Auth); nulo fora dele
+  auth_id         uuid unique,    -- liga a linha ao login no Supabase Auth; o e-mail de login e a SENHA ficam lá, nunca aqui (#156)
   nome            text        not null,
-  email           text        not null,
+  email           text        not null,   -- e-mail institucional, o que o Perfil mostra; o login usa o mesmo e-mail
   perfil          text        not null,
-  senha_hash      text,           -- nulo quando a senha fica só no serviço de login (decisão do #156); nunca em texto
   ativo           boolean     not null default true,
   cadastrado_por  text references usuario (id),   -- RN12: quem autorizou o cadastro
   criado_em       timestamptz not null default now(),
