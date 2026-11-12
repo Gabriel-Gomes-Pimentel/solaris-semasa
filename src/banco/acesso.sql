@@ -36,10 +36,10 @@ begin
 
   v_chave := replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', '');   -- 64 caracteres, 2 x 122 bits aleatórios
 
-  insert into credencial_dispositivo (dispositivo_id, chave_hash, chave_final, criada_em, revogada_em)
-  values (p_dispositivo_id, encode(sha256(convert_to(v_chave, 'UTF8')), 'hex'), upper(right(v_chave, 4)), now(), null)
+  insert into credencial_dispositivo (dispositivo_id, chave_hash, criada_em, revogada_em)
+  values (p_dispositivo_id, encode(sha256(convert_to(v_chave, 'UTF8')), 'hex'), now(), null)
   on conflict (dispositivo_id) do update
-    set chave_hash = excluded.chave_hash, chave_final = excluded.chave_final, criada_em = now(), revogada_em = null;
+    set chave_hash = excluded.chave_hash, criada_em = now(), revogada_em = null;
 
   return v_chave;
 end

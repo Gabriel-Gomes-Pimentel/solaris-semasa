@@ -89,7 +89,9 @@ create table dispositivo (
 create table credencial_dispositivo (
   dispositivo_id text        primary key references dispositivo (id) on delete cascade,
   chave_hash     text        not null,
-  chave_final    char(4)     not null,   -- só para dizer qual chave está em uso: •••• 4F2A
+  -- Só para dizer qual chave está em uso (aparece como •••• 4F2A). É GERADA a partir dos 4 primeiros caracteres do HASH, não da
+  -- chave: nenhum pedaço da chave fica no banco.
+  chave_final    char(4)     generated always as (upper(left(chave_hash, 4))) stored,
   criada_em      timestamptz not null default now(),
   revogada_em    timestamptz
 );
