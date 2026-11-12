@@ -62,9 +62,9 @@ create function usuario_protege_campos() returns trigger
 language plpgsql as $$
 begin
   if auth.uid() is not null and perfil_atual() is distinct from 'administracao'
-     and (new.id, new.auth_id, new.email, new.perfil, new.ativo, new.cadastrado_por, new.senha_hash)
+     and (new.id, new.auth_id, new.email, new.perfil, new.ativo, new.cadastrado_por)
          is distinct from
-         (old.id, old.auth_id, old.email, old.perfil, old.ativo, old.cadastrado_por, old.senha_hash) then
+         (old.id, old.auth_id, old.email, old.perfil, old.ativo, old.cadastrado_por) then
     raise exception 'Só a administração altera esses campos do usuário.' using errcode = '42501';
   end if;
   return new;
