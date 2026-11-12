@@ -7,6 +7,7 @@ import { useState, type CSSProperties } from "react";
 import { AGORA, dispositivos, horaDe } from "@solaris/compartilhado";
 import type { Perfil } from "@solaris/compartilhado";
 import { chaveRevogada, revogarChave, rotacionarChave } from "../dados/armazem.ts";
+import { MODO_BANCO, chaveRevogadaNoBanco, trocarChaveNoBanco } from "../dados/banco.ts";
 import { dataHoraDe, haQuanto } from "../refugios/logica.ts";
 import { SeloDoDispositivo, dataBr } from "./Dispositivos.tsx";
 import { montarLinhaDispositivo, sensoresDe } from "./logica.ts";
@@ -30,19 +31,24 @@ export function DetalheDispositivo({ id, perfil }: { id: string; perfil: Perfil 
     );
   }
 
-  const revogada = chaveRevogada(d.id);
+  const revogada = MODO_BANCO ? chaveRevogadaNoBanco(d.id) : chaveRevogada(d.id);
   const sensores = sensoresDe(l);
   const comDefeito = sensores.filter((s) => s.defeito).length;
 
-  function confirmar() {
-    if (confirmando === "rotacionar") {
+  async function confirmar() {
+    const acao = confirmando;
+    setConfirmando(null);
+    if (MODO_BANCO && acao) {
+      const erro = await trocarChaveNoBanco(d!.id, acao).catch(() => "Não foi possível falar com o banco. Tente de novo.");
+      const novo = dispositivos.find((x) => x.id === d!.id)?.chave_final;
+      setAviso(erro ?? (acao === "rotacionar" ? `Chave rotacionada. O final novo é ${novo}; a chave inteira não é mostrada.` : "Chave revogada. O dispositivo precisa de uma chave nova para voltar a enviar dados."));
+    } else if (acao === "rotacionar") {
       const nova = rotacionarChave(d!.id);
       setAviso(`Chave rotacionada (simulação). O final novo é ${nova}; a chave inteira não é mostrada.`);
-    } else if (confirmando === "revogar") {
+    } else if (acao === "revogar") {
       revogarChave(d!.id);
       setAviso("Chave revogada (simulação). O dispositivo precisa de uma chave nova para voltar a enviar dados.");
     }
-    setConfirmando(null);
     atualizar((n) => n + 1);
   }
 

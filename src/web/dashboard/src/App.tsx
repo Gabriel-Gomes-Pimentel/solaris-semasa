@@ -10,6 +10,7 @@ import { MotionConfig } from "framer-motion";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { AcessoNegado } from "./acesso/AcessoNegado.tsx";
 import { Login } from "./acesso/Login.tsx";
+import { MODO_BANCO, carregarDoBanco, sairDoBanco } from "./dados/banco.ts";
 import { guardarSessao, lerSessao, podeAcessar, renovarSessao, sessaoValida, type Sessao } from "./acesso/autenticacao.ts";
 import { ir, lerRota, telaInterna, type RotaAtual } from "./acesso/rotas.ts";
 import { Cadastro } from "./cadastro/Cadastro.tsx";
@@ -33,11 +34,17 @@ export function App() {
   // Vista e filtros da tela de refúgios ficam aqui para não se perderem ao abrir um detalhe e voltar.
   const [vista, setVista] = useState<Vista>("lista");
   const [filtros, setFiltros] = useState<Filtros>(SEM_FILTROS);
+  // Com o banco ligado, as telas só abrem depois de ler os dados (sem ele, os dados simulados já estão na memória).
+  const [dados, setDados] = useState<"pronto" | "carregando" | "erro">(MODO_BANCO ? "carregando" : "pronto");
 
   /** Apaga a sessão e volta à entrada, com o aviso de sessão expirada se for o caso. */
   const encerrar = useCallback((expirada: boolean) => {
     guardarSessao(null);
     setSessao(null);
+    if (MODO_BANCO) {
+      setDados("carregando");
+      void sairDoBanco();
+    }
     ir("entrar", expirada ? "sessao-expirada" : undefined);
   }, []);
 
@@ -66,6 +73,21 @@ export function App() {
 
   const agora = Date.now();
   const valida = sessaoValida(sessao, agora);
+
+  // Com sessão válida, lê o banco (no login e quando a aba é recarregada). Sem permissão no banco, volta para a entrada.
+  const logado = valida && sessao.usuarioId;
+  useEffect(() => {
+    if (!MODO_BANCO || !logado) return;
+    let ativo = true;
+    setDados("carregando");
+    carregarDoBanco().then(
+      () => ativo && setDados("pronto"),
+      () => ativo && setDados("erro"),
+    );
+    return () => {
+      ativo = false;
+    };
+  }, [logado]);
 
   // Guardas de acesso: rodam antes de desenhar qualquer tela interna.
   useEffect(() => {
@@ -102,6 +124,14 @@ export function App() {
       );
     }
     if (!valida) return null; // a guarda acima já está redirecionando para a entrada
+    if (dados === "carregando") return <p className="painel-texto-corpo" role="status" style={{ padding: 32 }}>Carregando os dados do banco…</p>;
+    if (dados === "erro") {
+      return (
+        <p className="painel-texto-corpo" role="alert" style={{ padding: 32 }}>
+          Não foi possível ler o banco. <a href="#/entrar" onClick={() => encerrar(false)}>Entrar de novo</a>
+        </p>
+      );
+    }
     if (rota.tela === "acesso-negado") return <Pagina key="acesso-negado"><AcessoNegado /></Pagina>;
     if (!podeAcessar(sessao.perfil, rota.tela)) return null; // a guarda acima redireciona
 

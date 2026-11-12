@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@solaris/compartilhado": "*",
+    "@supabase/supabase-js": "^2.119.0",
     "framer-motion": "^11.18.2",
     "leaflet": "^1.9.4",
     "react": "^18.3.1",

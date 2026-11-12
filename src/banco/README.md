@@ -73,6 +73,15 @@ O app lê só `refugio_publico`. O dashboard lê as visões abaixo (só logado).
 | **Dashboard**: manutenção e CSV | `manutencao_painel` (só chamados abertos; sem chave) | `from('manutencao_painel').select('*')` |
 | **Dashboard**: cadastro (só administração) | `insert` em `refugio` e `dispositivo`, e a função da chave | `from('refugio').insert({...})` |
 
+## Dashboard ligado ao banco
+
+O dashboard (`src/web/dashboard`) lê estas consultas quando o `.env` **dele** tem `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY` (nomes em `src/web/dashboard/.env.example`; é a chave **pública**, nunca a secreta). Sem as duas, ele segue com os dados simulados.
+
+- **Login:** Supabase Auth (`signInWithPassword`), e o perfil vem da linha ativa em `usuario`. Conta sem cadastro é recusada, com a mesma mensagem de senha errada.
+- **Telas:** `carregarDoBanco` troca o conteúdo das listas que as telas já liam (refúgios, dispositivos, chamados, histórico) e o "agora" (`agora()`); o que cada perfil vê é decidido pelo banco (RLS e visões), não pela tela.
+- **Cadastro** grava em `refugio` e `dispositivo` (o banco recusa o que as restrições proíbem e a tela mostra a mensagem). **Rotacionar e revogar a chave** chamam as funções do banco; a chave devolvida **não é mostrada nem guardada** (ver o MR do #160).
+- **Conferência:** `cd src/web && DATABASE_CA=<caminho absoluto do certificado> node --env-file=../banco/.env --import tsx dashboard/scripts/conferir-banco.ts` lê as visões como um usuário cadastrado (transação desfeita) e compara com os dados simulados: refúgios, dispositivos, chamados e as 1.898 leituras batem.
+
 ## O que o esquema garante
 
 O banco rejeita, sozinho, o que o modelo proíbe: coordenadas fora de Santo André (RN29), dois dispositivos no mesmo refúgio e identificador repetido (RN07), intervalo de envio abaixo de 30 s (RN24), leitura `em_operacao` fora das faixas ou com valor nulo (RN01 e RN16), leitura `falha_sensor` com valor preenchido (RN08 e RN09), leitura repetida no mesmo instante (RN10 e RN20), tipo, situação, perfil e funcionamento inválidos.

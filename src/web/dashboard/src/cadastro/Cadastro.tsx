@@ -6,6 +6,7 @@
 import { useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { dispositivos, refugios } from "@solaris/compartilhado";
 import { registrarCadastro } from "../dados/armazem.ts";
+import { MODO_BANCO, cadastrarNoBanco } from "../dados/banco.ts";
 import { MapaDeLocalizacao } from "./MapaDeLocalizacao.tsx";
 import { FORM_VAZIO, criarRegistros, validarCadastro, type Erros, type FormCadastro } from "./validacao.ts";
 
@@ -18,6 +19,8 @@ export function Cadastro() {
   const [erros, setErros] = useState<Erros>({});
   const [feito, setFeito] = useState<{ id: string; nome: string; codigo: string } | null>(null);
   const [, atualizar] = useState(0);
+  const [erroDoBanco, setErroDoBanco] = useState("");
+  const [gravando, setGravando] = useState(false);
   const formulario = useRef<HTMLFormElement>(null);
   const muda = <K extends keyof FormCadastro>(campo: K, valor: FormCadastro[K]) => {
     setF((atual) => ({ ...atual, [campo]: valor }));
@@ -25,7 +28,7 @@ export function Cadastro() {
     setFeito(null);
   };
 
-  function enviar(e: FormEvent) {
+  async function enviar(e: FormEvent) {
     e.preventDefault();
     const novos = validarCadastro(f, refugios, dispositivos);
     setErros(novos);
@@ -34,9 +37,18 @@ export function Cadastro() {
       (formulario.current?.querySelector(`[name="${primeiro}"]`) as HTMLElement | null)?.focus();
       return;
     }
-    const par = criarRegistros(f, refugios);
-    registrarCadastro(par);
-    setFeito({ id: par.refugio.id, nome: par.refugio.nome, codigo: par.dispositivo.id });
+    setErroDoBanco("");
+    if (MODO_BANCO) {
+      setGravando(true);
+      const r = await cadastrarNoBanco(f).catch(() => ({ erro: "Não foi possível gravar no banco. Tente de novo." }));
+      setGravando(false);
+      if ("erro" in r) return setErroDoBanco(r.erro); // o formulário fica como está, para corrigir
+      setFeito({ id: r.id, nome: f.nome.trim(), codigo: f.codigo.trim().toUpperCase() });
+    } else {
+      const par = criarRegistros(f, refugios);
+      registrarCadastro(par);
+      setFeito({ id: par.refugio.id, nome: par.refugio.nome, codigo: par.dispositivo.id });
+    }
     setF(FORM_VAZIO);
     atualizar((n) => n + 1);
   }
@@ -56,7 +68,7 @@ export function Cadastro() {
       <header className="cabecalho revela">
         <p className="painel-texto-sobrelinha sobrelinha">Dispositivos</p>
         <h1 className="painel-texto-titulo">Cadastrar refúgio e dispositivo</h1>
-        <p className="painel-texto-tabela apoio">Cada dispositivo se liga a um único refúgio. Protótipo: o cadastro vale só nesta sessão e não altera o app.</p>
+        <p className="painel-texto-tabela apoio">Cada dispositivo se liga a um único refúgio. {MODO_BANCO ? "O cadastro é gravado no banco e o app passa a mostrar o refúgio." : "Protótipo: o cadastro vale só nesta sessão e não altera o app."}</p>
       </header>
 
       {feito ? (
@@ -64,6 +76,7 @@ export function Cadastro() {
           Cadastrado: {feito.nome} com o dispositivo {feito.codigo}. <a className="link-linha" href={`#/refugios/${feito.id}`}>Ver o refúgio</a> · <a className="link-linha" href={`#/dispositivos/${feito.codigo}`}>Ver o dispositivo</a>. Ele ainda não enviou leitura, então aparece sem comunicação até a primeira.
         </p>
       ) : null}
+      {erroDoBanco ? <p className="aviso aviso-grave painel-texto-tabela" role="alert">{erroDoBanco}</p> : null}
       {lista.length ? (
         <p className="aviso aviso-grave painel-texto-tabela" role="alert">
           Não foi possível cadastrar: {lista.length === 1 ? "corrija o campo marcado" : `corrija os ${lista.length} campos marcados`}. {erros.codigo ? `${ROTULO_ERRO.codigo}: ${erros.codigo}` : ""}
@@ -168,7 +181,7 @@ export function Cadastro() {
         </div>
 
         <div className="acoes cadastro-acoes">
-          <button className="botao botao-primario painel-texto-corpo-forte" type="submit">Cadastrar</button>
+          <button className="botao botao-primario painel-texto-corpo-forte" type="submit" disabled={gravando}>{gravando ? "Gravando…" : "Cadastrar"}</button>
           <button className="botao botao-secundario painel-texto-corpo-forte" type="button" onClick={() => { setF(FORM_VAZIO); setErros({}); setFeito(null); }}>Limpar</button>
         </div>
       </form>
