@@ -263,7 +263,7 @@ Para abrir o app no celular, com os dois na mesma rede: `npm run app -- --host` 
 src/
   README.md             este guia
   firmware/             parte do dispositivo; não faz parte dos protótipos
-  banco/                banco de dados (será criado na Sprint 3)
+  banco/                banco de dados PostgreSQL no Supabase: scripts SQL (ver o README da pasta)
   web/                  protótipos web (rode os comandos desta pasta)
     package.json          scripts e lista dos pacotes (workspaces)
     package-lock.json     versões exatas das dependências (fica no Git)
