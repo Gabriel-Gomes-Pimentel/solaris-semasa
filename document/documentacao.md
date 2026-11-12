@@ -838,13 +838,11 @@ O diagrama de arquitetura deve:_
 
 #### Diagrama de blocos
 
-A **Figura 12** apresenta a arquitetura da solução em blocos. No dispositivo, os sensores AHT10 e GPS NEO-6M enviam suas medições ao ESP32, que classifica o nível de conforto e o mostra no LCD 16×2, no OLED SSD1306 e nos LEDs. Pela rede Wi-Fi, o ESP32 publica as leituras no broker MQTT, e a plataforma as entrega ao dashboard da gestão do SEMASA e ao app de quem usa o refúgio. As linhas cheias indicam ligações com fio, e as tracejadas, ligações sem fio ou pela rede.
+A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os sensores AHT10 e GPS NEO-6M enviam suas medições ao ESP32, que classifica o nível de conforto e o mostra no LCD 16×2, no OLED SSD1306 e nos LEDs. Pela rede Wi-Fi, o ESP32 publica as leituras no broker MQTT, e a plataforma as entrega ao dashboard da gestão do SEMASA e ao app de quem usa o refúgio. As linhas cheias indicam ligações com fio, e as tracejadas, ligações sem fio ou pela rede.
 
-<div align="center">
-  <sub>Figura 12 – Diagrama de blocos da arquitetura da solução, com o dispositivo, a rede e as interfaces.</sub><br>
-  <img src="assets/arquitetura/diagrama-blocos-solucao.png" width="100%" alt="Diagrama de blocos com o ESP32 ligado por fio aos sensores AHT10 e GPS NEO-6M, ao LCD 16x2, ao OLED SSD1306 e aos três LEDs; por Wi-Fi e MQTT ao broker, que alimenta a plataforma, e a plataforma ao dashboard e ao app"><br>
-  <sup>Fonte: Autoria própria (2026), com base na montagem da Seção 3.4.2.</sup>
-</div>
+<p align="center">Figura 12 – Diagrama de blocos da arquitetura da solução, com o dispositivo, a rede e as interfaces</p>
+<p align="center"><img src="assets/arquitetura/diagrama-blocos-solucao.png" alt="Diagrama de blocos com o ESP32 ligado por fio aos sensores AHT10 e GPS NEO-6M, ao LCD 16x2, ao OLED SSD1306 e aos três LEDs; por Wi-Fi e MQTT ao broker, que alimenta a plataforma, e a plataforma ao dashboard e ao app" width="70%"></p>
+<p align="center">Fonte: Autoria própria, com base na montagem da Seção 3.4.2.</p>
 
 #### Microcontrolador e sensores
 
