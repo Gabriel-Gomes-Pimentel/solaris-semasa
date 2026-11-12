@@ -628,11 +628,11 @@ Os requisitos RF001 a RF008 tratam do dispositivo instalado no refúgio climáti
 
 | ID    | Requisito | Descrição | Prioridade | Status |
 |-------|-----------|-----------|------------|--------|
-| RF001 | Medir temperatura | O dispositivo deve ler a temperatura do ar no refúgio climático a cada ciclo de leitura configurado, usando o sensor de temperatura e umidade (DHT22 no protótipo). | Alta | Implementado (Wokwi) |
+| RF001 | Medir temperatura | O dispositivo deve ler a temperatura do ar no refúgio climático a cada ciclo de leitura configurado, usando o sensor de temperatura e umidade (DHT22 no Wokwi e AHT10 no protótipo físico). | Alta | Implementado (Wokwi) |
 | RF002 | Medir umidade relativa | O dispositivo deve ler a umidade relativa do ar no mesmo ciclo de leitura da temperatura. | Alta | Implementado (Wokwi) |
-| RF003 | Detectar falha de leitura do sensor | O dispositivo deve identificar quando o sensor não retornar uma leitura válida e indicar a falha no display (com "--" no lugar dos valores) e por LED. O tratamento da leitura inválida segue a Seção 3.3.2. | Alta | Implementado (Wokwi) |
+| RF003 | Detectar falha de leitura do sensor | O dispositivo deve identificar quando o sensor não retornar uma leitura válida e indicar a falha no display (com "--" no lugar dos valores ou com a mensagem de falha do sensor) e por LED. O tratamento da leitura inválida segue a Seção 3.3.2. | Alta | Implementado (Wokwi) |
 | RF004 | Classificar o conforto térmico | O dispositivo deve classificar a condição do refúgio em um nível de conforto térmico a partir da temperatura e da umidade medidas. Os níveis (confortável, atenção e grave), as faixas de cada um e as leituras que podem ser classificadas são definidos na Seção 3.3.2. | Alta | Implementado (Wokwi) |
-| RF005 | Exibir as leituras e o nível no local | O dispositivo deve mostrar continuamente no display (LCD 20x4 no protótipo) a temperatura, a umidade e o nível de conforto atual, e acender o LED correspondente ao nível (verde, amarelo ou vermelho). | Alta | Implementado (Wokwi) |
+| RF005 | Exibir as leituras e o nível no local | O dispositivo deve mostrar continuamente no display (LCD 20x4 no Wokwi, LCD 16x2 e display OLED no protótipo físico) a temperatura, a umidade e o nível de conforto atual, e acender o LED correspondente ao nível (verde, amarelo ou vermelho). | Alta | Implementado (Wokwi) |
 | RF006 | Exibir orientações sobre o calor | Nos níveis de atenção e grave, o display deve apresentar orientações curtas de proteção, como procurar sombra e se hidratar. | Média | Planejado |
 | RF007 | Retirado na Sprint 2 | Identificador mantido para não alterar a numeração dos demais requisitos. O nível grave é comunicado pelo display e pelo LED vermelho (RF005). | — | Retirado |
 | RF008 | Conectar à rede WiFi | O dispositivo deve conectar-se a uma rede WiFi configurada, indicar o estado da conexão e tentar reconectar automaticamente em caso de queda. | Alta | Planejado |
