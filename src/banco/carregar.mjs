@@ -60,18 +60,18 @@ try {
     );
   }
 
-  // dispositivo e credencial. A chave real não existe nos dados simulados (só o final mascarado): o hash guardado é de um valor
-  // aleatório descartado, então nenhuma chave funciona até a administração gerar uma (gerar_chave_dispositivo).
+  // dispositivo e credencial. A chave real não existe nos dados simulados: o hash guardado é de um valor aleatório descartado,
+  // então nenhuma chave funciona até a administração gerar uma (gerar_chave_dispositivo). O chave_final é gerado pelo banco, a
+  // partir do hash.
   for (const d of dispositivos) {
     await client.query(
       `insert into dispositivo (id, refugio_id, nome, localizacao_descritiva, situacao, intervalo_envio_s, firmware, proxima_manutencao, bateria_pct, sinal_wifi_dbm)
        values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`,
       [d.id, d.refugio_id, d.nome, d.localizacao_descritiva, d.situacao, d.intervalo_envio_s, d.firmware ?? null, d.proxima_manutencao ?? null, d.bateria_pct, d.sinal_wifi_dbm],
     );
-    const final = String(d.chave_final).replace(/[^0-9A-Za-z]/g, "").slice(-4);
     await client.query(
-      "insert into credencial_dispositivo (dispositivo_id, chave_hash, chave_final) values ($1, encode(sha256(convert_to(gen_random_uuid()::text, 'UTF8')), 'hex'), $2)",
-      [d.id, final],
+      "insert into credencial_dispositivo (dispositivo_id, chave_hash) values ($1, encode(sha256(convert_to(gen_random_uuid()::text, 'UTF8')), 'hex'))",
+      [d.id],
     );
   }
 

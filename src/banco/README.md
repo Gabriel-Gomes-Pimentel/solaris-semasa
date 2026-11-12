@@ -39,7 +39,7 @@ O `.env` nunca vai para o Git, e o script não imprime nenhum valor dele (os err
 
 `npm run carregar` converte os **mesmos dados simulados dos protótipos** (`src/web/compartilhado`: os JSON e a lista de bairros) em linhas: 16 bairros, 14 refúgios, 14 dispositivos com a credencial, 1.898 leituras, 5 chamados e 2 usuários de demonstração. Tudo em uma transação: se algo falha, nada é gravado. Só roda em banco **vazio** (para recarregar: `npm run remover`, `npm run criar` e `npm run carregar`).
 
-- **Credenciais dos dispositivos.** Os dados simulados só têm o final mascarado da chave (`•••• 4F2A`). Cada dispositivo recebe um hash de um valor aleatório descartado, então **nenhuma chave funciona** até a administração gerar uma (`gerar_chave_dispositivo`).
+- **Credenciais dos dispositivos.** Os dados simulados não têm a chave de nenhum dispositivo. Cada um recebe um hash de um valor aleatório descartado, então **nenhuma chave funciona** até a administração gerar uma (`gerar_chave_dispositivo`). O banco guarda **só o hash**: o `chave_final` (que a tela mostra como `•••• 4F2A`) é uma coluna **gerada pelo banco a partir dos 4 primeiros caracteres do hash**, e não um pedaço da chave.
 - **Usuários de demonstração** (Alice, administração, e Willy, consulta; e-mails em `exemplo.invalid`): entram **sem senha e sem login ligado**. Para entrar pelo dashboard, crie os dois no Supabase (**Authentication → Users**, com uma senha de vocês, nunca a `solaris-demo`) e ligue cada um: `update usuario set auth_id = '<id do usuário no Authentication>' where email = 'alice.nunes@exemplo.invalid';`.
 
 ### O "agora simulado"
@@ -88,9 +88,9 @@ O banco rejeita, sozinho, o que o modelo proíbe: coordenadas fora de Santo Andr
 
 Em 12/11/2026, no **banco real do Supabase** (PostgreSQL 17):
 
-- **Esquema e acesso:** `npm run criar` roda do zero, e **145 verificações** passaram: dado válido aceito e inválido recusado (com os limites exatos), o app só lê a visão pública, a consulta não lê a credencial, ninguém altera uma leitura, e **uma conta sem cadastro e um usuário inativo leem zero linhas** do painel (tabelas e visões do dashboard) e não escrevem nada. A mesma bateria, mais o `remover.sql`, passou em um PostgreSQL local com papéis simulados (151).
+- **Esquema e acesso:** `npm run criar` roda do zero, e **147 verificações** passaram: dado válido aceito e inválido recusado (com os limites exatos), o app só lê a visão pública, a consulta não lê a credencial, ninguém altera uma leitura, e **uma conta sem cadastro e um usuário inativo leem zero linhas** do painel (tabelas e visões do dashboard) e não escrevem nada. A mesma bateria, mais o `remover.sql`, passou em um PostgreSQL local com papéis simulados (153).
 - **Carga e consultas, contra os protótipos:** a lógica TypeScript dos protótipos foi executada e comparada com o banco, refúgio por refúgio: status, leitura desatualizada, nível e diferença de temperatura (14 refúgios), status, problema, manutenção, bateria, sinal, início da falha e chamado (14 dispositivos), prioridade, situação e atraso (5 chamados) e a contagem de leituras (1.898). **Tudo igual.** O seed cobre os 3 níveis (1 grave, 3 atenção, 6 confortáveis e 4 sem nível), os 3 status (10 online, 3 sem comunicação e 1 falha de sensor) e leituras desatualizadas.
-- **Permissões com os dados reais (32 verificações):** o app lê a `refugio_publico` (14 linhas) e nenhuma visão do dashboard; a consulta lê as visões do dashboard, mas não a credencial; nenhuma visão tem coluna de chave; uma conta sem cadastro lê zero linhas das tabelas e das visões do dashboard.
+- **Permissões com os dados reais (32 verificações):** o app lê a `refugio_publico` (14 linhas) e nenhuma visão do dashboard; a consulta lê as visões do dashboard, mas não a credencial; nenhuma visão tem coluna de chave; a credencial guarda só o hash (o `chave_final` é gerado dele); uma conta sem cadastro lê zero linhas das tabelas e das visões do dashboard.
 - **Índices:** o histórico por período, a última leitura e os chamados abertos usam índice.
 
 Esses scripts de verificação ainda não estão versionados: é o card #159.
