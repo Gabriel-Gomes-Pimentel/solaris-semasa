@@ -860,6 +860,16 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 &emsp;Quando o AHT10 não retorna uma leitura válida, o dispositivo não mostra valores falsos (RF003). O LCD exibe "--" no lugar da temperatura e da umidade e o nível FALHA SENSOR, o OLED exibe "Falha AHT10" com um rosto de olhos em X, e o LED amarelo pisca a cada 400 ms, o que diferencia a falha do nível de atenção, em que o amarelo fica aceso sem piscar. As orientações de proteção do RF006, previstas para os níveis de atenção e grave, ainda não são exibidas nas telas.
 
+#### Broker MQTT, plataforma, dashboard e app
+
+&emsp;O broker MQTT recebe as leituras que o ESP32 publica por Wi-Fi e as repassa à plataforma. A comunicação usa o protocolo MQTT na versão 3.1.1 (OASIS, 2014), com um tópico próprio para cada device (RF009 e RNF06). Cada mensagem é um objeto JSON (BRAY, 2017) com cinco campos: o identificador do dispositivo, a temperatura em graus Celsius, a umidade relativa em porcentagem, a data e a hora da coleta em formato ISO 8601 com fuso horário e o estado operacional, que é "em_operacao" ou "falha_sensor" (RF013). A temperatura e a umidade podem ser nulas, o que permite enviar a falha do sensor sem apresentá-la como medição. O dispositivo se identifica na conexão com o identificador e a chave do device, nos campos de usuário e senha do MQTT, e a chave não vai no conteúdo da mensagem (RF012). O broker específico, o nome do tópico e o intervalo de envio ainda serão definidos nas próximas sprints, e o intervalo não pode ser menor que 30 s (RN24).
+
+&emsp;A plataforma é a parte da solução que fica entre o broker e as interfaces. Ela cadastra cada dispositivo e o vincula ao refúgio onde está instalado, com a latitude e a longitude do local (RF011), gera o identificador e a chave de cada device (RF012) e recusa conexões com identificador ou chave inválidos. Ela também guarda cada leitura recebida, associada ao device e ao momento da coleta, durante o período de retenção (RF017), e entrega os dados ao dashboard e ao app. Uma leitura que não chega a tempo é tratada como desatualizada, e não como condição atual do refúgio (RN05).
+
+&emsp;O dashboard é a interface da gestão do SEMASA e exige login com credencial individual (RF014). Ele mostra a última leitura de cada refúgio com data e hora, o histórico de temperatura e umidade em gráficos com filtro de período, e o status de cada device (online, sem comunicação ou com falha de sensor), destacando os que precisam de manutenção (RF015, RF016, RF018 e RF019). Também permite cadastrar refúgios e dispositivos (RF011). Essas telas estão descritas na Seção 3.4.6.
+
+&emsp;O app é a interface de quem procura um refúgio e não pede cadastro nem login. Ele lista e mostra no mapa os refúgios do mais perto para o mais longe, com o nível de conforto, a temperatura, a umidade e o horário da leitura, e mostra uma orientação curta nos níveis de atenção e grave (RF026, RF029, RF030 e RF031). Quando não há dado atual, ele explica o motivo em vez de mostrar um nível (RF032). A posição de quem usa o app é lida só no aparelho e não é enviada nem guardada (RN25). O app também está descrito na Seção 3.4.6.
+
 ### 3.3.6. Arquitetura do Protótipo(sprint 4)	
 
 _Vídeo de explicação sobre a arquitetura do protótipo físico: (coloque aqui o link do vídeo)_
