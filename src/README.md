@@ -22,6 +22,7 @@ Atalho: **[baixar o app para Android (.apk de teste)](#21-baixar-o-app-para-andr
   - [4.1 Contrato de dados](#41-contrato-de-dados)
   - [4.2 Regras compartilhadas](#42-regras-compartilhadas)
   - [4.3 Design tokens](#43-design-tokens)
+  - [4.4 Banco de dados](#44-banco-de-dados)
 - **[5. Desenvolvimento](#5-desenvolvimento)**
   - [5.1 Como rodar](#51-como-rodar)
   - [5.2 Stack](#52-stack)
@@ -95,7 +96,7 @@ O app instalado mostra a versão na tela Sobre. Divergências com o Figma: não 
 ### 2.3 Localização e privacidade
 
 - A posição só é pedida **depois do "Permitir"** do app, lida uma vez, com precisão baixa, e arredondada para cerca de 100 m (`lerLocalizacao`). Falha, "Agora não" e navegador sem suporte levam à escolha do bairro, sem erro técnico.
-- A posição fica **só na memória da tela**: não é enviada, gravada, registrada em log nem colocada no endereço (RN18). Um teste varre o código do app e falha se ele usar armazenamento, envio de dados, `console` ou `watchPosition`. É uma trava contra regressão: não enxerga o que o Leaflet pede por dentro.
+- A posição fica **só na memória da tela**: não é enviada, gravada, registrada em log nem colocada no endereço (RN18). Um teste varre o código do app e falha se ele usar armazenamento, envio de dados, `console` ou `watchPosition`, **menos** no arquivo `dados/banco.ts` (a leitura dos refúgios no banco, seção 4.4), que tem um teste próprio: só `GET`, sem corpo e sem citar posição. É uma trava contra regressão: não enxerga o que o Leaflet pede por dentro.
 - **O mapa não é 100% local:** o OpenStreetMap recebe o pedido das imagens da região em volta, então o servidor de mapas vê a área aproximada e o IP, mas não as coordenadas. Por isso as telas dizem "Sua posição não é enviada nem guardada" e não "nada sai do celular". O mesmo vale para o mapa do dashboard. Alternativa a avaliar: enquadrar o mapa só nos refúgios e desenhar o "Você" por cima.
 - O link compartilhado é só o do site (`URL_DO_SITE`, ou `VITE_URL_DO_SITE` no build); nenhuma posição vai junto. Como o site ainda não existe (previsto para a Sprint 5), hoje ele é um endereço de exemplo que não abre.
 
@@ -144,7 +145,7 @@ Regras que valem em todas as telas: **só há nível com leitura atual**; leitur
 
 ### 3.2 Acesso de demonstração
 
-O acesso é uma **simulação**: não há servidor, senha real nem dado pessoal. Sem sessão, nenhuma tela interna abre.
+Sem as variáveis do banco no `.env` do dashboard (seção 4.4), o acesso é uma **simulação**: não há servidor, senha real nem dado pessoal. Com elas, o login é o **Supabase Auth**: a administração cadastra os usuários na tela **Usuários** e cada um troca a própria senha em **Configurações do perfil**. Sem sessão, nenhuma tela interna abre.
 
 | E-mail | Perfil | O que vê |
 |---|---|---|
@@ -220,11 +221,56 @@ Em `src/web/compartilhado/src/regras.ts`. Todas recebem o instante atual como pa
 - **As fontes do código diferem das do Figma:** o dashboard usa Manrope e Playfair Display, e o app usa Atkinson Hyperlegible Next (feita para leitura difícil, como ao sol). O Figma tem DM Sans, Fraunces e Bricolage Grotesque. Tamanhos, alturas de linha, cores e medidas são os do Figma.
 - O app e o dashboard têm estilos visuais próprios: os nomes dos níveis e dos status são iguais, os valores de cor não.
 
+### 4.4 Banco de dados
+
+**Decisão:** PostgreSQL, hospedado no **Supabase (plano gratuito)** durante o MVP. A hospedagem definitiva fica para a Sprint 5. Os motivos, as alternativas, os riscos do plano gratuito e as regras de acesso estão em [`banco-e-acesso.md`](../document/outros/banco-e-acesso.md). Só o arquivo de acesso (`acesso.sql`) e o de usuários (`usuarios.sql`) dependem do Supabase.
+
+**Modelo e dicionário de dados** (campo a campo, com tipo, obrigatoriedade, regra e a RN de origem: [`modelo-de-dados.md`](../document/outros/modelo-de-dados.md), seção 2):
+
+| Tabela | O que guarda | Dado pessoal? |
+|---|---|:---:|
+| `bairro` | Os 16 bairros e o centro de cada um | Não |
+| `refugio` | Nome, tipo, bairro, endereço, coordenadas e funcionamento | Não |
+| `dispositivo` | Um por refúgio: situação, intervalo de envio, firmware | Não |
+| `credencial_dispositivo` | **Só o hash** da chave do dispositivo (e o final, gerado do hash) | Não |
+| `leitura` | Temperatura, umidade, estado e hora de cada leitura | Não |
+| `chamado` | Chamados de manutenção | Não |
+| `usuario` | Servidores com acesso ao painel: nome, e-mail institucional, perfil | **Sim** |
+| `registro_acesso` | Acessos ao painel (data, IP, resultado), retenção de 6 meses | **Sim** |
+| `configuracao` | Uma linha: o "agora simulado" dos dados de demonstração | Não |
+
+A senha dos servidores **não está em nenhuma tabela**: fica no Supabase Auth, em hash. O app só lê a visão pública `refugio_publico`; o dashboard lê uma visão por tela (`refugio_painel`, `historico_refugio`, `dispositivo_painel`, `manutencao_painel`), só com cadastro ativo.
+
+**Como subir o banco** (detalhes, erros comuns e o passo a passo completo em [`banco/README.md`](banco/README.md)):
+
+```bash
+cd src/banco
+npm install
+cp .env.example .env        # preencha DATABASE_URL (Session pooler) e DATABASE_CA (certificado do Supabase)
+npm run criar               # esquema, visões, acesso e usuários
+npm run carregar            # carga inicial: a partir dos dados simulados dos protótipos
+npm run criar-usuario -- alice.nunes@exemplo.invalid   # o primeiro administrador (pede a senha, sem mostrá-la)
+npm run testar              # 291 casos; e npm run testar:carga (88 casos)
+```
+
+Depois, desligue o "Allow new users to sign up" no painel do Supabase e **ligue o app e o dashboard**: em `src/web/app/` e `src/web/dashboard/`, copie o `.env.example` para `.env` e preencha `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY` (a chave **pública**; a secreta nunca vai para o navegador). Sem essas duas variáveis, os dois protótipos seguem com os dados simulados.
+
+**O que está ligado e o que falta:**
+
+| | Situação |
+|---|---|
+| Dashboard (visão geral, refúgios, histórico, dispositivos, manutenção, cadastro, usuários) | Ligado ao banco (#160) |
+| App (lista, mapa e detalhe) | Ligado ao banco, só leitura, sem a posição na requisição (#161) |
+| Recebimento das leituras por MQTT | **Falta** (rotina de servidor, com a chave secreta) |
+| Entrega da chave do dispositivo | **Falta decidir**: o dashboard não mostra a chave que o banco gera |
+| `registro_acesso` e a limpeza dos 6 meses | **Falta**: nada preenche a tabela |
+| Perfil de produção, backup e hospedagem definitiva | **Falta** (plano gratuito: 500 MB, pausa após 1 semana sem uso, sem backup automático) |
+
 ## 5. Desenvolvimento
 
 ### 5.1 Como rodar
 
-**Requisitos:** [Node.js](https://nodejs.org) 20.19 ou mais novo e o npm. Os protótipos não precisam de backend nem de internet (só as fontes e as imagens do mapa vêm da internet; sem ela, o mapa fica na cor de fundo e a lista funciona igual).
+**Requisitos:** [Node.js](https://nodejs.org) 20.19 ou mais novo e o npm. Os protótipos não precisam de backend nem de internet, a menos que sejam ligados ao banco (seção 4.4); só as fontes e as imagens do mapa vêm da internet; sem ela, o mapa fica na cor de fundo e a lista funciona igual).
 
 ```bash
 cd src/web
@@ -276,7 +322,7 @@ src/
       src/calor.ts          cálculo do mapa de calor (a camada do Leaflet fica em calorLeaflet.ts)
       src/tokens.ts         design tokens (fonte única); tokens.css é gerado
       src/dados/            dados simulados em JSON (gerados)
-    dashboard/            protótipo do dashboard, porta 5173 (acesso, refugios, historico, dispositivos, manutencao, cadastro, perfil)
+    dashboard/            protótipo do dashboard, porta 5173 (acesso, refugios, historico, dispositivos, manutencao, cadastro, usuarios, perfil, dados = ligação ao banco)
     app/                  protótipo do app, porta 5174
       capacitor.config.ts   configuração do Capacitor
       android/              projeto Android gerado pelo Capacitor
@@ -319,9 +365,9 @@ Conferida nos dois protótipos com a fórmula de contraste do WCAG 2.1 (AA: 4,5:
 
 ## 7. Fora dos protótipos
 
-- **Fora dos protótipos:** backend, banco de dados, MQTT e autenticação real; cadastro de usuários do dashboard; alertas oficiais e notificações; dado pessoal de quem usa os refúgios; Google Play, App Store e iOS.
-- **Dados:** os locais dos refúgios são fictícios (serão definidos pelo município). O cadastro grava só na sessão do navegador e não chega ao app.
-- **Offline:** o "último dado salvo" do app instalado é o dos dados simulados que vão dentro do arquivo. Com servidor, será preciso guardar a última resposta no aparelho, sem a posição.
+- **Fora dos protótipos:** MQTT (o recebimento das leituras reais); alertas oficiais e notificações; dado pessoal de quem usa os refúgios; Google Play, App Store e iOS.
+- **Dados:** os locais dos refúgios são fictícios (serão definidos pelo município). Sem o banco, o cadastro grava só na sessão do navegador e não chega ao app; com o banco, ele é gravado e o app o mostra.
+- **Offline:** sem o banco, o "último dado salvo" do app instalado é o dos dados simulados que vão dentro do arquivo. Com o banco, o app guarda no aparelho a última resposta (sem a posição) e a mostra como não confirmada. Os `.apk` já gerados não usam o banco: é preciso gerar de novo com o `.env`.
 - **A validar com o SEMASA:** os limites dos níveis, o texto de orientação do nível grave (cita o 192) e as 3 horas que separam "Sem comunicação" de "Sem dado recente" no app.
 - **Site oficial:** ainda não existe; o endereço só deve ser publicado na Sprint 5. Até lá, o link, o QR code e a mensagem do "Compartilhar" usam um endereço de exemplo que não abre, e a página "Instalar" não consegue entregar o `.apk` (o download é pelo Drive, seção 2.1).
 - **Para distribuir o app:** gerar o `.apk` de release (seção 2.4), publicar o site e definir o endereço real no build (`VITE_URL_DO_SITE`).
