@@ -806,13 +806,13 @@ A matriz relaciona as personas da Seção 3.2.1 aos requisitos funcionais, às r
 
 | Persona | RNF | RF e RN relacionados | Caso de Teste | Evidência ou status da evidência |
 |---------|-----|----------------------|---------------|---------------------------------|
-| Dona Cida | RNF01 | RF004 e RF005; RN01 e RN02 | CT-RNF01; cobertura Wokwi em CT01 a CT06 e CT09 | CT01: Figura 15; CT03: Figura 16; CT09: Figura 18; CT02 e CT04 a CT06: registros do Monitor Serial na Seção 3.4.1. As leituras de fronteira de CT-RN02 seguem planejadas. |
+| Dona Cida | RNF01 | RF004 e RF005; RN01 e RN02 | CT-RNF01; cobertura Wokwi em CT01 a CT06 e CT09; cobertura física em CT11 e CT17 | CT01: Figura 15; CT03: Figura 16; CT09: Figura 18; CT02 e CT04 a CT06: registros do Monitor Serial na Seção 3.4.1. As leituras de fronteira de CT-RN02 seguem planejadas. No protótipo físico, o CT11 (Figura 19) confirmou o nível confortável e o CT17 confirmou que nenhum nível aparece durante a falha do AHT10. |
 | Dona Cida | RNF02 | RF005; RN03 | CT-RNF02 | Planejada para o protótipo físico; sem evidência disponível. |
 | Dona Cida e Alice Nunes | RNF03 | RF005, RF010 e RF015; RN05 e RN24 | CT-RNF03 | Tempo local planejado para o protótipo físico e tempo até o dashboard para a Sprint 3; sem evidência disponível. |
-| Dona Cida, Alice Nunes e Willy Moussa | RNF04 | RF001, RF002, RF005, RF008 e RF010; RN19 e RN20 | CT-RNF04 | Planejada para o protótipo físico; sem evidência disponível. |
+| Dona Cida, Alice Nunes e Willy Moussa | RNF04 | RF001, RF002, RF005, RF008 e RF010; RN19 e RN20 | CT-RNF04; recuperação do sensor em CT17 | CT17: vídeo na Seção 3.4.2 registra a volta das leituras depois da falha do AHT10. O teste de 72 h, a falta de WiFi e os cortes de energia seguem planejados. |
 | Alice Nunes | RNF05 | RF012 e RF014; RN12, RN18 e RN21 | CT-RNF05 | Planejada para a Sprint 3; sem evidência disponível. |
 | Alice Nunes e Willy Moussa | RNF06 | RF009, RF010 e RF013; RN08 | CT-RNF06 | Planejada para a Sprint 3; sem evidência disponível. |
-| Willy Moussa | RNF07 | RF001 a RF004; RN01 e RN02 | CT-RNF07 | A troca do DHT22 pelo AHT10 (Seção 3.4.2) será o primeiro caso conferido; sem evidência disponível. |
+| Willy Moussa | RNF07 | RF001 a RF004; RN01 e RN02 | CT-RNF07 | Na troca do DHT22 pelo AHT10 (Seção 3.4.2), o firmware virou uma nova versão, com leitura, classificação e displays no mesmo arquivo, e o critério ainda não foi atendido. Sem evidência disponível. |
 | Willy Moussa e Alice Nunes | RNF08 | RF008, RF011 e RF012 | CT-RNF08 | Planejada para o protótipo físico e o manual; sem evidência disponível. |
 
 
