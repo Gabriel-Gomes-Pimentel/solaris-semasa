@@ -1523,3 +1523,117 @@ Depois de 5τ, a tensão passa de 99% do valor final, e a diferença restante fi
 A propriedade dos 63,2% também permite estimar τ a partir das medidas. Na curva experimental, o instante em que *V*<sub>C</sub> atinge 63,2% da tensão final é uma estimativa direta da constante de tempo do circuito montado, que pode ser comparada com o valor calculado a partir dos componentes.
 
 A equação de *V*<sub>C</sub>(*t*) parte de algumas hipóteses. A fonte mantém *V*<sub>0</sub> constante durante toda a carga, os resistores e o capacitor têm os valores nominais, e o capacitor está totalmente descarregado no início. Na montagem real, a tolerância dos componentes, a resistência interna da fonte e uma carga residual no capacitor podem afastar as medidas desse modelo.
+
+### 6.2. Projeto e cálculo do circuito
+
+O projeto do circuito segue as condições do enunciado do Artefato de Física (INSTITUTO DE TECNOLOGIA E LIDERANÇA, 2025). O capacitor é de 2200 µF, o resistor *R*<sub>1</sub> é o valor atribuído a cada grupo, e a constante de tempo τ do circuito deve ficar em torno de 60 s, com margem de erro de 10 s para mais ou para menos. Ao grupo 3, a Tabela 1 do enunciado atribui *R*<sub>1</sub> = 82 kΩ. Falta definir o resistor *R*<sub>2</sub>, que deve ser um dos quatro valores da Tabela 2 do enunciado e o mais próximo do valor calculado (Tabela 17).
+
+<p align="center">Tabela 17 – Dados de partida do projeto do circuito RC</p>
+
+| Grandeza | Valor | Origem |
+|---|---|---|
+| Capacitância *C* | 2200 µF = 2,2 × 10<sup>−3</sup> F | Enunciado, valor obrigatório |
+| Resistor *R*<sub>1</sub> | 82 kΩ = 8,2 × 10<sup>4</sup> Ω | Tabela 1 do enunciado, grupo 3 |
+| Resistor *R*<sub>2</sub> | 33 kΩ, 39 kΩ, 43 kΩ ou 47 kΩ | Tabela 2 do enunciado |
+| Tensão da fonte *V*<sub>0</sub> | 5 V | Saída de 5 V do microcontrolador |
+| Constante de tempo τ | 60 s, aceita entre 50 s e 70 s | Enunciado |
+
+<p align="center">Fonte: Autoria própria, com base em Instituto de Tecnologia e Liderança (2025).</p>
+
+#### 6.2.1. Resistência equivalente e constante de tempo desejada
+
+Na fundamentação teórica (Seção 6.1.1), os dois resistores em paralelo foram reduzidos a um único resistor, de resistência equivalente *R*<sub>eq</sub>, e a constante de tempo é o produto dessa resistência pela capacitância (LING; SANNY; MOEBS, 2016).
+
+```math
+R_{eq} = \frac{R_1 \, R_2}{R_1 + R_2}, \qquad \tau = R_{eq} \, C
+```
+
+Como a capacitância é fixa, o valor de τ desejado define a resistência equivalente necessária. Para τ = 60 s e *C* = 2,2 × 10<sup>−3</sup> F, o cálculo fica assim.
+
+```math
+R_{eq} = \frac{\tau}{C} = \frac{60 \ \text{s}}{2{,}2 \times 10^{-3} \ \text{F}} \approx 27\,273 \ \Omega \approx 27{,}3 \ \text{k}\Omega
+```
+
+A margem de 10 s do enunciado permite uma faixa de resistência equivalente. Com τ = 50 s, o resultado é *R*<sub>eq</sub> = 50 / (2,2 × 10<sup>−3</sup>) ≈ 22,7 kΩ, e com τ = 70 s, *R*<sub>eq</sub> = 70 / (2,2 × 10<sup>−3</sup>) ≈ 31,8 kΩ. O circuito atende ao enunciado se a resistência equivalente ficar entre 22,7 kΩ e 31,8 kΩ.
+
+Dois resistores em paralelo têm resistência equivalente menor que a de qualquer um deles (LING; SANNY; MOEBS, 2016). Por isso, *R*<sub>2</sub> precisa ser maior que 27,3 kΩ, e o *R*<sub>1</sub> de 82 kΩ já está acima desse valor.
+
+#### 6.2.2. Cálculo do valor de R2
+
+Para chegar ao *R*<sub>2</sub> necessário, a expressão da resistência equivalente é resolvida para *R*<sub>2</sub>. O primeiro passo é multiplicar os dois lados por *R*<sub>1</sub> + *R*<sub>2</sub>, e o segundo é reunir os termos com *R*<sub>2</sub> de um mesmo lado.
+
+```math
+R_{eq} \, (R_1 + R_2) = R_1 \, R_2 \;\Rightarrow\; R_{eq} \, R_1 = R_2 \, (R_1 - R_{eq})
+```
+
+Dividindo os dois lados por *R*<sub>1</sub> − *R*<sub>eq</sub>, obtém-se *R*<sub>2</sub> em função de *R*<sub>1</sub> e da resistência equivalente desejada.
+
+```math
+R_2 = \frac{R_{eq} \, R_1}{R_1 - R_{eq}}
+```
+
+Com *R*<sub>1</sub> = 82 000 Ω e *R*<sub>eq</sub> = 27 273 Ω, que é o valor necessário para τ = 60 s, os passos numéricos são os seguintes.
+
+```math
+R_2 = \frac{27\,273 \times 82\,000}{82\,000 - 27\,273} = \frac{2{,}2364 \times 10^{9}}{54\,727} \approx 40\,864 \ \Omega \approx 40{,}9 \ \text{k}\Omega
+```
+
+O mesmo resultado sai pela soma dos inversos. Como 1/*R*<sub>eq</sub> = 1/*R*<sub>1</sub> + 1/*R*<sub>2</sub>, vale 1/*R*<sub>2</sub> = 1/27 273 − 1/82 000 = 3,667 × 10<sup>−5</sup> − 1,220 × 10<sup>−5</sup> = 2,447 × 10<sup>−5</sup> S, e o inverso desse número é *R*<sub>2</sub> ≈ 40,9 kΩ. A unidade S é o siemens, o inverso do ohm.
+
+O enunciado aceita τ entre 50 s e 70 s, e as resistências equivalentes dessa faixa (22,7 kΩ e 31,8 kΩ) levam, pela mesma expressão, a valores de *R*<sub>2</sub> entre cerca de 31,4 kΩ e 52,0 kΩ. Qualquer resistor dessa faixa mantém o circuito dentro da margem do enunciado, e o valor de 40,9 kΩ leva a τ = 60 s.
+
+#### 6.2.3. Escolha do R2 entre os valores disponíveis
+
+O enunciado pede o resistor da Tabela 2 que mais se aproxima do valor calculado, de 40,9 kΩ (INSTITUTO DE TECNOLOGIA E LIDERANÇA, 2025). Para cada candidato, a Tabela 18 mostra a diferença para o valor calculado, a resistência equivalente com *R*<sub>1</sub> = 82 kΩ e a constante de tempo resultante, obtida de τ = *R*<sub>eq</sub> · *C* com *C* = 2,2 × 10<sup>−3</sup> F.
+
+<p align="center">Tabela 18 – Comparação dos valores disponíveis de R2 com o valor calculado</p>
+
+| *R*<sub>2</sub> | Diferença para 40,9 kΩ | *R*<sub>eq</sub> | τ | Diferença para 60 s | Dentro de 50 s a 70 s |
+|---|---|---|---|---|---|
+| 33 kΩ | 7,9 kΩ | 23,5 kΩ | 51,8 s | −8,2 s | Sim |
+| 39 kΩ | 1,9 kΩ | 26,4 kΩ | 58,1 s | −1,9 s | Sim |
+| 43 kΩ | 2,1 kΩ | 28,2 kΩ | 62,1 s | +2,1 s | Sim |
+| 47 kΩ | 6,1 kΩ | 29,9 kΩ | 65,7 s | +5,7 s | Sim |
+
+<p align="center">Fonte: Autoria própria, com base em Instituto de Tecnologia e Liderança (2025) e na expressão de Ling, Sanny e Moebs (2016).</p>
+
+Os quatro valores mantêm τ dentro da margem do enunciado, e a escolha depende apenas da proximidade com o valor calculado. O resistor de 39 kΩ é o mais próximo, com diferença de 1,9 kΩ, seguido pelo de 43 kΩ, com 2,1 kΩ. O grupo seleciona, portanto, *R*<sub>2</sub> = 39 kΩ.
+
+#### 6.2.4. Constante de tempo teórica do circuito
+
+Com os componentes selecionados para o projeto, *R*<sub>1</sub> = 82 kΩ, *R*<sub>2</sub> = 39 kΩ e *C* = 2200 µF, a resistência equivalente é a seguinte.
+
+```math
+R_{eq} = \frac{82\,000 \times 39\,000}{82\,000 + 39\,000} = \frac{3{,}198 \times 10^{9}}{121\,000} \approx 26\,430 \ \Omega
+```
+
+Com ela, a constante de tempo teórica do circuito fica assim. A unidade sai em segundos porque ohm vezes farad é segundo, como visto na Seção 6.1.2.
+
+```math
+\tau = R_{eq} \, C = 26\,430 \ \Omega \times 2{,}2 \times 10^{-3} \ \text{F} \approx 58{,}1 \ \text{s}
+```
+
+Esse valor está 1,9 s abaixo dos 60 s do enunciado, uma diferença de 3,1%, e dentro da faixa de 50 s a 70 s (Tabela 19). Como *R*<sub>1</sub> e *R*<sub>2</sub> têm dois algarismos significativos, o resultado vale cerca de 58 s, e o terceiro algarismo é mantido para que os cálculos seguintes não acumulem arredondamento.
+
+<p align="center">Tabela 19 – Valores teóricos do circuito projetado</p>
+
+| Grandeza | Valor |
+|---|---|
+| Resistor *R*<sub>1</sub> | 82 kΩ |
+| Resistor *R*<sub>2</sub> | 39 kΩ |
+| Resistência equivalente *R*<sub>eq</sub> | 26,4 kΩ |
+| Capacitância *C* | 2200 µF |
+| Constante de tempo τ | 58,1 s |
+| Tempo de 5τ | 290,7 s, ou cerca de 4 min 51 s |
+| Tensão no capacitor em τ, 63,2% de 5 V | 3,16 V |
+| Tensão final *V*<sub>0</sub> | 5 V |
+
+<p align="center">Fonte: Autoria própria, com base em Instituto de Tecnologia e Liderança (2025) e na equação de Ling, Sanny e Moebs (2016).</p>
+
+Com τ = 58,1 s, o tempo de 5τ cabe na janela de 5 min recomendada para a coleta de dados, e a tensão teórica em 300 s é de cerca de 4,97 V, o que corresponde a 99,4% da tensão final. A função teórica que será comparada com as medidas é a equação da Seção 6.1.1 com os valores do projeto, com *V*<sub>C</sub> em volts e *t* em segundos.
+
+```math
+V_C(t) = 5 \left(1 - e^{-t/58{,}1}\right)
+```
+
+O enunciado não informa a tolerância dos componentes. Por isso, a constante de tempo do circuito montado pode diferir de 58,1 s, e esse valor serve de referência para a comparação com os dados experimentais. Se a montagem usar componentes com valores diferentes dos selecionados, a resistência equivalente e a constante de tempo devem ser recalculadas com os valores montados antes dessa comparação.
