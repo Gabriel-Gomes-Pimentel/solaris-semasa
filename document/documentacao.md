@@ -29,6 +29,8 @@
 
 [5. Referências](#c5)
 
+[6. Anexos](#c6)
+
 <br>
 
 
@@ -1359,6 +1361,8 @@ IBGE. **Censo Demográfico 2022**: Tabela 9514 – População residente, por se
 
 INMET. Inmet emite alerta para onda de calor nos próximos dias. **Portal INMET**, Brasília, 8 nov. 2023. Disponível em: https://portal.inmet.gov.br/noticias/inmet-emite-alerta-para-onda-de-calor-nos-pr%C3%B3ximos-dias. Acesso em: 21 out. 2026.
 
+INSTITUTO DE TECNOLOGIA E LIDERANÇA. *Artefato de Física*: análise experimental de circuito RC. Módulo 2025.2B.IN04. Professores Fernando Pizzo, Geraldo Magela e Henrique Paiva. São Paulo: Inteli, nov. 2025. Enunciado de atividade, não publicado.
+
 INTERNATIONAL ORGANIZATION FOR STANDARDIZATION. *ISO/IEC 25010:2011*: systems and software engineering: systems and software Quality Requirements and Evaluation (SQuaRE): system and software quality models. 1. ed. Geneva: ISO, 2011. Norma cancelada e substituída pela ISO/IEC 25010:2023. Disponível em: https://www.iso.org/standard/35733.html. Acesso em: 4 nov. 2026.
 
 INTERNATIONAL TELECOMMUNICATION UNION. **ITU-T Recommendation X.901**: information technology: open distributed processing: reference model: overview. Genebra: ITU, 1997. Disponível em: https://www.itu.int/rec/T-REC-X.901-199708-I/en. Acesso em: 9 nov. 2026.
@@ -1372,6 +1376,8 @@ JORNAL DA USP. Plataforma de monitoramento das áreas verdes urbanas permite des
 LCSC ELECTRONICS. **Aosong AHT10**: temperature and humidity sensor. [S.l.]: LCSC Electronics, [s.d.]. Disponível em: https://lcsc.com/product-detail/Temperature-Humidity-Sensors_Aosong-Guangzhou-Elec-AHT10_C368909.html. Acesso em: 11 nov. 2026.
 
 LIBELIUM. Libelium releases smart cities sensor platform for precise urban monitoring. **Libelium World**, 5 maio 2015. Disponível em: https://www.libelium.com/libeliumworld/new-smart-cities-platform-air-quality-dust-sound-light-precision-sensors/. Acesso em: 21 out. 2026.
+
+LING, Samuel J.; SANNY, Jeff; MOEBS, William. *University physics*: volume 2. Houston: OpenStax, 2016. Seções 10.2, Resistors in series and parallel, e 10.5, RC circuits. Disponível em: https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits. Acesso em: 10 nov. 2026.
 
 LINUX KERNEL ORGANIZATION. **Kernel driver aht10**. [S.l.]: The Linux Kernel documentation, [s.d.]. Disponível em: https://docs.kernel.org/6.3/hwmon/aht10.html. Acesso em: 11 nov. 2026.
 
@@ -1426,3 +1432,94 @@ USINAINFO. **Espaçador plástico sextavado em nylon M3 × 10 mm, PCB fêmea × 
 WORLD HEALTH ORGANIZATION. **Climate change: heat and health**. Geneva: WHO, [s.d.]. Disponível em: https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health. Acesso em: 21 out. 2026.
 
 WORLD METEOROLOGICAL ORGANIZATION. **Guide to Instruments and Methods of Observation**: volume I, measurement of meteorological variables. Geneva: WMO, 2024. (WMO-No. 8). Disponível em: https://community.wmo.int/node/37733. Acesso em: 19 out. 2026.
+
+## <a name="c6"></a>6. Anexos
+
+### 6.1. Análise experimental de um circuito RC
+
+O Artefato de Física é um relatório técnico-experimental sobre a carga de um capacitor em um circuito RC, nome dado a um circuito formado por resistores (R) e capacitores (C) ligados a uma fonte de tensão contínua. O grupo projeta, monta e mede o circuito e depois compara a tensão medida no capacitor com o modelo teórico (INSTITUTO DE TECNOLOGIA E LIDERANÇA, 2025).
+
+O circuito estudado aparece na Figura 25. Uma fonte de 5 V, que no experimento é a saída de 5 V do microcontrolador, alimenta dois resistores, *R*<sub>1</sub> e *R*<sub>2</sub>, ligados em paralelo. Em uma ligação em paralelo, os terminais dos dois resistores estão presos aos mesmos dois pontos do circuito, e por isso os dois ficam sob a mesma tensão. Esse conjunto está em série com o capacitor *C*, o que significa que toda a corrente que passa pelos resistores chega também ao capacitor. A tensão entre os terminais do capacitor, chamada de *V*<sub>C</sub>, é a grandeza medida ao longo do tempo.
+
+<p align="center">Figura 25 – Circuito RC estudado, com os resistores R1 e R2 em paralelo e em série com o capacitor C</p>
+<p align="center"><img src="assets/anexos/circuito-rc-esquema.svg" alt="Esquema elétrico com uma fonte de 5 V ligada a dois resistores em paralelo, R1 e R2, que estão em série com um capacitor C; a tensão VC é medida nos terminais do capacitor" width="70%"></p>
+<p align="center">Fonte: Autoria própria, com base em Instituto de Tecnologia e Liderança (2025).</p>
+
+#### 6.1.1. Fundamentação teórica
+
+Um capacitor é um componente formado por duas placas condutoras separadas por um material isolante. Ligado a uma fonte, ele acumula carga elétrica nas placas e guarda energia no campo elétrico entre elas. A tensão entre as placas é proporcional à carga acumulada, segundo a relação *C* = *q* / *V*<sub>C</sub>, em que *q* é a carga e *C* é a capacitância, medida em farads (F) (LING; SANNY; MOEBS, 2016).
+
+Para o capacitor, os dois resistores em paralelo funcionam como um único resistor, chamado de resistência equivalente (*R*<sub>eq</sub>). Em uma ligação em paralelo, o inverso da resistência equivalente é a soma dos inversos de cada resistência (LING; SANNY; MOEBS, 2016). Com dois resistores, a expressão fica assim.
+
+```math
+R_{eq} = \left(\frac{1}{R_1} + \frac{1}{R_2}\right)^{-1} = \frac{R_1 \, R_2}{R_1 + R_2}
+```
+
+O valor de *R*<sub>eq</sub> é sempre menor que o da menor das duas resistências, porque a corrente tem dois caminhos para passar. Com essa troca, o circuito da Figura 25 passa a ter uma fonte, um resistor *R*<sub>eq</sub> e um capacitor em série, que é o circuito RC série dos livros de física.
+
+No instante em que o circuito é fechado, o capacitor está descarregado e *V*<sub>C</sub> vale zero. Toda a tensão da fonte fica sobre o resistor, e a corrente começa no seu valor máximo, *I*<sub>0</sub> = *V*<sub>0</sub> / *R*<sub>eq</sub>. À medida que a carga se acumula, *V*<sub>C</sub> sobe e sobra menos tensão para o resistor, o que reduz a corrente. Com menos corrente, a carga chega mais devagar, e *V*<sub>C</sub> cresce cada vez mais lentamente. A tensão no capacitor se aproxima da tensão da fonte sem ultrapassá-la, e a corrente tende a zero (LING; SANNY; MOEBS, 2016).
+
+A lei das malhas de Kirchhoff descreve esse comportamento. Ela diz que a soma das tensões ao longo de um caminho fechado do circuito é zero. Como a corrente é a variação da carga no tempo (*I* = d*q*/d*t*), a malha do circuito RC fica da seguinte forma.
+
+```math
+V_0 - R_{eq} \, \frac{dq}{dt} - \frac{q}{C} = 0
+```
+
+Essa é uma equação diferencial, isto é, uma equação que liga a carga à sua taxa de variação. Resolvida com o capacitor descarregado em *t* = 0, ela dá a carga *q*(*t*) = *C* *V*<sub>0</sub> (1 − e<sup>−*t*/τ</sup>). Dividindo a carga pela capacitância, chega-se à tensão no capacitor durante a carga (LING; SANNY; MOEBS, 2016).
+
+```math
+V_C(t) = V_0 \left(1 - e^{-t/\tau}\right), \qquad \tau = R_{eq} \, C
+```
+
+Cada símbolo da equação tem um significado físico e uma unidade no Sistema Internacional (Tabela 15).
+
+<p align="center">Tabela 15 – Símbolos da equação da tensão no capacitor durante a carga</p>
+
+| Símbolo | Significado | Unidade no SI |
+|---|---|---|
+| *V*<sub>C</sub>(*t*) | Tensão entre os terminais do capacitor no instante *t* | volt (V) |
+| *V*<sub>0</sub> | Tensão da fonte, que é o valor final de *V*<sub>C</sub> (5 V no experimento) | volt (V) |
+| *t* | Tempo contado a partir do fechamento do circuito | segundo (s) |
+| τ | Constante de tempo do circuito, igual a *R*<sub>eq</sub> · *C* | segundo (s) |
+| *R*<sub>eq</sub> | Resistência equivalente de *R*<sub>1</sub> e *R*<sub>2</sub> em paralelo | ohm (Ω) |
+| *C* | Capacitância do capacitor (2200 µF no experimento) | farad (F) |
+| *q*(*t*) | Carga acumulada nas placas do capacitor no instante *t* | coulomb (C) |
+| e | Número de Euler, base do logaritmo natural, aproximadamente 2,718 | adimensional |
+
+<p align="center">Fonte: Autoria própria, com base em Ling, Sanny e Moebs (2016) e Instituto de Tecnologia e Liderança (2025).</p>
+
+A curva de *V*<sub>C</sub>(*t*) é uma exponencial que sobe rápido no início e se achata perto da tensão da fonte (Figura 26). Para que a mesma curva valha para qualquer circuito RC, o tempo aparece em múltiplos de τ e a tensão em porcentagem de *V*<sub>0</sub>.
+
+<p align="center">Figura 26 – Tensão no capacitor durante a carga, em porcentagem da tensão da fonte, em função do tempo medido em múltiplos de τ</p>
+<p align="center"><img src="assets/anexos/circuito-rc-curva-carga.svg" alt="Curva exponencial crescente que parte de 0% e se aproxima de 100% da tensão da fonte, com pontos marcados em 63,2% em τ, 86,5% em 2τ, 95,0% em 3τ, 98,2% em 4τ e 99,3% em 5τ, e uma reta tracejada tangente à curva na origem que chega a 100% em τ" width="70%"></p>
+<p align="center">Fonte: Autoria própria, com base em Ling, Sanny e Moebs (2016).</p>
+
+#### 6.1.2. Constante de tempo e seu significado físico
+
+A constante de tempo τ (letra grega tau) é o produto da resistência equivalente pela capacitância, τ = *R*<sub>eq</sub> · *C* (LING; SANNY; MOEBS, 2016). A unidade é o segundo. O ohm equivale a volt por ampère, e o farad equivale a coulomb por volt. Multiplicando os dois, sobra coulomb por ampère, que é o segundo, já que um ampère é um coulomb por segundo.
+
+Fisicamente, τ indica quanto tempo a carga leva. Em *t* = τ, o expoente da equação vale −1, e a tensão no capacitor fica em *V*<sub>C</sub>(τ) = *V*<sub>0</sub> (1 − e<sup>−1</sup>) ≈ 0,632 *V*<sub>0</sub>. Depois de uma constante de tempo, portanto, o capacitor atinge 63,2% da carga total (LING; SANNY; MOEBS, 2016). Como a carga é proporcional à tensão (*q* = *C* *V*<sub>C</sub>), a mesma porcentagem vale para *V*<sub>C</sub>. Com a fonte de 5 V, isso corresponde a cerca de 3,16 V.
+
+O valor de τ também diz se a carga é rápida ou lenta. Um resistor maior limita a corrente e faz a carga chegar mais devagar ao capacitor, e um capacitor maior precisa de mais carga para chegar à mesma tensão. Por isso, quanto maior τ, mais lenta é a carga, e dobrar *R*<sub>eq</sub> ou *C* dobra o tempo necessário para atingir qualquer porcentagem da tensão final.
+
+A inclinação da curva no início traz outra leitura de τ. Em *t* = 0, a corrente é *I*<sub>0</sub> = *V*<sub>0</sub> / *R*<sub>eq</sub> (LING; SANNY; MOEBS, 2016), e a tensão no capacitor sobe a uma taxa de *I*<sub>0</sub> / *C* = *V*<sub>0</sub> / τ. Se essa taxa inicial se mantivesse, o capacitor chegaria à tensão da fonte exatamente em *t* = τ (reta tracejada da Figura 26). A subida, porém, desacelera, e em τ a tensão está em 63,2%.
+
+A cada novo intervalo de τ, a diferença que ainda falta para a tensão da fonte cai para cerca de 36,8% (e<sup>−1</sup> ≈ 0,368) do que faltava antes, e a tensão passa de 63,2% em τ para 99,3% em 5τ (Tabela 16).
+
+<p align="center">Tabela 16 – Tensão no capacitor em múltiplos da constante de tempo</p>
+
+| Tempo | Fração de *V*<sub>0</sub>, 1 − e<sup>−*t*/τ</sup> | *V*<sub>C</sub> com *V*<sub>0</sub> = 5 V |
+|---|---|---|
+| τ | 63,2% | 3,16 V |
+| 2τ | 86,5% | 4,32 V |
+| 3τ | 95,0% | 4,75 V |
+| 4τ | 98,2% | 4,91 V |
+| 5τ | 99,3% | 4,97 V |
+
+<p align="center">Fonte: Autoria própria, com a equação da tensão no capacitor de Ling, Sanny e Moebs (2016).</p>
+
+Depois de 5τ, a tensão passa de 99% do valor final, e a diferença restante fica abaixo de 0,04 V com a fonte de 5 V. O enunciado pede um τ de aproximadamente 60 s (INSTITUTO DE TECNOLOGIA E LIDERANÇA, 2025). Com esse valor, 5τ equivale a 5 min, que é o fim da janela de coleta recomendada para os dados experimentais. A recomendação de concentrar 20 pontos no primeiro minuto acompanha o trecho em que *V*<sub>C</sub> muda mais rápido, já que até τ a tensão sai de 0 V e chega a cerca de 3,16 V.
+
+A propriedade dos 63,2% também permite estimar τ a partir das medidas. Na curva experimental, o instante em que *V*<sub>C</sub> atinge 63,2% da tensão final é uma estimativa direta da constante de tempo do circuito montado, que pode ser comparada com o valor calculado a partir dos componentes.
+
+A equação de *V*<sub>C</sub>(*t*) parte de algumas hipóteses. A fonte mantém *V*<sub>0</sub> constante durante toda a carga, os resistores e o capacitor têm os valores nominais, e o capacitor está totalmente descarregado no início. Na montagem real, a tolerância dos componentes, a resistência interna da fonte e uma carga residual no capacitor podem afastar as medidas desse modelo.
