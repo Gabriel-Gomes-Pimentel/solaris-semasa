@@ -764,7 +764,7 @@ Os requisitos não funcionais (RNF) descrevem como a solução deve funcionar, e
 | RNF07 | Manutenibilidade, nas subcaracterísticas modularidade e modificabilidade, que são separar o sistema em partes independentes e permitir mudanças sem criar defeitos | No firmware, a leitura do sensor deve ficar em um módulo próprio, separado da classificação, do display, dos avisos e do envio. Trocar o sensor de temperatura e umidade (DHT22, AHT10 ou BME280) deve exigir mudança apenas nesse módulo e nos limites de validação da RN01. Os parâmetros configuráveis (ciclo de leitura, intervalo de envio, faixas da RN02, endereço do broker e rede WiFi) devem ficar reunidos em um único arquivo de configuração. | Na troca de sensor, os arquivos alterados são contados pelo histórico do Git. Passa se a mudança ficar restrita ao módulo do sensor e ao arquivo de configuração, e se os casos CT01 a CT06 continuarem com o resultado esperado sem nenhuma outra alteração. Na troca de parâmetro, cada um dos cinco parâmetros é alterado uma vez. Passa se cada alteração exigir mudar só uma linha do arquivo de configuração e se o novo valor aparecer no comportamento do dispositivo (por exemplo, o Monitor Serial passa a registrar uma leitura a cada novo ciclo). Na troca do DHT22 do Wokwi pelo AHT10 do protótipo físico (Seção 3.4.2), o firmware passou a ser uma nova versão, com a leitura do sensor, a classificação e os displays no mesmo arquivo e os parâmetros no início dele. Essa troca, portanto, ainda não atende ao critério, que continua como meta para a próxima versão do firmware. | O TAPI pede a documentação dos sensores utilizados e das possibilidades de evolução da solução (SEMASA, 2026a). O sensor já mudou uma vez, do DHT22 para o AHT10, e o BME280 segue em avaliação na BOM (Seção 3.1.7). As faixas de conforto também devem mudar quando o SEMASA e a Secretaria de Saúde validarem a RN02. Se cada mudança dessas exigir reescrever o firmware, o risco de criar defeitos em funções que já foram testadas aumenta. |
 | RNF08 | Portabilidade, nas subcaracterísticas adaptabilidade e instalabilidade, que são funcionar em outros ambientes e ser instalado com facilidade | Um novo dispositivo deve poder ser instalado em outro refúgio com o mesmo firmware, apenas com configuração (identificador, chave, rede WiFi e broker) e com o cadastro do device no painel (RF011 e RF012), sem alteração de código. O dispositivo deve funcionar com as duas fontes de alimentação previstas na BOM, que são a fonte de 12 V e a bateria de 9 V, ambas reduzidas para 5 V pelo conversor LM2596 (Seção 3.1.7). | Uma pessoa que não montou o primeiro dispositivo instala um segundo seguindo o manual, do cadastro no painel até a primeira leitura no display e no dashboard. Passa se a instalação terminar em até 30 min, sem alteração de código e sem ajuda de quem desenvolveu a solução. O dispositivo também é ligado uma vez em cada fonte prevista, e passa se medir, classificar e exibir o nível com as duas. O limite de 30 min é uma meta do grupo e será validado com o protótipo físico e o manual. | O TAPI prevê a instalação em Pontos de Sombra e em outros espaços externos e pede a documentação das possibilidades de replicação (SEMASA, 2026a). O projeto-piloto *Santo André contra o calor extremo* trata de vários refúgios em bairros diferentes (SEMASA, 2026b). Se cada novo ponto exigir uma versão própria do firmware, Alice Nunes passa a depender da equipe de desenvolvimento para ampliar a rede (Seção 3.2.1). |
 
-As oito características da ISO/IEC 25010:2011 têm um requisito cada uma, do RNF01 ao RNF08. Até a Sprint 3, só o RNF01 e o RNF04 têm parte do critério verificada em teste executado. Os demais critérios dependem do protótipo físico, do envio por MQTT ou da plataforma, e os limites marcados como meta serão confirmados ou ajustados quando esses testes forem executados. A situação de cada requisito está separada abaixo entre o que já foi verificado e o que ainda falta testar.
+As oito características da ISO/IEC 25010:2011 têm um requisito cada uma, do RNF01 ao RNF08. Até a Sprint 3, só o RNF01 e o RNF04 têm parte do critério verificada em teste executado. Os demais critérios dependem do protótipo físico, do envio por MQTT ou da plataforma, e os limites marcados como meta serão confirmados ou ajustados quando esses testes forem executados.
 
 | RNF | Já verificado | Ainda a verificar |
 |-----|---------------|-------------------|
@@ -1260,7 +1260,7 @@ BRASIL. **Lei Complementar nº 182, de 1º de junho de 2021**: institui o marco 
 
 BRASIL. **Lei nº 12.965, de 23 de abril de 2014**. Estabelece princípios, garantias, direitos e deveres para o uso da Internet no Brasil (Marco Civil da Internet). Brasília, DF: Presidência da República, 2014. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm. Acesso em: 20 out. 2026.
 
-BRASIL. **Lei nº 13.709, de 14 de agosto de 2018**. Lei Geral de Proteção de Dados Pessoais (LGPD). Brasília, DF: Presidência da República, 2018. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm. Acesso em: 19 out. 2026.
+BRASIL. **Lei nº 13.709, de 14 de agosto de 2018**. Lei Geral de Proteção de Dados Pessoais (LGPD). Brasília, DF: Presidência da República, 2018. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm. Acesso em: 16 nov. 2026.
 
 BRASIL. **Lei nº 14.133, de 1º de abril de 2021**: Lei de Licitações e Contratos Administrativos. Brasília: Presidência da República, 2021b. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm. Acesso em: 21 out. 2026.
 
@@ -1270,7 +1270,7 @@ BRASIL. Ministério do Meio Ambiente e Mudança do Clima. **AdaptaCidades**. Bra
 
 BRASIL. Ministério do Meio Ambiente e Mudança do Clima. **Plano Clima**. Brasília: MMA, [s.d.]b. Disponível em: https://www.gov.br/mma/pt-br/composicao/smc/plano-clima-1. Acesso em: 21 out. 2026.
 
-BRAY, Tim (ed.). *RFC 8259*: the JavaScript Object Notation (JSON) data interchange format. [S.l.]: Internet Engineering Task Force, dez. 2017. Disponível em: https://www.rfc-editor.org/rfc/rfc8259. Acesso em: 5 nov. 2026.
+BRAY, Tim (ed.). *RFC 8259*: the JavaScript Object Notation (JSON) data interchange format. [S.l.]: Internet Engineering Task Force, dez. 2017. Disponível em: https://www.rfc-editor.org/rfc/rfc8259. Acesso em: 16 nov. 2026.
 
 CASA DA ROBÓTICA. **Módulo GPS u-blox GY-GPS6MV2 (GY-NEO6MV2)**. [S.l.]: Casa da Robótica, [s.d.]a. Disponível em: https://www.casadarobotica.com/modulo-gps-ublox-gy-gps6mv2-gyneo6mv2-arduino-drone-pic-esp. Acesso em: 22 out. 2026.
 
@@ -1324,7 +1324,7 @@ IBGE. **Censo Demográfico 2022**: Tabela 9514 – População residente, por se
 
 INMET. Inmet emite alerta para onda de calor nos próximos dias. **Portal INMET**, Brasília, 8 nov. 2023. Disponível em: https://portal.inmet.gov.br/noticias/inmet-emite-alerta-para-onda-de-calor-nos-pr%C3%B3ximos-dias. Acesso em: 21 out. 2026.
 
-INTERNATIONAL ORGANIZATION FOR STANDARDIZATION. *ISO/IEC 25010:2011*: systems and software engineering: systems and software Quality Requirements and Evaluation (SQuaRE): system and software quality models. 1. ed. Geneva: ISO, 2011. Norma cancelada e substituída pela ISO/IEC 25010:2023. Disponível em: https://www.iso.org/standard/35733.html. Acesso em: 4 nov. 2026.
+INTERNATIONAL ORGANIZATION FOR STANDARDIZATION. *ISO/IEC 25010:2011*: systems and software engineering: systems and software Quality Requirements and Evaluation (SQuaRE): system and software quality models. 1. ed. Geneva: ISO, 2011. Norma cancelada e substituída pela ISO/IEC 25010:2023. Disponível em: https://www.iso.org/standard/35733.html. Acesso em: 16 nov. 2026.
 
 INTERNATIONAL TELECOMMUNICATION UNION. **ITU-T Recommendation X.901**: information technology: open distributed processing: reference model: overview. Genebra: ITU, 1997. Disponível em: https://www.itu.int/rec/T-REC-X.901-199708-I/en. Acesso em: 9 nov. 2026.
 
@@ -1346,13 +1346,13 @@ MAKERHERO. **Resistor 220 Ω 1/4 W**. [S.l.]: MakerHero, [s.d.]b. Disponível em
 
 MAKERHERO. **Resistores**. [S.l.]: MakerHero, [s.d.]c. Disponível em: https://www.makerhero.com/categoria/componentes-eletronicos/resistores/. Acesso em: 22 out. 2026.
 
-MILLS, David et al. *RFC 5905*: Network Time Protocol version 4: protocol and algorithms specification. [S.l.]: Internet Engineering Task Force, jun. 2010. Disponível em: https://www.rfc-editor.org/rfc/rfc5905. Acesso em: 5 nov. 2026.
+MILLS, David et al. *RFC 5905*: Network Time Protocol version 4: protocol and algorithms specification. [S.l.]: Internet Engineering Task Force, jun. 2010. Disponível em: https://www.rfc-editor.org/rfc/rfc5905. Acesso em: 16 nov. 2026.
 
 MONTEIRO, Celso. Lista de materiais (BOM – Bill of materials): o que é e como utilizar na sua indústria. **Blog Industrial Nomus**, 4 set. 2026. Disponível em: https://www.nomus.com.br/blog-industrial/lista-de-materiais-bom/. Acesso em: 22 out. 2026.
 
 MULT COMERCIAL. **Chave alavanca com 3 terminais liga/liga MTS-102**. [S.l.]: Mult Comercial, [s.d.]. Disponível em: https://www.multcomercial.com.br/chave-alavanca-com-3-terminais-liga-liga-mts-102.html. Acesso em: 22 out. 2026.
 
-OASIS. *MQTT version 3.1.1*: OASIS standard. Edição de Andrew Banks e Rahul Gupta. [S.l.]: OASIS, 29 out. 2014. Disponível em: https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html. Acesso em: 5 nov. 2026.
+OASIS. *MQTT version 3.1.1*: OASIS standard. Edição de Andrew Banks e Rahul Gupta. [S.l.]: OASIS, 29 out. 2014. Disponível em: https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html. Acesso em: 16 nov. 2026.
 
 PROELETRONIC. **Bateria alcalina 9 V 6LR61 blister, 1 unidade**. [S.l.]: Proeletronic, [s.d.]. Disponível em: https://loja.proeletronic.com.br/produtos/pqba-9v01/. Acesso em: 22 out. 2026.
 
