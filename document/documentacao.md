@@ -753,7 +753,7 @@ Na Sprint 2, as regras foram conferidas com os requisitos não funcionais da Se�
 
 Na Sprint 3, os valores das regras foram conferidos de novo com os RNF da Seção 3.3.3 e com os protótipos. O intervalo mínimo de 30 s da RN24 é o mesmo atraso máximo de 30 s do RNF03, e todos os 14 dispositivos dos dados simulados usam intervalo de 60 s, acima desse mínimo. Os prazos de duas vezes o intervalo de envio da RN05 e da RN11 partem desse mesmo intervalo, e por isso nenhum dispositivo que envia dentro do atraso do RNF03 aparece como desatualizado. As faixas da RN02 são as mesmas das leituras de fronteira do RNF01 (28,9 °C e 29 °C para a atenção, 32 °C para o grave e 40% e 30% para a umidade) e as do firmware do Wokwi. A faixa de leitura da RN01 passou a seguir o sensor de cada protótipo.
 
-As regras descrevem o comportamento exigido da solução, e nem todo esse comportamento já foi verificado no protótipo físico. O firmware da Sprint 3 (sprint-03_esp32_v03) passou a usar as faixas da RN02, com 29 °C para a atenção, e a conferir a temperatura e a umidade antes de classificar. Ele aceita temperaturas entre −40 °C e 80 °C, que é a faixa do DHT22, enquanto a RN01 prevê até 85 °C para o AHT10, e por isso uma leitura entre 80 °C e 85 °C seria descartada pelo firmware e aceita pela regra. O envio ao broker a cada 30 s respeita o mínimo da RN24. A conformidade do protótipo físico com a RN01 e a RN02 ainda depende da execução dos casos de atenção e grave (CT12 a CT16) da Seção 3.4.2. A coluna de RF associado foi conferida com a Seção 3.3.1, e todas as regras citam RF existentes, nenhuma cita o RF007. Nenhuma regra nova foi criada, porque os valores dos RNF que ainda não têm regra, como os 99% de disponibilidade do RNF04 e os 30 min de instalação do RNF08, são metas de qualidade medidas em teste, e não decisões de negócio.
+As regras descrevem o comportamento exigido da solução, e nem todo esse comportamento já foi verificado no protótipo físico. O firmware da Sprint 3 (sprint-03_esp32_v03) passou a usar as faixas da RN02, com 29 °C para a atenção, e a conferir a temperatura e a umidade antes de classificar. Ele aceita temperaturas entre −40 °C e 80 °C, que é a faixa do DHT22, enquanto a RN01 prevê até 85 °C para o AHT10, e por isso uma leitura entre 80 °C e 85 °C seria descartada pelo firmware e aceita pela regra. O envio ao broker a cada 30 s respeita o mínimo da RN24. A conformidade do protótipo físico com a RN01 e a RN02 ainda depende da execução dos casos de atenção e grave restantes (CT13 a CT16) da Seção 3.4.2. A coluna de RF associado foi conferida com a Seção 3.3.1, e todas as regras citam RF existentes, nenhuma cita o RF007. Nenhuma regra nova foi criada, porque os valores dos RNF que ainda não têm regra, como os 99% de disponibilidade do RNF04 e os 30 min de instalação do RNF08, são metas de qualidade medidas em teste, e não decisões de negócio.
 
 ### 3.3.3. Requisitos Não Funcionais segundo a ISO/IEC 25010 (sprints 2 a 5)
 
@@ -835,12 +835,12 @@ A matriz relaciona as personas da Seção 3.2.1 aos requisitos funcionais, às r
 
 #### Rastreabilidade reversa dos casos físicos
 
-Cada CT físico pode ser rastreado de volta aos requisitos que ele verifica. CT11, CT17 e CT19 têm registros audiovisuais na Seção 3.4.2; os demais casos permanecem pendentes de execução. A coluna de evidência separa o que foi observado do comportamento ainda esperado.
+Cada CT físico pode ser rastreado de volta aos requisitos que ele verifica. CT11, CT12, CT17 e CT19 têm registros audiovisuais na Seção 3.4.2; os demais casos permanecem pendentes de execução. A coluna de evidência separa o que foi observado do comportamento ainda esperado.
 
 | CT físico | RF verificado | RN aplicável | Evidência / resultado observado |
 |-----------|---------------|--------------|---------------------------------|
 | CT11 | RF001, RF002, RF004 (só o nível confortável) e RF005 | RN02 e RN03 | Execução registrada na Figura 19 e no vídeo [CT11 e CT19](assets/prototipo-fisico/videos/CT11_CT-19.mp4): displays indicam aproximadamente 23,1 °C, 52% UR e CONFORTAVEL, com LED verde; o Serial registra cerca de 23,06 °C e 51,67% UR em momento próximo. A gravação não mostra todas as saídas simultaneamente. |
-| CT12 | RF001, RF004 e RF005 | RN02 e RN03 | Pendente de execução e evidência física. |
+| CT12 | RF001, RF004 e RF005 | RN02 e RN03 | Execução registrada no vídeo [CT12](assets/prototipo-fisico/videos/CT-12.mp4): a temperatura vai de 29 °C a 29,1 °C, e o estado passa a ATENCAO com o LED amarelo aceso. A gravação mostra o OLED, depois o LED e por fim o display, sem todas as saídas no mesmo quadro. |
 | CT13 | RF002, RF004 e RF005 | RN02 e RN03 | Pendente de execução e evidência física. |
 | CT14 | RF001, RF004 e RF005 | RN02 e RN03 | Pendente de execução e evidência física. |
 | CT15 | RF002, RF004 e RF005 | RN02 e RN03 | Pendente de execução e evidência física. |
@@ -1151,7 +1151,7 @@ O buzzer consta no protótipo Wokwi e no esquema completo, mas não aparece inst
 
 Os casos abaixo especificam verificações reproduzíveis para a montagem offline. As entradas são lidas pelo AHT10; as saídas podem ser observadas nos LEDs, no LCD 16×2, no OLED e no Monitor Serial. No CT16, os limiares são verificados com leituras reais que cruzam cada faixa, sem exigir setpoints decimais exatos. A classificação segue a lógica do projeto: **CONFORTAVEL** quando a temperatura está abaixo de 29 °C e a umidade é igual ou superior a 40%; **ATENCAO** quando a temperatura é igual ou superior a 29 °C e menor que 32 °C, ou a umidade fica abaixo de 40%; e **GRAVE** quando a temperatura é igual ou superior a 32 °C ou a umidade fica abaixo de 30%. O estado grave tem precedência sobre atenção.
 
-CT11, CT17 e CT19 foram executados e têm registros audiovisuais relacionados após a Tabela 17. Os demais casos continuam como procedimentos planejados, sem resultado atribuído. No CT11, os displays mostram valores arredondados próximos aos do Serial e o mesmo estado confortável; a gravação alterna entre a montagem e o Monitor Serial, sem exibir todas as saídas no mesmo quadro. No CT17, a falha do AHT10 é sinalizada no OLED e pelo LED amarelo, e a sequência registra a retomada da leitura. No CT19, o Serial indica ausência de dados UART do GPS enquanto o monitoramento climático continua. Sem realimentação elétrica dos LEDs ou dos displays, o firmware não detecta se um componente de saída deixou de acender ou exibir.
+CT11, CT12, CT17 e CT19 foram executados e têm registros audiovisuais relacionados após a Tabela 17. Os demais casos continuam como procedimentos planejados, sem resultado atribuído. No CT11, os displays mostram valores arredondados próximos aos do Serial e o mesmo estado confortável; a gravação alterna entre a montagem e o Monitor Serial, sem exibir todas as saídas no mesmo quadro. No CT17, a falha do AHT10 é sinalizada no OLED e pelo LED amarelo, e a sequência registra a retomada da leitura. No CT19, o Serial indica ausência de dados UART do GPS enquanto o monitoramento climático continua. Sem realimentação elétrica dos LEDs ou dos displays, o firmware não detecta se um componente de saída deixou de acender ou exibir.
 
 <div align="center"><sub>Tabela 17 – Casos de teste do protótipo físico offline</sub></div>
 
@@ -1188,7 +1188,13 @@ CT11, CT17 e CT19 foram executados e têm registros audiovisuais relacionados ap
 <p align="center"><a href="assets/prototipo-fisico/videos/CT-17.mp4">Abrir vídeo do CT17</a></p>
 <p align="center">Fonte: Registro audiovisual dos autores (2026).</p>
 
-As Figuras 19 e 20 documentam a montagem energizada e desligada. As execuções comprovadas dos CT11, CT17 e CT19 estão descritas acima. CT12–CT16, CT18 e CT20–CT22 continuam pendentes de execução e evidência.
+**CT12 — atenção por temperatura.** No vídeo, a temperatura vai de 29 °C a 29,1 °C. Na mudança, o OLED mostra o estado, depois acende o LED amarelo e por fim o display indica ATENCAO. A gravação não mostra as saídas no mesmo quadro, e a umidade não foi registrada como resultado deste caso.
+
+<p align="center"><strong>Registro audiovisual do CT12 — atenção por temperatura</strong></p>
+<p align="center"><a href="assets/prototipo-fisico/videos/CT-12.mp4">Abrir vídeo do CT12</a></p>
+<p align="center">Fonte: Registro audiovisual dos autores (2026).</p>
+
+As Figuras 19 e 20 documentam a montagem energizada e desligada. As execuções comprovadas dos CT11, CT12, CT17 e CT19 estão descritas acima. CT13–CT16, CT18 e CT20–CT22 continuam pendentes de execução e evidência.
 
 Após executar os testes, relacionar os resultados observados e as evidências de cada CT na RTM, preservando os identificadores. Fotografias e gravações devem mostrar a montagem e, quando aplicável, LCD, OLED, LEDs e Monitor Serial.
 

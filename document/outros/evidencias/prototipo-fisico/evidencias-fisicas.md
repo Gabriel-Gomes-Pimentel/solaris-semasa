@@ -55,7 +55,7 @@ Os estados abaixo acompanham a Seção 3.4.2 da `dev`: “Executado” significa
 | CT | Estado | Evidência | Resultado observado ou pendência |
 |----|--------|-----------|----------------------------------|
 | CT11 | Executado | [Vídeo dos CT11 e CT19](../../../assets/prototipo-fisico/videos/CT11_CT-19.mp4) e Figura 1 | Displays indicam valores próximos de 23,1 °C e 52% UR e `CONFORTAVEL`, com LED verde aceso. Em momento próximo, o Serial registra cerca de 23,06 °C e 51,67% UR. A gravação alterna entre montagem e Serial, sem mostrar todas as saídas no mesmo quadro. A foto complementar registra 23,9 °C e 52%. |
-| CT12 | Não executado | — | Pendente: atenção por temperatura entre 29 °C e menos de 32 °C. |
+| CT12 | Executado | [Vídeo do CT12](../../../assets/prototipo-fisico/videos/CT-12.mp4) | A temperatura vai de 29 °C a 29,1 °C; o OLED mostra o estado, depois o LED amarelo acende e por fim o display indica `ATENCAO`. O Serial e os LEDs verde e vermelho não foram confirmados no vídeo. |
 | CT13 | Não executado | — | Pendente: atenção por umidade abaixo de 40%, sem condição grave. |
 | CT14 | Não executado | — | Pendente: estado grave por temperatura a partir de 32 °C. |
 | CT15 | Não executado | — | Pendente: estado grave por umidade abaixo de 30%. |
@@ -69,4 +69,4 @@ Os estados abaixo acompanham a Seção 3.4.2 da `dev`: “Executado” significa
 
 ### Pendências de execução
 
-Executar e registrar os CT12–CT16, CT18 e CT20–CT22 conforme os procedimentos da Tabela 17 da Seção 3.4.2. Os resultados devem incluir somente valores e saídas efetivamente observados. Para CT18, registrar sentenças recebidas sem fix; para CT22, registrar coordenadas de fix válido. Não atribuir evidência de recuperação do sensor à foto estática da Figura 2: essa evidência está no vídeo do CT17.
+Executar e registrar os CT13–CT16, CT18 e CT20–CT22 conforme os procedimentos da Tabela 17 da Seção 3.4.2. Os resultados devem incluir somente valores e saídas efetivamente observados. Para CT18, registrar sentenças recebidas sem fix; para CT22, registrar coordenadas de fix válido. Não atribuir evidência de recuperação do sensor à foto estática da Figura 2: essa evidência está no vídeo do CT17.
