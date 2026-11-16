@@ -65,7 +65,7 @@ Visão geral do que há na raiz do projeto:
 │   ├── README.md              guia dos protótipos: como rodar, instalar o app, regras e testes
 │   ├── web/                   protótipos web: app/, dashboard/ e compartilhado/ (e os arquivos do npm)
 │   ├── firmware/              código do dispositivo (versão da Sprint 1 no simulador Wokwi)
-│   └── banco/                 banco de dados (será criado na Sprint 3)
+│   └── banco/                 banco de dados PostgreSQL no Supabase: scripts SQL e README próprio
 └── README.md                  este arquivo
 ```
 
