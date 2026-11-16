@@ -1555,7 +1555,7 @@ Os quatro valores mantêm τ dentro da margem do enunciado, e a escolha depende 
 
 #### 6.2.4. Constante de tempo teórica do circuito
 
-Com os componentes efetivamente usados, *R*<sub>1</sub> = 82 kΩ, *R*<sub>2</sub> = 39 kΩ e *C* = 2200 µF, a resistência equivalente é a seguinte.
+Com os componentes selecionados para o projeto, *R*<sub>1</sub> = 82 kΩ, *R*<sub>2</sub> = 39 kΩ e *C* = 2200 µF, a resistência equivalente é a seguinte.
 
 ```math
 R_{eq} = \frac{82\,000 \times 39\,000}{82\,000 + 39\,000} = \frac{3{,}198 \times 10^{9}}{121\,000} \approx 26\,430 \ \Omega
@@ -1590,4 +1590,4 @@ Com τ = 58,1 s, o tempo de 5τ cabe na janela de 5 min recomendada para a colet
 V_C(t) = 5 \left(1 - e^{-t/58{,}1}\right)
 ```
 
-O enunciado não informa a tolerância dos componentes. Por isso, a constante de tempo do circuito montado pode diferir de 58,1 s, e esse valor serve de referência para a comparação com os dados experimentais.
+O enunciado não informa a tolerância dos componentes. Por isso, a constante de tempo do circuito montado pode diferir de 58,1 s, e esse valor serve de referência para a comparação com os dados experimentais. Se a montagem usar componentes com valores diferentes dos selecionados, a resistência equivalente e a constante de tempo devem ser recalculadas com os valores montados antes dessa comparação.
