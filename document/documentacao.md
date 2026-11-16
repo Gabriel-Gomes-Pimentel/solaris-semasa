@@ -357,7 +357,7 @@
 
 #### 3.1.6.6 Onde os dados ficam armazenados 
 
-&emsp;Os dados ficam em um banco de dados PostgreSQL hospedado no **Supabase**, um provedor de nuvem, sob controle do SEMASA e com acesso restrito aos servidores cadastrados. O Supabase é o provedor do MVP; a hospedagem definitiva e a região do servidor serão confirmadas com o SEMASA na arquitetura da solução (Seção 3.3.5). Se o servidor ficar fora do Brasil, o tratamento passa a envolver transferência internacional de dados (art. 33 da LGPD), e esta política será atualizada com a região e a base legal da transferência. A posição e o bairro do aplicativo não ficam nesse servidor: ficam só na memória do aplicativo, no aparelho da pessoa.
+&emsp;Os dados ficam em um banco de dados PostgreSQL hospedado no **Supabase**, um provedor de nuvem, sob controle do SEMASA e com acesso restrito aos servidores cadastrados. O Supabase é o provedor do MVP, e o projeto está hospedado na região us-east-2 (Ohio, Estados Unidos). Por isso, os dados dos servidores (nome, e-mail institucional, senha em hash e registros de acesso) passam por **transferência internacional de dados** (art. 33 da LGPD). Os dados ambientais dos refúgios, que não são pessoais, ficam no mesmo servidor. A base legal da transferência e as garantias exigidas (por exemplo, cláusulas contratuais padrão, conforme a regulamentação da ANPD) serão definidas com o SEMASA, e a hospedagem definitiva e a região serão confirmadas na arquitetura da solução (Seção 3.3.5), podendo migrar para uma região no Brasil. A posição e o bairro do aplicativo não ficam nesse servidor: ficam só na memória do aplicativo, no aparelho da pessoa.
 
 #### 3.1.6.7 Qual o período de armazenamento dos dados (retenção)
 
