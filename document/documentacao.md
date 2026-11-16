@@ -86,7 +86,27 @@
 
 # <a name="c2"></a>2. Metodologia (sprint 3)
 
-_Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvimento, citando o referencial teórico. Você deve apenas enunciar os métodos, sem dizer ainda como ele foi aplicado e quais resultados obtidos._
+&emsp;A metodologia mostra ao SEMASA como o grupo organiza a descrição do Solaris, que reúne um dispositivo instalado no refúgio, a comunicação sem fio, uma plataforma em nuvem e as telas usadas pela gestão e pela população. Um sistema com essas partes é distribuído: os componentes ficam em lugares diferentes, podem falhar de forma independente e usam tecnologias distintas, características que a norma de referência aponta como as dificuldades típicas desse tipo de sistema (INTERNATIONAL TELECOMMUNICATION UNION, 1997, seção 6.1). Para descrever cada parte sem misturar assuntos, o grupo adota o Modelo de Referência para Processamento Distribuído Aberto, conhecido pela sigla RM-ODP, do inglês *Reference Model of Open Distributed Processing*.
+
+&emsp;O RM-ODP é padronizado em conjunto pela União Internacional de Telecomunicações, nas recomendações ITU-T X.901 a X.904, e pela ISO/IEC, na série 10746 (INTERNATIONAL TELECOMMUNICATION UNION, 1997, introdução). A recomendação X.901, equivalente à ISO/IEC 10746-1, é a visão geral do modelo e apresenta o objetivo e os conceitos principais. Segundo essa recomendação, o modelo não impõe uma ordem de projeto: ele oferece uma estrutura para especificar o sistema por partes, que podem ser trabalhadas separadamente quando são independentes, e deixa claro onde uma decisão limita outra (INTERNATIONAL TELECOMMUNICATION UNION, 1997, seções 8.1 e 8.1.1).
+
+&emsp;A estrutura central do RM-ODP é o ponto de vista, definido como uma subdivisão da especificação do sistema completo que reúne as informações ligadas a uma área de interesse do projeto. A norma define cinco pontos de vista, escolhidos para serem simples e, em conjunto, cobrirem todos os aspectos da arquitetura: empresa, informação, computação, engenharia e tecnologia (INTERNATIONAL TELECOMMUNICATION UNION, 1997, seções 6.2.2 e 8.1.1). Eles não formam camadas nem seguem uma sequência fixa, e cada um se relaciona com os demais, porque todos descrevem o mesmo sistema. Para o SEMASA, essa divisão faz com que cada tipo de decisão tenha um lugar definido na documentação: o objetivo e as regras do serviço, os dados tratados, as funções do sistema, a comunicação entre as partes e os componentes escolhidos.
+
+&emsp;O ponto de vista de empresa trata do propósito, do escopo e das políticas que governam as atividades do sistema dentro da organização da qual ele faz parte (INTERNATIONAL TELECOMMUNICATION UNION, 1997, seção 6.2.2). A pergunta que ele responde é para que o sistema existe e quais regras orientam o seu uso. Para isso, a especificação de empresa representa o sistema dentro de uma comunidade, formada pelos papéis envolvidos, como os usuários, os proprietários e os fornecedores da informação, e registra em contratos as obrigações de cada papel. Quando necessário, ela também indica quem é dono de cada recurso e quem responde pelo pagamento de cada serviço, o que depois restringe os mecanismos de contabilização e de segurança (INTERNATIONAL TELECOMMUNICATION UNION, 1997, seção 8.2). Separar esse conteúdo em um ponto de vista próprio permite fixar os objetivos do sistema sem decidir ainda como ele será construído, e os outros quatro pontos de vista precisam refletir os papéis, as atividades e as políticas definidos aqui (INTERNATIONAL TELECOMMUNICATION UNION, 1997, seção 8.7.1).
+
+&emsp;O ponto de vista de informação trata dos tipos de informação que o sistema manipula e das restrições sobre o uso e a interpretação dessa informação (INTERNATIONAL TELECOMMUNICATION UNION, 1997, seção 6.2.2). A pergunta que ele responde é o que o sistema sabe e quais regras esses dados obedecem. Essa preocupação vem da distribuição: as partes do sistema só se comportam como esperado se interpretam da mesma forma a informação que trocam, e por isso o significado dos dados é especificado sem depender de como o processamento será implementado. A especificação descreve objetos de informação, que representam entidades do mundo real, com suas relações e seu comportamento, organizados em três esquemas. O esquema invariante reúne as relações que devem ser verdadeiras em qualquer momento. O esquema estático registra o que vale em um instante determinado, como o estado inicial de um objeto. O esquema dinâmico define as mudanças de estado permitidas durante a operação, e nenhuma delas pode violar o esquema invariante (INTERNATIONAL TELECOMMUNICATION UNION, 1997, seção 8.3).
+
+&emsp;Os dois pontos de vista se conectam. Uma atividade descrita no ponto de vista de empresa pode aparecer no de informação como o processamento que muda o estado de um dado, e os esquemas dinâmicos precisam obedecer às políticas definidas no ponto de vista de empresa (INTERNATIONAL TELECOMMUNICATION UNION, 1997, seções 8.3 e 8.7.1). Para o SEMASA, isso significa que as regras do serviço e as regras sobre os dados ficam registradas em lugares separados, mas uma não pode contradizer a outra.
+
+&emsp;O ponto de vista de computação trata da decomposição funcional do sistema em objetos que interagem por meio de interfaces, o que permite distribuir o sistema (INTERNATIONAL TELECOMMUNICATION UNION, 1997, seção 6.2.2). A pergunta que ele responde é quais funções o sistema executa e como as partes que executam essas funções conversam entre si. A especificação de computação divide o sistema em objetos, cada um responsável por uma função, e define a forma das interfaces, os tipos de interação que acontecem nelas e as ações que cada objeto pode realizar. Esse ponto de vista indica onde a distribuição é possível, mas não descreve os mecanismos de comunicação que a tornam real. Como as restrições ficam associadas às interfaces, a configuração do hardware pode mudar sem grande impacto no software, desde que essas restrições sejam respeitadas (INTERNATIONAL TELECOMMUNICATION UNION, 1997, seção 8.4).
+
+&emsp;O ponto de vista de engenharia trata da infraestrutura necessária para sustentar a distribuição do sistema (INTERNATIONAL TELECOMMUNICATION UNION, 1997, seção 6.2.2). A pergunta que ele responde é como as partes do sistema se comunicam e quais recursos essa comunicação exige. A norma resume a diferença em relação ao ponto de vista anterior: o de computação trata de quando e por que os objetos interagem, e o de engenharia trata de como eles interagem. Por isso, cada objeto de computação aparece na especificação de engenharia como um objeto de engenharia, e cada ligação entre objetos aparece como um canal de comunicação ou como uma ligação local. A especificação também agrupa os objetos em nós, que representam sistemas de computação gerenciados de forma independente e localizados fisicamente (INTERNATIONAL TELECOMMUNICATION UNION, 1997, seções 8.5 e 8.5.1).
+
+&emsp;O ponto de vista de tecnologia trata da escolha das tecnologias que implementam o sistema (INTERNATIONAL TELECOMMUNICATION UNION, 1997, seção 6.2.2). A pergunta que ele responde é com quais componentes de hardware e de software o sistema é construído. A especificação de tecnologia descreve a implementação como uma configuração de objetos de tecnologia, que são os produtos de hardware e de software, e essa escolha é limitada pelo custo e pela disponibilidade desses produtos. Ela também lista os padrões adotados e identifica os pontos do sistema real em que um teste pode observar o comportamento esperado (INTERNATIONAL TELECOMMUNICATION UNION, 1997, seção 8.6). A diferença em relação ao ponto de vista de engenharia está no nível da decisão: a engenharia define a estrutura de comunicação e de recursos sem nomear produtos, e a tecnologia define quais produtos concretos ocupam essa estrutura. A escolha tecnológica tem consequências nos outros pontos de vista, porque determina o custo de desempenho das interações e, assim, a qualidade de serviço que o sistema consegue oferecer (INTERNATIONAL TELECOMMUNICATION UNION, 1997, seção 8.6).
+
+&emsp;Os cinco pontos de vista são complementares. Eles descrevem um único sistema, não são independentes entre si e se ligam por relações entre os termos de cada especificação, de modo que o comportamento observado nos componentes escolhidos no ponto de vista de tecnologia possa ser comparado aos requisitos definidos nos demais (INTERNATIONAL TELECOMMUNICATION UNION, 1997, seção 8.7). Duas ligações são as mais fortes. Os objetivos e as políticas do ponto de vista de empresa valem para os outros quatro, e cada objeto de computação é realizado por um ou mais objetos de engenharia, enquanto um mesmo objeto de engenharia não representa mais de um objeto de computação (INTERNATIONAL TELECOMMUNICATION UNION, 1997, seções 8.7 e 8.7.1).
+
+&emsp;O restante deste documento segue essa divisão. O ponto de vista de empresa corresponde ao contexto do parceiro, à proposta de valor, aos riscos, às personas e às jornadas (Seções 3.1 e 3.2). O de informação corresponde ao mapa dos dados tratados (Seção 3.1.6.3), e as regras de negócio (Seção 3.3.2), que fixam tanto políticas do serviço quanto regras sobre os dados, ficam entre os dois. O de computação corresponde aos requisitos funcionais (Seção 3.3.1). Os de engenharia e de tecnologia correspondem à arquitetura da solução (Seção 3.3.5), à lista de materiais (Seção 3.1.7) e aos protótipos (Seção 3.4). Essa correspondência é uma organização adotada pelo grupo, e não uma divisão definida pela norma. Para o SEMASA, o ganho é saber onde cada decisão do Solaris está registrada e conferir, pelas ligações entre os pontos de vista, se a troca de um componente ou de uma forma de comunicação continua atendendo aos objetivos e às regras do serviço.
 
 # <a name="c3"></a>3. Desenvolvimento e Resultados 
 
@@ -750,15 +770,15 @@ As oito características da ISO/IEC 25010:2011 têm um requisito cada uma, do RN
 
 ### 3.3.4. Matriz de Rastreabilidade (RTM) (sprints 1 a 5)
 
-A matriz relaciona as personas da Seção 3.2.1 aos requisitos funcionais, às regras de negócio e aos casos especificados no [planejamento de testes](outros/planejamento-rn-rtm.md). Os casos CT-RN verificam diretamente cada regra de negócio, enquanto os casos CT-RF complementam os comportamentos funcionais que não são totalmente cobertos por uma RN isolada. No protótipo Wokwi, CT01, CT03, CT07 e CT09 têm capturas nas Figuras 14 a 17; CT02, CT04, CT05, CT06, CT08 e CT10 têm resultados registrados no Monitor Serial na Seção 3.4.1. CT07 e CT08 documentam a versão da Sprint 1, que ainda incluía aviso sonoro. Os CTs físicos CT11–CT22 complementam o rastreamento na Sprint 2. Há evidências de execução física para CT11, CT17 e CT19 na Seção 3.4.2; CT12–CT16, CT18 e CT20–CT22 permanecem pendentes. A tabela também mantém visível a lacuna de rastreabilidade do GPS: o módulo está no escopo, mas ainda não há RF específico para posição ou diagnóstico do receptor. A matriz identifica as evidências disponíveis e mantém como planejados os testes de integração e de sprints futuras. Os requisitos não funcionais da Seção 3.3.3 aparecem em uma segunda tabela, cada um com o caso CT-RNF que verifica sua métrica. Os requisitos do aplicativo (RF026 a RF032) e o cadastro de refúgios com coordenadas (RF011) têm como evidência os casos automatizados dos protótipos web CT-A e CT-D, descritos em [casos-de-teste.md](outros/evidencias/prototipo-web/casos-de-teste.md).
+A matriz relaciona as personas da Seção 3.2.1 aos requisitos funcionais, às regras de negócio e aos casos especificados no [planejamento de testes](outros/planejamento-rn-rtm.md). Os casos CT-RN verificam diretamente cada regra de negócio, enquanto os casos CT-RF complementam os comportamentos funcionais que não são totalmente cobertos por uma RN isolada. No protótipo Wokwi, CT01, CT03, CT07 e CT09 têm capturas nas Figuras 15 a 18; CT02, CT04, CT05, CT06, CT08 e CT10 têm resultados registrados no Monitor Serial na Seção 3.4.1. CT07 e CT08 documentam a versão da Sprint 1, que ainda incluía aviso sonoro. Os CTs físicos CT11–CT22 complementam o rastreamento na Sprint 2. Há evidências de execução física para CT11, CT17 e CT19 na Seção 3.4.2; CT12–CT16, CT18 e CT20–CT22 permanecem pendentes. A tabela também mantém visível a lacuna de rastreabilidade do GPS: o módulo está no escopo, mas ainda não há RF específico para posição ou diagnóstico do receptor. A matriz identifica as evidências disponíveis e mantém como planejados os testes de integração e de sprints futuras. Os requisitos não funcionais da Seção 3.3.3 aparecem em uma segunda tabela, cada um com o caso CT-RNF que verifica sua métrica. Os requisitos do aplicativo (RF026 a RF032) e o cadastro de refúgios com coordenadas (RF011) têm como evidência os casos automatizados dos protótipos web CT-A e CT-D, descritos em [casos-de-teste.md](outros/evidencias/prototipo-web/casos-de-teste.md).
 
 | Persona | RF | RN aplicável | Caso de Teste | Evidência ou status da evidência |
 |---------|----|-------------|---------------|---------------------------------|
-| Dona Cida | RF001 | RN01 e RN19 | CT-RN01 e CT-RN19; Wokwi CT01 e CT09; físico CT11, CT12, CT14 e CT16; continuidade de leitura em CT18, CT19 e CT22 | Wokwi: CT01 Figura 14 e CT09 Figura 17. CT11: Figura 18 e vídeo dos CT11 e CT19 na Seção 3.4.2; estado confortável, LED verde e leituras climáticas compatíveis. CT19: vídeo registra a continuidade das leituras sem dados úteis do GPS. Outros CTs físicos pendentes. |
-| Dona Cida | RF002 | RN01 e RN19 | CT-RN01 e CT-RN19; Wokwi CT01 e CT09; físico CT11, CT13, CT15 e CT16; continuidade de leitura em CT18, CT19 e CT22 | Wokwi: CT01 Figura 14 e CT09 Figura 17. CT11: displays mostram aproximadamente 23,1 °C e 52% UR; o Serial registra cerca de 23,06 °C e 51,67% UR em momento próximo. CT19: continuidade das leituras durante ausência de dados úteis do GPS. Outros CTs físicos pendentes. |
-| Dona Cida e Willy Moussa | RF003 | RN01 e RN09 | CT-RN01 e CT-RN09; Wokwi CT09 e CT10; físico CT17 | Wokwi: CT09 Figura 17 e CT10 registro do Monitor Serial na Seção 3.4.1. CT17: vídeo na Seção 3.4.2 registra a falha do AHT10 indicada no OLED e pelo LED amarelo, seguida pela retomada das leituras após reconexão/reinicialização. |
-| Dona Cida | RF004 | RN01, RN02, RN06 e RN19 | CT-RN01, CT-RN02, CT-RN06 e CT-RN19; Wokwi CT01–CT06; físico CT11–CT16; continuidade do estado climático em CT18, CT19 e CT22 | Wokwi: CT01 Figura 14; CT03 Figura 15 e log de 32,0 °C; CT02 e CT04–CT06 registros do Monitor Serial na Seção 3.4.1. CT11: Figura 18 e vídeo mostram CONFORTAVEL, LED verde e leituras na faixa esperada. CT19 registra a continuidade das leituras durante a ausência de dados úteis do GPS. CTs restantes pendentes. |
-| Dona Cida | RF005 | RN03, RN06, RN19 e RN21 | CT-RN03, CT-RN06, CT-RN19 e CT-RN21; Wokwi CT01–CT06, CT09 e CT10; físico CT11–CT22 | Wokwi: CT01 Figura 14, CT09 Figura 17 e registros do Monitor Serial na Seção 3.4.1. CT11: Figura 18 e vídeo confirmam CONFORTAVEL e LED verde; as leituras dos displays e do Serial são compatíveis por arredondamento nos momentos registrados. CT17 e CT19 têm evidências em vídeo; CT12–CT16, CT18 e CT20–CT22 permanecem pendentes. CT20 verifica a continuidade das leituras no Serial e da sinalização por LED durante a falha do LCD; não comprova o próprio display nem pressupõe detecção elétrica da desconexão. CT21 verifica a sinalização por LED. As integrações permanecem planejadas para a Sprint 3. |
+| Dona Cida | RF001 | RN01 e RN19 | CT-RN01 e CT-RN19; Wokwi CT01 e CT09; físico CT11, CT12, CT14 e CT16; continuidade de leitura em CT18, CT19 e CT22 | Wokwi: CT01 Figura 15 e CT09 Figura 18. CT11: Figura 19 e vídeo dos CT11 e CT19 na Seção 3.4.2; estado confortável, LED verde e leituras climáticas compatíveis. CT19: vídeo registra a continuidade das leituras sem dados úteis do GPS. Outros CTs físicos pendentes. |
+| Dona Cida | RF002 | RN01 e RN19 | CT-RN01 e CT-RN19; Wokwi CT01 e CT09; físico CT11, CT13, CT15 e CT16; continuidade de leitura em CT18, CT19 e CT22 | Wokwi: CT01 Figura 15 e CT09 Figura 18. CT11: displays mostram aproximadamente 23,1 °C e 52% UR; o Serial registra cerca de 23,06 °C e 51,67% UR em momento próximo. CT19: continuidade das leituras durante ausência de dados úteis do GPS. Outros CTs físicos pendentes. |
+| Dona Cida e Willy Moussa | RF003 | RN01 e RN09 | CT-RN01 e CT-RN09; Wokwi CT09 e CT10; físico CT17 | Wokwi: CT09 Figura 18 e CT10 registro do Monitor Serial na Seção 3.4.1. CT17: vídeo na Seção 3.4.2 registra a falha do AHT10 indicada no OLED e pelo LED amarelo, seguida pela retomada das leituras após reconexão/reinicialização. |
+| Dona Cida | RF004 | RN01, RN02, RN06 e RN19 | CT-RN01, CT-RN02, CT-RN06 e CT-RN19; Wokwi CT01–CT06; físico CT11–CT16; continuidade do estado climático em CT18, CT19 e CT22 | Wokwi: CT01 Figura 15; CT03 Figura 16 e log de 32,0 °C; CT02 e CT04–CT06 registros do Monitor Serial na Seção 3.4.1. CT11: Figura 19 e vídeo mostram CONFORTAVEL, LED verde e leituras na faixa esperada. CT19 registra a continuidade das leituras durante a ausência de dados úteis do GPS. CTs restantes pendentes. |
+| Dona Cida | RF005 | RN03, RN06, RN19 e RN21 | CT-RN03, CT-RN06, CT-RN19 e CT-RN21; Wokwi CT01–CT06, CT09 e CT10; físico CT11–CT22 | Wokwi: CT01 Figura 15, CT09 Figura 18 e registros do Monitor Serial na Seção 3.4.1. CT11: Figura 19 e vídeo confirmam CONFORTAVEL e LED verde; as leituras dos displays e do Serial são compatíveis por arredondamento nos momentos registrados. CT17 e CT19 têm evidências em vídeo; CT12–CT16, CT18 e CT20–CT22 permanecem pendentes. CT20 verifica a continuidade das leituras no Serial e da sinalização por LED durante a falha do LCD; não comprova o próprio display nem pressupõe detecção elétrica da desconexão. CT21 verifica a sinalização por LED. As integrações permanecem planejadas para a Sprint 3. |
 | Dona Cida | RF006 | RN04, RN06 e RN21 | CT-RN04, CT-RN06 e CT-RN21 | Orientações planejadas para a Sprint 2 e restrições de integração para a Sprint 3; sem evidência disponível. |
 | Dona Cida e Willy Moussa | RF008 | RN20 | CT-RN20 | Planejada para a Sprint 3; sem evidência disponível. |
 | Willy Moussa e Alice Nunes | RF009 | RN08, RN09, RN16 e RN18 | CT-RN08, CT-RN09, CT-RN16 e CT-RN18 | Planejada para a Sprint 3; sem evidência disponível. |
@@ -788,7 +808,7 @@ A matriz relaciona as personas da Seção 3.2.1 aos requisitos funcionais, às r
 
 | Persona | RNF | RF e RN relacionados | Caso de Teste | Evidência ou status da evidência |
 |---------|-----|----------------------|---------------|---------------------------------|
-| Dona Cida | RNF01 | RF004 e RF005; RN01 e RN02 | CT-RNF01; cobertura Wokwi em CT01 a CT06 e CT09 | CT01: Figura 14; CT03: Figura 15; CT09: Figura 17; CT02 e CT04 a CT06: registros do Monitor Serial na Seção 3.4.1. As leituras de fronteira de CT-RN02 seguem planejadas. |
+| Dona Cida | RNF01 | RF004 e RF005; RN01 e RN02 | CT-RNF01; cobertura Wokwi em CT01 a CT06 e CT09 | CT01: Figura 15; CT03: Figura 16; CT09: Figura 18; CT02 e CT04 a CT06: registros do Monitor Serial na Seção 3.4.1. As leituras de fronteira de CT-RN02 seguem planejadas. |
 | Dona Cida | RNF02 | RF005; RN03 | CT-RNF02 | Planejada para o protótipo físico; sem evidência disponível. |
 | Dona Cida e Alice Nunes | RNF03 | RF005, RF010 e RF015; RN05 e RN24 | CT-RNF03 | Tempo local planejado para o protótipo físico e tempo até o dashboard para a Sprint 3; sem evidência disponível. |
 | Dona Cida, Alice Nunes e Willy Moussa | RNF04 | RF001, RF002, RF005, RF008 e RF010; RN19 e RN20 | CT-RNF04 | Planejada para o protótipo físico; sem evidência disponível. |
@@ -804,7 +824,7 @@ A tabela abaixo permite partir de cada CT físico para os requisitos que ele ver
 
 | CT físico | RF verificado | RN aplicável | Evidência / resultado observado |
 |-----------|---------------|--------------|---------------------------------|
-| CT11 | RF001, RF002, RF004 e RF005 | RN02 e RN03 | Execução registrada na Figura 18 e no vídeo [CT11 e CT19](assets/prototipo-fisico/videos/CT11_CT-19.mp4): displays indicam aproximadamente 23,1 °C, 52% UR e CONFORTAVEL, com LED verde; o Serial registra cerca de 23,06 °C e 51,67% UR em momento próximo. A gravação não mostra todas as saídas simultaneamente. |
+| CT11 | RF001, RF002, RF004 e RF005 | RN02 e RN03 | Execução registrada na Figura 19 e no vídeo [CT11 e CT19](assets/prototipo-fisico/videos/CT11_CT-19.mp4): displays indicam aproximadamente 23,1 °C, 52% UR e CONFORTAVEL, com LED verde; o Serial registra cerca de 23,06 °C e 51,67% UR em momento próximo. A gravação não mostra todas as saídas simultaneamente. |
 | CT12 | RF001, RF004 e RF005 | RN02 e RN03 | Pendente de execução e evidência física. |
 | CT13 | RF002, RF004 e RF005 | RN02 e RN03 | Pendente de execução e evidência física. |
 | CT14 | RF001, RF004 e RF005 | RN02 e RN03 | Pendente de execução e evidência física. |
@@ -837,6 +857,40 @@ O diagrama de arquitetura deve:_
 - _Mostrar o broker MQTT e o dashboard que é a interface do usuário_
 - _Mostrar ligações entre os elementos (com fio ou sem fio) – incluindo conexões com sensores e atuadores, conexão com WiFi, entre outros_
 
+
+#### Diagrama de blocos
+
+A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os sensores AHT10 e GPS NEO-6M enviam suas medições ao ESP32, que classifica o nível de conforto e o mostra no LCD 16×2, no OLED SSD1306 e nos LEDs. Pela rede Wi-Fi, o ESP32 publica as leituras no broker MQTT, e a plataforma as entrega ao dashboard da gestão do SEMASA e ao app de quem usa o refúgio. As linhas cheias indicam ligações com fio, e as tracejadas, ligações sem fio ou pela rede.
+
+<p align="center">Figura 12 – Diagrama de blocos da arquitetura da solução, com o dispositivo, a rede e as interfaces</p>
+<p align="center"><img src="assets/arquitetura/diagrama-blocos-solucao.png" alt="Diagrama de blocos com o ESP32 ligado por fio aos sensores AHT10 e GPS NEO-6M, ao LCD 16x2, ao OLED SSD1306 e aos três LEDs; por Wi-Fi e MQTT ao broker, que alimenta a plataforma, e a plataforma ao dashboard e ao app" width="70%"></p>
+<p align="center">Fonte: Autoria própria, com base na montagem da Seção 3.4.2.</p>
+
+#### Microcontrolador e sensores
+
+&emsp;O ESP32 é o microcontrolador do dispositivo. É um chip com processador Xtensa LX6 de 32 bits, de um ou dois núcleos, com frequência de até 240 MHz, 520 KB de SRAM e Wi-Fi 802.11 b/g/n na faixa de 2,4 GHz (ESPRESSIF SYSTEMS, 2026). No sistema, ele reúne três funções: ler os sensores, decidir o nível de conforto e comunicar o resultado. A cada 2 s, o firmware lê o AHT10, classifica a condição em confortável, atenção ou grave pelas faixas da RN02 e atualiza o LCD, o OLED e os LEDs. O GPS é lido de forma contínua pela UART, e a situação dele (com posição, recebendo dados sem posição válida ou sem dados) é informada no Monitor Serial a cada ciclo. Se o AHT10 falha, o ESP32 sinaliza a falha nas saídas e tenta reiniciar o sensor a cada 5 s. O envio das leituras ao broker, por Wi-Fi e em MQTT, é a função de comunicação do ESP32 prevista para as próximas sprints (RF008 e RF010).
+
+&emsp;O AHT10 é o sensor de temperatura e umidade relativa do ar. Mede de −40 °C a +85 °C, com precisão de ±0,3 °C, e de 0% a 100% de umidade relativa, com precisão de ±2% (LCSC ELECTRONICS, [s.d.]). Comunica-se com o ESP32 por I2C, no endereço 0x38 (LINUX KERNEL ORGANIZATION, [s.d.]), pelos GPIOs 22 (SDA) e 23 (SCL). O protótipo o alimenta com 3,3 V, dentro da faixa de 1,8 V a 3,6 V indicada para o componente (LCSC ELECTRONICS, [s.d.]). As leituras do AHT10 são a entrada da classificação de conforto da RN02.
+
+&emsp;O GPS NEO-6M é o receptor de posição do dispositivo. O módulo GY-GPS6MV2 usa o chip NEO-6M, da u-blox, que tem 50 canais, usa o sinal GPS L1, atualiza a posição em até 5 Hz e tem erro horizontal de 2,5 m com bom sinal (U-BLOX, 2010). Ele informa a latitude e a longitude ao ESP32 por UART, em sentenças NMEA a 9600 baud, que é a taxa padrão do chip, pelos GPIOs 19 (RX do ESP32) e 18 (TX do ESP32); a UART não usa endereço. O chip opera de 2,7 V a 3,6 V (U-BLOX, 2010), e o protótipo o alimenta com 3,3 V. Em ambiente fechado, o receptor pode ficar sem posição, e nesse caso o monitoramento climático continua, como verificam os casos CT18 e CT19 da Seção 3.4.2. Nenhum requisito funcional usa a posição do GPS até aqui: a latitude e a longitude de cada refúgio vêm do cadastro na plataforma (RF011). Por isso, o GPS permanece em teste no protótipo, e o seu uso na solução ainda será definido. A pinagem completa está na Tabela 13.
+
+#### Displays e LEDs
+
+&emsp;O dispositivo apresenta o nível de conforto no próprio refúgio por três saídas: o LCD 16×2, o OLED SSD1306 e os três LEDs, todos comandados pelo ESP32 a cada ciclo de 2 s. O LCD mostra, na primeira linha, a temperatura com uma casa decimal e a umidade relativa em valor inteiro, e, na segunda, o nível de conforto escrito por extenso (CONFORTAVEL, ATENCAO ou GRAVE). O OLED mostra a mesma temperatura e a mesma umidade na linha superior e o nível por extenso na parte de baixo, e acrescenta no centro um rosto desenhado que acompanha o nível: sorriso no confortável, boca reta na atenção e boca triste no grave. Assim, o nível pode ser entendido sem a leitura dos números, como pede a RN03 para o RF005.
+
+&emsp;Cada LED corresponde a um nível. O verde (GPIO 4) acende no nível confortável, o amarelo (GPIO 2) no nível de atenção e o vermelho (GPIO 15) no nível grave, e apenas um deles fica aceso por vez. As faixas são as da RN02: o nível é grave quando a temperatura é maior ou igual a 32 °C ou a umidade é menor que 30%, atenção quando, sem condição grave, a temperatura é maior ou igual a 29 °C ou a umidade é menor que 40%, e confortável nos demais casos, e a condição grave prevalece sobre a de atenção. A versão atual do firmware ainda usa 30 °C como limite de temperatura da atenção, e o ajuste para os 29 °C da RN02 está pendente.
+
+&emsp;Quando o AHT10 não retorna uma leitura válida, o dispositivo não mostra valores falsos (RF003). O LCD exibe "--" no lugar da temperatura e da umidade e o nível FALHA SENSOR, o OLED exibe "Falha AHT10" com um rosto de olhos em X, e o LED amarelo pisca a cada 400 ms, o que diferencia a falha do nível de atenção, em que o amarelo fica aceso sem piscar. As orientações de proteção do RF006, previstas para os níveis de atenção e grave, ainda não são exibidas nas telas.
+
+#### Broker MQTT, plataforma, dashboard e app
+
+&emsp;O broker MQTT recebe as leituras que o ESP32 publica por Wi-Fi e as repassa à plataforma. A comunicação usa o protocolo MQTT na versão 3.1.1 (OASIS, 2014), com um tópico próprio para cada device (RF009 e RNF06). Cada mensagem é um objeto JSON (BRAY, 2017) com cinco campos: o identificador do dispositivo, a temperatura em graus Celsius, a umidade relativa em porcentagem, a data e a hora da coleta em formato ISO 8601 com fuso horário e o estado operacional, que é "em_operacao" ou "falha_sensor" (RF013). A temperatura e a umidade podem ser nulas, o que permite enviar a falha do sensor sem apresentá-la como medição. O dispositivo se identifica na conexão com o identificador e a chave do device, nos campos de usuário e senha do MQTT, e a chave não vai no conteúdo da mensagem (RF012). O broker específico, o nome do tópico e o intervalo de envio ainda serão definidos nas próximas sprints, e o intervalo não pode ser menor que 30 s (RN24).
+
+&emsp;A plataforma é a parte da solução que fica entre o broker e as interfaces. Ela cadastra cada dispositivo e o vincula ao refúgio onde está instalado, com a latitude e a longitude do local (RF011), gera o identificador e a chave de cada device (RF012) e recusa conexões com identificador ou chave inválidos. Ela também guarda cada leitura recebida, associada ao device e ao momento da coleta, durante o período de retenção (RF017), e entrega os dados ao dashboard e ao app. Uma leitura que não chega a tempo é tratada como desatualizada, e não como condição atual do refúgio (RN05).
+
+&emsp;O dashboard é a interface da gestão do SEMASA e exige login com credencial individual (RF014). Ele mostra a última leitura de cada refúgio com data e hora, o histórico de temperatura e umidade em gráficos com filtro de período, e o status de cada device (online, sem comunicação ou com falha de sensor), destacando os que precisam de manutenção (RF015, RF016, RF018 e RF019). Também permite cadastrar refúgios e dispositivos (RF011). Essas telas estão descritas na Seção 3.4.6.
+
+&emsp;O app é a interface de quem procura um refúgio e não pede cadastro nem login. Ele lista e mostra no mapa os refúgios do mais perto para o mais longe, com o nível de conforto, a temperatura, a umidade e o horário da leitura, e mostra uma orientação curta nos níveis de atenção e grave (RF026, RF029, RF030 e RF031). Quando não há dado atual, ele explica o motivo em vez de mostrar um nível (RF032). A posição de quem usa o app é lida só no aparelho e não é enviada nem guardada (RN25). O app também está descrito na Seção 3.4.6.
 
 ### 3.3.6. Arquitetura do Protótipo(sprint 4)	
 
@@ -871,32 +925,32 @@ A revisão deverá incluir comentários sobre cada ponto levantado, mostrando co
 
 ### 3.4.1. Protótipo Inicial do Projeto usando o Simulador Wokwi (sprint 1)
 
-Esta seção registra o protótipo executado na Sprint 1, que ainda tinha buzzer e botão de silenciar. O aviso sonoro foi retirado da solução na Sprint 2 (Seção 3.3.1), mas o circuito, os casos de teste e as figuras abaixo foram mantidos como estavam, porque documentam o que foi testado naquela versão. O mesmo vale para o esquema da Figura 13.
+Esta seção registra o protótipo executado na Sprint 1, que ainda tinha buzzer e botão de silenciar. O aviso sonoro foi retirado da solução na Sprint 2 (Seção 3.3.1), mas o circuito, os casos de teste e as figuras abaixo foram mantidos como estavam, porque documentam o que foi testado naquela versão. O mesmo vale para o esquema da Figura 14.
 
 O protótipo inicial — monitoramento do refúgio climático — está disponível no [Wokwi](https://wokwi.com/projects/477858848242661377). Ele simula um ponto de sombra/refúgio climático com ESP32-S3, sensor DHT22, display LCD 20×4 por I2C, três LEDs de estado, buzzer e dois botões. O DHT22 fornece temperatura e umidade relativa; o botão de silenciar reconhece o alarme grave ativo e o botão de falha permite simular indisponibilidade do sensor. O LCD e o Monitor Serial apresentam as leituras e o estado atual. A leitura é atualizada a cada 2 s.
 
 O DHT22 é o sensor utilizado no protótipo e está disponível no Wokwi, permitindo testar no simulador a leitura de temperatura e umidade relativa prevista para a montagem física. Assim, o comportamento demonstrado no circuito corresponde às funções básicas de monitoramento ambiental do sistema.
 
-A **Figura 12** mostra o circuito. Nele, o DHT22 está no GPIO 13; os botões de silenciar e de falha, nos GPIOs 2 e 4; o buzzer, no GPIO 15; os LEDs verde, amarelo e vermelho, nos GPIOs 14, 26 e 33. O LCD usa I2C nos GPIOs SDA 32 e SCL 25, endereço 0x27. O firmware tem `setup()` e `loop()`, define as classes `Botao` e `MonitorClima` e usa a instância global `monitor`: `setup()` inicia o monitor e `loop()` atualiza botões, leituras e saídas. Métodos auxiliares tratam leitura do sensor, botões, classificação do estado e atualização do LCD/LEDs/buzzer.
+A **Figura 13** mostra o circuito. Nele, o DHT22 está no GPIO 13; os botões de silenciar e de falha, nos GPIOs 2 e 4; o buzzer, no GPIO 15; os LEDs verde, amarelo e vermelho, nos GPIOs 14, 26 e 33. O LCD usa I2C nos GPIOs SDA 32 e SCL 25, endereço 0x27. O firmware tem `setup()` e `loop()`, define as classes `Botao` e `MonitorClima` e usa a instância global `monitor`: `setup()` inicia o monitor e `loop()` atualiza botões, leituras e saídas. Métodos auxiliares tratam leitura do sensor, botões, classificação do estado e atualização do LCD/LEDs/buzzer.
 
 O escopo do projeto também inclui o receptor GPS/GNSS GY-NEO6MV2, previsto para integrar a solução física e fornecer informação de localização. Esse módulo não está representado no circuito do Wokwi, que documenta apenas os componentes disponíveis e utilizados na simulação inicial.
 
 Os limites usados nesta versão demonstrativa são: **confortável** quando a temperatura é inferior a 29 °C e a umidade é de pelo menos 40%; **atenção** quando, sem condição grave, a temperatura é de pelo menos 29 °C ou a umidade fica abaixo de 40%; **grave** quando a temperatura é de pelo menos 32 °C ou a umidade fica abaixo de 30%. Assim, uma temperatura de 30 °C até abaixo de 32 °C corresponde a atenção se a umidade não atingir o critério grave; exatamente 32 °C já corresponde a grave. O estado grave prevalece sobre atenção. No estado grave, o LED vermelho fica aceso e o buzzer soa continuamente até ser silenciado ou o ciclo grave terminar. O silenciamento vale apenas para o ciclo em andamento; após a recuperação e um novo evento grave, o buzzer volta a tocar. Na falha de leitura, o sistema não usa valores inválidos para gerar alarme de calor: mostra a falha, pisca o LED amarelo e mantém o buzzer desligado. Esses limites são parâmetros de demonstração do protótipo, não critérios clínicos ou alertas meteorológicos oficiais.
 
 <div align="center">
-  <sub>Figura 12 – Circuito do protótipo inicial simulado no Wokwi.</sub><br>
+  <sub>Figura 13 – Circuito do protótipo inicial simulado no Wokwi.</sub><br>
   <img src="assets/prototipo-fisico/esquemas/esquema_eletrico_wokwi.png" width="100%" alt="Circuito do protótipo inicial no simulador Wokwi, com ESP32-S3, DHT22, LCD 20x4, LEDs, buzzer e botões"><br>
   <sup>Fonte: Autoria própria.</sup>
 </div>
 
 #### Esquema elétrico completo da Sprint 1 (versão histórica)
 
-Além do circuito funcional demonstrado no Wokwi, o grupo elaborou na Sprint 1 um esquema elétrico completo para orientar a montagem física. A **Figura 13** registra essa versão, anterior à retirada do aviso sonoro e à troca do DHT22 pelo AHT10, e por isso não representa a configuração física atual, descrita nas Tabelas 12 e 13 da Seção 3.4.2. O esquema detalha a alimentação e os componentes da solução. Na alimentação pela rede, a fonte chaveada recebe 220 V~ da tomada e fornece 12 V; um conversor step-down LM2596 reduz essa tensão para 5 V. Como alternativa, uma bateria de 9 V alimenta um segundo step-down, também ajustado para 5 V. Uma chave seleciona entre as duas fontes, e uma chave geral liga ou desliga o circuito após essa seleção.
+Além do circuito funcional demonstrado no Wokwi, o grupo elaborou na Sprint 1 um esquema elétrico completo para orientar a montagem física. A **Figura 14** registra essa versão, anterior à retirada do aviso sonoro e à troca do DHT22 pelo AHT10, e por isso não representa a configuração física atual, descrita nas Tabelas 12 e 13 da Seção 3.4.2. O esquema detalha a alimentação e os componentes da solução. Na alimentação pela rede, a fonte chaveada recebe 220 V~ da tomada e fornece 12 V; um conversor step-down LM2596 reduz essa tensão para 5 V. Como alternativa, uma bateria de 9 V alimenta um segundo step-down, também ajustado para 5 V. Uma chave seleciona entre as duas fontes, e uma chave geral liga ou desliga o circuito após essa seleção.
 
 No circuito completo dessa versão, a parte de monitoramento incluía a ESP32-S3, o buzzer, três LEDs com resistores, o sensor DHT22 para temperatura e umidade relativa, o receptor GPS/GNSS GY-NEO6MV2 e o sensor de vazão YF-S201, destinado ao monitoramento do fluxo de água. O esquema também representava um display LCD TFT de 2,8 polegadas, cuja implementação dependeria de avaliar alimentação, interface, disponibilidade de pinos e integração com o firmware. O protótipo Wokwi documentado acima usa um LCD 20×4 por I2C. A etapa de alimentação por rede/bateria e as chaves do esquema completo não são simuladas no Wokwi. Na configuração atual, o buzzer saiu da solução e o sensor passou a ser o AHT10 (Seção 3.4.2).
 
 <div align="center">
-  <sub>Figura 13 – Esquema elétrico completo da Sprint 1, versão anterior à retirada do aviso sonoro.</sub><br>
+  <sub>Figura 14 – Esquema elétrico completo da Sprint 1, versão anterior à retirada do aviso sonoro.</sub><br>
   <img src="assets/prototipo-fisico/esquemas/esquema_eletrico_completo.png" width="100%" alt="Esquema elétrico completo da Sprint 1, ainda com buzzer, com alimentação selecionável pela rede ou bateria, conversores step-down, chave geral e circuito de monitoramento"><br>
   <sup>Fonte: Autoria própria.</sup>
 </div>
@@ -916,33 +970,33 @@ Os casos abaixo usam os controles de temperatura e umidade do DHT22 no Wokwi. Pa
 | CT09 | Falha simulada do sensor | Botão de falha do sensor | Pressionar uma vez para ativar a simulação de falha | LED amarelo, buzzer, LCD e Serial | Amarelo piscante; buzzer desligado; LCD mostra `--` nas leituras e `FALHA SIMULADA`; Serial registra a falha | Representa uma entrada indisponível e confirma que leituras inválidas não são apresentadas como medições nem acionam alarme de calor. |
 | CT10 | Recuperação após falha simulada | Botão de falha e DHT22 | Pressionar novamente o botão de falha; manter 25 °C/50% | LEDs, buzzer, LCD e Serial | Amarelo deixa de piscar; verde aceso; buzzer desligado; leituras e `CONFORTAVEL` voltam a ser exibidos | Confirma que, ao encerrar a falha simulada, o protótipo retoma a leitura e a sinalização normal. |
 
-As **Figuras 14 a 17** registram quatro situações complementares da tabela. A Figura 14 apresenta a operação confortável, sem alerta indevido; a Figura 15 mostra o estado grave por temperatura; a Figura 16 evidencia o silenciamento do buzzer com a indicação visual vermelha mantida; e a Figura 17 mostra a falha simulada, com valores indisponíveis e aviso no LCD e no Monitor Serial. Foram escolhidos por cobrirem a operação nominal, o alerta prioritário, a interação da pessoa usuária e o tratamento de uma entrada indisponível. Os demais casos da Sprint 1 foram executados no simulador e seus resultados estão registrados na tabela complementar de logs abaixo.
+As **Figuras 15 a 18** registram quatro situações complementares da tabela. A Figura 15 apresenta a operação confortável, sem alerta indevido; a Figura 16 mostra o estado grave por temperatura; a Figura 17 evidencia o silenciamento do buzzer com a indicação visual vermelha mantida; e a Figura 18 mostra a falha simulada, com valores indisponíveis e aviso no LCD e no Monitor Serial. Foram escolhidos por cobrirem a operação nominal, o alerta prioritário, a interação da pessoa usuária e o tratamento de uma entrada indisponível. Os demais casos da Sprint 1 foram executados no simulador e seus resultados estão registrados na tabela complementar de logs abaixo.
 
 <div align="center">
-  <sub>Figura 14 – CT01: condição confortável, com LED verde aceso e leitura de 25,6 °C e 50% de umidade no LCD.</sub><br>
+  <sub>Figura 15 – CT01: condição confortável, com LED verde aceso e leitura de 25,6 °C e 50% de umidade no LCD.</sub><br>
   <img src="assets/prototipo-fisico/wokwi/ct_01.png" width="100%" alt="Captura do Wokwi no CT01: ESP32-S3, DHT22, LCD com temperatura de 25,6 graus Celsius, umidade de 50 por cento e estado confortável; LED verde aceso"><br>
   <sup>Fonte: Autoria própria, captura do simulador Wokwi (2026).</sup>
 </div>
 
 <div align="center">
-  <sub>Figura 15 – CT03: condição grave por temperatura; a captura registra 32,4 °C, acima do limite configurado de 32 °C, com LED vermelho e alarme ativo.</sub><br>
+  <sub>Figura 16 – CT03: condição grave por temperatura; a captura registra 32,4 °C, acima do limite configurado de 32 °C, com LED vermelho e alarme ativo.</sub><br>
   <img src="assets/prototipo-fisico/wokwi/ct_03.png" width="100%" alt="Captura do Wokwi no CT03: temperatura de 32,4 graus Celsius, umidade de 50 por cento, estado grave com alarme ativo no LCD, LED vermelho aceso e buzzer sinalizando"><br>
   <sup>Fonte: Autoria própria, captura do simulador Wokwi (2026).</sup>
 </div>
 
 <div align="center">
-  <sub>Figura 16 – CT07: alarme grave silenciado pelo botão; o LCD informa o silenciamento e o LED vermelho permanece aceso.</sub><br>
+  <sub>Figura 17 – CT07: alarme grave silenciado pelo botão; o LCD informa o silenciamento e o LED vermelho permanece aceso.</sub><br>
   <img src="assets/prototipo-fisico/wokwi/ct_07.png" width="100%" alt="Captura do Wokwi no CT07: temperatura de 43,5 graus Celsius, estado grave silenciado no LCD, LED vermelho permanece aceso e Monitor Serial registra o silenciamento do alarme"><br>
   <sup>Fonte: Autoria própria, captura do simulador Wokwi (2026).</sup>
 </div>
 
 <div align="center">
-  <sub>Figura 17 – CT09: falha simulada do sensor, indicada por leituras indisponíveis no LCD, aviso no Monitor Serial e LED amarelo piscante.</sub><br>
+  <sub>Figura 18 – CT09: falha simulada do sensor, indicada por leituras indisponíveis no LCD, aviso no Monitor Serial e LED amarelo piscante.</sub><br>
   <img src="assets/prototipo-fisico/wokwi/ct_09.png" width="100%" alt="Captura do Wokwi no CT09: LCD mostra temperatura e umidade indisponíveis e falha simulada, Monitor Serial registra a falha e LED amarelo aparece aceso durante a piscada"><br>
   <sup>Fonte: Autoria própria, captura do simulador Wokwi (2026).</sup>
 </div>
 
-Além das quatro capturas, os casos restantes foram executados no mesmo projeto Wokwi. A **Tabela 11** registra as entradas ajustadas e os resultados observados no Monitor Serial; para CT08 e CT10, também registra as mensagens de transição após a ação no botão. O CT03 foi repetido em 32,0 °C para verificar o limite exato, pois a captura da Figura 15 registra 32,4 °C.
+Além das quatro capturas, os casos restantes foram executados no mesmo projeto Wokwi. A **Tabela 11** registra as entradas ajustadas e os resultados observados no Monitor Serial; para CT08 e CT10, também registra as mensagens de transição após a ação no botão. O CT03 foi repetido em 32,0 °C para verificar o limite exato, pois a captura da Figura 16 registra 32,4 °C.
 
 <div align="center"><sub>Tabela 11 – Registros complementares de execução dos casos de teste no Wokwi</sub></div>
 
@@ -1001,15 +1055,15 @@ O AHT10 e o LCD dividem o mesmo barramento I2C nos GPIOs 22 (SDA) e 23 (SCL), co
 
 <div align="center"><sup>Fonte: Autoria própria (2026).</sup></div>
 
-O buzzer consta no protótipo Wokwi e no esquema completo, mas não aparece instalado nesta montagem física; por isso, os CTs físicos não registram saída sonora como componente executado. A **Figura 18** mostra a montagem energizada e a **Figura 19** a montagem desligada. Os vídeos das execuções dos CT11, CT17 e CT19 são relacionados após a Tabela 14.
+O buzzer consta no protótipo Wokwi e no esquema completo, mas não aparece instalado nesta montagem física; por isso, os CTs físicos não registram saída sonora como componente executado. A **Figura 19** mostra a montagem energizada e a **Figura 20** a montagem desligada. Os vídeos das execuções dos CT11, CT17 e CT19 são relacionados após a Tabela 14.
 
-<p align="center">Figura 18 – Protótipo físico energizado em 06/11, com ESP32, AHT10, GPS, OLED, LCD 16×2 e LEDs; o estado confortável é indicado nos displays e pelo LED verde.</p>
+<p align="center">Figura 19 – Protótipo físico energizado em 06/11, com ESP32, AHT10, GPS, OLED, LCD 16×2 e LEDs; o estado confortável é indicado nos displays e pelo LED verde.</p>
 <p align="center">
   <img src="assets/prototipo-fisico/fotos/prototipo-fisico-on.jpeg" width="100%" alt="Protótipo físico energizado em protoboard com ESP32, GPS, AHT10, OLED, LCD 16x2 e LEDs; os displays indicam condição confortável e o LED verde está aceso">
 </p>
 <p align="center">Fonte: Registro dos autores (2026).</p>
 
-<p align="center">Figura 19 – Protótipo físico montado, mas desligado, com os displays apagados, antes da energização e da execução dos testes.</p>
+<p align="center">Figura 20 – Protótipo físico montado, mas desligado, com os displays apagados, antes da energização e da execução dos testes.</p>
 <p align="center">
   <img src="assets/prototipo-fisico/fotos/prototipo-fisico-off.jpeg" width="100%" alt="Protótipo físico montado em protoboard e desligado, com ESP32, GPS, AHT10, OLED, LCD 16x2 e LEDs">
 </p>
@@ -1056,7 +1110,7 @@ CT11, CT17 e CT19 foram executados e têm registros audiovisuais relacionados ap
 <p align="center"><a href="assets/prototipo-fisico/videos/CT-17.mp4">Abrir vídeo do CT17</a></p>
 <p align="center">Fonte: Registro audiovisual dos autores (2026).</p>
 
-As Figuras 18 e 19 documentam a montagem energizada e desligada. As execuções comprovadas dos CT11, CT17 e CT19 estão descritas acima. CT12–CT16, CT18 e CT20–CT22 continuam pendentes de execução e evidência.
+As Figuras 19 e 20 documentam a montagem energizada e desligada. As execuções comprovadas dos CT11, CT17 e CT19 estão descritas acima. CT12–CT16, CT18 e CT20–CT22 continuam pendentes de execução e evidência.
 
 Após executar os testes, relacionar os resultados observados e as evidências de cada CT na RTM, preservando os identificadores. Fotografias e gravações devem mostrar a montagem e, quando aplicável, LCD, OLED, LEDs e Monitor Serial.
 
@@ -1106,13 +1160,13 @@ O dashboard tem oito telas, todas desenhadas no Figma (Seção "Telas do dashboa
 7. **Manutenção**: relatório dos componentes com defeito, com prioridade e exportação em CSV (RF019 e RN17).
 8. **Perfil e configurações**: nome, e-mail institucional e troca de senha, só com os dados previstos na LGPD (RF014 e RN12).
 
-A Figura 20 mostra o acesso ao painel (login, erro, sessão expirada e acesso negado) e a visão geral. A Figura 21 mostra a tela inicial do app, e a Figura 22, o detalhe do refúgio no app. A Figura 23 mostra o detalhe do refúgio no painel, o histórico, os dispositivos e o cadastro.
+A Figura 21 mostra o acesso ao painel (login, erro, sessão expirada e acesso negado) e a visão geral. A Figura 22 mostra a tela inicial do app, e a Figura 23, o detalhe do refúgio no app. A Figura 24 mostra o detalhe do refúgio no painel, o histórico, os dispositivos e o cadastro.
 
 #### Telas do app
 
-O app é um site pensado primeiro para o celular, que também pode ser instalado (Seção "Decisões" de `src/README.md`). Ele tem a tela inicial de refúgios, com mapa e lista ordenada pela distância, filtros "Funcionando agora" e de tipo, e a escolha de bairro para quem não compartilha a localização. Ao abrir, o app pergunta se pode usar a localização do aparelho; quem nega escolhe o bairro. A Figura 21 mostra essa tela.
+O app é um site pensado primeiro para o celular, que também pode ser instalado (Seção "Decisões" de `src/README.md`). Ele tem a tela inicial de refúgios, com mapa e lista ordenada pela distância, filtros "Funcionando agora" e de tipo, e a escolha de bairro para quem não compartilha a localização. Ao abrir, o app pergunta se pode usar a localização do aparelho; quem nega escolhe o bairro. A Figura 22 mostra essa tela.
 
-A tela de detalhe do refúgio mostra o nome, o tipo, o bairro e a distância; o nível de conforto, sempre com cor, palavra e ícone, com a temperatura, a umidade e a hora da leitura; a orientação curta do nível (RN04); o aviso "Não é alerta oficial. Alertas: Defesa Civil." (RN06); e o funcionamento. Nos casos em que não há leitura atual (sem comunicação, leitura com mais de 3 horas (limite adotado no protótipo, ainda a confirmar com o SEMASA), falha de sensor ou sem internet), a tela não mostra nível nem temperatura e explica o motivo (RN05, RN11, RN17 e RN20). A Figura 22 mostra esses estados.
+A tela de detalhe do refúgio mostra o nome, o tipo, o bairro e a distância; o nível de conforto, sempre com cor, palavra e ícone, com a temperatura, a umidade e a hora da leitura; a orientação curta do nível (RN04); o aviso "Não é alerta oficial. Alertas: Defesa Civil." (RN06); e o funcionamento. Nos casos em que não há leitura atual (sem comunicação, leitura com mais de 3 horas (limite adotado no protótipo, ainda a confirmar com o SEMASA), falha de sensor ou sem internet), a tela não mostra nível nem temperatura e explica o motivo (RN05, RN11, RN17 e RN20). A Figura 23 mostra esses estados.
 
 #### Fluxos e links dos protótipos navegáveis
 
@@ -1143,25 +1197,25 @@ Ficou para as próximas sprints, ou fora do escopo do projeto, o que está na se
 O código dos protótipos e os casos de teste foram escritos com apoio do assistente de IA Claude (Anthropic). O resultado foi conferido pelo grupo: as regras foram checadas contra os requisitos e os testes foram executados, com os logs registrados.
 
 <div align="center">
-  <sub>Figura 20 – Dashboard: acesso (login, erro de credencial, sessão expirada e acesso negado) e visão geral dos refúgios.</sub><br>
+  <sub>Figura 21 – Dashboard: acesso (login, erro de credencial, sessão expirada e acesso negado) e visão geral dos refúgios.</sub><br>
   <img src="../assets/design/dashboard-acesso-visao-geral.png" width="100%" alt="Telas de acesso do dashboard (login, erro, sessão expirada e acesso negado) e a visão geral dos refúgios"><br>
   <sup>Fonte: Autoria própria (2026).</sup>
 </div>
 
 <div align="center">
-  <sub>Figura 21 – App: mapa e lista de refúgios próximos, ordenados pela distância, com os filtros.</sub><br>
+  <sub>Figura 22 – App: mapa e lista de refúgios próximos, ordenados pela distância, com os filtros.</sub><br>
   <img src="../assets/design/app-mapa-lista.png" width="100%" alt="Tela do app com mapa e lista de refúgios próximos, com o nível de conforto e os filtros"><br>
   <sup>Fonte: Autoria própria (2026).</sup>
 </div>
 
 <div align="center">
-  <sub>Figura 22 – App: detalhe do refúgio nos níveis confortável, atenção e grave, e nos estados sem dado atual.</sub><br>
+  <sub>Figura 23 – App: detalhe do refúgio nos níveis confortável, atenção e grave, e nos estados sem dado atual.</sub><br>
   <img src="../assets/design/app-detalhe-estados.png" width="100%" alt="Telas de detalhe do refúgio do app nos três níveis e nos estados sem dado atual, sem nível"><br>
   <sup>Fonte: Autoria própria (2026).</sup>
 </div>
 
 <div align="center">
-  <sub>Figura 23 – Dashboard: detalhe do refúgio, histórico em gráficos, dispositivos e cadastro de refúgio e dispositivo.</sub><br>
+  <sub>Figura 24 – Dashboard: detalhe do refúgio, histórico em gráficos, dispositivos e cadastro de refúgio e dispositivo.</sub><br>
   <img src="../assets/design/dashboard-detalhe-historico-cadastro.png" width="100%" alt="Telas do dashboard com o detalhe do refúgio, o histórico em gráficos, os dispositivos e o cadastro"><br>
   <sup>Fonte: Autoria própria (2026).</sup>
 </div>
@@ -1251,6 +1305,8 @@ ELETROGATE. **LED difuso de 5 mm**. [S.l.]: Eletrogate, [s.d.]e. Disponível em:
 
 ELETROGATE. **Mini chave gangorra de 2 terminais**. [S.l.]: Eletrogate, [s.d.]f. Disponível em: https://www.eletrogate.com/mini-chave-gangorra-2-terminais. Acesso em: 22 out. 2026.
 
+ESPRESSIF SYSTEMS. **ESP32 Series Datasheet**: versão 5.3. Xangai: Espressif Systems, 2026. Disponível em: https://documentation.espressif.com/esp32_datasheet_en.pdf. Acesso em: 11 nov. 2026.
+
 FIND COMP ELETRONICS BRAZIL. **Conector IEC C14 para painel, 250 V, 3 pinos**. [S.l.]: Find Comp Electronics Brazil, [s.d.]. Disponível em: https://www.findcomp.com.br/conector-iec-c14-para-painel-250v-3-pinos-adam-tech-iec-a-3. Acesso em: 22 out. 2026.
 
 IBGE. **Censo Demográfico 2022**: Tabela 4714 – População residente, área da unidade territorial e densidade demográfica. Rio de Janeiro: IBGE, 2022a. Disponível em: https://sidra.ibge.gov.br/tabela/4714. Acesso em: 21 out. 2026.
@@ -1263,15 +1319,21 @@ INSTITUTO DE TECNOLOGIA E LIDERANÇA. *Artefato de Física*: análise experiment
 
 INTERNATIONAL ORGANIZATION FOR STANDARDIZATION. *ISO/IEC 25010:2011*: systems and software engineering: systems and software Quality Requirements and Evaluation (SQuaRE): system and software quality models. 1. ed. Geneva: ISO, 2011. Norma cancelada e substituída pela ISO/IEC 25010:2023. Disponível em: https://www.iso.org/standard/35733.html. Acesso em: 4 nov. 2026.
 
+INTERNATIONAL TELECOMMUNICATION UNION. **ITU-T Recommendation X.901**: information technology: open distributed processing: reference model: overview. Genebra: ITU, 1997. Disponível em: https://www.itu.int/rec/T-REC-X.901-199708-I/en. Acesso em: 9 nov. 2026.
+
 ISC/UFBA. Estudo inédito estima que ondas de calor estiveram associadas a 120 mil mortes no Brasil em duas décadas. **Instituto de Saúde Coletiva da UFBA**, Salvador, 19 jun. 2026. Disponível em: https://isc.ufba.br/estudo-inedito-estima-que-ondas-de-calor-estiveram-associadas-a-120-mil-mortes-no-brasil-em-duas-decadas/. Acesso em: 19 out. 2026. Divulga o relatório *Saúde e Ondas de Calor no Brasil* (MCTI; Fiocruz; ISC/UFBA).
 
 JH ELETRÔNICO. **Cabo de força tripolar CPU 10 A (1,5 m)**. [S.l.]: JH Eletrônico, [s.d.]. Disponível em: https://www.jheletronico.com.br/cabo-de-forca-tripolar-cpu-10a-15mt. Acesso em: 22 out. 2026.
 
 JORNAL DA USP. Plataforma de monitoramento das áreas verdes urbanas permite desenvolvimento colaborativo. **Jornal da USP**, São Paulo, 25 fev. 2025. Disponível em: https://jornal.usp.br/?p=859398. Acesso em: 21 out. 2026.
 
+LCSC ELECTRONICS. **Aosong AHT10**: temperature and humidity sensor. [S.l.]: LCSC Electronics, [s.d.]. Disponível em: https://lcsc.com/product-detail/Temperature-Humidity-Sensors_Aosong-Guangzhou-Elec-AHT10_C368909.html. Acesso em: 11 nov. 2026.
+
 LIBELIUM. Libelium releases smart cities sensor platform for precise urban monitoring. **Libelium World**, 5 maio 2015. Disponível em: https://www.libelium.com/libeliumworld/new-smart-cities-platform-air-quality-dust-sound-light-precision-sensors/. Acesso em: 21 out. 2026.
 
 LING, Samuel J.; SANNY, Jeff; MOEBS, William. *University physics*: volume 2. Houston: OpenStax, 2016. Seções 10.2, Resistors in series and parallel, e 10.5, RC circuits. Disponível em: https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits. Acesso em: 10 nov. 2026.
+
+LINUX KERNEL ORGANIZATION. **Kernel driver aht10**. [S.l.]: The Linux Kernel documentation, [s.d.]. Disponível em: https://docs.kernel.org/6.3/hwmon/aht10.html. Acesso em: 11 nov. 2026.
 
 MAKERHERO. **Kit de parafusos Phillips M3 de nylon 6 mm**. [S.l.]: MakerHero, [s.d.]a. Disponível em: https://www.makerhero.com/produto/kit-de-parafusos-phillips-m3-de-nylon-6mm/. Acesso em: 22 out. 2026.
 
@@ -1314,6 +1376,8 @@ SMART KITS. **Módulo SX1276 LoRa 915 MHz com antena**. [S.l.]: Smart Kits, [s.d
 SMART KITS. **Sensor barométrico / pressão**. [S.l.]: Smart Kits, [s.d.]b. Disponível em: https://www.smartkits.com.br/sensores/barometrico-pressao. Acesso em: 22 out. 2026.
 
 SÓ TUDO. **Caixa Patola PB114**. [S.l.]: Só Tudo, [s.d.]. Disponível em: https://www.sotudo.com.br/produto/caixa-patola-pb-114. Acesso em: 22 out. 2026.
+
+U-BLOX. **NEO-6**: u-blox 6 GPS modules: data sheet. Documento GPS.G6-HW-09005-B1. [S.l.]: u-blox, 2010. Disponível em: https://microcontroller-course.web.cern.ch/Project_Material/resources/NEO6MV2_GPS_Module_Datasheet.pdf. Acesso em: 11 nov. 2026.
 
 USINAINFO. **ESP32-S3 DevKitC-1 N16R8 16 MB USB-C**. [S.l.]: UsinaInfo, [s.d.]a. Disponível em: https://www.usinainfo.com.br/esp32/esp32-s3-devkitc-1-n16r8-16mb-flash-com-wifi-e-bluetooth-com-usb-c-9361.html. Acesso em: 22 out. 2026.
 

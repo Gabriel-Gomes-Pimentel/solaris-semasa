@@ -1,0 +1,3 @@
+node_modules/
+# certificado baixado do Supabase: cada pessoa baixa o seu
+supabase-ca.crt
