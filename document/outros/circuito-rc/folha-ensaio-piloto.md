@@ -4,7 +4,7 @@ O ensaio verificou o método de medição da carga do capacitor e produziu uma s
 
 ## Condições do ensaio
 
-<p align="center">Tabela 1 – Condições registradas durante o ensaio.</p>
+<p align="center">Tabela 1 – Condições registradas durante o ensaio</p>
 
 | Informação observada | Registro do ensaio |
 |---|---|
@@ -19,9 +19,19 @@ O ensaio verificou o método de medição da carga do capacitor e produziu uma s
 
 <p align="center">Fonte: Autoria própria.</p>
 
+As Figuras 1 e 2 registram a montagem antes da medição. A vista superior permite identificar a ESP32, o capacitor eletrolítico, os dois resistores e os fios de conexão na protoboard. A vista lateral complementa o registro ao mostrar a disposição dos terminais dos componentes e sua ligação física no circuito.
+
+<p align="center">Figura 1 – Vista superior da montagem do circuito RC na protoboard</p>
+<p align="center"><img src="../../assets/circuito-rc/montagem-rc-vista-superior.jpeg" alt="Vista superior da protoboard com a ESP32, o capacitor eletrolítico, dois resistores e fios de conexão" width="70%"></p>
+<p align="center">Fonte: Autoria própria.</p>
+
+<p align="center">Figura 2 – Vista lateral das ligações do circuito RC</p>
+<p align="center"><img src="../../assets/circuito-rc/montagem-rc-vista-lateral.jpeg" alt="Vista lateral da protoboard mostrando a ESP32, o capacitor e os dois resistores conectados" width="70%"></p>
+<p align="center">Fonte: Autoria própria.</p>
+
 O tempo zero corresponde ao início da alimentação do circuito e do cronômetro. O vídeo começa imediatamente após esse instante e mostra o cronômetro e o multímetro durante toda a carga. A primeira leitura selecionada para a tabela ocorreu aos 2,76 s. A etapa anterior de descarga do capacitor não aparece no vídeo e, por isso, não é apresentada como evidência executada. Em uma repetição, a alimentação deve ser desligada e o capacitor deve ser descarregado de forma controlada por um resistor, com confirmação de tensão próxima de 0 V antes de reiniciar.
 
-<p align="center">Figura 1 – Medição da tensão do capacitor durante o ensaio de carga.</p>
+<p align="center">Figura 3 – Medição da tensão do capacitor durante o ensaio de carga</p>
 <p align="center"><img src="../../assets/circuito-rc/medicao-carga-rc.jpeg" alt="Circuito RC na protoboard, multímetro medindo o capacitor e cronômetro registrando o tempo" width="70%"></p>
 <p align="center">Fonte: Autoria própria.</p>
 
@@ -31,7 +41,7 @@ O ensaio manteve o cronômetro e o mostrador do multímetro visíveis ao mesmo t
 
 A distribuição adotou vinte valores no primeiro minuto, vinte entre um e três minutos e dez entre três e cinco minutos. Essa divisão concentra mais observações no início, quando a tensão muda mais rapidamente, e segue a recomendação do enunciado. Os tempos abaixo são os valores efetivamente mostrados no cronômetro, e não os instantes planejados. As tensões são leituras do multímetro, e não valores calculados pela função teórica.
 
-<p align="center">Tabela 2 – Tensão experimental do capacitor durante a carga.</p>
+<p align="center">Tabela 2 – Tensão experimental do capacitor durante a carga</p>
 
 | N.º | Tempo real (s) | Tensão no capacitor (V) |
 |---:|---:|---:|
