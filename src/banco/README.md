@@ -13,7 +13,8 @@ Scripts do banco do MVP: **PostgreSQL no Supabase** (decisão e regras de acesso
 | `remover.sql` | Apaga tudo o que os três criaram, **dados inclusos** | Não |
 | `executar.mjs` | `npm run criar` e `npm run remover`: roda os arquivos acima no banco do `.env` | — |
 | `carregar.mjs` | `npm run carregar`: a carga inicial, a partir dos dados simulados dos protótipos | — |
-| `conexao.mjs` | A conexão (com o certificado verificado), usada pelos dois | — |
+| `conexao.mjs` | A conexão (com o certificado verificado), usada pelos scripts | — |
+| `testes/` | Os casos de teste do banco: `npm run testar` e `npm run testar:carga` (seção "Testes") | — |
 | `.env.example` | Só os **nomes** das variáveis (o `.env` real não vai para o Git) | — |
 
 Trocar de hospedagem é reescrever só o `acesso.sql`.
@@ -84,13 +85,20 @@ O banco rejeita, sozinho, o que o modelo proíbe: coordenadas fora de Santo Andr
 - **Chave do dispositivo.** A função `gerar_chave_dispositivo(id)` devolve a chave **uma única vez** e guarda só o hash; só a administração a executa. Revogar é `revogar_chave_dispositivo(id)`.
 - **Servidor.** A rotina que recebe o MQTT usa o `service_role` (chave secreta), que tem acesso total. Trocar por um papel só com `INSERT` em `leitura` e `chamado` quando houver produção.
 
+## Testes
+
+Dois comandos, os dois contra o banco do `.env` (mesmo `.env` e certificado da criação):
+
+| Comando | O que testa | Casos |
+|---|---|---:|
+| `npm run testar` | Restrições do esquema (cada uma violada e respeitada), valores calculados (nível, status, desatualizada), a visão pública do app, as consultas do dashboard por tela, as permissões por perfil (app, consulta, administração, conta sem cadastro, usuário inativo e servidor) e a chave do dispositivo | 291 |
+| `npm run testar:carga` | A carga inicial: quantidades, credenciais e usuários, cobertura do seed (3 níveis, 3 status e leituras desatualizadas) e a **comparação com a lógica TypeScript dos protótipos**, refúgio por refúgio. Precisa da carga feita (`npm run carregar`) | 88 |
+
+- **Não deixam nada no banco.** Tudo roda dentro de uma transação que é **desfeita** no fim (o `npm run testar` monta o próprio cenário depois de um `TRUNCATE` também desfeito). Se o banco tem a carga, os dados e as sequências voltam como estavam: o último caso de cada relatório confere isso.
+- **Demoram alguns minutos**, porque cada caso faz várias idas e voltas à rede. Enquanto o `npm run testar` roda, ele segura as tabelas: não use o banco ao mesmo tempo.
+- **O relatório sai do que foi executado:** cada comando grava o log e as tabelas de casos (com o esperado e o observado de cada um) em [`document/outros/evidencias/banco/`](../../document/outros/evidencias/banco/casos-de-teste.md).
+- O código dos casos está em `testes/` (`suite.mjs` é o executor; `testar.mjs` e `carga.mjs` têm os casos; `esperado.ts` roda a lógica dos protótipos).
+
 ## Como foi verificado
 
-Em 12/11/2026, no **banco real do Supabase** (PostgreSQL 17):
-
-- **Esquema e acesso:** `npm run criar` roda do zero, e **147 verificações** passaram: dado válido aceito e inválido recusado (com os limites exatos), o app só lê a visão pública, a consulta não lê a credencial, ninguém altera uma leitura, e **uma conta sem cadastro e um usuário inativo leem zero linhas** do painel (tabelas e visões do dashboard) e não escrevem nada. A mesma bateria, mais o `remover.sql`, passou em um PostgreSQL local com papéis simulados (153).
-- **Carga e consultas, contra os protótipos:** a lógica TypeScript dos protótipos foi executada e comparada com o banco, refúgio por refúgio: status, leitura desatualizada, nível e diferença de temperatura (14 refúgios), status, problema, manutenção, bateria, sinal, início da falha e chamado (14 dispositivos), prioridade, situação e atraso (5 chamados) e a contagem de leituras (1.898). **Tudo igual.** O seed cobre os 3 níveis (1 grave, 3 atenção, 6 confortáveis e 4 sem nível), os 3 status (10 online, 3 sem comunicação e 1 falha de sensor) e leituras desatualizadas.
-- **Permissões com os dados reais (32 verificações):** o app lê a `refugio_publico` (14 linhas) e nenhuma visão do dashboard; a consulta lê as visões do dashboard, mas não a credencial; nenhuma visão tem coluna de chave; a credencial guarda só o hash (o `chave_final` é gerado dele); uma conta sem cadastro lê zero linhas das tabelas e das visões do dashboard.
-- **Índices:** o histórico por período, a última leitura e os chamados abertos usam índice.
-
-Esses scripts de verificação ainda não estão versionados: é o card #159.
+Os casos de teste, com o resultado de cada um, estão em [`casos-de-teste.md`](../../document/outros/evidencias/banco/casos-de-teste.md) e [`casos-da-carga.md`](../../document/outros/evidencias/banco/casos-da-carga.md), no banco real do Supabase (PostgreSQL 17). Os dois relatórios trazem a data, o commit e o resumo por grupo, e dizem o que os casos **não** cobrem (o login em si e o envio real por MQTT).
