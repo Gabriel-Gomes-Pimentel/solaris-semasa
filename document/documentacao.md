@@ -1406,8 +1406,7 @@ Um capacitor é um componente formado por duas placas condutoras separadas por u
 Para o capacitor, os dois resistores em paralelo funcionam como um único resistor, chamado de resistência equivalente (*R*<sub>eq</sub>). Em uma ligação em paralelo, o inverso da resistência equivalente é a soma dos inversos de cada resistência (LING; SANNY; MOEBS, 2016). Com dois resistores, a expressão fica assim.
 
 ```math
-R_{eq} = \left(rac{1}{R_1} + rac{1}{R_2}
-ight)^{-1} = rac{R_1 \, R_2}{R_1 + R_2}
+R_{eq} = \left(\frac{1}{R_1} + \frac{1}{R_2}\right)^{-1} = \frac{R_1 \, R_2}{R_1 + R_2}
 ```
 
 O valor de *R*<sub>eq</sub> é sempre menor que o da menor das duas resistências, porque a corrente tem dois caminhos para passar. Com essa troca, o circuito da Figura 24 passa a ter uma fonte, um resistor *R*<sub>eq</sub> e um capacitor em série, que é o circuito RC série dos livros de física.
@@ -1417,14 +1416,13 @@ No instante em que o circuito é fechado, o capacitor está descarregado e *V*<s
 A lei das malhas de Kirchhoff descreve esse comportamento. Ela diz que a soma das tensões ao longo de um caminho fechado do circuito é zero. Como a corrente é a variação da carga no tempo (*I* = d*q*/d*t*), a malha do circuito RC fica da seguinte forma.
 
 ```math
-V_0 - R_{eq} \, rac{dq}{dt} - rac{q}{C} = 0
+V_0 - R_{eq} \, \frac{dq}{dt} - \frac{q}{C} = 0
 ```
 
 Essa é uma equação diferencial, isto é, uma equação que liga a carga à sua taxa de variação. Resolvida com o capacitor descarregado em *t* = 0, ela dá a carga *q*(*t*) = *C* *V*<sub>0</sub> (1 − e<sup>−*t*/τ</sup>). Dividindo a carga pela capacitância, chega-se à tensão no capacitor durante a carga (LING; SANNY; MOEBS, 2016).
 
 ```math
-V_C(t) = V_0 \left(1 - e^{-t/	au}
-ight), \qquad 	au = R_{eq} \, C
+V_C(t) = V_0 \left(1 - e^{-t/\tau}\right), \qquad \tau = R_{eq} \, C
 ```
 
 Cada símbolo da equação tem um significado físico e uma unidade no Sistema Internacional (Tabela 15).
