@@ -1,6 +1,6 @@
 # Testar o servidor com o ESP32, passo a passo
 
-Objetivo: a leitura do AHT10 sair do ESP32, passar pelo servidor (que só aceita a chave emitida pelo SEMASA) e aparecer na tabela `leitura` do banco. É um teste **local, sem TLS**, na sua rede. Não é o firmware do produto.
+Objetivo: a leitura do AHT10 sair do ESP32 (com o **firmware do protótipo**, `src/firmware/versoes/sprint-03_esp32_v03`), passar pelo servidor (que só aceita a chave emitida pelo SEMASA) e aparecer na tabela `leitura` do banco. É um teste **local, sem TLS**, na sua rede.
 
 ```
 ESP32 + AHT10 ──Wi-Fi──► servidor (seu computador, porta 1883) ──► Supabase (tabela leitura) ──► dashboard e app
@@ -63,7 +63,13 @@ Se o servidor disser que falta o `SUPABASE_URL`, o `.env` está no lugar errado 
 New-NetFirewallRule -DisplayName "Solaris MQTT (teste)" -Direction Inbound -Protocol TCP -LocalPort 1883 -Action Allow -Profile Private
 ```
 
-Se o Windows tratar a sua rede como "Pública", mude para "Privada" (Configurações → Rede e Internet → Wi-Fi → propriedades da rede). Ao terminar o teste, remova a regra (passo 10).
+Se o Windows tratar a sua rede como **"Pública"** (é o caso de redes como a Inteli-Alunos), a regra acima não vale. Use esta, que serve para qualquer tipo de rede mas libera só aparelhos da mesma sub-rede:
+
+```powershell
+New-NetFirewallRule -DisplayName "Solaris MQTT (teste)" -Direction Inbound -Protocol TCP -LocalPort 1883 -Action Allow -Profile Any -RemoteAddress LocalSubnet
+```
+
+Ao terminar o teste, remova a regra (passo 10).
 
 ## 4. Cadastrar o dispositivo de teste e gerar a chave
 
@@ -97,23 +103,32 @@ select dispositivo_id, coletada_em, recebida_em, estado_operacional, temperatura
 from leitura where dispositivo_id = 'RC-90' order by coletada_em desc limit 10;
 ```
 
-## 7. Gravar o sketch no ESP32
+## 7. Gravar o firmware no ESP32
 
-1. Abra `src/servidor/exemplos/esp32-teste-mqtt/esp32-teste-mqtt.ino` no Arduino IDE.
-2. Preencha o bloco `EDITE AQUI`: `WIFI_SSID`, `WIFI_SENHA`, `SERVIDOR` (o IP do passo 3), `ID_DISPOSITIVO` (`RC-90`) e `CHAVE` (a do passo 4). **Não faça commit do arquivo preenchido.**
-3. Placa: **ESP32 Dev Module**. Escolha a porta COM e grave (**Upload**). Se travar em "Connecting...", segure o botão **BOOT** da placa até começar a gravar.
+Use o **firmware do protótipo**, `src/firmware/versoes/sprint-03_esp32_v03/` (depois do merge do #172, que já publica no contrato do servidor: tópico `solaris/dispositivos/<id>/leituras` e o campo `id`).
+
+1. Na pasta do firmware, copie `mqtt_config.example.h` para `mqtt_config.h` (o Git ignora esse arquivo, então a senha e a chave não vão para o repositório) e preencha:
+   - `WIFI_SSID` e `WIFI_PASSWORD`: a rede (veja o aviso sobre redes que isolam aparelhos, na seção 0);
+   - `MQTT_BROKER_HOST`: o IPv4 do passo 3;
+   - `MQTT_DEVICE_ID`: `RC-90`;
+   - `MQTT_DEVICE_TOKEN`: a chave do passo 4, inteira (64 caracteres, sem aspas dentro).
+2. Arduino IDE: placa **ESP32 Dev Module**. As bibliotecas são as do firmware: LiquidCrystal_I2C, Adafruit AHTX0, Adafruit GFX, Adafruit SSD1306, TinyGPSPlus e PubSubClient. Grave (se travar em "Connecting...", segure o botão **BOOT**).
+3. **Confira no Monitor Serial que ele usa o SEU servidor**: a linha `Conectando ao broker MQTT <o IP do passo 3>:1883`. Se aparecer `broker.hivemq.com`, o `mqtt_config.h` não foi encontrado (precisa estar na mesma pasta do `.ino`) ou você gravou um código antigo.
 4. Abra o **Monitor Serial** a **115200**.
+
+Alternativa mínima, sem GPS, displays e LEDs: `exemplos/esp32-teste-mqtt/esp32-teste-mqtt.ino`, que só lê o AHT10 e publica.
 
 O esperado no Monitor Serial:
 
 ```
-AHT10 ok
-Wi-Fi.... ok, IP 192.168.0.xx
-MQTT... conectado
-enviado: {"id":"RC-90","temperatura_c":26.1,"umidade_pct":58,"coletada_em":"2026-11-17T13:20:00Z","estado_operacional":"em_operacao"}
+Wi-Fi conectado. IP: 192.168.x.x
+Sincronizacao do relogio via NTP solicitada.
+Conectando ao broker MQTT <o IP do passo 3>:1883
+Conectado ao broker MQTT.
+MQTT publicado em solaris/dispositivos/RC-90/leituras: {"id":"RC-90","temperatura_c":23.40,"umidade_pct":58.40,"coletada_em":"2026-11-17T15:21:14-03:00","estado_operacional":"em_operacao"}
 ```
 
-e, a cada 30 s, uma nova linha `enviado`. No terminal do servidor: `RC-90 conectou` e `RC-90: leitura registrada`.
+e, a cada 30 s, uma nova linha `enviado` (no firmware do protótipo: `MQTT publicado em solaris/dispositivos/RC-90/leituras: {...}`). No terminal do servidor: `RC-90 conectou` e `RC-90: leitura registrada`.
 
 ## 8. Ver a leitura no dashboard
 
@@ -171,9 +186,19 @@ Pare o servidor (Ctrl+C). Se a chave foi colada em algum arquivo, apague e **rot
 | Nada no dashboard, mas há linhas em `leitura` | "Agora simulado" ligado | Passo 8 |
 | Servidor não sobe | Falta `.env`, ou falta TLS | `ACEITA_SEM_TLS=sim` só para teste local |
 
+## Resultado do teste real (17/11/2026)
+
+Feito com o ESP32 DevKit do protótipo e o AHT10, com o firmware `sprint-03_esp32_v03` ajustado ao contrato do servidor, contra o servidor `src/servidor` e o banco real (Supabase):
+
+- O ESP conectou com o id `RC-90` e a chave gerada no painel, e publicou **a cada 30 s exatos**. No banco, a consulta do passo 6 devolveu as leituras de 18:19:14 a 18:23:44 (UTC), todas `em_operacao`, com temperatura entre 23,3 e 23,5 °C e umidade entre 56,4 e 61,9 %, iguais ao que o Monitor Serial mostrava.
+- O banco guarda uma casa decimal (o firmware manda duas).
+- Um caso de falha observado: com o código original do firmware (o padrão era o broker público `broker.hivemq.com`), o ESP "conectou" ao broker público e nada chegou ao banco. O sinal é o IP ou o nome na linha `Conectando ao broker MQTT`.
+- Na rede `Inteli-Alunos` o ESP e o computador ficaram em sub-redes diferentes (`10.150.1.x` e `10.150.3.x`); o teste que fechou foi feito com os dois em outra rede (`192.168.15.x`). Se o ESP der `Falha MQTT, codigo: -2` com o IP certo e a porta liberada, a rede isola os aparelhos: use o ponto de acesso do celular.
+- Não foram feitos neste teste: a revogação e a rotação da chave com o ESP conectado e a falha de sensor no ESP real (todos têm testes automáticos no servidor, e o ESP real só foi conferido no caminho feliz).
+
 ## O que este teste não cobre
 
 - **TLS:** a chave passa **sem proteção** na rede. Serve só para a rede local de teste. Em produção, o servidor exige TLS e o ESP deve usar `WiFiClientSecure` conferindo o certificado.
 - **Hospedagem:** o servidor roda no seu computador. Hospedagem definitiva pendente (precisa de TCP e TLS).
-- **O firmware do produto:** o sketch é de teste. O firmware dos cards #174 e #175 precisa fazer a mesma conexão (usuário e client id = id do dispositivo, senha = chave, tópico `solaris/dispositivos/<id>/leituras`).
-- **Corte de energia, queda de Wi-Fi e reenvio** no ESP real: o servidor trata (o reenvio não duplica), mas o sketch não guarda leituras para reenviar.
+- **TLS no firmware:** o firmware usa `WiFiClient` (sem TLS). Para a produção, trocar por `WiFiClientSecure` com o certificado do servidor e a porta 8883.
+- **Corte de energia, queda de Wi-Fi e reenvio** no ESP real: o servidor trata (o reenvio não duplica), mas o firmware não guarda leituras para reenviar e publica em QoS 0 (a `PubSubClient` não publica em QoS 1).

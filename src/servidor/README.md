@@ -36,14 +36,7 @@ Com falha de sensor: `"temperatura_c":null,"umidade_pct":null,"estado_operaciona
 
 A chave é gerada na tela **Dispositivos → detalhe → Rotacionar chave** (administração). Ela aparece **uma única vez**, para copiar e gravar no dispositivo; no banco fica só o hash.
 
-Exemplo no ESP32 (biblioteca `PubSubClient` com `WiFiClientSecure`, conferindo o certificado do servidor):
-
-```cpp
-// cliente.setCACert(CERTIFICADO_DO_SERVIDOR);   // confere que é o nosso servidor
-// mqtt.setServer("<endereço do servidor>", 8883);
-// mqtt.connect("RC-01" /* client id = id */, "RC-01" /* usuário */, CHAVE_DO_DISPOSITIVO /* senha */);
-// mqtt.publish("solaris/dispositivos/RC-01/leituras", json, false);   // QoS 0 na PubSubClient; para QoS 1 use uma biblioteca que o suporte
-```
+**Firmware:** o do protótipo (`src/firmware/versoes/sprint-03_esp32_v03`) já publica nesse contrato (tópico `solaris/dispositivos/<id>/leituras`, campo `id`, usuário e senha MQTT = id e chave). A configuração fica no `mqtt_config.h` (copie o `mqtt_config.example.h`; o Git ignora o arquivo). Foi testado com o ESP32 do protótipo: leituras a cada 30 s gravadas no banco (resultado em `TESTE-COM-ESP32.md`). Para a produção, trocar `WiFiClient` por `WiFiClientSecure`, conferindo o certificado do servidor, na porta 8883.
 
 ## Como rodar
 
@@ -75,4 +68,4 @@ O painel em desenvolvimento (`npm run dashboard`) leva `/api` a `localhost:3000`
 - **Sem MQTT por WebSocket:** só MQTT sobre TCP/TLS.
 - **Chave secreta:** o servidor usa o `service_role`, que tem acesso total (`banco-e-acesso.md`). Antes da produção, trocar por um papel só com o que as duas funções precisam.
 - **`agora_simulado`:** enquanto estiver preenchido (`configuracao`), leituras reais de hoje ficam "no futuro" para as visões. Desligue ao ligar dispositivos reais (README do banco).
-- **Não foi testado com um ESP32 de verdade**, nem com TLS (o teste usa uma porta local sem TLS).
+- **TLS não foi testado** (o teste com o ESP32 de verdade usou uma porta local sem TLS). Revogar e rotacionar a chave com o ESP conectado e a falha de sensor no ESP real também não foram feitos; têm testes automáticos.
