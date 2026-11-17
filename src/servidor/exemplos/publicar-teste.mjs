@@ -21,9 +21,17 @@ c.once("error", (e) => {
 });
 c.once("connect", () => {
   const msg = { id, temperatura_c: Number(temperatura), umidade_pct: 55, coletada_em: agora(), estado_operacional: "em_operacao" };
+  let confirmou = false;
   c.publish(`solaris/dispositivos/${id}/leituras`, JSON.stringify(msg), { qos: 1 }, (erro) => {
+    confirmou = !erro;
     console.log(erro ? `NÃO confirmou: ${erro.message}` : `confirmado pelo servidor (gravado no banco): ${JSON.stringify(msg)}`);
     c.end(true, () => process.exit(erro ? 3 : 0));
   });
-  c.once("close", () => console.log("(conexão fechada pelo servidor: a mensagem foi recusada)"));
+  // se a conexão cai ANTES da confirmação, o servidor recusou a mensagem (chave revogada, id ou tópico errado, valor inválido)
+  c.once("close", () => {
+    if (!confirmou) {
+      console.log("(o servidor fechou a conexão antes de confirmar: a mensagem foi recusada; veja o motivo no terminal do servidor)");
+      process.exit(3);
+    }
+  });
 });
