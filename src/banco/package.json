@@ -9,7 +9,7 @@
   },
   "scripts": {
     "criar": "node --env-file=.env executar.mjs criar",
-    "usuarios": "node --env-file=.env executar.mjs usuarios",
+    "migrar": "node --env-file=.env executar.mjs migrar",
     "criar-usuario": "node --env-file=.env criar-usuario.mjs",
     "remover": "node --env-file=.env executar.mjs remover --confirmo",
     "carregar": "node --env-file=.env carregar.mjs",

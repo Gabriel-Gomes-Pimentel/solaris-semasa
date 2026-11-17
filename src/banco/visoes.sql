@@ -8,8 +8,8 @@ begin;
 
 -- O instante que vale como "agora". É security definer porque quem consulta as visões (como o app) não lê `configuracao`.
 create function agora() returns timestamptz
-language sql stable security definer set search_path = public as $$
-  select coalesce((select agora_simulado from configuracao), now())
+language sql stable security definer set search_path = '' as $$
+  select coalesce((select agora_simulado from public.configuracao), now())
 $$;
 
 -- RN02: nível de conforto. Nulo quando falta temperatura ou umidade (falha de sensor).

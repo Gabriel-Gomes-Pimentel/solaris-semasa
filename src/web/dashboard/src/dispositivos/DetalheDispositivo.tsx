@@ -18,6 +18,9 @@ export function DetalheDispositivo({ id, perfil }: { id: string; perfil: Perfil 
   const [, atualizar] = useState(0);
   const [confirmando, setConfirmando] = useState<"rotacionar" | "revogar" | null>(null);
   const [aviso, setAviso] = useState("");
+  /** A chave recém-gerada: só existe aqui, enquanto o diálogo está aberto. Nunca vai para o console nem para o armazenamento. */
+  const [chaveNova, setChaveNova] = useState<string | null>(null);
+  const [copiada, setCopiada] = useState(false);
   const d = dispositivos.find((x) => x.id === id);
   const l = d ? montarLinhaDispositivo(d) : null;
   if (!d || !l) {
@@ -39,9 +42,13 @@ export function DetalheDispositivo({ id, perfil }: { id: string; perfil: Perfil 
     const acao = confirmando;
     setConfirmando(null);
     if (MODO_BANCO && acao) {
-      const erro = await trocarChaveNoBanco(d!.id, acao).catch(() => "Não foi possível falar com o banco. Tente de novo.");
-      const novo = dispositivos.find((x) => x.id === d!.id)?.chave_final;
-      setAviso(erro ?? (acao === "rotacionar" ? `Chave rotacionada. O final novo é ${novo}; a chave inteira não é mostrada.` : "Chave revogada. O dispositivo precisa de uma chave nova para voltar a enviar dados."));
+      const r = await trocarChaveNoBanco(d!.id, acao).catch(() => ({ erro: "Não foi possível falar com o banco. Tente de novo." }));
+      if ("erro" in r) setAviso(r.erro);
+      else if (r.chave) {
+        setCopiada(false);
+        setChaveNova(r.chave);
+        setAviso("Chave gerada. Copie e guarde agora: ela não aparece de novo.");
+      } else setAviso("Chave revogada. O dispositivo precisa de uma chave nova para voltar a enviar dados.");
     } else if (acao === "rotacionar") {
       const nova = rotacionarChave(d!.id);
       setAviso(`Chave rotacionada (simulação). O final novo é ${nova}; a chave inteira não é mostrada.`);
@@ -52,8 +59,37 @@ export function DetalheDispositivo({ id, perfil }: { id: string; perfil: Perfil 
     atualizar((n) => n + 1);
   }
 
+  async function copiar() {
+    if (!chaveNova) return;
+    try {
+      await navigator.clipboard.writeText(chaveNova);
+      setCopiada(true);
+    } catch {
+      setCopiada(false); // sem permissão para copiar: a pessoa seleciona o texto à mão
+    }
+  }
+
+  function fecharChave() {
+    setChaveNova(null); // some da memória da tela
+    if (copiada) void navigator.clipboard?.writeText("").catch(() => {}); // não deixa a chave esquecida na área de transferência
+    setCopiada(false);
+  }
+
   return (
     <>
+      {chaveNova ? (
+        <div className="confirmacao" role="alertdialog" aria-labelledby="titulo-chave-nova" aria-describedby="aviso-chave-nova">
+          <h2 id="titulo-chave-nova" className="painel-texto-secao">Chave do dispositivo {d.id}</h2>
+          <p id="aviso-chave-nova" className="painel-texto-tabela">
+            Esta é a única vez que a chave aparece. O banco guarda só o hash e não consegue mostrá-la de novo. Coloque-a no dispositivo e não a envie por mensagem nem a guarde em arquivo aberto. A chave anterior já não vale.
+          </p>
+          <p><code style={{ wordBreak: "break-all", userSelect: "all" }} data-testid="chave-nova">{chaveNova}</code></p>
+          <div className="acoes">
+            <button className="botao botao-primario painel-texto-corpo-forte" type="button" onClick={copiar}>{copiada ? "Copiada" : "Copiar chave"}</button>
+            <button className="botao botao-secundario painel-texto-corpo-forte" type="button" onClick={fecharChave}>Já guardei, fechar</button>
+          </div>
+        </div>
+      ) : null}
       <nav className="migalhas painel-texto-tabela revela" aria-label="Você está em">
         <a href="#/dispositivos">Dispositivos</a> <span aria-hidden="true">›</span> <span aria-current="page">{d.id}</span>
       </nav>
@@ -137,7 +173,7 @@ export function DetalheDispositivo({ id, perfil }: { id: string; perfil: Perfil 
         {perfil === "administracao" ? (
           <section className="cartao" aria-labelledby="titulo-credencial">
             <h2 id="titulo-credencial" className="painel-texto-secao">Credencial</h2>
-            <p className="painel-texto-tabela apoio">A chave nunca aparece inteira, nem na tela nem no console: só o final.</p>
+            <p className="painel-texto-tabela apoio">{MODO_BANCO ? "A chave aparece uma única vez, quando é gerada. Depois, só o final." : "A chave nunca aparece inteira, nem na tela nem no console: só o final."}</p>
             <dl className="ficha painel-texto-tabela">
               <div><dt>Chave</dt><dd><code>{d.chave_final}</code>{revogada ? <span className="marca"> · revogada</span> : null}</dd></div>
             </dl>

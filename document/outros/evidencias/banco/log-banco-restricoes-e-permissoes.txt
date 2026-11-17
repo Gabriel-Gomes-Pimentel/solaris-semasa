@@ -1,5 +1,5 @@
 # Casos de teste do banco (card #159)
-# data: 12/11/2026, 15:09 (Brasília) | commit: 33594f1 | comando: npm run testar
+# data: 17/11/2026, 10:55 (Brasília) | commit: c250b9e (com alterações ainda não commitadas em src/banco) | comando: npm run testar
 
 PASSOU  001  Bairro com nome repetido  | esperado: recusa com 23505 (UNIQUE) | observado: recusou com 23505 (UNIQUE) [bairro_nome_key]
 PASSOU  002  Bairro com nome novo  | esperado: aceita | observado: aceitou
@@ -63,7 +63,7 @@ PASSOU  059  Gravar o chave_final direto (é coluna gerada do hash)  | esperado:
 PASSOU  060  O chave_final é gerado dos 4 primeiros caracteres do hash, em maiúsculas  | esperado: A1B2 | observado: A1B2
 PASSOU  061  Apagar o dispositivo apaga a credencial dele  | esperado: 0 credenciais | observado: 0 credenciais
 PASSOU  062  Leitura válida em operação  | esperado: aceita | observado: aceitou
-PASSOU  063  A leitura recebe recebida_em sozinha (a hora da recepção)  | esperado: recebida_em preenchido | observado: Thu Nov 12 2026 15:05:36 GMT-0300 (Horário Padrão de Brasília)
+PASSOU  063  A leitura recebe recebida_em sozinha (a hora da recepção)  | esperado: recebida_em preenchido | observado: Tue Nov 17 2026 10:52:02 GMT-0300 (Horário Padrão de Brasília)
 PASSOU  064  Estado operacional inválido  | esperado: recusa com 23514 (CHECK) | observado: recusou com 23514 (CHECK) [leitura_estado]
 PASSOU  065  Temperatura de 80 °C (limite)  | esperado: aceita | observado: aceitou
 PASSOU  066  Temperatura de 81 °C  | esperado: recusa com 23514 (CHECK) | observado: recusou com 23514 (CHECK) [leitura_estado_valores]
@@ -146,7 +146,7 @@ PASSOU  142  refugio-003: 121 s sem mensagem: sem nível nem temperatura (RN28) 
 PASSOU  143  refugio-004: falha de sensor: sem nível (RN28)  | esperado: falha_sensor, nível nulo, temperatura nula | observado: falha_sensor, nível nulo, temperatura nula
 PASSOU  144  refugio-005: online, 29 °C e 40%, com o dispositivo em manutenção  | esperado: online, nível atencao, temperatura 29 | observado: online, nível atencao, temperatura 29
 PASSOU  145  refugio-006: refúgio sem dispositivo  | esperado: sem_comunicacao, nível nulo, temperatura nula | observado: sem_comunicacao, nível nulo, temperatura nula
-PASSOU  146  Sem leitura atual, a hora do último dado continua disponível (o app mostra 'Dado das …')  | esperado: ultima_coleta_em preenchida em refugio-003 | observado: Thu Nov 12 2026 15:03:35 GMT-0300 (Horário Padrão de Brasília)
+PASSOU  146  Sem leitura atual, a hora do último dado continua disponível (o app mostra 'Dado das …')  | esperado: ultima_coleta_em preenchida em refugio-003 | observado: Tue Nov 17 2026 10:50:01 GMT-0300 (Horário Padrão de Brasília)
 PASSOU  147  A visão traz o funcionamento (24 h, ou dias e horário)  | esperado: refugio-002 com dias e horário | observado: seg,ter,qua,qui,sex, 08:00:00 às 18:00:00
 PASSOU  148  A visão NÃO tem endereço, responsável, comodidades, bateria, firmware nem chave  | esperado: nenhuma dessas colunas | observado: 15 colunas, nenhuma interna
 PASSOU  149  Visão geral e Refúgios: refugio_painel devolve os 6 refúgios  | esperado: 6 linha(s) | observado: 6 linha(s)
@@ -160,7 +160,7 @@ PASSOU  156  Histórico: a falha de sensor vem com temperatura e umidade nulas (
 PASSOU  157  Histórico: o filtro por refúgio não mistura as leituras de outro  | esperado: só leituras do RC-01 em refugio-001 | observado: RC-01
 PASSOU  158  Dispositivos: dispositivo_painel devolve os 5 dispositivos  | esperado: 5 linha(s) | observado: 5 linha(s)
 PASSOU  159  Dispositivos: sinal, problema, manutenção e bateria baixa de cada um  | esperado: RC-01 Bom; RC-02 Regular e bateria baixa; RC-03 Fraco e problema; RC-04 Sem sinal e problema; RC-05 em manutenção sem problema | observado: RC-01:Bom RC-02:Regular+bateria RC-03:Fraco+problema RC-04:Sem sinal+problema RC-05:Sem sinal+manutenção
-PASSOU  160  Dispositivos: a falha atual de RC-04 começou na primeira leitura da sequência (200 s atrás)  | esperado: falha_desde = 200 s atrás | observado: Thu Nov 12 2026 15:02:16 GMT-0300 (Horário Padrão de Brasília)
+PASSOU  160  Dispositivos: a falha atual de RC-04 começou na primeira leitura da sequência (200 s atrás)  | esperado: falha_desde = 200 s atrás | observado: Tue Nov 17 2026 10:48:42 GMT-0300 (Horário Padrão de Brasília)
 PASSOU  161  Dispositivos: falha_desde só existe quando o status é falha de sensor  | esperado: nulo em RC-01 e RC-03 | observado: nulo nos dois
 PASSOU  162  Dispositivos: o chamado aberto aparece (RC-02 → #1) e o encerrado não (RC-01)  | esperado: RC-02 = 1; RC-01 nulo | observado: RC-02=1, RC-01=null
 PASSOU  163  Manutenção: manutencao_painel devolve só os 4 chamados abertos (o encerrado não)  | esperado: 4 linha(s) | observado: 4 linha(s)
@@ -278,10 +278,10 @@ PASSOU  274  Usuário INATIVO (mesmo sendo administrador): NÃO cadastra usuári
 PASSOU  275  Usuário INATIVO (mesmo sendo administrador): NÃO gera chave de dispositivo  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
 PASSOU  276  gerar_chave_dispositivo devolve a chave: 64 caracteres hexadecimais  | esperado: 64 hex | observado: 64 caracteres
 PASSOU  277  No banco fica SÓ o hash: o hash (64 hex) confere com o SHA-256 da chave, e a chave não está em nenhuma coluna  | esperado: hash = sha256(chave); chave ausente | observado: hash confere=true; chave na linha=false
-PASSOU  278  O chave_final vem do HASH (4 primeiros caracteres), não da chave  | esperado: chave_final = início do hash em maiúsculas | observado: 53E7 de 53e75252…
+PASSOU  278  O chave_final vem do HASH (4 primeiros caracteres), não da chave  | esperado: chave_final = início do hash em maiúsculas | observado: 86C0 de 86c06bcb…
 PASSOU  279  O chave_final é coluna gerada pelo banco, calculada só do chave_hash  | esperado: ALWAYS, expressão com chave_hash | observado: ALWAYS: upper("left"(chave_hash, 4))
 PASSOU  280  Rotacionar gera outra chave e troca o hash (a antiga deixa de valer)  | esperado: chave e hash diferentes | observado: chave diferente=true; hash diferente=true
-PASSOU  281  Revogar preenche revogada_em  | esperado: revogada_em preenchido | observado: Thu Nov 12 2026 15:05:36 GMT-0300 (Horário Padrão de Brasília)
+PASSOU  281  Revogar preenche revogada_em  | esperado: revogada_em preenchido | observado: Tue Nov 17 2026 10:52:02 GMT-0300 (Horário Padrão de Brasília)
 PASSOU  282  Gerar de novo depois de revogar limpa a revogação  | esperado: revogada_em nulo | observado: null
 PASSOU  283  Gerar chave de um dispositivo que não existe  | esperado: recusa com P0002 (registro não existe) | observado: recusou com P0002 (registro não existe)
 PASSOU  284  Cadastro completo pela administração: refúgio, dispositivo e chave, na ordem  | esperado: credencial criada para o novo dispositivo | observado: chave de 64 caracteres; credencial criada
@@ -290,8 +290,18 @@ PASSOU  286  O servidor abre um chamado automático  | esperado: aceita | observ
 PASSOU  287  O servidor registra um acesso  | esperado: aceita | observado: aceitou
 PASSOU  288  O servidor lê o hash para conferir a chave do dispositivo  | esperado: 1 linha(s) | observado: 1 linha(s)
 PASSOU  289  As restrições valem para o servidor também (leitura fora da faixa)  | esperado: recusa com 23514 (CHECK) | observado: recusou com 23514 (CHECK) [leitura_estado_valores]
-PASSOU  290  Toda restrição (chave primária, UNIQUE, chave estrangeira e CHECK) do esquema aparece em um caso que a viola  | esperado: nenhuma restrição sem caso de violação | observado: 41 restrições, 38 violadas por casos (as 3 chaves de identidade automática ficam de fora)
-PASSOU  291  Linhas de todas as tabelas, sequências e o agora simulado voltam exatamente ao que eram antes do teste  | esperado: foto antes = foto depois | observado: iguais (14 refúgios, 1898 leituras, agora simulado 2026-10-29 17:35:00+00)
+PASSOU  290  A administração cadastra o refúgio e o dispositivo juntos, e a função devolve o id do refúgio  | esperado: +1 refúgio e +1 dispositivo | observado: refugio-039; refúgios 6→7, dispositivos 5→6
+PASSOU  291  Código de dispositivo repetido: o banco recusa e NENHUM refúgio órfão fica (review do !119)  | esperado: 23505 e refúgios e dispositivos como antes | observado: 23505 (UNIQUE); refúgios 6→6, dispositivos 5→5
+PASSOU  292  Latitude fora de Santo André: recusa e não grava nada  | esperado: 23514 e nada gravado | observado: 23514 (CHECK); refúgios 6→6
+PASSOU  293  Intervalo de envio abaixo de 30 s no dispositivo: o refúgio já inserido é desfeito junto  | esperado: 23514 e nenhum refúgio novo | observado: 23514 (CHECK); refúgios 6→6
+PASSOU  294  Bairro que não existe: recusa e não grava nada  | esperado: P0002 e nada gravado | observado: P0002 (registro não existe)
+PASSOU  295  A consulta NÃO cadastra (a RLS vale, a função é SECURITY INVOKER)  | esperado: 42501 e nada gravado | observado: 42501 (permissão negada)
+PASSOU  296  O app (anon) não executa cadastrar_refugio  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  297  O administrador INATIVO não cadastra  | esperado: 42501 e nada gravado | observado: 42501 (permissão negada)
+PASSOU  298  TODA função SECURITY DEFINER do schema public tem search_path vazio (review do !119)  | esperado: nenhuma sem search_path vazio | observado: 7 funções, todas com search_path vazio
+PASSOU  299  A criação de usuário por dentro do schema auth foi removida (criar_usuario e criar_login_interno não existem)  | esperado: 0 funções | observado: 0 funções
+PASSOU  300  Toda restrição (chave primária, UNIQUE, chave estrangeira e CHECK) do esquema aparece em um caso que a viola  | esperado: nenhuma restrição sem caso de violação | observado: 41 restrições, 38 violadas por casos (as 3 chaves de identidade automática ficam de fora)
+PASSOU  301  Linhas de todas as tabelas, sequências e o agora simulado voltam exatamente ao que eram antes do teste  | esperado: foto antes = foto depois | observado: iguais (14 refúgios, 1898 leituras, agora simulado 2026-10-29 17:35:00+00)
 
-291 passaram, 0 falharam, 291 no total
+301 passaram, 0 falharam, 301 no total
 exit=0

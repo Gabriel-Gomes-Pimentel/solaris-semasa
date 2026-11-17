@@ -10,16 +10,17 @@ Scripts do banco do MVP: **PostgreSQL no Supabase** (decisão e regras de acesso
 | `visoes.sql` | `agora()`, nível, última leitura, status do dispositivo e a visão pública do app (e um `perfil_atual()` padrão, que devolve ninguém) | Não |
 | `consultas.sql` | Uma visão por tela do dashboard (refúgios, histórico, dispositivos, manutenção), só para quem tem cadastro ativo | Não |
 | `acesso.sql` | Permissões por papel, RLS, o `perfil_atual()` de verdade, funções da chave do dispositivo e o gatilho do usuário | **Sim** (papéis `anon` e `authenticated`, `auth.uid()`) |
-| `usuarios.sql` | `criar_usuario` (a administração cadastra um servidor: login e perfil) e a função interna que cria o login | **Sim** (escreve no `auth`) |
+| `operacoes.sql` | `cadastrar_refugio` (refúgio e dispositivo em uma operação só) | **Sim** (papel `authenticated`) |
 | `remover.sql` | Apaga tudo o que os três criaram, **dados inclusos** | Não |
 | `executar.mjs` | `npm run criar` e `npm run remover`: roda os arquivos acima no banco do `.env` | — |
-| `criar-usuario.mjs` | `npm run criar-usuario -- <e-mail>`: cria o login de um usuário que já está em `usuario` (o primeiro administrador). Pede a senha sem mostrá-la | — |
+| `criar-usuario.mjs` | `npm run criar-usuario -- <e-mail>`: cria o login de um usuário que já está em `usuario` (o primeiro administrador), pela API administrativa do Supabase. Pede a senha sem mostrá-la | — |
+| `migracoes/` | Para o banco que **já existe** (o `criar` não roda em cima de tabelas): `npm run migrar` aplica `001-operacoes-e-funcoes-seguras.sql` | — |
 | `carregar.mjs` | `npm run carregar`: a carga inicial, a partir dos dados simulados dos protótipos | — |
 | `conexao.mjs` | A conexão (com o certificado verificado), usada pelos scripts | — |
 | `testes/` | Os casos de teste do banco: `npm run testar` e `npm run testar:carga` (seção "Testes") | — |
 | `.env.example` | Só os **nomes** das variáveis (o `.env` real não vai para o Git) | — |
 
-Trocar de hospedagem é reescrever o `acesso.sql` e o `usuarios.sql`.
+Trocar de hospedagem é reescrever o `acesso.sql` e o `operacoes.sql`.
 
 ## Como criar o banco do zero
 
@@ -29,7 +30,7 @@ Precisa do Node 20.19 ou mais novo.
 2. Copie `.env.example` para `.env` e preencha (valores em **Connect** no painel do Supabase):
    - `DATABASE_URL`: o texto de conexão do **Session pooler**, com a senha do banco. A conexão direta usa IPv6 e pode não resolver na sua rede.
    - `DATABASE_CA`: o caminho do certificado do Supabase. Baixe em **Project Settings → Database → SSL Configuration → Download certificate** e salve como `src/banco/supabase-ca.crt` (o arquivo é ignorado pelo Git). O script só conecta com o certificado **verificado**.
-3. `npm run criar`. Ele roda `esquema.sql`, `visoes.sql`, `consultas.sql`, `acesso.sql` e `usuarios.sql`, nesta ordem, e mostra `ok` em cada um. Cada arquivo é uma transação: se um comando falha, o arquivo inteiro é desfeito.
+3. `npm run criar`. Ele roda `esquema.sql`, `visoes.sql`, `consultas.sql`, `acesso.sql` e `operacoes.sql`, nesta ordem, e mostra `ok` em cada um. Cada arquivo é uma transação: se um comando falha, o arquivo inteiro é desfeito.
 4. `npm run carregar` (opcional): a carga inicial, na seção seguinte.
 
 Para **apagar e recriar**: `npm run remover` (apaga tudo, inclusive os dados) e depois `npm run criar`. O `criar` não roda em cima de um banco que já tem as tabelas.
@@ -58,9 +59,9 @@ O login dos servidores do SEMASA fica com o **Supabase Auth** (decisão do #156)
 1. **Desligue o cadastro aberto** no painel do Supabase (**Authentication → Sign In / Providers → desative "Allow new users to sign up"**; o nome do botão pode variar). Só a administração cria usuários (RN12). Com o cadastro aberto, qualquer pessoa com a chave pública criaria uma conta.
 2. **Estar logado não basta.** Quem lê o painel precisa ter uma linha **ativa** em `usuario`: as políticas das tabelas e as visões do dashboard exigem `perfil_atual() is not null`. Uma conta sem cadastro, ou de usuário inativo, lê zero linhas, não escreve nada e só vê a visão pública (que é dado público, como no app).
 3. **O primeiro administrador:** `npm run criar-usuario -- alice.nunes@exemplo.invalid` (ou o e-mail de quem for). O script pede a senha no terminal, sem mostrá-la, cria o login e liga à linha de `usuario`. Troque o e-mail de demonstração pelo real antes, se for o caso (`update usuario set email = '...' where ...`).
-4. **Os demais usuários:** a administração cadastra pelo dashboard, na tela **Usuários** (nome, e-mail, perfil e senha inicial). Por baixo é a função `criar_usuario`, que só a administração ativa executa: ela cria o login e a linha em `usuario` de uma vez. A pessoa troca a senha em **Configurações do perfil** (a troca pede a senha atual).
+4. **Os demais usuários:** a administração cadastra pelo dashboard, na tela **Usuários** (nome, e-mail, perfil e senha inicial). Quem cria o login é o **servidor** (`src/servidor`, rota `POST /api/usuarios`), com a chave secreta e a API administrativa do Supabase: ele confere que quem pede é administração ativa, cria o login e a linha em `usuario`, e apaga o login se a linha falhar. A pessoa troca a senha em **Configurações do perfil** (a troca pede a senha atual).
 
-A função escreve direto no schema `auth` do Supabase (`auth.users` e `auth.identities`), porque criar conta com senha exige a chave secreta, que não pode ir para o navegador. Se o Supabase mudar esse schema, é o `usuarios.sql` que se ajusta. A alternativa, mais robusta e mais trabalhosa, é uma Edge Function com a chave secreta.
+O servidor precisa estar no ar para cadastrar usuários pelo dashboard (`npm run iniciar` em `src/servidor`, README de lá). Sem ele, o primeiro administrador sai pelo `criar-usuario` acima.
 
 ## Consultas por tela
 
@@ -114,7 +115,7 @@ Dois comandos, os dois contra o banco do `.env` (mesmo `.env` e certificado da c
 
 | Comando | O que testa | Casos |
 |---|---|---:|
-| `npm run testar` | Restrições do esquema (cada uma violada e respeitada), valores calculados (nível, status, desatualizada), a visão pública do app, as consultas do dashboard por tela, as permissões por perfil (app, consulta, administração, conta sem cadastro, usuário inativo e servidor) e a chave do dispositivo | 291 |
+| `npm run testar` | Restrições do esquema (cada uma violada e respeitada), valores calculados (nível, status, desatualizada), a visão pública do app, as consultas do dashboard por tela, as permissões por perfil (app, consulta, administração, conta sem cadastro, usuário inativo e servidor) e a chave do dispositivo | 301 |
 | `npm run testar:carga` | A carga inicial: quantidades, credenciais e usuários, cobertura do seed (3 níveis, 3 status e leituras desatualizadas) e a **comparação com a lógica TypeScript dos protótipos**, refúgio por refúgio. Precisa da carga feita (`npm run carregar`) | 88 |
 
 - **Não deixam nada no banco.** Tudo roda dentro de uma transação que é **desfeita** no fim (o `npm run testar` monta o próprio cenário depois de um `TRUNCATE` também desfeito). Se o banco tem a carga, os dados e as sequências voltam como estavam: o último caso de cada relatório confere isso.

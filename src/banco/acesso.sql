@@ -17,27 +17,30 @@ begin;
 -- Perfil de quem está logado: 'consulta', 'administracao' ou nulo (sem login, sem cadastro ou inativo).
 -- Substitui o padrão de visoes.sql (que devolve nulo para todos) pela leitura do login do Supabase.
 create or replace function perfil_atual() returns text
-language sql stable security definer set search_path = public as $$
-  select perfil from usuario where auth_id = auth.uid() and ativo
+language sql stable security definer set search_path = '' as $$
+  select perfil from public.usuario where auth_id = auth.uid() and ativo
 $$;
 
+-- As funções SECURITY DEFINER daqui e do operacoes.sql usam `search_path = ''` e nomes com o schema (public.tabela): rodam com
+-- privilégio de dono, e um search_path com schemas graváveis deixaria um objeto falso tomar o lugar do verdadeiro.
+--
 -- Gera (ou rotaciona) a chave do dispositivo. A chave aparece UMA vez, no retorno; no banco fica só o hash (RF012, RN21).
 -- A chave antiga deixa de valer na hora, e uma chave revogada volta a valer.
 create function gerar_chave_dispositivo(p_dispositivo_id text) returns text
-language plpgsql security definer set search_path = public as $$
+language plpgsql security definer set search_path = '' as $$
 declare
   v_chave text;
 begin
-  if auth.uid() is not null and perfil_atual() is distinct from 'administracao' then
+  if auth.uid() is not null and public.perfil_atual() is distinct from 'administracao' then
     raise exception 'Só a administração gera chaves de dispositivo.' using errcode = '42501';
   end if;
-  if not exists (select 1 from dispositivo where id = p_dispositivo_id) then
+  if not exists (select 1 from public.dispositivo where id = p_dispositivo_id) then
     raise exception 'O dispositivo % não existe.', p_dispositivo_id using errcode = 'P0002';
   end if;
 
   v_chave := replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', '');   -- 64 caracteres, 2 x 122 bits aleatórios
 
-  insert into credencial_dispositivo (dispositivo_id, chave_hash, criada_em, revogada_em)
+  insert into public.credencial_dispositivo (dispositivo_id, chave_hash, criada_em, revogada_em)
   values (p_dispositivo_id, encode(sha256(convert_to(v_chave, 'UTF8')), 'hex'), now(), null)
   on conflict (dispositivo_id) do update
     set chave_hash = excluded.chave_hash, criada_em = now(), revogada_em = null;
@@ -47,12 +50,12 @@ end
 $$;
 
 create function revogar_chave_dispositivo(p_dispositivo_id text) returns void
-language plpgsql security definer set search_path = public as $$
+language plpgsql security definer set search_path = '' as $$
 begin
-  if auth.uid() is not null and perfil_atual() is distinct from 'administracao' then
+  if auth.uid() is not null and public.perfil_atual() is distinct from 'administracao' then
     raise exception 'Só a administração revoga chaves de dispositivo.' using errcode = '42501';
   end if;
-  update credencial_dispositivo set revogada_em = now()
+  update public.credencial_dispositivo set revogada_em = now()
    where dispositivo_id = p_dispositivo_id and revogada_em is null;
 end
 $$;

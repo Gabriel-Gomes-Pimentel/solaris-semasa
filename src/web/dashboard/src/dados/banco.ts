@@ -5,8 +5,8 @@
  *
  * Em vez de mudar cada tela, `carregarDoBanco` troca o CONTEÚDO das mesmas listas que as telas já leem
  * (`refugios`, `dispositivos`, `chamados`, `historico`) e o "agora". O que cada tela pode ver é decidido pelo banco
- * (RLS e visões): quem não tem cadastro ativo lê zero linhas. A chave do dispositivo nunca passa por aqui: o banco
- * só devolve o final do hash, e as funções de gerar e revogar não têm o resultado mostrado em lugar nenhum.
+ * (RLS e visões): quem não tem cadastro ativo lê zero linhas. A chave do dispositivo só aparece uma vez, quando é gerada (`trocarChaveNoBanco`);
+ * depois disso o banco só devolve o final do hash.
  */
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { chamados, definirAgora, dispositivos, historico, refugios, usuarios, type Perfil, type Usuario } from "@solaris/compartilhado";
@@ -96,58 +96,48 @@ export async function carregarDoBanco(): Promise<void> {
 const MENSAGENS: Record<string, string> = {
   "23505": "Já existe um refúgio com esse nome ou um dispositivo com esse código.",
   "42501": "Seu perfil não pode fazer esta ação.",
+  P0002: "Escolha um bairro da lista.",
   "23514": "Algum campo não passou na validação do banco. Confira nome, e-mail e perfil.",
 };
 const mensagemDe = (e: { code?: string } | null) => (e?.code && MENSAGENS[e.code]) || "Não foi possível gravar no banco. Tente de novo.";
 
-/** Grava o refúgio e o dispositivo (RF011, RF012). As validações do banco valem: devolve a mensagem se ele recusar. */
+/** Grava o refúgio e o dispositivo (RF011, RF012) em UMA operação do banco: se um dos dois for recusado, nenhum fica. Devolve a mensagem se ele recusar. */
 export async function cadastrarNoBanco(f: FormCadastro): Promise<{ id: string } | { erro: string }> {
-  const b = banco();
-  const bairro = await b.from("bairro").select("id").eq("nome", f.bairro.trim()).maybeSingle();
-  if (!bairro.data) return { erro: "Escolha um bairro da lista." };
-  const r = await b
-    .from("refugio")
-    .insert({
-      nome: f.nome.trim(),
-      tipo: f.tipo,
-      bairro_id: bairro.data.id,
-      endereco: f.endereco.trim(),
-      latitude: lerNumero(f.latitude),
-      longitude: lerNumero(f.longitude),
-      funcionamento_24h: f.funcionamento === "24h",
-      dias_funcionamento: f.funcionamento === "24h" ? null : ["seg", "ter", "qua", "qui", "sex", "sab", "dom"],
-      abre: f.funcionamento === "24h" ? null : f.abre,
-      fecha: f.funcionamento === "24h" ? null : f.fecha,
-      responsavel: "Equipe de gestão ambiental",
-    })
-    .select("id")
-    .single();
-  if (r.error) return { erro: mensagemDe(r.error) };
-  const codigo = f.codigo.trim().toUpperCase();
-  const d = await b.from("dispositivo").insert({
-    id: codigo,
-    refugio_id: r.data.id,
-    nome: `Dispositivo ${codigo}`,
-    localizacao_descritiva: f.descricaoLocal.trim(),
-    situacao: f.situacao,
-    intervalo_envio_s: lerNumero(f.intervalo),
-    firmware: "1.0.2",
-    proxima_manutencao: "2027-01-31",
+  const em24h = f.funcionamento === "24h";
+  const { data, error } = await banco().rpc("cadastrar_refugio", {
+    p_nome: f.nome.trim(),
+    p_tipo: f.tipo,
+    p_bairro: f.bairro.trim(),
+    p_endereco: f.endereco.trim(),
+    p_latitude: lerNumero(f.latitude),
+    p_longitude: lerNumero(f.longitude),
+    p_funcionamento_24h: em24h,
+    p_dias: em24h ? null : ["seg", "ter", "qua", "qui", "sex", "sab", "dom"],
+    p_abre: em24h ? null : f.abre,
+    p_fecha: em24h ? null : f.fecha,
+    p_responsavel: "Equipe de gestão ambiental",
+    p_dispositivo_id: f.codigo.trim().toUpperCase(),
+    p_localizacao: f.descricaoLocal.trim(),
+    p_situacao: f.situacao,
+    p_intervalo_s: lerNumero(f.intervalo),
+    p_firmware: "1.0.2",
+    p_proxima_manutencao: "2027-01-31",
   });
-  if (d.error) {
-    await b.from("refugio").delete().eq("id", r.data.id); // não deixa um refúgio sem dispositivo para trás
-    return { erro: mensagemDe(d.error) };
-  }
+  if (error) return { erro: mensagemDe(error) };
   await carregarDoBanco();
-  return { id: r.data.id as string };
+  return { id: data as string };
 }
 
-/** Gera uma chave nova (a antiga deixa de valer) ou revoga. A chave devolvida pelo banco é descartada: nunca é mostrada. */
-export async function trocarChaveNoBanco(id: string, acao: "rotacionar" | "revogar"): Promise<string | null> {
-  const { error } = await banco().rpc(acao === "rotacionar" ? "gerar_chave_dispositivo" : "revogar_chave_dispositivo", { p_dispositivo_id: id });
-  if (error) return mensagemDe(error);
+/**
+ * Gera uma chave nova (a antiga deixa de valer) ou revoga. A chave gerada é devolvida UMA vez, para a tela mostrá-la com o botão de copiar:
+ * o banco guarda só o hash e não há como ver a chave de novo. Quem chama não pode guardá-la (nem em estado depois de fechada, nem no
+ * armazenamento do navegador) nem escrevê-la no console.
+ */
+export async function trocarChaveNoBanco(id: string, acao: "rotacionar" | "revogar"): Promise<{ erro: string } | { chave: string | null }> {
+  const { data, error } = await banco().rpc(acao === "rotacionar" ? "gerar_chave_dispositivo" : "revogar_chave_dispositivo", { p_dispositivo_id: id });
+  if (error) return { erro: mensagemDe(error) };
   await carregarDoBanco();
-  return null;
+  return { chave: acao === "rotacionar" ? (data as string) : null };
 }
 
 /** Salva o nome de quem está logado (a consulta só altera o próprio nome; o banco confere). Devolve a mensagem de erro, se houver. */
@@ -173,10 +163,23 @@ export interface NovoUsuario {
   senha: string;
 }
 
-/** A administração cadastra um servidor (login e perfil). Devolve a mensagem de erro, se o banco recusar. */
+const API = (import.meta.env.VITE_API_URL as string | undefined) ?? ""; // vazio: o mesmo endereço do painel (em desenvolvimento, o proxy do Vite leva /api ao servidor)
+
+/**
+ * A administração cadastra um servidor (login e perfil). Quem cria o login é o SERVIDOR (`src/servidor`), com a chave secreta do Supabase,
+ * que não pode ir para o navegador; ele confere de novo que quem pede é administração ativa. Devolve a mensagem de erro, se houver.
+ */
 export async function cadastrarUsuarioNoBanco(u: NovoUsuario): Promise<string | null> {
-  const { error } = await banco().rpc("criar_usuario", { p_email: u.email, p_senha: u.senha, p_nome: u.nome, p_perfil: u.perfil });
-  if (error) return error.code === "22023" ? "A senha precisa ter ao menos 8 caracteres." : mensagemDe(error);
-  await carregarDoBanco();
-  return null;
+  const token = (await banco().auth.getSession()).data.session?.access_token;
+  if (!token) return "Sua sessão expirou. Entre de novo.";
+  const r = await fetch(`${API}/api/usuarios`, { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` }, body: JSON.stringify(u) });
+  if (r.status === 201) {
+    await carregarDoBanco();
+    return null;
+  }
+  if (r.status === 401) return "Sua sessão expirou. Entre de novo.";
+  if (r.status === 403) return "Seu perfil não pode fazer esta ação.";
+  if (r.status === 409) return "Esse e-mail já tem cadastro.";
+  if (r.status === 400) return ((await r.json().catch(() => null)) as { erro?: string } | null)?.erro ?? "Confira os campos.";
+  return "Não foi possível cadastrar agora. Tente de novo.";
 }

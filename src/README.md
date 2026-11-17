@@ -223,7 +223,7 @@ Em `src/web/compartilhado/src/regras.ts`. Todas recebem o instante atual como pa
 
 ### 4.4 Banco de dados
 
-**Decisão:** PostgreSQL, hospedado no **Supabase (plano gratuito)** durante o MVP. A hospedagem definitiva fica para a Sprint 5. Os motivos, as alternativas, os riscos do plano gratuito e as regras de acesso estão em [`banco-e-acesso.md`](../document/outros/banco-e-acesso.md). Só o arquivo de acesso (`acesso.sql`) e o de usuários (`usuarios.sql`) dependem do Supabase.
+**Decisão:** PostgreSQL, hospedado no **Supabase (plano gratuito)** durante o MVP. A hospedagem definitiva fica para a Sprint 5. Os motivos, as alternativas, os riscos do plano gratuito e as regras de acesso estão em [`banco-e-acesso.md`](../document/outros/banco-e-acesso.md). Só o arquivo de acesso (`acesso.sql`) e o de operações (`operacoes.sql`) dependem do Supabase.
 
 **Modelo e dicionário de dados** (campo a campo, com tipo, obrigatoriedade, regra e a RN de origem: [`modelo-de-dados.md`](../document/outros/modelo-de-dados.md), seção 2):
 
@@ -247,10 +247,10 @@ A senha dos servidores **não está em nenhuma tabela**: fica no Supabase Auth, 
 cd src/banco
 npm install
 cp .env.example .env        # preencha DATABASE_URL (Session pooler) e DATABASE_CA (certificado do Supabase)
-npm run criar               # esquema, visões, acesso e usuários
+npm run criar               # esquema, visões, acesso e operações
 npm run carregar            # carga inicial: a partir dos dados simulados dos protótipos
 npm run criar-usuario -- alice.nunes@exemplo.invalid   # o primeiro administrador (pede a senha, sem mostrá-la)
-npm run testar              # 291 casos; e npm run testar:carga (88 casos)
+npm run testar              # 301 casos; e npm run testar:carga (88 casos)
 ```
 
 Depois, desligue o "Allow new users to sign up" no painel do Supabase e **ligue o app e o dashboard**: em `src/web/app/` e `src/web/dashboard/`, copie o `.env.example` para `.env` e preencha `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY` (a chave **pública**; a secreta nunca vai para o navegador). Sem essas duas variáveis, os dois protótipos seguem com os dados simulados.
@@ -262,7 +262,7 @@ Depois, desligue o "Allow new users to sign up" no painel do Supabase e **ligue 
 | Dashboard (visão geral, refúgios, histórico, dispositivos, manutenção, cadastro, usuários) | Ligado ao banco (#160) |
 | App (lista, mapa e detalhe) | Ligado ao banco, só leitura, sem a posição na requisição (#161) |
 | Recebimento das leituras por MQTT | **Falta** (rotina de servidor, com a chave secreta) |
-| Entrega da chave do dispositivo | **Falta decidir**: o dashboard não mostra a chave que o banco gera |
+| Entrega da chave do dispositivo | O dashboard a mostra **uma única vez**, ao gerar, com botão de copiar |
 | `registro_acesso` e a limpeza dos 6 meses | **Falta**: nada preenche a tabela |
 | Perfil de produção, backup e hospedagem definitiva | **Falta** (plano gratuito: 500 MB, pausa após 1 semana sem uso, sem backup automático) |
 
@@ -310,6 +310,7 @@ src/
   README.md             este guia
   firmware/             parte do dispositivo; não faz parte dos protótipos
   banco/                banco de dados PostgreSQL no Supabase: scripts SQL (ver o README da pasta)
+  servidor/             servidor Node: criação de usuários do painel (ver o README da pasta)
   web/                  protótipos web (rode os comandos desta pasta)
     package.json          scripts e lista dos pacotes (workspaces)
     package-lock.json     versões exatas das dependências (fica no Git)

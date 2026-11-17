@@ -10,9 +10,9 @@ import { fileURLToPath } from "node:url";
 import { abrir, mascarar } from "./conexao.mjs";
 
 const PLANOS = {
-  criar: ["esquema.sql", "visoes.sql", "consultas.sql", "acesso.sql", "usuarios.sql"],
+  criar: ["esquema.sql", "visoes.sql", "consultas.sql", "acesso.sql", "operacoes.sql"],
   remover: ["remover.sql"],
-  usuarios: ["usuarios.sql"], // só o cadastro de usuários, em um banco que já existe
+  migrar: ["migracoes/001-operacoes-e-funcoes-seguras.sql"], // banco que já existe: ver o cabeçalho do arquivo
 };
 
 const [acao, ...flags] = process.argv.slice(2);
@@ -33,7 +33,7 @@ try {
     await client.query(readFileSync(join(pasta, arquivo), "utf8"));
     console.log(`ok  ${arquivo}`);
   }
-  console.log({ criar: "Banco criado.", remover: "Banco apagado.", usuarios: "Cadastro de usuários instalado." }[acao]);
+  console.log({ criar: "Banco criado.", remover: "Banco apagado.", migrar: "Migração aplicada." }[acao]);
 } catch (e) {
   console.error(`FALHOU: ${e.code ? e.code + " " : ""}${mascarar(e.message)}`);
   if (e.position) console.error(`(posição ${e.position} do arquivo em execução)`);
