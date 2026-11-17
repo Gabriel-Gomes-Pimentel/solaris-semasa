@@ -45,3 +45,6 @@
 .env
 .env.*
 !.env.example
+
+# Credenciais locais do MQTT do protótipo ESP32
+/src/firmware/versoes/sprint-03_esp32_v03/mqtt_config.h
