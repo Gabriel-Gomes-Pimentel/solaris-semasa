@@ -11,18 +11,18 @@
 #include <time.h>
 #include <string.h>
 
-// Se mqtt_config.h existir, os valores dele serão usados.
-// Caso contrário, preencha Wi-Fi neste bloco.
+// Os valores vêm do mqtt_config.h (copie o mqtt_config.example.h; o Git ignora o mqtt_config.h).
+// NÃO escreva a senha do Wi-Fi nem a chave do dispositivo neste arquivo: ele vai para o repositório.
 #if __has_include("mqtt_config.h")
   #include "mqtt_config.h"
 #else
-  #define WIFI_SSID "Inteli-Alunos"
-  #define WIFI_PASSWORD "***REMOVIDO***"
-  #define MQTT_BROKER_HOST "broker.hivemq.com"
+  #define WIFI_SSID ""
+  #define WIFI_PASSWORD ""
+  #define MQTT_BROKER_HOST ""
   #define MQTT_BROKER_PORT 1883
-  #define MQTT_DEVICE_ID "esp32-refugio-01"
+  #define MQTT_DEVICE_ID ""
   #define MQTT_DEVICE_TOKEN ""
-  #define MQTT_TOPIC_PREFIX "solaris/devices"
+  #define MQTT_TOPIC_PREFIX "solaris/dispositivos"
   #define FUSO_HORARIO "BRT3"
 #endif
 
@@ -229,7 +229,7 @@ void manterConexaoWiFi() {
   if (!configuracaoMQTTValida()) {
     if (!mensagemConfiguracaoMQTTExibida) {
       Serial.println(
-        "MQTT desativado: configure WiFi e broker no inicio do codigo."
+        "MQTT desativado: crie o mqtt_config.h (copie o mqtt_config.example.h)."
       );
       mensagemConfiguracaoMQTTExibida = true;
     }
@@ -283,8 +283,9 @@ void manterConexaoMQTT() {
   Serial.print(":");
   Serial.println(MQTT_BROKER_PORT);
 
-  // Token preenchido: tenta autenticação.
-  // Token vazio: conecta sem autenticação, como no broker público.
+  // Servidor do Solaris (src/servidor): usuário e client id = id do dispositivo (RC-NN), senha = a chave gerada no painel.
+  // O servidor recusa chave errada, revogada ou client id diferente do usuário.
+  // Token vazio: conecta sem autenticação (só serve para um broker de teste sem login; o servidor do Solaris recusa).
   bool conectado;
 
   if (strlen(MQTT_DEVICE_TOKEN) > 0) {
@@ -364,7 +365,7 @@ void publicarTelemetriaMQTT() {
   snprintf(
     topico,
     sizeof(topico),
-    "%s/%s/telemetria",
+    "%s/%s/leituras",
     MQTT_TOPIC_PREFIX,
     MQTT_DEVICE_ID
   );
@@ -375,7 +376,7 @@ void publicarTelemetriaMQTT() {
     snprintf(
       payload,
       sizeof(payload),
-      "{\"device_id\":\"%s\",\"temperatura_c\":%.2f,"
+      "{\"id\":\"%s\",\"temperatura_c\":%.2f,"
       "\"umidade_pct\":%.2f,\"coletada_em\":\"%s\","
       "\"estado_operacional\":\"em_operacao\"}",
       MQTT_DEVICE_ID,
@@ -387,7 +388,7 @@ void publicarTelemetriaMQTT() {
     snprintf(
       payload,
       sizeof(payload),
-      "{\"device_id\":\"%s\",\"temperatura_c\":null,"
+      "{\"id\":\"%s\",\"temperatura_c\":null,"
       "\"umidade_pct\":null,\"coletada_em\":\"%s\","
       "\"estado_operacional\":\"falha_sensor\"}",
       MQTT_DEVICE_ID,
