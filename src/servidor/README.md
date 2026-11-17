@@ -58,6 +58,8 @@ npm run e2e            # ingestão de ponta a ponta, no banco real (cria RC-96 e
 
 O painel em desenvolvimento (`npm run dashboard`) leva `/api` a `localhost:3000` pelo proxy do Vite. Em produção, defina `ORIGENS_PERMITIDAS` (o endereço do painel) e `VITE_API_URL` no build do dashboard.
 
+**Testar com um ESP32 de verdade:** [`TESTE-COM-ESP32.md`](TESTE-COM-ESP32.md) (passo a passo completo, com um sketch de teste em `exemplos/esp32-teste-mqtt/` e um publicador sem o ESP em `exemplos/publicar-teste.mjs`).
+
 ## O que os testes cobrem
 
 - `leitura.test.mjs`: a validação da mensagem (campos, faixas, fuso, id da conexão, tamanho).
