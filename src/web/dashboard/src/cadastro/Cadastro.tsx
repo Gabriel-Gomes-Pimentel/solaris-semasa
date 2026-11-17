@@ -166,7 +166,7 @@ export function Cadastro() {
                 <label key={valor} className="opcao painel-texto-tabela"><input type="radio" name="situacao" checked={f.situacao === valor} onChange={() => muda("situacao", valor)} /> {rotulo}</label>
               ))}
             </fieldset>
-            <p className="painel-texto-tabela apoio">A chave do dispositivo é gerada ao cadastrar e nunca aparece inteira: só o final mascarado, na tela do dispositivo.</p>
+            <p className="painel-texto-tabela apoio">{MODO_BANCO ? "A chave não é gerada no cadastro: depois de cadastrar, gere na tela do dispositivo, onde ela aparece uma única vez." : "A chave do dispositivo é gerada ao cadastrar e nunca aparece inteira: só o final mascarado, na tela do dispositivo."}</p>
           </section>
 
           <section className="cartao" aria-labelledby="titulo-vinculos">
