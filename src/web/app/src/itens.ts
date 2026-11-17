@@ -17,6 +17,7 @@ import {
   type Refugio,
   type StatusDispositivo,
 } from "@solaris/compartilhado";
+import { statusDoBanco } from "./dados/banco.ts";
 
 /** Um refúgio pronto para a tela: posição na lista, distância, status e nível. */
 export interface ItemRefugio {
@@ -38,7 +39,7 @@ export function montarItens(
 ): ItemRefugio[] {
   return ordenarPorDistancia(filtrarRefugios(refugios, filtros, agora), posicao).map((refugio, indice) => {
     const dispositivo = dispositivoDoRefugio(refugio.id);
-    const status: StatusDispositivo = dispositivo ? calcularStatus(refugio.leitura, dispositivo, agora) : "sem_comunicacao";
+    const status: StatusDispositivo = statusDoBanco.get(refugio.id) ?? (dispositivo ? calcularStatus(refugio.leitura, dispositivo, agora) : "sem_comunicacao");
     return {
       refugio,
       numero: indice + 1,

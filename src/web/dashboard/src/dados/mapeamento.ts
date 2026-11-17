@@ -3,24 +3,15 @@
  * (`@solaris/compartilhado`), que as telas já usam. Sem rede e sem tela: só conversão, para poder ser testada.
  * O banco guarda instantes em UTC; as telas leem a hora do texto, então saem em Brasília (UTC-3, sem horário de verão).
  */
-import type { Chamado, Dispositivo, DiaSemana, Funcionamento, Historico, Leitura, Refugio } from "@solaris/compartilhado";
+import { funcionamentoDe, paraBrasilia } from "@solaris/compartilhado";
+import type { Chamado, Dispositivo, Historico, Leitura, Refugio } from "@solaris/compartilhado";
+
+export { funcionamentoDe, paraBrasilia }; // as conversões comuns ao app ficam em compartilhado
 
 type Linha = Record<string, unknown>;
 
-/** `2026-10-29T17:35:00+00:00` vira `2026-10-29T14:35:00-03:00`. */
-export function paraBrasilia(iso: string): string {
-  const t = Date.parse(iso);
-  return new Date(t - 3 * 3600_000).toISOString().replace(/\.\d{3}Z$/, "-03:00");
-}
 const instante = (v: unknown) => (typeof v === "string" ? paraBrasilia(v) : null);
 const numero = (v: unknown) => (v === null || v === undefined ? null : Number(v));
-const hora = (v: unknown) => String(v).slice(0, 5); // "08:00:00" -> "08:00"
-
-export function funcionamentoDe(r: Linha): Funcionamento {
-  if (r.funcionamento_24h) return "24h";
-  return { dias: (r.dias_funcionamento ?? []) as DiaSemana[], abre: hora(r.abre), fecha: hora(r.fecha) };
-}
-
 /** Uma linha de `refugio_painel`. A leitura é a mais recente do dispositivo; sem leitura, `null`. */
 export function refugioDe(r: Linha): Refugio {
   const coleta = instante(r.ultima_coleta_em);

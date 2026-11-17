@@ -87,6 +87,15 @@ O dashboard (`src/web/dashboard`) lê estas consultas quando o `.env` **dele** t
 - **Cadastro** grava em `refugio` e `dispositivo` (o banco recusa o que as restrições proíbem e a tela mostra a mensagem). **Rotacionar e revogar a chave** chamam as funções do banco; a chave devolvida **não é mostrada nem guardada** (ver o MR do #160).
 - **Conferência:** `cd src/web && DATABASE_CA=<caminho absoluto do certificado> node --env-file=../banco/.env --import tsx dashboard/scripts/conferir-banco.ts` lê as visões como um usuário cadastrado (transação desfeita) e compara com os dados simulados: refúgios, dispositivos, chamados e as 1.898 leituras batem.
 
+## App ligado ao banco
+
+O app (`src/web/app`) lê `refugio_publico` quando o `.env` **dele** tem `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY` (nomes em `src/web/app/.env.example`; chave **pública**). Sem as duas, segue com os dados simulados.
+
+- **Só leitura, sem login:** dois `GET` (a visão pública e `rpc/agora`), e nada mais. O app não vê dispositivo, chamado nem usuário (o `anon` não tem acesso a eles).
+- **Sem posição na requisição:** o app baixa todos os refúgios e calcula a distância no aparelho. Há um teste que trava isso no código (`compartilhado/src/localizacao.test.ts`).
+- **Sem conexão:** cada leitura boa fica guardada no aparelho. Se o banco não responde, o app mostra o último dado como **não confirmado** (a mesma faixa "Sem internet"); sem dado guardado, a lista vazia.
+- **Conferência:** `cd src/web && node --env-file=../banco/.env --import tsx app/scripts/conferir-banco.ts` lê o banco sem login e compara com os dados simulados: os 14 refúgios, o status e o nível batem.
+
 ## O que o esquema garante
 
 O banco rejeita, sozinho, o que o modelo proíbe: coordenadas fora de Santo André (RN29), dois dispositivos no mesmo refúgio e identificador repetido (RN07), intervalo de envio abaixo de 30 s (RN24), leitura `em_operacao` fora das faixas ou com valor nulo (RN01 e RN16), leitura `falha_sensor` com valor preenchido (RN08 e RN09), leitura repetida no mesmo instante (RN10 e RN20), tipo, situação, perfil e funcionamento inválidos.
