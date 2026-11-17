@@ -37,6 +37,7 @@ import { ListaRefugios } from "./componentes/ListaRefugios.tsx";
 import { Mapa } from "./componentes/Mapa.tsx";
 import { Compartilhar, Instalar, Sobre } from "./componentes/Instalacao.tsx";
 import { AvisoOficial, BarraInferior, Cabecalho, ProvedorNavegacao, useNavegacao, type Aba } from "./componentes/Moldura.tsx";
+import { MODO_BANCO, carregarDoBanco } from "./dados/banco.ts";
 import { estaInstalado } from "./instalacao.ts";
 import { montarItens } from "./itens.ts";
 import { useSemConexao } from "./useConexao.ts";
@@ -98,7 +99,17 @@ function Principal() {
   const [calor, setCalor] = useState(false);
   /** Refúgio aberto no detalhe (card #74); nulo mostra a lista. */
   const [aberto, setAberto] = useState<string | null>(null);
-  const semConexao = useSemConexao();
+  // Com o banco ligado, a lista só aparece depois da leitura; se o banco não respondeu, vale o último dado, não confirmado (RN20).
+  const [dadosProntos, setDadosProntos] = useState(!MODO_BANCO);
+  const [dadoGuardado, setDadoGuardado] = useState(false);
+  useEffect(() => {
+    if (!MODO_BANCO) return;
+    void carregarDoBanco().then((origem) => {
+      setDadoGuardado(origem !== "banco");
+      setDadosProntos(true);
+    });
+  }, []);
+  const semConexao = useSemConexao() || dadoGuardado;
   /** Refúgio selecionado no mapa ou na lista. */
   const [selecionado, setSelecionado] = useState<string | null>(null);
   const posicao = bairro ?? posicaoAparelho ?? POSICAO_PADRAO;
@@ -182,7 +193,7 @@ function Principal() {
   if (aba === "instalar") return <Instalar />;
   if (aba === "compartilhar") return <Compartilhar />;
 
-  if (etapa === "buscando" || carregando) {
+  if (etapa === "buscando" || carregando || !dadosProntos) {
     return (
       <div className="tela">
         <Cabecalho />

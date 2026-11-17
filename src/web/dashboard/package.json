@@ -8,10 +8,12 @@
     "build": "vite build",
     "preview": "vite preview --port 5173 --strictPort",
     "test": "vitest run",
-    "tipos": "tsc -p tsconfig.json"
+    "tipos": "tsc -p tsconfig.json",
+    "e2e": "node --env-file=../../banco/.env ../node_modules/vitest/vitest.mjs run -c vitest.e2e.config.ts"
   },
   "dependencies": {
     "@solaris/compartilhado": "*",
+    "@supabase/supabase-js": "^2.119.0",
     "framer-motion": "^11.18.2",
     "leaflet": "^1.9.4",
     "react": "^18.3.1",

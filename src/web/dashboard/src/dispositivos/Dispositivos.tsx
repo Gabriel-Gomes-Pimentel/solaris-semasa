@@ -7,6 +7,7 @@ import { AGORA, horaDe } from "@solaris/compartilhado";
 import { SeloStatus } from "../refugios/Selos.tsx";
 import { dataHoraDe, haQuanto } from "../refugios/logica.ts";
 import { LIMITE_BATERIA_BAIXA, contar, falhaDesde, filtrarDispositivos, todasAsLinhasDeDispositivos, type FiltroDispositivos, type LinhaDispositivo } from "./logica.ts";
+import { ORIGEM_DOS_DADOS } from "../dados/banco.ts";
 
 const indice = (n: number): CSSProperties => ({ "--i": n }) as CSSProperties;
 export const dataBr = (iso: string) => iso.split("-").reverse().join("/");
@@ -43,7 +44,7 @@ export function Dispositivos() {
         <div>
           <p className="painel-texto-sobrelinha sobrelinha">Hoje, 29/10/2026</p>
           <h1 className="painel-texto-titulo">Dispositivos</h1>
-          <p className="painel-texto-tabela apoio">Atualizado às {horaDe(AGORA)}. Dados simulados. Um dispositivo fica sem comunicação após 2 intervalos de envio (2 min) sem mandar dado.</p>
+          <p className="painel-texto-tabela apoio">Atualizado às {horaDe(AGORA)}. {ORIGEM_DOS_DADOS}. Um dispositivo fica sem comunicação após 2 intervalos de envio (2 min) sem mandar dado.</p>
         </div>
         <div className="segmento" role="group" aria-label="Filtro da lista">
           {([["todos", `Todos (${c.total})`], ["problema", `Com problema (${c.comProblema})`], ["manutencao", `Em manutenção (${c.emManutencao})`]] as const).map(([valor, rotulo]) => (

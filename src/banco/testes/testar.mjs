@@ -601,6 +601,63 @@ try {
   await s.recusa(G12, "RN18", "As restrições valem para o servidor também (leitura fora da faixa)", leitura({ temperatura_c: "99" }), "23514", "service_role");
 
   // =========================================================================================================
+  const G14 = "Cadastro atômico do refúgio com o dispositivo (cadastrar_refugio)";
+  const contar = async (tabela) => Number((await s.linhas(`select count(*) n from ${tabela}`))[0].n);
+  const CAD = (o = {}) => {
+    const p = { nome: "'Praça Nova'", bairro: "'Centro'", lat: "-23.65", cod: "'RC-61'", intervalo: "60", ...o };
+    return `select cadastrar_refugio(${p.nome}, 'aberto', ${p.bairro}, 'Rua X, 1', ${p.lat}, -46.53, true, null, null, null, 'Equipe de gestão ambiental', ${p.cod}, 'Poste', 'ativo', ${p.intervalo}, '1.0.2', '2027-01-31')`;
+  };
+  const cadastro = async (sql, sub) => {
+    const antes = { r: await contar("refugio"), d: await contar("dispositivo") };
+    const e = await s.como("authenticated", sub, () => s.tentar(sql));
+    return { e, antes, depois: { r: await contar("refugio"), d: await contar("dispositivo") } };
+  };
+  await s.caso({ grupo: G14, rn: "RF011, RF012", descricao: "A administração cadastra o refúgio e o dispositivo juntos, e a função devolve o id do refúgio", esperado: "+1 refúgio e +1 dispositivo" }, async () => {
+    const antes = { r: await contar("refugio"), d: await contar("dispositivo") };
+    const id = await s.como("authenticated", A, async () => (await client.query(CAD())).rows[0].cadastrar_refugio);
+    const r = await contar("refugio"), d = await contar("dispositivo");
+    return { ok: /^refugio-\d{3}$/.test(id) && r === antes.r + 1 && d === antes.d + 1, obs: `${id}; refúgios ${antes.r}→${r}, dispositivos ${antes.d}→${d}` };
+  });
+  await s.caso({ grupo: G14, rn: "RN07", descricao: "Código de dispositivo repetido: o banco recusa e NENHUM refúgio órfão fica (review do !119)", esperado: "23505 e refúgios e dispositivos como antes" }, async () => {
+    const x = await cadastro(CAD({ cod: "'RC-01'" }), A);
+    return { ok: x.e?.code === "23505" && x.depois.r === x.antes.r && x.depois.d === x.antes.d, obs: `${x.e ? nomeDoCodigo(x.e.code) : "aceitou"}; refúgios ${x.antes.r}→${x.depois.r}, dispositivos ${x.antes.d}→${x.depois.d}` };
+  });
+  await s.caso({ grupo: G14, rn: "RN29", descricao: "Latitude fora de Santo André: recusa e não grava nada", esperado: "23514 e nada gravado" }, async () => {
+    const x = await cadastro(CAD({ lat: "-23.90" }), A);
+    return { ok: x.e?.code === "23514" && x.depois.r === x.antes.r && x.depois.d === x.antes.d, obs: `${x.e ? nomeDoCodigo(x.e.code) : "aceitou"}; refúgios ${x.antes.r}→${x.depois.r}` };
+  });
+  await s.caso({ grupo: G14, rn: "RN24", descricao: "Intervalo de envio abaixo de 30 s no dispositivo: o refúgio já inserido é desfeito junto", esperado: "23514 e nenhum refúgio novo" }, async () => {
+    const x = await cadastro(CAD({ intervalo: "10" }), A);
+    return { ok: x.e?.code === "23514" && x.depois.r === x.antes.r && x.depois.d === x.antes.d, obs: `${x.e ? nomeDoCodigo(x.e.code) : "aceitou"}; refúgios ${x.antes.r}→${x.depois.r}` };
+  });
+  await s.caso({ grupo: G14, rn: "RF011", descricao: "Bairro que não existe: recusa e não grava nada", esperado: "P0002 e nada gravado" }, async () => {
+    const x = await cadastro(CAD({ bairro: "'Lugar Nenhum'" }), A);
+    return { ok: x.e?.code === "P0002" && x.depois.r === x.antes.r && x.depois.d === x.antes.d, obs: `${x.e ? nomeDoCodigo(x.e.code) : "aceitou"}` };
+  });
+  await s.caso({ grupo: G14, rn: "RN12", descricao: "A consulta NÃO cadastra (a RLS vale, a função é SECURITY INVOKER)", esperado: "42501 e nada gravado" }, async () => {
+    const x = await cadastro(CAD(), C);
+    return { ok: x.e?.code === "42501" && x.depois.r === x.antes.r, obs: `${x.e ? nomeDoCodigo(x.e.code) : "aceitou"}` };
+  });
+  await s.recusa(G14, "RN12", "O app (anon) não executa cadastrar_refugio", CAD(), "42501", "anon");
+  await s.caso({ grupo: G14, rn: "RN12", descricao: "O administrador INATIVO não cadastra", esperado: "42501 e nada gravado" }, async () => {
+    const x = await cadastro(CAD(), I);
+    return { ok: x.e?.code === "42501" && x.depois.r === x.antes.r, obs: `${x.e ? nomeDoCodigo(x.e.code) : "aceitou"}` };
+  });
+
+  // =========================================================================================================
+  const G16 = "Funções com privilégio de dono (SECURITY DEFINER)";
+  await s.caso({ grupo: G16, rn: "RNF05", descricao: "TODA função SECURITY DEFINER do schema public tem search_path vazio (review do !119)", esperado: "nenhuma sem search_path vazio" }, async () => {
+    const r = await s.linhas(`select p.proname from pg_proc p where p.pronamespace = 'public'::regnamespace and p.prosecdef and p.proname <> 'rls_auto_enable' -- esta é do próprio Supabase, não nossa
+      and not exists (select 1 from unnest(coalesce(p.proconfig, '{}')) c where c = 'search_path=""')`);
+    const todas = (await s.linhas(`select count(*) n from pg_proc where pronamespace = 'public'::regnamespace and prosecdef`))[0].n;
+    return { ok: r.length === 0, obs: r.length ? `sem search_path vazio: ${r.map((x) => x.proname).join(", ")}` : `${todas} funções, todas com search_path vazio` };
+  });
+  await s.caso({ grupo: G16, rn: "RNF05", descricao: "A criação de usuário por dentro do schema auth foi removida (criar_usuario e criar_login_interno não existem)", esperado: "0 funções" }, async () => {
+    const r = await s.linhas("select proname from pg_proc where pronamespace = 'public'::regnamespace and proname in ('criar_usuario', 'criar_login_interno')");
+    return { ok: r.length === 0, obs: `${r.length} funções` };
+  });
+
+  // =========================================================================================================
   const G13 = "Cobertura: cada restrição do esquema foi violada por um caso";
   await s.caso({ grupo: G13, rn: "CR01", descricao: "Toda restrição (chave primária, UNIQUE, chave estrangeira e CHECK) do esquema aparece em um caso que a viola", esperado: "nenhuma restrição sem caso de violação" }, async () => {
     const todas = await s.linhas(`
