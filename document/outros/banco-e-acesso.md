@@ -135,7 +135,7 @@ Números consultados em 11/11/2026 nas páginas do Supabase (seção 6). A docum
 5. **Chave do dispositivo:** o dashboard descarta a chave que o banco devolve ao gerar (a tela nunca mostra a chave). Falta decidir como a administração a entrega ao dispositivo (por exemplo, mostrar uma vez, com botão de copiar) quando o envio por MQTT for feito.
 6. **Cadastro aberto do Supabase:** desligar "Allow new users to sign up" no painel (ver o README do banco).
 7. ~~Cadastro de usuários por dentro do schema `auth`~~ Substituído (review do !119): o login é criado pelo servidor (`src/servidor`), com a API administrativa do Supabase. A função `criar_usuario` foi removida do banco.
-8. **Ingestão das leituras dos dispositivos (MQTT):** ainda não existe. Precisa do servidor `src/servidor` (chave secreta) e de uma hospedagem que aceite TCP e TLS.
+8. **Ingestão das leituras dos dispositivos:** feita pelo servidor `src/servidor` (broker MQTT que confere a chave de cada dispositivo no banco, `ingestao.sql`). **Falta decidir a hospedagem** (precisa de TCP e TLS), trocar o `service_role` por um papel mínimo e testar com um ESP32 de verdade.
 
 ## 6. Fontes
 

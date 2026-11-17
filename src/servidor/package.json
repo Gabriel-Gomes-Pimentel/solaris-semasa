@@ -9,9 +9,14 @@
   },
   "scripts": {
     "iniciar": "node --env-file=.env servidor.mjs",
-    "test": "node --test"
+    "test": "node --test",
+    "e2e": "node --env-file=../banco/.env --test servidor.e2e.mjs"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.119.0"
+    "@supabase/supabase-js": "^2.119.0",
+    "aedes": "^1.2.0"
+  },
+  "devDependencies": {
+    "mqtt": "^5.16.1"
   }
 }
