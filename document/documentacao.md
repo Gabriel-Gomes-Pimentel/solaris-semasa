@@ -1669,6 +1669,71 @@ A montagem foi realizada com a alimentação desligada. Antes de energizar o cir
 
 O grupo aguardou a descarga do capacitor antes de iniciar o ensaio. Em seguida, a tensão residual foi conferida com o multímetro e estava em 0,08 V, valor próximo de 0 V. Somente depois dessa leitura o circuito foi energizado e a coleta começou, com as pontas do instrumento posicionadas nos terminais do capacitor. Em uma nova repetição, a alimentação deve ser desligada, o capacitor deve ser descarregado e a tensão deve ser confirmada novamente próxima de 0 V antes de reiniciar o circuito. Não se deve curto-circuitar diretamente os terminais do capacitor.
 
+### 6.4. Coleta de dados experimentais
+
+A coleta ocorreu em 16 de novembro de 2026 durante uma única carga contínua do capacitor. O tempo foi acompanhado em um cronômetro de celular, e a tensão foi lida em um multímetro Minipa ET-1002 na faixa de tensão contínua, com resolução visual de 0,01 V. Antes da energização, o grupo aguardou a descarga e conferiu a tensão residual de 0,08 V. Essa leitura descreve a condição inicial e não integra os cinquenta pares da série, que começam aos 2,76 s.
+
+A Tabela 20 preserva os tempos efetivamente exibidos no cronômetro e as tensões observadas no multímetro. Foram selecionadas vinte leituras no primeiro minuto, vinte entre um e três minutos e dez entre três e cinco minutos, de modo a concentrar mais pontos no trecho em que a tensão muda mais rapidamente. Nenhuma linha foi interpolada, suavizada ou substituída por um valor teórico. O arquivo [dados-carga-rc.csv](outros/circuito-rc/dados-carga-rc.csv) conserva a mesma série em formato próprio para a geração dos gráficos.
+
+<p align="center">Tabela 20 – Tensão experimental do capacitor durante a carga do circuito RC</p>
+
+| N.º | Tempo real (s) | Tensão no capacitor (V) |
+|---:|---:|---:|
+| 1 | 2,76 | 0,28 |
+| 2 | 5,78 | 0,44 |
+| 3 | 8,76 | 0,64 |
+| 4 | 11,79 | 0,82 |
+| 5 | 14,78 | 1,00 |
+| 6 | 17,78 | 1,18 |
+| 7 | 20,77 | 1,34 |
+| 8 | 23,78 | 1,49 |
+| 9 | 26,77 | 1,63 |
+| 10 | 29,78 | 1,77 |
+| 11 | 32,79 | 1,90 |
+| 12 | 35,76 | 2,02 |
+| 13 | 38,78 | 2,13 |
+| 14 | 41,78 | 2,24 |
+| 15 | 44,76 | 2,35 |
+| 16 | 47,77 | 2,45 |
+| 17 | 50,78 | 2,54 |
+| 18 | 53,77 | 2,63 |
+| 19 | 56,78 | 2,72 |
+| 20 | 59,78 | 2,80 |
+| 21 | 64,28 | 2,92 |
+| 22 | 70,26 | 3,05 |
+| 23 | 76,28 | 3,18 |
+| 24 | 82,27 | 3,29 |
+| 25 | 88,27 | 3,40 |
+| 26 | 94,28 | 3,49 |
+| 27 | 100,27 | 3,57 |
+| 28 | 106,26 | 3,64 |
+| 29 | 112,28 | 3,70 |
+| 30 | 118,27 | 3,76 |
+| 31 | 124,26 | 3,80 |
+| 32 | 130,28 | 3,84 |
+| 33 | 136,27 | 3,88 |
+| 34 | 142,27 | 3,91 |
+| 35 | 148,28 | 3,95 |
+| 36 | 154,28 | 3,98 |
+| 37 | 160,26 | 4,01 |
+| 38 | 166,29 | 4,04 |
+| 39 | 172,27 | 4,06 |
+| 40 | 178,27 | 4,08 |
+| 41 | 187,26 | 4,13 |
+| 42 | 199,27 | 4,16 |
+| 43 | 211,28 | 4,19 |
+| 44 | 223,26 | 4,21 |
+| 45 | 235,27 | 4,24 |
+| 46 | 247,29 | 4,26 |
+| 47 | 259,26 | 4,28 |
+| 48 | 271,28 | 4,29 |
+| 49 | 283,28 | 4,30 |
+| 50 | 295,27 | 4,31 |
+
+<p align="center">Fonte: Autoria própria, a partir das leituras do ensaio de 16 de novembro de 2026.</p>
+
+A conferência entre a Tabela 20 e o arquivo CSV não encontrou diferenças nos cinquenta pares. Os tempos crescem sem duplicações e as tensões aumentam durante toda a carga. A coluna de observações do arquivo permaneceu vazia porque nenhuma ocorrência foi associada às leituras selecionadas; ainda assim, nenhum ponto foi retirado da série. A primeira leitura não representa o instante zero, e a tensão da fonte não foi medida separadamente durante o ensaio. Essas condições devem ser mantidas na interpretação do gráfico e na comparação com a curva teórica.
+
 ### 6.5. Gráfico experimental
 
 A coleta de 16 de novembro de 2026 registrou 50 pares de tempo e tensão durante uma única carga do capacitor, com o circuito do projeto (*R*<sub>1</sub> de 82 kΩ, *R*<sub>2</sub> de 39 kΩ e capacitor de 2200 µF) alimentado pela saída de 5 V da ESP32. A tensão foi lida em um multímetro Minipa ET-1002, com resolução de 0,01 V, e o tempo em um cronômetro de celular. Os 50 pares estão em [dados-carga-rc.csv](outros/circuito-rc/dados-carga-rc.csv), e as condições da coleta em [registro-coleta-carga.md](outros/circuito-rc/registro-coleta-carga.md). A distribuição segue a recomendação do enunciado, com 20 leituras no primeiro minuto, 20 entre 1 e 3 min e 10 entre 3 e 5 min (INSTITUTO DE TECNOLOGIA E LIDERANÇA, 2025).
