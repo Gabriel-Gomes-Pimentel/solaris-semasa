@@ -1733,3 +1733,17 @@ A Tabela 20 preserva os tempos efetivamente exibidos no cronômetro e as tensõe
 <p align="center">Fonte: Autoria própria, a partir das leituras do ensaio de 16 de novembro de 2026.</p>
 
 A conferência entre a Tabela 20 e o arquivo CSV não encontrou diferenças nos cinquenta pares. Os tempos crescem sem duplicações e as tensões aumentam durante toda a carga. A coluna de observações do arquivo permaneceu vazia porque nenhuma ocorrência foi associada às leituras selecionadas; ainda assim, nenhum ponto foi retirado da série. A primeira leitura não representa o instante zero, e a tensão da fonte não foi medida separadamente durante o ensaio. Essas condições devem ser mantidas na interpretação do gráfico e na comparação com a curva teórica.
+
+### 6.5. Gráfico experimental
+
+A coleta de 16 de novembro de 2026 registrou 50 pares de tempo e tensão durante uma única carga do capacitor, com o circuito do projeto (*R*<sub>1</sub> de 82 kΩ, *R*<sub>2</sub> de 39 kΩ e capacitor de 2200 µF) alimentado pela saída de 5 V da ESP32. A tensão foi lida em um multímetro Minipa ET-1002, com resolução de 0,01 V, e o tempo em um cronômetro de celular. Os 50 pares estão em [dados-carga-rc.csv](outros/circuito-rc/dados-carga-rc.csv), e as condições da coleta em [registro-coleta-carga.md](outros/circuito-rc/registro-coleta-carga.md). A distribuição segue a recomendação do enunciado, com 20 leituras no primeiro minuto, 20 entre 1 e 3 min e 10 entre 3 e 5 min (INSTITUTO DE TECNOLOGIA E LIDERANÇA, 2025).
+
+Cada leitura aparece como um ponto isolado, sem linha entre os pontos, em um gráfico de dispersão com o tempo em segundos no eixo horizontal e a tensão no capacitor em volts no eixo vertical (Figura 29). A curva teórica fica para a análise comparativa, para que as medidas possam ser vistas sem a influência do modelo. O gráfico foi gerado pelo script [gera_grafico_experimental.py](outros/circuito-rc/gera_grafico_experimental.py) a partir do arquivo de dados, e por isso pode ser refeito se a série for corrigida.
+
+<p align="center">Figura 29 – Tensão medida no capacitor em função do tempo durante a carga do circuito RC, com os 50 pontos da coleta</p>
+<p align="center"><img src="assets/anexos/circuito-rc-grafico-experimental.svg" alt="Gráfico de dispersão com 50 pontos azuis: a tensão no capacitor sobe rápido de 0,28 V aos 2,76 s para 2,80 V perto de 60 s e depois cresce cada vez mais devagar até 4,31 V aos 295 s" width="70%"></p>
+<p align="center">Fonte: Autoria própria, com os dados da coleta de 16 de novembro de 2026.</p>
+
+Os pontos sobem rápido no primeiro minuto, de 0,28 V aos 2,76 s para 2,80 V aos 59,78 s, e depois sobem cada vez mais devagar. Nos dez últimos pontos, entre 187,26 s e 295,27 s, a tensão passa de 4,13 V para 4,31 V, um aumento de apenas 0,18 V. Esse formato é o da carga de um capacitor descrita na Seção 6.1.1, com a tensão se aproximando de um valor final cada vez mais devagar.
+
+Duas condições da série precisam ser consideradas na comparação com o modelo. A primeira leitura foi feita aos 2,76 s, e não no instante em que a alimentação foi ligada. A última leitura, de 4,31 V aos 295,27 s, fica abaixo dos 5 V nominais da saída da ESP32, e a tensão da fonte não foi medida durante a coleta. Por isso, a tensão final de referência da comparação segue o critério definido antes da coleta em [metodo-interpretacao.md](outros/circuito-rc/metodo-interpretacao.md).
