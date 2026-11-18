@@ -7,6 +7,7 @@ import { AGORA, horaDe } from "@solaris/compartilhado";
 import { SeloDoDispositivo, dataBr } from "../dispositivos/Dispositivos.tsx";
 import { dataHoraDe } from "../refugios/logica.ts";
 import { ROTULO_PRIORIDADE, exportarCsv, linhasDeManutencao, resumirManutencao } from "./logica.ts";
+import { ORIGEM_DOS_DADOS } from "../dados/banco.ts";
 
 const indice = (n: number): CSSProperties => ({ "--i": n }) as CSSProperties;
 
@@ -31,7 +32,7 @@ export function Manutencao() {
         <div>
           <p className="painel-texto-sobrelinha sobrelinha">Hoje, 29/10/2026</p>
           <h1 className="painel-texto-titulo">Manutenção</h1>
-          <p className="painel-texto-tabela apoio">Chamados dos dispositivos com problema, em manutenção ou abertos pela gestão. Atualizado às {horaDe(AGORA)}. Dados simulados.</p>
+          <p className="painel-texto-tabela apoio">Chamados dos dispositivos com problema, em manutenção ou abertos pela gestão. Atualizado às {horaDe(AGORA)}. {ORIGEM_DOS_DADOS}.</p>
         </div>
         <button className="botao botao-secundario painel-texto-corpo-forte" type="button" onClick={exportar}>Exportar CSV</button>
       </header>

@@ -9,8 +9,12 @@
   },
   "scripts": {
     "criar": "node --env-file=.env executar.mjs criar",
+    "migrar": "node --env-file=.env executar.mjs migrar",
+    "criar-usuario": "node --env-file=.env criar-usuario.mjs",
     "remover": "node --env-file=.env executar.mjs remover --confirmo",
-    "carregar": "node --env-file=.env carregar.mjs"
+    "carregar": "node --env-file=.env carregar.mjs",
+    "testar": "node --env-file=.env testes/testar.mjs --relatorio",
+    "testar:carga": "node --env-file=.env testes/carga.mjs --relatorio"
   },
   "dependencies": {
     "pg": "^8.13.0"

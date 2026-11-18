@@ -23,10 +23,10 @@ export interface ErrosDeSenha {
 }
 
 /** Confere a troca de senha: a atual certa, a nova com 8 caracteres ou mais e diferente da atual, e a confirmação igual. */
-export function validarSenha(atual: string, nova: string, confirmar: string): ErrosDeSenha {
+export function validarSenha(atual: string, nova: string, confirmar: string, conferirAtual = true): ErrosDeSenha {
   const erros: ErrosDeSenha = {};
   if (atual === "") erros.atual = "Informe a senha atual.";
-  else if (atual !== SENHA_DE_DEMONSTRACAO) erros.atual = "A senha atual está incorreta.";
+  else if (conferirAtual && atual !== SENHA_DE_DEMONSTRACAO) erros.atual = "A senha atual está incorreta.";
   if (nova === "") erros.nova = "Informe a nova senha.";
   else if (nova.length < TAMANHO_MINIMO_SENHA) erros.nova = `A nova senha precisa ter pelo menos ${TAMANHO_MINIMO_SENHA} caracteres.`;
   else if (nova === atual) erros.nova = "A nova senha precisa ser diferente da atual.";
