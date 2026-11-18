@@ -1177,12 +1177,29 @@ Após executar os testes, relacionar os resultados observados e as evidências d
 
 ### 3.4.3. Protótipo do Projeto com MQTT e I2C (sprint 3)	
 
-_Aqui você deve registrar diversas situações de uso de seu sistema como um todo, indicando exemplos de ação do usuário e resposta do sistema, apontando como o ambiente deverá estar configurado para receber a ação e produzir a resposta. Estes registros serão utilizados para testar seu sistema, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de falha nos comportamentos do sistema. <br>
-Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo. Continue a numeração de CT a partir da tabela anterior. A tabela a seguir serve como exemplo._
+&emsp;Esta seção registra as situações de uso do protótipo físico com comunicação MQTT e displays por I2C. O protótipo é a montagem da Seção 3.4.2 com o firmware da Sprint 3, que acrescenta a conexão Wi-Fi, o horário obtido pela rede (NTP), a publicação das leituras no servidor do Solaris e uma entrada booleana, um botão ligado ao GPIO 27. Os casos descrevem como o ambiente deve estar configurado, o que a pessoa que opera o dispositivo faz e a resposta esperada do sistema, do sensor até o registro da leitura no servidor. A numeração continua a da Tabela 16, que termina no CT22.
 
-**CT#** | **Configuração do ambiente** | **Ação do usuário** | **Resposta esperada do sistema** 
-|----------|----------|----------|----------|
-|CT21|ex. precisa de um computador conectado na interface, dois ou mais dispositivos que simulem o posicionamento de um item X no espaço físico etc. | ex. usuário logado busca a localização do item X, que está ativo e operando normalmente | ex. interface do sistema acessa os dados da última localização registrada do item X e apresenta, constando local e horário de última atualização | 
+#### Configuração do ambiente
+
+&emsp;A Tabela 17 reúne a configuração que vale para todos os casos. Cada caso da seção seguinte parte dela e indica apenas o que muda. Os componentes e a pinagem da montagem são os das Tabelas 14 e 15 da Seção 3.4.2, e o botão do GPIO 27 é a única ligação acrescentada. O AHT10 e o LCD 16×2 dividem um barramento I2C, nos GPIOs 22 e 23, e o OLED usa um segundo barramento I2C, nos GPIOs 16 e 17. Como o firmware só publica a leitura depois de saber a data e a hora, a rede Wi-Fi precisa ter acesso à internet para o NTP. A chave do dispositivo e a senha da rede ficam no arquivo `mqtt_config.h`, que o Git ignora, e não aparecem na documentação nem nas evidências (RN21).
+
+<div align="center"><sub>Tabela 17 – Configuração base do ambiente dos casos de teste do protótipo com MQTT e I2C</sub></div>
+
+| Item | Configuração necessária | Observação |
+|---|---|---|
+| Montagem | Protótipo físico da Seção 3.4.2 (Figuras 19 e 20) com o botão entre o GPIO 27 e o GND. | O botão usa o resistor de pull-up interno do ESP32. |
+| Firmware | `sprint-03_esp32_v03`, gravado com o `mqtt_config.h` preenchido: rede Wi-Fi, endereço do servidor, id e chave do dispositivo. | Sem o `mqtt_config.h`, o MQTT fica desativado (CT34). |
+| Sensor e displays | AHT10 (0x38) e LCD 16×2 (0x27 ou 0x3F) nos GPIOs 22 e 23; OLED SSD1306 (0x3C ou 0x3D) nos GPIOs 16 e 17. | O firmware procura cada display no endereço previsto e confere a presença a cada 5 s. |
+| LEDs | Verde no GPIO 4, amarelo no GPIO 2 e vermelho no GPIO 15, com resistores de 220 Ω. | Um LED por nível, e o amarelo pisca na falha do sensor. |
+| Entrada booleana | Botão entre o GPIO 27 e o GND. | O firmware confirma a mudança só depois de 50 ms estáveis. |
+| Alimentação e leitura local | Cabo USB de 5 V ligado ao computador e Monitor Serial a 115200 baud. | O Serial é o registro do que o dispositivo faz. |
+| Rede | Wi-Fi de 2,4 GHz, com o ESP32 e o computador do servidor na mesma sub-rede e com acesso à internet. | Redes que isolam os aparelhos, como a Inteli-Alunos, impedem a conexão com o servidor. |
+| Servidor e broker | Servidor do Solaris (`src/servidor`) em execução no computador da rede, com broker MQTT 3.1.1 na porta 1883 e sem TLS. | Uso restrito à rede local de teste. A hospedagem definitiva ainda não foi decidida. |
+| Dispositivo cadastrado | Dispositivo com id no formato `RC-NN` e a chave gerada pela administração no painel. | O servidor só aceita a chave emitida para aquele id (RF012). |
+| Tópico e mensagem | Tópico `solaris/dispositivos/<id>/leituras`, com um JSON de cinco campos, a cada 30 s. | O intervalo mínimo é de 30 s (RN24). |
+| Onde observar | Monitor Serial (dispositivo), terminal do servidor (conexão e registro) e consulta ao banco (leitura gravada). | O servidor registra, em cada mensagem aceita, `<id>: leitura registrada`. |
+
+<p align="center">Fonte: Autoria própria, com base no firmware da Sprint 3, no servidor do Solaris e na Seção 3.4.2.</p>
 
 ### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)	
 
