@@ -1,4 +1,4 @@
-Trecho do Monitor Serial (115200 baud) do CT23: partida do ESP32 com o firmware sprint-03_esp32_v03, na rede de 2,4 GHz do celular.
+Trecho do Monitor Serial (115200 baud) da PRIMEIRA execução do CT23 (20:07), com o firmware sprint-03_esp32_v03, na rede de 2,4 GHz do celular.
 Horário local (America/Sao_Paulo, UTC-3). O servidor registra em UTC: 20:07:12 local = 23:07:12Z.
 Trecho copiado sem alteração, do início da partida até a primeira leitura após a conexão ao broker.
 Não inclui a queda de energia (brownout) que ocorreu às 20:08:39, depois deste trecho.
