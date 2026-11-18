@@ -25,26 +25,69 @@
 
 ### 1.1. Componentes Externos
 
-> **Estado:** a Figura 1 está pronta (card #165). A tabela de componentes será escrita no card #166, **com os mesmos números da Figura 1 (1 a 15)**. O levantamento que as alimenta está em [`outros/levantamento-componentes-manual.md`](outros/levantamento-componentes-manual.md).
+Esta seção mostra tudo o que forma o dispositivo Solaris e o que mais você precisa para montá-lo e usá-lo. A **Figura 1** mostra o dispositivo montado, com cada peça marcada por um número. A **Tabela 1** explica, número por número, o que é cada peça, quantas vêm no kit e para que serve. A **Tabela 2** lista o que **não** vem no kit. A **Tabela 3** lista os programas, os serviços na internet e os equipamentos que você usa para acompanhar as leituras.
 
-*Liste e descreva todos os componentes físicos, hardware, dispositivos complementares (microcontroladores, computadores, tablets, smartphones) e serviços em nuvem / softwares / IDEs utilizados na solução.*
+O Solaris mede a temperatura e a umidade do ar em um refúgio climático, diz se o ambiente está confortável, em atenção ou grave, e mostra isso no próprio dispositivo (telas e luzes) e, pela internet, no painel da prefeitura e no aplicativo da população.
 
-*Figura 1: Componentes do kit do dispositivo no protótipo físico, numerados como na tabela de componentes abaixo. O GPS está instalado, mas ainda não funciona. A fonte de 5 V, o receptáculo de 220 V, a bateria de 8 V e a chave ON-OFF do esquema elétrico não aparecem nesta foto.*
+*Figura 1: Componentes do kit do dispositivo no protótipo físico, numerados como na Tabela 1. O GPS está instalado, mas ainda não funciona. A fonte de 5 V, o receptáculo de 220 V, a bateria de 8 V e a chave ON-OFF do esquema elétrico não aparecem nesta foto.*
 ![Figura 1 - Componentes do kit do dispositivo, numerados de 1 a 15](assets/prototipo-fisico/fotos/figura-1-componentes-do-kit.jpeg)
 *Fonte: Autoria própria (2026), com fotografia do protótipo físico e marcações numéricas.*
 
-**Tabela de Componentes Incluídos no Kit (Exemplo de Preenchimento):**
+Os números de 1 a 15 da Tabela 1 são os mesmos da Figura 1. Os itens de 16 a 19 fazem parte do kit, mas ficam fora da foto. A coluna "Na lista de materiais" diz como cada item aparece na lista de materiais da documentação do projeto (Seção 3.1.7), para você conferir as quantidades.
 
-| Item | Componente / Descrição | Quantidade | Observações / Especificações |
-| :---: | :--- | :---: | :--- |
-| **1** | Manual de Instruções (Guias A e B) | 1 conj. | Instruções de montagem e segurança. |
-| **2** | Spot de Iluminação / Luminária IoT | 3x | Unidades principais de iluminação/sensoriamento. |
-| **3** | Estaca de Fixação para Solo | 3x | Para instalação física no solo/jardim. |
-| **4** | Base Circular para Suporte / Superfície | 3x | Para fixação em piso ou superfície plana. |
-| **5** | Fonte de Alimentação / Transformador de Rede | 1x | Com cabo, tomada e conector rápido. |
-| **6** | Cabo de Extensão / Conexão | 3x | Cabos de interconexão selados. |
-| **7** | Conectores / Divisores T de Conexão Rápida | 2x | Para ramificação da rede de alimentação/sinal. |
-| **8** | Adaptador de Plugs (UK / Swiss) | 1x | Adaptador de tomada específico para a região. |
+**Tabela 1 – Componentes incluídos no kit do dispositivo**
+
+| Item | Componente | Qtd. | Para que serve | Especificações | Na lista de materiais |
+| :---: | :--- | :---: | :--- | :--- | :--- |
+| **1** | Placa ESP32 DevKit, com o módulo ESP-32U | 1 | É o "cérebro" do dispositivo: lê o sensor, decide o nível de conforto, comanda as telas e as luzes e envia os dados pelo Wi-Fi. | Wi-Fi de 2,4 GHz; funciona com 5 V; tem conector para antena externa (item 15). | SEM-102, mas a lista prevê outra placa (ESP32-S3) |
+| **2** | Sensor AHT10 | 1 | Mede a temperatura e a umidade do ar. | De −40 °C a +85 °C (erro de ±0,3 °C) e de 0 % a 100 % de umidade (erro de ±2 %); 3,3 V. | SEM-115 |
+| **3** | Módulo GPS GY-GPS6MV2, com antena | 1 | Serve para descobrir a localização do dispositivo. **Está instalado, mas ainda não funciona.** | Chip NEO-6M; antena de cerâmica quadrada ligada ao módulo; 3,3 V. | OPC-102 (opcional na lista) |
+| **4** | Tela LCD 16×2 | 1 | Escreve a temperatura, a umidade e o nível em texto (por exemplo, "CONFORTAVEL"). | 16 colunas e 2 linhas, fundo azul; ligada por um pequeno módulo de 4 fios (I²C). | Não consta |
+| **5** | Tela OLED 0,96″ | 1 | Mostra a temperatura, a umidade, o nível e um rosto (sorriso, neutro ou triste). | 128 × 64 pontos; módulo de 4 pinos (I²C). | SEM-116 |
+| **6** | LEDs de 5 mm: verde, amarelo e vermelho | 3 (1 de cada) | São as luzes de aviso: **verde** = confortável, **amarelo** = atenção (pisca quando o sensor falha) e **vermelho** = grave. | 5 mm. | SEM-111 |
+| **7** | Resistores de 220 Ω | 3 | Protegem os LEDs: cada resistor limita a corrente de um LED para ele não queimar. | 220 ohms (Ω), ¼ W. | SEM-103 |
+| **8** | Protoboard | 1 | Placa cheia de furinhos onde as peças são encaixadas e ligadas **sem solda**. | Tamanho normal. | Não consta (a lista prevê uma placa de circuito impresso) |
+| **9** | Fios jumper | conforme a montagem | Fios com ponta de encaixe que ligam as peças entre si e à protoboard. | Dois tipos: macho-macho e macho-fêmea. | Não consta |
+| **10** | Cabo USB (micro-USB) | 1 | Alimenta a placa com 5 V e permite gravar o programa e ver as mensagens no computador. | Ponta micro-USB na placa. | Não consta |
+| **11** | Conector DC fêmea (jack) | 1 | É a entrada da energia que vem da fonte ligada na tomada. | Com borne de parafuso. | Não consta |
+| **12** | Módulo comutador X801 | 1 | **Escolhe sozinho** entre a energia da tomada e a da bateria. Se a tomada estiver ligada, usa a tomada; se faltar, passa para a bateria. | Módulo azul com relé e bornes de parafuso. | Não consta (a lista prevê uma chave de troca manual) |
+| **13** | Diodo zener | 1 | Peça de proteção na linha da bateria: só deixa a corrente passar em um sentido. | O modelo e a tensão não estão registrados. | Não consta |
+| **14** | Transistor T8L05 (regulador de 5 V) | 1 | Reduz a tensão da bateria (8 V) para 5 V, que é a que o dispositivo usa. | Peça preta de 3 pernas. | Não consta |
+| **15** | Antena Wi-Fi de 2,4 GHz | 1 | Melhora o sinal de Wi-Fi para o dispositivo enviar os dados. | Haste preta com conector SMA. | Não consta |
+| **16** | Fonte de 5 V | 1 | Transforma a energia da tomada (220 V) em 5 V. | Referência S-360-60 no esquema elétrico. | SEM-201, mas a lista prevê uma fonte de 12 V |
+| **17** | Receptáculo de entrada de 220 V | 1 | Recebe o cabo que vai à tomada. | 220 V em corrente alternada. | SEM-204 (entrada C14) |
+| **18** | Bateria de 8 V | 1 | Mantém o dispositivo funcionando quando falta energia na tomada. | 8 V. | A lista prevê uma bateria de lítio 18650 |
+| **19** | Chave ON-OFF de alavanca | 1 | Liga e desliga o dispositivo. | Chave de alavanca de 2 posições. | SEM-207 (chave geral ON-OFF) |
+
+*Fonte: Autoria própria (2026), com base no protótipo físico, no esquema elétrico atualizado e na lista de materiais da Seção 3.1.7 da documentação.*
+
+**As diferenças em relação à lista de materiais.** A lista de materiais da documentação descreve o produto planejado, e a Tabela 1 descreve o que está **montado no protótipo**. As diferenças são: (1) a placa montada é a ESP32 comum, e a lista prevê a ESP32-S3; (2) o sensor é o AHT10 (o DHT22 da primeira versão saiu da lista); (3) a tela LCD 16×2 está montada e não consta na lista; (4) a alimentação montada usa o módulo comutador X801, o transistor T8L05, o diodo zener, o conector DC e uma bateria de 8 V, enquanto a lista prevê uma fonte de 12 V, um conversor, uma bateria de lítio 18650 e um carregador; e (5) a protoboard, os fios jumper, o cabo USB e a antena não constam na lista, que prevê uma placa de circuito impresso. Nesses casos, vale o que está na Tabela 1.
+
+**Tabela 2 – O que não vem no kit**
+
+| Item | Para que serve | Observação |
+| :--- | :--- | :--- |
+| Tomada de 220 V | Fornece a energia do dispositivo, pelo receptáculo do item 17. | Não vem no kit. |
+| Computador com navegador de internet | Gravar o programa no dispositivo e abrir o painel da prefeitura. | Não vem no kit. |
+| Celular | Usar o aplicativo da população. | Android; o aplicativo de teste é instalado por um arquivo, ou abre no navegador. |
+| Rede Wi-Fi de 2,4 GHz com internet | O dispositivo envia as leituras por ela e acerta o relógio pela internet. | O dispositivo **não** usa redes de 5 GHz. |
+| Gabinete (caixa) | Proteger o dispositivo. | **Ainda não existe:** hoje o dispositivo funciona montado na protoboard, sobre a bancada. |
+| Peças opcionais do projeto (sensor de pressão BME280, sensor de vazão de água e a tela TFT de 2,8″) | Possíveis acréscimos futuros. | **Não fazem parte do kit.** |
+
+*Fonte: Autoria própria (2026).*
+
+**Tabela 3 – Programas, serviços e equipamentos complementares**
+
+| Item | Para que serve | Observação |
+| :--- | :--- | :--- |
+| **Programa do dispositivo** (firmware) | Faz o dispositivo ler o sensor, mostrar o nível e enviar as leituras. É gravado na placa (item 1). | Versão da Sprint 3. Em desenvolvimento. |
+| **Servidor do Solaris** | Recebe as mensagens do dispositivo e grava as leituras no banco de dados. Só aceita dispositivos cadastrados, com a chave própria de cada um. | Hoje roda **de forma local**, em um computador da mesma rede do dispositivo (Seção 1.2). |
+| **Banco de dados e login (Supabase)** | Guarda as leituras e os cadastros e controla quem entra no painel. | Serviço na internet; plano gratuito de teste. |
+| **Painel de acompanhamento** (dashboard) | Quem trabalha na prefeitura vê os refúgios, o histórico, os dispositivos e a manutenção. | Abre no navegador do computador, com e-mail e senha dados pela administração. |
+| **Aplicativo da população** | A pessoa procura o refúgio mais próximo e vê o nível de conforto. | Abre no navegador ou é instalado no celular Android. |
+| **Computador e celular** | Usar o painel e o aplicativo. | Equipamentos complementares, não incluídos no kit. |
+
+*Fonte: Autoria própria (2026).*
 
 ### 1.2. Requisitos de Conectividade
 *Liste as redes, protocolos de comunicação (ex.: Wi-Fi 2.4GHz, MQTT, ESP-NOW, Bluetooth, HTTP/REST), portas e especificações de back-end/broker necessários para o funcionamento contínuo da solução.*

@@ -48,7 +48,7 @@ Este é o conteúdo da tabela de componentes da Seção 1.1. Quantidades são **
 | 14 | Transistor T8L05 (regulador de 5 V, encapsulamento TO-92) | 1 | Reduz a tensão da bateria de 8 V para 5 V | **Fora da BOM** (a BOM prevê o LM2596 e o carregador JL-1P) | O esquema v3 o desenha como "Voltage Regulator 5V T8L05" |
 | 15 | Antena Wi-Fi 2,4 GHz externa, com conector SMA | 1 | Envio das leituras por MQTT (ligada ao módulo ESP-32U) | **Fora da BOM** | Foto de 18/11/2026 |
 
-**Itens do esquema v3 que não aparecem na foto de 18/11/2026** (o grupo disse que o esquema é igual ao montado; faltam as especificações): receptáculo de 220 V, **fonte de 5 V "S-360-60"** (a BOM trata essa referência como a fonte de 12 V), **bateria de 8 V** e **chave ON-OFF de alavanca**. Entram na tabela da Seção 1.1 se estiverem montados.
+**Itens do esquema v3 que não aparecem na foto de 18/11/2026** (o grupo disse que o esquema é igual ao montado; faltam as especificações): receptáculo de 220 V, **fonte de 5 V "S-360-60"** (a BOM trata essa referência como a fonte de 12 V), **bateria de 8 V** e **chave ON-OFF de alavanca**. **Decisão do grupo (18/11/2026): entram na tabela da Seção 1.1 exatamente como no esquema** (itens 16 a 19 do manual), com as especificações que o esquema traz.
 
 Alimentação do protótipo: **três fontes** (tomada, bateria de 8 V e USB), com o **módulo comutador X801** escolhendo sozinho entre a tomada e a bateria. Na foto de 18/11/2026 aparecem o conector DC, o X801, o zener e o T8L05, e o ESP está ligado pelo **cabo USB**. A fonte de 12 V, o LM2596, a bateria 18650 e o carregador JL-1P **da BOM não são os do circuito** (ver D6 e D12).
 
@@ -108,14 +108,13 @@ Estes itens **não entram** na tabela da Seção 1.1 como "incluídos no kit". F
 
 1. **#164 a #166 (manual):** usar a seção 1 como tabela de componentes incluídos, a seção 3 como "previstos, não incluídos" e a seção 4 para a lista de software.
 2. **O que depende de merges de outros cards:** a BOM nova (MR !106), o esquema v3 e o firmware v03 (branch #172) e o servidor (MR !137). Antes de fechar a Seção 1.1, conferir se entraram na `dev` e se os valores continuam iguais.
-3. **O que ainda falta confirmar para fechar o manual** (só o que muda o texto; o que é da BOM ou de outro card fica nas divergências, sem ação aqui):
-   - **Bateria:** o tipo e a tensão (o esquema diz 8 V), e se está montada.
-   - **Fonte de 5 V (S-360-60), receptáculo de 220 V e chave ON-OFF:** se estão montados (não aparecem na foto de 18/11) e as especificações da fonte.
-   - **Diodo zener:** o modelo e a tensão.
-   - **Jumpers:** a **quantidade** de cada tipo (macho-macho e macho-fêmea).
-   - **Protoboard:** se é uma só ou duas unidas (a foto mostra duas).
-   - **Merges:** a BOM nova (!106), o esquema v3 e o firmware v03 (branch do #172) e o servidor (!137). Quando entrarem na `dev`, reconferir os valores.
+3. **O que ainda falta para fechar o manual.** O grupo pediu para manter **exatamente como na foto e no esquema v3**, então o que não aparece na foto entra como está no esquema, e o que não tem registro fica dito como tal no manual:
+   - **Jumpers:** a quantidade fica "conforme a montagem" (não foi contada).
+   - **Diodo zener:** o modelo e a tensão não estão registrados (o manual diz isso).
+   - **Bateria de 8 V:** o tipo não está registrado (o manual diz só "8 V").
+   - **Protoboard:** o manual diz "tamanho normal".
+   - **Merges:** a BOM nova (!106), o esquema v3 e o firmware v03 (branch do #172) e o servidor (!137). Quando entrarem na `dev`, reconferir os valores e a Seção 1.2.
 
-   **Resolvido em 18/11/2026:** resistores de 220 Ω, tipos de jumper, protoboard de tamanho normal, gabinete 3D inexistente (fora do kit), IDE fora do manual, servidor MQTT local (Seção 1.2), endereço do LCD (o firmware detecta 0x27 ou 0x3F), **botão inexistente**, **o módulo comutador X801, o conector DC, o zener, o T8L05 e a antena Wi-Fi** (identificados pelo grupo) e o fato de o circuito do esquema v3 ser o montado.
+   **Resolvido em 18/11/2026:** resistores de 220 Ω, tipos de jumper, protoboard de tamanho normal, gabinete 3D inexistente (fora do kit), IDE fora do manual, servidor MQTT local (Seção 1.2), endereço do LCD (o firmware detecta 0x27 ou 0x3F), **botão inexistente**, **o módulo comutador X801, o conector DC, o zener, o T8L05 e a antena Wi-Fi** (identificados pelo grupo), o fato de o circuito do esquema v3 ser o montado e **a Seção 1.1 do manual escrita (card #166)**.
 4. **BOM:** a BOM é do grupo e **este card não a altera**. A BOM do #185 resolveu o sensor e acrescentou o OLED e a bateria 18650; as divergências restantes (a placa D1, o LCD D4, o LoRa D5, o pull-up D2, o kit D11 e a alimentação D6 e D12) ficam **só registradas**, sem pedido de alteração.
 5. **#167:** a conferência final contra o protótipo físico vai resolver os itens "a confirmar na bancada" (resistores, jumpers, protoboard, modelo da placa e o botão do D13).
