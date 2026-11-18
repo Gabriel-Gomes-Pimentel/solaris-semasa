@@ -16,6 +16,7 @@ import {
 } from "@solaris/compartilhado";
 import type { CSSProperties } from "react";
 import { AvisoOficial, SeloNivel, SeloStatus } from "./refugios/Selos.tsx";
+import { ORIGEM_DOS_DADOS } from "./dados/banco.ts";
 
 /** Uma linha da tabela, com os valores já calculados. */
 interface LinhaRefugio {
@@ -44,7 +45,7 @@ export function VisaoGeral() {
       <header className="cabecalho revela">
         <p className="painel-texto-sobrelinha sobrelinha">Hoje, 29/10/2026</p>
         <h1 className="painel-texto-titulo">Visão geral dos refúgios</h1>
-        <p className="painel-texto-tabela apoio">Base do protótipo · dados simulados · atualizado às {horaDe(AGORA)}</p>
+        <p className="painel-texto-tabela apoio">Base do protótipo · {ORIGEM_DOS_DADOS.toLowerCase()} · atualizado às {horaDe(AGORA)}</p>
       </header>
 
       <div className="tabela-rolavel revela" style={{ "--i": 1 } as CSSProperties}>

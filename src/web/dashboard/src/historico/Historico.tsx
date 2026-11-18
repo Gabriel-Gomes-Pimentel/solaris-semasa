@@ -7,6 +7,7 @@ import { useState, type CSSProperties } from "react";
 import { AGORA, LIMITES, formatarNumero, refugios } from "@solaris/compartilhado";
 import { AvisoOficial, SeloNivel } from "../refugios/Selos.tsx";
 import { GraficoHistorico } from "./GraficoHistorico.tsx";
+import { ORIGEM_DOS_DADOS } from "../dados/banco.ts";
 import {
   dataCompleta,
   duracao,
@@ -60,7 +61,7 @@ export function Historico({ refugioInicial }: { refugioInicial: string | null })
           <p className="painel-texto-sobrelinha sobrelinha">Histórico</p>
           <h1 className="painel-texto-titulo">Como o refúgio protegeu do calor</h1>
           <p className="painel-texto-tabela apoio">
-            Compare {medida === "temperatura" ? "a temperatura dentro do refúgio com a da rua" : "a umidade dentro do refúgio com os limites"} e veja quando ele entrou em Atenção ou Grave. Dados simulados, uma leitura por hora.
+            Compare {medida === "temperatura" ? "a temperatura dentro do refúgio com a da rua" : "a umidade dentro do refúgio com os limites"} e veja quando ele entrou em Atenção ou Grave. {ORIGEM_DOS_DADOS}.
           </p>
         </div>
       </header>
@@ -110,8 +111,8 @@ export function Historico({ refugioInicial }: { refugioInicial: string | null })
         {!janela
           ? "Escolha uma data inicial que não seja depois da data final."
           : primeira && ultima
-            ? `Mostrando ${dataCompleta(Date.parse(primeira.coletada_em))} a ${dataCompleta(Date.parse(ultima.coletada_em))} · ${leituras.length} leituras · ${refugio.nome}. Há dados simulados de ${dataCompleta(Date.parse(`${primeiroDia()}T12:00:00-03:00`))} a ${dataCompleta(Date.parse(AGORA))}.`
-            : `Nenhuma leitura de ${refugio.nome} neste período. Há dados simulados de ${dataCompleta(Date.parse(`${primeiroDia()}T12:00:00-03:00`))} a ${dataCompleta(Date.parse(AGORA))}.`}
+            ? `Mostrando ${dataCompleta(Date.parse(primeira.coletada_em))} a ${dataCompleta(Date.parse(ultima.coletada_em))} · ${leituras.length} leituras · ${refugio.nome}. Há dados de ${dataCompleta(Date.parse(`${primeiroDia()}T12:00:00-03:00`))} a ${dataCompleta(Date.parse(AGORA))}.`
+            : `Nenhuma leitura de ${refugio.nome} neste período. Há dados de ${dataCompleta(Date.parse(`${primeiroDia()}T12:00:00-03:00`))} a ${dataCompleta(Date.parse(AGORA))}.`}
       </p>
 
       {falha ? (

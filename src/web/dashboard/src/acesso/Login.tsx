@@ -6,7 +6,7 @@ import { AnimatePresence, motion, useAnimationControls } from "framer-motion";
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { usuarios } from "@solaris/compartilhado";
 import { CURVA, botao } from "../movimento.ts";
-import { SENHA_DE_DEMONSTRACAO, entrar, type MotivoDeFalha, type Sessao } from "./autenticacao.ts";
+import { SENHA_DE_DEMONSTRACAO, entrarNoPainel, type MotivoDeFalha, type Sessao } from "./autenticacao.ts";
 import type { MotivoDeEntrada } from "./rotas.ts";
 
 interface Props {
@@ -45,9 +45,9 @@ export function Login({ motivo, aoEntrar }: Props) {
     else if (erro?.campoSenha) campoSenha.current?.focus();
   }, [erro]);
 
-  function enviar(evento: FormEvent) {
+  async function enviar(evento: FormEvent) {
     evento.preventDefault();
-    const resultado = entrar(email, senha, Date.now());
+    const resultado = await entrarNoPainel(email, senha, Date.now());
     if (resultado.ok) aoEntrar(resultado.sessao);
     else {
       setErro(resultado);
