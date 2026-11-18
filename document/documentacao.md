@@ -1778,3 +1778,40 @@ Nos primeiros segundos, os pontos ficam praticamente sobre a curva. A primeira l
 <p align="center">Fonte: Autoria própria, com os dados da coleta de 16 de novembro de 2026 e a equação da Seção 6.6.</p>
 
 As duas curvas têm a mesma forma, com subida rápida no início e aproximação cada vez mais lenta de um valor final. O que muda é esse valor final. A curva teórica se aproxima de 5 V, enquanto os pontos medidos se aproximam de um valor perto de 4,3 V, já que a tensão sobe só 0,18 V nos dez últimos pontos. Por isso, a diferença entre medida e teoria deixa de crescer no fim da coleta. As possíveis causas dessa diferença, como a tensão real da fonte, a tolerância dos componentes e o início da cronometragem, ainda não foram verificadas e ficam para a interpretação dos resultados, que segue o método definido antes da coleta em [metodo-interpretacao.md](outros/circuito-rc/metodo-interpretacao.md).
+
+### 6.7. Interpretação e conclusão
+
+Os dados experimentais apresentam o comportamento esperado para a carga de um capacitor: a tensão cresce rapidamente no início e depois se aproxima de um valor final de forma cada vez mais lenta. A alimentação utilizada foi a saída nominal de 5 V da ESP32. Já o valor de 0,08 V medido antes do ensaio corresponde à tensão residual no capacitor após a descarga e não à tensão da fonte. Essa distinção é necessária para interpretar corretamente a condição inicial da coleta.
+
+A constante de tempo experimental foi estimada pelo instante em que a tensão atingiu 63,2% da variação entre a condição inicial e a tensão final adotada. Como a tensão real da fonte não foi medida separadamente durante o ensaio e a última leitura foi de 4,31 V, foram mantidas as duas referências previstas no método de interpretação: os 5 V nominais da alimentação e o último valor observado. Para uma tensão inicial de 0,08 V, a tensão-alvo é calculada pela expressão a seguir.
+
+```math
+V_{alvo} = 0{,}08 + 0{,}632\left(V_{final} - 0{,}08\right)
+```
+
+Com *V*<sub>final</sub> = 5 V, a tensão-alvo é 3,19 V. Esse valor fica entre as leituras de 3,18 V aos 76,28 s e 3,29 V aos 82,27 s. A interpolação linear entre esses dois pontos fornece uma constante de tempo experimental de aproximadamente 76,8 s.
+
+```math
+\tau_{exp,5V} = 76{,}28 + \frac{3{,}189 - 3{,}18}{3{,}29 - 3{,}18}\left(82{,}27 - 76{,}28\right) \approx 76{,}8 \ \text{s}
+```
+
+Ao usar 4,31 V, a última tensão registrada, a tensão-alvo passa a ser 2,75 V. Ela fica entre as leituras de 2,72 V aos 56,78 s e 2,80 V aos 59,78 s. A mesma interpolação resulta em uma constante de tempo experimental de aproximadamente 58,0 s.
+
+```math
+\tau_{exp,4{,}31V} = 56{,}78 + \frac{2{,}753 - 2{,}72}{2{,}80 - 2{,}72}\left(59{,}78 - 56{,}78\right) \approx 58{,}0 \ \text{s}
+```
+
+<p align="center">Tabela 22 – Estimativas da constante de tempo experimental</p>
+
+| Referência para a tensão final | Tensão-alvo | Leituras usadas na interpolação | τ experimental | Diferença para 58,1 s | Diferença percentual |
+|---|---:|---|---:|---:|---:|
+| Saída nominal de 5 V | 3,19 V | 3,18 V aos 76,28 s e 3,29 V aos 82,27 s | 76,8 s | +18,7 s | 32,2% |
+| Última leitura de 4,31 V | 2,75 V | 2,72 V aos 56,78 s e 2,80 V aos 59,78 s | 58,0 s | −0,1 s | 0,1% |
+
+<p align="center">Fonte: Autoria própria, com os dados da coleta de 16 de novembro de 2026.</p>
+
+Quando os 5 V nominais são usados como referência final, a constante de tempo experimental fica 32,2% acima dos 58,1 s calculados para o circuito. Quando a comparação considera o último valor observado, o resultado fica 0,1% abaixo do valor teórico. A segunda estimativa mostra que a velocidade relativa de carga acompanhou de perto a previsão do projeto, mas não elimina a diferença de tensão absoluta mostrada na Figura 30. Como o ensaio não mediu separadamente a tensão efetiva da fonte nem confirmou que 4,31 V era o valor de equilíbrio do circuito, os dados não permitem atribuir toda a diferença apenas à constante de tempo ou apenas à tensão final.
+
+As possíveis fontes de diferença incluem a tolerância dos resistores e do capacitor, a tensão efetivamente fornecida pela placa, as resistências de contato da protoboard, o atraso entre a energização e o início do cronômetro e a leitura manual do multímetro. Esses fatores são hipóteses compatíveis com o procedimento, mas não foram medidos isoladamente. Uma repetição pode reduzir essa incerteza por meio da medição da tensão da fonte, da resistência e da capacitância reais antes da montagem, além do registro automático de tempo e tensão.
+
+O experimento sustenta o comportamento exponencial previsto para o circuito RC e mostra boa concordância entre a constante de tempo teórica e a estimativa normalizada pelo valor final observado. Entretanto, a tensão medida permaneceu abaixo da curva calculada com 5 V. Assim, a montagem e a coleta confirmam a forma e a escala temporal esperadas para a carga do capacitor, enquanto a diferença na tensão final deve permanecer registrada como limitação do ensaio.
