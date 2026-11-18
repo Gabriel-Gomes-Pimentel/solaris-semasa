@@ -25,12 +25,12 @@
 
 ### 1.1. Componentes Externos
 
-> **Estado:** a Figura 1 está pronta (card #165). A tabela de componentes será escrita no card #166, **com os mesmos números da Figura 1 (1 a 10)**. O levantamento que as alimenta está em [`outros/levantamento-componentes-manual.md`](outros/levantamento-componentes-manual.md).
+> **Estado:** a Figura 1 está pronta (card #165). A tabela de componentes será escrita no card #166, **com os mesmos números da Figura 1 (1 a 15)**. O levantamento que as alimenta está em [`outros/levantamento-componentes-manual.md`](outros/levantamento-componentes-manual.md).
 
 *Liste e descreva todos os componentes físicos, hardware, dispositivos complementares (microcontroladores, computadores, tablets, smartphones) e serviços em nuvem / softwares / IDEs utilizados na solução.*
 
-*Figura 1: Componentes do kit do dispositivo no protótipo físico, numerados como na tabela de componentes abaixo. O LED amarelo fica atrás do verde, e o GPS está instalado, mas ainda não funciona.*
-![Figura 1 - Componentes do kit do dispositivo, numerados de 1 a 10](assets/prototipo-fisico/fotos/figura-1-componentes-do-kit.jpeg)
+*Figura 1: Componentes do kit do dispositivo no protótipo físico, numerados como na tabela de componentes abaixo. O GPS está instalado, mas ainda não funciona. A fonte de 5 V, o receptáculo de 220 V, a bateria de 8 V e a chave ON-OFF do esquema elétrico não aparecem nesta foto.*
+![Figura 1 - Componentes do kit do dispositivo, numerados de 1 a 15](assets/prototipo-fisico/fotos/figura-1-componentes-do-kit.jpeg)
 *Fonte: Autoria própria (2026), com fotografia do protótipo físico e marcações numéricas.*
 
 **Tabela de Componentes Incluídos no Kit (Exemplo de Preenchimento):**
