@@ -1201,6 +1201,23 @@ Após executar os testes, relacionar os resultados observados e as evidências d
 
 <p align="center">Fonte: Autoria própria, com base no firmware da Sprint 3, no servidor do Solaris e na Seção 3.4.2.</p>
 
+#### Casos de uso e de teste
+
+&emsp;Os casos da Tabela 18 são procedimentos planejados, sem resultado atribuído: o resultado de cada um é registrado, com a sua evidência, depois da execução na bancada. Todos partem da configuração da Tabela 17, e a coluna de configuração indica só o que muda em cada caso. Os níveis seguem a RN02: confortável quando a temperatura está abaixo de 29 °C e a umidade é de 40% ou mais, atenção a partir de 29 °C ou com umidade abaixo de 40%, e grave a partir de 32 °C ou com umidade abaixo de 30%. Os casos de sucesso, do CT23 ao CT28, verificam o caminho completo da leitura: partida, publicação, exibição local, entrada booleana e registro no servidor.
+
+<div align="center"><sub>Tabela 18 – Casos de teste do protótipo físico com MQTT e I2C</sub></div>
+
+| CT | Configuração do ambiente | Ação do usuário | Resposta esperada do sistema | RF e RN |
+|---|---|---|---|---|
+| CT23 | Configuração base (Tabela 17), com o servidor em execução e o ESP32 desligado. | Ligar o ESP32 pelo cabo USB e abrir o Monitor Serial a 115200 baud. | O Serial registra o início de cada componente (`AHT10 inicializado em 0x38.`, `LCD 16x2 encontrado em 0x…` e `OLED encontrado em 0x…`), depois `Wi-Fi conectado. IP: …`, `Sincronizacao do relogio via NTP solicitada.` e `Conectado ao broker MQTT.`. O terminal do servidor registra `<id> conectou`. | RF008 e RF012 |
+| CT24 | Configuração base, com o ESP32 conectado ao broker (CT23) e o AHT10 respondendo. | Manter o dispositivo ligado por pelo menos 2 min, sem alterar o ambiente, e registrar as linhas de publicação do Serial. | A cada 30 s o Serial mostra `MQTT publicado em solaris/dispositivos/<id>/leituras:` seguido de um JSON com `id`, `temperatura_c`, `umidade_pct`, `coletada_em` em ISO 8601 com fuso (`-03:00`) e `estado_operacional` igual a `em_operacao`. | RF009, RF010 e RF013; RN08 e RN24 |
+| CT25 | Configuração base, com o ambiente em condição confortável (temperatura abaixo de 29 °C e umidade a partir de 40%) e o ESP32 publicando. | Comparar, no mesmo instante, o LCD, o OLED, o LED aceso e a última mensagem publicada no Serial. | O LCD e o OLED mostram temperatura e umidade compatíveis com a mensagem, considerando o arredondamento e o ciclo de leitura de 2 s, e o nível `CONFORTAVEL`. O LED verde fica aceso, e os outros dois, apagados. | RF004 e RF005; RN02 e RN03 |
+| CT26 | Configuração base, com o ESP32 publicando e a umidade em 30% ou mais. | Aquecer o AHT10, por exemplo com ar morno, até a temperatura ficar entre 29 °C e 32 °C. | O LCD e o OLED mostram `ATENCAO`, o LED amarelo fica aceso sem piscar, e a mensagem publicada em seguida traz `temperatura_c` entre 29 e 32 e `em_operacao`. | RF004, RF005 e RF010; RN02 |
+| CT27 | Configuração base, com o botão entre o GPIO 27 e o GND e o Monitor Serial aberto. | Pressionar e soltar o botão uma vez. | O Serial registra uma única linha `Entrada booleana estabilizada: true (pressionada)` ao pressionar e uma única linha `Entrada booleana estabilizada: false (solta)` ao soltar, mesmo com a oscilação do contato. O OLED mostra `ENTRADA: ON` enquanto o botão está pressionado e `ENTRADA: OFF` depois. | Entrada de teste, sem RF |
+| CT28 | Configuração base, com o terminal do servidor visível e o banco acessível. | Aguardar uma publicação do ESP32 (CT24) e consultar as leituras do dispositivo no banco. | O terminal do servidor registra `<id>: leitura registrada`. A consulta devolve a leitura com o id do dispositivo, a data e a hora da coleta, `em_operacao` e a temperatura e a umidade iguais às do Serial, com uma casa decimal. | RF010, RF012 e RF017; RN08 e RN10 |
+
+<p align="center">Fonte: Autoria própria, com base nas Seções 3.3.1 e 3.3.2, no firmware da Sprint 3 e no servidor do Solaris.</p>
+
 ### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)	
 
 _Aqui você deve registrar diversas situações de uso de seu sistema como um todo, indicando exemplos de ação do usuário e resposta do sistema, apontando como o ambiente deverá estar configurado para receber a ação e produzir a resposta. Estes registros serão utilizados para testar seu sistema, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de falha nos comportamentos do sistema. <br>
