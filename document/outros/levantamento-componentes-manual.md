@@ -118,3 +118,33 @@ Estes itens **não entram** na tabela da Seção 1.1 como "incluídos no kit". F
    **Resolvido em 18/11/2026:** resistores de 220 Ω, tipos de jumper, protoboard de tamanho normal, gabinete 3D inexistente (fora do kit), IDE fora do manual, servidor MQTT local (Seção 1.2), endereço do LCD (o firmware detecta 0x27 ou 0x3F), **botão inexistente**, **o módulo comutador X801, o conector DC, o zener, o T8L05 e a antena Wi-Fi** (identificados pelo grupo), o fato de o circuito do esquema v3 ser o montado e **a Seção 1.1 do manual escrita (card #166)**.
 4. **BOM:** a BOM é do grupo e **este card não a altera**. A BOM do #185 resolveu o sensor e acrescentou o OLED e a bateria 18650; as divergências restantes (a placa D1, o LCD D4, o LoRa D5, o pull-up D2, o kit D11 e a alimentação D6 e D12) ficam **só registradas**, sem pedido de alteração.
 5. **#167:** a conferência final contra o protótipo físico vai resolver os itens "a confirmar na bancada" (resistores, jumpers, protoboard, modelo da placa e o botão do D13).
+
+## 6. Conferência do manual contra o protótipo e a BOM (card #167, 18/11/2026)
+
+O grupo confirmou que o protótipo físico é **exatamente o da foto de 18/11/2026**. Cada item da Tabela 1 do manual foi conferido assim:
+
+| Item | Conferido na foto | Conferido na BOM (!106) | Observação |
+|:-:|:-:|---|---|
+| 1 Placa ESP32 (ESP-32U) | Sim (inscrição no módulo) | SEM-102 diverge (ESP32-S3) | Diferença explicada no manual |
+| 2 AHT10 | Sim | SEM-115 | Só na BOM do !106 |
+| 3 GPS com antena | Sim | OPC-102 (opcional) | "Instalado, ainda sem função" |
+| 4 LCD 16×2 | Sim | Não consta | Diferença explicada no manual |
+| 5 OLED | Sim | SEM-116 | Só na BOM do !106 |
+| 6 LEDs (3) | Sim (verde, amarelo e vermelho) | SEM-111 | |
+| 7 Resistores 220 Ω (3) | Sim (3) | SEM-103 | Valor confirmado pelo grupo |
+| 8 Protoboard | Sim | Não consta | |
+| 9 Fios jumper | Sim | Não consta | Quantidade não contada |
+| 10 Cabo USB (micro-USB) | Sim | Não consta | |
+| 11 Conector DC | Sim | Não consta | |
+| 12 Módulo comutador X801 | Sim | Não consta | Função informada pelo grupo |
+| 13 Diodo zener | Sim | Não consta | Modelo e tensão não registrados |
+| 14 Transistor T8L05 | Sim | Não consta | Função informada pelo grupo |
+| 15 Antena Wi-Fi (SMA) | Sim | Não consta | Função informada pelo grupo |
+| 16 Fonte de 5 V | **Não aparece** | SEM-201 (fonte de 12 V) | Só no esquema v3 |
+| 17 Receptáculo de 220 V | **Não aparece** | SEM-204 | Só no esquema v3 |
+| 18 Bateria de 8 V | **Não aparece** | Prevê 18650 | Só no esquema v3 |
+| 19 Chave ON-OFF | **Não aparece** | SEM-207 | Só no esquema v3 |
+
+**Corrigido no manual nesta revisão** (afirmações que contradiziam o protótipo): os exemplos do template com furadeira, buchas e base circular (Seção 2), os passos que diziam que o dispositivo cria uma rede Wi-Fi própria (Seção 4, o do Solaris não cria), o "acionamento de atuadores" (o Solaris não tem) e o problema de "atuador não responde" (Seção 7), o "Case 3D" como se existisse (Seção 6) e a referência à Seção 4 para o endereço do servidor (agora Seção 1.2).
+
+**Dependência de merge:** os códigos SEM-115 e SEM-116 só existem na BOM do !106. Se o manual for mesclado antes dele, a Tabela 1 cita códigos que a BOM da `dev` ainda não tem.

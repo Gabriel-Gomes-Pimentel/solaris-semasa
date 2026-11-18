@@ -12,7 +12,7 @@
 
 | Data | Versão | Autor | Resumo da Atividade / Alterações |
 | :---: | :---: | :--- | :--- |
-| 18/11/2026 | 0.1 | Vito Giuliano Martins Pinheiro | Criação do manual a partir do template, com as seções preparatórias (Sprint 3) |
+| 18/11/2026 | 0.1 | Vito Giuliano Martins Pinheiro | Criação do manual a partir do template, com a Figura 1, a Seção 1.1 (componentes do kit, o que não vem no kit e softwares) e a revisão contra o protótipo físico e a lista de materiais (Sprint 3) |
 
 ---
 
@@ -90,7 +90,7 @@ Os números de 1 a 15 da Tabela 1 são os mesmos da Figura 1. Os itens de 16 a 1
 *Fonte: Autoria própria (2026).*
 
 ### 1.2. Requisitos de Conectividade
-*Liste as redes, protocolos de comunicação (ex.: Wi-Fi 2.4GHz, MQTT, ESP-NOW, Bluetooth, HTTP/REST), portas e especificações de back-end/broker necessários para o funcionamento contínuo da solução.*
+O dispositivo precisa de uma rede Wi-Fi e de um servidor para enviar as leituras:
 
 * **Protocolos de Rede:** Wi-Fi 802.11 b/g/n, na faixa de 2,4 GHz (rascunho da Sprint 3)
 * **Protocolos de Aplicação:** MQTT 3.1.1, com mensagens em JSON (rascunho da Sprint 3)
@@ -100,7 +100,7 @@ Os números de 1 a 15 da Tabela 1 são os mesmos da Figura 1. Os itens de 16 a 1
 
 ## 2. Guia de Montagem
 
-> **Estado:** texto-guia do template. O preenchimento está previsto para a Sprint 4.
+> **Estado:** orientação do template, para quem escreve; será substituída na Sprint 4. Os exemplos de ferramentas e de montagem do template (furadeira, buchas e base circular) foram retirados, porque descrevem outro produto: o protótipo do Solaris é montado em uma protoboard.
 
 > 📌 **Cronograma de Preenchimento:**
 > * **Entrega Oficial e Consolidada:** Sprint 4 — O protótipo físico estará montado e integrado.
@@ -108,31 +108,15 @@ Os números de 1 a 15 da Tabela 1 são os mesmos da Figura 1. Os itens de 16 a 1
 
 Descreva passo a passo como montar fisicamente os dispositivos IoT de sua solução, mencionando os componentes listados na Seção 1. Utilize diagramas, esquemáticos elétricos (Fritzing/Wokwi) e fotografias para ilustrar o processo de montagem. Liste também todas as ferramentas necessárias.
 
-*Figura 2: Representação das ferramentas e insumos necessários para a montagem, não incluídos no kit (Sprint 4).*
-
-**Tabela de Ferramentas e Insumos Exclusos (Exemplo de Preenchimento):**
-
-| Item | Ferramenta / Insumo | Quantidade Recomendada | Aplicação no Processo de Montagem |
-| :---: | :--- | :---: | :--- |
-| **1** | Furadeira Elétrica | 1x | Perfuração da superfície para fixação das bases. |
-| **2** | Buchas de Fixação | Conforme necessidade | Suporte de fixação em paredes ou pisos rígidos. |
-| **3** | Parafusos Phillips | Conforme necessidade | Fixação física do suporte. |
-| **4** | Lápis de Marcação | 1x | Demarcação dos pontos de furação na superfície. |
-| **5** | Chave de Fenda Plana ($\ominus$) | 1x | Ajuste e aperto de parafusos de fenda simples. |
-| **6** | Chave de Fenda Cruzada ($\oplus$ / Phillips) | 1x | Ajuste de parafusos de cabeça cruzada. |
-| **7** | Punção / Perfurador Guia | 1x | Marcação inicial de centro antes de furar. |
-
 ### Passo a Passo para Montagem Física:
-1. **Etapa 1:** Marque o local de fixação utilizando o lápis de marcação.
-2. **Etapa 2:** Realize a perfuração na superfície com a furadeira e insira as buchas de fixação.
-3. **Etapa 3:** Fixe a base circular alinhando os parafusos e utilizando a chave de fenda adequada ($\oplus$ ou $\ominus$).
-4. **Etapa 4:** Faça as conexões elétricas e encaixe os módulos nos divisores de sinal/alimentação.
+
+O passo a passo será escrito na Sprint 4.
 
 ---
 
 ## 3. Guia de Instalação
 
-> **Estado:** texto-guia do template. O preenchimento está previsto para a Sprint 4.
+> **Estado:** orientação do template, para quem escreve; será substituída na Sprint 4.
 
 > 📌 **Cronograma de Preenchimento:**
 > * **Entrega Oficial e Consolidada:** Sprint 4.
@@ -148,7 +132,7 @@ Descreva passo a passo como instalar os dispositivos IoT no espaço físico adeq
 
 ## 4. Guia de Configuração
 
-> **Estado:** texto-guia do template. O preenchimento está previsto para a Sprint 4.
+> **Estado:** orientação do template, para quem escreve; será substituída na Sprint 4. Os passos de exemplo do template foram retirados, porque dizem que o dispositivo cria uma rede Wi-Fi própria para a configuração, e o do Solaris não cria: o Wi-Fi, o endereço do servidor e a chave são gravados no programa do dispositivo.
 
 > 📌 **Cronograma de Preenchimento:**
 > * **Entrega Oficial e Consolidada:** Sprint 4.
@@ -156,16 +140,12 @@ Descreva passo a passo como instalar os dispositivos IoT no espaço físico adeq
 
 Descreva passo a passo como configurar os dispositivos IoT utilizando os equipamentos devidos (ex.: smartphone/computador acessando o servidor embarcado ou a página na nuvem). Utilize fotografias, prints de tela e/ou desenhos técnicos para ilustrar o processo de configuração.
 
-1. **Passo 1:** Energizar o dispositivo no local de instalação.
-2. **Passo 2:** Conectar-se ao Access Point gerado pelo dispositivo (ex.: via Wi-Fi Manager).
-3. **Passo 3:** Inserir credenciais da rede local Wi-Fi e configurações do Broker MQTT (Endereço, Porta, Tópicos).
-4. **Passo 4:** Validar o recebimento dos primeiros pacotes no Dashboard/Servidor NUVEM.
 
 ---
 
 ## 5. Guia de Operação
 
-> **Estado:** texto-guia do template. O preenchimento está previsto para a Sprint 4.
+> **Estado:** orientação do template, para quem escreve; será substituída na Sprint 4.
 
 > 📌 **Cronograma de Preenchimento:**
 > * **Entrega Oficial e Consolidada:** Sprint 4.
@@ -174,15 +154,15 @@ Descreva passo a passo como configurar os dispositivos IoT utilizando os equipam
 Descreva os fluxos de operação entre interface e dispositivos IoT. Utilize fotografias, prints de tela e/ou desenhos técnicos para ilustrar os processos.
 
 * **Leitura de Sensores:** Indique o funcionamento das telas e como fazer a leitura dos dados coletados pelos sensores em tempo real.
-* **Acionamento de Atuadores:** Descreva como disparar ações no ambiente através dos atuadores (ex.: botões no dashboard, regras automáticas).
-* **Reconhecimento de Estados do Sistema:** Explique os sinalizadores do sistema (ex.: LEDs de status indicando conexão Wi-Fi, erros ou transmissão de dados).
+* **Acionamento de Atuadores:** o Solaris não tem atuadores; esta parte não se aplica.
+* **Reconhecimento de Estados do Sistema:** Explique os sinalizadores do sistema (no Solaris, os LEDs verde, amarelo e vermelho indicam o nível de conforto, e o amarelo piscando indica falha do sensor).
 * **Tratamento de Imprecisões e Erros:** Indique informações relacionadas à imprecisão de leituras/localizações e como o usuário deve contornar tais situações.
 
 ---
 
 ## 6. Como Descartar Este Dispositivo
 
-> **Estado:** texto-guia e tabela de exemplo do template. O plano de descarte será escrito na Sprint 3 (rascunho) e na Sprint 4 (entrega).
+> **Estado:** orientação do template e tabela de descarte em rascunho. O plano será completado na Sprint 4.
 
 > 📌 **Cronograma de Preenchimento:**
 > * **Rascunho / Planejamento:** Sprint 3.
@@ -191,17 +171,19 @@ Descreva os fluxos de operação entre interface e dispositivos IoT. Utilize fot
 
 Posicione aqui seu plano de descarte, relacionando instruções, cuidados ao manipular e listando cada grupo de componentes com uma maneira adequada de descarte consciente.
 
+**Tabela 4 – Descarte consciente por grupo de componentes**
+
 | Grupo de Componentes | Tipo de Material | Instrução de Descarte Consciente |
 | :--- | :--- | :--- |
 | **Placas Eletrônicas / ESP32 / Sensores** | Lixo Eletrônico (E-lixo) | Encaminhar a pontos de coleta específicos (Ecopontos) para reciclagem de placas eletrônicas. |
-| **Baterias / Acumuladores / Pilhas** | Resíduo Químico / Perigoso | Entrega em postos de logística reversa de pilhas e baterias conforme legislação ambiental. |
-| **Estrutura / Case 3D / Cabos** | Plásticos / Polímeros | Separar conforme a resina sintética utilizada (ex.: PLA, ABS, PVC) e encaminhar para reciclagem plástica. |
+| **Baterias / Acumuladores / Pilhas** (a bateria de 8 V do dispositivo) | Resíduo Químico / Perigoso | Entrega em postos de logística reversa de pilhas e baterias conforme legislação ambiental. |
+| **Cabos, fios jumper, protoboard e, quando existir, o gabinete impresso em 3D** | Plásticos / Polímeros | Separar conforme a resina sintética utilizada (ex.: PLA, ABS, PVC) e encaminhar para reciclagem plástica. |
 
 ---
 
 ## 7. Troubleshooting
 
-> **Estado:** texto-guia do template. O preenchimento está previsto para a Sprint 4.
+> **Estado:** orientação do template, para quem escreve; será substituída na Sprint 4.
 
 > 📌 **Cronograma de Preenchimento:**
 > * **Entrega Oficial e Consolidada:** Sprint 4.
@@ -209,12 +191,13 @@ Posicione aqui seu plano de descarte, relacionando instruções, cuidados ao man
 
 Liste as situações de falha mais comuns da sua solução (tais como falta de conectividade, falta de bateria, componente inoperante etc.) e indique ações para solução desses problemas.
 
+**Tabela 5 – Problemas comuns e soluções**
+
 | # | Problema | Possível Solução |
 | :---: | :--- | :--- |
 | **1** | Falta de conectividade com a rede Wi-Fi | Verificar se as credenciais cadastradas estão corretas e aproximar o dispositivo do roteador. |
-| **2** | Perda de comunicação com o Broker MQTT | Checar o endereço e porta do servidor broker na Seção 4 e reiniciar o microcontrolador. |
-| **3** | Sensor apresentando dados zerados ou inconsistentes | Verificar se há jumpers soltos no circuito conforme o Guia de Montagem (Seção 2). |
-| **4** | Atuador não responde aos comandos da interface | Confirmar se a alimentação do módulo atuador está ligada e se os tópicos MQTT estão alinhados. |
-| **5** | Dispositivo não liga / Ausência de energia | Verificar a integridade dos cabos de alimentação, tomada ou nível de carga da bateria. |
+| **2** | Perda de comunicação com o Broker MQTT | Checar o endereço e a porta do servidor (Seção 1.2) e reiniciar o dispositivo. |
+| **3** | Sensor apresentando dados zerados ou inconsistentes | Verificar se há fios jumper soltos no circuito (Seção 2, quando escrita). |
+| **4** | Dispositivo não liga / Ausência de energia | Verificar a integridade dos cabos de alimentação, tomada ou nível de carga da bateria. |
 
 <br><br>
