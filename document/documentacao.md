@@ -1680,3 +1680,20 @@ A curva aparece como uma linha contínua no mesmo gráfico dos 50 pontos medidos
 <p align="center">Figura 28 – Tensão no capacitor durante a carga do circuito RC, com os 50 pontos medidos e a curva teórica de 5 V e τ de 58,1 s</p>
 <p align="center"><img src="assets/anexos/circuito-rc-grafico-comparativo.svg" alt="Gráfico com 50 pontos azuis medidos e uma linha laranja da curva teórica; no início os pontos ficam sobre a curva, e depois ficam abaixo dela, chegando a 4,31 V aos 295 s enquanto a curva chega a 4,97 V" width="70%"></p>
 <p align="center">Fonte: Autoria própria, com os dados da coleta de 16 de novembro de 2026 e a equação de Ling, Sanny e Moebs (2016).</p>
+
+Nos primeiros segundos, os pontos ficam praticamente sobre a curva. A primeira leitura, de 0,28 V aos 2,76 s, fica 0,05 V acima do valor teórico, e as leituras até os 15 s ficam no máximo 0,12 V abaixo dele. A partir daí, todos os pontos ficam abaixo da curva, e a diferença cresce ao longo da carga. Ela chega a 0,41 V perto de 60 s e ao valor máximo de 0,69 V aos 178,27 s, e fica em 0,66 V na última leitura (Tabela 20).
+
+<p align="center">Tabela 20 – Tensão medida e tensão teórica em instantes da coleta</p>
+
+| Tempo (s) | Tensão medida (V) | Tensão teórica (V) | Diferença, medida menos teórica (V) |
+|---:|---:|---:|---:|
+| 2,76 | 0,28 | 0,23 | +0,05 |
+| 29,78 | 1,77 | 2,00 | −0,23 |
+| 59,78 | 2,80 | 3,21 | −0,41 |
+| 118,27 | 3,76 | 4,35 | −0,59 |
+| 178,27 | 4,08 | 4,77 | −0,69 |
+| 295,27 | 4,31 | 4,97 | −0,66 |
+
+<p align="center">Fonte: Autoria própria, com os dados da coleta de 16 de novembro de 2026 e a equação da Seção 6.6.</p>
+
+As duas curvas têm a mesma forma, com subida rápida no início e aproximação cada vez mais lenta de um valor final. O que muda é esse valor final. A curva teórica se aproxima de 5 V, enquanto os pontos medidos se aproximam de um valor perto de 4,3 V, já que a tensão sobe só 0,18 V nos dez últimos pontos. Por isso, a diferença entre medida e teoria deixa de crescer no fim da coleta. As possíveis causas dessa diferença, como a tensão real da fonte, a tolerância dos componentes e o início da cronometragem, ainda não foram verificadas e ficam para a interpretação dos resultados, que segue o método definido antes da coleta em [metodo-interpretacao.md](outros/circuito-rc/metodo-interpretacao.md).
