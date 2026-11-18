@@ -340,8 +340,8 @@
 
 | Parte da solução | Dado | Dado pessoal? | Origem | Finalidade | Armazenamento | Retenção |
 |---|---|:---:|---|---|---|---|
-| Dispositivo | Temperatura, umidade, data e hora, identificador do dispositivo e local do refúgio | Não | Sensor | Informar o conforto térmico e formar o histórico do refúgio | Servidor em nuvem da solução | Enquanto durar o programa (dado ambiental) |
-| Painel de gestão | Nome, e-mail institucional, senha armazenada com hash, cookie de sessão e registros de acesso, com endereço IP | Sim | Cadastro feito pelo SEMASA e acesso do servidor ao painel; o endereço IP é registrado automaticamente | Controle de acesso e auditoria | Servidor em nuvem da solução | Cadastro: enquanto durar o vínculo do servidor; cookie: até o fim da sessão; registros de acesso: 6 meses, prazo de referência do Marco Civil da Internet (BRASIL, 2014) |
+| Dispositivo | Temperatura, umidade, data e hora, identificador do dispositivo e local do refúgio | Não | Sensor | Informar o conforto térmico e formar o histórico do refúgio | Banco PostgreSQL no Supabase (nuvem) | Enquanto durar o programa (dado ambiental) |
+| Painel de gestão | Nome, e-mail institucional, senha armazenada com hash, token de sessão e registros de acesso, com endereço IP | Sim | Cadastro feito pelo SEMASA (a administração informa a senha inicial, que o servidor troca no primeiro acesso) e acesso do servidor ao painel; o endereço IP é registrado automaticamente | Controle de acesso e auditoria | Banco PostgreSQL e serviço de login do Supabase (nuvem); o token fica só na aba do navegador | Cadastro: enquanto durar o vínculo do servidor; token de sessão: até fechar a aba; registros de acesso: 6 meses, prazo de referência do Marco Civil da Internet (BRASIL, 2014) |
 | Aplicativo da população (opcional) | Posição do aparelho, arredondada para cerca de 100 m, ou bairro escolhido | Não é coletado: fica só no aparelho | A própria pessoa, depois de permitir a localização ou ao escolher o bairro | Ordenar os refúgios por distância | Só na memória do aplicativo, no aparelho de quem o usa; não vai para o servidor | Até a pessoa fechar o aplicativo |
 | Mapa do aplicativo (OpenStreetMap, serviço de terceiros) | Endereço IP e área mostrada no mapa, nunca as coordenadas da pessoa | Sim, o endereço IP | Pedido das imagens do mapa feito pelo aplicativo e recebido pelo OpenStreetMap, sem passar pelo SEMASA | Mostrar o mapa | Com o terceiro, fora do controle do SEMASA | Definida pelo terceiro |
 
@@ -359,7 +359,7 @@
 
 #### 3.1.6.6 Onde os dados ficam armazenados 
 
-&emsp;Os dados ficam em um servidor em nuvem da solução, sob controle do SEMASA, com acesso restrito aos servidores cadastrados. O provedor e a localização desse servidor serão definidos na arquitetura da solução (Seção 3.3.5). A posição e o bairro do aplicativo não ficam nesse servidor: ficam só na memória do aplicativo, no aparelho da pessoa.
+&emsp;Os dados ficam em um banco de dados PostgreSQL hospedado no **Supabase**, um provedor de nuvem, sob controle do SEMASA e com acesso restrito aos servidores cadastrados. O Supabase é o provedor do MVP, e o projeto está hospedado na região us-east-2 (Ohio, Estados Unidos). Por isso, os dados dos servidores (nome, e-mail institucional, senha em hash e registros de acesso) passam por **transferência internacional de dados** (art. 33 da LGPD). Os dados ambientais dos refúgios, que não são pessoais, ficam no mesmo servidor. A base legal da transferência e as garantias exigidas (por exemplo, cláusulas contratuais padrão, conforme a regulamentação da ANPD) serão definidas com o SEMASA, e a hospedagem definitiva e a região serão confirmadas na arquitetura da solução (Seção 3.3.5), podendo migrar para uma região no Brasil. A posição e o bairro do aplicativo não ficam nesse servidor: ficam só na memória do aplicativo, no aparelho da pessoa.
 
 #### 3.1.6.7 Qual o período de armazenamento dos dados (retenção)
 
@@ -367,11 +367,11 @@
 
 #### 3.1.6.8 Uso de cookies e/ou tecnologias semelhantes
 
-&emsp;A sinalização no próprio dispositivo não usa cookies, e o aplicativo da população também não usa cookies nem grava dados da pessoa no navegador ou no aparelho. O painel de gestão usa apenas um cookie de sessão, estritamente necessário para manter o servidor autenticado: ele é próprio da solução, temporário e apagado ao fim da sessão, na classificação do guia da ANPD (AUTORIDADE NACIONAL DE PROTEÇÃO DE DADOS, 2022). Não há cookies de publicidade, de análise de navegação ou de terceiros.
+&emsp;A sinalização no próprio dispositivo não usa cookies, e o aplicativo da população também não usa cookies nem grava dado da pessoa no navegador ou no aparelho: a única coisa que ele guarda no aparelho é a última lista de refúgios recebida (dado público e ambiental, sem a posição), para mostrar o último dado, como não confirmado, quando falta conexão. O painel de gestão não usa cookie: o token da sessão do servidor fica no armazenamento temporário da aba do navegador (`sessionStorage`), estritamente necessário para manter o servidor autenticado, próprio da solução e apagado ao fechar a aba, na classificação do guia da ANPD (AUTORIDADE NACIONAL DE PROTEÇÃO DE DADOS, 2022). Não há cookies de publicidade, de análise de navegação ou de terceiros.
 
 #### 3.1.6.9 Com quem esses dados são compartilhados (parceiros, fornecedores, subcontratados)
 
-&emsp;Os dados pessoais dos servidores não são vendidos nem cedidos. Eles só passam pelo provedor de nuvem que hospeda a solução, como operador, que trata os dados segundo as instruções do SEMASA (BRASIL, 2018), ou são entregues por exigência legal ou ordem judicial. Os dados ambientais, que não são pessoais, podem ser compartilhados com a Defesa Civil e publicados para a população. O mapa do aplicativo carrega as imagens do OpenStreetMap, um serviço de terceiros: o pedido das imagens revela a esse serviço a área mostrada no mapa e o endereço IP de quem usa o aplicativo, mas não as coordenadas da pessoa, e esses dados ficam com o terceiro, fora do controle do SEMASA. Essa é uma limitação conhecida, e enquadrar o mapa só nos refúgios fica como alternativa a avaliar pelo grupo.
+&emsp;Os dados pessoais dos servidores não são vendidos nem cedidos. Eles só passam pelo Supabase, o provedor de nuvem que hospeda a solução e o serviço de login do painel, como operador, que trata os dados segundo as instruções do SEMASA (BRASIL, 2018), ou são entregues por exigência legal ou ordem judicial. Os dados ambientais, que não são pessoais, podem ser compartilhados com a Defesa Civil e publicados para a população. O mapa do aplicativo carrega as imagens do OpenStreetMap, um serviço de terceiros: o pedido das imagens revela a esse serviço a área mostrada no mapa e o endereço IP de quem usa o aplicativo, mas não as coordenadas da pessoa, e esses dados ficam com o terceiro, fora do controle do SEMASA. Essa é uma limitação conhecida, e enquadrar o mapa só nos refúgios fica como alternativa a avaliar pelo grupo.
 
 #### 3.1.6.10 Informações sobre medidas de segurança adotadas pela empresa
 
@@ -1653,13 +1653,29 @@ V_C(t) = 5 \left(1 - e^{-t/58{,}1}\right)
 
 O enunciado não informa a tolerância dos componentes. Por isso, a constante de tempo do circuito montado pode diferir de 58,1 s, e esse valor serve de referência para a comparação com os dados experimentais. Se a montagem usar componentes com valores diferentes dos selecionados, a resistência equivalente e a constante de tempo devem ser recalculadas com os valores montados antes dessa comparação.
 
+### 6.3. Montagem do protótipo
+
+O circuito RC foi montado em uma protoboard com uma ESP32, um capacitor eletrolítico de 2200 µF e os resistores *R*<sub>1</sub> de 82 kΩ e *R*<sub>2</sub> de 39 kΩ. Os dois resistores compartilham os mesmos nós e, portanto, estão ligados em paralelo. Um lado dessa associação recebe a alimentação nominal de 5 V da ESP32, enquanto o outro se conecta ao terminal positivo do capacitor. O terminal negativo do capacitor retorna ao GND da placa. Essa disposição corresponde aos valores usados no cálculo da Seção 6.2.
+
+A montagem foi realizada com a alimentação desligada. Antes de energizar o circuito, o grupo conferiu a identificação dos resistores, a polaridade indicada no capacitor e as ligações de alimentação e retorno. A Figura 27 apresenta a vista superior, na qual aparecem a ESP32, o capacitor, os dois resistores e os fios de conexão. A Figura 28 mostra a montagem pela lateral e permite observar com mais clareza a inserção dos terminais na protoboard.
+
+<p align="center">Figura 27 – Vista superior da montagem do circuito RC na protoboard</p>
+<p align="center"><img src="assets/circuito-rc/montagem-rc-vista-superior.jpeg" alt="Vista superior da protoboard com ESP32, capacitor eletrolítico, dois resistores em paralelo e fios de conexão" width="70%"></p>
+<p align="center">Fonte: Autoria própria.</p>
+
+<p align="center">Figura 28 – Vista lateral das ligações do circuito RC</p>
+<p align="center"><img src="assets/circuito-rc/montagem-rc-vista-lateral.jpeg" alt="Vista lateral da protoboard mostrando a ESP32, o capacitor eletrolítico e os dois resistores conectados" width="70%"></p>
+<p align="center">Fonte: Autoria própria.</p>
+
+O grupo aguardou a descarga do capacitor antes de iniciar o ensaio. Em seguida, a tensão residual foi conferida com o multímetro e estava em 0,08 V, valor próximo de 0 V. Somente depois dessa leitura o circuito foi energizado e a coleta começou, com as pontas do instrumento posicionadas nos terminais do capacitor. Em uma nova repetição, a alimentação deve ser desligada, o capacitor deve ser descarregado e a tensão deve ser confirmada novamente próxima de 0 V antes de reiniciar o circuito. Não se deve curto-circuitar diretamente os terminais do capacitor.
+
 ### 6.5. Gráfico experimental
 
 A coleta de 16 de novembro de 2026 registrou 50 pares de tempo e tensão durante uma única carga do capacitor, com o circuito do projeto (*R*<sub>1</sub> de 82 kΩ, *R*<sub>2</sub> de 39 kΩ e capacitor de 2200 µF) alimentado pela saída de 5 V da ESP32. A tensão foi lida em um multímetro Minipa ET-1002, com resolução de 0,01 V, e o tempo em um cronômetro de celular. Os 50 pares estão em [dados-carga-rc.csv](outros/circuito-rc/dados-carga-rc.csv), e as condições da coleta em [registro-coleta-carga.md](outros/circuito-rc/registro-coleta-carga.md). A distribuição segue a recomendação do enunciado, com 20 leituras no primeiro minuto, 20 entre 1 e 3 min e 10 entre 3 e 5 min (INSTITUTO DE TECNOLOGIA E LIDERANÇA, 2025).
 
-Cada leitura aparece como um ponto isolado, sem linha entre os pontos, em um gráfico de dispersão com o tempo em segundos no eixo horizontal e a tensão no capacitor em volts no eixo vertical (Figura 27). A curva teórica fica para a análise comparativa, para que as medidas possam ser vistas sem a influência do modelo. O gráfico foi gerado pelo script [gera_grafico_experimental.py](outros/circuito-rc/gera_grafico_experimental.py) a partir do arquivo de dados, e por isso pode ser refeito se a série for corrigida.
+Cada leitura aparece como um ponto isolado, sem linha entre os pontos, em um gráfico de dispersão com o tempo em segundos no eixo horizontal e a tensão no capacitor em volts no eixo vertical (Figura 29). A curva teórica fica para a análise comparativa, para que as medidas possam ser vistas sem a influência do modelo. O gráfico foi gerado pelo script [gera_grafico_experimental.py](outros/circuito-rc/gera_grafico_experimental.py) a partir do arquivo de dados, e por isso pode ser refeito se a série for corrigida.
 
-<p align="center">Figura 27 – Tensão medida no capacitor em função do tempo durante a carga do circuito RC, com os 50 pontos da coleta</p>
+<p align="center">Figura 29 – Tensão medida no capacitor em função do tempo durante a carga do circuito RC, com os 50 pontos da coleta</p>
 <p align="center"><img src="assets/anexos/circuito-rc-grafico-experimental.svg" alt="Gráfico de dispersão com 50 pontos azuis: a tensão no capacitor sobe rápido de 0,28 V aos 2,76 s para 2,80 V perto de 60 s e depois cresce cada vez mais devagar até 4,31 V aos 295 s" width="70%"></p>
 <p align="center">Fonte: Autoria própria, com os dados da coleta de 16 de novembro de 2026.</p>
 

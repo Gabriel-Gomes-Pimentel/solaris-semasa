@@ -9,6 +9,7 @@
  * Todas as funções recebem o instante atual (`agora`, em milissegundos) como parâmetro, para poderem ser testadas.
  */
 import { usuarios, type Perfil, type Usuario } from "@solaris/compartilhado";
+import { MODO_BANCO, entrarNoBanco } from "../dados/banco.ts";
 
 /** Senha de demonstração, igual para todos os usuários simulados. Não é uma senha real. */
 export const SENHA_DE_DEMONSTRACAO = "solaris-demo";
@@ -33,9 +34,9 @@ export type ResultadoDoLogin =
   | { ok: false; motivo: MotivoDeFalha; campoEmail: boolean; campoSenha: boolean };
 
 /** Telas internas e quem pode abrir cada uma. O cadastro de dispositivos é só da administração (RN12). */
-export type Rota = "visao-geral" | "refugios" | "historico" | "dispositivos" | "manutencao" | "cadastro" | "configuracoes";
+export type Rota = "visao-geral" | "refugios" | "historico" | "dispositivos" | "manutencao" | "cadastro" | "usuarios" | "configuracoes";
 
-const SO_ADMINISTRACAO: Rota[] = ["cadastro"];
+const SO_ADMINISTRACAO: Rota[] = ["cadastro", "usuarios"];
 
 /**
  * Tenta entrar com e-mail e senha. O e-mail não diferencia maiúsculas de minúsculas.
@@ -51,6 +52,18 @@ export function entrar(email: string, senha: string, agora: number): ResultadoDo
     return { ok: false, motivo: "credencial_invalida", campoEmail: true, campoSenha: true };
   }
   return { ok: true, sessao: criarSessao(usuario, agora) };
+}
+
+/**
+ * O login da tela: com o banco ligado (`MODO_BANCO`), é o Supabase Auth, e o perfil vem da linha ativa em `usuario`;
+ * sem ele, é a simulação de `entrar`. A mensagem é a mesma para qualquer recusa.
+ */
+export async function entrarNoPainel(email: string, senha: string, agora: number): Promise<ResultadoDoLogin> {
+  if (!MODO_BANCO) return entrar(email, senha, agora);
+  if (email.trim() === "" || senha === "") return entrar(email, senha, agora); // mesma resposta de campos vazios
+  const u = await entrarNoBanco(email, senha);
+  if (!u) return { ok: false, motivo: "credencial_invalida", campoEmail: true, campoSenha: true };
+  return { ok: true, sessao: criarSessao({ id: u.id, nome: u.nome, email: email.trim(), perfil: u.perfil }, agora) };
 }
 
 /** Cria uma sessão nova para o usuário, válida por `TEMPO_DE_SESSAO_MS`. */

@@ -12,4 +12,5 @@ export * from "./calor.ts";
 export * from "./localizacao.ts";
 export * from "./tokens.ts";
 export * from "./agora.ts";
+export * from "./banco.ts";
 export * from "./dados/index.ts";
