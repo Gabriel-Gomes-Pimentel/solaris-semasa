@@ -958,7 +958,7 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 &emsp;A alimentação do dispositivo vem de uma entrada USB de 5 V no ESP32. O pino 3V3 do ESP32 alimenta o AHT10 e o GPS com 3,3 V, o pino 5V alimenta o LCD, e todos os módulos compartilham o mesmo GND (Tabela 16).
 
-&emsp;Quando a rede Wi-Fi cai, as ligações com fio não são afetadas: o ESP32 continua lendo o AHT10, classificando o nível de conforto e atualizando o LCD, o OLED e os LEDs, de modo que a informação local segue disponível a quem está no refúgio. O que não chega à plataforma não aparece no dashboard como condição atual, e, quando a conexão volta, as leituras enviadas depois conservam o momento original da coleta (RN20). O RNF04 verifica essa continuidade desligando o Wi-Fi por 30 min no protótipo físico.
+&emsp;Quando a rede Wi-Fi cai, as ligações com fio não são afetadas: o ESP32 continua lendo o AHT10, classificando o nível de conforto e atualizando o LCD, o OLED e os LEDs, de modo que a informação local segue disponível a quem está no refúgio. O que não chega à plataforma não aparece no dashboard como condição atual, e, quando a conexão volta, as leituras enviadas depois conservam o momento original da coleta (RN20). O teste previsto para o RNF04 verifica essa continuidade com o Wi-Fi desligado por 30 min no protótipo físico.
 
 ### 3.3.6. Arquitetura do Protótipo(sprint 4)	
 
