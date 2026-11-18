@@ -27,7 +27,7 @@ Base da Seção 1.1 do manual (`TemplateManual.md`): o que o dispositivo usa, em
 
 ## 1. O que o dispositivo usa hoje (protótipo físico)
 
-Este é o conteúdo da tabela de componentes da Seção 1.1. Quantidades são **por unidade** do dispositivo.
+Este é o conteúdo da tabela de componentes da Seção 1.1. Quantidades são **por unidade** do dispositivo. **A Figura 1 do manual (card #165) usa os números 1 a 10 desta tabela**; o item 11 (botão) não aparece na figura porque não existe na foto.
 
 | # | Componente | Qtd. | Função | Código na BOM nova | Especificação conferida |
 |:-:|---|:-:|---|---|---|
