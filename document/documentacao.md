@@ -1666,3 +1666,17 @@ Cada leitura aparece como um ponto isolado, sem linha entre os pontos, em um gr�
 Os pontos sobem rápido no primeiro minuto, de 0,28 V aos 2,76 s para 2,80 V aos 59,78 s, e depois sobem cada vez mais devagar. Nos dez últimos pontos, entre 187,26 s e 295,27 s, a tensão passa de 4,13 V para 4,31 V, um aumento de apenas 0,18 V. Esse formato é o da carga de um capacitor descrita na Seção 6.1.1, com a tensão se aproximando de um valor final cada vez mais devagar.
 
 Duas condições da série precisam ser consideradas na comparação com o modelo. A primeira leitura foi feita aos 2,76 s, e não no instante em que a alimentação foi ligada. A última leitura, de 4,31 V aos 295,27 s, fica abaixo dos 5 V nominais da saída da ESP32, e a tensão da fonte não foi medida durante a coleta. Por isso, a tensão final de referência da comparação segue o critério definido antes da coleta em [metodo-interpretacao.md](outros/circuito-rc/metodo-interpretacao.md).
+
+### 6.6. Análise comparativa
+
+A curva teórica usa a equação da tensão no capacitor da Seção 6.1.1 com os valores do projeto da Seção 6.2.4. A tensão final é a tensão nominal de 5 V da saída da ESP32 que alimentou o circuito na coleta, e a constante de tempo é a calculada com os componentes selecionados, *R*<sub>1</sub> = 82 kΩ, *R*<sub>2</sub> = 39 kΩ e *C* = 2200 µF.
+
+```math
+V_C(t) = 5 \left(1 - e^{-t/58{,}1}\right)
+```
+
+A curva aparece como uma linha contínua no mesmo gráfico dos 50 pontos medidos da Seção 6.5, com os mesmos eixos e a mesma escala (Figura 28). Ela foi calculada em 601 instantes entre 0 e 300 s pelo script [gera_grafico_comparativo.py](outros/circuito-rc/gera_grafico_comparativo.py), que usa os mesmos dados e os mesmos valores de *R*<sub>1</sub>, *R*<sub>2</sub> e *C*.
+
+<p align="center">Figura 28 – Tensão no capacitor durante a carga do circuito RC, com os 50 pontos medidos e a curva teórica de 5 V e τ de 58,1 s</p>
+<p align="center"><img src="assets/anexos/circuito-rc-grafico-comparativo.svg" alt="Gráfico com 50 pontos azuis medidos e uma linha laranja da curva teórica; no início os pontos ficam sobre a curva, e depois ficam abaixo dela, chegando a 4,31 V aos 295 s enquanto a curva chega a 4,97 V" width="70%"></p>
+<p align="center">Fonte: Autoria própria, com os dados da coleta de 16 de novembro de 2026 e a equação de Ling, Sanny e Moebs (2016).</p>
