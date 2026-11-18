@@ -2,6 +2,8 @@
 
 O vídeo apresenta o projeto, a montagem, a coleta e a interpretação do experimento de carga do circuito RC. A duração planejada é de aproximadamente quatro minutos e trinta segundos, abaixo do limite de cinco minutos. Os tempos servem como guia de edição e podem variar alguns segundos conforme o ritmo da narração, desde que o resultado final permaneça dentro do limite.
 
+O [vídeo-base do ensaio](../../assets/circuito-rc/videos/ensaio-carga-rc-sem-narracao.mp4) registra a medição contínua com o circuito, o multímetro e o cronômetro. O arquivo foi convertido para MP4 e encerrado após a última leitura, com duração de 4 min 55 s. Ele ainda não contém a narração nem as telas de cálculo e gráficos e, por isso, deve ser usado como fonte visual na edição descrita neste roteiro, e não como a versão final da entrega.
+
 ## Relação entre cenas, narração e relatório
 
 | Tempo previsto | Imagem ou ação | Narração | Seção do relatório |
