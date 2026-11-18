@@ -966,7 +966,6 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 &emsp;Quando a rede Wi-Fi cai, as ligações com fio não são afetadas: o ESP32 continua lendo o AHT10, classificando o nível de conforto e atualizando o LCD, o OLED e os LEDs, de modo que a informação local segue disponível a quem está no refúgio. O que não chega à plataforma não aparece no dashboard como condição atual, e, quando a conexão volta, as leituras enviadas depois conservam o momento original da coleta (RN20). O teste previsto para o RNF04 verifica essa continuidade com o Wi-Fi desligado por 30 min no protótipo físico.
 
-
 #### Ganho para o SEMASA
 
 &emsp;Separar o dispositivo da rede e da plataforma traz três ganhos ao SEMASA. O primeiro é que o refúgio continua informando o nível de conforto no local mesmo sem Wi-Fi, porque a medição, a classificação e as saídas ficam no ESP32. O segundo é que cada bloco tem uma função e liga a requisitos conhecidos (Tabelas 11 e 12), o que permite achar o ponto a verificar quando uma função falha e trocar um componente, como o sensor ou o display, sem alterar o restante. O terceiro é que fica claro o que já foi montado e o que falta: o dispositivo está no protótipo físico, e o broker, a plataforma e a ligação com o dashboard e o app, hoje protótipos web com dados simulados (Seção 3.4.6), serão construídos e testados nas próximas sprints.
