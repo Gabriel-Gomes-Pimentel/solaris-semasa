@@ -13,5 +13,6 @@ drop function if exists perfil_atual();
 drop function if exists gerar_chave_dispositivo(text);
 drop function if exists revogar_chave_dispositivo(text);
 drop function if exists usuario_protege_campos();
+drop function if exists cadastrar_refugio(text, text, text, text, numeric, numeric, boolean, text[], time, time, text, text, text, text, integer, text, date);
 
 commit;

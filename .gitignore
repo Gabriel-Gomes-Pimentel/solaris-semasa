@@ -3,6 +3,7 @@
 
 # Databases
 *.csv
+!document/outros/circuito-rc/dados-carga-rc.csv
 *.tsv
 *.xls
 *.xlsx

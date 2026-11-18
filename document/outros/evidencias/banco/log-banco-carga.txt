@@ -1,0 +1,94 @@
+# Casos de teste da carga inicial e das consultas (card #159)
+# data: 12/11/2026, 15:10 (Brasília) | commit: bd66fdf | comando: npm run testar:carga
+
+PASSOU  001  Linhas em refugio  | esperado: 14 | observado: 14
+PASSOU  002  Linhas em dispositivo  | esperado: 14 | observado: 14
+PASSOU  003  Linhas em credencial_dispositivo  | esperado: 14 | observado: 14
+PASSOU  004  Linhas em leitura  | esperado: 1898 | observado: 1898
+PASSOU  005  Linhas em chamado  | esperado: 5 | observado: 5
+PASSOU  006  Linhas em usuario  | esperado: 2 | observado: 2
+PASSOU  007  Bairros: os mesmos da lista BAIRROS do app  | esperado: 16 | observado: 16 bairros
+PASSOU  008  Um dispositivo por refúgio: cada um dos refúgios tem exatamente um  | esperado: 14 refúgios, cada um com 1 dispositivo | observado: 14 pares, 14 refúgios distintos
+PASSOU  009  A quantidade de leituras de cada refúgio é a do JSON  | esperado: 14 refúgios conferidos | observado: 14 refúgios
+PASSOU  010  Toda falha de sensor da carga tem temperatura e umidade nulas  | esperado: 0 violações | observado: 0 violações
+PASSOU  011  As credenciais têm só o hash (64 hexadecimais), e o chave_final é gerado dele  | esperado: 14 credenciais corretas | observado: 14 de 14 certas
+PASSOU  012  Nenhuma chave funciona até a administração gerar uma: as credenciais da carga não têm chave conhecida  | esperado: hashes todos diferentes entre si | observado: 14 hashes distintos
+PASSOU  013  A tabela usuario não tem coluna de senha  | esperado: nenhuma coluna senha, password ou hash | observado: nenhuma
+PASSOU  014  Os usuários de demonstração: um de administração e um de consulta, sem login ligado  | esperado: administração, consulta, auth_id nulo | observado: administracao,consulta; 0 sem login ligado agora (os 2 de teste foram ligados dentro da transação)
+PASSOU  015  O agora simulado está ligado em 29/10/2026 14:35 (-03:00), o instante dos protótipos  | esperado: 2026-10-29T14:35:00-03:00 | observado: 2026-10-29 17:35:00+00
+PASSOU  016  As sequências foram ajustadas depois da carga (refugio 14, usuario 2, chamado 15)  | esperado: 14, 2 e 15 | observado: 14, 2 e 15
+PASSOU  017  O seed tem ao menos um refúgio no nível confortavel  | esperado: pelo menos 1 | observado: 6 (níveis: grave=1, atencao=3, confortavel=6, sem_nivel=4)
+PASSOU  018  O seed tem ao menos um refúgio no nível atencao  | esperado: pelo menos 1 | observado: 3 (níveis: grave=1, atencao=3, confortavel=6, sem_nivel=4)
+PASSOU  019  O seed tem ao menos um refúgio no nível grave  | esperado: pelo menos 1 | observado: 1 (níveis: grave=1, atencao=3, confortavel=6, sem_nivel=4)
+PASSOU  020  O seed tem ao menos um refúgio com o status online  | esperado: pelo menos 1 | observado: 10 (status: online=10, sem_comunicacao=3, falha_sensor=1)
+PASSOU  021  O seed tem ao menos um refúgio com o status sem_comunicacao  | esperado: pelo menos 1 | observado: 3 (status: online=10, sem_comunicacao=3, falha_sensor=1)
+PASSOU  022  O seed tem ao menos um refúgio com o status falha_sensor  | esperado: pelo menos 1 | observado: 1 (status: online=10, sem_comunicacao=3, falha_sensor=1)
+PASSOU  023  O seed tem leituras desatualizadas  | esperado: pelo menos 1 | observado: 3 refúgios com leitura desatualizada
+PASSOU  024  O seed tem um dispositivo em manutenção (a situação do cadastro, não um status)  | esperado: pelo menos 1 | observado: 1
+PASSOU  025  refugio-001: status, desatualizada, nível e diferença de temperatura  | esperado: online, desatualizada=false, nível grave, diferença 0.4 | observado: painel online, false, grave, 0.4; app online, grave
+PASSOU  026  refugio-003: status, desatualizada, nível e diferença de temperatura  | esperado: online, desatualizada=false, nível atencao, diferença -2.0 | observado: painel online, false, atencao, -2; app online, atencao
+PASSOU  027  refugio-004: status, desatualizada, nível e diferença de temperatura  | esperado: online, desatualizada=false, nível atencao, diferença -2.9 | observado: painel online, false, atencao, -2.9; app online, atencao
+PASSOU  028  refugio-002: status, desatualizada, nível e diferença de temperatura  | esperado: online, desatualizada=false, nível atencao, diferença -1.9 | observado: painel online, false, atencao, -1.9; app online, atencao
+PASSOU  029  refugio-007: status, desatualizada, nível e diferença de temperatura  | esperado: online, desatualizada=false, nível confortavel, diferença -3.7 | observado: painel online, false, confortavel, -3.7; app online, confortavel
+PASSOU  030  refugio-008: status, desatualizada, nível e diferença de temperatura  | esperado: online, desatualizada=false, nível confortavel, diferença -5.2 | observado: painel online, false, confortavel, -5.2; app online, confortavel
+PASSOU  031  refugio-006: status, desatualizada, nível e diferença de temperatura  | esperado: online, desatualizada=false, nível confortavel, diferença -2.8 | observado: painel online, false, confortavel, -2.8; app online, confortavel
+PASSOU  032  refugio-014: status, desatualizada, nível e diferença de temperatura  | esperado: online, desatualizada=false, nível confortavel, diferença -3.8 | observado: painel online, false, confortavel, -3.8; app online, confortavel
+PASSOU  033  refugio-005: status, desatualizada, nível e diferença de temperatura  | esperado: online, desatualizada=false, nível confortavel, diferença -3.5 | observado: painel online, false, confortavel, -3.5; app online, confortavel
+PASSOU  034  refugio-009: status, desatualizada, nível e diferença de temperatura  | esperado: online, desatualizada=false, nível confortavel, diferença -3.4 | observado: painel online, false, confortavel, -3.4; app online, confortavel
+PASSOU  035  refugio-011: status, desatualizada, nível e diferença de temperatura  | esperado: sem_comunicacao, desatualizada=true, nível nulo, diferença nula | observado: painel sem_comunicacao, true, nulo, nula; app sem_comunicacao, nulo
+PASSOU  036  refugio-012: status, desatualizada, nível e diferença de temperatura  | esperado: sem_comunicacao, desatualizada=true, nível nulo, diferença nula | observado: painel sem_comunicacao, true, nulo, nula; app sem_comunicacao, nulo
+PASSOU  037  refugio-010: status, desatualizada, nível e diferença de temperatura  | esperado: falha_sensor, desatualizada=false, nível nulo, diferença nula | observado: painel falha_sensor, false, nulo, nula; app falha_sensor, nulo
+PASSOU  038  refugio-013: status, desatualizada, nível e diferença de temperatura  | esperado: sem_comunicacao, desatualizada=true, nível nulo, diferença nula | observado: painel sem_comunicacao, true, nulo, nula; app sem_comunicacao, nulo
+PASSOU  039  RC-05: status, problema, manutenção, bateria baixa, sinal, início da falha e chamado  | esperado: sem_comunicacao, problema=true, manutenção=false, bateria baixa=false, sinal Sem sinal, falha desde —, chamado #13 | observado: sem_comunicacao, true, false, false, Sem sinal, —, 13
+PASSOU  040  RC-11: status, problema, manutenção, bateria baixa, sinal, início da falha e chamado  | esperado: sem_comunicacao, problema=true, manutenção=false, bateria baixa=false, sinal Sem sinal, falha desde —, chamado — | observado: sem_comunicacao, true, false, false, Sem sinal, —, —
+PASSOU  041  RC-10: status, problema, manutenção, bateria baixa, sinal, início da falha e chamado  | esperado: falha_sensor, problema=true, manutenção=false, bateria baixa=false, sinal Regular, falha desde 2026-10-29T13:52:00-03:00, chamado #14 | observado: falha_sensor, true, false, false, Regular, 2026-10-29T16:52:00.000Z, 14
+PASSOU  042  RC-09: status, problema, manutenção, bateria baixa, sinal, início da falha e chamado  | esperado: sem_comunicacao, problema=false, manutenção=true, bateria baixa=false, sinal Sem sinal, falha desde —, chamado #11 | observado: sem_comunicacao, false, true, false, Sem sinal, —, 11
+PASSOU  043  RC-02: status, problema, manutenção, bateria baixa, sinal, início da falha e chamado  | esperado: online, problema=false, manutenção=false, bateria baixa=true, sinal Fraco, falha desde —, chamado #12 | observado: online, false, false, true, Fraco, —, 12
+PASSOU  044  RC-04: status, problema, manutenção, bateria baixa, sinal, início da falha e chamado  | esperado: online, problema=false, manutenção=false, bateria baixa=false, sinal Regular, falha desde —, chamado — | observado: online, false, false, false, Regular, —, —
+PASSOU  045  RC-07: status, problema, manutenção, bateria baixa, sinal, início da falha e chamado  | esperado: online, problema=false, manutenção=false, bateria baixa=false, sinal Bom, falha desde —, chamado — | observado: online, false, false, false, Bom, —, —
+PASSOU  046  RC-06: status, problema, manutenção, bateria baixa, sinal, início da falha e chamado  | esperado: online, problema=false, manutenção=false, bateria baixa=false, sinal Bom, falha desde —, chamado — | observado: online, false, false, false, Bom, —, —
+PASSOU  047  RC-01: status, problema, manutenção, bateria baixa, sinal, início da falha e chamado  | esperado: online, problema=false, manutenção=false, bateria baixa=false, sinal Bom, falha desde —, chamado #15 | observado: online, false, false, false, Bom, —, 15
+PASSOU  048  RC-12: status, problema, manutenção, bateria baixa, sinal, início da falha e chamado  | esperado: online, problema=false, manutenção=false, bateria baixa=false, sinal Bom, falha desde —, chamado — | observado: online, false, false, false, Bom, —, —
+PASSOU  049  RC-13: status, problema, manutenção, bateria baixa, sinal, início da falha e chamado  | esperado: online, problema=false, manutenção=false, bateria baixa=false, sinal Bom, falha desde —, chamado — | observado: online, false, false, false, Bom, —, —
+PASSOU  050  RC-14: status, problema, manutenção, bateria baixa, sinal, início da falha e chamado  | esperado: online, problema=false, manutenção=false, bateria baixa=false, sinal Bom, falha desde —, chamado — | observado: online, false, false, false, Bom, —, —
+PASSOU  051  RC-03: status, problema, manutenção, bateria baixa, sinal, início da falha e chamado  | esperado: online, problema=false, manutenção=false, bateria baixa=false, sinal Bom, falha desde —, chamado — | observado: online, false, false, false, Bom, —, —
+PASSOU  052  RC-08: status, problema, manutenção, bateria baixa, sinal, início da falha e chamado  | esperado: online, problema=false, manutenção=false, bateria baixa=false, sinal Bom, falha desde —, chamado — | observado: online, false, false, false, Bom, —, —
+PASSOU  053  Chamado #14 (RC-10): prioridade, situação e atraso  | esperado: alta, Aberto, sem responsável, atrasado=false | observado: alta, Aberto, sem responsável, atrasado=false
+PASSOU  054  Chamado #13 (RC-05): prioridade, situação e atraso  | esperado: alta, Aberto, sem responsável, atrasado=false | observado: alta, Aberto, sem responsável, atrasado=false
+PASSOU  055  Chamado #12 (RC-02): prioridade, situação e atraso  | esperado: media, Aberto, sem responsável, atrasado=false | observado: media, Aberto, sem responsável, atrasado=false
+PASSOU  056  Chamado #15 (RC-01): prioridade, situação e atraso  | esperado: baixa, Aberto, sem responsável, atrasado=false | observado: baixa, Aberto, sem responsável, atrasado=false
+PASSOU  057  Chamado #11 (RC-09): prioridade, situação e atraso  | esperado: baixa, Em manutenção, atrasado=false | observado: baixa, Em manutenção, atrasado=false
+PASSOU  058  A tela de manutenção lista exatamente os chamados dos protótipos  | esperado: 5 chamados | observado: 5 chamados
+PASSOU  059  refugio-001: quantidade de leituras no histórico  | esperado: 138 | observado: 138
+PASSOU  060  refugio-002: quantidade de leituras no histórico  | esperado: 136 | observado: 136
+PASSOU  061  refugio-003: quantidade de leituras no histórico  | esperado: 136 | observado: 136
+PASSOU  062  refugio-004: quantidade de leituras no histórico  | esperado: 136 | observado: 136
+PASSOU  063  refugio-005: quantidade de leituras no histórico  | esperado: 136 | observado: 136
+PASSOU  064  refugio-006: quantidade de leituras no histórico  | esperado: 136 | observado: 136
+PASSOU  065  refugio-007: quantidade de leituras no histórico  | esperado: 136 | observado: 136
+PASSOU  066  refugio-008: quantidade de leituras no histórico  | esperado: 136 | observado: 136
+PASSOU  067  refugio-009: quantidade de leituras no histórico  | esperado: 136 | observado: 136
+PASSOU  068  refugio-010: quantidade de leituras no histórico  | esperado: 137 | observado: 137
+PASSOU  069  refugio-011: quantidade de leituras no histórico  | esperado: 135 | observado: 135
+PASSOU  070  refugio-012: quantidade de leituras no histórico  | esperado: 131 | observado: 131
+PASSOU  071  refugio-013: quantidade de leituras no histórico  | esperado: 133 | observado: 133
+PASSOU  072  refugio-014: quantidade de leituras no histórico  | esperado: 136 | observado: 136
+PASSOU  073  O histórico de cada refúgio vem em ordem cronológica  | esperado: sem leitura fora de ordem | observado: 0 fora de ordem
+PASSOU  074  Histórico de um refúgio por período usa índice, não varre a tabela de leituras  | esperado: Index Scan, sem Seq Scan | observado: usa o índice leitura_unica
+PASSOU  075  A última leitura de um dispositivo usa o índice único de leitura  | esperado: leitura_unica | observado: usa leitura_unica
+PASSOU  076  Os chamados abertos usam o índice parcial  | esperado: chamado_abertos_idx | observado: usa chamado_abertos_idx
+PASSOU  077  A busca de dispositivo por refúgio usa o índice único  | esperado: índice de dispositivo.refugio_id | observado: usa índice
+PASSOU  078  O app (anon) lê a visão pública: todos os refúgios  | esperado: 14 linha(s) | observado: 14 linha(s)
+PASSOU  079  O app NÃO lê a visão do dashboard refugio_painel  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  080  O app NÃO lê a visão do dashboard historico_refugio  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  081  O app NÃO lê a visão do dashboard dispositivo_painel  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  082  O app NÃO lê a visão do dashboard manutencao_painel  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  083  A consulta (Willy) lê refugio_painel: todos os refúgios  | esperado: 14 linha(s) | observado: 14 linha(s)
+PASSOU  084  A consulta (Willy) lê historico_refugio: todas as leituras  | esperado: 1898 linha(s) | observado: 1898 linha(s)
+PASSOU  085  A consulta (Willy) NÃO lê a credencial  | esperado: 0 linha(s) | observado: 0 linha(s)
+PASSOU  086  Uma conta SEM cadastro lê 0 linhas de refugio_painel  | esperado: 0 linha(s) | observado: 0 linha(s)
+PASSOU  087  Nenhuma visão tem coluna de chave  | esperado: nenhuma coluna com 'chave' | observado: nenhuma
+PASSOU  088  Linhas, sequências, o agora simulado e os vínculos de login voltam ao que eram antes do teste  | esperado: foto antes = foto depois | observado: iguais (14 refúgios, 1898 leituras, 0 vínculos de login)
+
+88 passaram, 0 falharam, 88 no total
+exit=0
