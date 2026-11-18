@@ -122,12 +122,25 @@ describe("o app não tira a localização do aparelho (RN18, CR02 do card #72)",
       "console.",
       "watchPosition",
     ];
+    // Única exceção (card #161): a leitura dos refúgios no banco busca (`fetch(`) e guarda o último dado (`localStorage`).
+    // O teste seguinte confere que esse arquivo nunca toca na posição, só em GET e sem corpo.
+    const permitido: Record<string, string[]> = { "dados/banco.ts": ["fetch(", "localStorage"], "dados/banco.test.ts": ["localStorage"] };
     const achados = codigoDoApp().flatMap(({ arquivo, texto }) =>
       proibidos
         .filter((termo) => (typeof termo === "string" ? texto.includes(termo) : termo.test(texto)))
+        .filter((termo) => !permitido[arquivo.replaceAll("\\", "/")]?.includes(String(termo)))
         .map((termo) => `${arquivo}: ${termo}`),
     );
     expect(achados).toEqual([]);
+  });
+
+  it("a leitura do banco do app só faz GET, sem corpo, e nunca toca na posição (CR01 e CR02 do card #161)", () => {
+    const banco = codigoDoApp().find(({ arquivo }) => arquivo.replaceAll("\\", "/") === "dados/banco.ts")!.texto;
+    expect(banco).toContain('method: "GET"');
+    for (const termo of ["body", "POST", "PUT", "PATCH", "DELETE", "geolocation", "lerLocalizacao", "Posicao", "posicao", "POSICAO_PADRAO", "distanciaKm"]) {
+      expect(banco, termo).not.toContain(termo);
+    }
+    expect(banco.match(/fetch\(/g)).toHaveLength(1); // uma só porta de saída, a `pegar`
   });
 
   it("o app só lê a posição pela função lerLocalizacao", () => {

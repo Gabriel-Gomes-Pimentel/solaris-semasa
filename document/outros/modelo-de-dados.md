@@ -169,7 +169,16 @@ Por isso **não há `senha_hash`** nesta tabela: a senha nunca está nas tabelas
 | `ip` | `inet` | sim | Endereço IP de quem acessou | Política de privacidade |
 | `resultado` | `text` | sim | `sucesso` ou `falha` | RNF05 |
 
-**Retenção de 6 meses** (Seção 3.1.6.7): os registros mais antigos são apagados. A rotina de limpeza é do #157.
+**Retenção de 6 meses** (Seção 3.1.6.7): os registros mais antigos são apagados. **A limpeza e o preenchimento da tabela ainda não existem** (pendência registrada em `banco-e-acesso.md`, seção 5).
+
+### 2.9 `configuracao`
+
+Uma linha só (`id` é sempre `true`). Não guarda dado do negócio nem dado pessoal.
+
+| Campo | Tipo | Obrig. | Regra | Origem |
+|---|---|:---:|---|---|
+| `id` | `boolean` | sim | Chave primária, sempre `true`: garante uma linha só | — |
+| `agora_simulado` | `timestamptz` | não | Com valor, as visões usam esse instante no lugar de `now()` (o "modo demonstração": os dados simulados são de 29/10/2026, 14:35). **Nulo = tempo real.** Desligar quando chegarem leituras reais | Decisão do #158 |
 
 ## 3. Relações
 

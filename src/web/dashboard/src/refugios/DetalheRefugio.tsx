@@ -8,6 +8,7 @@ import { AGORA, abertoAgora, chamadosDoDispositivo, formatarNumero, horaDe, refu
 import { Grafico } from "./Grafico.tsx";
 import { AvisoOficial, SeloNivel, SeloStatus } from "./Selos.tsx";
 import { dataHoraDe, haQuanto, leiturasDeHoje, montarLinha, ultimaLeituraValida } from "./logica.ts";
+import { ORIGEM_DOS_DADOS } from "../dados/banco.ts";
 
 const SITUACAO = { ativo: "Ativo", inativo: "Inativo", em_manutencao: "Em manutenção" } as const;
 const grau = (n: number | null | undefined) => (n == null ? "—" : `${formatarNumero(n)} °C`);
@@ -44,7 +45,7 @@ export function DetalheRefugio({ id }: { id: string }) {
         <div>
           <h1 className="painel-texto-titulo">{refugio.nome} <SeloNivel nivel={linha.nivel} /></h1>
           <p className="painel-texto-tabela apoio">
-            {refugio.tipo === "aberto" ? "Ao ar livre" : "Local fechado"} · {refugio.bairro} · Dispositivo {dispositivo.id} · Atualizado às {horaDe(AGORA)}. Dados simulados.
+            {refugio.tipo === "aberto" ? "Ao ar livre" : "Local fechado"} · {refugio.bairro} · Dispositivo {dispositivo.id} · Atualizado às {horaDe(AGORA)}. {ORIGEM_DOS_DADOS}.
           </p>
         </div>
         <a className="botao botao-secundario painel-texto-corpo-forte" href="#/refugios">Voltar à lista</a>

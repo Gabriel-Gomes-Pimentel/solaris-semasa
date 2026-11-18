@@ -340,8 +340,8 @@
 
 | Parte da solução | Dado | Dado pessoal? | Origem | Finalidade | Armazenamento | Retenção |
 |---|---|:---:|---|---|---|---|
-| Dispositivo | Temperatura, umidade, data e hora, identificador do dispositivo e local do refúgio | Não | Sensor | Informar o conforto térmico e formar o histórico do refúgio | Servidor em nuvem da solução | Enquanto durar o programa (dado ambiental) |
-| Painel de gestão | Nome, e-mail institucional, senha armazenada com hash, cookie de sessão e registros de acesso, com endereço IP | Sim | Cadastro feito pelo SEMASA e acesso do servidor ao painel; o endereço IP é registrado automaticamente | Controle de acesso e auditoria | Servidor em nuvem da solução | Cadastro: enquanto durar o vínculo do servidor; cookie: até o fim da sessão; registros de acesso: 6 meses, prazo de referência do Marco Civil da Internet (BRASIL, 2014) |
+| Dispositivo | Temperatura, umidade, data e hora, identificador do dispositivo e local do refúgio | Não | Sensor | Informar o conforto térmico e formar o histórico do refúgio | Banco PostgreSQL no Supabase (nuvem) | Enquanto durar o programa (dado ambiental) |
+| Painel de gestão | Nome, e-mail institucional, senha armazenada com hash, token de sessão e registros de acesso, com endereço IP | Sim | Cadastro feito pelo SEMASA (a administração informa a senha inicial, que o servidor troca no primeiro acesso) e acesso do servidor ao painel; o endereço IP é registrado automaticamente | Controle de acesso e auditoria | Banco PostgreSQL e serviço de login do Supabase (nuvem); o token fica só na aba do navegador | Cadastro: enquanto durar o vínculo do servidor; token de sessão: até fechar a aba; registros de acesso: 6 meses, prazo de referência do Marco Civil da Internet (BRASIL, 2014) |
 | Aplicativo da população (opcional) | Posição do aparelho, arredondada para cerca de 100 m, ou bairro escolhido | Não é coletado: fica só no aparelho | A própria pessoa, depois de permitir a localização ou ao escolher o bairro | Ordenar os refúgios por distância | Só na memória do aplicativo, no aparelho de quem o usa; não vai para o servidor | Até a pessoa fechar o aplicativo |
 | Mapa do aplicativo (OpenStreetMap, serviço de terceiros) | Endereço IP e área mostrada no mapa, nunca as coordenadas da pessoa | Sim, o endereço IP | Pedido das imagens do mapa feito pelo aplicativo e recebido pelo OpenStreetMap, sem passar pelo SEMASA | Mostrar o mapa | Com o terceiro, fora do controle do SEMASA | Definida pelo terceiro |
 
@@ -359,7 +359,7 @@
 
 #### 3.1.6.6 Onde os dados ficam armazenados 
 
-&emsp;Os dados ficam em um servidor em nuvem da solução, sob controle do SEMASA, com acesso restrito aos servidores cadastrados. O provedor e a localização desse servidor serão definidos na arquitetura da solução (Seção 3.3.5). A posição e o bairro do aplicativo não ficam nesse servidor: ficam só na memória do aplicativo, no aparelho da pessoa.
+&emsp;Os dados ficam em um banco de dados PostgreSQL hospedado no **Supabase**, um provedor de nuvem, sob controle do SEMASA e com acesso restrito aos servidores cadastrados. O Supabase é o provedor do MVP, e o projeto está hospedado na região us-east-2 (Ohio, Estados Unidos). Por isso, os dados dos servidores (nome, e-mail institucional, senha em hash e registros de acesso) passam por **transferência internacional de dados** (art. 33 da LGPD). Os dados ambientais dos refúgios, que não são pessoais, ficam no mesmo servidor. A base legal da transferência e as garantias exigidas (por exemplo, cláusulas contratuais padrão, conforme a regulamentação da ANPD) serão definidas com o SEMASA, e a hospedagem definitiva e a região serão confirmadas na arquitetura da solução (Seção 3.3.5), podendo migrar para uma região no Brasil. A posição e o bairro do aplicativo não ficam nesse servidor: ficam só na memória do aplicativo, no aparelho da pessoa.
 
 #### 3.1.6.7 Qual o período de armazenamento dos dados (retenção)
 
@@ -367,11 +367,11 @@
 
 #### 3.1.6.8 Uso de cookies e/ou tecnologias semelhantes
 
-&emsp;A sinalização no próprio dispositivo não usa cookies, e o aplicativo da população também não usa cookies nem grava dados da pessoa no navegador ou no aparelho. O painel de gestão usa apenas um cookie de sessão, estritamente necessário para manter o servidor autenticado: ele é próprio da solução, temporário e apagado ao fim da sessão, na classificação do guia da ANPD (AUTORIDADE NACIONAL DE PROTEÇÃO DE DADOS, 2022). Não há cookies de publicidade, de análise de navegação ou de terceiros.
+&emsp;A sinalização no próprio dispositivo não usa cookies, e o aplicativo da população também não usa cookies nem grava dado da pessoa no navegador ou no aparelho: a única coisa que ele guarda no aparelho é a última lista de refúgios recebida (dado público e ambiental, sem a posição), para mostrar o último dado, como não confirmado, quando falta conexão. O painel de gestão não usa cookie: o token da sessão do servidor fica no armazenamento temporário da aba do navegador (`sessionStorage`), estritamente necessário para manter o servidor autenticado, próprio da solução e apagado ao fechar a aba, na classificação do guia da ANPD (AUTORIDADE NACIONAL DE PROTEÇÃO DE DADOS, 2022). Não há cookies de publicidade, de análise de navegação ou de terceiros.
 
 #### 3.1.6.9 Com quem esses dados são compartilhados (parceiros, fornecedores, subcontratados)
 
-&emsp;Os dados pessoais dos servidores não são vendidos nem cedidos. Eles só passam pelo provedor de nuvem que hospeda a solução, como operador, que trata os dados segundo as instruções do SEMASA (BRASIL, 2018), ou são entregues por exigência legal ou ordem judicial. Os dados ambientais, que não são pessoais, podem ser compartilhados com a Defesa Civil e publicados para a população. O mapa do aplicativo carrega as imagens do OpenStreetMap, um serviço de terceiros: o pedido das imagens revela a esse serviço a área mostrada no mapa e o endereço IP de quem usa o aplicativo, mas não as coordenadas da pessoa, e esses dados ficam com o terceiro, fora do controle do SEMASA. Essa é uma limitação conhecida, e enquadrar o mapa só nos refúgios fica como alternativa a avaliar pelo grupo.
+&emsp;Os dados pessoais dos servidores não são vendidos nem cedidos. Eles só passam pelo Supabase, o provedor de nuvem que hospeda a solução e o serviço de login do painel, como operador, que trata os dados segundo as instruções do SEMASA (BRASIL, 2018), ou são entregues por exigência legal ou ordem judicial. Os dados ambientais, que não são pessoais, podem ser compartilhados com a Defesa Civil e publicados para a população. O mapa do aplicativo carrega as imagens do OpenStreetMap, um serviço de terceiros: o pedido das imagens revela a esse serviço a área mostrada no mapa e o endereço IP de quem usa o aplicativo, mas não as coordenadas da pessoa, e esses dados ficam com o terceiro, fora do controle do SEMASA. Essa é uma limitação conhecida, e enquadrar o mapa só nos refúgios fica como alternativa a avaliar pelo grupo.
 
 #### 3.1.6.10 Informações sobre medidas de segurança adotadas pela empresa
 
@@ -1652,3 +1652,166 @@ V_C(t) = 5 \left(1 - e^{-t/58{,}1}\right)
 ```
 
 O enunciado não informa a tolerância dos componentes. Por isso, a constante de tempo do circuito montado pode diferir de 58,1 s, e esse valor serve de referência para a comparação com os dados experimentais. Se a montagem usar componentes com valores diferentes dos selecionados, a resistência equivalente e a constante de tempo devem ser recalculadas com os valores montados antes dessa comparação.
+
+### 6.3. Montagem do protótipo
+
+O circuito RC foi montado em uma protoboard com uma ESP32, um capacitor eletrolítico de 2200 µF e os resistores *R*<sub>1</sub> de 82 kΩ e *R*<sub>2</sub> de 39 kΩ. Os dois resistores compartilham os mesmos nós e, portanto, estão ligados em paralelo. Um lado dessa associação recebe a alimentação nominal de 5 V da ESP32, enquanto o outro se conecta ao terminal positivo do capacitor. O terminal negativo do capacitor retorna ao GND da placa. Essa disposição corresponde aos valores usados no cálculo da Seção 6.2.
+
+A montagem foi realizada com a alimentação desligada. Antes de energizar o circuito, o grupo conferiu a identificação dos resistores, a polaridade indicada no capacitor e as ligações de alimentação e retorno. A Figura 27 apresenta a vista superior, na qual aparecem a ESP32, o capacitor, os dois resistores e os fios de conexão. A Figura 28 mostra a montagem pela lateral e permite observar com mais clareza a inserção dos terminais na protoboard.
+
+<p align="center">Figura 27 – Vista superior da montagem do circuito RC na protoboard</p>
+<p align="center"><img src="assets/circuito-rc/montagem-rc-vista-superior.jpeg" alt="Vista superior da protoboard com ESP32, capacitor eletrolítico, dois resistores em paralelo e fios de conexão" width="70%"></p>
+<p align="center">Fonte: Autoria própria.</p>
+
+<p align="center">Figura 28 – Vista lateral das ligações do circuito RC</p>
+<p align="center"><img src="assets/circuito-rc/montagem-rc-vista-lateral.jpeg" alt="Vista lateral da protoboard mostrando a ESP32, o capacitor eletrolítico e os dois resistores conectados" width="70%"></p>
+<p align="center">Fonte: Autoria própria.</p>
+
+O grupo aguardou a descarga do capacitor antes de iniciar o ensaio. Em seguida, a tensão residual foi conferida com o multímetro e estava em 0,08 V, valor próximo de 0 V. Somente depois dessa leitura o circuito foi energizado e a coleta começou, com as pontas do instrumento posicionadas nos terminais do capacitor. Em uma nova repetição, a alimentação deve ser desligada, o capacitor deve ser descarregado e a tensão deve ser confirmada novamente próxima de 0 V antes de reiniciar o circuito. Não se deve curto-circuitar diretamente os terminais do capacitor.
+
+### 6.4. Coleta de dados experimentais
+
+A coleta ocorreu em 16 de novembro de 2026 durante uma única carga contínua do capacitor. O tempo foi acompanhado em um cronômetro de celular, e a tensão foi lida em um multímetro Minipa ET-1002 na faixa de tensão contínua, com resolução visual de 0,01 V. Antes da energização, o grupo aguardou a descarga e conferiu a tensão residual de 0,08 V. Essa leitura descreve a condição inicial e não integra os cinquenta pares da série, que começam aos 2,76 s.
+
+A Tabela 20 preserva os tempos efetivamente exibidos no cronômetro e as tensões observadas no multímetro. Foram selecionadas vinte leituras no primeiro minuto, vinte entre um e três minutos e dez entre três e cinco minutos, de modo a concentrar mais pontos no trecho em que a tensão muda mais rapidamente. Nenhuma linha foi interpolada, suavizada ou substituída por um valor teórico. O arquivo [dados-carga-rc.csv](outros/circuito-rc/dados-carga-rc.csv) conserva a mesma série em formato próprio para a geração dos gráficos.
+
+<p align="center">Tabela 20 – Tensão experimental do capacitor durante a carga do circuito RC</p>
+
+| N.º | Tempo real (s) | Tensão no capacitor (V) |
+|---:|---:|---:|
+| 1 | 2,76 | 0,28 |
+| 2 | 5,78 | 0,44 |
+| 3 | 8,76 | 0,64 |
+| 4 | 11,79 | 0,82 |
+| 5 | 14,78 | 1,00 |
+| 6 | 17,78 | 1,18 |
+| 7 | 20,77 | 1,34 |
+| 8 | 23,78 | 1,49 |
+| 9 | 26,77 | 1,63 |
+| 10 | 29,78 | 1,77 |
+| 11 | 32,79 | 1,90 |
+| 12 | 35,76 | 2,02 |
+| 13 | 38,78 | 2,13 |
+| 14 | 41,78 | 2,24 |
+| 15 | 44,76 | 2,35 |
+| 16 | 47,77 | 2,45 |
+| 17 | 50,78 | 2,54 |
+| 18 | 53,77 | 2,63 |
+| 19 | 56,78 | 2,72 |
+| 20 | 59,78 | 2,80 |
+| 21 | 64,28 | 2,92 |
+| 22 | 70,26 | 3,05 |
+| 23 | 76,28 | 3,18 |
+| 24 | 82,27 | 3,29 |
+| 25 | 88,27 | 3,40 |
+| 26 | 94,28 | 3,49 |
+| 27 | 100,27 | 3,57 |
+| 28 | 106,26 | 3,64 |
+| 29 | 112,28 | 3,70 |
+| 30 | 118,27 | 3,76 |
+| 31 | 124,26 | 3,80 |
+| 32 | 130,28 | 3,84 |
+| 33 | 136,27 | 3,88 |
+| 34 | 142,27 | 3,91 |
+| 35 | 148,28 | 3,95 |
+| 36 | 154,28 | 3,98 |
+| 37 | 160,26 | 4,01 |
+| 38 | 166,29 | 4,04 |
+| 39 | 172,27 | 4,06 |
+| 40 | 178,27 | 4,08 |
+| 41 | 187,26 | 4,13 |
+| 42 | 199,27 | 4,16 |
+| 43 | 211,28 | 4,19 |
+| 44 | 223,26 | 4,21 |
+| 45 | 235,27 | 4,24 |
+| 46 | 247,29 | 4,26 |
+| 47 | 259,26 | 4,28 |
+| 48 | 271,28 | 4,29 |
+| 49 | 283,28 | 4,30 |
+| 50 | 295,27 | 4,31 |
+
+<p align="center">Fonte: Autoria própria, a partir das leituras do ensaio de 16 de novembro de 2026.</p>
+
+A conferência entre a Tabela 20 e o arquivo CSV não encontrou diferenças nos cinquenta pares. Os tempos crescem sem duplicações e as tensões aumentam durante toda a carga. A coluna de observações do arquivo permaneceu vazia porque nenhuma ocorrência foi associada às leituras selecionadas; ainda assim, nenhum ponto foi retirado da série. A primeira leitura não representa o instante zero, e a tensão da fonte não foi medida separadamente durante o ensaio. Essas condições devem ser mantidas na interpretação do gráfico e na comparação com a curva teórica.
+
+### 6.5. Gráfico experimental
+
+A coleta de 16 de novembro de 2026 registrou 50 pares de tempo e tensão durante uma única carga do capacitor, com o circuito do projeto (*R*<sub>1</sub> de 82 kΩ, *R*<sub>2</sub> de 39 kΩ e capacitor de 2200 µF) alimentado pela saída de 5 V da ESP32. A tensão foi lida em um multímetro Minipa ET-1002, com resolução de 0,01 V, e o tempo em um cronômetro de celular. Os 50 pares estão em [dados-carga-rc.csv](outros/circuito-rc/dados-carga-rc.csv), e as condições da coleta em [registro-coleta-carga.md](outros/circuito-rc/registro-coleta-carga.md). A distribuição segue a recomendação do enunciado, com 20 leituras no primeiro minuto, 20 entre 1 e 3 min e 10 entre 3 e 5 min (INSTITUTO DE TECNOLOGIA E LIDERANÇA, 2025).
+
+Cada leitura aparece como um ponto isolado, sem linha entre os pontos, em um gráfico de dispersão com o tempo em segundos no eixo horizontal e a tensão no capacitor em volts no eixo vertical (Figura 29). A curva teórica fica para a análise comparativa, para que as medidas possam ser vistas sem a influência do modelo. O gráfico foi gerado pelo script [gera_grafico_experimental.py](outros/circuito-rc/gera_grafico_experimental.py) a partir do arquivo de dados, e por isso pode ser refeito se a série for corrigida.
+
+<p align="center">Figura 29 – Tensão medida no capacitor em função do tempo durante a carga do circuito RC, com os 50 pontos da coleta</p>
+<p align="center"><img src="assets/anexos/circuito-rc-grafico-experimental.svg" alt="Gráfico de dispersão com 50 pontos azuis: a tensão no capacitor sobe rápido de 0,28 V aos 2,76 s para 2,80 V perto de 60 s e depois cresce cada vez mais devagar até 4,31 V aos 295 s" width="70%"></p>
+<p align="center">Fonte: Autoria própria, com os dados da coleta de 16 de novembro de 2026.</p>
+
+Os pontos sobem rápido no primeiro minuto, de 0,28 V aos 2,76 s para 2,80 V aos 59,78 s, e depois sobem cada vez mais devagar. Nos dez últimos pontos, entre 187,26 s e 295,27 s, a tensão passa de 4,13 V para 4,31 V, um aumento de apenas 0,18 V. Esse formato é o da carga de um capacitor descrita na Seção 6.1.1, com a tensão se aproximando de um valor final cada vez mais devagar.
+
+Duas condições da série precisam ser consideradas na comparação com o modelo. A primeira leitura foi feita aos 2,76 s, e não no instante em que a alimentação foi ligada. A última leitura, de 4,31 V aos 295,27 s, fica abaixo dos 5 V nominais da saída da ESP32, e a tensão da fonte não foi medida durante a coleta. Por isso, a tensão final de referência da comparação segue o critério definido antes da coleta em [metodo-interpretacao.md](outros/circuito-rc/metodo-interpretacao.md).
+
+### 6.6. Análise comparativa
+
+A curva teórica usa a equação da tensão no capacitor da Seção 6.1.1 com os valores do projeto da Seção 6.2.4. A tensão final é a tensão nominal de 5 V da saída da ESP32 que alimentou o circuito na coleta, e a constante de tempo é a calculada com os componentes selecionados, *R*<sub>1</sub> = 82 kΩ, *R*<sub>2</sub> = 39 kΩ e *C* = 2200 µF.
+
+```math
+V_C(t) = 5 \left(1 - e^{-t/58{,}1}\right)
+```
+
+A curva aparece como uma linha contínua no mesmo gráfico dos 50 pontos medidos da Seção 6.5, com os mesmos eixos e a mesma escala (Figura 30). Ela foi calculada em 601 instantes entre 0 e 300 s pelo script [gera_grafico_comparativo.py](outros/circuito-rc/gera_grafico_comparativo.py), que usa os mesmos dados e os mesmos valores de *R*<sub>1</sub>, *R*<sub>2</sub> e *C*.
+
+<p align="center">Figura 30 – Tensão no capacitor durante a carga do circuito RC, com os 50 pontos medidos e a curva teórica de 5 V e τ de 58,1 s</p>
+<p align="center"><img src="assets/anexos/circuito-rc-grafico-comparativo.svg" alt="Gráfico com 50 pontos azuis medidos e uma linha laranja da curva teórica; no início os pontos ficam sobre a curva, e depois ficam abaixo dela, chegando a 4,31 V aos 295 s enquanto a curva chega a 4,97 V" width="70%"></p>
+<p align="center">Fonte: Autoria própria, com os dados da coleta de 16 de novembro de 2026 e a equação de Ling, Sanny e Moebs (2016).</p>
+
+Nos primeiros segundos, os pontos ficam praticamente sobre a curva. A primeira leitura, de 0,28 V aos 2,76 s, fica 0,05 V acima do valor teórico, e as leituras até os 15 s ficam no máximo 0,12 V abaixo dele. A partir daí, todos os pontos ficam abaixo da curva, e a diferença cresce ao longo da carga. Ela chega a 0,41 V perto de 60 s e ao valor máximo de 0,69 V aos 178,27 s, e fica em 0,66 V na última leitura (Tabela 21).
+
+<p align="center">Tabela 21 – Tensão medida e tensão teórica em instantes da coleta</p>
+
+| Tempo (s) | Tensão medida (V) | Tensão teórica (V) | Diferença, medida menos teórica (V) |
+|---:|---:|---:|---:|
+| 2,76 | 0,28 | 0,23 | +0,05 |
+| 29,78 | 1,77 | 2,00 | −0,23 |
+| 59,78 | 2,80 | 3,21 | −0,41 |
+| 118,27 | 3,76 | 4,35 | −0,59 |
+| 178,27 | 4,08 | 4,77 | −0,69 |
+| 295,27 | 4,31 | 4,97 | −0,66 |
+
+<p align="center">Fonte: Autoria própria, com os dados da coleta de 16 de novembro de 2026 e a equação da Seção 6.6.</p>
+
+As duas curvas têm a mesma forma, com subida rápida no início e aproximação cada vez mais lenta de um valor final. O que muda é esse valor final. A curva teórica se aproxima de 5 V, enquanto os pontos medidos se aproximam de um valor perto de 4,3 V, já que a tensão sobe só 0,18 V nos dez últimos pontos. Por isso, a diferença entre medida e teoria deixa de crescer no fim da coleta. As possíveis causas dessa diferença, como a tensão real da fonte, a tolerância dos componentes e o início da cronometragem, ainda não foram verificadas e ficam para a interpretação dos resultados, que segue o método definido antes da coleta em [metodo-interpretacao.md](outros/circuito-rc/metodo-interpretacao.md).
+
+### 6.7. Interpretação e conclusão
+
+Os dados experimentais apresentam o comportamento esperado para a carga de um capacitor: a tensão cresce rapidamente no início e depois se aproxima de um valor final de forma cada vez mais lenta. A alimentação utilizada foi a saída nominal de 5 V da ESP32. Já o valor de 0,08 V medido antes do ensaio corresponde à tensão residual no capacitor após a descarga e não à tensão da fonte. Essa distinção é necessária para interpretar corretamente a condição inicial da coleta.
+
+A constante de tempo experimental foi estimada pelo instante em que a tensão atingiu 63,2% da variação entre a condição inicial e a tensão final adotada. Como a tensão real da fonte não foi medida separadamente durante o ensaio e a última leitura foi de 4,31 V, foram mantidas as duas referências previstas no método de interpretação: os 5 V nominais da alimentação e o último valor observado. Para uma tensão inicial de 0,08 V, a tensão-alvo é calculada pela expressão a seguir.
+
+```math
+V_{alvo} = 0{,}08 + 0{,}632\left(V_{final} - 0{,}08\right)
+```
+
+Com *V*<sub>final</sub> = 5 V, a tensão-alvo é 3,19 V. Esse valor fica entre as leituras de 3,18 V aos 76,28 s e 3,29 V aos 82,27 s. A interpolação linear entre esses dois pontos fornece uma constante de tempo experimental de aproximadamente 76,8 s.
+
+```math
+\tau_{exp,5V} = 76{,}28 + \frac{3{,}189 - 3{,}18}{3{,}29 - 3{,}18}\left(82{,}27 - 76{,}28\right) \approx 76{,}8 \ \text{s}
+```
+
+Ao usar 4,31 V, a última tensão registrada, a tensão-alvo passa a ser 2,75 V. Ela fica entre as leituras de 2,72 V aos 56,78 s e 2,80 V aos 59,78 s. A mesma interpolação resulta em uma constante de tempo experimental de aproximadamente 58,0 s.
+
+```math
+\tau_{exp,4{,}31V} = 56{,}78 + \frac{2{,}753 - 2{,}72}{2{,}80 - 2{,}72}\left(59{,}78 - 56{,}78\right) \approx 58{,}0 \ \text{s}
+```
+
+<p align="center">Tabela 22 – Estimativas da constante de tempo experimental</p>
+
+| Referência para a tensão final | Tensão-alvo | Leituras usadas na interpolação | τ experimental | Diferença para 58,1 s | Diferença percentual |
+|---|---:|---|---:|---:|---:|
+| Saída nominal de 5 V | 3,19 V | 3,18 V aos 76,28 s e 3,29 V aos 82,27 s | 76,8 s | +18,7 s | 32,2% |
+| Última leitura de 4,31 V | 2,75 V | 2,72 V aos 56,78 s e 2,80 V aos 59,78 s | 58,0 s | −0,1 s | 0,1% |
+
+<p align="center">Fonte: Autoria própria, com os dados da coleta de 16 de novembro de 2026.</p>
+
+Quando os 5 V nominais são usados como referência final, a constante de tempo experimental fica 32,2% acima dos 58,1 s calculados para o circuito. Quando a comparação considera o último valor observado, o resultado fica 0,1% abaixo do valor teórico. A segunda estimativa mostra que a velocidade relativa de carga acompanhou de perto a previsão do projeto, mas não elimina a diferença de tensão absoluta mostrada na Figura 30. Como o ensaio não mediu separadamente a tensão efetiva da fonte nem confirmou que 4,31 V era o valor de equilíbrio do circuito, os dados não permitem atribuir toda a diferença apenas à constante de tempo ou apenas à tensão final.
+
+As possíveis fontes de diferença incluem a tolerância dos resistores e do capacitor, a tensão efetivamente fornecida pela placa, as resistências de contato da protoboard, o atraso entre a energização e o início do cronômetro e a leitura manual do multímetro. Esses fatores são hipóteses compatíveis com o procedimento, mas não foram medidos isoladamente. Uma repetição pode reduzir essa incerteza por meio da medição da tensão da fonte, da resistência e da capacitância reais antes da montagem, além do registro automático de tempo e tensão.
+
+O experimento sustenta o comportamento exponencial previsto para o circuito RC e mostra boa concordância entre a constante de tempo teórica e a estimativa normalizada pelo valor final observado. Entretanto, a tensão medida permaneceu abaixo da curva calculada com 5 V. Assim, a montagem e a coleta confirmam a forma e a escala temporal esperadas para a carga do capacitor, enquanto a diferença na tensão final deve permanecer registrada como limitação do ensaio.
