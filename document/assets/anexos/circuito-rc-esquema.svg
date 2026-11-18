@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" width="560" height="300">
+<rect width="560" height="300" fill="#ffffff"/>
+<g stroke="#222" stroke-width="2" fill="none" stroke-linecap="round">
+<line x1="110" y1="120" x2="110" y2="168"/>
+<line x1="84" y1="168" x2="136" y2="168"/>
+<line x1="96" y1="184" x2="124" y2="184" stroke-width="4"/>
+<line x1="110" y1="184" x2="110" y2="250"/>
+<line x1="110" y1="120" x2="210" y2="120"/>
+<line x1="210" y1="70" x2="210" y2="120"/>
+<line x1="350" y1="70" x2="350" y2="120"/>
+<line x1="210" y1="70" x2="240" y2="70"/>
+<path d="M240,70 L246.7,60 L260.0,80 L273.3,60 L286.7,80 L300.0,60 L313.3,80 L320,70"/>
+<line x1="320" y1="70" x2="350" y2="70"/>
+<line x1="210" y1="120" x2="240" y2="120"/>
+<path d="M240,120 L246.7,110 L260.0,130 L273.3,110 L286.7,130 L300.0,110 L313.3,130 L320,120"/>
+<line x1="320" y1="120" x2="350" y2="120"/>
+<line x1="350" y1="120" x2="410" y2="120"/>
+<line x1="410" y1="96" x2="410" y2="144"/>
+<line x1="422" y1="96" x2="422" y2="144"/>
+<line x1="422" y1="120" x2="470" y2="120"/>
+<line x1="470" y1="120" x2="470" y2="250"/>
+<line x1="470" y1="250" x2="110" y2="250"/>
+</g>
+<text x="280" y="48" text-anchor="middle" font-size="18" font-style="italic" font-family="Arial, Helvetica, sans-serif" fill="#222">R<tspan dy="5" font-size="13">2</tspan></text>
+<text x="280" y="150" text-anchor="middle" font-size="18" font-style="italic" font-family="Arial, Helvetica, sans-serif" fill="#222">R<tspan dy="5" font-size="13">1</tspan></text>
+<text x="416" y="170" text-anchor="middle" font-size="18" font-style="italic" font-family="Arial, Helvetica, sans-serif" fill="#222">C</text>
+<text x="70" y="182" text-anchor="end" font-size="18" font-style="normal" font-family="Arial, Helvetica, sans-serif" fill="#222">5 V</text>
+<text x="144" y="162" text-anchor="start" font-size="16" font-style="normal" font-family="Arial, Helvetica, sans-serif" fill="#222">+</text>
+<text x="144" y="198" text-anchor="start" font-size="16" font-style="normal" font-family="Arial, Helvetica, sans-serif" fill="#222">−</text>
+<text x="416" y="84" text-anchor="middle" font-size="15" font-style="italic" font-family="Arial, Helvetica, sans-serif" fill="#222">V<tspan dy="5" font-size="13">C</tspan></text>
+</svg>

@@ -7,6 +7,7 @@ import { AGORA, formatarNumero, horaDe } from "@solaris/compartilhado";
 import { Mapa } from "./Mapa.tsx";
 import { AvisoOficial, SeloNivel, SeloStatus } from "./Selos.tsx";
 import { bairros, filtrar, SEM_FILTROS, temFiltro, todasAsLinhas, type Filtros, type FiltroNivel, type FiltroStatus } from "./logica.ts";
+import { ORIGEM_DOS_DADOS } from "../dados/banco.ts";
 
 export type Vista = "lista" | "mapa" | "calor";
 
@@ -50,7 +51,7 @@ export function Refugios({ vista, aoMudarVista, filtros, aoMudarFiltros }: Props
               : linhas.length === 0
                 ? "Nenhum refúgio com esses filtros."
                 : `${linhas.length} de ${todas.length} refúgios com esses filtros.`}{" "}
-            Atualizado às {horaDe(AGORA)}. Dados simulados.
+            Atualizado às {horaDe(AGORA)}. {ORIGEM_DOS_DADOS}.
           </p>
         </div>
         <div className="segmento" role="group" aria-label="Forma de exibição">

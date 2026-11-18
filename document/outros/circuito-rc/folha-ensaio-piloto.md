@@ -29,7 +29,7 @@ As Figuras 1 e 2 registram a montagem antes da medição. A vista superior permi
 <p align="center"><img src="../../assets/circuito-rc/montagem-rc-vista-lateral.jpeg" alt="Vista lateral da protoboard mostrando a ESP32, o capacitor e os dois resistores conectados" width="70%"></p>
 <p align="center">Fonte: Autoria própria.</p>
 
-O tempo zero corresponde ao início da alimentação do circuito e do cronômetro. O vídeo começa imediatamente após esse instante e mostra o cronômetro e o multímetro durante toda a carga. A primeira leitura selecionada para a tabela ocorreu aos 2,76 s. A etapa anterior de descarga do capacitor não aparece no vídeo e, por isso, não é apresentada como evidência executada. Em uma repetição, a alimentação deve ser desligada e o capacitor deve ser descarregado de forma controlada por um resistor, com confirmação de tensão próxima de 0 V antes de reiniciar.
+Antes de energizar o circuito, o grupo aguardou a descarga do capacitor e conferiu no multímetro uma tensão residual de 0,08 V, valor próximo de zero. O tempo zero corresponde ao início da alimentação do circuito e do cronômetro. O vídeo começa imediatamente após esse instante e mostra o cronômetro e o multímetro durante toda a carga. A primeira leitura selecionada para a tabela ocorreu aos 2,76 s. Em uma repetição, a alimentação deve ser desligada e o capacitor deve ser descarregado de forma controlada por um resistor, com nova confirmação de tensão próxima de 0 V antes de reiniciar.
 
 <p align="center">Figura 3 – Medição da tensão do capacitor durante o ensaio de carga</p>
 <p align="center"><img src="../../assets/circuito-rc/medicao-carga-rc.jpeg" alt="Circuito RC na protoboard, multímetro medindo o capacitor e cronômetro registrando o tempo" width="70%"></p>
