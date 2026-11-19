@@ -814,12 +814,12 @@ A matriz relaciona as personas da Seção 3.2.1 aos requisitos funcionais, às r
 | Alice Nunes e Willy Moussa | RF024 | RN23 | CT-RN23 e CT-RF024 | Planejada para a Sprint 4; sem evidência disponível. |
 | Willy Moussa e Alice Nunes | RF025 | RN22 | CT-RN22 | Planejada para a Sprint 4; sem evidência disponível. |
 | Dona Cida e a população em geral | RF026 | RN18 e RN27 | CT-RN27 | Protótipo web: CT-A01, CT-A02 e CT-A10 ([casos de teste](outros/evidencias/prototipo-web/casos-de-teste.md)). |
-| Dona Cida e a população em geral | RF027 | RN18 e RN25 | CT-RN25 | Protótipo web: CT-A10 e CT-A11 ([casos de teste](outros/evidencias/prototipo-web/casos-de-teste.md)). A varredura de privacidade do código do app está em `src/web/compartilhado/src/localizacao.test.ts`. |
+| Dona Cida e a população em geral | RF027 | RN18 e RN25 | CT-RN25 | Protótipo web: CT-A10 e CT-A11 ([casos de teste](outros/evidencias/prototipo-web/casos-de-teste.md)). A varredura de privacidade do código do app está em [localizacao.test.ts](../src/web/compartilhado/src/localizacao.test.ts). |
 | Dona Cida e a população em geral | RF028 | RN18 e RN26 | CT-RN26 | Protótipo web: CT-A02, CT-A03 e CT-A11 ([casos de teste](outros/evidencias/prototipo-web/casos-de-teste.md)). |
 | Dona Cida e a população em geral | RF029 | RN02 e RN31 | CT-RN31 e CT-RF029 | Protótipo web: CT-A04 e CT-A05 ([casos de teste](outros/evidencias/prototipo-web/casos-de-teste.md)). O mapa e o mapa de calor foram conferidos no navegador, sem captura. |
-| Dona Cida e a população em geral | RF030 | RN02, RN21 e RN28 | CT-RN28 e CT-RF030 | Protótipo web: CT-A06 a CT-A09 ([casos de teste](outros/evidencias/prototipo-web/casos-de-teste.md)). O texto do detalhe em cada situação está em `src/web/app/src/detalhe.test.ts`. |
-| Dona Cida e a população em geral | RF031 | RN04, RN06 e RN30 | CT-RN30 | Protótipo web: orientação de cada nível em `src/web/app/src/detalhe.test.ts`. O texto ainda precisa ser validado com o SEMASA. |
-| Dona Cida e a população em geral | RF032 | RN05, RN11, RN17, RN20 e RN28 | CT-RN28 | Protótipo web: CT-A07 e CT-A08 ([casos de teste](outros/evidencias/prototipo-web/casos-de-teste.md)). Sem internet e dado antigo em `src/web/app/src/detalhe.test.ts`. |
+| Dona Cida e a população em geral | RF030 | RN02, RN21 e RN28 | CT-RN28 e CT-RF030 | Protótipo web: CT-A06 a CT-A09 ([casos de teste](outros/evidencias/prototipo-web/casos-de-teste.md)). O texto do detalhe em cada situação está em [detalhe.test.ts](../src/web/app/src/detalhe.test.ts). |
+| Dona Cida e a população em geral | RF031 | RN04, RN06 e RN30 | CT-RN30 | Protótipo web: orientação de cada nível em [detalhe.test.ts](../src/web/app/src/detalhe.test.ts). O texto ainda precisa ser validado com o SEMASA. |
+| Dona Cida e a população em geral | RF032 | RN05, RN11, RN17, RN20 e RN28 | CT-RN28 | Protótipo web: CT-A07 e CT-A08 ([casos de teste](outros/evidencias/prototipo-web/casos-de-teste.md)). Sem internet e dado antigo em [detalhe.test.ts](../src/web/app/src/detalhe.test.ts). |
 
 | Persona | RNF | RF e RN relacionados | Caso de Teste | Evidência ou status da evidência |
 |---------|-----|----------------------|---------------|---------------------------------|
