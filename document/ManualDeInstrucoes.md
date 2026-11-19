@@ -12,7 +12,7 @@
 
 | Data | Versão | Autor | Resumo da Atividade / Alterações |
 | :---: | :---: | :--- | :--- |
-| 18/11/2026 | 0.1 | Vito Giuliano Martins Pinheiro | Criação do manual a partir do template, com a Figura 1, a Seção 1.1 (componentes do kit, o que não vem no kit e softwares) e a revisão contra o protótipo físico e a lista de materiais (Sprint 3) |
+| 18/11/2026 | 0.1 | Vito Giuliano Martins Pinheiro | Criação do manual a partir do template, com as Figuras 1 e 2, a Seção 1.1 (componentes do kit, o que não vem no kit e softwares) e a revisão contra o protótipo físico e a lista de materiais (Sprint 3) |
 
 ---
 
@@ -29,11 +29,11 @@ Esta seção mostra tudo o que forma o dispositivo Solaris e o que mais você pr
 
 O Solaris mede a temperatura e a umidade do ar em um refúgio climático, diz se o ambiente está confortável, em atenção ou grave, e mostra isso no próprio dispositivo (telas e luzes) e, pela internet, no painel da prefeitura e no aplicativo da população.
 
-*Figura 1: Componentes do kit do dispositivo no protótipo físico, numerados como na Tabela 1. O GPS está instalado, mas ainda não funciona. A fonte de 5 V, o receptáculo de 220 V, a bateria de 8 V e a chave ON-OFF do esquema elétrico não aparecem nesta foto.*
+*Figura 1: Componentes do kit do dispositivo no protótipo físico, numerados como na Tabela 1. O GPS está instalado, mas ainda não funciona. A fonte de 5 V, o receptáculo de 220 V, a bateria de 8 V e a chave ON-OFF do esquema elétrico não aparecem nesta foto (veja a Figura 2).*
 ![Figura 1 - Componentes do kit do dispositivo, numerados de 1 a 15](assets/prototipo-fisico/fotos/figura-1-componentes-do-kit.jpeg)
 *Fonte: Autoria própria (2026), com fotografia do protótipo físico e marcações numéricas.*
 
-Os números de 1 a 15 da Tabela 1 são os mesmos da Figura 1. Os itens de 16 a 19 fazem parte do kit, mas ficam fora da foto. A coluna "Na lista de materiais" diz como cada item aparece na lista de materiais da documentação do projeto (Seção 3.1.7), para você conferir as quantidades.
+Os números de 1 a 15 da Tabela 1 são os mesmos da Figura 1. Os itens de 16 a 19 fazem parte do kit, mas ficam fora da foto; a **Figura 2** mostra como são, em desenhos genéricos. A coluna "Na lista de materiais" diz como cada item aparece na lista de materiais da documentação do projeto (Seção 3.1.7), para você conferir as quantidades.
 
 **Tabela 1 – Componentes incluídos no kit do dispositivo**
 
@@ -47,7 +47,7 @@ Os números de 1 a 15 da Tabela 1 são os mesmos da Figura 1. Os itens de 16 a 1
 | **6** | LEDs de 5 mm: verde, amarelo e vermelho | 3 (1 de cada) | São as luzes de aviso: **verde** = confortável, **amarelo** = atenção (pisca quando o sensor falha) e **vermelho** = grave. | 5 mm. | SEM-111 |
 | **7** | Resistores de 220 Ω | 3 | Protegem os LEDs: cada resistor limita a corrente de um LED para ele não queimar. | 220 ohms (Ω), ¼ W. | SEM-103 |
 | **8** | Protoboard | 1 | Placa cheia de furinhos onde as peças são encaixadas e ligadas **sem solda**. | Tamanho normal. | Não consta (a lista prevê uma placa de circuito impresso) |
-| **9** | Fios jumper | conforme a montagem | Fios com ponta de encaixe que ligam as peças entre si e à protoboard. | Dois tipos: macho-macho e macho-fêmea. | Não consta |
+| **9** | Fios jumper | cerca de 20 | Fios com ponta de encaixe que ligam as peças entre si e à protoboard. | Dois tipos: macho-macho e macho-fêmea. | Não consta |
 | **10** | Cabo USB (micro-USB) | 1 | Alimenta a placa com 5 V e permite gravar o programa e ver as mensagens no computador. | Ponta micro-USB na placa. | Não consta |
 | **11** | Conector DC fêmea (jack) | 1 | É a entrada da energia que vem da fonte ligada na tomada. | Com borne de parafuso. | Não consta |
 | **12** | Módulo comutador X801 | 1 | **Escolhe sozinho** entre a energia da tomada e a da bateria. Se a tomada estiver ligada, usa a tomada; se faltar, passa para a bateria. | Módulo azul com relé e bornes de parafuso. | Não consta (a lista prevê uma chave de troca manual) |
@@ -60,6 +60,10 @@ Os números de 1 a 15 da Tabela 1 são os mesmos da Figura 1. Os itens de 16 a 1
 | **19** | Chave ON-OFF de alavanca | 1 | Liga e desliga o dispositivo. | Chave de alavanca de 2 posições. | SEM-207 (chave geral ON-OFF) |
 
 *Fonte: Autoria própria (2026), com base no protótipo físico, no esquema elétrico atualizado e na lista de materiais da Seção 3.1.7 da documentação.*
+
+*Figura 2: Ilustração genérica dos componentes 16 a 19, que fazem parte do kit mas não aparecem na foto da Figura 1. Os desenhos são ilustrativos: o aspecto e o tamanho das peças variam conforme o fabricante, e o tipo da bateria de 8 V ainda não está registrado.*
+![Figura 2 - Ilustração genérica da fonte de 5 V, do receptáculo de 220 V, da bateria de 8 V e da chave ON-OFF](assets/prototipo-fisico/fotos/figura-2-componentes-fora-da-foto.png)
+*Fonte: Autoria própria (2026).*
 
 **As diferenças em relação à lista de materiais.** A lista de materiais da documentação descreve o produto planejado, e a Tabela 1 descreve o que está **montado no protótipo**. As diferenças são: (1) a placa montada é a ESP32 comum, e a lista prevê a ESP32-S3; (2) o sensor é o AHT10 (o DHT22 da primeira versão saiu da lista); (3) a tela LCD 16×2 está montada e não consta na lista; (4) a alimentação montada usa o módulo comutador X801, o transistor T8L05, o diodo zener, o conector DC e uma bateria de 8 V, enquanto a lista prevê uma fonte de 12 V, um conversor, uma bateria de lítio 18650 e um carregador; e (5) a protoboard, os fios jumper, o cabo USB e a antena não constam na lista, que prevê uma placa de circuito impresso. Nesses casos, vale o que está na Tabela 1.
 

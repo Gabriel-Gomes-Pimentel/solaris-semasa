@@ -40,7 +40,7 @@ Este é o conteúdo da tabela de componentes da Seção 1.1. Quantidades são **
 | 6 | LED difuso de 5 mm: 1 verde, 1 amarelo, 1 vermelho | 3 | Nível: verde confortável, amarelo atenção (e pisca na falha), vermelho grave | SEM-111 | GPIO 4 (verde), 2 (amarelo), 15 (vermelho) |
 | 7 | Resistor em série com cada LED | 3 | Limitar a corrente dos LEDs | SEM-103 (220 Ω, ¼ W) | **220 Ω**, confirmado na bancada (18/11/2026) |
 | 8 | Protoboard | 1 | Montagem do protótipo | **Fora da BOM** (a BOM prevê a PCB SEM-101) | **Tamanho normal**, confirmado na bancada (a foto mostra duas placas de furos unidas; confirmar se é uma protoboard só) |
-| 9 | Fios jumper, **macho-macho e macho-fêmea** | a contar | Ligações entre a placa, os módulos e a alimentação | **Fora da BOM** | Os dois tipos confirmados na bancada; **a quantidade de cada tipo falta contar** |
+| 9 | Fios jumper, **macho-macho e macho-fêmea** | **cerca de 20** | Ligações entre a placa, os módulos e a alimentação | **Fora da BOM** | Os dois tipos confirmados na bancada; **a quantidade (cerca de 20, informada pelo grupo em 19/11/2026) não distingue os tipos** |
 | 10 | Cabo USB (micro-USB) | 1 | Alimentação de 5 V e Monitor Serial a 115200 baud | **Fora da BOM** (a BOM prevê fonte, conversor e bateria) | Aparece na foto energizada |
 | 11 | Conector DC fêmea (jack) com borne | 1 | Entrada da alimentação da tomada (saída da fonte de 5 V) | **Fora da BOM** (a BOM prevê entrada C14 e cabo C13) | Foto de 18/11/2026 |
 | 12 | Módulo comutador X801 (módulo azul com relé e bornes de parafuso) | 1 | Escolhe **automaticamente** entre a tomada e a bateria, com **prioridade para a tomada** | **Fora da BOM** (a BOM prevê a chave seletora manual SEM-206) | Esquema v3 e foto de 18/11/2026 |
@@ -109,7 +109,7 @@ Estes itens **não entram** na tabela da Seção 1.1 como "incluídos no kit". F
 1. **#164 a #166 (manual):** usar a seção 1 como tabela de componentes incluídos, a seção 3 como "previstos, não incluídos" e a seção 4 para a lista de software.
 2. **O que depende de merges de outros cards:** a BOM nova (MR !106), o esquema v3 e o firmware v03 (branch #172) e o servidor (MR !137). Antes de fechar a Seção 1.1, conferir se entraram na `dev` e se os valores continuam iguais.
 3. **O que ainda falta para fechar o manual.** O grupo pediu para manter **exatamente como na foto e no esquema v3**, então o que não aparece na foto entra como está no esquema, e o que não tem registro fica dito como tal no manual:
-   - **Jumpers:** a quantidade fica "conforme a montagem" (não foi contada).
+   - **Jumpers:** cerca de 20, informado pelo grupo em 19/11/2026 (a quantidade de cada tipo não foi contada).
    - **Diodo zener:** o modelo e a tensão não estão registrados (o manual diz isso).
    - **Bateria de 8 V:** o tipo não está registrado (o manual diz só "8 V").
    - **Protoboard:** o manual diz "tamanho normal".
@@ -133,7 +133,7 @@ O grupo confirmou que o protótipo físico é **exatamente o da foto de 18/11/20
 | 6 LEDs (3) | Sim (verde, amarelo e vermelho) | SEM-111 | |
 | 7 Resistores 220 Ω (3) | Sim (3) | SEM-103 | Valor confirmado pelo grupo |
 | 8 Protoboard | Sim | Não consta | |
-| 9 Fios jumper | Sim | Não consta | Quantidade não contada |
+| 9 Fios jumper | Sim | Não consta | Cerca de 20 (informado pelo grupo) |
 | 10 Cabo USB (micro-USB) | Sim | Não consta | |
 | 11 Conector DC | Sim | Não consta | |
 | 12 Módulo comutador X801 | Sim | Não consta | Função informada pelo grupo |
