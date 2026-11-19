@@ -13,6 +13,7 @@
 | Data | Versão | Autor | Resumo da Atividade / Alterações |
 | :---: | :---: | :--- | :--- |
 | 18/11/2026 | 0.1 | Vito Giuliano Martins Pinheiro | Criação do manual a partir do template, com as Figuras 1 e 2, a Seção 1.1 (componentes do kit, o que não vem no kit e softwares) e a revisão contra o protótipo físico e a lista de materiais (Sprint 3) |
+| 20/11/2026 | 0.2 | William Junior dos Santos Maia | Atualização da lista para incluir a entrada booleana GPIO 27 e ajuste da descrição do GPS conforme o firmware e as evidências registradas |
 
 ---
 
@@ -31,7 +32,7 @@ O Solaris mede a temperatura e a umidade do ar em um refúgio climático, diz se
 
 > ⚠️ **Aviso de segurança.** O dispositivo tem entrada de **220 V** da tomada e **baterias de lítio**. **Desconecte a alimentação** (tire o cabo da tomada, desligue a chave ON-OFF e retire as baterias) **antes de manusear o circuito**. **Não altere as ligações da rede elétrica nem das baterias** sem a orientação de uma pessoa habilitada. Esta lista descreve as peças para você reconhecê-las, e não é instrução para abrir, ligar ou modificar a parte elétrica.
 
-*Figura 1: Componentes do kit do dispositivo no protótipo físico, numerados como na Tabela 1. O GPS está instalado, mas ainda não funciona. A fonte de 5 V, o receptáculo de 220 V, as baterias 18650 e a chave ON-OFF do esquema elétrico não aparecem nesta foto (veja a Figura 2).*
+*Figura 1: Componentes do protótipo físico, numerados como na Tabela 1. O firmware lê o GPS pela UART, mas os testes registrados ainda não demonstraram uma posição válida. A entrada booleana (item 20) não está visível nesta fotografia. A fonte de 5 V, o receptáculo de 220 V, as baterias 18650 e a chave ON-OFF do esquema elétrico também não aparecem nesta foto (veja a Figura 2).*
 ![Figura 1 - Componentes do kit do dispositivo, numerados de 1 a 15](assets/prototipo-fisico/fotos/figura-1-componentes-do-kit.jpeg)
 *Fonte: Autoria própria (2026), com fotografia do protótipo físico e marcações numéricas.*
 
@@ -43,7 +44,7 @@ Os números de 1 a 15 da Tabela 1 são os mesmos da Figura 1. Os itens de 16 a 1
 | :---: | :--- | :---: | :--- | :--- | :--- |
 | **1** | Placa ESP32 DevKit, com o módulo ESP-32U | 1 | É o "cérebro" do dispositivo: lê o sensor, decide o nível de conforto, comanda as telas e as luzes e envia os dados pelo Wi-Fi. | Wi-Fi de 2,4 GHz; funciona com 5 V; tem conector para antena externa (item 15). | SEM-102, mas a lista prevê outra placa (ESP32-S3) |
 | **2** | Sensor AHT10 | 1 | Mede a temperatura e a umidade do ar. | De −40 °C a +85 °C (erro de ±0,3 °C) e de 0 % a 100 % de umidade (erro de ±2 %); 3,3 V. | SEM-115 |
-| **3** | Módulo GPS GY-GPS6MV2, com antena | 1 | Serve para descobrir a localização do dispositivo. **Está instalado, mas ainda não funciona.** | Chip NEO-6M; antena de cerâmica quadrada ligada ao módulo; 3,3 V. | OPC-102 (opcional na lista) |
+| **3** | Módulo GPS GY-GPS6MV2, com antena | 1 | Pode fornecer a localização do dispositivo. O firmware lê os dados pela UART, mas os testes registrados ainda não demonstraram uma posição válida. | Chip NEO-6M; antena de cerâmica quadrada ligada ao módulo; 3,3 V. | OPC-102 (opcional na lista) |
 | **4** | Tela LCD 16×2 | 1 | Escreve a temperatura, a umidade e o nível em texto (por exemplo, "CONFORTAVEL"). | 16 colunas e 2 linhas, fundo azul; ligada por um pequeno módulo de 4 fios (I²C). | Não consta |
 | **5** | Tela OLED 0,96″ | 1 | Mostra a temperatura, a umidade, o nível e um rosto (sorriso, neutro ou triste). | 128 × 64 pontos; módulo de 4 pinos (I²C). | SEM-116 |
 | **6** | LEDs de 5 mm: verde, amarelo e vermelho | 3 (1 de cada) | São as luzes de aviso: **verde** = confortável, **amarelo** = atenção (pisca quando o sensor falha) e **vermelho** = grave. | 5 mm. | SEM-111 |
@@ -60,6 +61,7 @@ Os números de 1 a 15 da Tabela 1 são os mesmos da Figura 1. Os itens de 16 a 1
 | **17** | Receptáculo de entrada de 220 V | 1 | Recebe o cabo que vai à tomada. | 220 V em corrente alternada. | SEM-204 (entrada C14) |
 | **18** | Baterias de lítio 18650 | 2 | Mantêm o dispositivo funcionando quando falta energia na tomada. | Samsung ICR18650-22P, 3,7 V cada (cerca de 8 V no conjunto). | A lista prevê uma bateria 18650 (o protótipo usa duas) |
 | **19** | Chave ON-OFF de alavanca | 1 | Liga e desliga o dispositivo. | Chave de alavanca de 2 posições. | SEM-207 (chave geral ON-OFF) |
+| **20** | Botão momentâneo | 1 | Informa a entrada booleana de teste ao dispositivo. | Ligado entre GPIO 27 e GND; pull-up interno; o firmware confirma a mudança após 50 ms estáveis. | Não consta na lista de materiais |
 
 *Fonte: Autoria própria (2026), com base no protótipo físico, no esquema elétrico atualizado e na lista de materiais da Seção 3.1.7 da documentação.*
 
