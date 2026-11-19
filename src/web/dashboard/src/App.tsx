@@ -77,6 +77,8 @@ export function App() {
 
   // Com sessão válida, lê o banco (no login e quando a aba é recarregada). Sem permissão no banco, volta para a entrada.
   const logado = valida && sessao.usuarioId;
+  // Releitura silenciosa a cada 10 s (o dispositivo envia a cada 30 s): o painel acompanha o banco sem recarregar a aba.
+  const [, setRelido] = useState(0);
   useEffect(() => {
     if (!MODO_BANCO || !logado) return;
     let ativo = true;
@@ -85,8 +87,16 @@ export function App() {
       () => ativo && setDados("pronto"),
       () => ativo && setDados("erro"),
     );
+    const id = window.setInterval(() => {
+      if (document.hidden) return;
+      carregarDoBanco().then(
+        () => ativo && setRelido((n) => n + 1),
+        () => undefined, // falha numa releitura: mantém o que já está na tela
+      );
+    }, 10_000);
     return () => {
       ativo = false;
+      window.clearInterval(id);
     };
   }, [logado]);
 
