@@ -887,7 +887,7 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 &emsp;O AHT10 é o sensor de temperatura e umidade relativa do ar. Mede de −40 °C a +85 °C, com precisão de ±0,3 °C, e de 0% a 100% de umidade relativa, com precisão de ±2% (LCSC ELECTRONICS, [s.d.]). Comunica-se com o ESP32 por I2C, no endereço 0x38 (LINUX KERNEL ORGANIZATION, [s.d.]), pelos GPIOs 22 (SDA) e 23 (SCL). O protótipo o alimenta com 3,3 V, dentro da faixa de 1,8 V a 3,6 V indicada para o componente (LCSC ELECTRONICS, [s.d.]). As leituras do AHT10 são a entrada da classificação de conforto da RN02.
 
-&emsp;O GPS NEO-6M é o receptor de posição do dispositivo. O módulo GY-GPS6MV2 usa o chip NEO-6M, da u-blox, que tem 50 canais, usa o sinal GPS L1, atualiza a posição em até 5 Hz e tem erro horizontal de 2,5 m com bom sinal (U-BLOX, 2010). Ele informa a latitude e a longitude ao ESP32 por UART, em sentenças NMEA a 9600 baud, que é a taxa padrão do chip, pelos GPIOs 19 (RX do ESP32) e 18 (TX do ESP32); a UART não usa endereço. O chip opera de 2,7 V a 3,6 V (U-BLOX, 2010), e o protótipo o alimenta com 3,3 V. Em ambiente fechado, o receptor pode ficar sem posição, e nesse caso o monitoramento climático continua, como verificam os casos CT18 e CT19 da Seção 3.4.2. Nenhum requisito funcional usa a posição do GPS até aqui: a latitude e a longitude de cada refúgio vêm do cadastro na plataforma (RF011). Por isso, o GPS permanece em teste no protótipo, e o seu uso na solução ainda será definido. A pinagem completa está na Tabela 15.
+&emsp;O GPS NEO-6M é o receptor de posição do dispositivo. O módulo GY-GPS6MV2 usa o chip NEO-6M, da u-blox, que tem 50 canais, usa o sinal GPS L1, atualiza a posição em até 5 Hz e tem erro horizontal de 2,5 m com bom sinal (U-BLOX, 2010). Ele informa a latitude e a longitude ao ESP32 por UART, em sentenças NMEA a 9600 baud, que é a taxa padrão do chip, pelos GPIOs 19 (RX do ESP32) e 18 (TX do ESP32); a UART não usa endereço. O chip opera de 2,7 V a 3,6 V (U-BLOX, 2010), e o protótipo o alimenta com 3,3 V. Em ambiente fechado, o receptor pode ficar sem posição, e nesse caso o monitoramento climático continua, como verificam os casos CT18 e CT19 da Seção 3.4.2. Nenhum requisito funcional usa a posição do GPS até aqui: a latitude e a longitude de cada refúgio vêm do cadastro na plataforma (RF011). Por isso, o GPS permanece em teste no protótipo, e o seu uso na solução ainda será definido. A pinagem completa está na Tabela 16.
 
 #### Displays e LEDs
 
@@ -953,6 +953,30 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 &emsp;A Tabela 12 mostra que as decisões do RNF01 ao RNF04 ficam dentro do dispositivo e já aparecem no protótipo físico, enquanto as do RNF05, do RNF06 e do RNF08 dependem da ligação com o broker e da plataforma, que ainda não estão implementadas. Nenhum dos limites de tempo, de disponibilidade ou de instalação da Seção 3.3.3 foi medido até esta etapa, e por isso eles continuam como metas. Para o SEMASA, essa separação indica que o refúgio continua informando a população mesmo quando a rede falha, e que a segurança e a integração com outros sistemas são as partes que ainda precisam ser construídas e testadas.
 
+#### Ligações entre os elementos
+
+&emsp;A Tabela 13 reúne cada ligação do diagrama da Figura 12, com o meio, o protocolo, os pinos ou o endereço e o que trafega por ela. As ligações com fio entre o ESP32, os sensores, os displays e os LEDs estão montadas no protótipo físico, e os pinos seguem a Tabela 16 da Seção 3.4.2. As ligações por Wi-Fi, MQTT e HTTPS são a arquitetura prevista, porque o RF008 a RF010 ainda estão como planejados na Seção 3.3.1.
+
+<p align="center">Tabela 13 – Ligações entre os elementos da arquitetura</p>
+
+| Ligação (origem → destino) | Meio | Protocolo | Pinos ou endereço | O que trafega |
+|---|---|---|---|---|
+| AHT10 → ESP32 | Com fio | I2C | GPIO 22 (SDA) e GPIO 23 (SCL); endereço 0x38 | Temperatura e umidade relativa |
+| GPS NEO-6M → ESP32 | Com fio | UART, 9600 baud | GPIO 19 (RX do ESP32) e GPIO 18 (TX do ESP32) | Sentenças NMEA com latitude, longitude e a situação do receptor |
+| ESP32 → LCD 16×2 | Com fio | I2C, no mesmo barramento do AHT10 | GPIO 22 e GPIO 23; endereço 0x27 ou 0x3F | Temperatura, umidade e nível de conforto |
+| ESP32 → OLED SSD1306 | Com fio | I2C, em um segundo barramento | GPIO 16 (SDA) e GPIO 17 (SCL); endereço 0x3C ou 0x3D | Temperatura, umidade, nível de conforto e falha do sensor |
+| ESP32 → LEDs | Com fio | GPIO, saída digital, com resistor em série | GPIO 4 (verde), GPIO 2 (amarelo) e GPIO 15 (vermelho) | Nível aceso ou apagado; amarelo piscando na falha do sensor |
+| ESP32 → broker MQTT | Sem fio | Wi-Fi 802.11 b/g/n, 2,4 GHz, e MQTT 3.1.1 | Rede Wi-Fi configurada; tópico próprio do device | Mensagem JSON com identificador, temperatura, umidade, data e hora da coleta e estado operacional; identificador e chave na conexão |
+| Broker MQTT → plataforma | Pela rede | MQTT | A definir nas próximas sprints | As mesmas mensagens, associadas ao refúgio do device |
+| Plataforma → dashboard | Pela rede | HTTPS | Endereço do painel, com login | Última leitura, histórico, status dos devices e cadastros |
+| Plataforma → app | Pela rede | HTTPS | Endereço do app | Nível de conforto, temperatura, umidade e horário da leitura de cada refúgio |
+
+<p align="center">Fonte: Autoria própria, com base na Figura 12, na Tabela 16 e nos requisitos RF008 a RF019 e RNF06.</p>
+
+&emsp;A alimentação do dispositivo vem de uma entrada USB de 5 V no ESP32. O pino 3V3 do ESP32 alimenta o AHT10 e o GPS com 3,3 V, o pino 5V alimenta o LCD, e todos os módulos compartilham o mesmo GND (Tabela 16).
+
+&emsp;Quando a rede Wi-Fi cai, as ligações com fio não são afetadas: o ESP32 continua lendo o AHT10, classificando o nível de conforto e atualizando o LCD, o OLED e os LEDs, de modo que a informação local segue disponível a quem está no refúgio. O que não chega à plataforma não aparece no dashboard como condição atual, e, quando a conexão volta, as leituras enviadas depois conservam o momento original da coleta (RN20). O teste previsto para o RNF04 verifica essa continuidade com o Wi-Fi desligado por 30 min no protótipo físico.
+
 ### 3.3.6. Arquitetura do Protótipo(sprint 4)	
 
 _Vídeo de explicação sobre a arquitetura do protótipo físico: (coloque aqui o link do vídeo)_
@@ -1006,7 +1030,7 @@ Os limites usados nesta versão demonstrativa são: **confortável** quando a te
 
 #### Esquema elétrico completo da Sprint 1 (versão histórica)
 
-Além do circuito funcional demonstrado no Wokwi, o grupo elaborou na Sprint 1 um esquema elétrico completo para orientar a montagem física. A **Figura 14** registra essa versão, anterior à retirada do aviso sonoro e à troca do DHT22 pelo AHT10, e por isso não representa a configuração física atual, descrita nas Tabelas 14 e 15 da Seção 3.4.2. O esquema detalha a alimentação e os componentes da solução. Na alimentação pela rede, a fonte chaveada recebe 220 V~ da tomada e fornece 12 V; um conversor step-down LM2596 reduz essa tensão para 5 V. Como alternativa, uma bateria de 9 V alimenta um segundo step-down, também ajustado para 5 V. Uma chave seleciona entre as duas fontes, e uma chave geral liga ou desliga o circuito após essa seleção.
+Além do circuito funcional demonstrado no Wokwi, o grupo elaborou na Sprint 1 um esquema elétrico completo para orientar a montagem física. A **Figura 14** registra essa versão, anterior à retirada do aviso sonoro e à troca do DHT22 pelo AHT10, e por isso não representa a configuração física atual, descrita nas Tabelas 15 e 16 da Seção 3.4.2. O esquema detalha a alimentação e os componentes da solução. Na alimentação pela rede, a fonte chaveada recebe 220 V~ da tomada e fornece 12 V; um conversor step-down LM2596 reduz essa tensão para 5 V. Como alternativa, uma bateria de 9 V alimenta um segundo step-down, também ajustado para 5 V. Uma chave seleciona entre as duas fontes, e uma chave geral liga ou desliga o circuito após essa seleção.
 
 No circuito completo dessa versão, a parte de monitoramento incluía a ESP32-S3, o buzzer, três LEDs com resistores, o sensor DHT22 para temperatura e umidade relativa, o receptor GPS/GNSS GY-NEO6MV2 e o sensor de vazão YF-S201, destinado ao monitoramento do fluxo de água. O esquema também representava um display LCD TFT de 2,8 polegadas, cuja implementação dependeria de avaliar alimentação, interface, disponibilidade de pinos e integração com o firmware. O protótipo Wokwi documentado acima usa um LCD 20×4 por I2C. A etapa de alimentação por rede/bateria e as chaves do esquema completo não são simuladas no Wokwi. Na configuração atual, o buzzer saiu da solução e o sensor passou a ser o AHT10 (Seção 3.4.2).
 
@@ -1057,9 +1081,9 @@ As **Figuras 15 a 18** registram quatro situações complementares da tabela. A 
   <sup>Fonte: Autoria própria, captura do simulador Wokwi (2026).</sup>
 </div>
 
-Além das quatro capturas, os casos restantes foram executados no mesmo projeto Wokwi. A **Tabela 13** registra as entradas ajustadas e os resultados observados no Monitor Serial; para CT08 e CT10, também registra as mensagens de transição após a ação no botão. O CT03 foi repetido em 32,0 °C para verificar o limite exato, pois a captura da Figura 16 registra 32,4 °C.
+Além das quatro capturas, os casos restantes foram executados no mesmo projeto Wokwi. A **Tabela 14** registra as entradas ajustadas e os resultados observados no Monitor Serial; para CT08 e CT10, também registra as mensagens de transição após a ação no botão. O CT03 foi repetido em 32,0 °C para verificar o limite exato, pois a captura da Figura 16 registra 32,4 °C.
 
-<div align="center"><sub>Tabela 13 – Registros complementares de execução dos casos de teste no Wokwi</sub></div>
+<div align="center"><sub>Tabela 14 – Registros complementares de execução dos casos de teste no Wokwi</sub></div>
 
 | Caso | Entrada e ação executadas | Resultado observado no Monitor Serial | Verificação |
 |------|---------------------------|---------------------------------------|-------------|
@@ -1079,9 +1103,9 @@ Nesta versão, o código comanda LEDs, buzzer e LCD, mas não mede eletricamente
 
 #### Componentes e pinagem da montagem
 
-Na montagem física registrada em 06/11, a placa ESP32 DevKit está conectada ao sensor AHT10, ao receptor GPS GY-GPS6MV2 (GY-NEO6MV2), a três LEDs, a um OLED SSD1306 e a um LCD I2C 16×2. O modelo exato da placa não está identificado no registro, por isso esta seção descreve a placa como ESP32 DevKit e usa a pinagem do firmware anexado. O AHT10 e o LCD compartilham o barramento I2C nos GPIOs 22 e 23; o OLED usa um segundo barramento nos GPIOs 16 e 17; o GPS comunica pela UART nos GPIOs 19 e 18. A **Tabela 14** lista os componentes, e a **Tabela 15** registra a pinagem.
+Na montagem física registrada em 06/11, a placa ESP32 DevKit está conectada ao sensor AHT10, ao receptor GPS GY-GPS6MV2 (GY-NEO6MV2), a três LEDs, a um OLED SSD1306 e a um LCD I2C 16×2. O modelo exato da placa não está identificado no registro, por isso esta seção descreve a placa como ESP32 DevKit e usa a pinagem do firmware anexado. O AHT10 e o LCD compartilham o barramento I2C nos GPIOs 22 e 23; o OLED usa um segundo barramento nos GPIOs 16 e 17; o GPS comunica pela UART nos GPIOs 19 e 18. A **Tabela 15** lista os componentes, e a **Tabela 16** registra a pinagem.
 
-<div align="center"><sub>Tabela 14 – Componentes do protótipo físico offline</sub></div>
+<div align="center"><sub>Tabela 15 – Componentes do protótipo físico offline</sub></div>
 
 | Componente | Função | Interface | Alimentação | Observação |
 |------------|--------|-----------|-------------|------------|
@@ -1096,7 +1120,7 @@ Na montagem física registrada em 06/11, a placa ESP32 DevKit está conectada ao
 
 O AHT10 e o LCD dividem o mesmo barramento I2C nos GPIOs 22 (SDA) e 23 (SCL), com endereços distintos: 0x38 para o AHT10 e 0x27 ou 0x3F para o LCD. O OLED usa um barramento I2C separado nos GPIOs 16 (SDA) e 17 (SCL), com endereço 0x3C ou 0x3D. O GPS usa UART a 9600 baud: TX do módulo vai ao GPIO 19 (RX do ESP32) e RX do módulo ao GPIO 18 (TX do ESP32). O Monitor Serial opera a 115200 baud.
 
-<div align="center"><sub>Tabela 15 – Pinagem da montagem do protótipo físico</sub></div>
+<div align="center"><sub>Tabela 16 – Pinagem da montagem do protótipo físico</sub></div>
 
 | Sinal | Componente | Pino do ESP32 | Observação |
 |-------|------------|------------------|------------|
@@ -1116,7 +1140,7 @@ O AHT10 e o LCD dividem o mesmo barramento I2C nos GPIOs 22 (SDA) e 23 (SCL), co
 
 <div align="center"><sup>Fonte: Autoria própria (2026).</sup></div>
 
-O buzzer consta no protótipo Wokwi e no esquema completo, mas não aparece instalado nesta montagem física; por isso, os CTs físicos não registram saída sonora como componente executado. A **Figura 19** mostra a montagem energizada e a **Figura 20** a montagem desligada. Os vídeos das execuções dos CT11, CT17 e CT19 são relacionados após a Tabela 16.
+O buzzer consta no protótipo Wokwi e no esquema completo, mas não aparece instalado nesta montagem física; por isso, os CTs físicos não registram saída sonora como componente executado. A **Figura 19** mostra a montagem energizada e a **Figura 20** a montagem desligada. Os vídeos das execuções dos CT11, CT17 e CT19 são relacionados após a Tabela 17.
 
 <p align="center">Figura 19 – Protótipo físico energizado em 06/11, com ESP32, AHT10, GPS, OLED, LCD 16×2 e LEDs; o estado confortável é indicado nos displays e pelo LED verde.</p>
 <p align="center">
@@ -1134,9 +1158,9 @@ O buzzer consta no protótipo Wokwi e no esquema completo, mas não aparece inst
 
 Os casos abaixo especificam verificações reproduzíveis para a montagem offline. As entradas são lidas pelo AHT10; as saídas podem ser observadas nos LEDs, no LCD 16×2, no OLED e no Monitor Serial. No CT16, os limiares são verificados com leituras reais que cruzam cada faixa, sem exigir setpoints decimais exatos. A classificação segue a lógica do projeto: **CONFORTAVEL** quando a temperatura está abaixo de 29 °C e a umidade é igual ou superior a 40%; **ATENCAO** quando a temperatura é igual ou superior a 29 °C e menor que 32 °C, ou a umidade fica abaixo de 40%; e **GRAVE** quando a temperatura é igual ou superior a 32 °C ou a umidade fica abaixo de 30%. O estado grave tem precedência sobre atenção.
 
-CT11, CT17 e CT19 foram executados e têm registros audiovisuais relacionados após a Tabela 16. Os demais casos continuam como procedimentos planejados, sem resultado atribuído. No CT11, os displays mostram valores arredondados próximos aos do Serial e o mesmo estado confortável; a gravação alterna entre a montagem e o Monitor Serial, sem exibir todas as saídas no mesmo quadro. No CT17, a falha do AHT10 é sinalizada no OLED e pelo LED amarelo, e a sequência registra a retomada da leitura. No CT19, o Serial indica ausência de dados UART do GPS enquanto o monitoramento climático continua. Sem realimentação elétrica dos LEDs ou dos displays, o firmware não detecta se um componente de saída deixou de acender ou exibir.
+CT11, CT17 e CT19 foram executados e têm registros audiovisuais relacionados após a Tabela 17. Os demais casos continuam como procedimentos planejados, sem resultado atribuído. No CT11, os displays mostram valores arredondados próximos aos do Serial e o mesmo estado confortável; a gravação alterna entre a montagem e o Monitor Serial, sem exibir todas as saídas no mesmo quadro. No CT17, a falha do AHT10 é sinalizada no OLED e pelo LED amarelo, e a sequência registra a retomada da leitura. No CT19, o Serial indica ausência de dados UART do GPS enquanto o monitoramento climático continua. Sem realimentação elétrica dos LEDs ou dos displays, o firmware não detecta se um componente de saída deixou de acender ou exibir.
 
-<div align="center"><sub>Tabela 16 – Casos de teste do protótipo físico offline</sub></div>
+<div align="center"><sub>Tabela 17 – Casos de teste do protótipo físico offline</sub></div>
 
 | CT | Entradas previstas e objetivo | Pré-condição | Procedimento | Pós-condição e saídas esperadas |
 |----|-------------------------------|--------------|--------------|---------------------------------|
