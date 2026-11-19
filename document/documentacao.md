@@ -1225,6 +1225,8 @@ Após executar os testes, relacionar os resultados observados e as evidências d
 
 <p align="center">Fonte: Autoria própria, com base nas Seções 3.3.1 e 3.3.2, no firmware da Sprint 3 e no servidor do Solaris.</p>
 
+**Resultado do CT30.** Executado na bancada com o firmware da Sprint 3 e o broker na rede do ESP32. Com o servidor desligado, o Serial registrou `Falha MQTT, codigo: -2` a cada 5 s, sem publicações, e a medição continuou. Com o servidor no ar, registrou `Conectado ao broker MQTT.` e as publicações foram retomadas, sem reinício do dispositivo. **Passou.** Evidência: vídeo `CT-30.mp4` (Serial), no card #199 (MR !146).
+
 ### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)	
 
 _Aqui você deve registrar diversas situações de uso de seu sistema como um todo, indicando exemplos de ação do usuário e resposta do sistema, apontando como o ambiente deverá estar configurado para receber a ação e produzir a resposta. Estes registros serão utilizados para testar seu sistema, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de falha nos comportamentos do sistema. <br>
