@@ -860,18 +860,7 @@ CT20 verifica somente a continuidade das leituras no Serial e da sinalização p
 
 _Vídeo de explicação sobre a arquitetura da solução: (coloque aqui o link do vídeo)_
 
-_Descreva a arquitetura técnica da solução de forma detalhada (visão de arquitetura).
-
-Justifique como a arquitetura suporta os requisitos funcionais e não funcionais.
-
-O diagrama de arquitetura deve:_
-- _Mostrar microcontroladores, incluindo descrições de sua função no sistema (por exemplo: "Irá processar o sinal dos sensores a cada X minutos")_
-- _Mostrar sensores, incluindo descrição de função e especificações técnicas do tipo de informação que será coletada_
-- _Mostrar apresentadores de informação (displays), incluindo descrição de que tipo de informação será apresentada (por exemplo, "Mostrar temperatura dos sensores")_
-- _Mostrar atuadores, caso existam na solução, incluindo descrições do que irão acionar (por exemplo, "Ligar motor de irrigação durante x minutos")_
-- _Mostrar o broker MQTT e o dashboard que é a interface do usuário_
-- _Mostrar ligações entre os elementos (com fio ou sem fio) – incluindo conexões com sensores e atuadores, conexão com WiFi, entre outros_
-
+&emsp;A arquitetura mostra ao SEMASA como o Solaris leva a medição de cada refúgio climático até quem decide e até a população, e quais partes ficam no dispositivo instalado no local e quais ficam na rede e na plataforma. Com ela, o SEMASA sabe onde verificar quando uma leitura não aparece, quais componentes podem ser trocados sem refazer o resto e quais requisitos cada parte atende. Esta seção apresenta o diagrama de blocos, a descrição do microcontrolador e dos sensores, dos displays e dos LEDs e do broker, da plataforma, do dashboard e do app, a relação de cada bloco com os requisitos funcionais e não funcionais e as ligações entre os elementos. O dispositivo e o que ele mostra no refúgio já existem no protótipo físico (Seção 3.4.2), enquanto o envio das leituras, a plataforma e a ligação com o dashboard e o app são a arquitetura prevista, porque o RF008 a RF019 ainda estão como planejados na Seção 3.3.1.
 
 #### Diagrama de blocos
 
@@ -899,13 +888,13 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 #### Broker MQTT, plataforma, dashboard e app
 
-&emsp;O broker MQTT recebe as leituras que o ESP32 publica por Wi-Fi e as repassa à plataforma. A comunicação usa o protocolo MQTT na versão 3.1.1 (OASIS, 2014), com um tópico próprio para cada device (RF009 e RNF06). Cada mensagem é um objeto JSON (BRAY, 2017) com cinco campos: o identificador do dispositivo, a temperatura em graus Celsius, a umidade relativa em porcentagem, a data e a hora da coleta em formato ISO 8601 com fuso horário e o estado operacional, que é "em_operacao" ou "falha_sensor" (RF013). A temperatura e a umidade podem ser nulas, o que permite enviar a falha do sensor sem apresentá-la como medição. O dispositivo se identifica na conexão com o identificador e a chave do device, nos campos de usuário e senha do MQTT, e a chave não vai no conteúdo da mensagem (RF012). O broker específico, o nome do tópico e o intervalo de envio ainda serão definidos nas próximas sprints, e o intervalo não pode ser menor que 30 s (RN24).
+&emsp;O broker MQTT recebe as leituras que o ESP32 publica por Wi-Fi e as repassa à plataforma. A comunicação usa o protocolo MQTT na versão 3.1.1 (OASIS, 2014), com um tópico próprio para cada device (RF009 e RNF06). Cada mensagem é um objeto JSON (BRAY, 2017) com cinco campos: o identificador do dispositivo, a temperatura em graus Celsius, a umidade relativa em porcentagem, a data e a hora da coleta em formato ISO 8601 com fuso horário e o estado operacional, que é "em_operacao" ou "falha_sensor" (RF013). A temperatura e a umidade são nulas quando o estado é falha de sensor, o que permite enviar a falha sem apresentá-la como medição, e a última medição válida não é reaproveitada como se fosse atual (RN08). O dispositivo se identifica na conexão com o identificador e a chave do device, nos campos de usuário e senha do MQTT, e a chave não vai no conteúdo da mensagem (RF012). O broker específico, o nome do tópico e o intervalo de envio ainda serão definidos nas próximas sprints, e o intervalo não pode ser menor que 30 s (RN24).
 
 &emsp;A plataforma é a parte da solução que fica entre o broker e as interfaces. Ela cadastra cada dispositivo e o vincula ao refúgio onde está instalado, com a latitude e a longitude do local (RF011), gera o identificador e a chave de cada device (RF012) e recusa conexões com identificador ou chave inválidos. Ela também guarda cada leitura recebida, associada ao device e ao momento da coleta, durante o período de retenção (RF017), e entrega os dados ao dashboard e ao app. Uma leitura que não chega a tempo é tratada como desatualizada, e não como condição atual do refúgio (RN05).
 
 &emsp;O dashboard é a interface da gestão do SEMASA e exige login com credencial individual (RF014). Ele mostra a última leitura de cada refúgio com data e hora, o histórico de temperatura e umidade em gráficos com filtro de período, e o status de cada device (online, sem comunicação ou com falha de sensor), destacando os que precisam de manutenção (RF015, RF016, RF018 e RF019). Também permite cadastrar refúgios e dispositivos (RF011). Essas telas estão descritas na Seção 3.4.6.
 
-&emsp;O app é a interface de quem procura um refúgio e não pede cadastro nem login. Ele lista e mostra no mapa os refúgios do mais perto para o mais longe, com o nível de conforto, a temperatura, a umidade e o horário da leitura, e mostra uma orientação curta nos níveis de atenção e grave (RF026, RF029, RF030 e RF031). Quando não há dado atual, ele explica o motivo em vez de mostrar um nível (RF032). A posição de quem usa o app é lida só no aparelho e não é enviada nem guardada (RN25). O app também está descrito na Seção 3.4.6.
+&emsp;O app é a interface de quem procura um refúgio e não pede cadastro nem login. Ele lista e mostra no mapa os refúgios do mais perto para o mais longe, com o nível de conforto, a temperatura, a umidade e o horário da leitura, e mostra uma orientação curta nos níveis de atenção e grave (RF026, RF029, RF030 e RF031). Quando não há dado atual, ele explica o motivo em vez de mostrar um nível (RF032). A posição de quem usa o app é lida só no aparelho e não é enviada nem guardada (RF027 e RN25). O app também está descrito na Seção 3.4.6.
 
 #### Requisitos funcionais por bloco
 
@@ -968,7 +957,7 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 | ESP32 → LEDs | Com fio | GPIO, saída digital, com resistor em série | GPIO 4 (verde), GPIO 2 (amarelo) e GPIO 15 (vermelho) | Nível aceso ou apagado; amarelo piscando na falha do sensor |
 | ESP32 → broker MQTT | Sem fio | Wi-Fi 802.11 b/g/n, 2,4 GHz, e MQTT 3.1.1 | Rede Wi-Fi configurada; tópico próprio do device | Mensagem JSON com identificador, temperatura, umidade, data e hora da coleta e estado operacional; identificador e chave na conexão |
 | Broker MQTT → plataforma | Pela rede | MQTT | A definir nas próximas sprints | As mesmas mensagens, associadas ao refúgio do device |
-| Plataforma → dashboard | Pela rede | HTTPS | Endereço do painel, com login | Última leitura, histórico, status dos devices e cadastros |
+| Plataforma → dashboard | Pela rede | HTTPS | Endereço do dashboard, com login | Última leitura, histórico, status dos devices e cadastros |
 | Plataforma → app | Pela rede | HTTPS | Endereço do app | Nível de conforto, temperatura, umidade e horário da leitura de cada refúgio |
 
 <p align="center">Fonte: Autoria própria, com base na Figura 12, na Tabela 16 e nos requisitos RF008 a RF019 e RNF06.</p>
@@ -976,6 +965,10 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 &emsp;A alimentação do dispositivo vem de uma entrada USB de 5 V no ESP32. O pino 3V3 do ESP32 alimenta o AHT10 e o GPS com 3,3 V, o pino 5V alimenta o LCD, e todos os módulos compartilham o mesmo GND (Tabela 16).
 
 &emsp;Quando a rede Wi-Fi cai, as ligações com fio não são afetadas: o ESP32 continua lendo o AHT10, classificando o nível de conforto e atualizando o LCD, o OLED e os LEDs, de modo que a informação local segue disponível a quem está no refúgio. O que não chega à plataforma não aparece no dashboard como condição atual, e, quando a conexão volta, as leituras enviadas depois conservam o momento original da coleta (RN20). O teste previsto para o RNF04 verifica essa continuidade com o Wi-Fi desligado por 30 min no protótipo físico.
+
+#### Ganho para o SEMASA
+
+&emsp;Separar o dispositivo da rede e da plataforma traz três ganhos ao SEMASA. O primeiro é que o refúgio continua informando o nível de conforto no local mesmo sem Wi-Fi, porque a medição, a classificação e as saídas ficam no ESP32. O segundo é que cada bloco tem uma função e liga a requisitos conhecidos (Tabelas 11 e 12), o que permite achar o ponto a verificar quando uma função falha e trocar um componente, como o sensor ou o display, sem alterar o restante. O terceiro é que fica claro o que já foi montado e o que falta: o dispositivo está no protótipo físico, e o broker, a plataforma e a ligação com o dashboard e o app, hoje protótipos web com dados simulados (Seção 3.4.6), serão construídos e testados nas próximas sprints.
 
 ### 3.3.6. Arquitetura do Protótipo(sprint 4)	
 
