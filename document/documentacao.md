@@ -1832,3 +1832,9 @@ Quando os 5 V nominais são usados como referência final, a constante de tempo 
 As possíveis fontes de diferença incluem a tolerância dos resistores e do capacitor, a tensão efetivamente fornecida pela placa, as resistências de contato da protoboard, o atraso entre a energização e o início do cronômetro e a leitura manual do multímetro. Esses fatores são hipóteses compatíveis com o procedimento, mas não foram medidos isoladamente. Uma repetição pode reduzir essa incerteza por meio da medição da tensão da fonte, da resistência e da capacitância reais antes da montagem, além do registro automático de tempo e tensão.
 
 O experimento sustenta o comportamento exponencial previsto para o circuito RC e mostra boa concordância entre a constante de tempo teórica e a estimativa normalizada pelo valor final observado. Entretanto, a tensão medida permaneceu abaixo da curva calculada com 5 V. Assim, a montagem e a coleta confirmam a forma e a escala temporal esperadas para a carga do capacitor, enquanto a diferença na tensão final deve permanecer registrada como limitação do ensaio.
+
+### 6.8. Vídeo demonstrativo
+
+O vídeo demonstrativo reúne o projeto e o cálculo do circuito, a montagem na protoboard, o procedimento de coleta, os pontos experimentais, os gráficos, a comparação com o modelo teórico e a interpretação dos resultados. A gravação tem 4 min 29 s, apresenta a narração sincronizada com as evidências do ensaio e está disponível para leitura por integrantes do domínio institucional do Inteli.
+
+<p align="center"><a href="https://drive.google.com/file/d/1iBuBnab1VAcN9u_pW-AUt369LMnqbO5o/view?usp=drivesdk">Assistir ao vídeo demonstrativo do circuito RC</a></p>
