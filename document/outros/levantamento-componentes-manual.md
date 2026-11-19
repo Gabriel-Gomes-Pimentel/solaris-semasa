@@ -111,7 +111,7 @@ Estes itens **não entram** na tabela da Seção 1.1 como "incluídos no kit". F
 3. **O que ainda falta para fechar o manual.** O grupo pediu para manter **exatamente como na foto e no esquema v3**, então o que não aparece na foto entra como está no esquema, e o que não tem registro fica dito como tal no manual:
    - **Jumpers:** cerca de 20, informado pelo grupo em 19/11/2026 (a quantidade de cada tipo não foi contada).
    - **Diodo zener:** o modelo e a tensão não estão registrados (o manual diz isso).
-   - **Bateria de 8 V:** o tipo não está registrado (o manual diz só "8 V").
+   - **Baterias:** informado pelo grupo em 19/11/2026 (foto): **2 baterias Samsung ICR18650-22P** (3,7 V cada, cerca de 8 V no conjunto, ligação em série inferida do esquema de 8 V, a confirmar).
    - **Protoboard:** o manual diz "tamanho normal".
    - **Merges:** a BOM nova (!106), o esquema v3 e o firmware v03 (branch do #172) e o servidor (!137). Quando entrarem na `dev`, reconferir os valores e a Seção 1.2.
 

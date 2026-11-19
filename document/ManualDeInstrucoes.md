@@ -29,7 +29,7 @@ Esta seção mostra tudo o que forma o dispositivo Solaris e o que mais você pr
 
 O Solaris mede a temperatura e a umidade do ar em um refúgio climático, diz se o ambiente está confortável, em atenção ou grave, e mostra isso no próprio dispositivo (telas e luzes) e, pela internet, no painel da prefeitura e no aplicativo da população.
 
-*Figura 1: Componentes do kit do dispositivo no protótipo físico, numerados como na Tabela 1. O GPS está instalado, mas ainda não funciona. A fonte de 5 V, o receptáculo de 220 V, a bateria de 8 V e a chave ON-OFF do esquema elétrico não aparecem nesta foto (veja a Figura 2).*
+*Figura 1: Componentes do kit do dispositivo no protótipo físico, numerados como na Tabela 1. O GPS está instalado, mas ainda não funciona. A fonte de 5 V, o receptáculo de 220 V, as baterias 18650 e a chave ON-OFF do esquema elétrico não aparecem nesta foto (veja a Figura 2).*
 ![Figura 1 - Componentes do kit do dispositivo, numerados de 1 a 15](assets/prototipo-fisico/fotos/figura-1-componentes-do-kit.jpeg)
 *Fonte: Autoria própria (2026), com fotografia do protótipo físico e marcações numéricas.*
 
@@ -52,20 +52,20 @@ Os números de 1 a 15 da Tabela 1 são os mesmos da Figura 1. Os itens de 16 a 1
 | **11** | Conector DC fêmea (jack) | 1 | É a entrada da energia que vem da fonte ligada na tomada. | Com borne de parafuso. | Não consta |
 | **12** | Módulo comutador X801 | 1 | **Escolhe sozinho** entre a energia da tomada e a da bateria. Se a tomada estiver ligada, usa a tomada; se faltar, passa para a bateria. | Módulo azul com relé e bornes de parafuso. | Não consta (a lista prevê uma chave de troca manual) |
 | **13** | Diodo zener | 1 | Peça de proteção na linha da bateria: só deixa a corrente passar em um sentido. | O modelo e a tensão não estão registrados. | Não consta |
-| **14** | Transistor T8L05 (regulador de 5 V) | 1 | Reduz a tensão da bateria (8 V) para 5 V, que é a que o dispositivo usa. | Peça preta de 3 pernas. | Não consta |
+| **14** | Transistor T8L05 (regulador de 5 V) | 1 | Reduz a tensão das baterias (cerca de 8 V) para 5 V, que é a que o dispositivo usa. | Peça preta de 3 pernas. | Não consta |
 | **15** | Antena Wi-Fi de 2,4 GHz | 1 | Melhora o sinal de Wi-Fi para o dispositivo enviar os dados. | Haste preta com conector SMA. | Não consta |
 | **16** | Fonte de 5 V | 1 | Transforma a energia da tomada (220 V) em 5 V. | Referência S-360-60 no esquema elétrico. | SEM-201, mas a lista prevê uma fonte de 12 V |
 | **17** | Receptáculo de entrada de 220 V | 1 | Recebe o cabo que vai à tomada. | 220 V em corrente alternada. | SEM-204 (entrada C14) |
-| **18** | Bateria de 8 V | 1 | Mantém o dispositivo funcionando quando falta energia na tomada. | 8 V. | A lista prevê uma bateria de lítio 18650 |
+| **18** | Baterias de lítio 18650 | 2 | Mantêm o dispositivo funcionando quando falta energia na tomada. | Samsung ICR18650-22P, 3,7 V cada (cerca de 8 V no conjunto). | A lista prevê uma bateria 18650 (o protótipo usa duas) |
 | **19** | Chave ON-OFF de alavanca | 1 | Liga e desliga o dispositivo. | Chave de alavanca de 2 posições. | SEM-207 (chave geral ON-OFF) |
 
 *Fonte: Autoria própria (2026), com base no protótipo físico, no esquema elétrico atualizado e na lista de materiais da Seção 3.1.7 da documentação.*
 
-*Figura 2: Ilustração genérica dos componentes 16 a 19, que fazem parte do kit mas não aparecem na foto da Figura 1. Os desenhos são ilustrativos: o aspecto e o tamanho das peças variam conforme o fabricante, e o tipo da bateria de 8 V ainda não está registrado.*
-![Figura 2 - Ilustração genérica da fonte de 5 V, do receptáculo de 220 V, da bateria de 8 V e da chave ON-OFF](assets/prototipo-fisico/fotos/figura-2-componentes-fora-da-foto.png)
+*Figura 2: Ilustração genérica dos componentes 16 a 19, que fazem parte do kit mas não aparecem na foto da Figura 1. Os desenhos são ilustrativos: o aspecto e o tamanho das peças variam conforme o fabricante, e as baterias 18650 são da Samsung, modelo ICR18650-22P.*
+![Figura 2 - Ilustração genérica da fonte de 5 V, do receptáculo de 220 V, das baterias 18650 e da chave ON-OFF](assets/prototipo-fisico/fotos/figura-2-componentes-fora-da-foto.png)
 *Fonte: Autoria própria (2026).*
 
-**As diferenças em relação à lista de materiais.** A lista de materiais da documentação descreve o produto planejado, e a Tabela 1 descreve o que está **montado no protótipo**. As diferenças são: (1) a placa montada é a ESP32 comum, e a lista prevê a ESP32-S3; (2) o sensor é o AHT10 (o DHT22 da primeira versão saiu da lista); (3) a tela LCD 16×2 está montada e não consta na lista; (4) a alimentação montada usa o módulo comutador X801, o transistor T8L05, o diodo zener, o conector DC e uma bateria de 8 V, enquanto a lista prevê uma fonte de 12 V, um conversor, uma bateria de lítio 18650 e um carregador; e (5) a protoboard, os fios jumper, o cabo USB e a antena não constam na lista, que prevê uma placa de circuito impresso. Nesses casos, vale o que está na Tabela 1.
+**As diferenças em relação à lista de materiais.** A lista de materiais da documentação descreve o produto planejado, e a Tabela 1 descreve o que está **montado no protótipo**. As diferenças são: (1) a placa montada é a ESP32 comum, e a lista prevê a ESP32-S3; (2) o sensor é o AHT10 (o DHT22 da primeira versão saiu da lista); (3) a tela LCD 16×2 está montada e não consta na lista; (4) a alimentação montada usa o módulo comutador X801, o transistor T8L05, o diodo zener, o conector DC e duas baterias de lítio 18650, enquanto a lista prevê uma fonte de 12 V, um conversor, uma bateria de lítio 18650 e um carregador; e (5) a protoboard, os fios jumper, o cabo USB e a antena não constam na lista, que prevê uma placa de circuito impresso. Nesses casos, vale o que está na Tabela 1.
 
 **Tabela 2 – O que não vem no kit**
 
@@ -180,7 +180,7 @@ Posicione aqui seu plano de descarte, relacionando instruções, cuidados ao man
 | Grupo de Componentes | Tipo de Material | Instrução de Descarte Consciente |
 | :--- | :--- | :--- |
 | **Placas Eletrônicas / ESP32 / Sensores** | Lixo Eletrônico (E-lixo) | Encaminhar a pontos de coleta específicos (Ecopontos) para reciclagem de placas eletrônicas. |
-| **Baterias / Acumuladores / Pilhas** (a bateria de 8 V do dispositivo) | Resíduo Químico / Perigoso | Entrega em postos de logística reversa de pilhas e baterias conforme legislação ambiental. |
+| **Baterias / Acumuladores / Pilhas** (as baterias 18650 do dispositivo) | Resíduo Químico / Perigoso | Entrega em postos de logística reversa de pilhas e baterias conforme legislação ambiental. |
 | **Cabos, fios jumper, protoboard e, quando existir, o gabinete impresso em 3D** | Plásticos / Polímeros | Separar conforme a resina sintética utilizada (ex.: PLA, ABS, PVC) e encaminhar para reciclagem plástica. |
 
 ---
