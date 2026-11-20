@@ -46,7 +46,7 @@ npm install
 cp .env.example .env   # SUPABASE_URL e SUPABASE_SECRET_KEY; TLS_CERT e TLS_KEY (ou ACEITA_SEM_TLS=sim só para testar)
 npm run iniciar
 npm test               # 31 testes, sem rede e sem banco (o banco é trocado por um falso)
-npm run e2e            # ingestão de ponta a ponta, no banco real (cria RC-96 e RC-95 de teste e apaga no fim; precisa do .env de src/banco)
+npm run e2e            # ingestão de ponta a ponta (cria RC-96 e RC-95 de teste e apaga só o que criou; precisa do .env de src/banco e de SOLARIS_E2E_BANCO_DE_TESTE=sim, num banco de TESTE; recusa rodar se RC-96 ou RC-95 já existirem)
 ```
 
 O painel em desenvolvimento (`npm run dashboard`) leva `/api` a `localhost:3000` pelo proxy do Vite. Em produção, defina `ORIGENS_PERMITIDAS` (o endereço do painel) e `VITE_API_URL` no build do dashboard.
@@ -58,7 +58,7 @@ O painel em desenvolvimento (`npm run dashboard`) leva `/api` a `localhost:3000`
 - `leitura.test.mjs`: a validação da mensagem (campos, faixas, fuso, id da conexão, tamanho).
 - `mqtt.test.mjs`: o **broker de verdade** (aedes e um cliente MQTT, em uma porta local): chave certa grava, chave errada e client id diferente são recusados, chave revogada derruba a conexão, outro tópico, outro id no conteúdo, mensagem inválida, `retain`, QoS 2 e assinatura são negados, falha do banco não confirma e o reenvio grava uma vez só, bloqueio por tentativas, limite de mensagens e a chave fora do log.
 - `usuarios.test.mjs`: sem token, consulta, inativo e conta sem cadastro recebem 401 ou 403; validação dos campos; e-mail repetido; o login criado é apagado se a linha de `usuario` falhar; CORS só para o painel.
-- `servidor.e2e.mjs` (`npm run e2e`): o **servidor de verdade, um cliente MQTT de verdade e o Supabase real**: a leitura entra no banco e o reenvio não duplica; chave errada e chave de outro dispositivo não conectam; outro tópico ou outro id derrubam a conexão; data no futuro não entra; chave revogada derruba a conexão aberta; chave rotacionada troca. Apaga tudo no fim.
+- `servidor.e2e.mjs` (`npm run e2e`): o **servidor de verdade, um cliente MQTT de verdade e o Supabase real**: a leitura entra no banco e o reenvio não duplica; chave errada e chave de outro dispositivo não conectam; outro tópico ou outro id derrubam a conexão; data no futuro não entra; chave revogada derruba a conexão aberta; chave rotacionada troca. Apaga no fim só o que criou, e só roda com `SOLARIS_E2E_BANCO_DE_TESTE=sim`.
 - As funções do banco que o servidor chama (`registrar_leitura`, `chave_do_dispositivo_vale`) têm casos no `src/banco/testes/testar.mjs`, no banco real.
 
 ## Limites e o que falta

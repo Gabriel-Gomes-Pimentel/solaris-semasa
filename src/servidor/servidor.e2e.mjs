@@ -1,8 +1,10 @@
 /**
  * Ingestão de ponta a ponta contra o BANCO REAL: o servidor de verdade (`servidor.mjs`), um cliente MQTT de verdade e o Supabase.
  * Cria um refúgio e um dispositivo de TESTE (RC-96), gera a chave de verdade, publica leituras e confere no banco o que entrou e o que não entrou.
- * No fim APAGA tudo (leituras, chave, dispositivo e refúgio). A chave nunca é impressa. Sem TLS: só serve para a sua máquina.
- *   cd src/servidor && node --env-file=../banco/.env servidor.e2e.mjs        (o .env de src/banco tem a chave secreta)
+ * No fim APAGA só o que ESTA execução criou (guarda os próprios ids; nunca apaga por id fixo). A chave nunca é impressa. Sem TLS: só serve para a sua máquina.
+ * Cria dados de verdade no banco, então só roda com SOLARIS_E2E_BANCO_DE_TESTE=sim (a pessoa declara que o banco do .env é de teste, não o compartilhado),
+ * e aborta sem tocar em nada se RC-96 ou RC-95 já existirem.
+ *   cd src/servidor && SOLARIS_E2E_BANCO_DE_TESTE=sim node --env-file=../banco/.env servidor.e2e.mjs        (o .env de src/banco tem a chave secreta)
  */
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
@@ -13,6 +15,7 @@ import mqtt from "mqtt";
 const URL_SB = process.env.VITE_SUPABASE_URL;
 const SECRETA = process.env.SUPABASE_SECRET_KEY;
 assert.ok(URL_SB && SECRETA, "falta o .env de src/banco");
+assert.equal(process.env.SOLARIS_E2E_BANCO_DE_TESTE, "sim", "recusado: este teste cria e apaga dados no banco do .env. Rode só num banco de TESTE isolado e declare isso com SOLARIS_E2E_BANCO_DE_TESTE=sim");
 const PORTA = 18883;
 const sb = createClient(URL_SB, SECRETA, { auth: { persistSession: false } });
 const ID = "RC-96";
@@ -20,6 +23,7 @@ const OUTRO = "RC-95"; // segundo dispositivo de teste, para provar que a chave 
 let servidor;
 let refugioId;
 let refugioOutro;
+const criados = { dispositivos: [], refugios: [] }; // só o que esta execução confirmou ter criado; é só isso que o `after` apaga
 let chave;
 const topico = (id = ID) => `solaris/dispositivos/${id}/leituras`;
 const quando = (seg) => new Date(Date.now() + seg * 1000).toISOString();
@@ -40,17 +44,24 @@ function conectar(senha, usuario = ID) {
 const publicar = (c, t, carga) => Promise.race([new Promise((r) => c.publish(t, carga, { qos: 1 }, (e) => r({ ok: !e }))), c.fechado.then(() => ({ derrubado: true }))]);
 
 before(async () => {
+  const existentes = await sb.from("dispositivo").select("id").in("id", [ID, OUTRO]);
+  assert.ifError(existentes.error);
+  assert.equal(existentes.data.length, 0, `${ID} ou ${OUTRO} já existe neste banco: nada foi criado nem será apagado`);
   const { data: bairro } = await sb.from("bairro").select("id").limit(1).single();
   const { data: r, error } = await sb.from("refugio").insert({ nome: `Teste de ingestão ${Date.now()}`, tipo: "aberto", bairro_id: bairro.id, endereco: "Rua de Teste", latitude: -23.66, longitude: -46.53 }).select("id").single();
   assert.ifError(error);
   refugioId = r.id;
+  criados.refugios.push(r.id);
   const d = await sb.from("dispositivo").insert({ id: ID, refugio_id: refugioId, nome: "Dispositivo de teste", localizacao_descritiva: "teste", situacao: "ativo", intervalo_envio_s: 60 });
   assert.ifError(d.error);
+  criados.dispositivos.push(ID);
   const r2 = await sb.from("refugio").insert({ nome: `Teste de ingestão B ${Date.now()}`, tipo: "aberto", bairro_id: bairro.id, endereco: "Rua de Teste", latitude: -23.67, longitude: -46.54 }).select("id").single();
   assert.ifError(r2.error);
   refugioOutro = r2.data.id;
+  criados.refugios.push(r2.data.id);
   const d2 = await sb.from("dispositivo").insert({ id: OUTRO, refugio_id: refugioOutro, nome: "Dispositivo de teste B", localizacao_descritiva: "teste", situacao: "ativo", intervalo_envio_s: 60 });
   assert.ifError(d2.error);
+  criados.dispositivos.push(OUTRO);
   const k = await sb.rpc("gerar_chave_dispositivo", { p_dispositivo_id: ID });
   assert.ifError(k.error);
   chave = k.data;
@@ -69,9 +80,11 @@ before(async () => {
 
 after(async () => {
   servidor?.kill();
-  await sb.from("leitura").delete().eq("dispositivo_id", ID);
-  await sb.from("dispositivo").delete().in("id", [ID, OUTRO]);
-  for (const id of [refugioId, refugioOutro]) if (id) await sb.from("refugio").delete().eq("id", id);
+  if (criados.dispositivos.length) {
+    await sb.from("leitura").delete().in("dispositivo_id", criados.dispositivos);
+    await sb.from("dispositivo").delete().in("id", criados.dispositivos);
+  }
+  for (const id of criados.refugios) await sb.from("refugio").delete().eq("id", id);
 });
 
 test("chave de verdade: a leitura entra no banco e o reenvio não duplica", async () => {
