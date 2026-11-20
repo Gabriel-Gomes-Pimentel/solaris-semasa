@@ -14,6 +14,7 @@
 | :---: | :---: | :--- | :--- |
 | 18/11/2026 | 0.1 | Vito Giuliano Martins Pinheiro | Criação do manual a partir do template, com as Figuras 1 e 2, a Seção 1.1 (componentes do kit, o que não vem no kit e softwares) e a revisão contra o protótipo físico e a lista de materiais (Sprint 3) |
 | 20/11/2026 | 0.2 | William Junior dos Santos Maia | Atualização da lista para incluir a entrada booleana GPIO 27 e ajuste da descrição do GPS conforme o firmware e as evidências registradas |
+| 20/11/2026 | 0.3 | William Junior dos Santos Maia | Correção da função do botão e distinção entre componentes montados, previstos no esquema e ainda não testados |
 
 ---
 
@@ -26,19 +27,19 @@
 
 ### 1.1. Componentes Externos
 
-Esta seção mostra tudo o que forma o dispositivo Solaris e o que mais você precisa para montá-lo e usá-lo. A **Figura 1** mostra o dispositivo montado, com cada peça marcada por um número. A **Tabela 1** explica, número por número, o que é cada peça, quantas vêm no kit e para que serve. A **Tabela 2** lista o que **não** vem no kit. A **Tabela 3** lista os programas, os serviços na internet e os equipamentos que você usa para acompanhar as leituras.
+Esta seção identifica os componentes visíveis no protótipo físico e os itens previstos no esquema elétrico. A **Figura 1** mostra a montagem fotografada, com cada peça identificada por um número. A **Tabela 1** descreve os itens numerados, suas quantidades e funções; ela também indica quando um item aparece apenas no esquema ou não consta na lista de materiais. A presença no esquema não comprova que a função elétrica foi testada. A **Tabela 2** lista os recursos externos necessários, e a **Tabela 3** os programas, serviços e equipamentos usados para acompanhar as leituras.
 
 O Solaris mede a temperatura e a umidade do ar em um refúgio climático, diz se o ambiente está confortável, em atenção ou grave, e mostra isso no próprio dispositivo (telas e luzes) e, pela internet, no painel da prefeitura e no aplicativo da população.
 
 > ⚠️ **Aviso de segurança.** O dispositivo tem entrada de **220 V** da tomada e **baterias de lítio**. **Desconecte a alimentação** (tire o cabo da tomada, desligue a chave ON-OFF e retire as baterias) **antes de manusear o circuito**. **Não altere as ligações da rede elétrica nem das baterias** sem a orientação de uma pessoa habilitada. Esta lista descreve as peças para você reconhecê-las, e não é instrução para abrir, ligar ou modificar a parte elétrica.
 
-*Figura 1: Componentes do protótipo físico, numerados como na Tabela 1. O firmware lê o GPS pela UART, mas os testes registrados ainda não demonstraram uma posição válida. A entrada booleana (item 20) não está visível nesta fotografia. A fonte de 5 V, o receptáculo de 220 V, as baterias 18650 e a chave ON-OFF do esquema elétrico também não aparecem nesta foto (veja a Figura 2).*
+*Figura 1: Componentes do protótipo físico, numerados como na Tabela 1. O firmware lê o GPS pela UART, mas os testes registrados ainda não demonstraram uma posição válida. A legenda incorporada à fotografia que diz que o GPS está “ainda sem função” é anterior à versão atual do firmware. A entrada booleana (item 20) não está visível nesta fotografia. A fonte de 5 V, o receptáculo de 220 V, as baterias 18650 e a chave ON-OFF do esquema elétrico também não aparecem nesta foto (veja a Figura 2).*
 ![Figura 1 - Componentes do kit do dispositivo, numerados de 1 a 15](assets/prototipo-fisico/fotos/figura-1-componentes-do-kit.jpeg)
 *Fonte: Autoria própria (2026), com fotografia do protótipo físico e marcações numéricas.*
 
-Os números de 1 a 15 da Tabela 1 são os mesmos da Figura 1. Os itens de 16 a 19 fazem parte do kit, mas ficam fora da foto; a **Figura 2** mostra como são, em desenhos genéricos. A coluna "Na lista de materiais" diz como cada item aparece na lista de materiais da documentação do projeto (Seção 3.1.7), para você conferir as quantidades.
+Os números de 1 a 15 da Tabela 1 são os mesmos da Figura 1. Os itens 16 a 19 aparecem no esquema elétrico, mas não na fotografia; a **Figura 2** mostra ilustrações genéricas desses componentes. A coluna "Na lista de materiais" indica como cada item aparece na configuração planejada da Seção 3.1.7.
 
-**Tabela 1 – Componentes incluídos no kit do dispositivo**
+**Tabela 1 – Componentes do protótipo físico e itens previstos no esquema elétrico**
 
 | Item | Componente | Qtd. | Para que serve | Especificações | Na lista de materiais |
 | :---: | :--- | :---: | :--- | :--- | :--- |
@@ -53,23 +54,23 @@ Os números de 1 a 15 da Tabela 1 são os mesmos da Figura 1. Os itens de 16 a 1
 | **9** | Fios jumper | cerca de 20 | Fios com ponta de encaixe que ligam as peças entre si e à protoboard. | Dois tipos: macho-macho e macho-fêmea. | Não consta |
 | **10** | Cabo USB (micro-USB) | 1 | Alimenta a placa com 5 V e permite gravar o programa e ver as mensagens no computador. | Ponta micro-USB na placa. | Não consta |
 | **11** | Conector DC fêmea (jack) | 1 | É a entrada da energia que vem da fonte ligada na tomada. | Com borne de parafuso. | Não consta |
-| **12** | Módulo comutador X801 | 1 | **Escolhe sozinho** entre a energia da tomada e a da bateria. Se a tomada estiver ligada, usa a tomada; se faltar, passa para a bateria. | Módulo azul com relé e bornes de parafuso. | Não consta (a lista prevê uma chave de troca manual) |
-| **13** | Diodo zener | 1 | Diodo ligado na linha da bateria, conforme o esquema elétrico. A função exata dele só será descrita depois que o modelo, a tensão e a ligação no circuito forem confirmados. | O modelo e a tensão não estão registrados. | Não consta |
-| **14** | Transistor T8L05 (regulador de 5 V) | 1 | Reduz a tensão das baterias (cerca de 8 V) para 5 V, que é a que o dispositivo usa. | Peça preta de 3 pernas. | Não consta |
+| **12** | Módulo comutador X801 | 1 | Está representado no esquema elétrico para selecionar entre a fonte da rede e a bateria. A comutação automática não foi testada na montagem. | Módulo azul com relé e bornes de parafuso. | Não consta; a BOM prevê chave seletora e módulo carregador JL-1P |
+| **13** | Diodo zener | 1 | Está representado na linha da bateria no esquema elétrico. A função exata não está documentada. | O modelo e a tensão não estão registrados. | Não consta |
+| **14** | Regulador T8L05, saída de 5 V | 1 | Está representado no esquema para reduzir a tensão da bateria de cerca de 8 V para 5 V. O funcionamento com bateria não foi testado na montagem. | Módulo de três terminais, conforme o esquema. | Não consta |
 | **15** | Antena Wi-Fi de 2,4 GHz | 1 | Melhora o sinal de Wi-Fi para o dispositivo enviar os dados. | Haste preta com conector SMA. | Não consta |
-| **16** | Fonte de 5 V | 1 | Transforma a energia da tomada (220 V) em 5 V. | Referência S-360-60 no esquema elétrico. | SEM-201, mas a lista prevê uma fonte de 12 V |
-| **17** | Receptáculo de entrada de 220 V | 1 | Recebe o cabo que vai à tomada. | 220 V em corrente alternada. | SEM-204 (entrada C14) |
-| **18** | Baterias de lítio 18650 | 2 | Mantêm o dispositivo funcionando quando falta energia na tomada. | Samsung ICR18650-22P, 3,7 V cada (cerca de 8 V no conjunto). | A lista prevê uma bateria 18650 (o protótipo usa duas) |
+| **16** | Fonte de 5 V | 1 | Está representada no esquema como alimentação pela rede. A operação dessa fonte na montagem não foi testada. | Referência S-360-60 no esquema elétrico. | SEM-201, mas a BOM atual prevê fonte de 12 V e conversor |
+| **17** | Receptáculo de entrada da rede | 1 | Recebe o cabo de alimentação da tomada, conforme o esquema. A ligação à rede ainda não foi testada. | O esquema mostra 220 V~, mas a representação do receptáculo está marcada como 120 V; tensão e modelo precisam ser confirmados antes de energizar. | SEM-204 (entrada C14) |
+| **18** | Baterias de lítio 18650 | 2 | Fonte alternativa representada no esquema elétrico; o funcionamento do dispositivo alimentado por bateria ainda não foi testado. | Samsung ICR18650-22P, 3,7 V cada (cerca de 8 V no conjunto). | A BOM prevê uma célula 18650 no módulo carregador JL-1P |
 | **19** | Chave ON-OFF de alavanca | 1 | Liga e desliga o dispositivo. | Chave de alavanca de 2 posições. | SEM-207 (chave geral ON-OFF) |
-| **20** | Botão momentâneo | 1 | Informa a entrada booleana de teste ao dispositivo. | Ligado entre GPIO 27 e GND; pull-up interno; o firmware confirma a mudança após 50 ms estáveis. | Não consta na lista de materiais |
+| **20** | Botão momentâneo | 1 | Ao ser pressionado, pede o envio imediato da leitura por MQTT, sem esperar os 30 s do envio periódico. O envio respeita o intervalo mínimo de 3 s entre publicações. | Ligado entre GPIO 27 e GND; pull-up interno; debounce por software, com 50 ms estáveis. | Não consta na lista de materiais |
 
 *Fonte: Autoria própria (2026), com base no protótipo físico, no esquema elétrico atualizado e na lista de materiais da Seção 3.1.7 da documentação.*
 
-*Figura 2: Ilustração genérica dos componentes 16 a 19, que fazem parte do kit mas não aparecem na foto da Figura 1. Os desenhos são ilustrativos: o aspecto e o tamanho das peças variam conforme o fabricante, e as baterias 18650 são da Samsung, modelo ICR18650-22P.*
+*Figura 2: Ilustração genérica dos itens 16 a 19 previstos no esquema elétrico e ausentes da foto da Figura 1. Os desenhos são ilustrativos: o aspecto e o tamanho das peças variam conforme o fabricante. O uso da fonte da rede e das baterias não foi testado na montagem.*
 ![Figura 2 - Ilustração genérica da fonte de 5 V, do receptáculo de 220 V, das baterias 18650 e da chave ON-OFF](assets/prototipo-fisico/fotos/figura-2-componentes-fora-da-foto.png)
 *Fonte: Autoria própria (2026).*
 
-**As diferenças em relação à lista de materiais.** A lista de materiais da documentação descreve o produto planejado, e a Tabela 1 descreve o que está **montado no protótipo**. As diferenças são: (1) a placa montada é a ESP32 comum, e a lista prevê a ESP32-S3; (2) o sensor é o AHT10 (o DHT22 da primeira versão saiu da lista); (3) a tela LCD 16×2 está montada e não consta na lista; (4) a alimentação montada usa o módulo comutador X801, o transistor T8L05, o diodo zener, o conector DC e duas baterias de lítio 18650, enquanto a lista prevê uma fonte de 12 V, um conversor, uma bateria de lítio 18650 e um carregador; e (5) a protoboard, os fios jumper, o cabo USB e a antena não constam na lista, que prevê uma placa de circuito impresso. Nesses casos, vale o que está na Tabela 1.
+**Diferenças entre a montagem, o esquema e a lista de materiais.** A Tabela 1 identifica os componentes visíveis na montagem e os itens que aparecem apenas no esquema. A montagem fotografada usa a placa ESP32 comum, o AHT10, os displays, os LEDs e a protoboard; a alimentação demonstrada na foto é USB. O módulo comutador X801, o regulador T8L05, o diodo zener, a fonte da rede e as baterias aparecem no esquema ou na fotografia, mas a alimentação por rede e bateria não foi testada. A BOM descreve outra configuração planejada, com ESP32-S3, fonte de 12 V, conversor LM2596, célula 18650 e módulo carregador JL-1P. A tela LCD 16×2, a protoboard, os fios jumper, o cabo USB e a antena não constam na BOM. Portanto, a presença de um componente na foto ou no esquema não comprova o funcionamento da alimentação correspondente.
 
 **Tabela 2 – O que não vem no kit**
 
