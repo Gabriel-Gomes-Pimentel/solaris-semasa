@@ -8,4 +8,4 @@ Caso de teste da Tabela 18 da Seção 3.4.3: reconexão ao broker MQTT com o ser
 
 Observações:
 - A conferência é só pelo Serial, como a Tabela 18 pede para o CT30.
-- A linha do CT30 na Tabela 18 (Seção 3.4.3) deve receber o "Passou?" quando o MR !144 (`docs/#188/casos-de-uso-secao-3-4-3`) for mesclado em `dev`.
+- A linha do CT30 na Tabela 18 (Seção 3.4.3) traz o mesmo resultado (Passou), com o link para o vídeo e para este registro.
