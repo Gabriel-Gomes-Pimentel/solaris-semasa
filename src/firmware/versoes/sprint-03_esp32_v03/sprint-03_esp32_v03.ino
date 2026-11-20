@@ -88,6 +88,8 @@
 #define INTERVALO_RECONEXAO_WIFI_MS 10000
 #define INTERVALO_RECONEXAO_MQTT_MS 5000
 #define INTERVALO_PUBLICACAO_MQTT_MS 30000
+#define INTERVALO_MINIMO_ENVIO_IMEDIATO_MS 3000   // protege o limite de 20 mensagens por minuto do servidor
+#define VALIDADE_CONFIRMACAO_SERVIDOR_MS 60000
 
 // MQTT
 #define KEEPALIVE_MQTT_S 30
@@ -184,6 +186,11 @@ unsigned long instanteUltimaVerificacaoTelasMs = 0;
 unsigned long instanteUltimaTentativaWiFiMs = 0;
 unsigned long instanteUltimaTentativaMQTTMs = 0;
 unsigned long instanteUltimaPublicacaoMQTTMs = 0;
+unsigned long instanteUltimaConfirmacaoServidorMs = 0;
+
+// Botão pressionado: pede o envio da leitura agora, sem esperar o intervalo de 30 s.
+bool envioImediatoSolicitado = false;
+bool servidorJaConfirmou = false;
 
 bool sincronizacaoNTPSolicitada = false;
 bool avisoMQTTDesativadoExibido = false;
@@ -312,6 +319,48 @@ void manterConexaoWiFi() {
   }
 }
 
+// Monta o tópico que o dispositivo ASSINA: <prefixo>/<id>/confirmacao.
+// O servidor publica aqui, no tópico do próprio dispositivo, quando grava uma leitura no banco.
+// Parâmetros: destino (onde escrever o tópico) e tamanhoDestino (capacidade, em bytes).
+// Retorno: nenhum.
+void montarTopicoDaConfirmacao(char* destino, size_t tamanhoDestino) {
+  snprintf(destino, tamanhoDestino, "%s/%s/confirmacao", MQTT_TOPIC_PREFIX, MQTT_DEVICE_ID);
+}
+
+// Chamada pela PubSubClient quando chega uma mensagem de um tópico assinado.
+// Se o servidor avisa que gravou a leitura ("registrada" ou "duplicada"), guarda o instante e mostra no OLED.
+// Parâmetros: topico, conteudo e tamanho (a mensagem recebida). Retorno: nenhum.
+void aoReceberMensagemMQTT(char* topico, byte* conteudo, unsigned int tamanho) {
+  char texto[96];
+  unsigned int copiado = tamanho < sizeof(texto) - 1 ? tamanho : sizeof(texto) - 1;
+  memcpy(texto, conteudo, copiado);
+  texto[copiado] = '\0';
+
+  Serial.print("MQTT recebido em ");
+  Serial.print(topico);
+  Serial.print(": ");
+  Serial.println(texto);
+
+  if (strstr(texto, "registrada") != nullptr || strstr(texto, "duplicada") != nullptr) {
+    servidorJaConfirmou = true;
+    instanteUltimaConfirmacaoServidorMs = millis();
+    atualizarTelaOLED();
+  }
+}
+
+// Assina o tópico de confirmação do próprio dispositivo. Sem parâmetros; retorno: true se o pedido foi enviado.
+bool assinarTopicoDeConfirmacao() {
+  char topico[128];
+  montarTopicoDaConfirmacao(topico, sizeof(topico));
+
+  bool assinou = clienteMQTT.subscribe(topico);
+
+  Serial.print(assinou ? "Assinando " : "Falha ao assinar ");
+  Serial.println(topico);
+
+  return assinou;
+}
+
 // Abre a conexão com o broker MQTT e registra o resultado no monitor serial.
 // Servidor do Solaris (src/servidor): usuário e client id = id do dispositivo (RC-NN), senha = a chave gerada no painel.
 // O servidor recusa chave errada, revogada ou client id diferente do usuário.
@@ -341,6 +390,7 @@ bool conectarAoBrokerMQTT() {
 
   if (conectado) {
     Serial.println("Conectado ao broker MQTT.");
+    assinarTopicoDeConfirmacao();
   } else {
     Serial.print("Falha MQTT, codigo: ");
     Serial.println(clienteMQTT.state());
@@ -456,11 +506,15 @@ void montarPayloadDaLeitura(
   }
 }
 
-// Publica a leitura atual a cada INTERVALO_PUBLICACAO_MQTT_MS, se o MQTT estiver
-// conectado e o relógio sincronizado. Sem parâmetros e sem retorno.
+// Publica a leitura atual a cada INTERVALO_PUBLICACAO_MQTT_MS, ou antes disso quando o botão
+// pediu o envio imediato (respeitando INTERVALO_MINIMO_ENVIO_IMEDIATO_MS entre dois envios).
+// Só publica com o MQTT conectado e o relógio sincronizado. Sem parâmetros e sem retorno.
 void publicarTelemetriaMQTT() {
-  if (!clienteMQTT.connected() ||
-      millis() - instanteUltimaPublicacaoMQTTMs < INTERVALO_PUBLICACAO_MQTT_MS) {
+  unsigned long desdeUltimaPublicacaoMs = millis() - instanteUltimaPublicacaoMQTTMs;
+  bool vencidoPeloTempo = desdeUltimaPublicacaoMs >= INTERVALO_PUBLICACAO_MQTT_MS;
+  bool vencidoPeloBotao = envioImediatoSolicitado && desdeUltimaPublicacaoMs >= INTERVALO_MINIMO_ENVIO_IMEDIATO_MS;
+
+  if (!clienteMQTT.connected() || !(vencidoPeloTempo || vencidoPeloBotao)) {
     return;
   }
 
@@ -479,6 +533,7 @@ void publicarTelemetriaMQTT() {
 
   if (clienteMQTT.publish(topico, payload, false)) {
     instanteUltimaPublicacaoMQTTMs = millis();
+    envioImediatoSolicitado = false;
 
     Serial.print("MQTT publicado em ");
     Serial.print(topico);
@@ -490,6 +545,7 @@ void publicarTelemetriaMQTT() {
 }
 
 // Lê o botão e, quando o estado muda, registra no monitor serial e redesenha o OLED.
+// Ao pressionar, pede o envio imediato da leitura por MQTT (sem esperar os 30 s).
 // Sem parâmetros e sem retorno; atualiza botaoPressionado.
 void atualizarBotao() {
   bool novoEstado;
@@ -499,6 +555,11 @@ void atualizarBotao() {
 
     Serial.print("Entrada booleana estabilizada: ");
     Serial.println(botaoPressionado ? "true (pressionada)" : "false (solta)");
+
+    if (botaoPressionado) {
+      envioImediatoSolicitado = true;
+      Serial.println("Botao pressionado: envio imediato da leitura solicitado.");
+    }
 
     atualizarTelaOLED();
   }
@@ -771,8 +832,10 @@ void atualizarTelaOLED() {
   telaOLED.print(obterNomeDoEstado());
 
   telaOLED.setCursor(0, 56);
-  telaOLED.print("ENTRADA: ");
+  telaOLED.print("ENTRADA:");
   telaOLED.print(botaoPressionado ? "ON" : "OFF");
+  telaOLED.print(" SRV:");
+  telaOLED.print(servidorJaConfirmou && millis() - instanteUltimaConfirmacaoServidorMs < VALIDADE_CONFIRMACAO_SERVIDOR_MS ? "OK" : "--");
 
   telaOLED.display();
 }
@@ -891,6 +954,7 @@ void imprimirMensagensDePartida() {
 // Sem parâmetros e sem retorno.
 void iniciarTemporizadores() {
   clienteMQTT.setBufferSize(TAMANHO_BUFFER_MQTT_BYTES);
+  clienteMQTT.setCallback(aoReceberMensagemMQTT);
 
   instanteUltimaTentativaWiFiMs = millis() - INTERVALO_RECONEXAO_WIFI_MS;
   instanteUltimaTentativaMQTTMs = millis() - INTERVALO_RECONEXAO_MQTT_MS;

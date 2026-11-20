@@ -7,6 +7,8 @@
 
 export const TAMANHO_MAXIMO_BYTES = 512;
 export const TOPICO = (id) => `solaris/dispositivos/${id}/leituras`;
+/** Tópico que o dispositivo ASSINA: o servidor avisa aqui que a leitura foi gravada. */
+export const TOPICO_CONFIRMACAO = (id) => `solaris/dispositivos/${id}/confirmacao`;
 export const ID_DE_DISPOSITIVO = /^RC-\d{2}$/;
 
 const CAMPOS = ["id", "temperatura_c", "umidade_pct", "coletada_em", "estado_operacional"];
