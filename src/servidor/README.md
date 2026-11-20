@@ -16,7 +16,7 @@ O dashboard continua sendo um site estático. Ele **não** recebe nem grava as l
 | **Tópico** | O dispositivo só publica em `solaris/dispositivos/<id>/leituras`, o **próprio**. Outro tópico, `retain` ou QoS 2: a conexão é derrubada |
 | **Conteúdo** | Exatamente os 5 campos do RF013 (`id`, `temperatura_c`, `umidade_pct`, `coletada_em` com fuso, `estado_operacional`), até 512 bytes, com o `id` **igual ao da conexão**: um dispositivo válido não grava como outro. Valores nas faixas (RN01 e RN16), nulos na falha de sensor (RN08 e RN09) |
 | **Data** | Coleta no futuro (mais de 5 min) ou com mais de 7 dias é recusada (relógio errado). Reenvio depois de uma queda é aceito (RN20) e **não duplica** (RN10) |
-| **Assinar** | O dispositivo **não assina** nenhum tópico: não recebe mensagem de ninguém |
+| **Assinar** | O dispositivo assina **só** `solaris/dispositivos/<id>/confirmacao`, o **próprio** (sem curinga): ali o servidor avisa, com `{"situacao":"registrada" ou "duplicada","coletada_em":...}`, que a leitura foi gravada. Assinar qualquer outro tópico derruba a conexão |
 | **Abuso** | 10 conexões recusadas em 5 min por endereço bloqueiam o endereço; mais de 20 mensagens por minuto por dispositivo derrubam a conexão |
 | **Banco** | As funções que gravam só o `service_role` (a chave secreta deste servidor) executa; o app e o painel não. Todas têm `search_path` vazio |
 
@@ -56,7 +56,7 @@ O painel em desenvolvimento (`npm run dashboard`) leva `/api` a `localhost:3000`
 ## O que os testes cobrem
 
 - `leitura.test.mjs`: a validação da mensagem (campos, faixas, fuso, id da conexão, tamanho).
-- `mqtt.test.mjs`: o **broker de verdade** (aedes e um cliente MQTT, em uma porta local): chave certa grava, chave errada e client id diferente são recusados, chave revogada derruba a conexão, outro tópico, outro id no conteúdo, mensagem inválida, `retain`, QoS 2 e assinatura são negados, falha do banco não confirma e o reenvio grava uma vez só, bloqueio por tentativas, limite de mensagens e a chave fora do log.
+- `mqtt.test.mjs`: o **broker de verdade** (aedes e um cliente MQTT, em uma porta local): chave certa grava, chave errada e client id diferente são recusados, chave revogada derruba a conexão, outro tópico, outro id no conteúdo, mensagem inválida, `retain` e QoS 2 são negados, o dispositivo só assina o próprio tópico de confirmação (curinga e tópico de outro derrubam a conexão) e recebe a confirmação depois que a leitura é gravada, falha do banco não confirma e o reenvio grava uma vez só, bloqueio por tentativas, limite de mensagens e a chave fora do log.
 - `usuarios.test.mjs`: sem token, consulta, inativo e conta sem cadastro recebem 401 ou 403; validação dos campos; e-mail repetido; o login criado é apagado se a linha de `usuario` falhar; CORS só para o painel.
 - `servidor.e2e.mjs` (`npm run e2e`): o **servidor de verdade, um cliente MQTT de verdade e o Supabase real**: a leitura entra no banco e o reenvio não duplica; chave errada e chave de outro dispositivo não conectam; outro tópico ou outro id derrubam a conexão; data no futuro não entra; chave revogada derruba a conexão aberta; chave rotacionada troca. Apaga no fim só o que criou, e só roda com `SOLARIS_E2E_BANCO_DE_TESTE=sim`.
 - As funções do banco que o servidor chama (`registrar_leitura`, `chave_do_dispositivo_vale`) têm casos no `src/banco/testes/testar.mjs`, no banco real.

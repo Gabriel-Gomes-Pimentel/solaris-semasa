@@ -146,11 +146,41 @@ t("retain e QoS 2 são negados", async () => {
   assert.equal(gravadas.length, 0);
 });
 
-t("o dispositivo não pode assinar tópicos (não recebe nada de ninguém)", async () => {
+t("o dispositivo só pode assinar o próprio tópico de confirmação: curinga e tópico de outro derrubam a conexão", async () => {
+  for (const topico of ["#", "solaris/dispositivos/+/confirmacao", "solaris/dispositivos/RC-02/confirmacao", TOPICO()]) {
+    const { c } = await conectar();
+    const fim = fechou(c);
+    c.subscribe(topico);
+    await fim;
+  }
+});
+
+t("assinando o próprio tópico, o dispositivo recebe a confirmação depois que a leitura é gravada (e a duplicada também)", async () => {
   const { c } = await conectar();
-  const fim = fechou(c);
-  c.subscribe("#");
-  await fim;
+  const confirm = "solaris/dispositivos/RC-01/confirmacao";
+  const recebidas = [];
+  c.on("message", (tp, carga) => recebidas.push({ tp, ...JSON.parse(carga.toString()) }));
+  await new Promise((r, j) => c.subscribe(confirm, { qos: 1 }, (e, g) => (e || g?.[0]?.qos === 128 ? j(e ?? new Error("negada")) : r())));
+  await publicar(c, TOPICO(), msg());
+  await publicar(c, TOPICO(), msg()); // reenvio da mesma leitura
+  await new Promise((r) => setTimeout(r, 300));
+  assert.deepEqual(recebidas.map((x) => x.situacao), ["registrada", "duplicada"]);
+  assert.equal(recebidas[0].tp, confirm);
+  assert.equal(recebidas[0].coletada_em, "2026-10-29T14:34:00-03:00");
+  c.end(true);
+});
+
+t("a confirmação de um dispositivo não chega a outro", async () => {
+  const a = (await conectar()).c;
+  const b = (await conectar({ usuario: "RC-02", senha: CHAVES["RC-02"] })).c;
+  let vazou = 0;
+  b.on("message", () => vazou++);
+  await new Promise((r) => b.subscribe("solaris/dispositivos/RC-02/confirmacao", r));
+  await publicar(a, TOPICO(), msg());
+  await new Promise((r) => setTimeout(r, 300));
+  assert.equal(vazou, 0);
+  a.end(true);
+  b.end(true);
 });
 
 t("falha do banco: não confirma, derruba a conexão, e o reenvio depois grava uma vez só", async () => {
