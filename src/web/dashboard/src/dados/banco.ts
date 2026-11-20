@@ -20,6 +20,9 @@ const CHAVE_PUBLICA = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | 
 /** O dashboard lê do banco? */
 export const MODO_BANCO = Boolean(URL && CHAVE_PUBLICA);
 
+/** O que as telas escrevem como origem dos números ("Dados simulados" só quando de fato são). */
+export const ORIGEM_DOS_DADOS = MODO_BANCO ? "Dados do banco" : "Dados simulados";
+
 let cliente: SupabaseClient | null = null;
 function banco(): SupabaseClient {
   // A sessão do login fica no sessionStorage: some ao fechar a aba, como a sessão do painel.
