@@ -407,7 +407,7 @@ void imprimirSerial() {
 void setup() {
   Serial.begin(115200);
 
-  // RX do ESP32 é GP34IO 19; TX do ESP32 é GPIO 18,
+  // RX do ESP32 é GPIO 19; TX do ESP32 é GPIO 18,
   // conforme os fios RX e TX do módulo ligados a 18 e 19.
   Serial2.begin(BAUD_GPS, SERIAL_8N1, PIN_RX_ESP, PIN_TX_ESP);
 
