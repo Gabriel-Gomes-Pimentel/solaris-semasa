@@ -46,7 +46,7 @@ npm install
 cp .env.example .env   # SUPABASE_URL e SUPABASE_SECRET_KEY; TLS_CERT e TLS_KEY (ou ACEITA_SEM_TLS=sim só para testar)
 npm run iniciar
 npm test               # 31 testes, sem rede e sem banco (o banco é trocado por um falso)
-npm run e2e            # ingestão de ponta a ponta (cria RC-96 e RC-95 de teste e apaga só o que criou; precisa do .env de src/banco e de SOLARIS_E2E_BANCO_DE_TESTE=sim, num banco de TESTE; recusa rodar se RC-96 ou RC-95 já existirem)
+npm run e2e            # ingestão de ponta a ponta (cria 2 dispositivos de teste com ids RC-NN livres e apaga só o que criou; precisa do .env de src/banco e de SOLARIS_E2E_BANCO_DE_TESTE=sim, num banco de TESTE)
 ```
 
 O painel em desenvolvimento (`npm run dashboard`) leva `/api` a `localhost:3000` pelo proxy do Vite. Em produção, defina `ORIGENS_PERMITIDAS` (o endereço do painel) e `VITE_API_URL` no build do dashboard.

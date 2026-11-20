@@ -1,9 +1,9 @@
 /**
  * Ingestão de ponta a ponta contra o BANCO REAL: o servidor de verdade (`servidor.mjs`), um cliente MQTT de verdade e o Supabase.
- * Cria um refúgio e um dispositivo de TESTE (RC-96), gera a chave de verdade, publica leituras e confere no banco o que entrou e o que não entrou.
+ * Cria um refúgio e dois dispositivos de TESTE (ids RC-NN livres, escolhidos na hora), gera a chave de verdade, publica leituras e confere no banco o que entrou e o que não entrou.
  * No fim APAGA só o que ESTA execução criou (guarda os próprios ids; nunca apaga por id fixo). A chave nunca é impressa. Sem TLS: só serve para a sua máquina.
  * Cria dados de verdade no banco, então só roda com SOLARIS_E2E_BANCO_DE_TESTE=sim (a pessoa declara que o banco do .env é de teste, não o compartilhado),
- * e aborta sem tocar em nada se RC-96 ou RC-95 já existirem.
+ * e nunca usa um id que já existe: escolhe dois RC-NN livres (de RC-99 para baixo); sem 2 livres, aborta sem tocar em nada.
  *   cd src/servidor && SOLARIS_E2E_BANCO_DE_TESTE=sim node --env-file=../banco/.env servidor.e2e.mjs        (o .env de src/banco tem a chave secreta)
  */
 import assert from "node:assert/strict";
@@ -18,8 +18,8 @@ assert.ok(URL_SB && SECRETA, "falta o .env de src/banco");
 assert.equal(process.env.SOLARIS_E2E_BANCO_DE_TESTE, "sim", "recusado: este teste cria e apaga dados no banco do .env. Rode só num banco de TESTE isolado e declare isso com SOLARIS_E2E_BANCO_DE_TESTE=sim");
 const PORTA = 18883;
 const sb = createClient(URL_SB, SECRETA, { auth: { persistSession: false } });
-const ID = "RC-96";
-const OUTRO = "RC-95"; // segundo dispositivo de teste, para provar que a chave de um não vale para o outro
+let ID; // dois ids LIVRES (RC-NN) escolhidos no `before`: nunca reaproveita um dispositivo que já existe
+let OUTRO; // segundo dispositivo de teste, para provar que a chave de um não vale para o outro
 let servidor;
 let refugioId;
 let refugioOutro;
@@ -44,9 +44,12 @@ function conectar(senha, usuario = ID) {
 const publicar = (c, t, carga) => Promise.race([new Promise((r) => c.publish(t, carga, { qos: 1 }, (e) => r({ ok: !e }))), c.fechado.then(() => ({ derrubado: true }))]);
 
 before(async () => {
-  const existentes = await sb.from("dispositivo").select("id").in("id", [ID, OUTRO]);
+  const existentes = await sb.from("dispositivo").select("id");
   assert.ifError(existentes.error);
-  assert.equal(existentes.data.length, 0, `${ID} ou ${OUTRO} já existe neste banco: nada foi criado nem será apagado`);
+  const usados = new Set(existentes.data.map((x) => x.id));
+  const livres = Array.from({ length: 100 }, (_, n) => `RC-${String(99 - n).padStart(2, "0")}`).filter((id) => !usados.has(id));
+  assert.ok(livres.length >= 2, "o banco não tem 2 ids RC-NN livres: nada foi criado nem será apagado");
+  [ID, OUTRO] = livres;
   const { data: bairro } = await sb.from("bairro").select("id").limit(1).single();
   const { data: r, error } = await sb.from("refugio").insert({ nome: `Teste de ingestão ${Date.now()}`, tipo: "aberto", bairro_id: bairro.id, endereco: "Rua de Teste", latitude: -23.66, longitude: -46.53 }).select("id").single();
   assert.ifError(error);
@@ -112,8 +115,8 @@ test("falha de sensor entra com valores nulos (nunca como medição)", async () 
 test("chave errada, e chave de OUTRO dispositivo, não conectam", async () => {
   assert.ok((await conectar("chave-errada")).erro);
   const outra = await sb.rpc("gerar_chave_dispositivo", { p_dispositivo_id: OUTRO });
-  assert.ok((await conectar(outra.data)).erro, "a chave do RC-95 não vale para o RC-96 (nem como usuário RC-96)");
-  assert.ok(!(await conectar(outra.data, OUTRO)).erro, "mas vale para o próprio RC-95");
+  assert.ok((await conectar(outra.data)).erro, `a chave do ${OUTRO} não vale para o ${ID} (nem como usuário ${ID})`);
+  assert.ok(!(await conectar(outra.data, OUTRO)).erro, `mas vale para o próprio ${OUTRO}`);
 });
 
 test("o dispositivo não grava no tópico ou com o id de outro: a conexão cai e nada entra", async () => {
