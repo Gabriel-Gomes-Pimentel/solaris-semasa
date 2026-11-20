@@ -90,7 +90,11 @@ export function App() {
     const id = window.setInterval(() => {
       if (document.hidden) return;
       carregarDoBanco().then(
-        () => ativo && setRelido((n) => n + 1),
+        () => {
+          if (!ativo) return;
+          setDados("pronto"); // se a carga inicial falhou, uma releitura que funciona tira o painel da tela de erro
+          setRelido((n) => n + 1);
+        },
         () => undefined, // falha numa releitura: mantém o que já está na tela
       );
     }, 10_000);
