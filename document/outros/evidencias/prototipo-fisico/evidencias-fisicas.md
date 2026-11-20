@@ -63,10 +63,10 @@ Os estados abaixo acompanham a Seção 3.4.2 da `dev`: “Executado” significa
 | CT17 | Executado | [Vídeo do CT17](../../../assets/prototipo-fisico/videos/CT-17.mp4); Figura 2 é complementar | O vídeo registra falha do AHT10 sinalizada no OLED e pelo LED amarelo e, após reconexão e reinicialização do sensor, o retorno das leituras no Serial. A foto da Figura 2, por si só, mostra divergência entre LCD e OLED e não comprova a recuperação. |
 | CT18 | Não executado | — | Pendente: receber sentenças do GPS sem obter fix válido. A indicação `GPS: sem dados` nas fotos não comprova recebimento de sentenças sem fix. |
 | CT19 | Executado | [Vídeo dos CT11 e CT19](../../../assets/prototipo-fisico/videos/CT11_CT-19.mp4) | Serial informa `GPS sem dados UART. Caracteres recebidos: 1`, enquanto temperatura, umidade e estado climático continuam sendo atualizados. O registro não deve ser confundido com CT18, que exige sentenças recebidas sem fix. |
-| CT20 | Não executado | — | Pendente: verificar continuidade das demais saídas durante falha do LCD; o próprio firmware não confirma eletricamente se o display está funcionando. |
+| CT20 | Executado | [Vídeo do CT20](../../../assets/prototipo-fisico/videos/CT-20.mp4) | LCD desconectado da placa; OLED e LEDs funcionando; Serial exibe `LCD nao encontrado em 0x27 ou 0x3F.`. A checagem do firmware detecta a ausência do módulo, não o funcionamento de um display conectado. |
 | CT21 | Não executado | — | Pendente: abrir o circuito de cada LED, um por vez, e registrar as demais saídas e a ausência de acendimento do LED interrompido. |
 | CT22 | Não executado | — | Pendente: obter e registrar fix GPS válido com latitude e longitude, mantendo a atualização climática. |
 
 ### Pendências de execução
 
-Executar e registrar os CT13–CT16, CT18 e CT20–CT22 conforme os procedimentos da Tabela 17 da Seção 3.4.2. Os resultados devem incluir somente valores e saídas efetivamente observados. Para CT18, registrar sentenças recebidas sem fix; para CT22, registrar coordenadas de fix válido. Não atribuir evidência de recuperação do sensor à foto estática da Figura 2: essa evidência está no vídeo do CT17.
+Executar e registrar os CT13–CT16, CT18 e CT21–CT22 conforme os procedimentos da Tabela 17 da Seção 3.4.2. Os resultados devem incluir somente valores e saídas efetivamente observados. Para CT18, registrar sentenças recebidas sem fix; para CT22, registrar coordenadas de fix válido. Não atribuir evidência de recuperação do sensor à foto estática da Figura 2: essa evidência está no vídeo do CT17.
