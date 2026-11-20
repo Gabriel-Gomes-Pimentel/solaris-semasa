@@ -36,7 +36,7 @@
 #define PIN_LED_VERDE 4
 
 // Limites climáticos
-#define TEMP_ATENCAO 30.0
+#define TEMP_ATENCAO 29.0
 #define TEMP_GRAVE 32.0
 #define UMID_ATENCAO 40.0
 #define UMID_GRAVE 30.0
