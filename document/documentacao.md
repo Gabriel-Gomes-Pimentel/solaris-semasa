@@ -862,9 +862,9 @@ No CT20, o Monitor Serial registrou a ausência do LCD (`LCD nao encontrado em 0
 
 ### 3.3.5. Arquitetura da Solução (sprint 3)
 
-_Vídeo de explicação sobre a arquitetura da solução: (coloque aqui o link do vídeo)_
-
 &emsp;A arquitetura mostra ao SEMASA como o Solaris leva a medição de cada refúgio climático até quem decide e até a população, e quais partes ficam no dispositivo instalado no local e quais ficam na rede e na plataforma. Com ela, o SEMASA sabe onde verificar quando uma leitura não aparece, quais componentes podem ser trocados sem refazer o resto e quais requisitos cada parte atende. Esta seção apresenta o diagrama de blocos, a descrição do microcontrolador e dos sensores, dos displays e dos LEDs e do broker, da plataforma, do dashboard e do app, a relação de cada bloco com os requisitos funcionais e não funcionais e as ligações entre os elementos. O dispositivo e o que ele mostra no refúgio já existem no protótipo físico (Seção 3.4.2), enquanto o envio das leituras, a plataforma e a ligação com o dashboard e o app são a arquitetura prevista, porque o RF008 a RF019 ainda estão como planejados na Seção 3.3.1.
+
+&emsp;O vídeo de explicação da arquitetura, com 6 minutos, percorre o diagrama de blocos, as ligações entre os elementos e a relação de cada bloco com os requisitos funcionais e não funcionais. Ele está disponível no Google Drive, com acesso por link: [vídeo da arquitetura da solução](https://drive.google.com/file/d/15xGD7f5ug-vJW3OIRrGOrwFImRabaEmQ/view?usp=sharing).
 
 #### Diagrama de blocos
 
