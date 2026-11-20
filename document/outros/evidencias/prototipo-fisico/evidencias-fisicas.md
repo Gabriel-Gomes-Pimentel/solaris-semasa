@@ -55,7 +55,7 @@ Os estados abaixo acompanham a Seção 3.4.2 da `dev`: “Executado” significa
 | CT | Estado | Evidência | Resultado observado ou pendência |
 |----|--------|-----------|----------------------------------|
 | CT11 | Executado | [Vídeo dos CT11 e CT19](../../../assets/prototipo-fisico/videos/CT11_CT-19.mp4) e Figura 1 | Displays indicam valores próximos de 23,1 °C e 52% UR e `CONFORTAVEL`, com LED verde aceso. Em momento próximo, o Serial registra cerca de 23,06 °C e 51,67% UR. A gravação alterna entre montagem e Serial, sem mostrar todas as saídas no mesmo quadro. A foto complementar registra 23,9 °C e 52%. |
-| CT12 | Executado | [Vídeo do CT12](../../../assets/prototipo-fisico/videos/CT-12.mp4) | A temperatura vai de 29 °C a 29,1 °C; o OLED mostra o estado, depois o LED amarelo acende e por fim o display indica `ATENCAO`. O Serial e os LEDs verde e vermelho não foram confirmados no vídeo. |
+| CT12 | Executado | [Vídeo do CT12](../../../assets/prototipo-fisico/videos/CT-12.mp4) | A temperatura vai de 29 °C a 29,1 °C, e o estado passa a `ATENCAO` em 29,1 °C: o OLED mostra o estado, depois o LED amarelo acende e por fim o display indica `ATENCAO`. Presume-se que o vídeo foi gravado com o limiar de 29 °C, pois a evidência não identifica a versão do firmware usada. O Serial e os LEDs verde e vermelho não aparecem no vídeo e não foram verificados. |
 | CT13 | Não executado | — | Pendente: atenção por umidade abaixo de 40%, sem condição grave. |
 | CT14 | Não executado | — | Pendente: estado grave por temperatura a partir de 32 °C. |
 | CT15 | Não executado | — | Pendente: estado grave por umidade abaixo de 30%. |
