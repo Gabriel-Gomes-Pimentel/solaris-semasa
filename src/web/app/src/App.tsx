@@ -102,12 +102,26 @@ function Principal() {
   // Com o banco ligado, a lista só aparece depois da leitura; se o banco não respondeu, vale o último dado, não confirmado (RN20).
   const [dadosProntos, setDadosProntos] = useState(!MODO_BANCO);
   const [dadoGuardado, setDadoGuardado] = useState(false);
+  // Releitura a cada 10 s (o dispositivo envia a cada 30 s): a tela acompanha o banco sem fechar nem recarregar o app.
+  const [, setRelida] = useState(0);
   useEffect(() => {
     if (!MODO_BANCO) return;
-    void carregarDoBanco().then((origem) => {
-      setDadoGuardado(origem !== "banco");
-      setDadosProntos(true);
-    });
+    let ativo = true;
+    const ler = () =>
+      carregarDoBanco().then((origem) => {
+        if (!ativo) return;
+        setDadoGuardado(origem !== "banco");
+        setDadosProntos(true);
+        setRelida((n) => n + 1);
+      });
+    void ler();
+    const id = window.setInterval(() => {
+      if (!document.hidden) void ler();
+    }, 10_000);
+    return () => {
+      ativo = false;
+      window.clearInterval(id);
+    };
   }, []);
   const semConexao = useSemConexao() || dadoGuardado;
   /** Refúgio selecionado no mapa ou na lista. */

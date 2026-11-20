@@ -645,6 +645,119 @@ try {
   });
 
   // =========================================================================================================
+  const G15 = "Ingestão do dispositivo (registrar_leitura, chamada só pelo servidor)";
+  const chamar = (sql, params, papel = "service_role", sub = null) =>
+    s.como(papel, sub, async () => {
+      await client.query("savepoint ch");
+      try {
+        const v = (await client.query(sql, params)).rows[0];
+        await client.query("release savepoint ch");
+        return { v };
+      } catch (e) {
+        await client.query("rollback to savepoint ch; release savepoint ch"); // o erro não derruba o caso, que continua conferindo
+        return { e };
+      }
+    });
+  const REG = "select registrar_leitura($1, $2, $3::timestamptz, $4, $5, $6) as r";
+  // o now() do banco fica parado durante a transação (que dura minutos), então os instantes saem dele, não do relógio do Node
+  const agoraDoBanco = Date.parse((await s.linhas("select now()::timestamptz as n"))[0].n);
+  const instante = (seg) => new Date(agoraDoBanco + seg * 1000).toISOString();
+  const chaveNova = async (id = "RC-02") => gerar(id);
+
+  await s.caso({ grupo: G15, rn: "RF009, RF012, RF013", descricao: "Chave certa: a leitura é gravada e a função responde 'registrada'", esperado: "registrada; +1 leitura" }, async () => {
+    const k = await chaveNova();
+    const antes = await contar("leitura");
+    const r = await chamar(REG, ["RC-02", k, instante(-30), "em_operacao", 27.5, 55]);
+    return { ok: r.v?.r === "registrada" && (await contar("leitura")) === antes + 1, obs: `${r.v?.r ?? nomeDoCodigo(r.e?.code)}; leituras ${antes}→${await contar("leitura")}` };
+  });
+  await s.caso({ grupo: G15, rn: "RN10, RN20", descricao: "O MESMO reenvio (mesmo dispositivo e mesma coleta) não duplica: 'duplicada'", esperado: "registrada, depois duplicada; +1 leitura só" }, async () => {
+    const k = await chaveNova();
+    const antes = await contar("leitura");
+    const quando = instante(-45);
+    const a = await chamar(REG, ["RC-02", k, quando, "em_operacao", 27.5, 55]);
+    const b = await chamar(REG, ["RC-02", k, quando, "em_operacao", 27.5, 55]);
+    return { ok: a.v?.r === "registrada" && b.v?.r === "duplicada" && (await contar("leitura")) === antes + 1, obs: `${a.v?.r}, ${b.v?.r}; leituras ${antes}→${await contar("leitura")}` };
+  });
+  await s.caso({ grupo: G15, rn: "RF012, RNF05", descricao: "Chave errada, dispositivo inexistente e chave vazia dão o MESMO erro (28000), sem revelar o que existe", esperado: "28000 e mesma mensagem nos três" }, async () => {
+    await chaveNova();
+    const lista = [await chamar(REG, ["RC-02", "x".repeat(64), instante(-60), "em_operacao", 27, 50]), await chamar(REG, ["RC-99", "x".repeat(64), instante(-60), "em_operacao", 27, 50]), await chamar(REG, ["RC-02", "", instante(-60), "em_operacao", 27, 50])];
+    const msgs = new Set(lista.map((x) => x.e?.message));
+    return { ok: lista.every((x) => x.e?.code === "28000") && msgs.size === 1, obs: lista.map((x) => nomeDoCodigo(x.e?.code)).join(", ") + `; mensagens iguais=${msgs.size === 1}` };
+  });
+  await s.caso({ grupo: G15, rn: "RF012", descricao: "Chave de OUTRO dispositivo não grava no dispositivo pedido (o dispositivo gravado é o autenticado)", esperado: "28000; nenhuma leitura" }, async () => {
+    const k1 = await chaveNova("RC-01");
+    const antes = await contar("leitura");
+    const r = await chamar(REG, ["RC-03", k1, instante(-60), "em_operacao", 27, 50]);
+    return { ok: r.e?.code === "28000" && (await contar("leitura")) === antes, obs: `${nomeDoCodigo(r.e?.code)}; leituras ${antes}→${await contar("leitura")}` };
+  });
+  await s.caso({ grupo: G15, rn: "RF012", descricao: "Chave REVOGADA para de valer na hora", esperado: "28000" }, async () => {
+    const k = await chaveNova();
+    await s.como("authenticated", A, () => client.query("select revogar_chave_dispositivo('RC-02')"));
+    const r = await chamar(REG, ["RC-02", k, instante(-60), "em_operacao", 27, 50]);
+    return { ok: r.e?.code === "28000", obs: nomeDoCodigo(r.e?.code) };
+  });
+  await s.caso({ grupo: G15, rn: "RF012", descricao: "Chave ROTACIONADA: a antiga deixa de valer e a nova vale", esperado: "antiga 28000; nova registrada" }, async () => {
+    const k1 = await chaveNova();
+    const k2 = await chaveNova();
+    const a = await chamar(REG, ["RC-02", k1, instante(-60), "em_operacao", 27, 50]);
+    const b = await chamar(REG, ["RC-02", k2, instante(-60), "em_operacao", 27, 50]);
+    return { ok: a.e?.code === "28000" && b.v?.r === "registrada", obs: `antiga ${nomeDoCodigo(a.e?.code)}; nova ${b.v?.r}` };
+  });
+  await s.caso({ grupo: G15, rn: "RF012", descricao: "Dispositivo INATIVO não grava, mesmo com a chave certa", esperado: "28000" }, async () => {
+    const k = await chaveNova();
+    await client.query("update dispositivo set situacao = 'inativo' where id = 'RC-02'");
+    const r = await chamar(REG, ["RC-02", k, instante(-60), "em_operacao", 27, 50]);
+    return { ok: r.e?.code === "28000", obs: nomeDoCodigo(r.e?.code) };
+  });
+  await s.caso({ grupo: G15, rn: "RN19", descricao: "Dispositivo em manutenção ainda grava (continua enviando)", esperado: "registrada" }, async () => {
+    const k = await chaveNova("RC-05");
+    const r = await chamar(REG, ["RC-05", k, instante(-60), "em_operacao", 27, 50]);
+    return { ok: r.v?.r === "registrada", obs: String(r.v?.r ?? nomeDoCodigo(r.e?.code)) };
+  });
+  await s.caso({ grupo: G15, rn: "RN20", descricao: "Coleta no futuro (mais de 5 minutos) é recusada; 4 minutos ainda passa (relógio levemente adiantado)", esperado: "22008 com +10 min; registrada com +4 min" }, async () => {
+    const k = await chaveNova();
+    const a = await chamar(REG, ["RC-02", k, instante(600), "em_operacao", 27, 50]);
+    const b = await chamar(REG, ["RC-02", k, instante(240), "em_operacao", 27, 50]);
+    return { ok: a.e?.code === "22008" && b.v?.r === "registrada", obs: `+10 min ${nomeDoCodigo(a.e?.code)}; +4 min ${b.v?.r}` };
+  });
+  await s.caso({ grupo: G15, rn: "RN20", descricao: "Coleta com mais de 7 dias é recusada (relógio errado); 6 dias passa (reenvio depois de uma queda longa)", esperado: "22008 com 8 dias; registrada com 6 dias" }, async () => {
+    const k = await chaveNova();
+    const a = await chamar(REG, ["RC-02", k, instante(-8 * 86400), "em_operacao", 27, 50]);
+    const b = await chamar(REG, ["RC-02", k, instante(-6 * 86400), "em_operacao", 27, 50]);
+    return { ok: a.e?.code === "22008" && b.v?.r === "registrada", obs: `8 dias ${nomeDoCodigo(a.e?.code)}; 6 dias ${b.v?.r}` };
+  });
+  await s.caso({ grupo: G15, rn: "RN08, RN09", descricao: "Falha de sensor com valores nulos é aceita (nunca vira medição)", esperado: "registrada" }, async () => {
+    const k = await chaveNova();
+    const r = await chamar(REG, ["RC-02", k, instante(-60), "falha_sensor", null, null]);
+    return { ok: r.v?.r === "registrada", obs: String(r.v?.r ?? nomeDoCodigo(r.e?.code)) };
+  });
+  await s.caso({ grupo: G15, rn: "RN01, RN16", descricao: "As restrições da leitura valem: temperatura 99 °C, e em operação sem valor, são recusadas", esperado: "23514 nos dois" }, async () => {
+    const k = await chaveNova();
+    const a = await chamar(REG, ["RC-02", k, instante(-60), "em_operacao", 99, 50]);
+    const b = await chamar(REG, ["RC-02", k, instante(-70), "em_operacao", null, null]);
+    return { ok: a.e?.code === "23514" && b.e?.code === "23514", obs: `${nomeDoCodigo(a.e?.code)}; ${nomeDoCodigo(b.e?.code)}` };
+  });
+  await s.caso({ grupo: G15, rn: "RF013", descricao: "Estado operacional inválido é recusado", esperado: "23514" }, async () => {
+    const k = await chaveNova();
+    const r = await chamar(REG, ["RC-02", k, instante(-60), "ligado", 27, 50]);
+    return { ok: r.e?.code === "23514", obs: nomeDoCodigo(r.e?.code) };
+  });
+  for (const [papel, sub, rotulo] of [["anon", null, "O app (anon)"], ["authenticated", A, "A administração logada"], ["authenticated", C, "A consulta logada"]]) {
+    await s.caso({ grupo: G15, rn: "RN21, RNF05", descricao: `${rotulo} NÃO executa registrar_leitura nem chave_do_dispositivo_vale`, esperado: "42501 nas duas" }, async () => {
+      const k = await chaveNova();
+      const a = await chamar(REG, ["RC-02", k, instante(-60), "em_operacao", 27, 50], papel, sub);
+      const b = await chamar("select chave_do_dispositivo_vale($1, $2) as r", ["RC-02", k], papel, sub);
+      return { ok: a.e?.code === "42501" && b.e?.code === "42501", obs: `${nomeDoCodigo(a.e?.code)}; ${nomeDoCodigo(b.e?.code)}` };
+    });
+  }
+  await s.caso({ grupo: G15, rn: "RN21", descricao: "chave_do_dispositivo_vale responde verdadeiro só para a chave certa", esperado: "true com a chave; false com outra" }, async () => {
+    const k = await chaveNova();
+    const a = await chamar("select chave_do_dispositivo_vale($1, $2) as r", ["RC-02", k]);
+    const b = await chamar("select chave_do_dispositivo_vale($1, $2) as r", ["RC-02", k.slice(0, 63) + (k.endsWith("0") ? "1" : "0")]);
+    return { ok: a.v?.r === true && b.v?.r === false, obs: `certa=${a.v?.r}; errada=${b.v?.r}` };
+  });
+
+  // =========================================================================================================
   const G16 = "Funções com privilégio de dono (SECURITY DEFINER)";
   await s.caso({ grupo: G16, rn: "RNF05", descricao: "TODA função SECURITY DEFINER do schema public tem search_path vazio (review do !119)", esperado: "nenhuma sem search_path vazio" }, async () => {
     const r = await s.linhas(`select p.proname from pg_proc p where p.pronamespace = 'public'::regnamespace and p.prosecdef and p.proname <> 'rls_auto_enable' -- esta é do próprio Supabase, não nossa

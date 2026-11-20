@@ -11,10 +11,11 @@ Scripts do banco do MVP: **PostgreSQL no Supabase** (decisão e regras de acesso
 | `consultas.sql` | Uma visão por tela do dashboard (refúgios, histórico, dispositivos, manutenção), só para quem tem cadastro ativo | Não |
 | `acesso.sql` | Permissões por papel, RLS, o `perfil_atual()` de verdade, funções da chave do dispositivo e o gatilho do usuário | **Sim** (papéis `anon` e `authenticated`, `auth.uid()`) |
 | `operacoes.sql` | `cadastrar_refugio` (refúgio e dispositivo em uma operação só) | **Sim** (papel `authenticated`) |
+| `ingestao.sql` | `chave_do_dispositivo_vale` e `registrar_leitura`: o que o servidor de ingestão (`src/servidor`) chama para conferir a chave do dispositivo e gravar a leitura. Só o `service_role` executa | **Sim** (papel `service_role`) |
 | `remover.sql` | Apaga tudo o que os três criaram, **dados inclusos** | Não |
 | `executar.mjs` | `npm run criar` e `npm run remover`: roda os arquivos acima no banco do `.env` | — |
 | `criar-usuario.mjs` | `npm run criar-usuario -- <e-mail>`: cria o login de um usuário que já está em `usuario` (o primeiro administrador), pela API administrativa do Supabase. Pede a senha sem mostrá-la | — |
-| `migracoes/` | Para o banco que **já existe** (o `criar` não roda em cima de tabelas): `npm run migrar` aplica `001-operacoes-e-funcoes-seguras.sql` | — |
+| `migracoes/` | Para o banco que **já existe** (o `criar` não roda em cima de tabelas): `npm run migrar` aplica `001-operacoes-e-funcoes-seguras.sql` e `002-ingestao.sql` | — |
 | `carregar.mjs` | `npm run carregar`: a carga inicial, a partir dos dados simulados dos protótipos | — |
 | `conexao.mjs` | A conexão (com o certificado verificado), usada pelos scripts | — |
 | `testes/` | Os casos de teste do banco: `npm run testar` e `npm run testar:carga` (seção "Testes") | — |
@@ -30,7 +31,7 @@ Precisa do Node 20.19 ou mais novo.
 2. Copie `.env.example` para `.env` e preencha (valores em **Connect** no painel do Supabase):
    - `DATABASE_URL`: o texto de conexão do **Session pooler**, com a senha do banco. A conexão direta usa IPv6 e pode não resolver na sua rede.
    - `DATABASE_CA`: o caminho do certificado do Supabase. Baixe em **Project Settings → Database → SSL Configuration → Download certificate** e salve como `src/banco/supabase-ca.crt` (o arquivo é ignorado pelo Git). O script só conecta com o certificado **verificado**.
-3. `npm run criar`. Ele roda `esquema.sql`, `visoes.sql`, `consultas.sql`, `acesso.sql` e `operacoes.sql`, nesta ordem, e mostra `ok` em cada um. Cada arquivo é uma transação: se um comando falha, o arquivo inteiro é desfeito.
+3. `npm run criar`. Ele roda `esquema.sql`, `visoes.sql`, `consultas.sql`, `acesso.sql`, `operacoes.sql` e `ingestao.sql`, nesta ordem, e mostra `ok` em cada um. Cada arquivo é uma transação: se um comando falha, o arquivo inteiro é desfeito.
 4. `npm run carregar` (opcional): a carga inicial, na seção seguinte.
 
 Para **apagar e recriar**: `npm run remover` (apaga tudo, inclusive os dados) e depois `npm run criar`. O `criar` não roda em cima de um banco que já tem as tabelas.
@@ -115,7 +116,7 @@ Dois comandos, os dois contra o banco do `.env` (mesmo `.env` e certificado da c
 
 | Comando | O que testa | Casos |
 |---|---|---:|
-| `npm run testar` | Restrições do esquema (cada uma violada e respeitada), valores calculados (nível, status, desatualizada), a visão pública do app, as consultas do dashboard por tela, as permissões por perfil (app, consulta, administração, conta sem cadastro, usuário inativo e servidor) e a chave do dispositivo | 301 |
+| `npm run testar` | Restrições do esquema (cada uma violada e respeitada), valores calculados (nível, status, desatualizada), a visão pública do app, as consultas do dashboard por tela, as permissões por perfil (app, consulta, administração, conta sem cadastro, usuário inativo e servidor) e a chave do dispositivo | 318 |
 | `npm run testar:carga` | A carga inicial: quantidades, credenciais e usuários, cobertura do seed (3 níveis, 3 status e leituras desatualizadas) e a **comparação com a lógica TypeScript dos protótipos**, refúgio por refúgio. Precisa da carga feita (`npm run carregar`) | 88 |
 
 - **Não deixam nada no banco.** Tudo roda dentro de uma transação que é **desfeita** no fim (o `npm run testar` monta o próprio cenário depois de um `TRUNCATE` também desfeito). Se o banco tem a carga, os dados e as sequências voltam como estavam: o último caso de cada relatório confere isso.
