@@ -1252,6 +1252,16 @@ Após executar os testes, relacionar os resultados observados e as evidências d
 
 <p align="center">Fonte: Autoria própria, com base nas Seções 3.3.1 e 3.3.2, no firmware da Sprint 3 e no servidor do Solaris.</p>
 
+**Resultado do CT25.** Executado na bancada com o firmware `sprint-03_esp32_v03`, o dispositivo `RC-90` publicando e o servidor no ar. O vídeo tem 11 s e não mostra os displays e o Serial no mesmo quadro: a montagem aparece nos primeiros 3 s, o terminal do servidor entre 4 s e 6 s, e o Monitor Serial entre 8 s e 11 s. O que o vídeo mostra:
+
+- OLED: `T:25.7C U:54%`, `CONFORTAVEL` e `ENTRADA: OFF`.
+- LCD: `T:25.7C` na primeira linha e `CONFORTA` na segunda. O resto das duas linhas, incluindo a umidade, fica fora do quadro.
+- LEDs: o verde aceso; o amarelo e o vermelho apagados.
+- Terminal do servidor: `RC-90: leitura registrada` às 00:32:58Z (21:32:58 no horário local).
+- Serial: leituras das 21:32:47 às 21:33:03, de 25,71 °C a 25,76 °C e de 53,74% a 53,95%, todas com `Estado: CONFORTAVEL`, e a linha `MQTT publicado` das 21:32:57. Na tela, o JSON dessa linha aparece cortado na borda, antes dos valores; os valores publicados, 25,73 °C e 53,87%, estão no trecho do Serial salvo.
+
+A temperatura dos dois displays e a umidade do OLED são compatíveis com a mensagem das 21:32:57 depois do arredondamento (25,73 °C para 25,7 °C e 53,87% para 54%). **Passou em parte.** Conferem o nível `CONFORTAVEL` no OLED, os LEDs e a temperatura dos dois displays. O vídeo não permite conferir a umidade do LCD nem a palavra completa do nível no LCD, que ficam fora do quadro, nem a comparação no mesmo instante, porque os displays e o Serial aparecem com cerca de 5 s de diferença. Para fechar o caso, falta uma nova gravação com o LCD inteiro, o OLED, os LEDs e o Serial no mesmo quadro. Evidências: vídeo [`CT-25.mp4`](assets/prototipo-fisico/videos/CT-25.mp4) e trecho do Serial [`ct25-serial.txt`](outros/evidencias/prototipo-fisico/ct25-serial.txt), no card #198 (MR !145).
+
 **Resultado do CT30.** Executado na bancada com o firmware da Sprint 3 e o broker na rede do ESP32. Com o servidor desligado, o Serial registrou `Falha MQTT, codigo: -2` a cada 5 s, sem publicações, e a medição continuou. Com o servidor no ar, registrou `Conectado ao broker MQTT.` e as publicações foram retomadas, sem reinício do dispositivo. **Passou.** Evidência: vídeo `CT-30.mp4` (Serial), no card #199 (MR !146).
 
 ### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)	
