@@ -29,6 +29,8 @@ Esta seção mostra tudo o que forma o dispositivo Solaris e o que mais você pr
 
 O Solaris mede a temperatura e a umidade do ar em um refúgio climático, diz se o ambiente está confortável, em atenção ou grave, e mostra isso no próprio dispositivo (telas e luzes) e, pela internet, no painel da prefeitura e no aplicativo da população.
 
+> ⚠️ **Aviso de segurança.** O dispositivo tem entrada de **220 V** da tomada e **baterias de lítio**. **Desconecte a alimentação** (tire o cabo da tomada, desligue a chave ON-OFF e retire as baterias) **antes de manusear o circuito**. **Não altere as ligações da rede elétrica nem das baterias** sem a orientação de uma pessoa habilitada. Esta lista descreve as peças para você reconhecê-las, e não é instrução para abrir, ligar ou modificar a parte elétrica.
+
 *Figura 1: Componentes do kit do dispositivo no protótipo físico, numerados como na Tabela 1. O GPS está instalado, mas ainda não funciona. A fonte de 5 V, o receptáculo de 220 V, as baterias 18650 e a chave ON-OFF do esquema elétrico não aparecem nesta foto (veja a Figura 2).*
 ![Figura 1 - Componentes do kit do dispositivo, numerados de 1 a 15](assets/prototipo-fisico/fotos/figura-1-componentes-do-kit.jpeg)
 *Fonte: Autoria própria (2026), com fotografia do protótipo físico e marcações numéricas.*
@@ -51,7 +53,7 @@ Os números de 1 a 15 da Tabela 1 são os mesmos da Figura 1. Os itens de 16 a 1
 | **10** | Cabo USB (micro-USB) | 1 | Alimenta a placa com 5 V e permite gravar o programa e ver as mensagens no computador. | Ponta micro-USB na placa. | Não consta |
 | **11** | Conector DC fêmea (jack) | 1 | É a entrada da energia que vem da fonte ligada na tomada. | Com borne de parafuso. | Não consta |
 | **12** | Módulo comutador X801 | 1 | **Escolhe sozinho** entre a energia da tomada e a da bateria. Se a tomada estiver ligada, usa a tomada; se faltar, passa para a bateria. | Módulo azul com relé e bornes de parafuso. | Não consta (a lista prevê uma chave de troca manual) |
-| **13** | Diodo zener | 1 | Peça de proteção na linha da bateria: só deixa a corrente passar em um sentido. | O modelo e a tensão não estão registrados. | Não consta |
+| **13** | Diodo zener | 1 | Diodo ligado na linha da bateria, conforme o esquema elétrico. A função exata dele só será descrita depois que o modelo, a tensão e a ligação no circuito forem confirmados. | O modelo e a tensão não estão registrados. | Não consta |
 | **14** | Transistor T8L05 (regulador de 5 V) | 1 | Reduz a tensão das baterias (cerca de 8 V) para 5 V, que é a que o dispositivo usa. | Peça preta de 3 pernas. | Não consta |
 | **15** | Antena Wi-Fi de 2,4 GHz | 1 | Melhora o sinal de Wi-Fi para o dispositivo enviar os dados. | Haste preta com conector SMA. | Não consta |
 | **16** | Fonte de 5 V | 1 | Transforma a energia da tomada (220 V) em 5 V. | Referência S-360-60 no esquema elétrico. | SEM-201, mas a lista prevê uma fonte de 12 V |
