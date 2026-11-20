@@ -3,6 +3,7 @@
 
 # Databases
 *.csv
+!document/outros/circuito-rc/dados-carga-rc.csv
 *.tsv
 *.xls
 *.xlsx
@@ -39,3 +40,11 @@
 
 # Instruções locais para assistentes de IA
 /AGENTS.md
+
+# Segredos do banco e das chaves (card #156): nunca vão para o Git
+.env
+.env.*
+!.env.example
+
+# Credenciais locais do MQTT do protótipo ESP32
+/src/firmware/versoes/sprint-03_esp32_v03/mqtt_config.h

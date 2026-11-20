@@ -22,6 +22,7 @@ Atalho: **[baixar o app para Android (.apk de teste)](#21-baixar-o-app-para-andr
   - [4.1 Contrato de dados](#41-contrato-de-dados)
   - [4.2 Regras compartilhadas](#42-regras-compartilhadas)
   - [4.3 Design tokens](#43-design-tokens)
+  - [4.4 Banco de dados](#44-banco-de-dados)
 - **[5. Desenvolvimento](#5-desenvolvimento)**
   - [5.1 Como rodar](#51-como-rodar)
   - [5.2 Stack](#52-stack)
@@ -41,10 +42,10 @@ Atalho: **[baixar o app para Android (.apk de teste)](#21-baixar-o-app-para-andr
 | Protótipo navegável do app | [Abrir](https://www.figma.com/proto/lizQkKEP0O4rI6byw5lk88/Solaris?page-id=85%3A74&node-id=159-1190&starting-point-node-id=159-1190) |
 | Protótipo navegável do dashboard | [Abrir](https://www.figma.com/proto/lizQkKEP0O4rI6byw5lk88/Solaris?page-id=3%3A31776&node-id=74-1666&starting-point-node-id=74-1666) |
 | Instalador Android de teste (.apk) | [Baixar](#21-baixar-o-app-para-android), com os avisos de uso |
-| Exportações das telas, ícones e vídeos dos fluxos | [`assets/prototipos/`](../assets/prototipos/) (os vídeos ficam no Git LFS: é preciso o `git-lfs` para baixá-los) |
-| Tokens, estilos, componentes e estados | [`assets/prototipos/especificacoes.md`](../assets/prototipos/especificacoes.md) |
-| Consistência entre app e dashboard | [`assets/prototipos/checklist-consistencia.md`](../assets/prototipos/checklist-consistencia.md) |
-| Casos de teste e evidências | [`assets/prototipos/evidencias/casos-de-teste.md`](../assets/prototipos/evidencias/casos-de-teste.md) |
+| Exportações das telas, ícones e vídeos dos fluxos | [`assets/design/`](../assets/design/) (os vídeos ficam no Git LFS: é preciso o `git-lfs` para baixá-los) |
+| Tokens, estilos, componentes e estados | [`document/outros/prototipos/especificacoes.md`](../document/outros/prototipos/especificacoes.md) |
+| Consistência entre app e dashboard | [`document/outros/prototipos/checklist-consistencia.md`](../document/outros/prototipos/checklist-consistencia.md) |
+| Casos de teste e evidências | [`document/outros/evidencias/prototipo-web/casos-de-teste.md`](../document/outros/evidencias/prototipo-web/casos-de-teste.md) |
 
 As outras páginas do Figma (versões anteriores) não valem como referência; a página **Leia-me** resume o estado final.
 
@@ -95,18 +96,18 @@ O app instalado mostra a versão na tela Sobre. Divergências com o Figma: não 
 ### 2.3 Localização e privacidade
 
 - A posição só é pedida **depois do "Permitir"** do app, lida uma vez, com precisão baixa, e arredondada para cerca de 100 m (`lerLocalizacao`). Falha, "Agora não" e navegador sem suporte levam à escolha do bairro, sem erro técnico.
-- A posição fica **só na memória da tela**: não é enviada, gravada, registrada em log nem colocada no endereço (RN18). Um teste varre o código do app e falha se ele usar armazenamento, envio de dados, `console` ou `watchPosition`. É uma trava contra regressão: não enxerga o que o Leaflet pede por dentro.
+- A posição fica **só na memória da tela**: não é enviada, gravada, registrada em log nem colocada no endereço (RN18). Um teste varre o código do app e falha se ele usar armazenamento, envio de dados, `console` ou `watchPosition`, **menos** no arquivo `dados/banco.ts` (a leitura dos refúgios no banco, seção 4.4), que tem um teste próprio: só `GET`, sem corpo e sem citar posição. É uma trava contra regressão: não enxerga o que o Leaflet pede por dentro.
 - **O mapa não é 100% local:** o OpenStreetMap recebe o pedido das imagens da região em volta, então o servidor de mapas vê a área aproximada e o IP, mas não as coordenadas. Por isso as telas dizem "Sua posição não é enviada nem guardada" e não "nada sai do celular". O mesmo vale para o mapa do dashboard. Alternativa a avaliar: enquadrar o mapa só nos refúgios e desenhar o "Você" por cima.
 - O link compartilhado é só o do site (`URL_DO_SITE`, ou `VITE_URL_DO_SITE` no build); nenhuma posição vai junto. Como o site ainda não existe (previsto para a Sprint 5), hoje ele é um endereço de exemplo que não abre.
 
 ### 2.4 Gerar o instalador Android
 
-O **Capacitor 7** põe o resultado do `npm run build` (a pasta `dist`) num projeto Android em `src/app/android/`. O app abre em tela cheia, sem a barra do navegador, e **funciona sem internet**: a estrutura e os dados simulados vão dentro do arquivo. Sem rede, o mapa perde as imagens do OpenStreetMap e a fonte cai para a do sistema.
+O **Capacitor 7** põe o resultado do `npm run build` (a pasta `dist`) num projeto Android em `src/web/app/android/`. O app abre em tela cheia, sem a barra do navegador, e **funciona sem internet**: a estrutura e os dados simulados vão dentro do arquivo. Sem rede, o mapa perde as imagens do OpenStreetMap e a fonte cai para a do sistema.
 
-**Requisitos:** JDK 21 e o Android SDK (plataforma 35 e build-tools 35.0.0), pelo Android Studio ou só pelas ferramentas de linha de comando, com `ANDROID_HOME` e `JAVA_HOME` apontando para eles (ou `sdk.dir` em `src/app/android/local.properties`, que não vai para o Git).
+**Requisitos:** JDK 21 e o Android SDK (plataforma 35 e build-tools 35.0.0), pelo Android Studio ou só pelas ferramentas de linha de comando, com `ANDROID_HOME` e `JAVA_HOME` apontando para eles (ou `sdk.dir` em `src/web/app/android/local.properties`, que não vai para o Git).
 
 ```bash
-cd src
+cd src/web
 npm ci
 npm run build -w @solaris/app          # compila o app para a pasta dist
 cd app
@@ -115,9 +116,9 @@ cd android
 ./gradlew assembleDebug                # no Windows: gradlew.bat assembleDebug
 ```
 
-O arquivo sai em `src/app/android/app/build/outputs/apk/debug/app-debug.apk` (cerca de 5 MB). Para a página "Instalar" baixá-lo, ele precisa estar no mesmo site com o nome `solaris.apk` (por exemplo, em `src/app/public/`); isso só será possível quando o site for publicado, na Sprint 5. Até lá, o download é pelo Drive (seção 2.1). O `.apk` **não é versionado** no Git.
+O arquivo sai em `src/web/app/android/app/build/outputs/apk/debug/app-debug.apk` (cerca de 5 MB). Para a página "Instalar" baixá-lo, ele precisa estar no mesmo site com o nome `solaris.apk` (por exemplo, em `src/web/app/public/`); isso só será possível quando o site for publicado, na Sprint 5. Até lá, o download é pelo Drive (seção 2.1). O `.apk` **não é versionado** no Git.
 
-- **Detecção do app instalado:** `estaInstalado()` (em `src/app/src/instalacao.ts`) usa `Capacitor.isNativePlatform()`. Para ver no navegador as telas do app instalado, gere o build com `VITE_APP_INSTALADO=1`.
+- **Detecção do app instalado:** `estaInstalado()` (em `src/web/app/src/instalacao.ts`) usa `Capacitor.isNativePlatform()`. Para ver no navegador as telas do app instalado, gere o build com `VITE_APP_INSTALADO=1`.
 - **Assinatura para distribuir:** o `.apk` de debug só serve para testar. Para distribuir é preciso um de **release**, assinado com uma chave do grupo: gerar o *keystore* com `keytool -genkeypair -v -keystore solaris.jks -alias solaris -keyalg RSA -keysize 2048 -validity 10000`, configurar o `signingConfigs` em `android/app/build.gradle` com a senha em variável de ambiente e rodar `./gradlew assembleRelease`. **O keystore e as senhas nunca vão para o Git**; sem a chave não há como atualizar o app instalado.
 - **`appId`:** `br.edu.inteli.solaris` (em `capacitor.config.ts`); não deve mudar depois que houver gente com o app instalado.
 - **Permissões** (`AndroidManifest.xml`): internet, estado da rede (sem ela o WebView nunca avisa que ficou sem internet) e localização aproximada e precisa (o Android 11 ou anterior exige as duas para o WebView; o app pede só depois do "Permitir"). `allowBackup` está desligado.
@@ -144,14 +145,14 @@ Regras que valem em todas as telas: **só há nível com leitura atual**; leitur
 
 ### 3.2 Acesso de demonstração
 
-O acesso é uma **simulação**: não há servidor, senha real nem dado pessoal. Sem sessão, nenhuma tela interna abre.
+Sem as variáveis do banco no `.env` do dashboard (seção 4.4), o acesso é uma **simulação**: não há servidor, senha real nem dado pessoal. Com elas, o login é o **Supabase Auth**: a administração cadastra os usuários na tela **Usuários** e cada um troca a própria senha em **Configurações do perfil**. Sem sessão, nenhuma tela interna abre.
 
 | E-mail | Perfil | O que vê |
 |---|---|---|
 | `alice.nunes@exemplo.invalid` | Administração | Tudo, inclusive o cadastro |
 | `willy.moussa@exemplo.invalid` | Consulta | Leituras, históricos e estados; **não** vê o cadastro |
 
-A senha das duas é `solaris-demo`: **pública de propósito**, igual para todos e não protege nada (fica em `src/dashboard/src/acesso/autenticacao.ts`). A sessão dura 30 minutos sem uso e fica no `sessionStorage` (só id, nome, perfil e validade). Para ver a sessão expirada sem esperar: `http://localhost:5173/#/entrar?motivo=sessao-expirada`.
+A senha das duas é `solaris-demo`: **pública de propósito**, igual para todos e não protege nada (fica em `src/web/dashboard/src/acesso/autenticacao.ts`). A sessão dura 30 minutos sem uso e fica no `sessionStorage` (só id, nome, perfil e validade). Para ver a sessão expirada sem esperar: `http://localhost:5173/#/entrar?motivo=sessao-expirada`.
 
 ### 3.3 Fluxos e vídeo do protótipo do dashboard
 
@@ -168,13 +169,13 @@ O protótipo do Figma tem pontos de início para os fluxos principais e de exce�
 | Sessão expirada | [Abrir](https://www.figma.com/proto/lizQkKEP0O4rI6byw5lk88/Solaris?page-id=3%3A31776&node-id=74-1760&starting-point-node-id=74-1760) |
 | Perfil sem permissão | [Abrir](https://www.figma.com/proto/lizQkKEP0O4rI6byw5lk88/Solaris?page-id=3%3A31776&node-id=74-1804&starting-point-node-id=74-1804) |
 
-O vídeo [`assets/prototipos/dashboard-fluxo.mp4`](../assets/prototipos/dashboard-fluxo.mp4) mostra, em cerca de 2 minutos, o login, a visão geral, os refúgios com problema, o detalhe e o histórico, o cadastro de um dispositivo e os fluxos de exceção. Ele fica no Git LFS (`*.mp4`): é preciso ter o `git-lfs` instalado para baixá-lo junto com o repositório.
+O vídeo [`assets/design/videos/dashboard-fluxo.mp4`](../assets/design/videos/dashboard-fluxo.mp4) mostra, em cerca de 2 minutos, o login, a visão geral, os refúgios com problema, o detalhe e o histórico, o cadastro de um dispositivo e os fluxos de exceção. Ele fica no Git LFS (`*.mp4`): é preciso ter o `git-lfs` instalado para baixá-lo junto com o repositório.
 
 ## 4. Dados e regras
 
 ### 4.1 Contrato de dados
 
-Os nomes dos campos são os mesmos nos dois protótipos e **nenhum campo é dado pessoal**. Os dados simulados ficam em `src/compartilhado/src/dados/` e são **gerados** por `npm run dados` (determinístico; não edite os JSON à mão).
+Os nomes dos campos são os mesmos nos dois protótipos e **nenhum campo é dado pessoal**. Os dados simulados ficam em `src/web/compartilhado/src/dados/` e são **gerados** por `npm run dados` (determinístico; não edite os JSON à mão).
 
 | Entidade | Campos principais |
 |---|---|
@@ -196,7 +197,7 @@ Para o resultado não mudar com o relógio, os protótipos usam um **instante at
 
 ### 4.2 Regras compartilhadas
 
-Em `src/compartilhado/src/regras.ts`. Todas recebem o instante atual como parâmetro, então o resultado não muda com o relógio.
+Em `src/web/compartilhado/src/regras.ts`. Todas recebem o instante atual como parâmetro, então o resultado não muda com o relógio.
 
 | Função | O que faz | Regra |
 |---|---|---|
@@ -211,29 +212,74 @@ Em `src/compartilhado/src/regras.ts`. Todas recebem o instante atual como parâm
 | `pontosDeCalor(linhas)` | Refúgios com leitura atual, que alimentam o mapa de calor | RN17 |
 | `ROTULO_NIVEL`, `ROTULO_STATUS` | Os mesmos nomes nas duas interfaces | RN02, RN11 |
 
-`BAIRROS` (`src/compartilhado/src/bairros.ts`) é a lista fixa de bairros de Santo André com o centro aproximado de cada um; todo bairro dos dados simulados precisa estar nela.
+`BAIRROS` (`src/web/compartilhado/src/bairros.ts`) é a lista fixa de bairros de Santo André com o centro aproximado de cada um; todo bairro dos dados simulados precisa estar nela.
 
 ### 4.3 Design tokens
 
-- **Fonte única:** `src/compartilhado/src/tokens.ts`, com os nomes do Figma. O `tokens.css` (uma variável por token e uma classe por estilo de texto) é **gerado** por `npm run tokens`: não o edite à mão (o teste falha se estiver diferente).
+- **Fonte única:** `src/web/compartilhado/src/tokens.ts`, com os nomes do Figma. O `tokens.css` (uma variável por token e uma classe por estilo de texto) é **gerado** por `npm run tokens`: não o edite à mão (o teste falha se estiver diferente).
 - **Nomes:** `--painel-cor-grave`, `--painel-espaco-4` (dashboard); `--app-cor-conf`, `--app-esp-4`, `--app-alvo-toque` (app). Classes de texto: `.painel-texto-corpo`, `.app-texto-titulo`.
 - **As fontes do código diferem das do Figma:** o dashboard usa Manrope e Playfair Display, e o app usa Atkinson Hyperlegible Next (feita para leitura difícil, como ao sol). O Figma tem DM Sans, Fraunces e Bricolage Grotesque. Tamanhos, alturas de linha, cores e medidas são os do Figma.
 - O app e o dashboard têm estilos visuais próprios: os nomes dos níveis e dos status são iguais, os valores de cor não.
+
+### 4.4 Banco de dados
+
+**Decisão:** PostgreSQL, hospedado no **Supabase (plano gratuito)** durante o MVP. A hospedagem definitiva fica para a Sprint 5. Os motivos, as alternativas, os riscos do plano gratuito e as regras de acesso estão em [`banco-e-acesso.md`](../document/outros/banco-e-acesso.md). Só o arquivo de acesso (`acesso.sql`) e o de operações (`operacoes.sql`) dependem do Supabase.
+
+**Modelo e dicionário de dados** (campo a campo, com tipo, obrigatoriedade, regra e a RN de origem: [`modelo-de-dados.md`](../document/outros/modelo-de-dados.md), seção 2):
+
+| Tabela | O que guarda | Dado pessoal? |
+|---|---|:---:|
+| `bairro` | Os 16 bairros e o centro de cada um | Não |
+| `refugio` | Nome, tipo, bairro, endereço, coordenadas e funcionamento | Não |
+| `dispositivo` | Um por refúgio: situação, intervalo de envio, firmware | Não |
+| `credencial_dispositivo` | **Só o hash** da chave do dispositivo (e o final, gerado do hash) | Não |
+| `leitura` | Temperatura, umidade, estado e hora de cada leitura | Não |
+| `chamado` | Chamados de manutenção | Não |
+| `usuario` | Servidores com acesso ao painel: nome, e-mail institucional, perfil | **Sim** |
+| `registro_acesso` | Acessos ao painel (data, IP, resultado), retenção de 6 meses | **Sim** |
+| `configuracao` | Uma linha: o "agora simulado" dos dados de demonstração | Não |
+
+A senha dos servidores **não está em nenhuma tabela**: fica no Supabase Auth, em hash. O app só lê a visão pública `refugio_publico`; o dashboard lê uma visão por tela (`refugio_painel`, `historico_refugio`, `dispositivo_painel`, `manutencao_painel`), só com cadastro ativo.
+
+**Como subir o banco** (detalhes, erros comuns e o passo a passo completo em [`banco/README.md`](banco/README.md)):
+
+```bash
+cd src/banco
+npm install
+cp .env.example .env        # preencha DATABASE_URL (Session pooler) e DATABASE_CA (certificado do Supabase)
+npm run criar               # esquema, visões, acesso e operações
+npm run carregar            # carga inicial: a partir dos dados simulados dos protótipos
+npm run criar-usuario -- alice.nunes@exemplo.invalid   # o primeiro administrador (pede a senha, sem mostrá-la)
+npm run testar              # 318 casos; e npm run testar:carga (88 casos)
+```
+
+Depois, desligue o "Allow new users to sign up" no painel do Supabase e **ligue o app e o dashboard**: em `src/web/app/` e `src/web/dashboard/`, copie o `.env.example` para `.env` e preencha `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY` (a chave **pública**; a secreta nunca vai para o navegador). Sem essas duas variáveis, os dois protótipos seguem com os dados simulados.
+
+**O que está ligado e o que falta:**
+
+| | Situação |
+|---|---|
+| Dashboard (visão geral, refúgios, histórico, dispositivos, manutenção, cadastro, usuários) | Ligado ao banco (#160) |
+| App (lista, mapa e detalhe) | Ligado ao banco, só leitura, sem a posição na requisição (#161) |
+| Recebimento das leituras por MQTT | Feito no servidor `src/servidor` (broker que confere a chave de cada dispositivo no banco), **ainda não hospedado** e não testado com um ESP32 de verdade |
+| Entrega da chave do dispositivo | O dashboard a mostra **uma única vez**, ao gerar, com botão de copiar |
+| `registro_acesso` e a limpeza dos 6 meses | **Falta**: nada preenche a tabela |
+| Perfil de produção, backup e hospedagem definitiva | **Falta** (plano gratuito: 500 MB, pausa após 1 semana sem uso, sem backup automático) |
 
 ## 5. Desenvolvimento
 
 ### 5.1 Como rodar
 
-**Requisitos:** [Node.js](https://nodejs.org) 20.19 ou mais novo e o npm. Os protótipos não precisam de backend nem de internet (só as fontes e as imagens do mapa vêm da internet; sem ela, o mapa fica na cor de fundo e a lista funciona igual).
+**Requisitos:** [Node.js](https://nodejs.org) 20.19 ou mais novo e o npm. Os protótipos não precisam de backend nem de internet, a menos que sejam ligados ao banco (seção 4.4); só as fontes e as imagens do mapa vêm da internet; sem ela, o mapa fica na cor de fundo e a lista funciona igual).
 
 ```bash
-cd src
+cd src/web
 npm install          # só na primeira vez
 npm run dashboard    # http://localhost:5173
 npm run app          # http://localhost:5174
 ```
 
-| Comando (dentro de `src/`) | O que faz |
+| Comando (dentro de `src/web/`) | O que faz |
 |---|---|
 | `npm run dashboard` / `npm run app` | Abre o protótipo (portas fixas 5173 e 5174; podem rodar juntos) |
 | `npm test` | Roda os testes dos três pacotes (seção 5.4) |
@@ -261,23 +307,28 @@ Para abrir o app no celular, com os dois na mesma rede: `npm run app -- --host` 
 
 ```text
 src/
-  package.json          scripts e lista dos pacotes (workspaces)
-  package-lock.json     versões exatas das dependências (fica no Git)
-  compartilhado/        pacote @solaris/compartilhado: o que os dois protótipos usam
-    src/tipos.ts          tipos do contrato de dados
-    src/regras.ts         nível, status, desatualizada, distância e funcionamento
-    src/localizacao.ts    leitura da localização no aparelho (RN18)
-    src/bairros.ts        bairros de Santo André
-    src/calor.ts          cálculo do mapa de calor (a camada do Leaflet fica em calorLeaflet.ts)
-    src/tokens.ts         design tokens (fonte única); tokens.css é gerado
-    src/dados/            dados simulados em JSON (gerados)
-  dashboard/            protótipo do dashboard, porta 5173 (acesso, refugios, historico, dispositivos, manutencao, cadastro, perfil)
-  app/                  protótipo do app, porta 5174
-    capacitor.config.ts   configuração do Capacitor
-    android/              projeto Android gerado pelo Capacitor
-    src/componentes/      telas do app (lista, mapa, detalhe, localização, Sobre, Instalar, Compartilhar)
-    src/instalacao.ts     detecção do app instalado, link do site e nome do .apk
+  README.md             este guia
   firmware/             parte do dispositivo; não faz parte dos protótipos
+  banco/                banco de dados PostgreSQL no Supabase: scripts SQL (ver o README da pasta)
+  servidor/             servidor Node: broker MQTT dos dispositivos e criação de usuários (ver o README da pasta)
+  web/                  protótipos web (rode os comandos desta pasta)
+    package.json          scripts e lista dos pacotes (workspaces)
+    package-lock.json     versões exatas das dependências (fica no Git)
+    tsconfig.base.json    configuração do TypeScript, herdada pelos três pacotes
+    compartilhado/        pacote @solaris/compartilhado: o que os dois protótipos usam
+      src/tipos.ts          tipos do contrato de dados
+      src/regras.ts         nível, status, desatualizada, distância e funcionamento
+      src/localizacao.ts    leitura da localização no aparelho (RN18)
+      src/bairros.ts        bairros de Santo André
+      src/calor.ts          cálculo do mapa de calor (a camada do Leaflet fica em calorLeaflet.ts)
+      src/tokens.ts         design tokens (fonte única); tokens.css é gerado
+      src/dados/            dados simulados em JSON (gerados)
+    dashboard/            protótipo do dashboard, porta 5173 (acesso, refugios, historico, dispositivos, manutencao, cadastro, usuarios, perfil, dados = ligação ao banco)
+    app/                  protótipo do app, porta 5174
+      capacitor.config.ts   configuração do Capacitor
+      android/              projeto Android gerado pelo Capacitor
+      src/componentes/      telas do app (lista, mapa, detalhe, localização, Sobre, Instalar, Compartilhar)
+      src/instalacao.ts     detecção do app instalado, link do site e nome do .apk
 ```
 
 As telas **só importam** de `@solaris/compartilhado` (o dashboard não importa do app, nem o contrário). Regras de negócio ficam em `regras.ts`, nunca dentro de uma tela, e **nada de cor, espaçamento ou fonte solta** no CSS: use os tokens.
@@ -292,7 +343,7 @@ As telas **só importam** de `@solaris/compartilhado` (o dashboard não importa 
 | `app` | 27 | Instalação e compartilhamento, texto do detalhe em cada situação e casos de teste CT-A01 a CT-A11 |
 | `dashboard` | 73 | Acesso, refúgios, histórico, dispositivos, manutenção, cadastro, perfil e casos de teste CT-D01 a CT-D12 |
 
-Para uma regra nova, escreva o teste ao lado, com um caso feliz e um de borda. Os casos CT estão descritos em [`casos-de-teste.md`](../assets/prototipos/evidencias/casos-de-teste.md).
+Para uma regra nova, escreva o teste ao lado, com um caso feliz e um de borda. Os casos CT estão descritos em [`casos-de-teste.md`](../document/outros/evidencias/prototipo-web/casos-de-teste.md).
 
 ### 5.5 Convenções
 
@@ -315,9 +366,9 @@ Conferida nos dois protótipos com a fórmula de contraste do WCAG 2.1 (AA: 4,5:
 
 ## 7. Fora dos protótipos
 
-- **Fora dos protótipos:** backend, banco de dados, MQTT e autenticação real; cadastro de usuários do dashboard; alertas oficiais e notificações; dado pessoal de quem usa os refúgios; Google Play, App Store e iOS.
-- **Dados:** os locais dos refúgios são fictícios (serão definidos pelo município). O cadastro grava só na sessão do navegador e não chega ao app.
-- **Offline:** o "último dado salvo" do app instalado é o dos dados simulados que vão dentro do arquivo. Com servidor, será preciso guardar a última resposta no aparelho, sem a posição.
+- **Fora dos protótipos:** MQTT (o recebimento das leituras reais); alertas oficiais e notificações; dado pessoal de quem usa os refúgios; Google Play, App Store e iOS.
+- **Dados:** os locais dos refúgios são fictícios (serão definidos pelo município). Sem o banco, o cadastro grava só na sessão do navegador e não chega ao app; com o banco, ele é gravado e o app o mostra.
+- **Offline:** sem o banco, o "último dado salvo" do app instalado é o dos dados simulados que vão dentro do arquivo. Com o banco, o app guarda no aparelho a última resposta (sem a posição) e a mostra como não confirmada. Os `.apk` já gerados não usam o banco: é preciso gerar de novo com o `.env`.
 - **A validar com o SEMASA:** os limites dos níveis, o texto de orientação do nível grave (cita o 192) e as 3 horas que separam "Sem comunicação" de "Sem dado recente" no app.
 - **Site oficial:** ainda não existe; o endereço só deve ser publicado na Sprint 5. Até lá, o link, o QR code e a mensagem do "Compartilhar" usam um endereço de exemplo que não abre, e a página "Instalar" não consegue entregar o `.apk` (o download é pelo Drive, seção 2.1).
 - **Para distribuir o app:** gerar o `.apk` de release (seção 2.4), publicar o site e definir o endereço real no build (`VITE_URL_DO_SITE`).

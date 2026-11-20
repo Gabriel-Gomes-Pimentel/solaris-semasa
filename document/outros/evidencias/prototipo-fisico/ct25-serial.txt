@@ -1,0 +1,14 @@
+Trecho do Monitor Serial (115200 baud) do CT25: ambiente em condição confortável, com o ESP32 publicando. Firmware sprint-03_esp32_v03, rede de 2,4 GHz do celular.
+Horário local (America/Sao_Paulo, UTC-3). A comparação com o LCD, o OLED e o LED está no vídeo CT-25.mp4.
+Linhas copiadas sem alteração. A primeira parte mostra a leitura local imediatamente antes da publicação das 21:32:27, que traz os mesmos valores; em seguida, as demais publicações da gravação.
+
+21:32:25.942 -> Temperatura: 25.71 C | Umidade: 54.03 % | Estado: CONFORTAVEL
+21:32:25.942 -> GPS sem dados UART. Caracteres recebidos: 1
+21:32:27.098 -> MQTT publicado em solaris/dispositivos/RC-90/leituras: {"id":"RC-90","temperatura_c":25.71,"umidade_pct":54.03,"coletada_em":"2026-11-18T21:32:27-03:00","estado_operacional":"em_operacao"}
+21:32:27.929 -> Temperatura: 25.70 C | Umidade: 54.15 % | Estado: CONFORTAVEL
+
+Demais publicações da gravação:
+
+21:32:57.098 -> MQTT publicado em solaris/dispositivos/RC-90/leituras: {"id":"RC-90","temperatura_c":25.73,"umidade_pct":53.87,"coletada_em":"2026-11-18T21:32:57-03:00","estado_operacional":"em_operacao"}
+21:33:27.109 -> MQTT publicado em solaris/dispositivos/RC-90/leituras: {"id":"RC-90","temperatura_c":25.74,"umidade_pct":53.69,"coletada_em":"2026-11-18T21:33:27-03:00","estado_operacional":"em_operacao"}
+21:33:57.101 -> MQTT publicado em solaris/dispositivos/RC-90/leituras: {"id":"RC-90","temperatura_c":25.75,"umidade_pct":53.54,"coletada_em":"2026-11-18T21:33:57-03:00","estado_operacional":"em_operacao"}

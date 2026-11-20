@@ -29,6 +29,8 @@
 
 [5. Referências](#c5)
 
+[6. Anexos](#c6)
+
 <br>
 
 
@@ -84,7 +86,27 @@
 
 # <a name="c2"></a>2. Metodologia (sprint 3)
 
-_Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvimento, citando o referencial teórico. Você deve apenas enunciar os métodos, sem dizer ainda como ele foi aplicado e quais resultados obtidos._
+&emsp;A metodologia mostra ao SEMASA como o grupo organiza a descrição do Solaris, que reúne um dispositivo instalado no refúgio, a comunicação sem fio, uma plataforma em nuvem e as telas usadas pela gestão e pela população. Um sistema com essas partes é distribuído: os componentes ficam em lugares diferentes, podem falhar de forma independente e usam tecnologias distintas, características que a norma de referência aponta como as dificuldades típicas desse tipo de sistema (INTERNATIONAL TELECOMMUNICATION UNION, 1997, seção 6.1). Para descrever cada parte sem misturar assuntos, o grupo adota o Modelo de Referência para Processamento Distribuído Aberto, conhecido pela sigla RM-ODP, do inglês *Reference Model of Open Distributed Processing*.
+
+&emsp;O RM-ODP é padronizado em conjunto pela União Internacional de Telecomunicações, nas recomendações ITU-T X.901 a X.904, e pela ISO/IEC, na série 10746 (INTERNATIONAL TELECOMMUNICATION UNION, 1997, introdução). A recomendação X.901, equivalente à ISO/IEC 10746-1, é a visão geral do modelo e apresenta o objetivo e os conceitos principais. Segundo essa recomendação, o modelo não impõe uma ordem de projeto: ele oferece uma estrutura para especificar o sistema por partes, que podem ser trabalhadas separadamente quando são independentes, e deixa claro onde uma decisão limita outra (INTERNATIONAL TELECOMMUNICATION UNION, 1997, seções 8.1 e 8.1.1).
+
+&emsp;A estrutura central do RM-ODP é o ponto de vista, definido como uma subdivisão da especificação do sistema completo que reúne as informações ligadas a uma área de interesse do projeto. A norma define cinco pontos de vista, escolhidos para serem simples e, em conjunto, cobrirem todos os aspectos da arquitetura: empresa, informação, computação, engenharia e tecnologia (INTERNATIONAL TELECOMMUNICATION UNION, 1997, seções 6.2.2 e 8.1.1). Eles não formam camadas nem seguem uma sequência fixa, e cada um se relaciona com os demais, porque todos descrevem o mesmo sistema. Para o SEMASA, essa divisão faz com que cada tipo de decisão tenha um lugar definido na documentação: o objetivo e as regras do serviço, os dados tratados, as funções do sistema, a comunicação entre as partes e os componentes escolhidos.
+
+&emsp;O ponto de vista de empresa trata do propósito, do escopo e das políticas que governam as atividades do sistema dentro da organização da qual ele faz parte (INTERNATIONAL TELECOMMUNICATION UNION, 1997, seção 6.2.2). A pergunta que ele responde é para que o sistema existe e quais regras orientam o seu uso. Para isso, a especificação de empresa representa o sistema dentro de uma comunidade, formada pelos papéis envolvidos, como os usuários, os proprietários e os fornecedores da informação, e registra em contratos as obrigações de cada papel. Quando necessário, ela também indica quem é dono de cada recurso e quem responde pelo pagamento de cada serviço, o que depois restringe os mecanismos de contabilização e de segurança (INTERNATIONAL TELECOMMUNICATION UNION, 1997, seção 8.2). Separar esse conteúdo em um ponto de vista próprio permite fixar os objetivos do sistema sem decidir ainda como ele será construído, e os outros quatro pontos de vista precisam refletir os papéis, as atividades e as políticas definidos aqui (INTERNATIONAL TELECOMMUNICATION UNION, 1997, seção 8.7.1).
+
+&emsp;O ponto de vista de informação trata dos tipos de informação que o sistema manipula e das restrições sobre o uso e a interpretação dessa informação (INTERNATIONAL TELECOMMUNICATION UNION, 1997, seção 6.2.2). A pergunta que ele responde é o que o sistema sabe e quais regras esses dados obedecem. Essa preocupação vem da distribuição: as partes do sistema só se comportam como esperado se interpretam da mesma forma a informação que trocam, e por isso o significado dos dados é especificado sem depender de como o processamento será implementado. A especificação descreve objetos de informação, que representam entidades do mundo real, com suas relações e seu comportamento, organizados em três esquemas. O esquema invariante reúne as relações que devem ser verdadeiras em qualquer momento. O esquema estático registra o que vale em um instante determinado, como o estado inicial de um objeto. O esquema dinâmico define as mudanças de estado permitidas durante a operação, e nenhuma delas pode violar o esquema invariante (INTERNATIONAL TELECOMMUNICATION UNION, 1997, seção 8.3).
+
+&emsp;Os dois pontos de vista se conectam. Uma atividade descrita no ponto de vista de empresa pode aparecer no de informação como o processamento que muda o estado de um dado, e os esquemas dinâmicos precisam obedecer às políticas definidas no ponto de vista de empresa (INTERNATIONAL TELECOMMUNICATION UNION, 1997, seções 8.3 e 8.7.1). Para o SEMASA, isso significa que as regras do serviço e as regras sobre os dados ficam registradas em lugares separados, mas uma não pode contradizer a outra.
+
+&emsp;O ponto de vista de computação trata da decomposição funcional do sistema em objetos que interagem por meio de interfaces, o que permite distribuir o sistema (INTERNATIONAL TELECOMMUNICATION UNION, 1997, seção 6.2.2). A pergunta que ele responde é quais funções o sistema executa e como as partes que executam essas funções conversam entre si. A especificação de computação divide o sistema em objetos, cada um responsável por uma função, e define a forma das interfaces, os tipos de interação que acontecem nelas e as ações que cada objeto pode realizar. Esse ponto de vista indica onde a distribuição é possível, mas não descreve os mecanismos de comunicação que a tornam real. Como as restrições ficam associadas às interfaces, a configuração do hardware pode mudar sem grande impacto no software, desde que essas restrições sejam respeitadas (INTERNATIONAL TELECOMMUNICATION UNION, 1997, seção 8.4).
+
+&emsp;O ponto de vista de engenharia trata da infraestrutura necessária para sustentar a distribuição do sistema (INTERNATIONAL TELECOMMUNICATION UNION, 1997, seção 6.2.2). A pergunta que ele responde é como as partes do sistema se comunicam e quais recursos essa comunicação exige. A norma resume a diferença em relação ao ponto de vista anterior: o de computação trata de quando e por que os objetos interagem, e o de engenharia trata de como eles interagem. Por isso, cada objeto de computação aparece na especificação de engenharia como um objeto de engenharia, e cada ligação entre objetos aparece como um canal de comunicação ou como uma ligação local. A especificação também agrupa os objetos em nós, que representam sistemas de computação gerenciados de forma independente e localizados fisicamente (INTERNATIONAL TELECOMMUNICATION UNION, 1997, seções 8.5 e 8.5.1).
+
+&emsp;O ponto de vista de tecnologia trata da escolha das tecnologias que implementam o sistema (INTERNATIONAL TELECOMMUNICATION UNION, 1997, seção 6.2.2). A pergunta que ele responde é com quais componentes de hardware e de software o sistema é construído. A especificação de tecnologia descreve a implementação como uma configuração de objetos de tecnologia, que são os produtos de hardware e de software, e essa escolha é limitada pelo custo e pela disponibilidade desses produtos. Ela também lista os padrões adotados e identifica os pontos do sistema real em que um teste pode observar o comportamento esperado (INTERNATIONAL TELECOMMUNICATION UNION, 1997, seção 8.6). A diferença em relação ao ponto de vista de engenharia está no nível da decisão: a engenharia define a estrutura de comunicação e de recursos sem nomear produtos, e a tecnologia define quais produtos concretos ocupam essa estrutura. A escolha tecnológica tem consequências nos outros pontos de vista, porque determina o custo de desempenho das interações e, assim, a qualidade de serviço que o sistema consegue oferecer (INTERNATIONAL TELECOMMUNICATION UNION, 1997, seção 8.6).
+
+&emsp;Os cinco pontos de vista são complementares. Eles descrevem um único sistema, não são independentes entre si e se ligam por relações entre os termos de cada especificação, de modo que o comportamento observado nos componentes escolhidos no ponto de vista de tecnologia possa ser comparado aos requisitos definidos nos demais (INTERNATIONAL TELECOMMUNICATION UNION, 1997, seção 8.7). Duas ligações são as mais fortes. Os objetivos e as políticas do ponto de vista de empresa valem para os outros quatro, e cada objeto de computação é realizado por um ou mais objetos de engenharia, enquanto um mesmo objeto de engenharia não representa mais de um objeto de computação (INTERNATIONAL TELECOMMUNICATION UNION, 1997, seções 8.7 e 8.7.1).
+
+&emsp;O restante deste documento segue essa divisão. O ponto de vista de empresa corresponde ao contexto do parceiro, à proposta de valor, aos riscos, às personas e às jornadas (Seções 3.1 e 3.2). O de informação corresponde ao mapa dos dados tratados (Seção 3.1.6.3), e as regras de negócio (Seção 3.3.2), que fixam tanto políticas do serviço quanto regras sobre os dados, ficam entre os dois. O de computação corresponde aos requisitos funcionais (Seção 3.3.1). Os de engenharia e de tecnologia correspondem à arquitetura da solução (Seção 3.3.5), à lista de materiais (Seção 3.1.7) e aos protótipos (Seção 3.4). Essa correspondência é uma organização adotada pelo grupo, e não uma divisão definida pela norma. Para o SEMASA, o ganho é saber onde cada decisão do Solaris está registrada e conferir, pelas ligações entre os pontos de vista, se a troca de um componente ou de uma forma de comunicação continua atendendo aos objetivos e às regras do serviço.
 
 # <a name="c3"></a>3. Desenvolvimento e Resultados 
 
@@ -102,7 +124,7 @@ _Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvi
 
 <div align="center">
   <sub>Figura 1 – Cinco forças de Porter aplicadas ao SEMASA</sub><br>
-  <img src="../assets/cinco-forcas-semasa.png" width="100%" alt="Diagrama das cinco forças de Porter do SEMASA, com a rivalidade entre concorrentes no centro e, ao redor, fornecedores, novos entrantes, clientes e substitutos, cada um com seu nível e três evidências"><br>
+  <img src="assets/negocio/cinco-forcas-semasa.png" width="100%" alt="Diagrama das cinco forças de Porter do SEMASA, com a rivalidade entre concorrentes no centro e, ao redor, fornecedores, novos entrantes, clientes e substitutos, cada um com seu nível e três evidências"><br>
   <sup>Fonte: Autoria própria, adaptado do template da turma, com base nas referências citadas nesta seção.</sup>
 </div>
 
@@ -110,7 +132,7 @@ _Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvi
 
 &emsp;**1. Rivalidade entre concorrentes (baixa).** O SEMASA atende apenas o território de Santo André, com 748.919 habitantes em 175,8 km² (IBGE, 2022a), e não há outro órgão disputando esse público. As referências do setor são outras cidades que atendem os próprios moradores: Barcelona mantém mais de 500 refúgios climáticos (AJUNTAMENT DE BARCELONA, 2026), Belo Horizonte implantou unidades-piloto no hipercentro (BELO HORIZONTE, 2025), o Rio de Janeiro opera cinco níveis de calor (COR RIO, [s.d.]) e São Paulo mantém desde 20 de setembro de 2023 a Operação Altas Temperaturas, acionada a partir de 32 °C, com tendas de sombra abertas das 10h às 16h (SÃO PAULO, [s.d.]). Essas cidades são parâmetros de comparação e não rivais e, nas páginas consultadas, nenhuma descreve medir as condições de cada ponto. A rivalidade que existe é por recursos: Santo André integra o Mutirão Global Contra o Calor Extremo, iniciativa que reúne 185 cidades (SANTO ANDRÉ, 2025), e os municípios recorrem às mesmas fontes de apoio, como o Fundo Clima do BNDES (BNDES, [s.d.]) e o AdaptaCidades (BRASIL, [s.d.]a). Por isso a força é baixa, e não nula.
 
-&emsp;**2. Poder dos fornecedores (média).** Há três grupos de fornecedores. O primeiro é o de hardware e nuvem. A lista de materiais da seção 3.1.7 prevê uma unidade montada com componentes comuns de varejistas nacionais, como a ESP32-S3, o sensor DHT22 de temperatura e umidade, o display e os LEDs, com subtotal de R$ 380,62 para os itens já cotados em 22 de outubro de 2026. A placa de circuito e a fiação ainda aguardam cotação, e o display TFT é só um candidato, sujeito à confirmação do controlador e da compatibilidade (Tabela 4). Plataformas prontas também existem, como a da Libelium, que oferece a municípios até seis sensores por nó, entre eles temperatura e umidade (LIBELIUM, 2015). O TAPI prevê ainda entregáveis como o painel em nuvem (SEMASA, 2026a), cuja hospedagem ainda não consta na lista de materiais. O segundo é o de dados oficiais: a Defesa Civil se apoia em dados do INMET e do CEMADEN, em imagens de satélite e no radar do SAISP (DEFESA CIVIL DE SANTO ANDRÉ, 2025). O terceiro é o de apoio operacional aos refúgios: no protocolo de calor, a Sabesp garante o fornecimento contínuo de água potável e a CPTM facilita a montagem das estações em áreas sob sua administração (DEFESA CIVIL DE SANTO ANDRÉ, 2025), e a Sabesp assumiu os serviços de água e esgoto do município em 2019 (SEMASA, [s.d.]a). Há um contrapeso: o TAPI prevê que a solução seja desenvolvida por equipe técnica e estudantes, com a documentação técnica entre as entregas (SEMASA, 2026a), o que reduz a dependência de uma plataforma proprietária. O nível é médio porque a dependência de componentes, de nuvem e do apoio de terceiros é real, e os itens sem cotação e o display ainda não confirmado mostram que a cadeia de suprimento ainda não está fechada.
+&emsp;**2. Poder dos fornecedores (média).** Há três grupos de fornecedores. O primeiro é o de hardware e nuvem. A lista de materiais da seção 3.1.7 prevê uma unidade montada com componentes comuns de varejistas nacionais, como a ESP32-S3, o sensor AHT10 de temperatura e umidade, os displays e os LEDs, com subtotal de R$ 320,79 para os itens já cotados entre 22 de outubro e 17 de novembro de 2026. A placa de circuito, a fiação e a célula de lítio 18650 ainda aguardam cotação (Tabela 4), e o display TFT saiu da configuração base e ficou entre os opcionais, como alternativa ao OLED ainda sujeita à confirmação do controlador e da compatibilidade (Tabela 5). Plataformas prontas também existem, como a da Libelium, que oferece a municípios até seis sensores por nó, entre eles temperatura e umidade (LIBELIUM, 2015). O TAPI prevê ainda entregáveis como o painel em nuvem (SEMASA, 2026a), cuja hospedagem ainda não consta na lista de materiais. O segundo é o de dados oficiais: a Defesa Civil se apoia em dados do INMET e do CEMADEN, em imagens de satélite e no radar do SAISP (DEFESA CIVIL DE SANTO ANDRÉ, 2025). O terceiro é o de apoio operacional aos refúgios: no protocolo de calor, a Sabesp garante o fornecimento contínuo de água potável e a CPTM facilita a montagem das estações em áreas sob sua administração (DEFESA CIVIL DE SANTO ANDRÉ, 2025), e a Sabesp assumiu os serviços de água e esgoto do município em 2019 (SEMASA, [s.d.]a). Há um contrapeso: o TAPI prevê que a solução seja desenvolvida por equipe técnica e estudantes, com a documentação técnica entre as entregas (SEMASA, 2026a), o que reduz a dependência de uma plataforma proprietária. O nível é médio porque a dependência de componentes, de nuvem e do apoio de terceiros é real, e os itens sem cotação mostram que a cadeia de suprimento ainda não está fechada.
 
 &emsp;**3. Ameaça de novos entrantes (média).** A porta de entrada é jurídica e técnica. A Lei nº 14.133/2021 prevê o pregão e a concorrência, e o pregão é adotado quando o objeto tem padrões de desempenho e qualidade definidos objetivamente pelo edital (BRASIL, 2021b). O marco legal das startups vai além: permite à administração pública, inclusive à municipal, contratar o teste de soluções inovadoras em licitação de modalidade especial, cujo escopo pode se restringir ao problema e aos resultados esperados, sem descrever a solução técnica (BRASIL, 2021a, arts. 12 e 13). Como já existem plataformas prontas de sensores (LIBELIUM, 2015), a barreira técnica é baixa. O que limita a ameaça são as condições do projeto: o TAPI exclui localização indoor, atuador de reposição de água, monitoramento individual e alerta oficial (SEMASA, 2026a), e o município já tem uma rede própria de 26 estações meteorológicas automáticas e a Rede Cidadã de Monitoramento Climático (DEFESA CIVIL DE SANTO ANDRÉ, 2025, [s.d.]), de modo que um entrante precisaria oferecer algo que essas redes não oferecem.
 
@@ -142,7 +164,7 @@ _Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvi
 
 <div align="center">
   <sub>Figura 2 – Análise SWOT do SEMASA</sub><br>
-  <img src="../assets/swot-semasa.png" width="100%" alt="Quadrante SWOT do SEMASA com forças, fraquezas, oportunidades e ameaças"><br>
+  <img src="assets/negocio/swot-semasa.png" width="100%" alt="Quadrante SWOT do SEMASA com forças, fraquezas, oportunidades e ameaças"><br>
   <sup>Fonte: Autoria própria, adaptado do template da turma, com base nas referências citadas nesta seção.</sup>
 </div>
 
@@ -166,7 +188,7 @@ _Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvi
 
 &emsp;Do ponto de vista de negócios, a solução é um sistema de IoT que o SEMASA instala em cada refúgio e opera por um painel em nuvem. Cada unidade mede a temperatura e a umidade do ar no local, informa o nível de conforto térmico a quem está ali e envia as leituras ao painel, onde a gestão forma o histórico de cada refúgio. O MVP é o protótipo funcional que mede, comunica o conforto e transmite os dados ao painel, como a Proposta descreve (Seção 1.2). Os demais entregáveis do TAPI são o painel com o histórico de cada refúgio, o acompanhamento da situação dos pontos, o estudo de viabilidade do monitoramento da água e a documentação técnica do protótipo (SEMASA, 2026a).
 
-&emsp;O custo cresce com o número de refúgios, porque cada um recebe uma unidade. Na lista de materiais (Seção 3.1.7), a configuração base soma R$ 380,62 por unidade nos itens cotados em 22 de outubro de 2026, a placa de circuito e a fiação ainda aguardam cotação, e frete e montagem não estão incluídos. Como referência ilustrativa, dez refúgios somariam R$ 3.806,20 só nesses itens, e esses valores seguem a revisão da lista de materiais. No modelo do setor público, a compra e a instalação seriam financiadas pelo município, pelo Plano Plurianual e pela Lei Orçamentária Anual (SANTO ANDRÉ, [s.d.]), ou com apoio de outras esferas, como o Fundo Clima do BNDES, que financia sistemas municipais de gestão, monitoramento e operação urbana (BNDES, [s.d.]). A fonte de recursos deste projeto ainda não está definida e deve ser confirmada com o SEMASA. A solução não substitui as estações nem os alertas da Defesa Civil: ela completa essas fontes com um dado que elas não têm, a condição de cada refúgio (Seção 3.1.1).
+&emsp;O custo cresce com o número de refúgios, porque cada um recebe uma unidade. Na lista de materiais (Seção 3.1.7), a configuração base soma R$ 320,79 por unidade nos itens cotados entre 22 de outubro e 17 de novembro de 2026, a placa de circuito, a fiação e a célula de lítio 18650 ainda aguardam cotação, e frete e montagem não estão incluídos. Como referência ilustrativa, dez refúgios somariam R$ 3.207,90 só nesses itens, e esses valores seguem a revisão da lista de materiais. No modelo do setor público, a compra e a instalação seriam financiadas pelo município, pelo Plano Plurianual e pela Lei Orçamentária Anual (SANTO ANDRÉ, [s.d.]), ou com apoio de outras esferas, como o Fundo Clima do BNDES, que financia sistemas municipais de gestão, monitoramento e operação urbana (BNDES, [s.d.]). A fonte de recursos deste projeto ainda não está definida e deve ser confirmada com o SEMASA. A solução não substitui as estações nem os alertas da Defesa Civil: ela completa essas fontes com um dado que elas não têm, a condição de cada refúgio (Seção 3.1.1).
 
 #### 3.1.3.3 Como a solução proposta deverá ser utilizada
 
@@ -233,13 +255,13 @@ _Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvi
 
 <div align="center">
   <sub>Figura 3 – Value Proposition Canvas do segmento de munícipes e usuários dos espaços públicos</sub><br>
-  <img src="../assets/vpc-municipe.png" width="100%" alt="Value Proposition Canvas do segmento de munícipes e usuários dos espaços públicos, com produtos e serviços, criadores de ganho e aliviadores de dor de um lado, e ganhos, dores e tarefas do cliente do outro"><br>
+  <img src="assets/negocio/vpc-municipe.png" width="100%" alt="Value Proposition Canvas do segmento de munícipes e usuários dos espaços públicos, com produtos e serviços, criadores de ganho e aliviadores de dor de um lado, e ganhos, dores e tarefas do cliente do outro"><br>
   <sup>Fonte: Autoria própria, adaptado do template da turma, com base em SEMASA (2026a).</sup>
 </div>
 
 <div align="center">
   <sub>Figura 4 – Value Proposition Canvas do segmento de SEMASA e gestão municipal, com as equipes de manutenção</sub><br>
-  <img src="../assets/vpc-semasa.png" width="100%" alt="Value Proposition Canvas do segmento de SEMASA e gestão municipal, com produtos e serviços, criadores de ganho e aliviadores de dor de um lado, e ganhos, dores e tarefas do cliente do outro"><br>
+  <img src="assets/negocio/vpc-semasa.png" width="100%" alt="Value Proposition Canvas do segmento de SEMASA e gestão municipal, com produtos e serviços, criadores de ganho e aliviadores de dor de um lado, e ganhos, dores e tarefas do cliente do outro"><br>
   <sup>Fonte: Autoria própria, adaptado do template da turma, com base em SEMASA (2026a).</sup>
 </div>
 
@@ -257,7 +279,7 @@ _Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvi
 
 <div align="center">
   <sub>Figura 5 – Matriz de Riscos do projeto</sub><br>
-  <img src="../assets/matriz-riscos.png" width="100%" alt="Matriz de Riscos com as ameaças R1 a R11 e as oportunidades OP1 a OP4 posicionadas por probabilidade e impacto"><br>
+  <img src="assets/negocio/matriz-riscos.png" width="100%" alt="Matriz de Riscos com as ameaças R1 a R11 e as oportunidades OP1 a OP4 posicionadas por probabilidade e impacto"><br>
   <sup>Fonte: Autoria própria, no template da turma.</sup>
 </div>
 
@@ -318,8 +340,8 @@ _Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvi
 
 | Parte da solução | Dado | Dado pessoal? | Origem | Finalidade | Armazenamento | Retenção |
 |---|---|:---:|---|---|---|---|
-| Dispositivo | Temperatura, umidade, data e hora, identificador do dispositivo e local do refúgio | Não | Sensor | Informar o conforto térmico e formar o histórico do refúgio | Servidor em nuvem da solução | Enquanto durar o programa (dado ambiental) |
-| Painel de gestão | Nome, e-mail institucional, senha armazenada com hash, cookie de sessão e registros de acesso, com endereço IP | Sim | Cadastro feito pelo SEMASA e acesso do servidor ao painel; o endereço IP é registrado automaticamente | Controle de acesso e auditoria | Servidor em nuvem da solução | Cadastro: enquanto durar o vínculo do servidor; cookie: até o fim da sessão; registros de acesso: 6 meses, prazo de referência do Marco Civil da Internet (BRASIL, 2014) |
+| Dispositivo | Temperatura, umidade, data e hora, identificador do dispositivo e local do refúgio | Não | Sensor | Informar o conforto térmico e formar o histórico do refúgio | Banco PostgreSQL no Supabase (nuvem) | Enquanto durar o programa (dado ambiental) |
+| Painel de gestão | Nome, e-mail institucional, senha armazenada com hash, token de sessão e registros de acesso, com endereço IP | Sim | Cadastro feito pelo SEMASA (a administração informa a senha inicial, que o servidor troca no primeiro acesso) e acesso do servidor ao painel; o endereço IP é registrado automaticamente | Controle de acesso e auditoria | Banco PostgreSQL e serviço de login do Supabase (nuvem); o token fica só na aba do navegador | Cadastro: enquanto durar o vínculo do servidor; token de sessão: até fechar a aba; registros de acesso: 6 meses, prazo de referência do Marco Civil da Internet (BRASIL, 2014) |
 | Aplicativo da população (opcional) | Posição do aparelho, arredondada para cerca de 100 m, ou bairro escolhido | Não é coletado: fica só no aparelho | A própria pessoa, depois de permitir a localização ou ao escolher o bairro | Ordenar os refúgios por distância | Só na memória do aplicativo, no aparelho de quem o usa; não vai para o servidor | Até a pessoa fechar o aplicativo |
 | Mapa do aplicativo (OpenStreetMap, serviço de terceiros) | Endereço IP e área mostrada no mapa, nunca as coordenadas da pessoa | Sim, o endereço IP | Pedido das imagens do mapa feito pelo aplicativo e recebido pelo OpenStreetMap, sem passar pelo SEMASA | Mostrar o mapa | Com o terceiro, fora do controle do SEMASA | Definida pelo terceiro |
 
@@ -337,7 +359,7 @@ _Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvi
 
 #### 3.1.6.6 Onde os dados ficam armazenados 
 
-&emsp;Os dados ficam em um servidor em nuvem da solução, sob controle do SEMASA, com acesso restrito aos servidores cadastrados. O provedor e a localização desse servidor serão definidos na arquitetura da solução (Seção 3.3.5). A posição e o bairro do aplicativo não ficam nesse servidor: ficam só na memória do aplicativo, no aparelho da pessoa.
+&emsp;Os dados ficam em um banco de dados PostgreSQL hospedado no **Supabase**, um provedor de nuvem, sob controle do SEMASA e com acesso restrito aos servidores cadastrados. O Supabase é o provedor do MVP, e o projeto está hospedado na região us-east-2 (Ohio, Estados Unidos). Por isso, os dados dos servidores (nome, e-mail institucional, senha em hash e registros de acesso) passam por **transferência internacional de dados** (art. 33 da LGPD). Os dados ambientais dos refúgios, que não são pessoais, ficam no mesmo servidor. A base legal da transferência e as garantias exigidas (por exemplo, cláusulas contratuais padrão, conforme a regulamentação da ANPD) serão definidas com o SEMASA, e a hospedagem definitiva e a região serão confirmadas na arquitetura da solução (Seção 3.3.5), podendo migrar para uma região no Brasil. A posição e o bairro do aplicativo não ficam nesse servidor: ficam só na memória do aplicativo, no aparelho da pessoa.
 
 #### 3.1.6.7 Qual o período de armazenamento dos dados (retenção)
 
@@ -345,11 +367,11 @@ _Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvi
 
 #### 3.1.6.8 Uso de cookies e/ou tecnologias semelhantes
 
-&emsp;A sinalização no próprio dispositivo não usa cookies, e o aplicativo da população também não usa cookies nem grava dados da pessoa no navegador ou no aparelho. O painel de gestão usa apenas um cookie de sessão, estritamente necessário para manter o servidor autenticado: ele é próprio da solução, temporário e apagado ao fim da sessão, na classificação do guia da ANPD (AUTORIDADE NACIONAL DE PROTEÇÃO DE DADOS, 2022). Não há cookies de publicidade, de análise de navegação ou de terceiros.
+&emsp;A sinalização no próprio dispositivo não usa cookies, e o aplicativo da população também não usa cookies nem grava dado da pessoa no navegador ou no aparelho: a única coisa que ele guarda no aparelho é a última lista de refúgios recebida (dado público e ambiental, sem a posição), para mostrar o último dado, como não confirmado, quando falta conexão. O painel de gestão não usa cookie: o token da sessão do servidor fica no armazenamento temporário da aba do navegador (`sessionStorage`), estritamente necessário para manter o servidor autenticado, próprio da solução e apagado ao fechar a aba, na classificação do guia da ANPD (AUTORIDADE NACIONAL DE PROTEÇÃO DE DADOS, 2022). Não há cookies de publicidade, de análise de navegação ou de terceiros.
 
 #### 3.1.6.9 Com quem esses dados são compartilhados (parceiros, fornecedores, subcontratados)
 
-&emsp;Os dados pessoais dos servidores não são vendidos nem cedidos. Eles só passam pelo provedor de nuvem que hospeda a solução, como operador, que trata os dados segundo as instruções do SEMASA (BRASIL, 2018), ou são entregues por exigência legal ou ordem judicial. Os dados ambientais, que não são pessoais, podem ser compartilhados com a Defesa Civil e publicados para a população. O mapa do aplicativo carrega as imagens do OpenStreetMap, um serviço de terceiros: o pedido das imagens revela a esse serviço a área mostrada no mapa e o endereço IP de quem usa o aplicativo, mas não as coordenadas da pessoa, e esses dados ficam com o terceiro, fora do controle do SEMASA. Essa é uma limitação conhecida, e enquadrar o mapa só nos refúgios fica como alternativa a avaliar pelo grupo.
+&emsp;Os dados pessoais dos servidores não são vendidos nem cedidos. Eles só passam pelo Supabase, o provedor de nuvem que hospeda a solução e o serviço de login do painel, como operador, que trata os dados segundo as instruções do SEMASA (BRASIL, 2018), ou são entregues por exigência legal ou ordem judicial. Os dados ambientais, que não são pessoais, podem ser compartilhados com a Defesa Civil e publicados para a população. O mapa do aplicativo carrega as imagens do OpenStreetMap, um serviço de terceiros: o pedido das imagens revela a esse serviço a área mostrada no mapa e o endereço IP de quem usa o aplicativo, mas não as coordenadas da pessoa, e esses dados ficam com o terceiro, fora do controle do SEMASA. Essa é uma limitação conhecida, e enquadrar o mapa só nos refúgios fica como alternativa a avaliar pelo grupo.
 
 #### 3.1.6.10 Informações sobre medidas de segurança adotadas pela empresa
 
@@ -372,49 +394,52 @@ _Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvi
 ### 3.1.7. Bill of Material (BOM) (sprint 1)
 Esta BOM descreve a composição de uma unidade do Sistema de IoT Semasa. A estrutura segue as orientações para listas de materiais (MONTEIRO, 2026): produto final, subconjuntos intermediários e componentes, identificados por código, descrição, unidade, quantidade e especificações. Os níveis 0, 1 e 2 representam, respectivamente, o produto final, os subconjuntos e seus componentes.
 
-A **Tabela 4**, da configuração base, apresenta as quantidades necessárias para montar **uma unidade** do produto final. Linhas de subconjuntos organizam a hierarquia; os custos consolidados consideram apenas os componentes da configuração base e não somam novamente os níveis-pai. Preços e fontes foram consultados em 22/10/2026; frete e mão de obra de montagem não estão incluídos.
+A **Tabela 4**, da configuração base, apresenta as quantidades necessárias para montar **uma unidade** do produto final. Linhas de subconjuntos organizam a hierarquia; os custos consolidados consideram apenas os componentes da configuração base e não somam novamente os níveis-pai. Preços e fontes foram consultados em 22/10/2026, exceto os do sensor AHT10 e do display OLED, consultados em 11/11/2026, e os do suporte 18650, da chave KDC1101 e do módulo JL-1P, consultados em 17/11/2026; frete e mão de obra de montagem não estão incluídos.
 
-O subtotal conhecido da configuração base é **R&#36;&nbsp;380,62**, já incluindo o módulo LoRa conectado à ESP32-S3. Dois itens aguardam cotação: a PCB personalizada e a fiação/terminais. Portanto, o custo completo da configuração base permanece **a cotar**. Os itens de expansão ainda fora da configuração base estão discriminados separadamente na tabela de opcionais.
+O subtotal conhecido da configuração base é **R&#36;&nbsp;320,79**, já incluindo o módulo LoRa conectado à ESP32-S3. Três itens aguardam cotação: a PCB personalizada, a fiação/terminais e a célula de lítio 18650, que não vem com o suporte. Portanto, o custo completo da configuração base permanece **a cotar**. Os itens de expansão ainda fora da configuração base estão discriminados separadamente na tabela de opcionais.
 
 Os botões presentes no Wokwi são controles de teste da simulação da Sprint 1 (Seção 3.4.1). Eles não foram incluídos na BOM por não integrarem a configuração física considerada nesta lista.
 
-O display TFT SPI de 2,8″ é o candidato para a implementação física, sujeito à confirmação do controlador, da compatibilidade e da viabilidade de integração. No Wokwi foi usado um LCD I²C 20×4 por ser o modelo disponível no simulador. Ele permite demonstrar a interface durante os testes, mas não define o display da configuração física.
+O sensor de temperatura e umidade da configuração base passou a ser o AHT10, ligado por I²C, no lugar do DHT22 usado no Wokwi (Seção 3.4.1). O DHT22 saiu da BOM, e o código SEM-112 deixou de ser usado. O display OLED 0,96″ I²C 128×64, módulo GM009605 v4.3 com controlador SSD1306, entrou na BOM porque faz parte da montagem física da Seção 3.4.2. O resistor pull-up de 10 kΩ (SEM-104), previsto para o DHT22, também saiu da BOM. Na montagem física, o AHT10 está ligado direto ao barramento I²C, sem resistor externo (Tabelas 15 e 16), e respondeu nos casos CT11 e CT17 da Seção 3.4.2. Se o módulo AHT10 comprado para a PCB não trouxer pull-up nas linhas SDA e SCL, o resistor volta à lista.
 
-A configuração completa prevê duas formas selecionáveis de alimentação. Pela rede, o cabo C13 conecta-se à entrada C14 e alimenta a fonte de 12 V, seguida de um conversor para 5 V. Pela bateria de 9 V, outro conversor fornece 5 V. A chave seletora escolhe a fonte em uso.
+O display TFT SPI de 2,8″ saiu da configuração base e passou para a Tabela 5 como expansão em avaliação (OPC-104). Ele seria uma alternativa ao OLED (SEM-116) da montagem física, e não um segundo display da mesma unidade, e depende da confirmação do controlador, da compatibilidade e da viabilidade de integração. Por isso, o seu custo não entra no subtotal base. No Wokwi foi usado um LCD I²C 20×4 por ser o modelo disponível no simulador. Ele permite demonstrar a interface durante os testes, mas não define o display da configuração física.
+
+A configuração completa prevê duas formas selecionáveis de alimentação, ainda como proposta de projeto. Pela rede, o cabo C13 conecta-se à entrada C14 e alimenta a fonte de 12 V, seguida de um conversor para 5 V. Pela bateria de lítio 18650, o módulo carregador UPS JL-1P fornece 5 V. A chave seletora escolhe a fonte em uso. A compatibilidade e a ligação do JL-1P com a fonte de 12 V e com a chave seletora ainda não foram confirmadas; até essa confirmação, a alimentação por rede e bateria não deve ser tratada como configuração operacional.
 
 <div align="center"><sub>Tabela 4 – BOM da configuração base do Sistema de IoT Semasa</sub></div>
 
 | Escopo | Nível | Código | Item pai | Descrição do item | Qtd. por unidade do pai | Unid. | Especificações / atributos | Custo unitário | Total por unidade | Fornecedor / fonte |
 |---|---:|---|---|---|---:|---|---|---:|---:|---|
 | Base | 0 | SEM-001 | — | Sistema de IoT Semasa (produto final) | 1 | projeto | Uma unidade montada. Custo completo depende das cotações pendentes. | — | A cotar | — |
-| Base | 1 | SEM-100 | SEM-001 | Placa eletrônica montada e periféricos | 1 | conjunto | Subconjunto intermediário; componentes SEM-101 a SEM-114, sem o código SEM-110, que deixou de ser usado. Subtotal conhecido dos filhos: R&#36;&nbsp;289,16. | — | — | — |
+| Base | 1 | SEM-100 | SEM-001 | Placa eletrônica montada e periféricos | 1 | conjunto | Subconjunto intermediário; componentes SEM-101 a SEM-116, sem os códigos SEM-104, SEM-110 e SEM-112, que deixaram de ser usados, e sem o SEM-113, que passou para a Tabela 5 como OPC-104. Subtotal conhecido dos filhos: R&#36;&nbsp;199,09. | — | — | — |
 | Base | 2 | SEM-101 | SEM-100 | PCB personalizada | 1 | un. | FR-4, 2 camadas, 1,6 mm; placa nua. Dimensões e lote a definir após o layout. | A cotar | A cotar | [Circuibras](https://circuibras.com.br/faq-perguntas-frequentes/) |
 | Base | 2 | SEM-102 | SEM-100 | ESP32-S3 DevKitC-1 N16R8 | 1 | un. | Placa com Wi-Fi e Bluetooth, sem LoRa integrado. Revisar pinout e GPIOs 35–37 no layout final. | R&#36;&nbsp;65,48 | R&#36;&nbsp;65,48 | [Usinainfo](https://www.usinainfo.com.br/esp32/esp32-s3-devkitc-1-n16r8-16mb-flash-com-wifi-e-bluetooth-com-usb-c-9361.html) (USINAINFO, [s.d.]a) |
-| Base | 2 | SEM-103 | SEM-100 | Resistor 220 Ω, ¼ W | 3 | un. | Um resistor para cada LED indicado no esquema. | R&#36;&nbsp;0,09 | R&#36;&nbsp;0,27 | [MakerHero](https://www.makerhero.com/produto/resistor-220%CF%89-1-4w/) (MAKERHERO, [s.d.]b) |
-| Base | 2 | SEM-104 | SEM-100 | Resistor pull-up 10 kΩ, ¼ W | 1 | un. | Previsto para DHT22 avulso; pode ser dispensado se o sensor já tiver pull-up no módulo. | R&#36;&nbsp;0,09 | R&#36;&nbsp;0,09 | [MakerHero](https://www.makerhero.com/categoria/componentes-eletronicos/resistores/) (MAKERHERO, [s.d.]c) |
+| Base | 2 | SEM-103 | SEM-100 | Resistor 220 Ω, ¼ W | 3 | un. | Um resistor para cada LED indicado no esquema. | R&#36;&nbsp;0,09 | R&#36;&nbsp;0,27 | [MakerHero](https://www.makerhero.com/produto/resistor-220%CF%89-1-4w/) (MAKERHERO, [s.d.]c) |
 | Base | 2 | SEM-105 | SEM-100 | Barra de soquete fêmea 1×40, passo 2,54 mm | 2 | barras | Soquetes para ESP32, display e sensor, conforme o layout. | R&#36;&nbsp;1,40 | R&#36;&nbsp;2,80 | [Eletrogate](https://www.eletrogate.com/barra-de-pinos-femea-1x40-180) (ELETROGATE, [s.d.]b) |
 | Base | 2 | SEM-106 | SEM-100 | Barra de pinos macho 1×40, passo 2,54 mm | 1 | barra | Para conexões soldadas entre módulos e PCB quando os pinos não vierem com os módulos. | R&#36;&nbsp;0,80 | R&#36;&nbsp;0,80 | [Eletrogate](https://www.eletrogate.com/barra-de-pinos) (ELETROGATE, [s.d.]a) |
-| Base | 2 | SEM-107 | SEM-100 | Borne KRE de 2 vias, passo 5 mm | 3 | un. | Premissa para entrada 5 V, bateria de 9 V e interruptor ON/OFF. | R&#36;&nbsp;0,80 | R&#36;&nbsp;2,40 | [Eletrogate](https://www.eletrogate.com/conector-borne-kre-2-vias) (ELETROGATE, [s.d.]c) |
+| Base | 2 | SEM-107 | SEM-100 | Borne KRE de 2 vias, passo 5 mm | 3 | un. | Premissa para entrada 5 V, bateria 18650 e interruptor ON/OFF. | R&#36;&nbsp;0,80 | R&#36;&nbsp;2,40 | [Eletrogate](https://www.eletrogate.com/conector-borne-kre-2-vias) (ELETROGATE, [s.d.]c) |
 | Base | 2 | SEM-108 | SEM-100 | Borne KRE de 3 vias, passo 5 mm | 1 | un. | Premissa para conexão da chave seletora de alimentação. | R&#36;&nbsp;1,20 | R&#36;&nbsp;1,20 | [Eletrogate](https://www.eletrogate.com/conector-borne-kre-3-vias) (ELETROGATE, [s.d.]d) |
-| Base | 2 | SEM-109 | SEM-100 | Conversor step-down LM2596 | 2 | un. | Um para a fonte de 12 V e outro para a bateria de 9 V; ambos ajustados para 5 V. | R&#36;&nbsp;13,89 | R&#36;&nbsp;27,78 | [Dr. Eletrônico](https://www.dreletronico.com.br/produto/modulo-regulador-de-tensao-step-down-lm2596/) (DR. ELETRÔNICO, [s.d.]) |
+| Base | 2 | SEM-109 | SEM-100 | Conversor step-down LM2596 | 1 | un. | Reduz os 12 V da fonte chaveada para 5 V; a bateria passou a usar o módulo carregador SEM-211. | R&#36;&nbsp;13,89 | R&#36;&nbsp;13,89 | [Dr. Eletrônico](https://www.dreletronico.com.br/produto/modulo-regulador-de-tensao-step-down-lm2596/) (DR. ELETRÔNICO, [s.d.]) |
 | Base | 2 | SEM-111 | SEM-100 | LED difuso de 5 mm: vermelho, amarelo e verde | 3 | un. | Um LED de cada cor, conforme definido pelo grupo. | R&#36;&nbsp;0,15 | R&#36;&nbsp;0,45 | [Eletrogate](https://www.eletrogate.com/led) (ELETROGATE, [s.d.]e) |
-| Base | 2 | SEM-112 | SEM-100 | Sensor DHT22 / AM2302 | 1 | un. | Sensor definido para a configuração base e usado no Wokwi. Temperatura e umidade relativa são variáveis necessárias à avaliação do conforto climático. | R&#36;&nbsp;18,99 | R&#36;&nbsp;18,99 | [Casa da Robótica](https://www.casadarobotica.com/sensores-e-modulos/sensores/umidade/sensor-de-umidade-e-temperatura-dht22-am2302) (CASA DA ROBÓTICA, [s.d.]b) |
-| Base | 2 | SEM-113 | SEM-100 | Display TFT SPI de 2,8″ | 1 | un. | Candidato para a implementação física; confirmar controlador, compatibilidade e viabilidade antes da compra. | R&#36;&nbsp;99,00 | R&#36;&nbsp;99,00 | [Curto Circuito](https://curtocircuito.com.br/display-tft-2-8-spi-touch-screen-st7735.html) (CURTO CIRCUITO, [s.d.]) |
 | Base | 2 | SEM-114 | SEM-100 | Módulo transceptor LoRa SX1276 de 915 MHz com antena, interface SPI | 1 | un. | Acessório de comunicação da ESP32-S3 existente; não substitui a placa. Alimentação entre 1,8 e 3,7 V; conferir pinagem, montagem, GPIOs disponíveis e homologação Anatel antes da operação. | R&#36;&nbsp;69,90 | R&#36;&nbsp;69,90 | [Smart Kits](https://www.smartkits.com.br/modulo-transceptor-lora-915mhz-sx1276-com-antena) (SMART KITS, [s.d.]a); [Anatel — base legal](https://www.gov.br/anatel/pt-br/regulado/certificacao-de-produtos/base-legal) (ANATEL, 2020) |
-| Base | 1 | SEM-200 | SEM-001 | Alimentação e comandos do painel | 1 | conjunto | Subconjunto intermediário; componentes SEM-201 a SEM-208. Subtotal conhecido dos filhos: R&#36;&nbsp;46,65. | — | — | — |
+| Base | 2 | SEM-115 | SEM-100 | Sensor de temperatura e umidade digital I²C AHT10 | 1 | un. | Sensor da configuração base, no lugar do DHT22. Mede temperatura e umidade relativa por I²C, endereço 0x38, com lógica de 3,3 V compatível com a ESP32-S3 (Seção 3.4.2). | R&#36;&nbsp;16,90 | R&#36;&nbsp;16,90 | [Saravati](https://www.saravati.com.br/sensor-temperatura-e-umidade-digital-alta-precisao-i2c-aht10.html) (SARAVATI, [s.d.]) |
+| Base | 2 | SEM-116 | SEM-100 | Display OLED 0,96″ I²C 128×64, módulo GM009605 v4.3 (SSD1306) | 1 | un. | Display da montagem física (Seção 3.4.2), com interface I²C e endereço 0x3C ou 0x3D. Preço de tabela; a loja oferece R&#36;&nbsp;23,75 à vista no Pix. | R&#36;&nbsp;25,00 | R&#36;&nbsp;25,00 | [Achei Componentes](https://www.acheicomponentes.com.br/display/display-oled-0-96-i2c-128x64-branco-4-pinos) (ACHEI COMPONENTES, [s.d.]) |
+| Base | 1 | SEM-200 | SEM-001 | Alimentação e comandos do painel | 1 | conjunto | Subconjunto intermediário; componentes SEM-201 a SEM-212, sem os códigos SEM-202 e SEM-203, que deixaram de ser usados. Subtotal conhecido dos filhos: R&#36;&nbsp;76,89, sem a célula SEM-212, a cotar. | — | — | — |
 | Base | 2 | SEM-201 | SEM-200 | Fonte chaveada bivolt, 12 V / 5 A / 60 W | 1 | un. | Alternativa de menor preço compatível com o esquema; confirmar corrente real e dimensões. | R&#36;&nbsp;19,24 | R&#36;&nbsp;19,24 | [Eletro Light](https://www.eletrolight.com.br/fonte-chaveada-slim-12v-5a-60w-capa-preta-07878) (ELETRO LIGHT, [s.d.]) |
-| Base | 2 | SEM-202 | SEM-200 | Bateria alcalina 9 V, 6LR61 | 1 | un. | Autonomia da alimentação por bateria ainda não estimada. | R&#36;&nbsp;10,44 | R&#36;&nbsp;10,44 | [Proeletronic](https://loja.proeletronic.com.br/produtos/pqba-9v01/) (PROELETRONIC, [s.d.]) |
-| Base | 2 | SEM-203 | SEM-200 | Conector clip para bateria de 9 V | 1 | un. | Conexão da bateria ao conversor step-down. | R&#36;&nbsp;1,62 | R&#36;&nbsp;1,62 | [Proesi](https://www.proesi.com.br/clip-para-bateria-9v-horizontal) (PROESI, [s.d.]) |
 | Base | 2 | SEM-204 | SEM-200 | Entrada de painel IEC 60320 C14, para cabo C13 | 1 | un. | Recebe o conector C13 fêmea do cabo. Confirmar montagem, corrente nominal e proteção da entrada de 220 V. | R&#36;&nbsp;3,25 | R&#36;&nbsp;3,25 | [Find Comp](https://www.findcomp.com.br/conector-iec-c14-para-painel-250v-3-pinos-adam-tech-iec-a-3) (FIND COMP ELETRONICS BRAZIL, [s.d.]) |
 | Base | 2 | SEM-205 | SEM-200 | Cabo de força tripolar C13, 1,5 m | 1 | un. | O conector C13 fêmea encaixa na entrada C14 de painel. | R&#36;&nbsp;7,90 | R&#36;&nbsp;7,90 | [JH Eletrônico](https://www.jheletronico.com.br/cabo-de-forca-tripolar-cpu-10a-15mt) (JH ELETRÔNICO, [s.d.]) |
 | Base | 2 | SEM-206 | SEM-200 | Chave seletora SPDT ON–ON, MTS-102 | 1 | un. | Seleção manual entre as fontes de alimentação. | R&#36;&nbsp;3,20 | R&#36;&nbsp;3,20 | [Mult Comercial](https://www.multcomercial.com.br/chave-alavanca-com-3-terminais-liga-liga-mts-102.html) (MULT COMERCIAL, [s.d.]) |
 | Base | 2 | SEM-207 | SEM-200 | Chave geral ON–OFF, KCD11-101 | 1 | un. | Liga e desliga a alimentação do dispositivo. | R&#36;&nbsp;1,00 | R&#36;&nbsp;1,00 | [Eletrogate](https://www.eletrogate.com/mini-chave-gangorra-2-terminais) (ELETROGATE, [s.d.]f) |
 | Base | 2 | SEM-208 | SEM-200 | Fiação interna e terminais para alimentação e painel | 1 | lote | Bitola, comprimentos, terminais e proteção da entrada de rede precisam ser especificados; não é um kit de jumpers. | A cotar | A cotar | A definir |
+| Base | 2 | SEM-209 | SEM-200 | Suporte para bateria 18650, 1 célula | 1 | un. | Aloja a célula de lítio 18650 (célula não incluída; ver SEM-212). Preço da variante de 1 bateria; à vista no Pix, R&#36;&nbsp;7,50. | R&#36;&nbsp;7,90 | R&#36;&nbsp;7,90 | [MakerHero](https://www.makerhero.com/produto/suporte-bateria-18650/) (MAKERHERO, [s.d.]d) |
+| Base | 2 | SEM-210 | SEM-200 | Chave liga-desliga 10 A, KDC1101 | 1 | un. | Liga e desliga a alimentação por bateria. Preço de tabela; à vista no Pix, R&#36;&nbsp;1,80. | R&#36;&nbsp;1,90 | R&#36;&nbsp;1,90 | [MakerHero](https://www.makerhero.com/produto/chave-liga-desliga-10a/) (MAKERHERO, [s.d.]a) |
+| Base | 2 | SEM-211 | SEM-200 | Módulo carregador de bateria de lítio UPS 5 V 5 W, JL-1P | 1 | un. | Carrega a célula 18650 e fornece 5 V ao dispositivo. Pendente: confirmar a compatibilidade e a ligação com a fonte de 12 V e com a chave seletora antes de adotar a alimentação por rede e bateria. Preço de tabela; à vista no Pix, R&#36;&nbsp;29,25. | R&#36;&nbsp;32,50 | R&#36;&nbsp;32,50 | [Curto Circuito](https://curtocircuito.com.br/modulo-carregador-de-bateria-de-litio-ups-5v-5w-jl-1p.html) (CURTO CIRCUITO, [s.d.]b) |
+| Base | 2 | SEM-212 | SEM-200 | Célula de lítio 18650 recarregável | 1 | un. | Não vem com o suporte SEM-209. Item pendente de cotação: definir capacidade, proteção e fornecedor. | A cotar | A cotar | A definir |
 | Base | 1 | SEM-300 | SEM-001 | Gabinete e fixação | 1 | conjunto | Subconjunto intermediário; componentes SEM-301 a SEM-303. Subtotal conhecido dos filhos: R&#36;&nbsp;44,81. | — | — | — |
 | Base | 2 | SEM-301 | SEM-300 | Caixa ABS Patola PB-114 | 1 | un. | Referência para implementação em escala real, 148 × 97 × 55 mm; material/modelo não obrigatório. O protótipo terá invólucro impresso em 3D, com material e custo de fabricação a definir. | R&#36;&nbsp;33,00 | R&#36;&nbsp;33,00 | [Só Tudo](https://www.sotudo.com.br/produto/caixa-patola-pb-114) (SÓ TUDO, [s.d.]) |
 | Base | 2 | SEM-302 | SEM-300 | Espaçadores sextavados de nylon M3 × 10 mm, kit com 10 | 1 | kit | Estimativa para quatro pontos de fixação da placa. | R&#36;&nbsp;6,91 | R&#36;&nbsp;6,91 | [Usinainfo](https://www.usinainfo.com.br/espacador-plastico-m3/espacador-plastico-sextavado-em-nylon-m3-x-10mm-pcb-femea-x-femea-kit-com-10-unidades-5375.html) (USINAINFO, [s.d.]b) |
-| Base | 2 | SEM-303 | SEM-300 | Parafusos Phillips de nylon M3 × 6 mm, kit com 10 | 1 | kit | Estimativa de oito parafusos para os quatro espaçadores. | R&#36;&nbsp;4,90 | R&#36;&nbsp;4,90 | [MakerHero](https://www.makerhero.com/produto/kit-de-parafusos-phillips-m3-de-nylon-6mm/) (MAKERHERO, [s.d.]a) |
-| **Base** | — | — | — | **TOTAL CONHECIDO DA CONFIGURAÇÃO BASE** | — | — | Soma dos itens base com preço definido; PCB e fiação/terminais ainda aguardam cotação. | — | **R&#36;&nbsp;380,62** | — |
+| Base | 2 | SEM-303 | SEM-300 | Parafusos Phillips de nylon M3 × 6 mm, kit com 10 | 1 | kit | Estimativa de oito parafusos para os quatro espaçadores. | R&#36;&nbsp;4,90 | R&#36;&nbsp;4,90 | [MakerHero](https://www.makerhero.com/produto/kit-de-parafusos-phillips-m3-de-nylon-6mm/) (MAKERHERO, [s.d.]b) |
+| **Base** | — | — | — | **TOTAL CONHECIDO DA CONFIGURAÇÃO BASE** | — | — | Soma dos itens base com preço definido; PCB, fiação/terminais e célula 18650 ainda aguardam cotação. | — | **R&#36;&nbsp;320,79** | — |
 
 <div align="center"><sup>Fonte: Elaborado pelos autores (2026), com base nas fontes de preço indicadas na tabela.</sup></div>
 
@@ -425,15 +450,16 @@ Os componentes que não integram a configuração base e as expansões ainda em 
 | Código | Item opcional / expansão | Qtd. | Unid. | Especificações / relação com a base | Custo unitário | Total | Fornecedor / fonte |
 |---|---|---:|---|---|---:|---:|---|
 | OPC-101 | Módulo BME280 I²C 5 V | 1 | un. | Componente físico disponível ao grupo e mantido como expansão em avaliação; mede temperatura, umidade relativa e pressão atmosférica. A integração depende de validação do módulo, da interface e do firmware. | R&#36;&nbsp;37,90 | R&#36;&nbsp;37,90 | [Smart Kits](https://www.smartkits.com.br/sensores/barometrico-pressao) (SMART KITS, [s.d.]b) |
-| OPC-102 | Receptor GPS/GNSS GY-NEO6MV2 | 1 | un. | Possível geolocalização; depende da definição da função e integração futura. | R&#36;&nbsp;49,99 | R&#36;&nbsp;49,99 | [Casa da Robótica](https://www.casadarobotica.com/modulo-gps-ublox-gy-gps6mv2-gyneo6mv2-arduino-drone-pic-esp) (CASA DA ROBÓTICA, [s.d.]a) |
+| OPC-102 | Receptor GPS/GNSS GY-NEO6MV2 | 1 | un. | Possível geolocalização; depende da definição da função e integração futura. | R&#36;&nbsp;49,99 | R&#36;&nbsp;49,99 | [Casa da Robótica](https://www.casadarobotica.com/modulo-gps-ublox-gy-gps6mv2-gyneo6mv2-arduino-drone-pic-esp) (CASA DA ROBÓTICA, [s.d.]) |
 | OPC-103 | Sensor de vazão YF-S201 | 1 | un. | Expansão para ponto de hidratação; depende de requisitos, instalação hidráulica e validação da interface. Preço no Pix. | R&#36;&nbsp;35,14 | R&#36;&nbsp;35,14 | [BR Eletrônica](https://www.breletronica.com.br/sensor-hall-fluxo-vazao-agua-yf-s201-12-30lm) (BR ELETRÔNICA, [s.d.]) |
-| — | **TOTAL DOS ITENS OPCIONAIS** | — | — | Soma dos três componentes opcionais listados. | — | **R&#36;&nbsp;123,03** | — |
+| OPC-104 | Display TFT SPI de 2,8″ | 1 | un. | Antigo SEM-113, retirado da configuração base. Alternativa em avaliação ao OLED (SEM-116), e não display adicional; confirmar controlador, compatibilidade e viabilidade antes da compra. | R&#36;&nbsp;99,00 | R&#36;&nbsp;99,00 | [Curto Circuito](https://curtocircuito.com.br/display-tft-2-8-spi-touch-screen-st7735.html) (CURTO CIRCUITO, [s.d.]a) |
+| — | **TOTAL DOS ITENS OPCIONAIS** | — | — | Soma dos quatro componentes opcionais listados. | — | **R&#36;&nbsp;222,03** | — |
 
 <div align="center"><sup>Fonte: Elaborado pelos autores (2026), com base nas fontes de preço indicadas na tabela.</sup></div>
 
-Os três itens opcionais — BME280, GNSS e YF-S201 — somam **R&#36;&nbsp;123,03**. Se os três forem incorporados, a referência de custo passa a **R&#36;&nbsp;503,65**. Esse cenário não integra o subtotal da configuração base.
+Os quatro itens opcionais — BME280, GNSS, YF-S201 e TFT de 2,8″ — somam **R&#36;&nbsp;222,03**. Se os quatro forem somados à base, a referência de custo passa a **R&#36;&nbsp;542,82**. Esse valor é um teto, porque conta o TFT junto com o OLED; se o TFT substituir o OLED (R&#36;&nbsp;25,00), a referência fica em **R&#36;&nbsp;517,82**. Esse cenário não integra o subtotal da configuração base.
 
-A fonte bivolt de 12 V alimenta um conversor LM2596 ajustado para 5 V; um segundo conversor reduz os 9 V da bateria para 5 V. A referência S-360-60 do desenho precisa ser confirmada quanto a modelo, tensão e corrente antes da compra. Confirmar também a separação elétrica entre rede e baixa tensão, o pinout da ESP32-S3, a autonomia da bateria e o encaixe dos componentes. Recortes e furos são operações de fabricação e não entram na BOM.
+A fonte bivolt de 12 V alimenta um conversor LM2596 ajustado para 5 V; o módulo carregador JL-1P carrega a bateria de lítio 18650 e fornece 5 V a partir dela, com a ligação ainda por confirmar. A referência S-360-60 do desenho precisa ser confirmada quanto a modelo, tensão e corrente antes da compra. Confirmar também a separação elétrica entre rede e baixa tensão, o pinout da ESP32-S3, a autonomia da bateria e o encaixe dos componentes. Recortes e furos são operações de fabricação e não entram na BOM.
 ## 3.2. Domínio de Fundamentos de Experiência de Usuário 
 
 ### 3.2.1. Personas (sprint 1)	
@@ -446,19 +472,19 @@ A fonte bivolt de 12 V alimenta um conversor LM2596 ajustado para 5 V; um segund
 
 <div align="center">
   <sub>Figura 6 – Persona 1: Dona Cida, usuária do Ponto de Sombra</sub><br>
-  <img src="../assets/persona-usuario.png" width="100%" alt="Ficha da persona Maria Aparecida, a Dona Cida, aposentada de 68 anos do Centro de Santo André"><br>
+  <img src="assets/usuario/persona-usuario.png" width="100%" alt="Ficha da persona Maria Aparecida, a Dona Cida, aposentada de 68 anos do Centro de Santo André"><br>
   <sup>Fonte: Autoria própria, com base em SEMASA (2026a, 2026b); imagem gerada com ChatGPT e editada no Canva.</sup>
 </div>
 
 <div align="center">
   <sub>Figura 7 – Persona 2: Alice Nunes, gestora ambiental do SEMASA</sub><br>
-  <img src="../assets/persona-gestora.png" width="100%" alt="Ficha da persona Alice Nunes, engenheira ambiental de 41 anos e gestora ambiental do SEMASA"><br>
+  <img src="assets/usuario/persona-gestora.png" width="100%" alt="Ficha da persona Alice Nunes, engenheira ambiental de 41 anos e gestora ambiental do SEMASA"><br>
   <sup>Fonte: Autoria própria, com base em SEMASA (2026a, 2026b); imagem gerada com ChatGPT e editada no Canva.</sup>
 </div>
 
 <div align="center">
   <sub>Figura 8 – Persona 3: Willy Moussa, técnico de manutenção urbana</sub><br>
-  <img src="../assets/persona-tecnico.png" width="100%" alt="Ficha da persona Willy Moussa, técnico de manutenção urbana de 34 anos da Secretaria de Obras e Serviços Urbanos"><br>
+  <img src="assets/usuario/persona-tecnico.png" width="100%" alt="Ficha da persona Willy Moussa, técnico de manutenção urbana de 34 anos da Secretaria de Obras e Serviços Urbanos"><br>
   <sup>Fonte: Autoria própria, com base em SEMASA (2026a, 2026b); imagem gerada com ChatGPT e editada no Canva.</sup>
 </div>
 
@@ -501,7 +527,7 @@ Do início ao fim, a curva segue a sequência 2 → 1 → 2 → 3 → 2. O vale 
 A Figura 9 reúne as cinco fases da jornada atual no modelo visual também usado na Figura 10. Nos dois mapas, o cabeçalho identifica o início e o fim da experiência, a curva usa a escala de 1 a 5 e cada fase apresenta ação, pensamento ilustrativo, sentimento, ponto de contato e oportunidade de melhoria. A cor laranja destaca os vales de cada cenário, e não um valor fixo da escala: na jornada atual, o vale principal aparece na busca pelo refúgio (F02), e a segunda queda ocorre no retorno à rua (F05). As oportunidades indicam possibilidades de aprimoramento, não funcionalidades já implementadas.
 
 <p align="center">Figura 9 – Mapa da jornada atual da Dona Cida</p>
-<p align="center"><img src="../assets/jornada-atual-dona-cida.png" alt="Mapa vertical da jornada atual de Dona Cida em cinco fases, com ações, pensamentos, sentimentos, pontos de contato, oportunidades e curva emocional 2, 1, 2, 3, 2; vales em F02 e F05" width="90%"></p>
+<p align="center"><img src="assets/usuario/jornada-atual-dona-cida.png" alt="Mapa vertical da jornada atual de Dona Cida em cinco fases, com ações, pensamentos, sentimentos, pontos de contato, oportunidades e curva emocional 2, 1, 2, 3, 2; vales em F02 e F05" width="90%"></p>
 <p align="center">Fonte: Autoria própria, com base na persona da Figura 6 e na descrição desta seção.</p>
 
 #### Jornada futura
@@ -527,7 +553,7 @@ A Figura 9 reúne as cinco fases da jornada atual no modelo visual também usado
 &emsp;A Figura 10 apresenta a jornada futura no mesmo modelo visual da jornada atual (Figura 9). A curva emocional fica em 2 nas fases F01 e F02, que continuam sob o calor da rua, sobe para 4 na chegada e na permanência, quando a Dona Cida decide com base na medição local, e volta a 3 na saída. A permanência não chega a 5 porque, nos níveis de atenção e grave, a informação dá segurança para decidir, mas não o alívio completo. Para cada fase, o mapa também registra uma oportunidade de melhoria que permanece mesmo com a solução. Como ganho, a jornada futura aponta ao SEMASA onde o Solaris melhora a experiência e onde ela ainda depende de ações fora do dispositivo.
 
 <p align="center">Figura 10 – Mapa da jornada futura da Dona Cida</p>
-<p align="center"><img src="../assets/jornada-futura-dona-cida.png" alt="Mapa vertical da jornada futura de Dona Cida em cinco fases, com ações, pensamentos, sentimentos, pontos de contato com o Solaris, oportunidades e curva emocional com picos na chegada e na permanência no refúgio" width="90%"></p>
+<p align="center"><img src="assets/usuario/jornada-futura-dona-cida.png" alt="Mapa vertical da jornada futura de Dona Cida em cinco fases, com ações, pensamentos, sentimentos, pontos de contato com o Solaris, oportunidades e curva emocional com picos na chegada e na permanência no refúgio" width="90%"></p>
 <p align="center">Fonte: Autoria própria, com base na persona da Figura 6, nos requisitos das Seções 3.3.1 e 3.3.2 e no modelo da Figura 9.</p>
 
 #### Comparação fase a fase das jornadas
@@ -599,7 +625,7 @@ A consistência do texto foi conferida com a persona, o levantamento, os materia
 &emsp;A Figura 11 ilustra os sete quadros do roteiro na mesma identidade visual dos mapas das jornadas. A Dona Cida mantém os traços da persona da Figura 6, e o dispositivo aparece com o display e os três LEDs previstos nos requisitos. O display usa a organização de linhas do protótipo da Seção 3.4.1, sem acentos, com os níveis e as orientações definidos no RF004 e no RF006. A faixa de cada quadro segue a cor dos mapas: verde nos momentos em que a medição apoia a decisão e laranja naqueles em que a experiência ainda depende da própria percepção ou do calor da rua.
 
 <p align="center">Figura 11 – Storyboard da Dona Cida com o Solaris no Ponto de Sombra</p>
-<p align="center"><img src="../assets/storyboard-dona-cida.png" alt="Storyboard em sete quadros: Dona Cida caminha sob o sol, segue até o Ponto de Sombra, confere o dispositivo em verde, permanece com as orientações no display com o LED amarelo aceso, decide esperar ao ver o nível grave em vermelho, vê a falha do sensor com dois traços no display e retoma o trajeto após conferir o nível" width="90%"></p>
+<p align="center"><img src="assets/usuario/storyboard-dona-cida.png" alt="Storyboard em sete quadros: Dona Cida caminha sob o sol, segue até o Ponto de Sombra, confere o dispositivo em verde, permanece com as orientações no display com o LED amarelo aceso, decide esperar ao ver o nível grave em vermelho, vê a falha do sensor com dois traços no display e retoma o trajeto após conferir o nível" width="90%"></p>
 <p align="center">Fonte: Autoria própria, com base na persona da Figura 6, no roteiro desta seção e nos requisitos das Seções 3.3.1 e 3.3.2.</p>
 
 &emsp;Todas essas reações acontecem no próprio dispositivo e continuam sem internet (RN20). Como ganho, o roteiro define o que cada quadro da ilustração precisa mostrar e aponta ao SEMASA os dois momentos a validar com munícipes: a leitura das cores e o entendimento da falha "--".
@@ -622,19 +648,19 @@ A consistência do texto foi conferida com a persona, o levantamento, os materia
 
 Os requisitos funcionais (RF) descrevem o que a solução deve fazer para monitorar o conforto térmico dos refúgios climáticos do SEMASA. Eles foram definidos a partir do Termo de Abertura do Projeto (TAPI), dos itens cobrados no artefato (coleta via sensor, formatação para MQTT, conexão WiFi, chave de identificação de usuário e acesso ao dashboard, definição de devices na plataforma e representação gráfica dos dados) e do protótipo simulado no Wokwi (Seção 3.4.1). Os RF estão numerados em sequência (RF001, RF002…) e agrupados em cinco partes da solução, que são o dispositivo no refúgio, a transmissão e os devices, o dashboard em nuvem, o ponto de hidratação e o aplicativo da população. Cada RF declara uma capacidade da solução. As condições e os critérios de decisão, como quando uma leitura é inválida ou está desatualizada e as faixas de conforto térmico, são regras de negócio e ficam na Seção 3.3.2. Valores ainda não definidos aparecem nos RF como parâmetros configuráveis, e o RF descreve o resultado esperado para o valor configurado.
 
-O status Implementado (Wokwi) indica que o comportamento já funciona no protótipo simulado; Planejado indica que será desenvolvido nas próximas sprints. Implementado (protótipo web) indica que o comportamento já funciona nos protótipos do dashboard e do aplicativo (Seção 3.4.6).
+O status de cada RF segue os testes já executados. Implementado (Wokwi e protótipo físico) indica que o comportamento funciona no protótipo simulado (Seção 3.4.1) e na montagem física (Seção 3.4.2), com pelo menos um caso de teste físico executado. Implementado (protótipo web) indica que o comportamento funciona nos protótipos do dashboard e do aplicativo, com dados simulados e com os casos automatizados da Seção 3.4.6 aprovados. A plataforma real, com MQTT e banco de dados, ainda não existe. Planejado indica que o comportamento será desenvolvido nas próximas sprints.
 
 Os requisitos RF001 a RF008 tratam do dispositivo instalado no refúgio climático.
 
 | ID    | Requisito | Descrição | Prioridade | Status |
 |-------|-----------|-----------|------------|--------|
-| RF001 | Medir temperatura | O dispositivo deve ler a temperatura do ar no refúgio climático a cada ciclo de leitura configurado, usando o sensor de temperatura e umidade (DHT22 no protótipo). | Alta | Implementado (Wokwi) |
-| RF002 | Medir umidade relativa | O dispositivo deve ler a umidade relativa do ar no mesmo ciclo de leitura da temperatura. | Alta | Implementado (Wokwi) |
-| RF003 | Detectar falha de leitura do sensor | O dispositivo deve identificar quando o sensor não retornar uma leitura válida e indicar a falha no display (com "--" no lugar dos valores) e por LED. O tratamento da leitura inválida segue a Seção 3.3.2. | Alta | Implementado (Wokwi) |
-| RF004 | Classificar o conforto térmico | O dispositivo deve classificar a condição do refúgio em um nível de conforto térmico a partir da temperatura e da umidade medidas. Os níveis (confortável, atenção e grave), as faixas de cada um e as leituras que podem ser classificadas são definidos na Seção 3.3.2. | Alta | Implementado (Wokwi) |
-| RF005 | Exibir as leituras e o nível no local | O dispositivo deve mostrar continuamente no display (LCD 20x4 no protótipo) a temperatura, a umidade e o nível de conforto atual, e acender o LED correspondente ao nível (verde, amarelo ou vermelho). | Alta | Implementado (Wokwi) |
+| RF001 | Medir temperatura | O dispositivo deve ler a temperatura do ar no refúgio climático a cada ciclo de leitura configurado, usando o sensor de temperatura e umidade (DHT22 no Wokwi e AHT10 no protótipo físico). | Alta | Implementado (Wokwi e protótipo físico) |
+| RF002 | Medir umidade relativa | O dispositivo deve ler a umidade relativa do ar no mesmo ciclo de leitura da temperatura. | Alta | Implementado (Wokwi e protótipo físico) |
+| RF003 | Detectar falha de leitura do sensor | O dispositivo deve identificar quando o sensor não retornar uma leitura válida e indicar a falha no display (com "--" no lugar dos valores ou com a mensagem de falha do sensor) e por LED. O tratamento da leitura inválida segue a Seção 3.3.2. | Alta | Implementado (Wokwi e protótipo físico) |
+| RF004 | Classificar o conforto térmico | O dispositivo deve classificar a condição do refúgio em um nível de conforto térmico a partir da temperatura e da umidade medidas. Os níveis (confortável, atenção e grave), as faixas de cada um e as leituras que podem ser classificadas são definidos na Seção 3.3.2. | Alta | Implementado (Wokwi), parcial no protótipo físico |
+| RF005 | Exibir as leituras e o nível no local | O dispositivo deve mostrar continuamente no display (LCD 20x4 no Wokwi, LCD 16x2 e display OLED no protótipo físico) a temperatura, a umidade e o nível de conforto atual, e acender o LED correspondente ao nível (verde, amarelo ou vermelho). | Alta | Implementado (Wokwi e protótipo físico) |
 | RF006 | Exibir orientações sobre o calor | Nos níveis de atenção e grave, o display deve apresentar orientações curtas de proteção, como procurar sombra e se hidratar. | Média | Planejado |
-| RF007 | Retirado na Sprint 2 | Identificador mantido para não alterar a numeração dos demais requisitos. O nível grave é comunicado pelo display e pelo LED vermelho (RF005). | — | Retirado |
+| RF007 | Retirado na Sprint 2 | Identificador mantido para não alterar a numeração dos demais requisitos. O nível grave é comunicado pelo display e pelo LED vermelho (RF005). | Não se aplica | Retirado |
 | RF008 | Conectar à rede WiFi | O dispositivo deve conectar-se a uma rede WiFi configurada, indicar o estado da conexão e tentar reconectar automaticamente em caso de queda. | Alta | Planejado |
 
 Os requisitos RF009 a RF013 tratam da transmissão dos dados e dos devices na plataforma.
@@ -643,7 +669,7 @@ Os requisitos RF009 a RF013 tratam da transmissão dos dados e dos devices na pl
 |-------|-----------|-----------|------------|--------|
 | RF009 | Formatar as leituras para MQTT | O dispositivo deve montar cada leitura em uma mensagem para o protocolo MQTT, com tópico próprio do device e payload contendo o identificador do device, a data e hora da coleta, a temperatura, a umidade e o estado operacional. | Alta | Planejado |
 | RF010 | Publicar as leituras no broker | O dispositivo deve publicar as mensagens no broker MQTT configurado a cada intervalo de envio configurado. | Alta | Planejado |
-| RF011 | Cadastrar devices na plataforma | A plataforma deve permitir cadastrar cada dispositivo físico como um *device*, vinculado ao refúgio climático onde está instalado, com nome, localização descritiva e status (ativo, inativo ou em manutenção). O cadastro do refúgio deve incluir a latitude e a longitude do local, que posicionam o refúgio no mapa do dashboard e do aplicativo e devem ficar dentro de Santo André (RN29). | Alta | Planejado |
+| RF011 | Cadastrar devices na plataforma | A plataforma deve permitir cadastrar cada dispositivo físico como um *device*, vinculado ao refúgio climático onde está instalado, com nome, localização descritiva e status (ativo, inativo ou em manutenção). O cadastro do refúgio deve incluir a latitude e a longitude do local, que posicionam o refúgio no mapa do dashboard e do aplicativo e devem ficar dentro de Santo André (RN29). | Alta | Implementado (protótipo web) |
 | RF012 | Identificar o device por chave | A plataforma deve gerar um identificador e uma chave (token) para cada device cadastrado. O dispositivo envia os dois ao se conectar ao broker, nos campos de usuário e senha da conexão MQTT, e a plataforma usa esses dados para associar as leituras daquela conexão ao refúgio do device e recusar conexões com identificador ou chave inválidos. A chave não vai no conteúdo das mensagens. | Alta | Planejado |
 | RF013 | Informar o estado operacional do device | O dispositivo deve enviar, junto com as leituras, o seu estado operacional ("em operação" ou "falha de sensor"). | Média | Planejado |
 
@@ -651,12 +677,12 @@ Os requisitos RF014 a RF019 tratam do dashboard em nuvem.
 
 | ID    | Requisito | Descrição | Prioridade | Status |
 |-------|-----------|-----------|------------|--------|
-| RF014 | Controlar o acesso por chave de usuário | O dashboard deve exigir uma chave de identificação de usuário (login e senha) para acesso e liberar as informações apenas a usuários cadastrados da gestão do SEMASA. | Alta | Planejado |
-| RF015 | Exibir a última leitura por refúgio | O dashboard deve mostrar, para cada refúgio, a última leitura de temperatura e umidade com data e hora, e indicar quando ela estiver desatualizada, conforme o critério da Seção 3.3.2. | Alta | Planejado |
-| RF016 | Exibir o histórico em gráficos | O dashboard deve apresentar gráficos de série temporal de temperatura e umidade por refúgio, com filtro de período. | Alta | Planejado |
+| RF014 | Controlar o acesso por chave de usuário | O dashboard deve exigir uma chave de identificação de usuário (login e senha) para acesso e liberar as informações apenas a usuários cadastrados da gestão do SEMASA. | Alta | Implementado (protótipo web) |
+| RF015 | Exibir a última leitura por refúgio | O dashboard deve mostrar, para cada refúgio, a última leitura de temperatura e umidade com data e hora, e indicar quando ela estiver desatualizada, conforme o critério da Seção 3.3.2. | Alta | Implementado (protótipo web) |
+| RF016 | Exibir o histórico em gráficos | O dashboard deve apresentar gráficos de série temporal de temperatura e umidade por refúgio, com filtro de período. | Alta | Implementado (protótipo web) |
 | RF017 | Armazenar o histórico de leituras | A plataforma deve armazenar cada leitura recebida, associada ao device e à data e hora da coleta, e mantê-la disponível para consulta durante o período de retenção configurado. Uma leitura dentro desse período deve aparecer no histórico do refúgio no dashboard. | Alta | Planejado |
-| RF018 | Indicar o status de cada device | O dashboard deve exibir o status de cada device: online, sem comunicação ou com falha de sensor. O critério de cada status segue a Seção 3.3.2. | Média | Planejado |
-| RF019 | Sinalizar a necessidade de manutenção | O dashboard deve destacar os devices com falha de sensor ou sem comunicação, para que a equipe de manutenção saiba quais pontos verificar. | Média | Planejado |
+| RF018 | Indicar o status de cada device | O dashboard deve exibir o status de cada device, que pode ser online, sem comunicação ou com falha de sensor. O critério de cada status segue a Seção 3.3.2. | Média | Implementado (protótipo web) |
+| RF019 | Sinalizar a necessidade de manutenção | O dashboard deve destacar os devices com falha de sensor ou sem comunicação, para que a equipe de manutenção saiba quais pontos verificar. | Média | Implementado (protótipo web) |
 
 Os requisitos RF020 a RF025 tratam do ponto de hidratação, uma funcionalidade complementar.
 
@@ -664,12 +690,12 @@ Os requisitos RF020 a RF025 tratam do ponto de hidratação, uma funcionalidade 
 |-------|-----------|-----------|------------|--------|
 | RF020 | Indicar disponibilidade de água | O dispositivo deve indicar se há água no ponto de hidratação e sinalizar a necessidade de reabastecimento. | Baixa | Planejado |
 | RF021 | Detectar consumo de água | O dispositivo deve detectar o início e o fim de cada retirada de água no ponto de hidratação a partir do sensor instalado no ponto (o sensor de vazão YF-S201 previsto na BOM, Seção 3.1.7). | Baixa | Planejado |
-| RF022 | Indicar localmente o consumo de água | Enquanto houver consumo detectado, o dispositivo deve sinalizá-lo na interface local (ex.: LED específico aceso). | Baixa | Planejado |
+| RF022 | Indicar localmente o consumo de água | Enquanto houver consumo detectado, o dispositivo deve sinalizá-lo na interface local (por exemplo, um LED próprio aceso). | Baixa | Planejado |
 | RF023 | Registrar e enviar o consumo | O dispositivo deve registrar cada evento de consumo (início, fim e, quando houver sensor compatível e calibrado, o volume medido) e enviá-lo à plataforma junto às demais leituras. | Baixa | Planejado |
-| RF024 | Exibir o consumo de água no dashboard | O dashboard deve mostrar, por refúgio, se a água está em uso no momento e o histórico de consumo por período (ex.: eventos por hora ou, quando houver medição, volume por dia). | Baixa | Planejado |
+| RF024 | Exibir o consumo de água no dashboard | O dashboard deve mostrar, por refúgio, se a água está em uso no momento e o histórico de consumo por período (por exemplo, eventos por hora ou, quando houver medição, volume por dia). | Baixa | Planejado |
 | RF025 | Sinalizar consumo anormal | O sistema deve sinalizar para manutenção o ponto de hidratação com consumo anormal (possível vazamento ou defeito), conforme os critérios da Seção 3.3.2. | Baixa | Planejado |
 
-Os requisitos RF026 a RF032 tratam do aplicativo da população. O aplicativo é uma interface complementar e opcional: tudo funciona sem ele, a sinalização no próprio refúgio (RF004 a RF006) continua sendo a interface que não exige celular, cadastro nem aplicativo, e o aplicativo existe para orientar quem quiser encontrar o refúgio mais próximo e ver como ele está. A integração com os dados reais continua planejada para a Sprint 3.
+Os requisitos RF026 a RF032 tratam do aplicativo da população. O aplicativo é uma interface complementar e opcional. Tudo funciona sem ele, a sinalização no próprio refúgio (RF004 a RF006) continua sendo a interface que não exige celular, cadastro nem aplicativo, e o aplicativo existe para orientar quem quiser encontrar o refúgio mais próximo e ver como ele está. A integração com os dados reais continua planejada para a Sprint 3.
 
 | ID    | Requisito | Descrição | Prioridade | Status |
 |-------|-----------|-----------|------------|--------|
@@ -681,13 +707,13 @@ Os requisitos RF026 a RF032 tratam do aplicativo da população. O aplicativo é
 | RF031 | Exibir orientações no aplicativo | Nos níveis de atenção e grave, o aplicativo deve mostrar uma orientação curta de proteção (RN30), junto com o aviso de que a medição não é alerta oficial (RN06). | Média | Implementado (protótipo web) |
 | RF032 | Indicar quando não há dado atual | O aplicativo deve explicar, sem mostrar nível nem temperatura, quando o refúgio está sem comunicação, sem dado recente ou com falha de sensor, e quando o aparelho está sem internet (RN28). | Alta | Implementado (protótipo web) |
 
-A posição de quem usa o aplicativo não é coletada pelo SEMASA (RN25): nenhum desses requisitos identifica ou acompanha quem usa o refúgio.
+A posição de quem usa o aplicativo não é coletada pelo SEMASA (RN25), e nenhum desses requisitos identifica ou acompanha quem usa o refúgio.
 
-Um *device* é o registro do dispositivo físico dentro da plataforma, vinculado ao refúgio climático onde ele está instalado (RF011). O identificador e a chave do device (RF012) funcionam como usuário e senha do aparelho: toda leitura enviada leva essa chave, assim a plataforma sabe de qual refúgio veio o dado e recusa envios de dispositivos não cadastrados. Já a chave de usuário do dashboard (RF014) identifica as pessoas da gestão do SEMASA; nenhum RF identifica ou acompanha quem usa o refúgio.
+Um *device* é o registro do dispositivo físico dentro da plataforma, vinculado ao refúgio climático onde ele está instalado (RF011). O identificador e a chave do device (RF012) funcionam como usuário e senha do aparelho. O dispositivo os usa ao se conectar ao broker, e a plataforma associa as leituras daquela conexão ao refúgio do device e recusa conexões de dispositivos não cadastrados. A chave não vai no conteúdo das mensagens (RNF06). Já a chave de usuário do dashboard (RF014) identifica as pessoas da gestão do SEMASA; nenhum RF identifica ou acompanha quem usa o refúgio.
 
-Os níveis e avisos do dispositivo (RF004 a RF006) são orientativos e não substituem os alertas oficiais da Defesa Civil. Os requisitos RF020 a RF025 tratam da água no ponto de hidratação: o TAPI os coloca como funcionalidade complementar, sujeita a estudo de viabilidade. As restrições do TAPI que valem para todos os RF, como não tratar dados pessoais, não se apresentar como alerta oficial e não acionar reposição automática de água, estão nas regras de negócio da Seção 3.3.2. O broker, o intervalo de envio, o período de retenção e os tempos de consumo serão definidos nas próximas sprints.
+Os níveis e avisos do dispositivo (RF004 a RF006) são orientativos e não substituem os alertas oficiais da Defesa Civil. Os requisitos RF020 a RF025 tratam da água no ponto de hidratação, e o TAPI os coloca como funcionalidade complementar, sujeita a estudo de viabilidade. As restrições do TAPI que valem para todos os RF, como não tratar dados pessoais, não se apresentar como alerta oficial e não acionar reposição automática de água, estão nas regras de negócio da Seção 3.3.2. O broker, o intervalo de envio, o período de retenção e os tempos de consumo serão definidos nas próximas sprints.
 
-Na Sprint 2, os RF deixaram de trazer critérios de qualidade, que passaram a ser medidos pelos requisitos não funcionais da Seção 3.3.3. O tempo do ciclo de leitura (2 s no protótipo) e a frequência com que o broker recebe as mensagens saíram do RF001 e do RF010 e ficam para o requisito de eficiência de desempenho. A continuidade das leituras e da exibição local durante a queda do WiFi saiu do RF008 e fica para o requisito de confiabilidade, junto com a RN20. A leitura do nível de conforto sem interação de quem está no refúgio saiu do RF005 e fica para o requisito de usabilidade. Esses critérios correspondem ao RNF03, ao RNF04 e ao RNF02 da Seção 3.3.3, respectivamente. O RF007 e a RN15, que tratavam do aviso sonoro do nível grave, foram retirados: o nível é comunicado pelo display e pelo LED (RF005), e a montagem física da Seção 3.4.2 não tem buzzer. Os identificadores ficaram reservados para não alterar a numeração dos demais requisitos e regras. O status de cada RF foi conferido contra o firmware e os casos de teste da Seção 3.4.1. A detecção de leitura inválida do RF003 vale tanto para a falha simulada pelo botão (CT09 e CT10) quanto para uma leitura inválida real do DHT22, que o firmware também trata. As orientações do RF006 ainda não aparecem no display do protótipo e seguem planejadas.
+Na Sprint 2, os RF deixaram de trazer critérios de qualidade, que passaram a ser medidos pelos requisitos não funcionais da Seção 3.3.3. O tempo do ciclo de leitura (2 s no protótipo) e a frequência com que o broker recebe as mensagens saíram do RF001 e do RF010 e ficam para o requisito de eficiência de desempenho. A continuidade das leituras e da exibição local durante a queda do WiFi saiu do RF008 e fica para o requisito de confiabilidade, junto com a RN20. A leitura do nível de conforto sem interação de quem está no refúgio saiu do RF005 e fica para o requisito de usabilidade. Esses critérios correspondem ao RNF03, ao RNF04 e ao RNF02 da Seção 3.3.3, respectivamente. O RF007 e a RN15, que tratavam do aviso sonoro do nível grave, foram retirados, porque o nível é comunicado pelo display e pelo LED (RF005), e a montagem física da Seção 3.4.2 não tem buzzer. Os identificadores ficaram reservados para não alterar a numeração dos demais requisitos e regras. O status de cada RF foi conferido contra o firmware das Seções 3.4.1 e 3.4.2 e contra os casos de teste já executados. No protótipo físico, o CT11 confirma a leitura e a exibição local (RF001, RF002 e RF005), e o CT17 confirma a indicação de falha do sensor (RF003). A classificação do RF004 está completa só no Wokwi, onde os casos CT01 a CT06 cobrem os três níveis. No protótipo físico, o CT11 cobre apenas o nível confortável, e os casos de atenção e grave (CT12 a CT16) ainda não foram executados. O firmware da Sprint 3 (sprint-03_esp32_v03) passou a usar 29 °C como limite de atenção, igual à RN02, mas a classificação só pode ser dada como completa na montagem depois desses casos. Por isso, o RF004 aparece como parcial no protótipo físico. Nos protótipos web, o cadastro com coordenadas (RF011) passou nos casos CT-D10 e CT-D11, o acesso por login (RF014) nos casos CT-D01 a CT-D05, a última leitura e a marca de desatualizada (RF015) no CT-D06, o histórico por período (RF016) no CT-D08 e o status dos devices com o destaque para manutenção (RF018 e RF019) nos casos CT-D06 e CT-D07. A chave do device (RF012) e o armazenamento do histórico (RF017) dependem da plataforma real e seguem planejados. O firmware da Sprint 3 já contém a conexão WiFi com nova tentativa automática (RF008), a mensagem MQTT com identificador, momento da coleta, temperatura, umidade e estado operacional (RF009 e RF013) e o envio ao broker a cada 30 s (RF010). Esses RF continuam como planejados porque os testes do envio ainda não foram registrados na Seção 3.4.3. A detecção de leitura inválida do RF003 vale tanto para a falha simulada pelo botão (CT09 e CT10) quanto para uma leitura inválida real do DHT22, que o firmware também trata. As orientações do RF006 ainda não aparecem no display do protótipo e seguem planejadas.
 
 ### 3.3.2. Regras de Negócio (sprint 1, refinar até sprint 5)
 
@@ -695,7 +721,7 @@ As regras propostas a seguir traduzem as diretrizes do TAPI para o tratamento da
 
 | ID   | Descrição | RF associado |
 |------|-----------|--------------|
-| RN01 | Para o protótipo com DHT22, uma leitura somente deve ser considerada válida quando o sensor retornar valores numéricos finitos, com temperatura entre −40 °C e 80 °C e umidade relativa entre 0% e 100%. Se qualquer valor estiver ausente, não for numérico ou estiver fora desses limites, o sistema não deve calcular nem apresentar uma classificação de conforto como se fosse atual. Na substituição do sensor, os limites de validação deverão ser ajustados à faixa de medição documentada para o componente adotado. | RF001, RF002, RF003 e RF004 |
+| RN01 | Uma leitura somente deve ser considerada válida quando o sensor retornar valores numéricos finitos dentro da faixa de medição documentada para o componente. No protótipo do Wokwi, com o DHT22, a faixa é de −40 °C a 80 °C e de 0% a 100% de umidade relativa. No protótipo físico, com o AHT10, a faixa é de −40 °C a 85 °C e de 0% a 100% de umidade relativa (LCSC ELECTRONICS, [s.d.]). Se qualquer valor estiver ausente, não for numérico ou estiver fora desses limites, o sistema não deve calcular nem apresentar uma classificação de conforto como se fosse atual. Em uma nova troca de sensor, os limites passam a ser os do componente adotado. | RF001, RF002, RF003 e RF004 |
 | RN02 | Enquanto não houver validação do parceiro, o nível de conforto térmico deve seguir os parâmetros demonstrativos da Seção 3.4.1. O nível é *grave* quando a temperatura for maior ou igual a 32 °C ou a umidade for menor que 30%, *atenção* quando, sem condição grave, a temperatura for maior ou igual a 29 °C ou a umidade for menor que 40%, e *confortável* nos demais casos válidos. A condição grave prevalece sobre a condição de atenção. | RF004, RF029 e RF030 |
 | RN03 | Para cada ciclo de medição válido, a interface local deve comunicar, em linguagem simples, a temperatura, a umidade relativa e o respectivo nível de conforto térmico, sem depender da leitura exclusiva dos valores numéricos pelo usuário. | RF005 |
 | RN04 | Nos níveis de atenção e grave, a interface local deve apresentar orientações preventivas relacionadas à busca por sombra, à hidratação e à redução da exposição prolongada ao calor. O conteúdo dessas orientações deverá ser validado com o SEMASA e com a Secretaria de Saúde antes do uso em ambiente real. | RF006 e RF031 |
@@ -709,7 +735,7 @@ As regras propostas a seguir traduzem as diretrizes do TAPI para o tratamento da
 | RN12 | O cadastro de usuários do dashboard deve ser autorizado pela gestão do SEMASA. O perfil de *consulta* pode visualizar leituras, históricos e estados dos dispositivos. O perfil de *administração* também pode cadastrar usuários e dispositivos, vinculando cada dispositivo a um refúgio existente. Cada acesso deve utilizar uma credencial institucional individual e somente usuários cadastrados podem consultar as informações administrativas. | RF011 e RF014 |
 | RN13 | A disponibilidade de água somente deve ser apresentada quando houver um mecanismo compatível de medição instalado no ponto de hidratação. | RF020 |
 | RN14 | O sistema não deve acionar automaticamente bombas, reposição de água ou qualquer outro mecanismo de reabastecimento. | RF020 |
-| RN15 | Retirada na Sprint 2. Identificador mantido para não alterar a numeração das demais regras. | — |
+| RN15 | Retirada na Sprint 2, junto com o RF007, porque o aviso sonoro do nível grave saiu da solução. O protótipo físico não tem buzzer, e o nível grave é comunicado pelo display e pelo LED vermelho (RF005 e RN03). Identificador mantido para não alterar a numeração das demais regras. | Não se aplica |
 | RN16 | A plataforma somente deve incorporar ao histórico um registro com estado *em operação* quando ele contiver identificador do dispositivo, momento da coleta e valores válidos de temperatura e umidade. Um registro com estado *falha de sensor* deve conter identificador, momento da coleta e os campos de temperatura e umidade nulos. Registros que não atendam ao conjunto de campos exigido para seu estado devem ser rejeitados. | RF009, RF012 e RF017 |
 | RN17 | Quando a mensagem mais recente indicar falha do sensor, o dashboard deve apresentar a falha como estado atual do dispositivo. A última leitura ambiental válida pode continuar visível com sua data e hora originais, desde que seja marcada explicitamente como desatualizada e não seja apresentada como condição atual do refúgio. | RF013, RF015, RF018, RF019 e RF032 |
 | RN18 | O dispositivo e suas interfaces não devem coletar, armazenar ou transmitir dados pessoais nem informações destinadas a identificar ou acompanhar individualmente os usuários dos refúgios climáticos. No aplicativo da população, a posição lida no próprio aparelho para ordenar os refúgios por distância não pode ser enviada, gravada, registrada em log nem colocada no endereço da página, e o SEMASA não a coleta (RN25). | RF009 e RF026 a RF028 |
@@ -719,15 +745,19 @@ As regras propostas a seguir traduzem as diretrizes do TAPI para o tratamento da
 | RN22 | Um consumo de água deve ser sinalizado para manutenção quando permanecer contínuo por tempo superior ao limite configurado ou quando não houver consumo durante o período configurado dentro do horário de funcionamento do refúgio. A ausência de consumo fora desse horário não deve gerar sinalização. | RF025 |
 | RN23 | Um evento de consumo de água deve começar quando o sensor detectar o início do fluxo e terminar quando o fluxo cessar. O volume somente deve ser calculado e apresentado quando houver sensor compatível e calibrado; sem essa capacidade, o sistema não deve estimá-lo. | RF021, RF022, RF023 e RF024 |
 | RN24 | O intervalo de envio configurado em cada dispositivo deve ser de, no mínimo, 30 s. Com um intervalo menor, o atraso de até 30 s admitido pelo RNF03 poderia fazer a RN05 e a RN11 marcarem como desatualizado ou sem comunicação um dispositivo que está enviando normalmente. | RF010, RF015 e RF018 |
-| RN25 | A posição de quem usa o aplicativo só pode ser lida no próprio aparelho, depois de a pessoa permitir, uma única vez por tentativa e com precisão baixa, e deve ser arredondada para cerca de 100 m. Ela deve ficar apenas na memória do aplicativo: não pode ser enviada, gravada, registrada em log nem colocada no endereço da página, e o SEMASA não a coleta. Esta regra detalha a RN18 para o aplicativo. | RF026 e RF027 |
+| RN25 | A posição de quem usa o aplicativo só pode ser lida no próprio aparelho, depois de a pessoa permitir, uma única vez por tentativa e com precisão baixa, e deve ser arredondada para cerca de 100 m. Ela deve ficar apenas na memória do aplicativo e não pode ser enviada, gravada, registrada em log nem colocada no endereço da página, e o SEMASA não a coleta. Esta regra detalha a RN18 para o aplicativo. | RF026 e RF027 |
 | RN26 | Quando a pessoa não permitir a localização, ou a leitura da posição falhar, o aplicativo deve oferecer a escolha do bairro, sem mensagem técnica. O bairro escolhido vale mais que a posição do aparelho, também não é enviado nem guardado, e a distância passa a ser calculada a partir do centro aproximado do bairro. | RF027 e RF028 |
 | RN27 | A lista do aplicativo deve ser ordenada pela distância, calculada no próprio aparelho, do refúgio mais perto para o mais longe, e deve mostrar a distância de cada refúgio. | RF026 |
-| RN28 | No aplicativo, uma leitura desatualizada (RN05), de dispositivo sem comunicação (RN11) ou com falha de sensor (RN17), e qualquer leitura quando o aparelho estiver sem internet, nunca deve ser apresentada como condição atual: o aplicativo não mostra nível nem temperatura atual e informa o motivo. Sem internet, ele avisa que os dados podem estar antigos e mostra a hora do último dado (RN20). | RF030 e RF032 |
+| RN28 | No aplicativo, uma leitura desatualizada (RN05), de dispositivo sem comunicação (RN11) ou com falha de sensor (RN17), e qualquer leitura quando o aparelho estiver sem internet, nunca deve ser apresentada como condição atual. Nesses casos, o aplicativo não mostra nível nem temperatura atual e informa o motivo. Sem internet, ele avisa que os dados podem estar antigos e mostra a hora do último dado (RN20). | RF030 e RF032 |
 | RN29 | A latitude e a longitude do refúgio devem ser números válidos e ficar dentro dos limites de Santo André. | RF011 |
-| RN30 | As orientações do aplicativo seguem a RN04: nos níveis de atenção e grave indicam sombra, hidratação e redução da exposição ao calor e, no nível grave, citam também o 192 (SAMU) para quem passar mal. O texto deve ser validado com o SEMASA e com a Secretaria de Saúde antes do uso em ambiente real e não é alerta oficial (RN06). | RF031 |
+| RN30 | As orientações do aplicativo seguem a RN04. Nos níveis de atenção e grave, elas indicam sombra, hidratação e redução da exposição ao calor e, no nível grave, citam também o 192 (SAMU) para quem passar mal. O texto deve ser validado com o SEMASA e com a Secretaria de Saúde antes do uso em ambiente real e não é alerta oficial (RN06). | RF031 |
 | RN31 | O filtro "funcionando agora" do aplicativo deve considerar um refúgio aberto somente quando o horário atual de Brasília estiver dentro do funcionamento cadastrado (24 h ou dias e horários), e o filtro de tipo deve mostrar só os refúgios do tipo escolhido. A lista e o mapa devem mostrar sempre os mesmos refúgios. | RF029 |
 
 Na Sprint 2, as regras foram conferidas com os requisitos não funcionais da Seção 3.3.3. Naquela conferência, a RN24 foi a única regra nova. Ela vem do RNF03, porque os prazos da RN05 e da RN11 são calculados a partir do intervalo de envio. Com o intervalo de 60 s usado nos dados simulados dos protótipos, uma leitura passa a ser considerada desatualizada depois de 120 s sem mensagem. As demais regras mantiveram o conteúdo e a numeração. O RF associado de cada uma foi conferido com a Seção 3.3.1, e os estados da RN08 ganharam a forma usada na mensagem do RNF06. Depois dessa conferência, as regras RN25 a RN31 passaram a tratar do aplicativo da população (localização só no aparelho, escolha do bairro, ordem por distância, dado nunca apresentado como atual, orientações e filtros) e das coordenadas do refúgio, e a RN18 passou a citar o aplicativo.
+
+Na Sprint 3, os valores das regras foram conferidos de novo com os RNF da Seção 3.3.3 e com os protótipos. O intervalo mínimo de 30 s da RN24 é o mesmo atraso máximo de 30 s do RNF03, e todos os 14 dispositivos dos dados simulados usam intervalo de 60 s, acima desse mínimo. Os prazos de duas vezes o intervalo de envio da RN05 e da RN11 partem desse mesmo intervalo, e por isso nenhum dispositivo que envia dentro do atraso do RNF03 aparece como desatualizado. As faixas da RN02 são as mesmas das leituras de fronteira do RNF01 (28,9 °C e 29 °C para a atenção, 32 °C para o grave e 40% e 30% para a umidade) e as do firmware do Wokwi. A faixa de leitura da RN01 passou a seguir o sensor de cada protótipo.
+
+As regras descrevem o comportamento exigido da solução, e nem todo esse comportamento já foi verificado no protótipo físico. O firmware da Sprint 3 (sprint-03_esp32_v03) passou a usar as faixas da RN02, com 29 °C para a atenção, e a conferir a temperatura e a umidade antes de classificar. Ele aceita temperaturas entre −40 °C e 80 °C, que é a faixa do DHT22, enquanto a RN01 prevê até 85 °C para o AHT10, e por isso uma leitura entre 80 °C e 85 °C seria descartada pelo firmware e aceita pela regra. O envio ao broker a cada 30 s respeita o mínimo da RN24. A conformidade do protótipo físico com a RN01 e a RN02 ainda depende da execução dos casos de atenção e grave restantes (CT13 a CT16) da Seção 3.4.2. A coluna de RF associado foi conferida com a Seção 3.3.1, e todas as regras citam RF existentes, nenhuma cita o RF007. Nenhuma regra nova foi criada, porque os valores dos RNF que ainda não têm regra, como os 99% de disponibilidade do RNF04 e os 30 min de instalação do RNF08, são metas de qualidade medidas em teste, e não decisões de negócio.
 
 ### 3.3.3. Requisitos Não Funcionais segundo a ISO/IEC 25010 (sprints 2 a 5)
 
@@ -735,106 +765,214 @@ Os requisitos não funcionais (RNF) descrevem como a solução deve funcionar, e
 
 | ID | Característica da ISO/IEC 25010 | Requisito | Métrica ou critério de teste | Justificativa |
 |----|---------------------------------|-----------|------------------------------|---------------|
-| RNF01 | Adequação funcional, na subcaracterística correção funcional, que é entregar o resultado certo | O nível de conforto exibido pelo dispositivo deve corresponder às faixas da RN02 em toda leitura válida. Nenhum nível de conforto deve ser exibido quando a leitura for inválida, conforme a RN01. | Passa se 100% das leituras de fronteira do CT-RN02 (28,9 °C e 40%, 29 °C e 40%, 32 °C e 50%, 25 °C e 29%) e dos casos CT01 a CT06 resultarem no nível esperado, e se nenhum nível for exibido nos casos de falha do sensor (CT-RN01 e CT09). Uma única classificação errada reprova o requisito. No protótipo Wokwi, os casos CT01 a CT06 e CT09 da Seção 3.4.1 já foram executados com o resultado esperado. | O TAPI pede uma solução para monitorar e comunicar as condições de conforto térmico dos refúgios (SEMASA, 2026a). O nível exibido é a informação que a pessoa usa para decidir se permanece ou segue (Seção 1.3). Uma classificação errada pode levar Dona Cida a permanecer em uma condição grave acreditando que ela é confortável. |
+| RNF01 | Adequação funcional, na subcaracterística correção funcional, que é entregar o resultado certo | O nível de conforto exibido pelo dispositivo deve corresponder às faixas da RN02 em toda leitura válida. Nenhum nível de conforto deve ser exibido quando a leitura for inválida, conforme a RN01. | Passa se 100% das leituras de fronteira do CT-RN02 (28,9 °C e 40%, 29 °C e 40%, 32 °C e 50%, 25 °C e 29%) e dos casos CT01 a CT06 resultarem no nível esperado, e se nenhum nível for exibido nos casos de falha do sensor (CT-RN01 e CT09). Uma única classificação errada reprova o requisito. No protótipo Wokwi, os casos CT01 a CT06 e CT09 da Seção 3.4.1 já foram executados com o resultado esperado. No protótipo físico, o CT11 da Seção 3.4.2 confirmou o nível confortável e o CT17 confirmou que nenhum nível é exibido durante a falha do AHT10, e as leituras de fronteira ainda não foram executadas. | O TAPI pede uma solução para monitorar e comunicar as condições de conforto térmico dos refúgios (SEMASA, 2026a). O nível exibido é a informação que a pessoa usa para decidir se permanece ou segue (Seção 1.3). Uma classificação errada pode levar Dona Cida a permanecer em uma condição grave acreditando que ela é confortável. |
 | RNF02 | Usabilidade, nas subcaracterísticas reconhecibilidade da adequação e operabilidade, que são perceber que a interface atende à necessidade e conseguir usá-la sem ajuda | A pessoa no refúgio deve identificar o nível de conforto sem tocar no dispositivo e sem precisar interpretar os valores de temperatura e umidade. O nível deve ser comunicado pela cor do LED e pelo nome do nível no display, para que a cor não seja o único sinal. | Teste com pelo menos cinco pessoas que não participaram do projeto, sem explicação prévia e a cerca de 1 m do dispositivo. Passa se, em cada um dos três níveis (confortável, atenção e grave), pelo menos quatro das cinco pessoas identificarem o nível correto em até 10 segundos, sem interagir com o aparelho. Esta meta é uma proposta do grupo e será validada no protótipo físico. | O TAPI pede que o dispositivo ofereça informações simples, para que a população compreenda as condições de conforto térmico do local (SEMASA, 2026a). A RN03 exige comunicar o nível sem depender da leitura dos valores numéricos. Dona Cida, de 68 anos, lê a interface local durante uma onda de calor e não tem por que manusear o aparelho (Seção 3.2.1). |
-| RNF03 | Eficiência de desempenho, na subcaracterística comportamento temporal, que é o tempo que o sistema leva para responder | No refúgio, o display e o LED devem mostrar o nível de conforto da nova condição em até 3 s depois que a temperatura ou a umidade mudar. No dashboard, cada leitura deve aparecer em até 30 s depois do momento da coleta registrado pelo dispositivo, com a rede WiFi disponível. Cada envio leva a leitura feita no ciclo anterior à publicação, por isso o limite vale qualquer que seja o intervalo de envio configurado. As leituras guardadas durante a falta de WiFi e enviadas depois da reconexão (RN20) ficam fora desse limite. O relógio do dispositivo é acertado pelo protocolo NTP a cada conexão à rede (MILLS et al., 2010), para que o momento da coleta e o horário do painel tenham a mesma referência. | No local, o tempo é medido do ajuste da temperatura ou da umidade no sensor até a troca do nível no display e no LED, nos casos CT01 a CT06. Passa se todos ficarem em até 3 s, valor que soma o ciclo de leitura de 2 s do protótipo (Seção 3.4.1) a 1 s para a leitura do sensor e a atualização da tela. No dashboard, o tempo é a diferença entre o momento da coleta enviado na mensagem e o momento em que a leitura aparece no painel, com os dois relógios sincronizados por NTP, medida em 20 envios seguidos. Passa se pelo menos 19 dos 20 envios ficarem em até 30 s. O limite do dashboard é uma meta do grupo e será validado quando o envio por MQTT estiver implementado. | O TAPI pede o monitoramento das condições dos pontos em tempo real (SEMASA, 2026a). Quando Dona Cida chega ao refúgio, o display precisa mostrar a condição daquele momento, e não a de minutos antes. Alice Nunes acompanha vários refúgios pelo painel e precisa de leituras recentes para decidir onde agir (Seção 3.2.1). |
-| RNF04 | Confiabilidade, nas subcaracterísticas disponibilidade, tolerância a falhas e recuperabilidade, que são funcionar quando necessário, continuar funcionando diante de uma falha e voltar ao normal depois dela | O dispositivo deve medir, classificar e exibir o nível de conforto de forma contínua enquanto estiver ligado, em qualquer época do ano (RN19). Sem WiFi, a medição e a exibição local devem continuar, e as leituras enviadas depois da reconexão devem manter o momento original da coleta (RN20). Depois de uma queda de energia, o dispositivo deve voltar a medir e exibir sozinho, sem que alguém precise mexer nele. | O teste roda no protótipo físico por 72 h seguidas, com o registro de cada ciclo no Monitor Serial. Passa se pelo menos 99% dos ciclos esperados tiverem leitura registrada, contando apenas o tempo em que o dispositivo está alimentado. Durante o teste, o WiFi é desligado por 30 min, e passa se nenhum ciclo deixar de atualizar o display nesse tempo e se as leituras enviadas depois mantiverem o momento da coleta. A alimentação também é cortada e religada três vezes. Esses cortes ficam fora da conta dos 99% e são avaliados à parte, e passa se em todos o display voltar a mostrar uma leitura em até 60 s, sem nenhum comando manual. As metas de 99% e de 60 s são propostas do grupo e serão validadas no protótipo físico. A recuperação depois da desconexão do sensor segue o caso CT17 da Seção 3.4.2. | O TAPI prevê a instalação em espaços externos, sujeitos a sol, chuva e variações de temperatura, e pede alimentação e conectividade adequadas ao local (SEMASA, 2026a). Nessas condições, a queda de rede e de energia é esperada, e o refúgio não pode ficar sem informação por isso. A RN19 exige o monitoramento durante todo o ano, e a RN20 exige que o dispositivo continue funcionando no local sem WiFi. Para Dona Cida, o display é a única fonte de informação no refúgio. Para Alice Nunes, um dispositivo que volta sozinho evita deslocar a equipe de manutenção a cada queda de energia. |
+| RNF03 | Eficiência de desempenho, na subcaracterística comportamento temporal, que é o tempo que o sistema leva para responder | No refúgio, o display e o LED devem mostrar o nível de conforto da nova condição em até 3 s depois que a temperatura ou a umidade mudar. No dashboard, cada leitura deve aparecer em até 30 s depois do momento da coleta registrado pelo dispositivo, com a rede WiFi disponível. Cada envio leva a leitura feita no ciclo anterior à publicação, por isso o limite vale qualquer que seja o intervalo de envio configurado. As leituras guardadas durante a falta de WiFi e enviadas depois da reconexão (RN20) ficam fora desse limite. O relógio do dispositivo é acertado pelo protocolo NTP a cada conexão à rede (MILLS et al., 2010), para que o momento da coleta e o horário do painel tenham a mesma referência. | No local, o tempo é medido do ajuste da temperatura ou da umidade no sensor até a troca do nível no display e no LED, nos casos CT01 a CT06. Passa se todos ficarem em até 3 s, valor que soma o ciclo de leitura de 2 s usado nas duas versões do firmware (Seções 3.4.1 e 3.4.2) a 1 s para a leitura do sensor e a atualização da tela. No dashboard, o tempo é a diferença entre o momento da coleta enviado na mensagem e o momento em que a leitura aparece no painel, com os dois relógios sincronizados por NTP, medida em 20 envios seguidos. Passa se pelo menos 19 dos 20 envios ficarem em até 30 s. O limite do dashboard é uma meta do grupo e será validado quando o envio por MQTT estiver implementado. | O TAPI pede o monitoramento das condições dos pontos em tempo real (SEMASA, 2026a). Quando Dona Cida chega ao refúgio, o display precisa mostrar a condição daquele momento, e não a de minutos antes. Alice Nunes acompanha vários refúgios pelo painel e precisa de leituras recentes para decidir onde agir (Seção 3.2.1). |
+| RNF04 | Confiabilidade, nas subcaracterísticas disponibilidade, tolerância a falhas e recuperabilidade, que são funcionar quando necessário, continuar funcionando diante de uma falha e voltar ao normal depois dela | O dispositivo deve medir, classificar e exibir o nível de conforto de forma contínua enquanto estiver ligado, em qualquer época do ano (RN19). Sem WiFi, a medição e a exibição local devem continuar, e as leituras enviadas depois da reconexão devem manter o momento original da coleta (RN20). Depois de uma queda de energia, o dispositivo deve voltar a medir e exibir sozinho, sem que alguém precise mexer nele. | O teste roda no protótipo físico por 72 h seguidas, com o registro de cada ciclo no Monitor Serial. Passa se pelo menos 99% dos ciclos esperados tiverem leitura registrada, contando apenas o tempo em que o dispositivo está alimentado. Durante o teste, o WiFi é desligado por 30 min, e passa se nenhum ciclo deixar de atualizar o display nesse tempo e se as leituras enviadas depois mantiverem o momento da coleta. A alimentação também é cortada e religada três vezes. Esses cortes ficam fora da conta dos 99% e são avaliados à parte, e passa se em todos o display voltar a mostrar uma leitura em até 60 s, sem nenhum comando manual. As metas de 99% e de 60 s são propostas do grupo e serão validadas no protótipo físico. A recuperação depois da desconexão do sensor segue o caso CT17 da Seção 3.4.2, já executado. Nele, o display indicou a falha do AHT10 e as leituras voltaram depois que a conexão do sensor foi restabelecida. O teste de 72 h, a falta de WiFi e os cortes de energia ainda não foram executados. | O TAPI prevê a instalação em espaços externos, sujeitos a sol, chuva e variações de temperatura, e pede alimentação e conectividade adequadas ao local (SEMASA, 2026a). Nessas condições, a queda de rede e de energia é esperada, e o refúgio não pode ficar sem informação por isso. A RN19 exige o monitoramento durante todo o ano, e a RN20 exige que o dispositivo continue funcionando no local sem WiFi. Para Dona Cida, o display é a única fonte de informação no refúgio. Para Alice Nunes, um dispositivo que volta sozinho evita deslocar a equipe de manutenção a cada queda de energia. |
 | RNF05 | Segurança, nas subcaracterísticas confidencialidade, integridade, autenticidade e responsabilização, que são proteger os dados de quem não tem acesso, impedir alterações indevidas, confirmar a origem de cada mensagem e registrar quem fez cada acesso | A plataforma deve aceitar leituras apenas de devices cadastrados que se conectem ao broker com identificador e chave válidos (RF012). O dashboard deve abrir apenas com credencial individual de servidor cadastrado (RF014 e RN12), com a senha guardada em hash, e cada acesso deve ficar registrado. A comunicação entre dispositivo, broker, plataforma e dashboard deve ser criptografada. O dispositivo não deve coletar dado pessoal de quem usa o refúgio (RN18), e o display não deve mostrar chave, senha ou configuração de rede (RN21). | O requisito passa somente se cinco testes passarem. No primeiro, 10 conexões com chave inválida e 10 com identificador não cadastrado tentam publicar no broker, e passa se as 20 forem recusadas e nenhuma leitura entrar no histórico. No segundo, cada página do dashboard é aberta sem login, e passa se todas levarem à tela de acesso sem mostrar dados. No terceiro, o tráfego entre o dispositivo e o broker e entre o navegador e o dashboard é capturado, e passa se nenhuma leitura, chave ou senha aparecer em texto legível. No quarto, o banco de dados é consultado, e passa se nenhuma senha estiver guardada em texto puro e se cada acesso ao dashboard tiver usuário, data e hora registrados. No quinto, as mensagens do dispositivo e as telas do display são conferidas, e passa se não houver nenhum campo além dos previstos na RN08, nenhuma chave nas mensagens nem no histórico exportado (RNF06) e nenhuma chave ou configuração de rede à vista. Os testes serão executados quando a plataforma estiver implementada. | O TAPI exclui a identificação de usuários e a coleta de dados pessoais e permite restringir informações que comprometam a segurança dos equipamentos (SEMASA, 2026a). A LGPD exige medidas de segurança para proteger os dados pessoais, que nesta solução são os dos servidores cadastrados no painel (BRASIL, 2018). A Política de Privacidade da Seção 3.1.6 já prevê senha com hash, chave por dispositivo e registro de acessos, e deixa a criptografia da comunicação para este requisito. Para Alice Nunes, a chave do device garante que cada leitura do painel veio do refúgio indicado. |
 | RNF06 | Compatibilidade, na subcaracterística interoperabilidade, que é trocar dados com outros sistemas e usar os dados recebidos | Dispositivo e plataforma devem trocar mensagens pelo protocolo MQTT na versão 3.1.1 (OASIS, 2014), com um tópico próprio para cada device. Cada mensagem deve ser um objeto JSON (BRAY, 2017) com cinco campos, que são o identificador do dispositivo, *temperatura_c* (número ou nulo), *umidade_pct* (número ou nulo), *coletada_em* (data e hora no formato ISO 8601, com o fuso horário) e *estado_operacional* (*em_operacao* ou *falha_sensor*). Os nomes e os tipos seguem o contrato de dados dos protótipos do dashboard e do app. A chave do device não faz parte da mensagem, porque vai na conexão (RF012), e por isso também não aparece no histórico. A plataforma deve permitir exportar o histórico no mesmo formato JSON, para uma futura integração com sistemas municipais. | Uma mensagem de cada estado (*em_operacao* e *falha_sensor*) é publicada a partir do dispositivo e lida com um cliente MQTT independente da plataforma, como o mosquitto_sub. Passa se as duas mensagens forem JSON válido, tiverem os cinco campos com os tipos previstos e trouxerem temperatura e umidade nulas no estado de falha (RN08). O histórico exportado de um refúgio é aberto em uma ferramenta comum de leitura de JSON, e passa se cada leitura tiver os mesmos cinco campos e nenhuma chave do device. Os testes serão executados quando o envio por MQTT estiver implementado. | O TAPI pede que se avalie a integração com bases de dados ou sistemas municipais existentes (SEMASA, 2026a). Um protocolo aberto e um formato de mensagem fixo deixam essa integração possível sem mudar o dispositivo. O formato único também mantém o dashboard e o app coerentes com o que o dispositivo envia, e a RN08 define os campos que cada registro precisa ter. |
-| RNF07 | Manutenibilidade, nas subcaracterísticas modularidade e modificabilidade, que são separar o sistema em partes independentes e permitir mudanças sem criar defeitos | No firmware, a leitura do sensor deve ficar em um módulo próprio, separado da classificação, do display, dos avisos e do envio. Trocar o sensor de temperatura e umidade (DHT22, AHT10 ou BME280) deve exigir mudança apenas nesse módulo e nos limites de validação da RN01. Os parâmetros configuráveis (ciclo de leitura, intervalo de envio, faixas da RN02, endereço do broker e rede WiFi) devem ficar reunidos em um único arquivo de configuração. | Na troca de sensor, os arquivos alterados são contados pelo histórico do Git. Passa se a mudança ficar restrita ao módulo do sensor e ao arquivo de configuração, e se os casos CT01 a CT06 continuarem com o resultado esperado sem nenhuma outra alteração. Na troca de parâmetro, cada um dos cinco parâmetros é alterado uma vez. Passa se cada alteração exigir mudar só uma linha do arquivo de configuração e se o novo valor aparecer no comportamento do dispositivo (por exemplo, o Monitor Serial passa a registrar uma leitura a cada novo ciclo). A troca do DHT22 do Wokwi pelo AHT10 no protótipo físico (Seção 3.4.2) é o primeiro caso a conferir. | O TAPI pede a documentação dos sensores utilizados e das possibilidades de evolução da solução (SEMASA, 2026a). O sensor já mudou uma vez, do DHT22 para o AHT10, e o BME280 segue em avaliação na BOM (Seção 3.1.7). As faixas de conforto também devem mudar quando o SEMASA e a Secretaria de Saúde validarem a RN02. Se cada mudança dessas exigir reescrever o firmware, o risco de criar defeitos em funções que já foram testadas aumenta. |
-| RNF08 | Portabilidade, nas subcaracterísticas adaptabilidade e instalabilidade, que são funcionar em outros ambientes e ser instalado com facilidade | Um novo dispositivo deve poder ser instalado em outro refúgio com o mesmo firmware, apenas com configuração (identificador, chave, rede WiFi e broker) e com o cadastro do device no painel (RF011 e RF012), sem alteração de código. O dispositivo deve funcionar com as duas fontes de alimentação previstas na BOM, que são a fonte de 12 V e a bateria de 9 V, ambas reduzidas para 5 V pelo conversor LM2596 (Seção 3.1.7). | Uma pessoa que não montou o primeiro dispositivo instala um segundo seguindo o manual, do cadastro no painel até a primeira leitura no display e no dashboard. Passa se a instalação terminar em até 30 min, sem alteração de código e sem ajuda de quem desenvolveu a solução. O dispositivo também é ligado uma vez em cada fonte prevista, e passa se medir, classificar e exibir o nível com as duas. O limite de 30 min é uma meta do grupo e será validado com o protótipo físico e o manual. | O TAPI prevê a instalação em Pontos de Sombra e em outros espaços externos e pede a documentação das possibilidades de replicação (SEMASA, 2026a). O projeto-piloto *Santo André contra o calor extremo* trata de vários refúgios em bairros diferentes (SEMASA, 2026b). Se cada novo ponto exigir uma versão própria do firmware, Alice Nunes passa a depender da equipe de desenvolvimento para ampliar a rede (Seção 3.2.1). |
+| RNF07 | Manutenibilidade, nas subcaracterísticas modularidade e modificabilidade, que são separar o sistema em partes independentes e permitir mudanças sem criar defeitos | No firmware, a leitura do sensor deve ficar em um módulo próprio, separado da classificação, do display, dos avisos e do envio. Trocar o sensor de temperatura e umidade (DHT22, AHT10 ou BME280) deve exigir mudança apenas nesse módulo e nos limites de validação da RN01. Os parâmetros configuráveis (ciclo de leitura, intervalo de envio, faixas da RN02, endereço do broker e rede WiFi) devem ficar reunidos em um único arquivo de configuração. | Na troca de sensor, os arquivos alterados são contados pelo histórico do Git. Passa se a mudança ficar restrita ao módulo do sensor e ao arquivo de configuração, e se os casos CT01 a CT06 continuarem com o resultado esperado sem nenhuma outra alteração. Na troca de parâmetro, cada um dos cinco parâmetros é alterado uma vez. Passa se cada alteração exigir mudar só uma linha do arquivo de configuração e se o novo valor aparecer no comportamento do dispositivo (por exemplo, o Monitor Serial passa a registrar uma leitura a cada novo ciclo). Na troca do DHT22 do Wokwi pelo AHT10 do protótipo físico (Seção 3.4.2), o firmware passou a ser uma nova versão, com a leitura do sensor, a classificação e os displays no mesmo arquivo e os parâmetros no início dele. Essa troca, portanto, ainda não atende ao critério, que continua como meta para a próxima versão do firmware. | O TAPI pede a documentação dos sensores utilizados e das possibilidades de evolução da solução (SEMASA, 2026a). O sensor já mudou uma vez, do DHT22 para o AHT10, e o BME280 segue em avaliação na BOM (Seção 3.1.7). As faixas de conforto também devem mudar quando o SEMASA e a Secretaria de Saúde validarem a RN02. Se cada mudança dessas exigir reescrever o firmware, o risco de criar defeitos em funções que já foram testadas aumenta. |
+| RNF08 | Portabilidade, nas subcaracterísticas adaptabilidade e instalabilidade, que são funcionar em outros ambientes e ser instalado com facilidade | Um novo dispositivo deve poder ser instalado em outro refúgio com o mesmo firmware, apenas com configuração (identificador, chave, rede WiFi e broker) e com o cadastro do device no painel (RF011 e RF012), sem alteração de código. O dispositivo deve funcionar com as duas fontes de alimentação previstas na BOM, que são a fonte de 12 V, reduzida para 5 V pelo conversor LM2596, e a bateria de lítio 18650, com módulo carregador UPS de 5 V (Seção 3.1.7). A ligação do módulo carregador JL-1P com a fonte de 12 V e com a chave seletora ainda é uma proposta a validar, e por isso a alimentação por rede e bateria ainda não é a configuração em operação. | Uma pessoa que não montou o primeiro dispositivo instala um segundo seguindo o manual, do cadastro no painel até a primeira leitura no display e no dashboard. Passa se a instalação terminar em até 30 min, sem alteração de código e sem ajuda de quem desenvolveu a solução. O dispositivo também é ligado uma vez em cada fonte prevista, e passa se medir, classificar e exibir o nível com as duas. O limite de 30 min é uma meta do grupo e será validado com o protótipo físico e o manual. | O TAPI prevê a instalação em Pontos de Sombra e em outros espaços externos e pede a documentação das possibilidades de replicação (SEMASA, 2026a). O projeto-piloto *Santo André contra o calor extremo* trata de vários refúgios em bairros diferentes (SEMASA, 2026b). Se cada novo ponto exigir uma versão própria do firmware, Alice Nunes passa a depender da equipe de desenvolvimento para ampliar a rede (Seção 3.2.1). |
 
-As oito características da ISO/IEC 25010:2011 têm um requisito cada uma, do RNF01 ao RNF08. Até esta etapa, apenas parte do RNF01 foi verificada, com os casos CT01 a CT06 e CT09 executados no Wokwi. Os demais critérios dependem do protótipo físico, do envio por MQTT ou da plataforma, e os limites marcados como meta serão confirmados ou ajustados quando esses testes forem executados.
+As oito características da ISO/IEC 25010:2011 têm um requisito cada uma, do RNF01 ao RNF08. Até a Sprint 3, só o RNF01 e o RNF04 têm parte do critério verificada em teste executado. Os demais critérios dependem do protótipo físico, do envio por MQTT ou da plataforma, e os limites marcados como meta serão confirmados ou ajustados quando esses testes forem executados.
+
+| RNF | Já verificado | Ainda a verificar |
+|-----|---------------|-------------------|
+| RNF01 | Níveis corretos nos casos CT01 a CT06 e nenhum nível na falha do sensor (CT09), no Wokwi. Nível confortável (CT11) e nenhum nível na falha do AHT10 (CT17), no protótipo físico. | Leituras de fronteira do CT-RN02 e casos de atenção e grave (CT12 a CT16) no protótipo físico. |
+| RNF02 | Nada até esta etapa. | Teste com cinco pessoas nos três níveis, no protótipo físico. |
+| RNF03 | Nada até esta etapa. O ciclo de leitura de 2 s está no firmware, mas o tempo até a troca do nível ainda não foi medido. | Tempo local de até 3 s nos casos CT01 a CT06 e tempo de até 30 s até o dashboard, depois do envio por MQTT. |
+| RNF04 | Volta das leituras depois da falha do AHT10 (CT17), no protótipo físico. | Teste de 72 h, 30 min sem WiFi e três cortes de energia. |
+| RNF05 | Nada até esta etapa. | Os cinco testes de segurança, com a plataforma implementada. |
+| RNF06 | Nada até esta etapa. O formato da mensagem já é o mesmo do contrato de dados dos protótipos web. | Mensagens dos dois estados lidas por um cliente MQTT independente e exportação do histórico. |
+| RNF07 | Nada até esta etapa. A troca do DHT22 pelo AHT10 gerou uma nova versão do firmware. | Troca de sensor e de parâmetros na próxima versão do firmware, com a contagem dos arquivos alterados. |
+| RNF08 | Nada até esta etapa. | Instalação de um segundo dispositivo seguindo o manual e uso das duas fontes da BOM. |
 
 ### 3.3.4. Matriz de Rastreabilidade (RTM) (sprints 1 a 5)
 
-A matriz relaciona as personas da Seção 3.2.1 aos requisitos funcionais, às regras de negócio e aos casos especificados no [planejamento de testes](outros/planejamento-rn-rtm.md). Os casos CT-RN verificam diretamente cada regra de negócio, enquanto os casos CT-RF complementam os comportamentos funcionais que não são totalmente cobertos por uma RN isolada. No protótipo Wokwi, CT01, CT03, CT07 e CT09 têm capturas nas Figuras 14 a 17; CT02, CT04, CT05, CT06, CT08 e CT10 têm resultados registrados no Monitor Serial na Seção 3.4.1. CT07 e CT08 documentam a versão da Sprint 1, que ainda incluía aviso sonoro. Os CTs físicos CT11–CT22 complementam o rastreamento na Sprint 2. Há evidências de execução física para CT11, CT17 e CT19 na Seção 3.4.2; CT12–CT16, CT18 e CT20–CT22 permanecem pendentes. A tabela também mantém visível a lacuna de rastreabilidade do GPS: o módulo está no escopo, mas ainda não há RF específico para posição ou diagnóstico do receptor. A matriz identifica as evidências disponíveis e mantém como planejados os testes de integração e de sprints futuras. Os requisitos não funcionais da Seção 3.3.3 aparecem em uma segunda tabela, cada um com o caso CT-RNF que verifica sua métrica. Os requisitos do aplicativo (RF026 a RF032) e o cadastro de refúgios com coordenadas (RF011) têm como evidência os casos automatizados dos protótipos web CT-A e CT-D, descritos em [casos-de-teste.md](../assets/prototipos/evidencias/casos-de-teste.md).
+A matriz relaciona as personas da Seção 3.2.1 aos requisitos funcionais, às regras de negócio e aos casos especificados no [planejamento de testes](outros/planejamento-rn-rtm.md). Os casos CT-RN verificam diretamente cada regra de negócio, enquanto os casos CT-RF complementam os comportamentos funcionais que não são totalmente cobertos por uma RN isolada. No protótipo Wokwi, CT01, CT03, CT07 e CT09 têm capturas nas Figuras 15 a 18; CT02, CT04, CT05, CT06, CT08 e CT10 têm resultados registrados no Monitor Serial na Seção 3.4.1. CT07 e CT08 documentam a versão da Sprint 1, que ainda incluía aviso sonoro. Os CTs físicos CT11–CT22 complementam o rastreamento na Sprint 2. Há evidências de execução física para CT11, CT12, CT17, CT19 e CT20 na Seção 3.4.2; CT13–CT16, CT18 e CT21–CT22 permanecem pendentes. A matriz também mantém visível a lacuna de rastreabilidade do GPS, que está no escopo, mas ainda não tem RF específico para posição ou diagnóstico do receptor. A matriz identifica as evidências disponíveis e mantém como planejados os testes de integração e de sprints futuras. Os requisitos não funcionais da Seção 3.3.3 aparecem em uma segunda tabela, cada um com o caso CT-RNF que verifica sua métrica. Os requisitos do aplicativo (RF026 a RF032) e os do dashboard já presentes no protótipo web (RF011, RF014, RF015, RF016, RF018 e RF019) têm como evidência os casos automatizados CT-A e CT-D, descritos em [casos-de-teste.md](outros/evidencias/prototipo-web/casos-de-teste.md). O RF007 e a RN15, retirados na Sprint 2 junto com o aviso sonoro, não aparecem na matriz, e o caso CT-RN15 também saiu do planejamento de testes.
 
 | Persona | RF | RN aplicável | Caso de Teste | Evidência ou status da evidência |
 |---------|----|-------------|---------------|---------------------------------|
-| Dona Cida | RF001 | RN01 e RN19 | CT-RN01 e CT-RN19; Wokwi CT01 e CT09; físico CT11, CT12, CT14 e CT16; continuidade de leitura em CT18, CT19 e CT22 | Wokwi: CT01 Figura 14 e CT09 Figura 17. CT11: Figura 18 e vídeo dos CT11 e CT19 na Seção 3.4.2; estado confortável, LED verde e leituras climáticas compatíveis. CT19: vídeo registra a continuidade das leituras sem dados úteis do GPS. Outros CTs físicos pendentes. |
-| Dona Cida | RF002 | RN01 e RN19 | CT-RN01 e CT-RN19; Wokwi CT01 e CT09; físico CT11, CT13, CT15 e CT16; continuidade de leitura em CT18, CT19 e CT22 | Wokwi: CT01 Figura 14 e CT09 Figura 17. CT11: displays mostram aproximadamente 23,1 °C e 52% UR; o Serial registra cerca de 23,06 °C e 51,67% UR em momento próximo. CT19: continuidade das leituras durante ausência de dados úteis do GPS. Outros CTs físicos pendentes. |
-| Dona Cida e Willy Moussa | RF003 | RN01 e RN09 | CT-RN01 e CT-RN09; Wokwi CT09 e CT10; físico CT17 | Wokwi: CT09 Figura 17 e CT10 registro do Monitor Serial na Seção 3.4.1. CT17: vídeo na Seção 3.4.2 registra a falha do AHT10 indicada no OLED e pelo LED amarelo, seguida pela retomada das leituras após reconexão/reinicialização. |
-| Dona Cida | RF004 | RN01, RN02, RN06 e RN19 | CT-RN01, CT-RN02, CT-RN06 e CT-RN19; Wokwi CT01–CT06; físico CT11–CT16; continuidade do estado climático em CT18, CT19 e CT22 | Wokwi: CT01 Figura 14; CT03 Figura 15 e log de 32,0 °C; CT02 e CT04–CT06 registros do Monitor Serial na Seção 3.4.1. CT11: Figura 18 e vídeo mostram CONFORTAVEL, LED verde e leituras na faixa esperada. CT19 registra a continuidade das leituras durante a ausência de dados úteis do GPS. CTs restantes pendentes. |
-| Dona Cida | RF005 | RN03, RN06, RN19 e RN21 | CT-RN03, CT-RN06, CT-RN19 e CT-RN21; Wokwi CT01–CT06, CT09 e CT10; físico CT11–CT22 | Wokwi: CT01 Figura 14, CT09 Figura 17 e registros do Monitor Serial na Seção 3.4.1. CT11: Figura 18 e vídeo confirmam CONFORTAVEL e LED verde; as leituras dos displays e do Serial são compatíveis por arredondamento nos momentos registrados. CT17 e CT19 têm evidências em vídeo; CT12–CT16, CT18 e CT20–CT22 permanecem pendentes. CT20 verifica a continuidade das leituras no Serial e da sinalização por LED durante a falha do LCD; não comprova o próprio display nem pressupõe detecção elétrica da desconexão. CT21 verifica a sinalização por LED. As integrações permanecem planejadas para a Sprint 3. |
-| Dona Cida | RF006 | RN04, RN06 e RN21 | CT-RN04, CT-RN06 e CT-RN21 | Orientações planejadas para a Sprint 2 e restrições de integração para a Sprint 3; sem evidência disponível. |
+| Dona Cida | RF001 | RN01 e RN19 | CT-RN01 e CT-RN19; Wokwi CT01 e CT09; físico CT11, CT12, CT14 e CT16; continuidade de leitura em CT18, CT19 e CT22 | Wokwi: CT01 Figura 15 e CT09 Figura 18. CT11: Figura 19 e vídeo dos CT11 e CT19 na Seção 3.4.2; estado confortável, LED verde e leituras climáticas compatíveis. CT19: vídeo registra a continuidade das leituras sem dados úteis do GPS. Outros CTs físicos pendentes. |
+| Dona Cida | RF002 | RN01 e RN19 | CT-RN01 e CT-RN19; Wokwi CT01 e CT09; físico CT11, CT13, CT15 e CT16; continuidade de leitura em CT18, CT19 e CT22 | Wokwi: CT01 Figura 15 e CT09 Figura 18. CT11: displays mostram aproximadamente 23,1 °C e 52% UR; o Serial registra cerca de 23,06 °C e 51,67% UR em momento próximo. CT19: continuidade das leituras durante ausência de dados úteis do GPS. Outros CTs físicos pendentes. |
+| Dona Cida e Willy Moussa | RF003 | RN01 e RN09 | CT-RN01 e CT-RN09; Wokwi CT09 e CT10; físico CT17 | Wokwi: CT09 Figura 18 e CT10 registro do Monitor Serial na Seção 3.4.1. CT17: vídeo na Seção 3.4.2 registra a falha do AHT10 indicada no OLED e pelo LED amarelo, seguida pela retomada das leituras após reconexão/reinicialização. |
+| Dona Cida | RF004 | RN01, RN02, RN06 e RN19 | CT-RN01, CT-RN02, CT-RN06 e CT-RN19; Wokwi CT01–CT06; físico CT11–CT16; continuidade do estado climático em CT18, CT19 e CT22 | Wokwi: CT01 Figura 15; CT03 Figura 16 e log de 32,0 °C; CT02 e CT04–CT06 registros do Monitor Serial na Seção 3.4.1. CT11: Figura 19 e vídeo mostram CONFORTAVEL, LED verde e leituras na faixa esperada. CT19 registra a continuidade das leituras durante a ausência de dados úteis do GPS. CTs restantes pendentes. No protótipo físico, a classificação está parcial, porque só o nível confortável foi testado. O firmware da Sprint 3 já usa 29 °C como limite de atenção, igual à RN02, e os casos CT13 a CT16 seguem pendentes. |
+| Dona Cida | RF005 | RN03, RN06, RN19 e RN21 | CT-RN03, CT-RN06, CT-RN19 e CT-RN21; Wokwi CT01–CT06, CT09 e CT10; físico CT11–CT22 | Wokwi: CT01 Figura 15, CT09 Figura 18 e registros do Monitor Serial na Seção 3.4.1. CT11: Figura 19 e vídeo confirmam CONFORTAVEL e LED verde; as leituras dos displays e do Serial são compatíveis por arredondamento nos momentos registrados. CT12, CT17, CT19 e CT20 têm evidências em vídeo; CT13–CT16, CT18 e CT21–CT22 permanecem pendentes. No CT20, o OLED e os LEDs continuam funcionando com o LCD desconectado, e o Serial registra a ausência do módulo; a checagem do firmware detecta o módulo no barramento I2C, mas não comprova o funcionamento de um display conectado. CT21 verifica a sinalização por LED. As integrações permanecem planejadas para a Sprint 3. |
+| Dona Cida | RF006 | RN04, RN06 e RN21 | CT-RN04, CT-RN06 e CT-RN21 | Planejada. O display do protótipo físico ainda não exibe orientações, e a orientação no aplicativo é tratada no RF031. Sem evidência disponível. |
 | Dona Cida e Willy Moussa | RF008 | RN20 | CT-RN20 | Planejada para a Sprint 3; sem evidência disponível. |
 | Willy Moussa e Alice Nunes | RF009 | RN08, RN09, RN16 e RN18 | CT-RN08, CT-RN09, CT-RN16 e CT-RN18 | Planejada para a Sprint 3; sem evidência disponível. |
 | Willy Moussa e Alice Nunes | RF010 | RN20 e RN24 | CT-RN20, CT-RN24 e CT-RF010 | Planejada para a Sprint 3; sem evidência disponível. |
-| Alice Nunes e Willy Moussa | RF011 | RN07, RN12 e RN29 | CT-RN07, CT-RN12 e CT-RN29 | Planejada para a Sprint 3 na plataforma. Protótipo web: cadastro com coordenadas em CT-D10 e CT-D11 ([casos de teste](../assets/prototipos/evidencias/casos-de-teste.md)). |
+| Alice Nunes e Willy Moussa | RF011 | RN07, RN12 e RN29 | CT-RN07, CT-RN12 e CT-RN29 | Planejada para a Sprint 3 na plataforma. Protótipo web: cadastro com coordenadas em CT-D10 e CT-D11 ([casos de teste](outros/evidencias/prototipo-web/casos-de-teste.md)). |
 | Alice Nunes e Willy Moussa | RF012 | RN07, RN16 e RN21 | CT-RN07, CT-RN16 e CT-RN21 | Planejada para a Sprint 3; sem evidência disponível. |
 | Willy Moussa e Alice Nunes | RF013 | RN08, RN09, RN11 e RN17 | CT-RN08, CT-RN09, CT-RN11 e CT-RN17 | Planejada para a Sprint 3; sem evidência disponível. |
-| Alice Nunes | RF014 | RN12 e RN21 | CT-RN12 e CT-RN21 | Planejada para a Sprint 3; sem evidência disponível. |
-| Alice Nunes | RF015 | RN05, RN17, RN20 e RN24 | CT-RN05, CT-RN17, CT-RN20 e CT-RN24 | Planejada para a Sprint 3; sem evidência disponível. |
-| Alice Nunes | RF016 | RN10 | CT-RN10 e CT-RF016 | Planejada para a Sprint 3; sem evidência disponível. |
+| Alice Nunes | RF014 | RN12 e RN21 | CT-RN12 e CT-RN21 | Plataforma real planejada para a Sprint 3. Protótipo web: login, recusa de credencial e sessão expirada em CT-D01 a CT-D05 ([casos de teste](outros/evidencias/prototipo-web/casos-de-teste.md)). |
+| Alice Nunes | RF015 | RN05, RN17, RN20 e RN24 | CT-RN05, CT-RN17, CT-RN20 e CT-RN24 | Plataforma real planejada para a Sprint 3. Protótipo web: última leitura e marca de desatualizada em CT-D06 ([casos de teste](outros/evidencias/prototipo-web/casos-de-teste.md)). |
+| Alice Nunes | RF016 | RN10 | CT-RN10 e CT-RF016 | Plataforma real planejada para a Sprint 3. Protótipo web: histórico por período em CT-D08 ([casos de teste](outros/evidencias/prototipo-web/casos-de-teste.md)). |
 | Alice Nunes | RF017 | RN10, RN16 e RN20 | CT-RN10, CT-RN16 e CT-RN20 | Planejada para a Sprint 3; sem evidência disponível. |
-| Alice Nunes e Willy Moussa | RF018 | RN05, RN11, RN17 e RN24 | CT-RN05, CT-RN11, CT-RN17 e CT-RN24 | Planejada para a Sprint 3; sem evidência disponível. |
-| Willy Moussa e Alice Nunes | RF019 | RN11 e RN17 | CT-RN11 e CT-RN17 | Planejada para a Sprint 3; sem evidência disponível. |
+| Alice Nunes e Willy Moussa | RF018 | RN05, RN11, RN17 e RN24 | CT-RN05, CT-RN11, CT-RN17 e CT-RN24 | Plataforma real planejada para a Sprint 3. Protótipo web: status sem comunicação e com falha de sensor em CT-D06 e CT-D07 ([casos de teste](outros/evidencias/prototipo-web/casos-de-teste.md)). |
+| Willy Moussa e Alice Nunes | RF019 | RN11 e RN17 | CT-RN11 e CT-RN17 | Plataforma real planejada para a Sprint 3. Protótipo web: destaque dos devices com problema em CT-D07 ([casos de teste](outros/evidencias/prototipo-web/casos-de-teste.md)). |
 | Dona Cida e Willy Moussa | RF020 | RN13 e RN14 | CT-RN13 e CT-RN14 | Planejada para a Sprint 4; sem evidência disponível. |
 | Dona Cida e Willy Moussa | RF021 | RN23 | CT-RN23 | Planejada para a Sprint 4; sem evidência disponível. |
 | Dona Cida e Willy Moussa | RF022 | RN23 | CT-RN23 e CT-RF022 | Planejada para a Sprint 4; sem evidência disponível. |
 | Willy Moussa e Alice Nunes | RF023 | RN23 | CT-RN23 | Planejada para a Sprint 4; sem evidência disponível. |
 | Alice Nunes e Willy Moussa | RF024 | RN23 | CT-RN23 e CT-RF024 | Planejada para a Sprint 4; sem evidência disponível. |
 | Willy Moussa e Alice Nunes | RF025 | RN22 | CT-RN22 | Planejada para a Sprint 4; sem evidência disponível. |
-| Dona Cida e a população em geral | RF026 | RN18 e RN27 | CT-RN27 | Protótipo web: CT-A01, CT-A02 e CT-A10 ([casos de teste](../assets/prototipos/evidencias/casos-de-teste.md)). |
-| Dona Cida e a população em geral | RF027 | RN18 e RN25 | CT-RN25 | Protótipo web: CT-A10 e CT-A11 ([casos de teste](../assets/prototipos/evidencias/casos-de-teste.md)). A varredura de privacidade do código do app está em `src/compartilhado/src/localizacao.test.ts`. |
-| Dona Cida e a população em geral | RF028 | RN18 e RN26 | CT-RN26 | Protótipo web: CT-A02, CT-A03 e CT-A11 ([casos de teste](../assets/prototipos/evidencias/casos-de-teste.md)). |
-| Dona Cida e a população em geral | RF029 | RN02 e RN31 | CT-RN31 e CT-RF029 | Protótipo web: CT-A04 e CT-A05 ([casos de teste](../assets/prototipos/evidencias/casos-de-teste.md)). O mapa e o mapa de calor foram conferidos no navegador, sem captura. |
-| Dona Cida e a população em geral | RF030 | RN02, RN21 e RN28 | CT-RN28 e CT-RF030 | Protótipo web: CT-A06 a CT-A09 ([casos de teste](../assets/prototipos/evidencias/casos-de-teste.md)). O texto do detalhe em cada situação está em `src/app/src/detalhe.test.ts`. |
-| Dona Cida e a população em geral | RF031 | RN04, RN06 e RN30 | CT-RN30 | Protótipo web: orientação de cada nível em `src/app/src/detalhe.test.ts`. O texto ainda precisa ser validado com o SEMASA. |
-| Dona Cida e a população em geral | RF032 | RN05, RN11, RN17, RN20 e RN28 | CT-RN28 | Protótipo web: CT-A07 e CT-A08 ([casos de teste](../assets/prototipos/evidencias/casos-de-teste.md)). Sem internet e dado antigo em `src/app/src/detalhe.test.ts`. |
+| Dona Cida e a população em geral | RF026 | RN18 e RN27 | CT-RN27 | Protótipo web: CT-A01, CT-A02 e CT-A10 ([casos de teste](outros/evidencias/prototipo-web/casos-de-teste.md)). |
+| Dona Cida e a população em geral | RF027 | RN18 e RN25 | CT-RN25 | Protótipo web: CT-A10 e CT-A11 ([casos de teste](outros/evidencias/prototipo-web/casos-de-teste.md)). A varredura de privacidade do código do app está em [localizacao.test.ts](../src/web/compartilhado/src/localizacao.test.ts). |
+| Dona Cida e a população em geral | RF028 | RN18 e RN26 | CT-RN26 | Protótipo web: CT-A02, CT-A03 e CT-A11 ([casos de teste](outros/evidencias/prototipo-web/casos-de-teste.md)). |
+| Dona Cida e a população em geral | RF029 | RN02 e RN31 | CT-RN31 e CT-RF029 | Protótipo web: CT-A04 e CT-A05 ([casos de teste](outros/evidencias/prototipo-web/casos-de-teste.md)). O mapa e o mapa de calor foram conferidos no navegador, sem captura. |
+| Dona Cida e a população em geral | RF030 | RN02, RN21 e RN28 | CT-RN28 e CT-RF030 | Protótipo web: CT-A06 a CT-A09 ([casos de teste](outros/evidencias/prototipo-web/casos-de-teste.md)). O texto do detalhe em cada situação está em [detalhe.test.ts](../src/web/app/src/detalhe.test.ts). |
+| Dona Cida e a população em geral | RF031 | RN04, RN06 e RN30 | CT-RN30 | Protótipo web: orientação de cada nível em [detalhe.test.ts](../src/web/app/src/detalhe.test.ts). O texto ainda precisa ser validado com o SEMASA. |
+| Dona Cida e a população em geral | RF032 | RN05, RN11, RN17, RN20 e RN28 | CT-RN28 | Protótipo web: CT-A07 e CT-A08 ([casos de teste](outros/evidencias/prototipo-web/casos-de-teste.md)). Sem internet e dado antigo em [detalhe.test.ts](../src/web/app/src/detalhe.test.ts). |
 
 | Persona | RNF | RF e RN relacionados | Caso de Teste | Evidência ou status da evidência |
 |---------|-----|----------------------|---------------|---------------------------------|
-| Dona Cida | RNF01 | RF004 e RF005; RN01 e RN02 | CT-RNF01; cobertura Wokwi em CT01 a CT06 e CT09 | CT01: Figura 14; CT03: Figura 15; CT09: Figura 17; CT02 e CT04 a CT06: registros do Monitor Serial na Seção 3.4.1. As leituras de fronteira de CT-RN02 seguem planejadas. |
+| Dona Cida | RNF01 | RF004 e RF005; RN01 e RN02 | CT-RNF01; cobertura Wokwi em CT01 a CT06 e CT09; cobertura física em CT11 e CT17 | CT01: Figura 15; CT03: Figura 16; CT09: Figura 18; CT02 e CT04 a CT06: registros do Monitor Serial na Seção 3.4.1. As leituras de fronteira de CT-RN02 seguem planejadas. No protótipo físico, o CT11 (Figura 19) confirmou o nível confortável e o CT17 confirmou que nenhum nível aparece durante a falha do AHT10. |
 | Dona Cida | RNF02 | RF005; RN03 | CT-RNF02 | Planejada para o protótipo físico; sem evidência disponível. |
 | Dona Cida e Alice Nunes | RNF03 | RF005, RF010 e RF015; RN05 e RN24 | CT-RNF03 | Tempo local planejado para o protótipo físico e tempo até o dashboard para a Sprint 3; sem evidência disponível. |
-| Dona Cida, Alice Nunes e Willy Moussa | RNF04 | RF001, RF002, RF005, RF008 e RF010; RN19 e RN20 | CT-RNF04 | Planejada para o protótipo físico; sem evidência disponível. |
+| Dona Cida, Alice Nunes e Willy Moussa | RNF04 | RF001, RF002, RF005, RF008 e RF010; RN19 e RN20 | CT-RNF04; recuperação do sensor em CT17 | CT17: vídeo na Seção 3.4.2 registra a volta das leituras depois da falha do AHT10. O teste de 72 h, a falta de WiFi e os cortes de energia seguem planejados. |
 | Alice Nunes | RNF05 | RF012 e RF014; RN12, RN18 e RN21 | CT-RNF05 | Planejada para a Sprint 3; sem evidência disponível. |
 | Alice Nunes e Willy Moussa | RNF06 | RF009, RF010 e RF013; RN08 | CT-RNF06 | Planejada para a Sprint 3; sem evidência disponível. |
-| Willy Moussa | RNF07 | RF001 a RF004; RN01 e RN02 | CT-RNF07 | A troca do DHT22 pelo AHT10 (Seção 3.4.2) será o primeiro caso conferido; sem evidência disponível. |
+| Willy Moussa | RNF07 | RF001 a RF004; RN01 e RN02 | CT-RNF07 | Na troca do DHT22 pelo AHT10 (Seção 3.4.2), o firmware virou uma nova versão, com leitura, classificação e displays no mesmo arquivo, e o critério ainda não foi atendido. Sem evidência disponível. |
 | Willy Moussa e Alice Nunes | RNF08 | RF008, RF011 e RF012 | CT-RNF08 | Planejada para o protótipo físico e o manual; sem evidência disponível. |
 
 
 #### Rastreabilidade reversa dos casos físicos
 
-A tabela abaixo permite partir de cada CT físico para os requisitos que ele verifica. CT11, CT17 e CT19 têm registros audiovisuais na Seção 3.4.2; os demais casos permanecem pendentes de execução. Os resultados abaixo distinguem evidência observada de comportamento ainda esperado.
+Cada CT físico pode ser rastreado de volta aos requisitos que ele verifica. CT11, CT12, CT17 e CT19 têm registros audiovisuais na Seção 3.4.2; os demais casos permanecem pendentes de execução. A coluna de evidência separa o que foi observado do comportamento ainda esperado.
 
 | CT físico | RF verificado | RN aplicável | Evidência / resultado observado |
 |-----------|---------------|--------------|---------------------------------|
-| CT11 | RF001, RF002, RF004 e RF005 | RN02 e RN03 | Execução registrada na Figura 18 e no vídeo [CT11 e CT19](../assets/CT11_CT-19.mp4): displays indicam aproximadamente 23,1 °C, 52% UR e CONFORTAVEL, com LED verde; o Serial registra cerca de 23,06 °C e 51,67% UR em momento próximo. A gravação não mostra todas as saídas simultaneamente. |
-| CT12 | RF001, RF004 e RF005 | RN02 e RN03 | Pendente de execução e evidência física. |
+| CT11 | RF001, RF002, RF004 (só o nível confortável) e RF005 | RN02 e RN03 | Execução registrada na Figura 19 e no vídeo [CT11 e CT19](assets/prototipo-fisico/videos/CT11_CT-19.mp4): displays indicam aproximadamente 23,1 °C, 52% UR e CONFORTAVEL, com LED verde; o Serial registra cerca de 23,06 °C e 51,67% UR em momento próximo. A gravação não mostra todas as saídas simultaneamente. |
+| CT12 | RF001, RF004 e RF005 | RN02 e RN03 | Execução registrada no vídeo [CT12](assets/prototipo-fisico/videos/CT-12.mp4): o OLED mostra 29,0 °C com CONFORTAVEL e, em seguida, 29,1 °C com ATENCAO, e o LED amarelo aparece aceso. Presume-se o limiar de 29 °C, pois o vídeo não identifica a versão do firmware. A gravação alterna entre o OLED e os LEDs, sem todas as saídas no mesmo quadro. Os LEDs verde e vermelho não foram verificados, porque os outros dois LEDs parecem apagados, mas a cor de cada um não é identificável com segurança; o LCD e o Serial não aparecem no vídeo. |
 | CT13 | RF002, RF004 e RF005 | RN02 e RN03 | Pendente de execução e evidência física. |
 | CT14 | RF001, RF004 e RF005 | RN02 e RN03 | Pendente de execução e evidência física. |
 | CT15 | RF002, RF004 e RF005 | RN02 e RN03 | Pendente de execução e evidência física. |
 | CT16 | RF001, RF002, RF004 e RF005 | RN02 e RN03 | Pendente de execução e evidência física. |
-| CT17 | RF003 e RF005 | — | Vídeo [CT17](../assets/CT-17.mp4): OLED indica falha do AHT10/FALHA SENSOR e LED amarelo sinaliza a falha; a sequência registra a retomada das leituras após reconexão/reinicialização. |
-| CT18 | RF001, RF002 e RF005 para a continuidade do monitoramento; GPS sem RF específico | — | Pendente de execução e evidência física; RF de localização a formalizar. |
-| CT19 | RF001, RF002 e RF005 para a continuidade do monitoramento; GPS sem RF específico | — | Vídeo [CT11 e CT19](../assets/CT11_CT-19.mp4): Serial indica “GPS sem dados UART. Caracteres recebidos: 1” enquanto temperatura, umidade, estado e sinalização climática continuam atualizados. |
-| CT20 | RF005 | — | Pendente de execução e evidência física. |
-| CT21 | RF005 | — | Pendente de execução e evidência física. |
-| CT22 | RF001, RF002, RF004 e RF005 para a continuidade do monitoramento; GPS sem RF específico | — | Pendente de execução e evidência física; RF de localização a formalizar. |
+| CT17 | RF003 e RF005 | Não se aplica | Vídeo [CT17](assets/prototipo-fisico/videos/CT-17.mp4): OLED indica falha do AHT10/FALHA SENSOR e LED amarelo sinaliza a falha; a sequência registra a retomada das leituras após reconexão/reinicialização. |
+| CT18 | RF001, RF002 e RF005 para a continuidade do monitoramento; GPS sem RF específico | Não se aplica | Pendente de execução e evidência física; RF de localização a formalizar. |
+| CT19 | RF001, RF002 e RF005 para a continuidade do monitoramento; GPS sem RF específico | Não se aplica | Vídeo [CT11 e CT19](assets/prototipo-fisico/videos/CT11_CT-19.mp4): Serial indica “GPS sem dados UART. Caracteres recebidos: 1” enquanto temperatura, umidade, estado e sinalização climática continuam atualizados. |
+| CT20 | RF005 | Não se aplica | Vídeo [CT20](assets/prototipo-fisico/videos/CT-20.mp4): LCD desconectado da placa; OLED e LEDs funcionando; Serial exibe `LCD nao encontrado em 0x27 ou 0x3F.`. |
+| CT21 | RF005 | Não se aplica | Pendente de execução e evidência física. |
+| CT22 | RF001, RF002, RF004 e RF005 para a continuidade do monitoramento; GPS sem RF específico | Não se aplica | Pendente de execução e evidência física; RF de localização a formalizar. |
 
 CT18, CT19 e CT22 também avaliam o estado do GPS: CT18 trata da ausência de fix, CT19 da ausência de dados UART e CT22 da obtenção de fix válido. A Seção 3.3.1 não define RF de posicionamento ou diagnóstico do receptor; por isso, a matriz associa esses casos apenas à continuidade do monitoramento ambiental (RF001, RF002 e RF005), sem atribuir o comportamento de posição a um requisito que não o descreve. O RF011 trata do cadastro do dispositivo com localização descritiva e não valida a integração do GPS. Se a localização GNSS permanecer como comportamento funcional do produto, será necessário definir o RF/RN correspondente.
 
-CT20 verifica somente a continuidade das leituras no Serial e da sinalização por LED durante a falha do LCD. O teste não comprova o funcionamento do próprio display nem pressupõe que o circuito detecte eletricamente sua desconexão.
+No CT20, o Monitor Serial registrou a ausência do LCD (`LCD nao encontrado em 0x27 ou 0x3F.`), enquanto o OLED e os LEDs continuaram funcionando. O firmware verifica a presença do módulo no barramento I2C a cada 5 s; a verificação não comprova o funcionamento de um display conectado.
 
 ### 3.3.5. Arquitetura da Solução (sprint 3)
 
-_Vídeo de explicação sobre a arquitetura da solução: (coloque aqui o link do vídeo)_
+&emsp;A arquitetura mostra ao SEMASA como o Solaris leva a medição de cada refúgio climático até quem decide e até a população, e quais partes ficam no dispositivo instalado no local e quais ficam na rede e na plataforma. Com ela, o SEMASA sabe onde verificar quando uma leitura não aparece, quais componentes podem ser trocados sem refazer o resto e quais requisitos cada parte atende. Esta seção apresenta o diagrama de blocos, a descrição do microcontrolador e dos sensores, dos displays e dos LEDs e do broker, da plataforma, do dashboard e do app, a relação de cada bloco com os requisitos funcionais e não funcionais e as ligações entre os elementos. O dispositivo e o que ele mostra no refúgio já existem no protótipo físico (Seção 3.4.2), enquanto o envio das leituras, a plataforma e a ligação com o dashboard e o app são a arquitetura prevista, porque o RF008 a RF019 ainda estão como planejados na Seção 3.3.1.
 
-_Descreva a arquitetura técnica da solução de forma detalhada (visão de arquitetura).
+&emsp;O vídeo de explicação da arquitetura, com 6 minutos, percorre o diagrama de blocos, as ligações entre os elementos e a relação de cada bloco com os requisitos funcionais e não funcionais. Ele está disponível no Google Drive, com acesso por link: [vídeo da arquitetura da solução](https://drive.google.com/file/d/15xGD7f5ug-vJW3OIRrGOrwFImRabaEmQ/view?usp=sharing).
 
-Justifique como a arquitetura suporta os requisitos funcionais e não funcionais.
+#### Diagrama de blocos
 
-O diagrama de arquitetura deve:_
-- _Mostrar microcontroladores, incluindo descrições de sua função no sistema (por exemplo: "Irá processar o sinal dos sensores a cada X minutos")_
-- _Mostrar sensores, incluindo descrição de função e especificações técnicas do tipo de informação que será coletada_
-- _Mostrar apresentadores de informação (displays), incluindo descrição de que tipo de informação será apresentada (por exemplo, "Mostrar temperatura dos sensores")_
-- _Mostrar atuadores, caso existam na solução, incluindo descrições do que irão acionar (por exemplo, "Ligar motor de irrigação durante x minutos")_
-- _Mostrar o broker MQTT e o dashboard que é a interface do usuário_
-- _Mostrar ligações entre os elementos (com fio ou sem fio) – incluindo conexões com sensores e atuadores, conexão com WiFi, entre outros_
+A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os sensores AHT10 e GPS NEO-6M enviam suas medições ao ESP32, que classifica o nível de conforto e o mostra no LCD 16×2, no OLED SSD1306 e nos LEDs. Pela rede Wi-Fi, o ESP32 publica as leituras no broker MQTT, e a plataforma as entrega ao dashboard da gestão do SEMASA e ao app de quem usa o refúgio. As linhas cheias indicam ligações com fio, e as tracejadas, ligações sem fio ou pela rede.
 
+<p align="center">Figura 12 – Diagrama de blocos da arquitetura da solução, com o dispositivo, a rede e as interfaces</p>
+<p align="center"><img src="assets/arquitetura/diagrama-blocos-solucao.png" alt="Diagrama de blocos com o ESP32 ligado por fio aos sensores AHT10 e GPS NEO-6M, ao LCD 16x2, ao OLED SSD1306 e aos três LEDs; por Wi-Fi e MQTT ao broker, que alimenta a plataforma, e a plataforma ao dashboard e ao app" width="70%"></p>
+<p align="center">Fonte: Autoria própria, com base na montagem da Seção 3.4.2.</p>
+
+#### Microcontrolador e sensores
+
+&emsp;O ESP32 é o microcontrolador do dispositivo. É um chip com processador Xtensa LX6 de 32 bits, de um ou dois núcleos, com frequência de até 240 MHz, 520 KB de SRAM e Wi-Fi 802.11 b/g/n na faixa de 2,4 GHz (ESPRESSIF SYSTEMS, 2026). No sistema, ele reúne três funções: ler os sensores, decidir o nível de conforto e comunicar o resultado. A cada 2 s, o firmware lê o AHT10, classifica a condição em confortável, atenção ou grave pelas faixas da RN02 e atualiza o LCD, o OLED e os LEDs. O GPS é lido de forma contínua pela UART, e a situação dele (com posição, recebendo dados sem posição válida ou sem dados) é informada no Monitor Serial a cada ciclo. Se o AHT10 falha, o ESP32 sinaliza a falha nas saídas e tenta reiniciar o sensor a cada 5 s. O envio das leituras ao broker, por Wi-Fi e em MQTT, é a função de comunicação do ESP32 prevista para as próximas sprints (RF008 e RF010).
+
+&emsp;O AHT10 é o sensor de temperatura e umidade relativa do ar. Mede de −40 °C a +85 °C, com precisão de ±0,3 °C, e de 0% a 100% de umidade relativa, com precisão de ±2% (LCSC ELECTRONICS, [s.d.]). Comunica-se com o ESP32 por I2C, no endereço 0x38 (LINUX KERNEL ORGANIZATION, [s.d.]), pelos GPIOs 22 (SDA) e 23 (SCL). O protótipo o alimenta com 3,3 V, dentro da faixa de 1,8 V a 3,6 V indicada para o componente (LCSC ELECTRONICS, [s.d.]). As leituras do AHT10 são a entrada da classificação de conforto da RN02.
+
+&emsp;O GPS NEO-6M é o receptor de posição do dispositivo. O módulo GY-GPS6MV2 usa o chip NEO-6M, da u-blox, que tem 50 canais, usa o sinal GPS L1, atualiza a posição em até 5 Hz e tem erro horizontal de 2,5 m com bom sinal (U-BLOX, 2010). Ele informa a latitude e a longitude ao ESP32 por UART, em sentenças NMEA a 9600 baud, que é a taxa padrão do chip, pelos GPIOs 19 (RX do ESP32) e 18 (TX do ESP32); a UART não usa endereço. O chip opera de 2,7 V a 3,6 V (U-BLOX, 2010), e o protótipo o alimenta com 3,3 V. Em ambiente fechado, o receptor pode ficar sem posição, e nesse caso o monitoramento climático continua, como verificam os casos CT18 e CT19 da Seção 3.4.2. Nenhum requisito funcional usa a posição do GPS até aqui: a latitude e a longitude de cada refúgio vêm do cadastro na plataforma (RF011). Por isso, o GPS permanece em teste no protótipo, e o seu uso na solução ainda será definido. A pinagem completa está na Tabela 16.
+
+#### Displays e LEDs
+
+&emsp;O dispositivo apresenta o nível de conforto no próprio refúgio por três saídas: o LCD 16×2, o OLED SSD1306 e os três LEDs, todos comandados pelo ESP32 a cada ciclo de 2 s. O LCD mostra, na primeira linha, a temperatura com uma casa decimal e a umidade relativa em valor inteiro, e, na segunda, o nível de conforto escrito por extenso (CONFORTAVEL, ATENCAO ou GRAVE). O OLED mostra a mesma temperatura e a mesma umidade na linha superior e o nível por extenso na parte de baixo, e acrescenta no centro um rosto desenhado que acompanha o nível: sorriso no confortável, boca reta na atenção e boca triste no grave. Assim, o nível pode ser entendido sem a leitura dos números, como pede a RN03 para o RF005.
+
+&emsp;Cada LED corresponde a um nível. O verde (GPIO 4) acende no nível confortável, o amarelo (GPIO 2) no nível de atenção e o vermelho (GPIO 15) no nível grave, e apenas um deles fica aceso por vez. As faixas são as da RN02: o nível é grave quando a temperatura é maior ou igual a 32 °C ou a umidade é menor que 30%, atenção quando, sem condição grave, a temperatura é maior ou igual a 29 °C ou a umidade é menor que 40%, e confortável nos demais casos, e a condição grave prevalece sobre a de atenção. A versão atual do firmware ainda usa 30 °C como limite de temperatura da atenção, e o ajuste para os 29 °C da RN02 está pendente.
+
+&emsp;Quando o AHT10 não retorna uma leitura válida, o dispositivo não mostra valores falsos (RF003). O LCD exibe "--" no lugar da temperatura e da umidade e o nível FALHA SENSOR, o OLED exibe "Falha AHT10" com um rosto de olhos em X, e o LED amarelo pisca a cada 400 ms, o que diferencia a falha do nível de atenção, em que o amarelo fica aceso sem piscar. As orientações de proteção do RF006, previstas para os níveis de atenção e grave, ainda não são exibidas nas telas.
+
+#### Broker MQTT, plataforma, dashboard e app
+
+&emsp;O broker MQTT recebe as leituras que o ESP32 publica por Wi-Fi e as repassa à plataforma. A comunicação usa o protocolo MQTT na versão 3.1.1 (OASIS, 2014), com um tópico próprio para cada device (RF009 e RNF06). Cada mensagem é um objeto JSON (BRAY, 2017) com cinco campos: o identificador do dispositivo, a temperatura em graus Celsius, a umidade relativa em porcentagem, a data e a hora da coleta em formato ISO 8601 com fuso horário e o estado operacional, que é "em_operacao" ou "falha_sensor" (RF013). A temperatura e a umidade são nulas quando o estado é falha de sensor, o que permite enviar a falha sem apresentá-la como medição, e a última medição válida não é reaproveitada como se fosse atual (RN08). O dispositivo se identifica na conexão com o identificador e a chave do device, nos campos de usuário e senha do MQTT, e a chave não vai no conteúdo da mensagem (RF012). O broker é o do servidor do Solaris (`src/servidor`), que confere a chave do device no banco ao conectar e a cada mensagem, e o tópico de cada device é `solaris/dispositivos/<id>/leituras`: o dispositivo só publica no próprio tópico e com o próprio identificador no conteúdo. O dispositivo também assina o tópico de confirmação do próprio dispositivo, `solaris/dispositivos/<id>/confirmacao`, onde o servidor avisa que a leitura foi gravada no banco, e não assina nenhum outro tópico. No protótipo, o intervalo de envio é de 30 s, o mínimo permitido (RN24). O servidor ainda não está hospedado, e a conexão sem TLS só vale para teste na rede local.
+
+&emsp;A plataforma é a parte da solução que fica entre o broker e as interfaces. Ela cadastra cada dispositivo e o vincula ao refúgio onde está instalado, com a latitude e a longitude do local (RF011), gera o identificador e a chave de cada device (RF012) e recusa conexões com identificador ou chave inválidos. Ela também guarda cada leitura recebida, associada ao device e ao momento da coleta, durante o período de retenção (RF017), e entrega os dados ao dashboard e ao app. Uma leitura que não chega a tempo é tratada como desatualizada, e não como condição atual do refúgio (RN05).
+
+&emsp;O dashboard é a interface da gestão do SEMASA e exige login com credencial individual (RF014). Ele mostra a última leitura de cada refúgio com data e hora, o histórico de temperatura e umidade em gráficos com filtro de período, e o status de cada device (online, sem comunicação ou com falha de sensor), destacando os que precisam de manutenção (RF015, RF016, RF018 e RF019). Também permite cadastrar refúgios e dispositivos (RF011). Essas telas estão descritas na Seção 3.4.6.
+
+&emsp;O app é a interface de quem procura um refúgio e não pede cadastro nem login. Ele lista e mostra no mapa os refúgios do mais perto para o mais longe, com o nível de conforto, a temperatura, a umidade e o horário da leitura, e mostra uma orientação curta nos níveis de atenção e grave (RF026, RF029, RF030 e RF031). Quando não há dado atual, ele explica o motivo em vez de mostrar um nível (RF032). A posição de quem usa o app é lida só no aparelho e não é enviada nem guardada (RF027 e RN25). O app também está descrito na Seção 3.4.6.
+
+#### Requisitos funcionais por bloco
+
+&emsp;Ligar cada bloco da Figura 12 aos requisitos funcionais da Seção 3.3.1 mostra ao SEMASA qual parte da solução responde por cada função e qual bloco verificar quando uma delas deixa de funcionar. A Tabela 11 faz essa ligação para os dez blocos do diagrama, com os mesmos nomes da figura. A rede Wi-Fi aparece na Figura 12 como ligação, e não como bloco, e por isso o RF008 está na linha do ESP32, que faz a conexão.
+
+<p align="center">Tabela 11 – Requisitos funcionais atendidos por cada bloco da arquitetura</p>
+
+| Bloco | Requisitos funcionais | Como o bloco atende |
+|---|---|---|
+| AHT10 | RF001, RF002 e RF003 | Mede a temperatura e a umidade relativa do ar e entrega as duas leituras ao ESP32 a cada ciclo de 2 s. Quando não responde ou devolve um valor inválido, é a origem da falha que o RF003 manda indicar. |
+| GPS NEO-6M | Nenhum | Informa a latitude e a longitude do dispositivo, mas nenhum requisito usa essa posição, porque a localização de cada refúgio vem do cadastro na plataforma (RF011). |
+| ESP32 | RF003, RF004, RF008, RF009, RF010, RF012 e RF013 | Valida cada leitura, classifica o nível pelas faixas da RN02 e passa ao estado de falha quando a leitura é inválida. Pela rede Wi-Fi, monta a mensagem MQTT com o estado operacional, conecta-se ao broker com o identificador e a chave do device e publica as leituras. |
+| LCD 16×2 | RF003, RF005 e RF006 | Mostra a temperatura, a umidade e o nível por extenso e, na falha, "--" no lugar dos valores. As orientações do RF006 ainda não aparecem. |
+| OLED SSD1306 | RF003, RF005 e RF006 | Mostra as mesmas leituras e o nível, com um rosto que acompanha o nível e, na falha, "Falha AHT10". As orientações do RF006 ainda não aparecem. |
+| LEDs | RF003 e RF005 | Acende uma cor por nível, verde no confortável, amarelo na atenção e vermelho no grave, e o amarelo pisca na falha. |
+| Broker MQTT | RF010 e RF012 | Recebe as mensagens publicadas pelo ESP32, em uma conexão que leva o identificador e a chave do device nos campos de usuário e senha, e as repassa à plataforma. |
+| Plataforma | RF011, RF012 e RF017 | Cadastra os refúgios e os devices, gera o identificador e a chave de cada device, recusa conexões inválidas e guarda o histórico das leituras. |
+| Dashboard | RF011, RF014, RF015, RF016, RF018 e RF019 | Exige login da gestão do SEMASA e mostra a última leitura com data e hora, o histórico em gráficos e o status de cada device, com destaque para os que precisam de manutenção. Também tem as telas de cadastro de refúgios e devices. |
+| App | RF026 a RF032 | Lista e mostra no mapa os refúgios por proximidade, a partir da posição lida só no aparelho ou do bairro escolhido, detalha cada refúgio, mostra orientações na atenção e no grave e explica quando não há dado atual. |
+
+<p align="center">Fonte: Autoria própria, com base na Figura 12 e na Seção 3.3.1.</p>
+
+&emsp;A Tabela 11 também mostra os requisitos que dependem de mais de um bloco. O RF003 passa pelo AHT10, que é a origem da falha, pelo ESP32, que a detecta, e pelas três saídas locais, que a indicam, e o RF005 depende do ESP32 e dessas mesmas saídas. O RF012 liga o ESP32, que envia a chave na conexão, o broker, que recebe essa conexão, e a plataforma, que valida a chave. O RF011 depende da plataforma, que guarda o cadastro, e do dashboard, que tem as telas para preenchê-lo. Os requisitos do dashboard e do app só mostram leituras reais quando a plataforma guarda o histórico (RF017), e por isso uma falha nela atinge as duas interfaces ao mesmo tempo. No protótipo web, o app ainda usa dados de exemplo, e a ligação com a plataforma está planejada.
+
+&emsp;Os requisitos RF020 a RF025, da água no ponto de hidratação, não têm bloco na Figura 12. O TAPI os coloca como funcionalidade complementar, sujeita a estudo de viabilidade (SEMASA, 2026a), e o sensor de vazão YF-S201 que eles pedem está previsto como expansão na BOM (Seção 3.1.7), fora da configuração base. Se a viabilidade for confirmada, o RF020 a RF023 passam a depender de um bloco de sensor ligado ao ESP32, e o RF024 e o RF025 usam a plataforma e o dashboard que já estão na figura. Os outros 25 requisitos ativos estão ligados a pelo menos um bloco, e o GPS NEO-6M é o único bloco sem requisito, o que é coerente com o seu uso ainda em teste no protótipo.
+
+#### Requisitos não funcionais na arquitetura
+
+&emsp;Os requisitos não funcionais da Seção 3.3.3 dizem como a solução deve funcionar, e cada um depende de uma decisão tomada na arquitetura. A Tabela 12 liga cada RNF à decisão que o sustenta e ao bloco ou à ligação da Figura 12 em que ela fica, e registra o limite dessa decisão no protótipo atual. Com isso, o SEMASA vê quais qualidades já dependem só do dispositivo instalado no refúgio e quais ainda dependem da rede e da plataforma.
+
+<p align="center">Tabela 12 – Decisões de arquitetura que sustentam cada requisito não funcional</p>
+
+| RNF | Decisão de arquitetura, com o bloco ou a ligação | Limite no protótipo atual |
+|---|---|---|
+| RNF01, correção funcional | O ESP32 aplica as faixas da RN02 a cada leitura e passa ao estado de falha quando a leitura do AHT10 é inválida, sem depender da rede nem da plataforma. | O firmware ainda usa 30 °C como limite de atenção, e não os 29 °C da RN02. Só os casos do Wokwi foram executados. |
+| RNF02, usabilidade | O nível aparece em três saídas ligadas ao ESP32: a cor dos LEDs, o nome do nível no LCD 16×2 e no OLED SSD1306 e o rosto do OLED. Assim, a cor não é o único sinal. | O teste com cinco pessoas de fora do projeto ainda não foi feito. |
+| RNF03, eficiência de desempenho | O ciclo de 2 s do ESP32 atualiza o LCD, o OLED e os LEDs na mesma passagem, por I2C e pelos GPIOs, sem esperar a rede. Até o dashboard, a leitura passa pela ligação Wi-Fi e MQTT, pelo broker, pela plataforma e pela ligação HTTPS. | O limite local de 3 s ainda não foi cronometrado, e o caminho até o dashboard não está implementado. |
+| RNF04, confiabilidade | A medição e a exibição ficam no dispositivo, com o sensor e as saídas ligados por fio ao ESP32, e a rede só serve ao envio. Quando o AHT10 falha, o ESP32 tenta reiniciá-lo a cada 5 s, e também confere as telas a cada 5 s. | O firmware ainda não tem Wi-Fi nem guarda as leituras para enviar depois da reconexão (RN20). O teste de 72 h não foi feito. |
+| RNF05, segurança | A identidade do dispositivo vai na ligação MQTT entre o ESP32 e o broker, com identificador e chave, e a plataforma recusa conexões inválidas (RF012). O dashboard e o app recebem os dados da plataforma por HTTPS. Nenhum bloco do dispositivo lê dado de quem usa o refúgio. | A criptografia entre o ESP32 e o broker ainda não foi definida, e a autenticação ainda não está implementada. |
+| RNF06, compatibilidade | A ligação entre o ESP32 e o broker usa MQTT 3.1.1 com um tópico por device e mensagens JSON de cinco campos, e a plataforma entrega o mesmo formato ao dashboard e ao app. | O envio por MQTT não está implementado, e o broker e o nome do tópico ainda serão definidos. |
+| RNF07, manutenibilidade | O dispositivo é separado em blocos com uma função cada: sensor, classificação no ESP32, saídas locais e envio. No firmware, a leitura, a classificação, cada tela e os LEDs ficam em funções próprias, e o ciclo de leitura e as faixas da RN02 são constantes reunidas no início do arquivo. | O firmware ainda é um arquivo único, sem módulo separado para o sensor nem arquivo de configuração. O endereço do broker e a rede Wi-Fi ainda não existem nele. |
+| RNF08, portabilidade | O mesmo firmware serve a qualquer refúgio, porque o que muda de um ponto para outro é a configuração do device e o cadastro na plataforma (RF011 e RF012). A localização do refúgio vem do cadastro, e não do dispositivo. | O protótipo é alimentado por USB 5 V, como mostra a Figura 12, e as fontes previstas na BOM ainda não foram testadas. A configuração por device ainda não existe. |
+
+<p align="center">Fonte: Autoria própria, com base nas Seções 3.3.3 e 3.4.2 e no firmware do protótipo físico.</p>
+
+&emsp;A Tabela 12 mostra que as decisões do RNF01 ao RNF04 ficam dentro do dispositivo e já aparecem no protótipo físico, enquanto as do RNF05, do RNF06 e do RNF08 dependem da ligação com o broker e da plataforma, que ainda não estão implementadas. Nenhum dos limites de tempo, de disponibilidade ou de instalação da Seção 3.3.3 foi medido até esta etapa, e por isso eles continuam como metas. Para o SEMASA, essa separação indica que o refúgio continua informando a população mesmo quando a rede falha, e que a segurança e a integração com outros sistemas são as partes que ainda precisam ser construídas e testadas.
+
+#### Ligações entre os elementos
+
+&emsp;A Tabela 13 reúne cada ligação do diagrama da Figura 12, com o meio, o protocolo, os pinos ou o endereço e o que trafega por ela. As ligações com fio entre o ESP32, os sensores, os displays e os LEDs estão montadas no protótipo físico, e os pinos seguem a Tabela 16 da Seção 3.4.2. As ligações por Wi-Fi, MQTT e HTTPS são a arquitetura prevista, porque o RF008 a RF010 ainda estão como planejados na Seção 3.3.1.
+
+<p align="center">Tabela 13 – Ligações entre os elementos da arquitetura</p>
+
+| Ligação (origem → destino) | Meio | Protocolo | Pinos ou endereço | O que trafega |
+|---|---|---|---|---|
+| AHT10 → ESP32 | Com fio | I2C | GPIO 22 (SDA) e GPIO 23 (SCL); endereço 0x38 | Temperatura e umidade relativa |
+| GPS NEO-6M → ESP32 | Com fio | UART, 9600 baud | GPIO 19 (RX do ESP32) e GPIO 18 (TX do ESP32) | Sentenças NMEA com latitude, longitude e a situação do receptor |
+| ESP32 → LCD 16×2 | Com fio | I2C, no mesmo barramento do AHT10 | GPIO 22 e GPIO 23; endereço 0x27 ou 0x3F | Temperatura, umidade e nível de conforto |
+| ESP32 → OLED SSD1306 | Com fio | I2C, em um segundo barramento | GPIO 16 (SDA) e GPIO 17 (SCL); endereço 0x3C ou 0x3D | Temperatura, umidade, nível de conforto e falha do sensor |
+| ESP32 → LEDs | Com fio | GPIO, saída digital, com resistor em série | GPIO 4 (verde), GPIO 2 (amarelo) e GPIO 15 (vermelho) | Nível aceso ou apagado; amarelo piscando na falha do sensor |
+| ESP32 → broker MQTT | Sem fio | Wi-Fi 802.11 b/g/n, 2,4 GHz, e MQTT 3.1.1 | Rede Wi-Fi configurada; tópico próprio do device | Mensagem JSON com identificador, temperatura, umidade, data e hora da coleta e estado operacional; identificador e chave na conexão |
+| Broker MQTT → plataforma | Pela rede | MQTT | A definir nas próximas sprints | As mesmas mensagens, associadas ao refúgio do device |
+| Plataforma → dashboard | Pela rede | HTTPS | Endereço do dashboard, com login | Última leitura, histórico, status dos devices e cadastros |
+| Plataforma → app | Pela rede | HTTPS | Endereço do app | Nível de conforto, temperatura, umidade e horário da leitura de cada refúgio |
+
+<p align="center">Fonte: Autoria própria, com base na Figura 12, na Tabela 16 e nos requisitos RF008 a RF019 e RNF06.</p>
+
+&emsp;A alimentação do dispositivo vem de uma entrada USB de 5 V no ESP32. O pino 3V3 do ESP32 alimenta o AHT10 e o GPS com 3,3 V, o pino 5V alimenta o LCD, e todos os módulos compartilham o mesmo GND (Tabela 16).
+
+&emsp;Quando a rede Wi-Fi cai, as ligações com fio não são afetadas: o ESP32 continua lendo o AHT10, classificando o nível de conforto e atualizando o LCD, o OLED e os LEDs, de modo que a informação local segue disponível a quem está no refúgio. O que não chega à plataforma não aparece no dashboard como condição atual, e, quando a conexão volta, as leituras enviadas depois conservam o momento original da coleta (RN20). O teste previsto para o RNF04 verifica essa continuidade com o Wi-Fi desligado por 30 min no protótipo físico.
+
+#### Ganho para o SEMASA
+
+&emsp;Separar o dispositivo da rede e da plataforma traz três ganhos ao SEMASA. O primeiro é que o refúgio continua informando o nível de conforto no local mesmo sem Wi-Fi, porque a medição, a classificação e as saídas ficam no ESP32. O segundo é que cada bloco tem uma função e liga a requisitos conhecidos (Tabelas 11 e 12), o que permite achar o ponto a verificar quando uma função falha e trocar um componente, como o sensor ou o display, sem alterar o restante. O terceiro é que fica claro o que já foi montado e o que falta: o dispositivo está no protótipo físico, e o broker, a plataforma e a ligação com o dashboard e o app, hoje protótipos web com dados simulados (Seção 3.4.6), serão construídos e testados nas próximas sprints.
 
 ### 3.3.6. Arquitetura do Protótipo(sprint 4)	
 
@@ -869,33 +1007,33 @@ A revisão deverá incluir comentários sobre cada ponto levantado, mostrando co
 
 ### 3.4.1. Protótipo Inicial do Projeto usando o Simulador Wokwi (sprint 1)
 
-Esta seção registra o protótipo executado na Sprint 1, que ainda tinha buzzer e botão de silenciar. O aviso sonoro foi retirado da solução na Sprint 2 (Seção 3.3.1), mas o circuito, os casos de teste e as figuras abaixo foram mantidos como estavam, porque documentam o que foi testado naquela versão. O mesmo vale para o esquema da Figura 13.
+Esta seção registra o protótipo executado na Sprint 1, que ainda tinha buzzer e botão de silenciar. O aviso sonoro foi retirado da solução na Sprint 2 (Seção 3.3.1), mas o circuito, os casos de teste e as figuras abaixo foram mantidos como estavam, porque documentam o que foi testado naquela versão. O mesmo vale para o esquema da Figura 14.
 
 O protótipo inicial — monitoramento do refúgio climático — está disponível no [Wokwi](https://wokwi.com/projects/477858848242661377). Ele simula um ponto de sombra/refúgio climático com ESP32-S3, sensor DHT22, display LCD 20×4 por I2C, três LEDs de estado, buzzer e dois botões. O DHT22 fornece temperatura e umidade relativa; o botão de silenciar reconhece o alarme grave ativo e o botão de falha permite simular indisponibilidade do sensor. O LCD e o Monitor Serial apresentam as leituras e o estado atual. A leitura é atualizada a cada 2 s.
 
 O DHT22 é o sensor utilizado no protótipo e está disponível no Wokwi, permitindo testar no simulador a leitura de temperatura e umidade relativa prevista para a montagem física. Assim, o comportamento demonstrado no circuito corresponde às funções básicas de monitoramento ambiental do sistema.
 
-A **Figura 12** mostra o circuito. Nele, o DHT22 está no GPIO 13; os botões de silenciar e de falha, nos GPIOs 2 e 4; o buzzer, no GPIO 15; os LEDs verde, amarelo e vermelho, nos GPIOs 14, 26 e 33. O LCD usa I2C nos GPIOs SDA 32 e SCL 25, endereço 0x27. O firmware tem `setup()` e `loop()`, define as classes `Botao` e `MonitorClima` e usa a instância global `monitor`: `setup()` inicia o monitor e `loop()` atualiza botões, leituras e saídas. Métodos auxiliares tratam leitura do sensor, botões, classificação do estado e atualização do LCD/LEDs/buzzer.
+A **Figura 13** mostra o circuito. Nele, o DHT22 está no GPIO 13; os botões de silenciar e de falha, nos GPIOs 2 e 4; o buzzer, no GPIO 15; os LEDs verde, amarelo e vermelho, nos GPIOs 14, 26 e 33. O LCD usa I2C nos GPIOs SDA 32 e SCL 25, endereço 0x27. O firmware tem `setup()` e `loop()`, define as classes `Botao` e `MonitorClima` e usa a instância global `monitor`: `setup()` inicia o monitor e `loop()` atualiza botões, leituras e saídas. Métodos auxiliares tratam leitura do sensor, botões, classificação do estado e atualização do LCD/LEDs/buzzer.
 
 O escopo do projeto também inclui o receptor GPS/GNSS GY-NEO6MV2, previsto para integrar a solução física e fornecer informação de localização. Esse módulo não está representado no circuito do Wokwi, que documenta apenas os componentes disponíveis e utilizados na simulação inicial.
 
 Os limites usados nesta versão demonstrativa são: **confortável** quando a temperatura é inferior a 29 °C e a umidade é de pelo menos 40%; **atenção** quando, sem condição grave, a temperatura é de pelo menos 29 °C ou a umidade fica abaixo de 40%; **grave** quando a temperatura é de pelo menos 32 °C ou a umidade fica abaixo de 30%. Assim, uma temperatura de 30 °C até abaixo de 32 °C corresponde a atenção se a umidade não atingir o critério grave; exatamente 32 °C já corresponde a grave. O estado grave prevalece sobre atenção. No estado grave, o LED vermelho fica aceso e o buzzer soa continuamente até ser silenciado ou o ciclo grave terminar. O silenciamento vale apenas para o ciclo em andamento; após a recuperação e um novo evento grave, o buzzer volta a tocar. Na falha de leitura, o sistema não usa valores inválidos para gerar alarme de calor: mostra a falha, pisca o LED amarelo e mantém o buzzer desligado. Esses limites são parâmetros de demonstração do protótipo, não critérios clínicos ou alertas meteorológicos oficiais.
 
 <div align="center">
-  <sub>Figura 12 – Circuito do protótipo inicial simulado no Wokwi.</sub><br>
-  <img src="assets/wokwi/esquema_eletrico_wokwi.png" width="100%" alt="Circuito do protótipo inicial no simulador Wokwi, com ESP32-S3, DHT22, LCD 20x4, LEDs, buzzer e botões"><br>
+  <sub>Figura 13 – Circuito do protótipo inicial simulado no Wokwi.</sub><br>
+  <img src="assets/prototipo-fisico/esquemas/esquema_eletrico_wokwi.png" width="100%" alt="Circuito do protótipo inicial no simulador Wokwi, com ESP32-S3, DHT22, LCD 20x4, LEDs, buzzer e botões"><br>
   <sup>Fonte: Autoria própria.</sup>
 </div>
 
 #### Esquema elétrico completo da Sprint 1 (versão histórica)
 
-Além do circuito funcional demonstrado no Wokwi, o grupo elaborou na Sprint 1 um esquema elétrico completo para orientar a montagem física. A **Figura 13** registra essa versão, anterior à retirada do aviso sonoro e à troca do DHT22 pelo AHT10, e por isso não representa a configuração física atual, descrita nas Tabelas 12 e 13 da Seção 3.4.2. O esquema detalha a alimentação e os componentes da solução. Na alimentação pela rede, a fonte chaveada recebe 220 V~ da tomada e fornece 12 V; um conversor step-down LM2596 reduz essa tensão para 5 V. Como alternativa, uma bateria de 9 V alimenta um segundo step-down, também ajustado para 5 V. Uma chave seleciona entre as duas fontes, e uma chave geral liga ou desliga o circuito após essa seleção.
+Além do circuito funcional demonstrado no Wokwi, o grupo elaborou na Sprint 1 um esquema elétrico completo para orientar a montagem física. A **Figura 14** registra essa versão, anterior à retirada do aviso sonoro e à troca do DHT22 pelo AHT10, e por isso não representa a configuração física atual, descrita nas Tabelas 15 e 16 da Seção 3.4.2. O esquema detalha a alimentação e os componentes da solução. Na alimentação pela rede, a fonte chaveada recebe 220 V~ da tomada e fornece 12 V; um conversor step-down LM2596 reduz essa tensão para 5 V. Como alternativa, uma bateria de 9 V alimenta um segundo step-down, também ajustado para 5 V (a BOM da Seção 3.1.7 passou a prever bateria de lítio 18650 com módulo carregador UPS). Uma chave seleciona entre as duas fontes, e uma chave geral liga ou desliga o circuito após essa seleção.
 
 No circuito completo dessa versão, a parte de monitoramento incluía a ESP32-S3, o buzzer, três LEDs com resistores, o sensor DHT22 para temperatura e umidade relativa, o receptor GPS/GNSS GY-NEO6MV2 e o sensor de vazão YF-S201, destinado ao monitoramento do fluxo de água. O esquema também representava um display LCD TFT de 2,8 polegadas, cuja implementação dependeria de avaliar alimentação, interface, disponibilidade de pinos e integração com o firmware. O protótipo Wokwi documentado acima usa um LCD 20×4 por I2C. A etapa de alimentação por rede/bateria e as chaves do esquema completo não são simuladas no Wokwi. Na configuração atual, o buzzer saiu da solução e o sensor passou a ser o AHT10 (Seção 3.4.2).
 
 <div align="center">
-  <sub>Figura 13 – Esquema elétrico completo da Sprint 1, versão anterior à retirada do aviso sonoro.</sub><br>
-  <img src="assets/esquema_eletrico_completo.png" width="100%" alt="Esquema elétrico completo da Sprint 1, ainda com buzzer, com alimentação selecionável pela rede ou bateria, conversores step-down, chave geral e circuito de monitoramento"><br>
+  <sub>Figura 14 – Esquema elétrico completo da Sprint 1, versão anterior à retirada do aviso sonoro.</sub><br>
+  <img src="assets/prototipo-fisico/esquemas/esquema_eletrico_completo.png" width="100%" alt="Esquema elétrico completo da Sprint 1, ainda com buzzer, com alimentação selecionável pela rede ou bateria, conversores step-down, chave geral e circuito de monitoramento"><br>
   <sup>Fonte: Autoria própria.</sup>
 </div>
 
@@ -914,35 +1052,35 @@ Os casos abaixo usam os controles de temperatura e umidade do DHT22 no Wokwi. Pa
 | CT09 | Falha simulada do sensor | Botão de falha do sensor | Pressionar uma vez para ativar a simulação de falha | LED amarelo, buzzer, LCD e Serial | Amarelo piscante; buzzer desligado; LCD mostra `--` nas leituras e `FALHA SIMULADA`; Serial registra a falha | Representa uma entrada indisponível e confirma que leituras inválidas não são apresentadas como medições nem acionam alarme de calor. |
 | CT10 | Recuperação após falha simulada | Botão de falha e DHT22 | Pressionar novamente o botão de falha; manter 25 °C/50% | LEDs, buzzer, LCD e Serial | Amarelo deixa de piscar; verde aceso; buzzer desligado; leituras e `CONFORTAVEL` voltam a ser exibidos | Confirma que, ao encerrar a falha simulada, o protótipo retoma a leitura e a sinalização normal. |
 
-As **Figuras 14 a 17** registram quatro situações complementares da tabela. A Figura 14 apresenta a operação confortável, sem alerta indevido; a Figura 15 mostra o estado grave por temperatura; a Figura 16 evidencia o silenciamento do buzzer com a indicação visual vermelha mantida; e a Figura 17 mostra a falha simulada, com valores indisponíveis e aviso no LCD e no Monitor Serial. Foram escolhidos por cobrirem a operação nominal, o alerta prioritário, a interação da pessoa usuária e o tratamento de uma entrada indisponível. Os demais casos da Sprint 1 foram executados no simulador e seus resultados estão registrados na tabela complementar de logs abaixo.
+As **Figuras 15 a 18** registram quatro situações complementares da tabela. A Figura 15 apresenta a operação confortável, sem alerta indevido; a Figura 16 mostra o estado grave por temperatura; a Figura 17 evidencia o silenciamento do buzzer com a indicação visual vermelha mantida; e a Figura 18 mostra a falha simulada, com valores indisponíveis e aviso no LCD e no Monitor Serial. Foram escolhidos por cobrirem a operação nominal, o alerta prioritário, a interação da pessoa usuária e o tratamento de uma entrada indisponível. Os demais casos da Sprint 1 foram executados no simulador e seus resultados estão registrados na tabela complementar de logs abaixo.
 
 <div align="center">
-  <sub>Figura 14 – CT01: condição confortável, com LED verde aceso e leitura de 25,6 °C e 50% de umidade no LCD.</sub><br>
-  <img src="assets/wokwi/ct_01.png" width="100%" alt="Captura do Wokwi no CT01: ESP32-S3, DHT22, LCD com temperatura de 25,6 graus Celsius, umidade de 50 por cento e estado confortável; LED verde aceso"><br>
+  <sub>Figura 15 – CT01: condição confortável, com LED verde aceso e leitura de 25,6 °C e 50% de umidade no LCD.</sub><br>
+  <img src="assets/prototipo-fisico/wokwi/ct_01.png" width="100%" alt="Captura do Wokwi no CT01: ESP32-S3, DHT22, LCD com temperatura de 25,6 graus Celsius, umidade de 50 por cento e estado confortável; LED verde aceso"><br>
   <sup>Fonte: Autoria própria, captura do simulador Wokwi (2026).</sup>
 </div>
 
 <div align="center">
-  <sub>Figura 15 – CT03: condição grave por temperatura; a captura registra 32,4 °C, acima do limite configurado de 32 °C, com LED vermelho e alarme ativo.</sub><br>
-  <img src="assets/wokwi/ct_03.png" width="100%" alt="Captura do Wokwi no CT03: temperatura de 32,4 graus Celsius, umidade de 50 por cento, estado grave com alarme ativo no LCD, LED vermelho aceso e buzzer sinalizando"><br>
+  <sub>Figura 16 – CT03: condição grave por temperatura; a captura registra 32,4 °C, acima do limite configurado de 32 °C, com LED vermelho e alarme ativo.</sub><br>
+  <img src="assets/prototipo-fisico/wokwi/ct_03.png" width="100%" alt="Captura do Wokwi no CT03: temperatura de 32,4 graus Celsius, umidade de 50 por cento, estado grave com alarme ativo no LCD, LED vermelho aceso e buzzer sinalizando"><br>
   <sup>Fonte: Autoria própria, captura do simulador Wokwi (2026).</sup>
 </div>
 
 <div align="center">
-  <sub>Figura 16 – CT07: alarme grave silenciado pelo botão; o LCD informa o silenciamento e o LED vermelho permanece aceso.</sub><br>
-  <img src="assets/wokwi/ct_07.png" width="100%" alt="Captura do Wokwi no CT07: temperatura de 43,5 graus Celsius, estado grave silenciado no LCD, LED vermelho permanece aceso e Monitor Serial registra o silenciamento do alarme"><br>
+  <sub>Figura 17 – CT07: alarme grave silenciado pelo botão; o LCD informa o silenciamento e o LED vermelho permanece aceso.</sub><br>
+  <img src="assets/prototipo-fisico/wokwi/ct_07.png" width="100%" alt="Captura do Wokwi no CT07: temperatura de 43,5 graus Celsius, estado grave silenciado no LCD, LED vermelho permanece aceso e Monitor Serial registra o silenciamento do alarme"><br>
   <sup>Fonte: Autoria própria, captura do simulador Wokwi (2026).</sup>
 </div>
 
 <div align="center">
-  <sub>Figura 17 – CT09: falha simulada do sensor, indicada por leituras indisponíveis no LCD, aviso no Monitor Serial e LED amarelo piscante.</sub><br>
-  <img src="assets/wokwi/ct_09.png" width="100%" alt="Captura do Wokwi no CT09: LCD mostra temperatura e umidade indisponíveis e falha simulada, Monitor Serial registra a falha e LED amarelo aparece aceso durante a piscada"><br>
+  <sub>Figura 18 – CT09: falha simulada do sensor, indicada por leituras indisponíveis no LCD, aviso no Monitor Serial e LED amarelo piscante.</sub><br>
+  <img src="assets/prototipo-fisico/wokwi/ct_09.png" width="100%" alt="Captura do Wokwi no CT09: LCD mostra temperatura e umidade indisponíveis e falha simulada, Monitor Serial registra a falha e LED amarelo aparece aceso durante a piscada"><br>
   <sup>Fonte: Autoria própria, captura do simulador Wokwi (2026).</sup>
 </div>
 
-Além das quatro capturas, os casos restantes foram executados no mesmo projeto Wokwi. A **Tabela 11** registra as entradas ajustadas e os resultados observados no Monitor Serial; para CT08 e CT10, também registra as mensagens de transição após a ação no botão. O CT03 foi repetido em 32,0 °C para verificar o limite exato, pois a captura da Figura 15 registra 32,4 °C.
+Além das quatro capturas, os casos restantes foram executados no mesmo projeto Wokwi. A **Tabela 14** registra as entradas ajustadas e os resultados observados no Monitor Serial; para CT08 e CT10, também registra as mensagens de transição após a ação no botão. O CT03 foi repetido em 32,0 °C para verificar o limite exato, pois a captura da Figura 16 registra 32,4 °C.
 
-<div align="center"><sub>Tabela 11 – Registros complementares de execução dos casos de teste no Wokwi</sub></div>
+<div align="center"><sub>Tabela 14 – Registros complementares de execução dos casos de teste no Wokwi</sub></div>
 
 | Caso | Entrada e ação executadas | Resultado observado no Monitor Serial | Verificação |
 |------|---------------------------|---------------------------------------|-------------|
@@ -962,9 +1100,9 @@ Nesta versão, o código comanda LEDs, buzzer e LCD, mas não mede eletricamente
 
 #### Componentes e pinagem da montagem
 
-Na montagem física registrada em 06/11, a placa ESP32 DevKit está conectada ao sensor AHT10, ao receptor GPS GY-GPS6MV2 (GY-NEO6MV2), a três LEDs, a um OLED SSD1306 e a um LCD I2C 16×2. O modelo exato da placa não está identificado no registro, por isso esta seção descreve a placa como ESP32 DevKit e usa a pinagem do firmware anexado. O AHT10 e o LCD compartilham o barramento I2C nos GPIOs 22 e 23; o OLED usa um segundo barramento nos GPIOs 16 e 17; o GPS comunica pela UART nos GPIOs 19 e 18. A **Tabela 12** lista os componentes, e a **Tabela 13** registra a pinagem.
+Na montagem física registrada em 06/11, a placa ESP32 DevKit está conectada ao sensor AHT10, ao receptor GPS GY-GPS6MV2 (GY-NEO6MV2), a três LEDs, a um OLED SSD1306 e a um LCD I2C 16×2. O modelo exato da placa não está identificado no registro, por isso esta seção descreve a placa como ESP32 DevKit e usa a pinagem do firmware anexado. O AHT10 e o LCD compartilham o barramento I2C nos GPIOs 22 e 23; o OLED usa um segundo barramento nos GPIOs 16 e 17; o GPS comunica pela UART nos GPIOs 19 e 18. A **Tabela 15** lista os componentes, e a **Tabela 16** registra a pinagem.
 
-<div align="center"><sub>Tabela 12 – Componentes do protótipo físico offline</sub></div>
+<div align="center"><sub>Tabela 15 – Componentes do protótipo físico offline</sub></div>
 
 | Componente | Função | Interface | Alimentação | Observação |
 |------------|--------|-----------|-------------|------------|
@@ -979,7 +1117,7 @@ Na montagem física registrada em 06/11, a placa ESP32 DevKit está conectada ao
 
 O AHT10 e o LCD dividem o mesmo barramento I2C nos GPIOs 22 (SDA) e 23 (SCL), com endereços distintos: 0x38 para o AHT10 e 0x27 ou 0x3F para o LCD. O OLED usa um barramento I2C separado nos GPIOs 16 (SDA) e 17 (SCL), com endereço 0x3C ou 0x3D. O GPS usa UART a 9600 baud: TX do módulo vai ao GPIO 19 (RX do ESP32) e RX do módulo ao GPIO 18 (TX do ESP32). O Monitor Serial opera a 115200 baud.
 
-<div align="center"><sub>Tabela 13 – Pinagem da montagem do protótipo físico</sub></div>
+<div align="center"><sub>Tabela 16 – Pinagem da montagem do protótipo físico</sub></div>
 
 | Sinal | Componente | Pino do ESP32 | Observação |
 |-------|------------|------------------|------------|
@@ -999,17 +1137,17 @@ O AHT10 e o LCD dividem o mesmo barramento I2C nos GPIOs 22 (SDA) e 23 (SCL), co
 
 <div align="center"><sup>Fonte: Autoria própria (2026).</sup></div>
 
-O buzzer consta no protótipo Wokwi e no esquema completo, mas não aparece instalado nesta montagem física; por isso, os CTs físicos não registram saída sonora como componente executado. A **Figura 18** mostra a montagem energizada e a **Figura 19** a montagem desligada. Os vídeos das execuções dos CT11, CT17 e CT19 são relacionados após a Tabela 14.
+O buzzer consta no protótipo Wokwi e no esquema completo, mas não aparece instalado nesta montagem física; por isso, os CTs físicos não registram saída sonora como componente executado. A **Figura 19** mostra a montagem energizada e a **Figura 20** a montagem desligada. Os vídeos das execuções dos CT11, CT17 e CT19 são relacionados após a Tabela 17.
 
-<p align="center">Figura 18 – Protótipo físico energizado em 06/11, com ESP32, AHT10, GPS, OLED, LCD 16×2 e LEDs; o estado confortável é indicado nos displays e pelo LED verde.</p>
+<p align="center">Figura 19 – Protótipo físico energizado em 06/11, com ESP32, AHT10, GPS, OLED, LCD 16×2 e LEDs; o estado confortável é indicado nos displays e pelo LED verde.</p>
 <p align="center">
-  <img src="assets/prototipo_fisico/prototipo-fisico-on.jpeg" width="100%" alt="Protótipo físico energizado em protoboard com ESP32, GPS, AHT10, OLED, LCD 16x2 e LEDs; os displays indicam condição confortável e o LED verde está aceso">
+  <img src="assets/prototipo-fisico/fotos/prototipo-fisico-on.jpeg" width="100%" alt="Protótipo físico energizado em protoboard com ESP32, GPS, AHT10, OLED, LCD 16x2 e LEDs; os displays indicam condição confortável e o LED verde está aceso">
 </p>
 <p align="center">Fonte: Registro dos autores (2026).</p>
 
-<p align="center">Figura 19 – Protótipo físico montado, mas desligado, com os displays apagados, antes da energização e da execução dos testes.</p>
+<p align="center">Figura 20 – Protótipo físico montado, mas desligado, com os displays apagados, antes da energização e da execução dos testes.</p>
 <p align="center">
-  <img src="assets/prototipo_fisico/prototipo-fisico-off.jpeg" width="100%" alt="Protótipo físico montado em protoboard e desligado, com ESP32, GPS, AHT10, OLED, LCD 16x2 e LEDs">
+  <img src="assets/prototipo-fisico/fotos/prototipo-fisico-off.jpeg" width="100%" alt="Protótipo físico montado em protoboard e desligado, com ESP32, GPS, AHT10, OLED, LCD 16x2 e LEDs">
 </p>
 <p align="center">Fonte: Registro dos autores (2026).</p>
 
@@ -1017,9 +1155,9 @@ O buzzer consta no protótipo Wokwi e no esquema completo, mas não aparece inst
 
 Os casos abaixo especificam verificações reproduzíveis para a montagem offline. As entradas são lidas pelo AHT10; as saídas podem ser observadas nos LEDs, no LCD 16×2, no OLED e no Monitor Serial. No CT16, os limiares são verificados com leituras reais que cruzam cada faixa, sem exigir setpoints decimais exatos. A classificação segue a lógica do projeto: **CONFORTAVEL** quando a temperatura está abaixo de 29 °C e a umidade é igual ou superior a 40%; **ATENCAO** quando a temperatura é igual ou superior a 29 °C e menor que 32 °C, ou a umidade fica abaixo de 40%; e **GRAVE** quando a temperatura é igual ou superior a 32 °C ou a umidade fica abaixo de 30%. O estado grave tem precedência sobre atenção.
 
-CT11, CT17 e CT19 foram executados e têm registros audiovisuais relacionados após a Tabela 14. Os demais casos continuam como procedimentos planejados, sem resultado atribuído. No CT11, os displays mostram valores arredondados próximos aos do Serial e o mesmo estado confortável; a gravação alterna entre a montagem e o Monitor Serial, sem exibir todas as saídas no mesmo quadro. No CT17, a falha do AHT10 é sinalizada no OLED e pelo LED amarelo, e a sequência registra a retomada da leitura. No CT19, o Serial indica ausência de dados UART do GPS enquanto o monitoramento climático continua. Sem realimentação elétrica dos LEDs ou dos displays, o firmware não detecta se um componente de saída deixou de acender ou exibir.
+CT11, CT12, CT17, CT19 e CT20 foram executados e têm registros audiovisuais relacionados após a Tabela 17. Os demais casos continuam como procedimentos planejados, sem resultado atribuído. No CT11, os displays mostram valores arredondados próximos aos do Serial e o mesmo estado confortável; a gravação alterna entre a montagem e o Monitor Serial, sem exibir todas as saídas no mesmo quadro. No CT17, a falha do AHT10 é sinalizada no OLED e pelo LED amarelo, e a sequência registra a retomada da leitura. No CT19, o Serial indica ausência de dados UART do GPS enquanto o monitoramento climático continua. Sem realimentação elétrica dos LEDs ou dos displays, o firmware não detecta se um componente de saída deixou de acender ou exibir; a única detecção é a presença do módulo LCD no barramento I2C.
 
-<div align="center"><sub>Tabela 14 – Casos de teste do protótipo físico offline</sub></div>
+<div align="center"><sub>Tabela 17 – Casos de teste do protótipo físico offline</sub></div>
 
 | CT | Entradas previstas e objetivo | Pré-condição | Procedimento | Pós-condição e saídas esperadas |
 |----|-------------------------------|--------------|--------------|---------------------------------|
@@ -1032,7 +1170,7 @@ CT11, CT17 e CT19 foram executados e têm registros audiovisuais relacionados ap
 | CT17 | Falha e recuperação do AHT10: sensor desconectado e reconectado. | Desligar antes de alterar a conexão; manter LCD e OLED conectados. | Desconectar somente o AHT10, religar e observar; desligar, reconectar e reiniciar ou aguardar a retomada prevista. | Durante a falha, não apresentar leitura inválida como válida; LCD, OLED e Serial informam indisponibilidade e LED amarelo sinaliza falha. Após reconexão, leituras e classificação retornam; registrar se exige reinicialização. |
 | CT18 | GPS recebe sentenças, mas não tem posição válida, cenário possível em ambiente fechado. | AHT10 funcionando; GPS e UART conectados; protótipo inicializado. | Manter o receptor sem visão adequada do céu e acompanhar Serial, LCD e OLED, verificando a continuidade das leituras climáticas. | GPS indicado no Serial como aguardando posição ou sem fix, sem coordenadas inválidas; displays e LEDs continuam atualizados. Ausência de fix não é falha do sensor climático. |
 | CT19 | Ausência de fluxo útil de sentenças NMEA na UART do GPS; o monitoramento climático deve continuar. | AHT10, displays e LEDs funcionais; GPS e UART configurados, sem caracteres NMEA suficientes para formar uma posição. | Acompanhar o Monitor Serial e as saídas climáticas enquanto o GPS permanece sem fluxo útil de dados UART. | Serial informa GPS sem dados UART/sem posição, sem apresentar coordenadas antigas como atuais; temperatura, umidade, estado e LED climático continuam atualizados. O caso registrado mostra 1 caractere processado. |
-| CT20 | Falha de saída do LCD. | Desligar antes da intervenção; manter sensor, OLED, LEDs e Serial conectados. | Isolar somente o LCD, religar e conferir se as demais saídas continuam. | OLED, Serial e LED do estado continuam funcionando; LCD sem informação. Registrar a falha. Sem retorno elétrico do display, detecção automática não é esperada. |
+| CT20 | LCD desconectado: ausência do módulo detectada no barramento I2C. | Desligar antes da intervenção; manter sensor, OLED, LEDs e Serial conectados. | Desconectar somente o LCD da placa, religar e conferir se as demais saídas continuam. | OLED, Serial e LED do estado continuam funcionando. O firmware verifica a presença do módulo LCD no barramento I2C a cada 5 s e registra a ausência no Monitor Serial; um display conectado que não exibe nada não é detectado. |
 | CT21 | Falha de saída de LED. | Desligar antes da intervenção; manter sensor, LCD, OLED e Serial conectados. | Abrir o circuito de um LED por vez, religar e criar o estado correspondente; repetir para as três cores. | LCD, OLED e Serial indicam o estado correto; LED desconectado não acende. Registrar que o circuito não permite ao firmware confirmar eletricamente a falha. |
 | CT22 | Recuperação das conexões e obtenção de posição GPS válida. | AHT10, GPS, LCD, OLED e LEDs conectados; antena GPS instalada; dispositivo em local aberto com visão ampla do céu. | Desligar antes de restaurar conexões. Reiniciar o protótipo, mantê-lo parado sob céu aberto e aguardar até o receptor obter fix válido; acompanhar o Serial e as leituras climáticas nos displays. | O GPS apresenta latitude e longitude de um fix válido no Serial, sem permanecer em “aguardando posição”; as leituras do AHT10, o estado climático e o LED correspondente continuam atualizados. Registrar os valores e evidência após o fix. |
 
@@ -1045,27 +1183,102 @@ CT11, CT17 e CT19 foram executados e têm registros audiovisuais relacionados ap
 **CT19 — ausência de dados úteis na UART do GPS.** O Monitor Serial informa “GPS sem dados UART. Caracteres recebidos: 1”; durante o mesmo registro, as leituras de temperatura e umidade e o estado climático continuam sendo atualizados. Essa evidência corresponde ao CT19. O CT18, que requer sentenças do GPS recebidas sem posição válida, permanece pendente.
 
 <p align="center"><strong>Registro audiovisual dos CT11 e CT19 — monitoramento confortável e ausência de dados UART do GPS</strong></p>
-<p align="center"><a href="../assets/CT11_CT-19.mp4">Abrir vídeo dos CT11 e CT19</a></p>
+<p align="center"><a href="assets/prototipo-fisico/videos/CT11_CT-19.mp4">Abrir vídeo dos CT11 e CT19</a></p>
 <p align="center">Fonte: Registro audiovisual dos autores (2026).</p>
 
 **CT17 — falha e recuperação do AHT10.** Durante a falha, o OLED informa “Falha AHT10” e “FALHA SENSOR”, e o LED amarelo sinaliza a indisponibilidade. Na sequência, após o restabelecimento da conexão e a reinicialização do sensor, o Monitor Serial registra a inicialização do AHT10 e as leituras climáticas voltam a aparecer.
 
 <p align="center"><strong>Registro audiovisual do CT17 — falha e recuperação do AHT10</strong></p>
-<p align="center"><a href="../assets/CT-17.mp4">Abrir vídeo do CT17</a></p>
+<p align="center"><a href="assets/prototipo-fisico/videos/CT-17.mp4">Abrir vídeo do CT17</a></p>
 <p align="center">Fonte: Registro audiovisual dos autores (2026).</p>
 
-As Figuras 18 e 19 documentam a montagem energizada e desligada. As execuções comprovadas dos CT11, CT17 e CT19 estão descritas acima. CT12–CT16, CT18 e CT20–CT22 continuam pendentes de execução e evidência.
+**CT12 — atenção por temperatura.** No vídeo, o OLED mostra 29,0 °C com CONFORTAVEL e, em seguida, 29,1 °C com ATENCAO. Depois, a câmera mostra o LED amarelo aceso e volta ao OLED, que segue em ATENCAO. A gravação não identifica a versão do firmware usada; como a mudança ocorre abaixo do antigo limiar de 30 °C, presume-se que o vídeo foi gravado com o limiar de 29 °C. Os outros dois LEDs aparecem ao lado do amarelo e parecem apagados, mas a cor de cada um não é identificável com segurança, e por isso os LEDs verde e vermelho não foram verificados. O LCD e o Monitor Serial não aparecem no vídeo. A gravação não mostra as saídas no mesmo quadro, e a umidade não foi registrada como resultado deste caso.
+
+<p align="center"><strong>Registro audiovisual do CT12 — atenção por temperatura</strong></p>
+<p align="center"><a href="assets/prototipo-fisico/videos/CT-12.mp4">Abrir vídeo do CT12</a></p>
+<p align="center">Fonte: Registro audiovisual dos autores (2026).</p>
+
+**CT20 — LCD desconectado e ausência detectada no barramento I2C.** Com o LCD desconectado da placa, o OLED e os LEDs continuaram funcionando, e o Monitor Serial exibiu `LCD nao encontrado em 0x27 ou 0x3F.`. Essa mensagem vem da checagem de presença do LCD no barramento I2C, feita a cada 5 s pelo firmware, e não comprova o funcionamento de um display conectado.
+
+<p align="center"><strong>Registro audiovisual do CT20 — LCD desconectado e ausência detectada no barramento I2C</strong></p>
+<p align="center"><a href="assets/prototipo-fisico/videos/CT-20.mp4">Abrir vídeo do CT20</a></p>
+<p align="center">Fonte: Registro audiovisual dos autores (2026).</p>
+
+As Figuras 19 e 20 documentam a montagem energizada e desligada. As execuções comprovadas dos CT11, CT12, CT17, CT19 e CT20 estão descritas acima. CT13–CT16, CT18 e CT21–CT22 continuam pendentes de execução e evidência.
 
 Após executar os testes, relacionar os resultados observados e as evidências de cada CT na RTM, preservando os identificadores. Fotografias e gravações devem mostrar a montagem e, quando aplicável, LCD, OLED, LEDs e Monitor Serial.
 
 ### 3.4.3. Protótipo do Projeto com MQTT e I2C (sprint 3)	
 
-_Aqui você deve registrar diversas situações de uso de seu sistema como um todo, indicando exemplos de ação do usuário e resposta do sistema, apontando como o ambiente deverá estar configurado para receber a ação e produzir a resposta. Estes registros serão utilizados para testar seu sistema, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de falha nos comportamentos do sistema. <br>
-Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo. Continue a numeração de CT a partir da tabela anterior. A tabela a seguir serve como exemplo._
+&emsp;Esta seção registra as situações de uso do protótipo físico com comunicação MQTT e displays por I2C. O protótipo é a montagem da Seção 3.4.2 com o firmware da Sprint 3, que acrescenta a conexão Wi-Fi, o horário obtido pela rede (NTP), a publicação das leituras no servidor do Solaris e uma entrada booleana, um botão ligado ao GPIO 27. Os casos descrevem como o ambiente deve estar configurado, o que a pessoa que opera o dispositivo faz e a resposta esperada do sistema, do sensor até o registro da leitura no servidor. A numeração continua a da Tabela 16, que termina no CT22.
 
-**CT#** | **Configuração do ambiente** | **Ação do usuário** | **Resposta esperada do sistema** 
-|----------|----------|----------|----------|
-|CT21|ex. precisa de um computador conectado na interface, dois ou mais dispositivos que simulem o posicionamento de um item X no espaço físico etc. | ex. usuário logado busca a localização do item X, que está ativo e operando normalmente | ex. interface do sistema acessa os dados da última localização registrada do item X e apresenta, constando local e horário de última atualização | 
+#### Configuração do ambiente
+
+&emsp;A Tabela 17 reúne a configuração que vale para todos os casos. Cada caso da seção seguinte parte dela e indica apenas o que muda. Os componentes e a pinagem da montagem são os das Tabelas 14 e 15 da Seção 3.4.2, e o botão do GPIO 27 é a única ligação acrescentada. O AHT10 e o LCD 16×2 dividem um barramento I2C, nos GPIOs 22 e 23, e o OLED usa um segundo barramento I2C, nos GPIOs 16 e 17. Como o firmware só publica a leitura depois de saber a data e a hora, a rede Wi-Fi precisa ter acesso à internet para o NTP. A chave do dispositivo e a senha da rede ficam no arquivo `mqtt_config.h`, que o Git ignora, e não aparecem na documentação nem nas evidências (RN21).
+
+<div align="center"><sub>Tabela 17 – Configuração base do ambiente dos casos de teste do protótipo com MQTT e I2C</sub></div>
+
+| Item | Configuração necessária | Observação |
+|---|---|---|
+| Montagem | Protótipo físico da Seção 3.4.2 (Figuras 19 e 20) com o botão entre o GPIO 27 e o GND. | O botão usa o resistor de pull-up interno do ESP32. |
+| Firmware | `sprint-03_esp32_v03`, gravado com o `mqtt_config.h` preenchido: rede Wi-Fi, endereço do servidor, id e chave do dispositivo. | Sem o `mqtt_config.h`, o MQTT fica desativado (CT34). |
+| Sensor e displays | AHT10 (0x38) e LCD 16×2 (0x27 ou 0x3F) nos GPIOs 22 e 23; OLED SSD1306 (0x3C ou 0x3D) nos GPIOs 16 e 17. | O firmware procura cada display no endereço previsto e confere a presença a cada 5 s. |
+| LEDs | Verde no GPIO 4, amarelo no GPIO 2 e vermelho no GPIO 15, com resistores de 220 Ω. | Um LED por nível, e o amarelo pisca na falha do sensor. |
+| Entrada booleana | Botão entre o GPIO 27 e o GND. | O firmware confirma a mudança só depois de 50 ms estáveis. |
+| Alimentação e leitura local | Cabo USB de 5 V ligado ao computador e Monitor Serial a 115200 baud. | O Serial é o registro do que o dispositivo faz. |
+| Rede | Wi-Fi de 2,4 GHz, com o ESP32 e o computador do servidor na mesma sub-rede e com acesso à internet. | Redes que isolam os aparelhos, como a Inteli-Alunos, impedem a conexão com o servidor. |
+| Servidor e broker | Servidor do Solaris (`src/servidor`) em execução no computador da rede, com broker MQTT 3.1.1 na porta 1883 e sem TLS. | Uso restrito à rede local de teste. A hospedagem definitiva ainda não foi decidida. |
+| Dispositivo cadastrado | Dispositivo com id no formato `RC-NN` e a chave gerada pela administração no painel. | O servidor só aceita a chave emitida para aquele id (RF012). |
+| Tópico e mensagem | Tópico `solaris/dispositivos/<id>/leituras`, com um JSON de cinco campos, a cada 30 s. | O intervalo mínimo é de 30 s (RN24). |
+| Onde observar | Monitor Serial (dispositivo), terminal do servidor (conexão e registro) e consulta ao banco (leitura gravada). | O servidor registra, em cada mensagem aceita, `<id>: leitura registrada`. |
+
+<p align="center">Fonte: Autoria própria, com base no firmware da Sprint 3, no servidor do Solaris e na Seção 3.4.2.</p>
+
+#### Casos de uso e de teste
+
+&emsp;Os casos da Tabela 18 são procedimentos planejados. A última coluna recebe o resultado de cada um, com a sua evidência, depois da execução na bancada, e os casos ainda não executados aparecem como pendentes. Todos partem da configuração da Tabela 17, e a coluna de configuração indica só o que muda em cada caso. Os níveis seguem a RN02: confortável quando a temperatura está abaixo de 29 °C e a umidade é de 40% ou mais, atenção a partir de 29 °C ou com umidade abaixo de 40%, e grave a partir de 32 °C ou com umidade abaixo de 30%. Os casos de sucesso, do CT23 ao CT28, verificam o caminho completo da leitura: partida, publicação, exibição local, entrada booleana e registro no servidor. Os casos de falha, do CT29 ao CT35, retiram uma condição por vez (rede, servidor, chave, sensor, horário, configuração e display) e verificam se o dispositivo informa o problema, sem apresentar valor falso e sem parar a medição e a exibição local (RN19).
+
+<div align="center"><sub>Tabela 18 – Casos de teste do protótipo físico com MQTT e I2C</sub></div>
+
+| CT | Configuração do ambiente | Ação do usuário | Resposta esperada do sistema | RF e RN | Resultado e evidência |
+|---|---|---|---|---|---|
+| CT23 | Configuração base (Tabela 17), com o servidor em execução e o ESP32 desligado. | Ligar o ESP32 pelo cabo USB e abrir o Monitor Serial a 115200 baud. | O Serial registra o início de cada componente, nesta ordem (`LCD 16x2 encontrado em 0x…`, `AHT10 inicializado em 0x38.` e `OLED encontrado em 0x…`), depois dois pares de linhas, em ordem que pode variar entre as execuções: `Wi-Fi conectado. IP: …` seguida de `Sincronizacao do relogio via NTP solicitada.`, e `Conectando ao broker MQTT <endereço>:1883` seguida de `Conectado ao broker MQTT.`. O terminal do servidor registra `<id> conectou`. | RF008 e RF012 | Pendente de execução e evidência física. |
+| CT24 | Configuração base, com o ESP32 conectado ao broker (CT23) e o AHT10 respondendo. | Manter o dispositivo ligado por pelo menos 2 min, sem alterar o ambiente, e registrar as linhas de publicação do Serial. | A cada 30 s o Serial mostra `MQTT publicado em solaris/dispositivos/<id>/leituras:` seguido de um JSON com `id`, `temperatura_c`, `umidade_pct`, `coletada_em` em ISO 8601 com fuso (`-03:00`) e `estado_operacional` igual a `em_operacao`. | RF009, RF010 e RF013; RN08 e RN24 | Pendente de execução e evidência física. |
+| CT25 | Configuração base, com o ambiente em condição confortável (temperatura abaixo de 29 °C e umidade a partir de 40%) e o ESP32 publicando. | Comparar, no mesmo instante, o LCD, o OLED, o LED aceso e a última mensagem publicada no Serial. | O LCD e o OLED mostram temperatura e umidade compatíveis com a mensagem, considerando o arredondamento e o ciclo de leitura de 2 s, e o nível `CONFORTAVEL`. O LED verde fica aceso, e os outros dois, apagados. | RF004 e RF005; RN02 e RN03 | Passou em parte. Vídeo [CT25](assets/prototipo-fisico/videos/CT-25.mp4) e [trecho do Monitor Serial](outros/evidencias/prototipo-fisico/ct25-serial.txt). Não aparecem no quadro a umidade do LCD nem a palavra completa do nível no LCD. |
+| CT26 | Configuração base, com o ESP32 publicando e a umidade em 30% ou mais. | Aquecer o AHT10, por exemplo com ar morno, até a temperatura ficar entre 29 °C e 32 °C. | O LCD e o OLED mostram `ATENCAO`, o LED amarelo fica aceso sem piscar, e a mensagem publicada em seguida traz `temperatura_c` entre 29 e 32 e `em_operacao`. | RF004, RF005 e RF010; RN02 | Pendente de execução e evidência física. |
+| CT27 | Configuração base, com o botão entre o GPIO 27 e o GND e o Monitor Serial aberto. | Pressionar e soltar o botão uma vez. | O Serial registra uma única linha `Entrada booleana estabilizada: true (pressionada)` ao pressionar e uma única linha `Entrada booleana estabilizada: false (solta)` ao soltar, mesmo com a oscilação do contato. O OLED mostra `ENTRADA: ON` enquanto o botão está pressionado e `ENTRADA: OFF` depois. | Entrada de teste, sem RF | Pendente de execução e evidência física. |
+| CT28 | Configuração base, com o terminal do servidor visível e o banco acessível. | Aguardar uma publicação do ESP32 (CT24) e consultar as leituras do dispositivo no banco. | O terminal do servidor registra `<id>: leitura registrada`. A consulta devolve a leitura com o id do dispositivo, a data e a hora da coleta, `em_operacao` e a temperatura e a umidade iguais às do Serial, com uma casa decimal. | RF010, RF012 e RF017; RN08 e RN10 | Pendente de execução e evidência física. |
+| CT29 | Configuração base, com a rede Wi-Fi do `mqtt_config.h` desligada ou fora de alcance antes de ligar o dispositivo. | Ligar o ESP32 e observar por pelo menos 1 min; depois religar a rede e observar por mais 1 min. | Com a rede fora, o Serial registra `Tentando conectar ao Wi-Fi...` a cada 10 s, nada é publicado, e o LCD, o OLED e os LEDs continuam mostrando a leitura e o nível. Ao religar a rede, o Serial registra `Wi-Fi conectado. IP: …` e `Conectado ao broker MQTT.`, e as publicações recomeçam. As leituras do período sem rede não são reenviadas. | RF008; RN19 e RN20 | Pendente de execução e evidência física. |
+| CT30 | Configuração base, com o Wi-Fi funcionando e o servidor do Solaris desligado. | Ligar o ESP32 e observar por pelo menos 30 s; depois ligar o servidor. | O Serial registra `Conectando ao broker MQTT <endereço>:1883` e `Falha MQTT, codigo: …` a cada 5 s, nada é publicado, e a medição e a exibição local continuam. Com o servidor no ar, o Serial registra `Conectado ao broker MQTT.` e as publicações começam. | RF010; RN19 e RN20 | Passou. Vídeo [CT30](assets/prototipo-fisico/videos/CT-30.mp4) (Serial) e [registro do resultado](outros/evidencias/prototipo-fisico/ct30-resultado.md). |
+| CT31 | Configuração base, com a chave do `mqtt_config.h` trocada por um texto qualquer, em um dispositivo cadastrado no painel. | Gravar o firmware, ligar o ESP32 e observar no máximo 3 tentativas de conexão, porque 10 recusas em 5 min bloqueiam o IP. | O ESP32 não conecta: o Serial registra `Falha MQTT, codigo: 4` ou `5`, o terminal do servidor registra `conexão recusada`, e nada é gravado no banco. A medição e a exibição local continuam. | RF012 | Pendente de execução e evidência física. |
+| CT32 | Configuração base, com o ESP32 publicando. | Desconectar o fio SDA do AHT10 (GPIO 22), aguardar a próxima publicação e religar o fio. | O Serial registra `Falha na leitura do AHT10.` a cada ciclo de 2 s, o LCD mostra `T:--.-C U:--%` e `FALHA SENSOR`, o OLED mostra `Falha AHT10`, e o LED amarelo pisca. A mensagem publicada traz `"temperatura_c":null`, `"umidade_pct":null` e `"estado_operacional":"falha_sensor"`, e o banco guarda a leitura com os dois valores nulos. Em até 5 s depois de religar o fio, as leituras e as publicações normais voltam. | RF003 e RF013; RN01 e RN09 | Pendente de execução e evidência física. |
+| CT33 | Configuração base, com a rede Wi-Fi sem acesso à internet (por exemplo, um ponto de acesso sem dados móveis) e o servidor alcançável. | Ligar o ESP32 e observar por 1 min. | O Wi-Fi e o broker conectam, mas o Serial registra `Publicacao MQTT aguardando sincronizacao do horario.` e nenhuma mensagem é publicada sem a data e a hora da coleta. A medição e a exibição local continuam. | RF009 e RF013; RN19 | Pendente de execução e evidência física. |
+| CT34 | Firmware gravado sem o arquivo `mqtt_config.h` na pasta do `.ino`. | Ligar o ESP32 e observar o Serial. | O Serial registra uma vez `MQTT desativado: crie o mqtt_config.h (copie o mqtt_config.example.h).`. O dispositivo não procura rede nem publica, e o sensor, os displays e os LEDs funcionam normalmente. | RF008; RN19 | Pendente de execução e evidência física. |
+| CT35 | Configuração base, com o ESP32 publicando. | Desconectar o LCD 16×2 da placa e aguardar até 5 s e a próxima publicação. | O Serial registra `LCD nao encontrado em 0x27 ou 0x3F.`, o OLED e os LEDs continuam funcionando, e as publicações a cada 30 s seguem com os mesmos campos. O firmware detecta a ausência do módulo no barramento I2C, mas não o mau funcionamento de um display conectado. | RF005 e RF010; RN19 | Pendente de execução e evidência física. |
+
+<p align="center">Fonte: Autoria própria, com base nas Seções 3.3.1 e 3.3.2, no firmware da Sprint 3 e no servidor do Solaris.</p>
+
+**Resultado do CT25.** Executado na bancada com o firmware `sprint-03_esp32_v03`, o dispositivo `RC-90` publicando e o servidor no ar. O vídeo tem 11 s e não mostra os displays e o Serial no mesmo quadro: a montagem aparece nos primeiros 3 s, o terminal do servidor entre 4 s e 6 s, e o Monitor Serial entre 8 s e 11 s. O que o vídeo mostra:
+
+- OLED: `T:25.7C U:54%`, `CONFORTAVEL` e `ENTRADA: OFF`.
+- LCD: `T:25.7C` na primeira linha e `CONFORTA` na segunda. O resto das duas linhas, incluindo a umidade, fica fora do quadro.
+- LEDs: o verde aceso; o amarelo e o vermelho apagados.
+- Terminal do servidor: `RC-90: leitura registrada` às 00:32:58Z (21:32:58 no horário local).
+- Serial: leituras das 21:32:47 às 21:33:03, de 25,71 °C a 25,76 °C e de 53,74% a 53,95%, todas com `Estado: CONFORTAVEL`, e a linha `MQTT publicado` das 21:32:57. Na tela, o JSON dessa linha aparece cortado na borda, antes dos valores; os valores publicados, 25,73 °C e 53,87%, estão no trecho do Serial salvo.
+
+A temperatura dos dois displays e a umidade do OLED são compatíveis com a mensagem das 21:32:57 depois do arredondamento (25,73 °C para 25,7 °C e 53,87% para 54%). **Passou em parte.** Conferem o nível `CONFORTAVEL` no OLED, os LEDs e a temperatura dos dois displays. O vídeo não permite conferir a umidade do LCD nem a palavra completa do nível no LCD, que ficam fora do quadro, nem a comparação no mesmo instante, porque os displays e o Serial aparecem com cerca de 5 s de diferença. Para fechar o caso, falta uma nova gravação com o LCD inteiro, o OLED, os LEDs e o Serial no mesmo quadro. Evidências: vídeo [`CT-25.mp4`](assets/prototipo-fisico/videos/CT-25.mp4) e trecho do Serial [`ct25-serial.txt`](outros/evidencias/prototipo-fisico/ct25-serial.txt), no card #198 (MR !145).
+
+**Resultado do CT30.** Executado na bancada com o firmware da Sprint 3 e o broker na rede do ESP32. Com o servidor desligado, o Serial registrou `Falha MQTT, codigo: -2` a cada 5 s, sem publicações, e a medição continuou. Com o servidor no ar, registrou `Conectado ao broker MQTT.` e as publicações foram retomadas, sem reinício do dispositivo. **Passou.** Evidência: vídeo [CT30](assets/prototipo-fisico/videos/CT-30.mp4) (Serial) e [registro do resultado](outros/evidencias/prototipo-fisico/ct30-resultado.md).
+
+**Resultado do CT23.** Executado na bancada com o firmware da Sprint 3, o broker na rede do ESP32 e o servidor no ar. Na execução limpa, o Serial registrou `Conectado ao broker MQTT.` às 20:21:11 (horário local), e o terminal do servidor registrou `RC-90 conectou` no mesmo instante. **Passou.** Evidências: vídeo `CT-23.mp4`, Serial (`ct23-serial.txt`) e log do servidor (`ct23-ct24-servidor.txt`). Na primeira execução, às 20:07, o dispositivo voltou a conectar depois de uma queda de energia às 20:08:39; a **Figura 31** mostra o terminal do servidor nesse período. Essa queda foi registrada como ocorrência e não altera o resultado da execução limpa.
+
+<p align="center">Figura 31 – Terminal do servidor do Solaris durante a primeira execução do CT23 (18/11, a partir de 20:07 local): conexões e leituras do dispositivo RC-90, com a reconexão após a queda de energia às 20:08:39.</p>
+<p align="center">
+  <img src="assets/prototipo-fisico/fotos/ct23-terminal-servidor-primeira-execucao.png" width="100%" alt="Terminal do Windows com o log do servidor do Solaris: linhas de RC-90 conectou e RC-90 leitura registrada, com horários de novembro de 2026 em UTC">
+</p>
+<p align="center">Fonte: Registro dos autores (2026).</p>
+
+**Resultado do CT24.** Na execução limpa, o Serial publicou oito vezes em `solaris/dispositivos/RC-90/leituras`, entre 20:21:39 e 20:25:09 (horário local), com `estado_operacional` igual a `em_operacao`. O servidor registrou oito leituras do RC-90, entre 20:21:40 e 20:25:09. **Passou.** Evidências: vídeo `CT-24.mp4`, Serial (`ct24-serial.txt`) e log do servidor (`ct23-ct24-servidor.txt`). Ressalva: na publicação das 20:23:09, o Monitor Serial não exibe a chave de abertura `{`; o servidor recebeu e registrou a leitura normalmente.
 
 ### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)	
 
@@ -1104,24 +1317,24 @@ O dashboard tem oito telas, todas desenhadas no Figma (Seção "Telas do dashboa
 7. **Manutenção**: relatório dos componentes com defeito, com prioridade e exportação em CSV (RF019 e RN17).
 8. **Perfil e configurações**: nome, e-mail institucional e troca de senha, só com os dados previstos na LGPD (RF014 e RN12).
 
-A Figura 20 mostra o acesso ao painel (login, erro, sessão expirada e acesso negado) e a visão geral. A Figura 21 mostra a tela inicial do app, e a Figura 22, o detalhe do refúgio no app. A Figura 23 mostra o detalhe do refúgio no painel, o histórico, os dispositivos e o cadastro.
+A Figura 21 mostra o acesso ao painel (login, erro, sessão expirada e acesso negado) e a visão geral. A Figura 22 mostra a tela inicial do app, e a Figura 23, o detalhe do refúgio no app. A Figura 24 mostra o detalhe do refúgio no painel, o histórico, os dispositivos e o cadastro.
 
 #### Telas do app
 
-O app é um site pensado primeiro para o celular, que também pode ser instalado (Seção "Decisões" de `src/README.md`). Ele tem a tela inicial de refúgios, com mapa e lista ordenada pela distância, filtros "Funcionando agora" e de tipo, e a escolha de bairro para quem não compartilha a localização. Ao abrir, o app pergunta se pode usar a localização do aparelho; quem nega escolhe o bairro. A Figura 21 mostra essa tela.
+O app é um site pensado primeiro para o celular, que também pode ser instalado (Seção "Decisões" de `src/README.md`). Ele tem a tela inicial de refúgios, com mapa e lista ordenada pela distância, filtros "Funcionando agora" e de tipo, e a escolha de bairro para quem não compartilha a localização. Ao abrir, o app pergunta se pode usar a localização do aparelho; quem nega escolhe o bairro. A Figura 22 mostra essa tela.
 
-A tela de detalhe do refúgio mostra o nome, o tipo, o bairro e a distância; o nível de conforto, sempre com cor, palavra e ícone, com a temperatura, a umidade e a hora da leitura; a orientação curta do nível (RN04); o aviso "Não é alerta oficial. Alertas: Defesa Civil." (RN06); e o funcionamento. Nos casos em que não há leitura atual (sem comunicação, leitura com mais de 3 horas (limite adotado no protótipo, ainda a confirmar com o SEMASA), falha de sensor ou sem internet), a tela não mostra nível nem temperatura e explica o motivo (RN05, RN11, RN17 e RN20). A Figura 22 mostra esses estados.
+A tela de detalhe do refúgio mostra o nome, o tipo, o bairro e a distância; o nível de conforto, sempre com cor, palavra e ícone, com a temperatura, a umidade e a hora da leitura; a orientação curta do nível (RN04); o aviso "Não é alerta oficial. Alertas: Defesa Civil." (RN06); e o funcionamento. Nos casos em que não há leitura atual (sem comunicação, leitura com mais de 3 horas (limite adotado no protótipo, ainda a confirmar com o SEMASA), falha de sensor ou sem internet), a tela não mostra nível nem temperatura e explica o motivo (RN05, RN11, RN17 e RN20). A Figura 23 mostra esses estados.
 
 #### Fluxos e links dos protótipos navegáveis
 
-Os protótipos navegáveis estão no Figma (arquivo `lizQkKEP0O4rI6byw5lk88`, páginas "App (Solaris)" e "Dashboard"). Os pontos de início dos fluxos principais e de exceção, como login inválido, sessão expirada e perfil sem permissão, estão na seção "Fluxos e vídeo do protótipo do dashboard" de `src/README.md`. Os vídeos dos fluxos estão em `assets/prototipos/`.
+Os protótipos navegáveis estão no Figma (arquivo `lizQkKEP0O4rI6byw5lk88`, páginas "App (Solaris)" e "Dashboard"). Os pontos de início dos fluxos principais e de exceção, como login inválido, sessão expirada e perfil sem permissão, estão na seção "Fluxos e vídeo do protótipo do dashboard" de `src/README.md`. Os vídeos dos fluxos estão em `assets/design/`.
 
 #### Como rodar o código
 
-O código está em `src/`, um workspace Node com três pacotes: o pacote de dados e regras compartilhadas, o dashboard e o app. É preciso Node 20.19 ou superior.
+O código está em `src/web/`, um workspace Node com três pacotes: o pacote de dados e regras compartilhadas, o dashboard e o app. É preciso Node 20.19 ou superior.
 
 ```bash
-cd src
+cd src/web
 npm ci
 npm run dashboard
 ```
@@ -1130,7 +1343,7 @@ O dashboard sobe em `http://localhost:5173`. Em outro terminal, `npm run app` so
 
 #### Casos de teste e evidências
 
-Os casos de teste dos dois protótipos estão em `assets/prototipos/evidencias/casos-de-teste.md`. Ao todo são 23 casos automatizados, com ID, requisito e regra que cada um verifica, pré-condição, procedimento, pós-condição, resultado esperado e resultado observado. Os onze casos do app (CT-A01 a CT-A11) e os doze do dashboard (CT-D01 a CT-D12) passaram. Os logs da execução estão no mesmo diretório. Esses casos conferem as regras que as telas usam. A tela de sem conexão, a localização (concedida e negada) e a instalação do `.apk` foram conferidas à mão no emulador Android 15, com capturas de tela e o log dos comandos em `assets/prototipos/evidencias/`; a execução manual das telas do dashboard e a instalação em um celular físico ainda estão marcadas como não executadas, com o motivo registrado.
+Os casos de teste dos dois protótipos estão em `document/outros/evidencias/prototipo-web/casos-de-teste.md`. Ao todo são 23 casos automatizados, com ID, requisito e regra que cada um verifica, pré-condição, procedimento, pós-condição, resultado esperado e resultado observado. Os onze casos do app (CT-A01 a CT-A11) e os doze do dashboard (CT-D01 a CT-D12) passaram. Os logs da execução estão no mesmo diretório. Esses casos conferem as regras que as telas usam. A tela de sem conexão, a localização (concedida e negada) e a instalação do `.apk` foram conferidas à mão no emulador Android 15, com capturas de tela e o log dos comandos em `document/outros/evidencias/prototipo-web/`; a execução manual das telas do dashboard e a instalação em um celular físico ainda estão marcadas como não executadas, com o motivo registrado.
 
 #### O que ficou fora dos protótipos
 
@@ -1141,26 +1354,26 @@ Ficou para as próximas sprints, ou fora do escopo do projeto, o que está na se
 O código dos protótipos e os casos de teste foram escritos com apoio do assistente de IA Claude (Anthropic). O resultado foi conferido pelo grupo: as regras foram checadas contra os requisitos e os testes foram executados, com os logs registrados.
 
 <div align="center">
-  <sub>Figura 20 – Dashboard: acesso (login, erro de credencial, sessão expirada e acesso negado) e visão geral dos refúgios.</sub><br>
-  <img src="../assets/prototipos/dashboard-acesso-visao-geral.png" width="100%" alt="Telas de acesso do dashboard (login, erro, sessão expirada e acesso negado) e a visão geral dos refúgios"><br>
+  <sub>Figura 21 – Dashboard: acesso (login, erro de credencial, sessão expirada e acesso negado) e visão geral dos refúgios.</sub><br>
+  <img src="../assets/design/dashboard-acesso-visao-geral.png" width="100%" alt="Telas de acesso do dashboard (login, erro, sessão expirada e acesso negado) e a visão geral dos refúgios"><br>
   <sup>Fonte: Autoria própria (2026).</sup>
 </div>
 
 <div align="center">
-  <sub>Figura 21 – App: mapa e lista de refúgios próximos, ordenados pela distância, com os filtros.</sub><br>
-  <img src="../assets/prototipos/app-mapa-lista.png" width="100%" alt="Tela do app com mapa e lista de refúgios próximos, com o nível de conforto e os filtros"><br>
+  <sub>Figura 22 – App: mapa e lista de refúgios próximos, ordenados pela distância, com os filtros.</sub><br>
+  <img src="../assets/design/app-mapa-lista.png" width="100%" alt="Tela do app com mapa e lista de refúgios próximos, com o nível de conforto e os filtros"><br>
   <sup>Fonte: Autoria própria (2026).</sup>
 </div>
 
 <div align="center">
-  <sub>Figura 22 – App: detalhe do refúgio nos níveis confortável, atenção e grave, e nos estados sem dado atual.</sub><br>
-  <img src="../assets/prototipos/app-detalhe-estados.png" width="100%" alt="Telas de detalhe do refúgio do app nos três níveis e nos estados sem dado atual, sem nível"><br>
+  <sub>Figura 23 – App: detalhe do refúgio nos níveis confortável, atenção e grave, e nos estados sem dado atual.</sub><br>
+  <img src="../assets/design/app-detalhe-estados.png" width="100%" alt="Telas de detalhe do refúgio do app nos três níveis e nos estados sem dado atual, sem nível"><br>
   <sup>Fonte: Autoria própria (2026).</sup>
 </div>
 
 <div align="center">
-  <sub>Figura 23 – Dashboard: detalhe do refúgio, histórico em gráficos, dispositivos e cadastro de refúgio e dispositivo.</sub><br>
-  <img src="../assets/prototipos/dashboard-detalhe-historico-cadastro.png" width="100%" alt="Telas do dashboard com o detalhe do refúgio, o histórico em gráficos, os dispositivos e o cadastro"><br>
+  <sub>Figura 24 – Dashboard: detalhe do refúgio, histórico em gráficos, dispositivos e cadastro de refúgio e dispositivo.</sub><br>
+  <img src="../assets/design/dashboard-detalhe-historico-cadastro.png" width="100%" alt="Telas do dashboard com o detalhe do refúgio, o histórico em gráficos, os dispositivos e o cadastro"><br>
   <sup>Fonte: Autoria própria (2026).</sup>
 </div>
 
@@ -1176,6 +1389,8 @@ ABC AGORA. Santo André lança Plano Operação Chuvas de Verão 2026/2027 com f
 ABC DO ABC. Sabesp assume gestão dos serviços de água e esgoto de Santo André. **ABC do ABC**, 1 ago. 2019. Disponível em: https://abcdoabc.com.br/sabesp-assume-gestao-dos-servicos-de-agua-e-esgoto-de-santo-andre/. Acesso em: 15 out. 2026.
 
 ABC DO ABC. Santo André atinge 50 pontos de Wi-Fi gratuito. **ABC do ABC**, 22 jan. 2026. Disponível em: https://abcdoabc.com.br/santo-andre-oferece-de-wi-fi-gratuito/. Acesso em: 19 out. 2026.
+
+ACHEI COMPONENTES. **Display OLED 0,96″ I2C 128×64 branco 4 pinos**. [S.l.]: Achei Componentes, [s.d.]. Disponível em: https://www.acheicomponentes.com.br/display/display-oled-0-96-i2c-128x64-branco-4-pinos. Acesso em: 11 nov. 2026.
 
 AJUNTAMENT DE BARCELONA. **Climate Shelters Network**. Barcelona: Ajuntament de Barcelona, [s.d.]. Disponível em: https://www.barcelona.cat/barcelona-pel-clima/en/specific-actions/climate-shelters-network. Acesso em: 21 out. 2026.
 
@@ -1195,7 +1410,7 @@ BRASIL. **Lei Complementar nº 182, de 1º de junho de 2021**: institui o marco 
 
 BRASIL. **Lei nº 12.965, de 23 de abril de 2014**. Estabelece princípios, garantias, direitos e deveres para o uso da Internet no Brasil (Marco Civil da Internet). Brasília, DF: Presidência da República, 2014. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm. Acesso em: 20 out. 2026.
 
-BRASIL. **Lei nº 13.709, de 14 de agosto de 2018**. Lei Geral de Proteção de Dados Pessoais (LGPD). Brasília, DF: Presidência da República, 2018. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm. Acesso em: 19 out. 2026.
+BRASIL. **Lei nº 13.709, de 14 de agosto de 2018**. Lei Geral de Proteção de Dados Pessoais (LGPD). Brasília, DF: Presidência da República, 2018. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm. Acesso em: 16 nov. 2026.
 
 BRASIL. **Lei nº 14.133, de 1º de abril de 2021**: Lei de Licitações e Contratos Administrativos. Brasília: Presidência da República, 2021b. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm. Acesso em: 21 out. 2026.
 
@@ -1205,15 +1420,15 @@ BRASIL. Ministério do Meio Ambiente e Mudança do Clima. **AdaptaCidades**. Bra
 
 BRASIL. Ministério do Meio Ambiente e Mudança do Clima. **Plano Clima**. Brasília: MMA, [s.d.]b. Disponível em: https://www.gov.br/mma/pt-br/composicao/smc/plano-clima-1. Acesso em: 21 out. 2026.
 
-BRAY, Tim (ed.). *RFC 8259*: the JavaScript Object Notation (JSON) data interchange format. [S.l.]: Internet Engineering Task Force, dez. 2017. Disponível em: https://www.rfc-editor.org/rfc/rfc8259. Acesso em: 5 nov. 2026.
+BRAY, Tim (ed.). *RFC 8259*: the JavaScript Object Notation (JSON) data interchange format. [S.l.]: Internet Engineering Task Force, dez. 2017. Disponível em: https://www.rfc-editor.org/rfc/rfc8259. Acesso em: 16 nov. 2026.
 
-CASA DA ROBÓTICA. **Módulo GPS u-blox GY-GPS6MV2 (GY-NEO6MV2)**. [S.l.]: Casa da Robótica, [s.d.]a. Disponível em: https://www.casadarobotica.com/modulo-gps-ublox-gy-gps6mv2-gyneo6mv2-arduino-drone-pic-esp. Acesso em: 22 out. 2026.
-
-CASA DA ROBÓTICA. **Sensor de temperatura e umidade DHT22 AM2302**. [S.l.]: Casa da Robótica, [s.d.]b. Disponível em: https://www.casadarobotica.com/sensores-e-modulos/sensores/umidade/sensor-de-umidade-e-temperatura-dht22-am2302. Acesso em: 22 out. 2026.
+CASA DA ROBÓTICA. **Módulo GPS u-blox GY-GPS6MV2 (GY-NEO6MV2)**. [S.l.]: Casa da Robótica, [s.d.]. Disponível em: https://www.casadarobotica.com/modulo-gps-ublox-gy-gps6mv2-gyneo6mv2-arduino-drone-pic-esp. Acesso em: 22 out. 2026.
 
 COR RIO. **Níveis de Calor**. Rio de Janeiro: Centro de Operações e Resiliência da Prefeitura do Rio de Janeiro, [s.d.]. Disponível em: https://cor.rio/niveis-de-calor/. Acesso em: 21 out. 2026.
 
-CURTO CIRCUITO. **Display TFT 2,8″ SPI**. [S.l.]: Curto Circuito, [s.d.]. Disponível em: https://curtocircuito.com.br/display-tft-2-8-spi-touch-screen-st7735.html. Acesso em: 22 out. 2026.
+CURTO CIRCUITO. **Display TFT 2,8″ SPI**. [S.l.]: Curto Circuito, [s.d.]a. Disponível em: https://curtocircuito.com.br/display-tft-2-8-spi-touch-screen-st7735.html. Acesso em: 22 out. 2026.
+
+CURTO CIRCUITO. **Módulo carregador de bateria de lítio UPS 5V 5W JL-1P**. [S.l.]: Curto Circuito, [s.d.]b. Disponível em: https://curtocircuito.com.br/modulo-carregador-de-bateria-de-litio-ups-5v-5w-jl-1p.html. Acesso em: 17 nov. 2026.
 
 DEFESA CIVIL DE SANTO ANDRÉ. **Boletim mensal**: fevereiro de 2026. Santo André: Defesa Civil de Santo André, 2026. Disponível em: https://portais.santoandre.sp.gov.br/defesacivil/wp-content/uploads/sites/6/2026/05/Boletim-Defesa-Civil-Fev2026-1.pdf. Acesso em: 20 out. 2026.
 
@@ -1249,6 +1464,8 @@ ELETROGATE. **LED difuso de 5 mm**. [S.l.]: Eletrogate, [s.d.]e. Disponível em:
 
 ELETROGATE. **Mini chave gangorra de 2 terminais**. [S.l.]: Eletrogate, [s.d.]f. Disponível em: https://www.eletrogate.com/mini-chave-gangorra-2-terminais. Acesso em: 22 out. 2026.
 
+ESPRESSIF SYSTEMS. **ESP32 Series Datasheet**: versão 5.3. Xangai: Espressif Systems, 2026. Disponível em: https://documentation.espressif.com/esp32_datasheet_en.pdf. Acesso em: 11 nov. 2026.
+
 FIND COMP ELETRONICS BRAZIL. **Conector IEC C14 para painel, 250 V, 3 pinos**. [S.l.]: Find Comp Electronics Brazil, [s.d.]. Disponível em: https://www.findcomp.com.br/conector-iec-c14-para-painel-250v-3-pinos-adam-tech-iec-a-3. Acesso em: 22 out. 2026.
 
 IBGE. **Censo Demográfico 2022**: Tabela 4714 – População residente, área da unidade territorial e densidade demográfica. Rio de Janeiro: IBGE, 2022a. Disponível em: https://sidra.ibge.gov.br/tabela/4714. Acesso em: 21 out. 2026.
@@ -1257,7 +1474,11 @@ IBGE. **Censo Demográfico 2022**: Tabela 9514 – População residente, por se
 
 INMET. Inmet emite alerta para onda de calor nos próximos dias. **Portal INMET**, Brasília, 8 nov. 2023. Disponível em: https://portal.inmet.gov.br/noticias/inmet-emite-alerta-para-onda-de-calor-nos-pr%C3%B3ximos-dias. Acesso em: 21 out. 2026.
 
-INTERNATIONAL ORGANIZATION FOR STANDARDIZATION. *ISO/IEC 25010:2011*: systems and software engineering: systems and software Quality Requirements and Evaluation (SQuaRE): system and software quality models. 1. ed. Geneva: ISO, 2011. Norma cancelada e substituída pela ISO/IEC 25010:2023. Disponível em: https://www.iso.org/standard/35733.html. Acesso em: 4 nov. 2026.
+INSTITUTO DE TECNOLOGIA E LIDERANÇA. *Artefato de Física*: análise experimental de circuito RC. Módulo 2025.2B.IN04. Professores Fernando Pizzo, Geraldo Magela e Henrique Paiva. São Paulo: Inteli, nov. 2025. Enunciado de atividade, não publicado.
+
+INTERNATIONAL ORGANIZATION FOR STANDARDIZATION. *ISO/IEC 25010:2011*: systems and software engineering: systems and software Quality Requirements and Evaluation (SQuaRE): system and software quality models. 1. ed. Geneva: ISO, 2011. Norma cancelada e substituída pela ISO/IEC 25010:2023. Disponível em: https://www.iso.org/standard/35733.html. Acesso em: 16 nov. 2026.
+
+INTERNATIONAL TELECOMMUNICATION UNION. **ITU-T Recommendation X.901**: information technology: open distributed processing: reference model: overview. Genebra: ITU, 1997. Disponível em: https://www.itu.int/rec/T-REC-X.901-199708-I/en. Acesso em: 9 nov. 2026.
 
 ISC/UFBA. Estudo inédito estima que ondas de calor estiveram associadas a 120 mil mortes no Brasil em duas décadas. **Instituto de Saúde Coletiva da UFBA**, Salvador, 19 jun. 2026. Disponível em: https://isc.ufba.br/estudo-inedito-estima-que-ondas-de-calor-estiveram-associadas-a-120-mil-mortes-no-brasil-em-duas-decadas/. Acesso em: 19 out. 2026. Divulga o relatório *Saúde e Ondas de Calor no Brasil* (MCTI; Fiocruz; ISC/UFBA).
 
@@ -1265,25 +1486,29 @@ JH ELETRÔNICO. **Cabo de força tripolar CPU 10 A (1,5 m)**. [S.l.]: JH Eletrô
 
 JORNAL DA USP. Plataforma de monitoramento das áreas verdes urbanas permite desenvolvimento colaborativo. **Jornal da USP**, São Paulo, 25 fev. 2025. Disponível em: https://jornal.usp.br/?p=859398. Acesso em: 21 out. 2026.
 
+LCSC ELECTRONICS. **Aosong AHT10**: temperature and humidity sensor. [S.l.]: LCSC Electronics, [s.d.]. Disponível em: https://lcsc.com/product-detail/Temperature-Humidity-Sensors_Aosong-Guangzhou-Elec-AHT10_C368909.html. Acesso em: 11 nov. 2026.
+
 LIBELIUM. Libelium releases smart cities sensor platform for precise urban monitoring. **Libelium World**, 5 maio 2015. Disponível em: https://www.libelium.com/libeliumworld/new-smart-cities-platform-air-quality-dust-sound-light-precision-sensors/. Acesso em: 21 out. 2026.
 
-MAKERHERO. **Kit de parafusos Phillips M3 de nylon 6 mm**. [S.l.]: MakerHero, [s.d.]a. Disponível em: https://www.makerhero.com/produto/kit-de-parafusos-phillips-m3-de-nylon-6mm/. Acesso em: 22 out. 2026.
+LING, Samuel J.; SANNY, Jeff; MOEBS, William. *University physics*: volume 2. Houston: OpenStax, 2016. Seções 10.2, Resistors in series and parallel, e 10.5, RC circuits. Disponível em: https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits. Acesso em: 10 nov. 2026.
 
-MAKERHERO. **Resistor 220 Ω 1/4 W**. [S.l.]: MakerHero, [s.d.]b. Disponível em: https://www.makerhero.com/produto/resistor-220%CF%89-1-4w/. Acesso em: 22 out. 2026.
+LINUX KERNEL ORGANIZATION. **Kernel driver aht10**. [S.l.]: The Linux Kernel documentation, [s.d.]. Disponível em: https://docs.kernel.org/6.3/hwmon/aht10.html. Acesso em: 11 nov. 2026.
 
-MAKERHERO. **Resistores**. [S.l.]: MakerHero, [s.d.]c. Disponível em: https://www.makerhero.com/categoria/componentes-eletronicos/resistores/. Acesso em: 22 out. 2026.
+MAKERHERO. **Chave liga-desliga 10A KDC1101**. [S.l.]: MakerHero, [s.d.]a. Disponível em: https://www.makerhero.com/produto/chave-liga-desliga-10a/. Acesso em: 17 nov. 2026.
 
-MILLS, David et al. *RFC 5905*: Network Time Protocol version 4: protocol and algorithms specification. [S.l.]: Internet Engineering Task Force, jun. 2010. Disponível em: https://www.rfc-editor.org/rfc/rfc5905. Acesso em: 5 nov. 2026.
+MAKERHERO. **Kit de parafusos Phillips M3 de nylon 6 mm**. [S.l.]: MakerHero, [s.d.]b. Disponível em: https://www.makerhero.com/produto/kit-de-parafusos-phillips-m3-de-nylon-6mm/. Acesso em: 22 out. 2026.
+
+MAKERHERO. **Resistor 220 Ω 1/4 W**. [S.l.]: MakerHero, [s.d.]c. Disponível em: https://www.makerhero.com/produto/resistor-220%CF%89-1-4w/. Acesso em: 22 out. 2026.
+
+MAKERHERO. **Suporte bateria 18650**. [S.l.]: MakerHero, [s.d.]d. Disponível em: https://www.makerhero.com/produto/suporte-bateria-18650/. Acesso em: 17 nov. 2026.
+
+MILLS, David et al. *RFC 5905*: Network Time Protocol version 4: protocol and algorithms specification. [S.l.]: Internet Engineering Task Force, jun. 2010. Disponível em: https://www.rfc-editor.org/rfc/rfc5905. Acesso em: 16 nov. 2026.
 
 MONTEIRO, Celso. Lista de materiais (BOM – Bill of materials): o que é e como utilizar na sua indústria. **Blog Industrial Nomus**, 4 set. 2026. Disponível em: https://www.nomus.com.br/blog-industrial/lista-de-materiais-bom/. Acesso em: 22 out. 2026.
 
 MULT COMERCIAL. **Chave alavanca com 3 terminais liga/liga MTS-102**. [S.l.]: Mult Comercial, [s.d.]. Disponível em: https://www.multcomercial.com.br/chave-alavanca-com-3-terminais-liga-liga-mts-102.html. Acesso em: 22 out. 2026.
 
-OASIS. *MQTT version 3.1.1*: OASIS standard. Edição de Andrew Banks e Rahul Gupta. [S.l.]: OASIS, 29 out. 2014. Disponível em: https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html. Acesso em: 5 nov. 2026.
-
-PROELETRONIC. **Bateria alcalina 9 V 6LR61 blister, 1 unidade**. [S.l.]: Proeletronic, [s.d.]. Disponível em: https://loja.proeletronic.com.br/produtos/pqba-9v01/. Acesso em: 22 out. 2026.
-
-PROESI. **Conector clip para bateria 9 V, 90 graus tipo T**. [S.l.]: Proesi, [s.d.]. Disponível em: https://www.proesi.com.br/clip-para-bateria-9v-horizontal. Acesso em: 22 out. 2026.
+OASIS. *MQTT version 3.1.1*: OASIS standard. Edição de Andrew Banks e Rahul Gupta. [S.l.]: OASIS, 29 out. 2014. Disponível em: https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html. Acesso em: 16 nov. 2026.
 
 SANTO ANDRÉ (Município). Prefeitura Municipal. **Consulta Pública PPA 2026-2029 / LOA 2026**. Santo André: Prefeitura Municipal de Santo André, [s.d.]. Disponível em: https://web.santoandre.sp.gov.br/consulta-publica-ppa-2026-2029/tmp/. Acesso em: 21 out. 2026.
 
@@ -1292,6 +1517,8 @@ SANTO ANDRÉ (Município). Prefeitura Municipal. **LGPD - Política de Privacida
 SANTO ANDRÉ (Município). Serviço Municipal de Saneamento Ambiental. Santo André se junta a 185 cidades no Mutirão Global Contra o Calor Extremo. **Portal SEMASA**, Santo André, 21 nov. 2025. Disponível em: https://portais.santoandre.sp.gov.br/semasa/2025/11/21/santo-andre-se-junta-a-185-cidades-no-mutirao-global-contra-o-calor-extremo/. Acesso em: 15 out. 2026.
 
 SÃO PAULO (Município). Secretaria Municipal da Saúde. **Operação Altas Temperaturas**. São Paulo: Prefeitura de São Paulo, [s.d.]. Disponível em: https://prefeitura.sp.gov.br/web/saude/w/vigilancia_em_saude/altas_temperaturas. Acesso em: 21 out. 2026.
+
+SARAVATI. **Sensor de temperatura e umidade digital de alta precisão I2C AHT10**. [S.l.]: Saravati, [s.d.]. Disponível em: https://www.saravati.com.br/sensor-temperatura-e-umidade-digital-alta-precisao-i2c-aht10.html. Acesso em: 11 nov. 2026.
 
 SEMASA. **Dispositivo IoT para refúgios climáticos**: Termo de Abertura do Projeto Inteli (TAPI), 1AMD4 – Solução para IoT. Santo André: SEMASA, 2026a. Documento fornecido pelo parceiro, não publicado.
 
@@ -1309,6 +1536,8 @@ SMART KITS. **Sensor barométrico / pressão**. [S.l.]: Smart Kits, [s.d.]b. Dis
 
 SÓ TUDO. **Caixa Patola PB114**. [S.l.]: Só Tudo, [s.d.]. Disponível em: https://www.sotudo.com.br/produto/caixa-patola-pb-114. Acesso em: 22 out. 2026.
 
+U-BLOX. **NEO-6**: u-blox 6 GPS modules: data sheet. Documento GPS.G6-HW-09005-B1. [S.l.]: u-blox, 2010. Disponível em: https://microcontroller-course.web.cern.ch/Project_Material/resources/NEO6MV2_GPS_Module_Datasheet.pdf. Acesso em: 11 nov. 2026.
+
 USINAINFO. **ESP32-S3 DevKitC-1 N16R8 16 MB USB-C**. [S.l.]: UsinaInfo, [s.d.]a. Disponível em: https://www.usinainfo.com.br/esp32/esp32-s3-devkitc-1-n16r8-16mb-flash-com-wifi-e-bluetooth-com-usb-c-9361.html. Acesso em: 22 out. 2026.
 
 USINAINFO. **Espaçador plástico sextavado em nylon M3 × 10 mm, PCB fêmea × fêmea, kit com 10 unidades**. [S.l.]: UsinaInfo, [s.d.]b. Disponível em: https://www.usinainfo.com.br/espacador-plastico-m3/espacador-plastico-sextavado-em-nylon-m3-x-10mm-pcb-femea-x-femea-kit-com-10-unidades-5375.html. Acesso em: 22 out. 2026.
@@ -1316,3 +1545,377 @@ USINAINFO. **Espaçador plástico sextavado em nylon M3 × 10 mm, PCB fêmea × 
 WORLD HEALTH ORGANIZATION. **Climate change: heat and health**. Geneva: WHO, [s.d.]. Disponível em: https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health. Acesso em: 21 out. 2026.
 
 WORLD METEOROLOGICAL ORGANIZATION. **Guide to Instruments and Methods of Observation**: volume I, measurement of meteorological variables. Geneva: WMO, 2024. (WMO-No. 8). Disponível em: https://community.wmo.int/node/37733. Acesso em: 19 out. 2026.
+
+## <a name="c6"></a>6. Anexos
+
+### 6.1. Análise experimental de um circuito RC
+
+O Artefato de Física é um relatório técnico-experimental sobre a carga de um capacitor em um circuito RC, nome dado a um circuito formado por resistores (R) e capacitores (C) ligados a uma fonte de tensão contínua. O grupo projeta, monta e mede o circuito e depois compara a tensão medida no capacitor com o modelo teórico (INSTITUTO DE TECNOLOGIA E LIDERANÇA, 2025).
+
+O circuito estudado aparece na Figura 25. Uma fonte de 5 V, que no experimento é a saída de 5 V do microcontrolador, alimenta dois resistores, *R*<sub>1</sub> e *R*<sub>2</sub>, ligados em paralelo. Em uma ligação em paralelo, os terminais dos dois resistores estão presos aos mesmos dois pontos do circuito, e por isso os dois ficam sob a mesma tensão. Esse conjunto está em série com o capacitor *C*, o que significa que toda a corrente que passa pelos resistores chega também ao capacitor. A tensão entre os terminais do capacitor, chamada de *V*<sub>C</sub>, é a grandeza medida ao longo do tempo.
+
+<p align="center">Figura 25 – Circuito RC estudado, com os resistores R1 e R2 em paralelo e em série com o capacitor C</p>
+<p align="center"><img src="assets/anexos/circuito-rc-esquema.svg" alt="Esquema elétrico com uma fonte de 5 V ligada a dois resistores em paralelo, R1 e R2, que estão em série com um capacitor C; a tensão VC é medida nos terminais do capacitor" width="70%"></p>
+<p align="center">Fonte: Autoria própria, com base em Instituto de Tecnologia e Liderança (2025).</p>
+
+#### 6.1.1. Fundamentação teórica
+
+Um capacitor é um componente formado por duas placas condutoras separadas por um material isolante. Ligado a uma fonte, ele acumula carga elétrica nas placas e guarda energia no campo elétrico entre elas. A tensão entre as placas é proporcional à carga acumulada, segundo a relação *C* = *q* / *V*<sub>C</sub>, em que *q* é a carga e *C* é a capacitância, medida em farads (F) (LING; SANNY; MOEBS, 2016).
+
+Para o capacitor, os dois resistores em paralelo funcionam como um único resistor, chamado de resistência equivalente (*R*<sub>eq</sub>). Em uma ligação em paralelo, o inverso da resistência equivalente é a soma dos inversos de cada resistência (LING; SANNY; MOEBS, 2016). Com dois resistores, a expressão fica assim.
+
+```math
+R_{eq} = \left(\frac{1}{R_1} + \frac{1}{R_2}\right)^{-1} = \frac{R_1 \, R_2}{R_1 + R_2}
+```
+
+O valor de *R*<sub>eq</sub> é sempre menor que o da menor das duas resistências, porque a corrente tem dois caminhos para passar. Com essa troca, o circuito da Figura 25 passa a ter uma fonte, um resistor *R*<sub>eq</sub> e um capacitor em série, que é o circuito RC série dos livros de física.
+
+No instante em que o circuito é fechado, o capacitor está descarregado e *V*<sub>C</sub> vale zero. Toda a tensão da fonte fica sobre o resistor, e a corrente começa no seu valor máximo, *I*<sub>0</sub> = *V*<sub>0</sub> / *R*<sub>eq</sub>. À medida que a carga se acumula, *V*<sub>C</sub> sobe e sobra menos tensão para o resistor, o que reduz a corrente. Com menos corrente, a carga chega mais devagar, e *V*<sub>C</sub> cresce cada vez mais lentamente. A tensão no capacitor se aproxima da tensão da fonte sem ultrapassá-la, e a corrente tende a zero (LING; SANNY; MOEBS, 2016).
+
+A lei das malhas de Kirchhoff descreve esse comportamento. Ela diz que a soma das tensões ao longo de um caminho fechado do circuito é zero. Como a corrente é a variação da carga no tempo (*I* = d*q*/d*t*), a malha do circuito RC fica da seguinte forma.
+
+```math
+V_0 - R_{eq} \, \frac{dq}{dt} - \frac{q}{C} = 0
+```
+
+Essa é uma equação diferencial, isto é, uma equação que liga a carga à sua taxa de variação. Resolvida com o capacitor descarregado em *t* = 0, ela dá a carga *q*(*t*) = *C* *V*<sub>0</sub> (1 − e<sup>−*t*/τ</sup>). Dividindo a carga pela capacitância, chega-se à tensão no capacitor durante a carga (LING; SANNY; MOEBS, 2016).
+
+```math
+V_C(t) = V_0 \left(1 - e^{-t/\tau}\right), \qquad \tau = R_{eq} \, C
+```
+
+Cada símbolo da equação tem um significado físico e uma unidade no Sistema Internacional (Tabela 15).
+
+<p align="center">Tabela 15 – Símbolos da equação da tensão no capacitor durante a carga</p>
+
+| Símbolo | Significado | Unidade no SI |
+|---|---|---|
+| *V*<sub>C</sub>(*t*) | Tensão entre os terminais do capacitor no instante *t* | volt (V) |
+| *V*<sub>0</sub> | Tensão da fonte, que é o valor final de *V*<sub>C</sub> (5 V no experimento) | volt (V) |
+| *t* | Tempo contado a partir do fechamento do circuito | segundo (s) |
+| τ | Constante de tempo do circuito, igual a *R*<sub>eq</sub> · *C* | segundo (s) |
+| *R*<sub>eq</sub> | Resistência equivalente de *R*<sub>1</sub> e *R*<sub>2</sub> em paralelo | ohm (Ω) |
+| *C* | Capacitância do capacitor (2200 µF no experimento) | farad (F) |
+| *q*(*t*) | Carga acumulada nas placas do capacitor no instante *t* | coulomb (C) |
+| e | Número de Euler, base do logaritmo natural, aproximadamente 2,718 | adimensional |
+
+<p align="center">Fonte: Autoria própria, com base em Ling, Sanny e Moebs (2016) e Instituto de Tecnologia e Liderança (2025).</p>
+
+A curva de *V*<sub>C</sub>(*t*) é uma exponencial que sobe rápido no início e se achata perto da tensão da fonte (Figura 26). Para que a mesma curva valha para qualquer circuito RC, o tempo aparece em múltiplos de τ e a tensão em porcentagem de *V*<sub>0</sub>.
+
+<p align="center">Figura 26 – Tensão no capacitor durante a carga, em porcentagem da tensão da fonte, em função do tempo medido em múltiplos de τ</p>
+<p align="center"><img src="assets/anexos/circuito-rc-curva-carga.svg" alt="Curva exponencial crescente que parte de 0% e se aproxima de 100% da tensão da fonte, com pontos marcados em 63,2% em τ, 86,5% em 2τ, 95,0% em 3τ, 98,2% em 4τ e 99,3% em 5τ, e uma reta tracejada tangente à curva na origem que chega a 100% em τ" width="70%"></p>
+<p align="center">Fonte: Autoria própria, com base em Ling, Sanny e Moebs (2016).</p>
+
+#### 6.1.2. Constante de tempo e seu significado físico
+
+A constante de tempo τ (letra grega tau) é o produto da resistência equivalente pela capacitância, τ = *R*<sub>eq</sub> · *C* (LING; SANNY; MOEBS, 2016). A unidade é o segundo. O ohm equivale a volt por ampère, e o farad equivale a coulomb por volt. Multiplicando os dois, sobra coulomb por ampère, que é o segundo, já que um ampère é um coulomb por segundo.
+
+Fisicamente, τ indica quanto tempo a carga leva. Em *t* = τ, o expoente da equação vale −1, e a tensão no capacitor fica em *V*<sub>C</sub>(τ) = *V*<sub>0</sub> (1 − e<sup>−1</sup>) ≈ 0,632 *V*<sub>0</sub>. Depois de uma constante de tempo, portanto, o capacitor atinge 63,2% da carga total (LING; SANNY; MOEBS, 2016). Como a carga é proporcional à tensão (*q* = *C* *V*<sub>C</sub>), a mesma porcentagem vale para *V*<sub>C</sub>. Com a fonte de 5 V, isso corresponde a cerca de 3,16 V.
+
+O valor de τ também diz se a carga é rápida ou lenta. Um resistor maior limita a corrente e faz a carga chegar mais devagar ao capacitor, e um capacitor maior precisa de mais carga para chegar à mesma tensão. Por isso, quanto maior τ, mais lenta é a carga, e dobrar *R*<sub>eq</sub> ou *C* dobra o tempo necessário para atingir qualquer porcentagem da tensão final.
+
+A inclinação da curva no início traz outra leitura de τ. Em *t* = 0, a corrente é *I*<sub>0</sub> = *V*<sub>0</sub> / *R*<sub>eq</sub> (LING; SANNY; MOEBS, 2016), e a tensão no capacitor sobe a uma taxa de *I*<sub>0</sub> / *C* = *V*<sub>0</sub> / τ. Se essa taxa inicial se mantivesse, o capacitor chegaria à tensão da fonte exatamente em *t* = τ (reta tracejada da Figura 26). A subida, porém, desacelera, e em τ a tensão está em 63,2%.
+
+A cada novo intervalo de τ, a diferença que ainda falta para a tensão da fonte cai para cerca de 36,8% (e<sup>−1</sup> ≈ 0,368) do que faltava antes, e a tensão passa de 63,2% em τ para 99,3% em 5τ (Tabela 16).
+
+<p align="center">Tabela 16 – Tensão no capacitor em múltiplos da constante de tempo</p>
+
+| Tempo | Fração de *V*<sub>0</sub>, 1 − e<sup>−*t*/τ</sup> | *V*<sub>C</sub> com *V*<sub>0</sub> = 5 V |
+|---|---|---|
+| τ | 63,2% | 3,16 V |
+| 2τ | 86,5% | 4,32 V |
+| 3τ | 95,0% | 4,75 V |
+| 4τ | 98,2% | 4,91 V |
+| 5τ | 99,3% | 4,97 V |
+
+<p align="center">Fonte: Autoria própria, com a equação da tensão no capacitor de Ling, Sanny e Moebs (2016).</p>
+
+Depois de 5τ, a tensão passa de 99% do valor final, e a diferença restante fica abaixo de 0,04 V com a fonte de 5 V. O enunciado pede um τ de aproximadamente 60 s (INSTITUTO DE TECNOLOGIA E LIDERANÇA, 2025). Com esse valor, 5τ equivale a 5 min, que é o fim da janela de coleta recomendada para os dados experimentais. A recomendação de concentrar 20 pontos no primeiro minuto acompanha o trecho em que *V*<sub>C</sub> muda mais rápido, já que até τ a tensão sai de 0 V e chega a cerca de 3,16 V.
+
+A propriedade dos 63,2% também permite estimar τ a partir das medidas. Na curva experimental, o instante em que *V*<sub>C</sub> atinge 63,2% da tensão final é uma estimativa direta da constante de tempo do circuito montado, que pode ser comparada com o valor calculado a partir dos componentes.
+
+A equação de *V*<sub>C</sub>(*t*) parte de algumas hipóteses. A fonte mantém *V*<sub>0</sub> constante durante toda a carga, os resistores e o capacitor têm os valores nominais, e o capacitor está totalmente descarregado no início. Na montagem real, a tolerância dos componentes, a resistência interna da fonte e uma carga residual no capacitor podem afastar as medidas desse modelo.
+
+### 6.2. Projeto e cálculo do circuito
+
+O projeto do circuito segue as condições do enunciado do Artefato de Física (INSTITUTO DE TECNOLOGIA E LIDERANÇA, 2025). O capacitor é de 2200 µF, o resistor *R*<sub>1</sub> é o valor atribuído a cada grupo, e a constante de tempo τ do circuito deve ficar em torno de 60 s, com margem de erro de 10 s para mais ou para menos. Ao grupo 3, a Tabela 1 do enunciado atribui *R*<sub>1</sub> = 82 kΩ. Falta definir o resistor *R*<sub>2</sub>, que deve ser um dos quatro valores da Tabela 2 do enunciado e o mais próximo do valor calculado (Tabela 17).
+
+<p align="center">Tabela 17 – Dados de partida do projeto do circuito RC</p>
+
+| Grandeza | Valor | Origem |
+|---|---|---|
+| Capacitância *C* | 2200 µF = 2,2 × 10<sup>−3</sup> F | Enunciado, valor obrigatório |
+| Resistor *R*<sub>1</sub> | 82 kΩ = 8,2 × 10<sup>4</sup> Ω | Tabela 1 do enunciado, grupo 3 |
+| Resistor *R*<sub>2</sub> | 33 kΩ, 39 kΩ, 43 kΩ ou 47 kΩ | Tabela 2 do enunciado |
+| Tensão da fonte *V*<sub>0</sub> | 5 V | Saída de 5 V do microcontrolador |
+| Constante de tempo τ | 60 s, aceita entre 50 s e 70 s | Enunciado |
+
+<p align="center">Fonte: Autoria própria, com base em Instituto de Tecnologia e Liderança (2025).</p>
+
+#### 6.2.1. Resistência equivalente e constante de tempo desejada
+
+Na fundamentação teórica (Seção 6.1.1), os dois resistores em paralelo foram reduzidos a um único resistor, de resistência equivalente *R*<sub>eq</sub>, e a constante de tempo é o produto dessa resistência pela capacitância (LING; SANNY; MOEBS, 2016).
+
+```math
+R_{eq} = \frac{R_1 \, R_2}{R_1 + R_2}, \qquad \tau = R_{eq} \, C
+```
+
+Como a capacitância é fixa, o valor de τ desejado define a resistência equivalente necessária. Para τ = 60 s e *C* = 2,2 × 10<sup>−3</sup> F, o cálculo fica assim.
+
+```math
+R_{eq} = \frac{\tau}{C} = \frac{60 \ \text{s}}{2{,}2 \times 10^{-3} \ \text{F}} \approx 27\,273 \ \Omega \approx 27{,}3 \ \text{k}\Omega
+```
+
+A margem de 10 s do enunciado permite uma faixa de resistência equivalente. Com τ = 50 s, o resultado é *R*<sub>eq</sub> = 50 / (2,2 × 10<sup>−3</sup>) ≈ 22,7 kΩ, e com τ = 70 s, *R*<sub>eq</sub> = 70 / (2,2 × 10<sup>−3</sup>) ≈ 31,8 kΩ. O circuito atende ao enunciado se a resistência equivalente ficar entre 22,7 kΩ e 31,8 kΩ.
+
+Dois resistores em paralelo têm resistência equivalente menor que a de qualquer um deles (LING; SANNY; MOEBS, 2016). Por isso, *R*<sub>2</sub> precisa ser maior que 27,3 kΩ, e o *R*<sub>1</sub> de 82 kΩ já está acima desse valor.
+
+#### 6.2.2. Cálculo do valor de R2
+
+Para chegar ao *R*<sub>2</sub> necessário, a expressão da resistência equivalente é resolvida para *R*<sub>2</sub>. O primeiro passo é multiplicar os dois lados por *R*<sub>1</sub> + *R*<sub>2</sub>, e o segundo é reunir os termos com *R*<sub>2</sub> de um mesmo lado.
+
+```math
+R_{eq} \, (R_1 + R_2) = R_1 \, R_2 \;\Rightarrow\; R_{eq} \, R_1 = R_2 \, (R_1 - R_{eq})
+```
+
+Dividindo os dois lados por *R*<sub>1</sub> − *R*<sub>eq</sub>, obtém-se *R*<sub>2</sub> em função de *R*<sub>1</sub> e da resistência equivalente desejada.
+
+```math
+R_2 = \frac{R_{eq} \, R_1}{R_1 - R_{eq}}
+```
+
+Com *R*<sub>1</sub> = 82 000 Ω e *R*<sub>eq</sub> = 27 273 Ω, que é o valor necessário para τ = 60 s, os passos numéricos são os seguintes.
+
+```math
+R_2 = \frac{27\,273 \times 82\,000}{82\,000 - 27\,273} = \frac{2{,}2364 \times 10^{9}}{54\,727} \approx 40\,864 \ \Omega \approx 40{,}9 \ \text{k}\Omega
+```
+
+O mesmo resultado sai pela soma dos inversos. Como 1/*R*<sub>eq</sub> = 1/*R*<sub>1</sub> + 1/*R*<sub>2</sub>, vale 1/*R*<sub>2</sub> = 1/27 273 − 1/82 000 = 3,667 × 10<sup>−5</sup> − 1,220 × 10<sup>−5</sup> = 2,447 × 10<sup>−5</sup> S, e o inverso desse número é *R*<sub>2</sub> ≈ 40,9 kΩ. A unidade S é o siemens, o inverso do ohm.
+
+O enunciado aceita τ entre 50 s e 70 s, e as resistências equivalentes dessa faixa (22,7 kΩ e 31,8 kΩ) levam, pela mesma expressão, a valores de *R*<sub>2</sub> entre cerca de 31,4 kΩ e 52,0 kΩ. Qualquer resistor dessa faixa mantém o circuito dentro da margem do enunciado, e o valor de 40,9 kΩ leva a τ = 60 s.
+
+#### 6.2.3. Escolha do R2 entre os valores disponíveis
+
+O enunciado pede o resistor da Tabela 2 que mais se aproxima do valor calculado, de 40,9 kΩ (INSTITUTO DE TECNOLOGIA E LIDERANÇA, 2025). Para cada candidato, a Tabela 18 mostra a diferença para o valor calculado, a resistência equivalente com *R*<sub>1</sub> = 82 kΩ e a constante de tempo resultante, obtida de τ = *R*<sub>eq</sub> · *C* com *C* = 2,2 × 10<sup>−3</sup> F.
+
+<p align="center">Tabela 18 – Comparação dos valores disponíveis de R2 com o valor calculado</p>
+
+| *R*<sub>2</sub> | Diferença para 40,9 kΩ | *R*<sub>eq</sub> | τ | Diferença para 60 s | Dentro de 50 s a 70 s |
+|---|---|---|---|---|---|
+| 33 kΩ | 7,9 kΩ | 23,5 kΩ | 51,8 s | −8,2 s | Sim |
+| 39 kΩ | 1,9 kΩ | 26,4 kΩ | 58,1 s | −1,9 s | Sim |
+| 43 kΩ | 2,1 kΩ | 28,2 kΩ | 62,1 s | +2,1 s | Sim |
+| 47 kΩ | 6,1 kΩ | 29,9 kΩ | 65,7 s | +5,7 s | Sim |
+
+<p align="center">Fonte: Autoria própria, com base em Instituto de Tecnologia e Liderança (2025) e na expressão de Ling, Sanny e Moebs (2016).</p>
+
+Os quatro valores mantêm τ dentro da margem do enunciado, e a escolha depende apenas da proximidade com o valor calculado. O resistor de 39 kΩ é o mais próximo, com diferença de 1,9 kΩ, seguido pelo de 43 kΩ, com 2,1 kΩ. O grupo seleciona, portanto, *R*<sub>2</sub> = 39 kΩ.
+
+#### 6.2.4. Constante de tempo teórica do circuito
+
+Com os componentes selecionados para o projeto, *R*<sub>1</sub> = 82 kΩ, *R*<sub>2</sub> = 39 kΩ e *C* = 2200 µF, a resistência equivalente é a seguinte.
+
+```math
+R_{eq} = \frac{82\,000 \times 39\,000}{82\,000 + 39\,000} = \frac{3{,}198 \times 10^{9}}{121\,000} \approx 26\,430 \ \Omega
+```
+
+Com ela, a constante de tempo teórica do circuito fica assim. A unidade sai em segundos porque ohm vezes farad é segundo, como visto na Seção 6.1.2.
+
+```math
+\tau = R_{eq} \, C = 26\,430 \ \Omega \times 2{,}2 \times 10^{-3} \ \text{F} \approx 58{,}1 \ \text{s}
+```
+
+Esse valor está 1,9 s abaixo dos 60 s do enunciado, uma diferença de 3,1%, e dentro da faixa de 50 s a 70 s (Tabela 19). Como *R*<sub>1</sub> e *R*<sub>2</sub> têm dois algarismos significativos, o resultado vale cerca de 58 s, e o terceiro algarismo é mantido para que os cálculos seguintes não acumulem arredondamento.
+
+<p align="center">Tabela 19 – Valores teóricos do circuito projetado</p>
+
+| Grandeza | Valor |
+|---|---|
+| Resistor *R*<sub>1</sub> | 82 kΩ |
+| Resistor *R*<sub>2</sub> | 39 kΩ |
+| Resistência equivalente *R*<sub>eq</sub> | 26,4 kΩ |
+| Capacitância *C* | 2200 µF |
+| Constante de tempo τ | 58,1 s |
+| Tempo de 5τ | 290,7 s, ou cerca de 4 min 51 s |
+| Tensão no capacitor em τ, 63,2% de 5 V | 3,16 V |
+| Tensão final *V*<sub>0</sub> | 5 V |
+
+<p align="center">Fonte: Autoria própria, com base em Instituto de Tecnologia e Liderança (2025) e na equação de Ling, Sanny e Moebs (2016).</p>
+
+Com τ = 58,1 s, o tempo de 5τ cabe na janela de 5 min recomendada para a coleta de dados, e a tensão teórica em 300 s é de cerca de 4,97 V, o que corresponde a 99,4% da tensão final. A função teórica que será comparada com as medidas é a equação da Seção 6.1.1 com os valores do projeto, com *V*<sub>C</sub> em volts e *t* em segundos.
+
+```math
+V_C(t) = 5 \left(1 - e^{-t/58{,}1}\right)
+```
+
+O enunciado não informa a tolerância dos componentes. Por isso, a constante de tempo do circuito montado pode diferir de 58,1 s, e esse valor serve de referência para a comparação com os dados experimentais. Se a montagem usar componentes com valores diferentes dos selecionados, a resistência equivalente e a constante de tempo devem ser recalculadas com os valores montados antes dessa comparação.
+
+### 6.3. Montagem do protótipo
+
+O circuito RC foi montado em uma protoboard com uma ESP32, um capacitor eletrolítico de 2200 µF e os resistores *R*<sub>1</sub> de 82 kΩ e *R*<sub>2</sub> de 39 kΩ. Os dois resistores compartilham os mesmos nós e, portanto, estão ligados em paralelo. Um lado dessa associação recebe a alimentação nominal de 5 V da ESP32, enquanto o outro se conecta ao terminal positivo do capacitor. O terminal negativo do capacitor retorna ao GND da placa. Essa disposição corresponde aos valores usados no cálculo da Seção 6.2.
+
+A montagem foi realizada com a alimentação desligada. Antes de energizar o circuito, o grupo conferiu a identificação dos resistores, a polaridade indicada no capacitor e as ligações de alimentação e retorno. A Figura 27 apresenta a vista superior, na qual aparecem a ESP32, o capacitor, os dois resistores e os fios de conexão. A Figura 28 mostra a montagem pela lateral e permite observar com mais clareza a inserção dos terminais na protoboard.
+
+<p align="center">Figura 27 – Vista superior da montagem do circuito RC na protoboard</p>
+<p align="center"><img src="assets/circuito-rc/montagem-rc-vista-superior.jpeg" alt="Vista superior da protoboard com ESP32, capacitor eletrolítico, dois resistores em paralelo e fios de conexão" width="70%"></p>
+<p align="center">Fonte: Autoria própria.</p>
+
+<p align="center">Figura 28 – Vista lateral das ligações do circuito RC</p>
+<p align="center"><img src="assets/circuito-rc/montagem-rc-vista-lateral.jpeg" alt="Vista lateral da protoboard mostrando a ESP32, o capacitor eletrolítico e os dois resistores conectados" width="70%"></p>
+<p align="center">Fonte: Autoria própria.</p>
+
+O grupo aguardou a descarga do capacitor antes de iniciar o ensaio. Em seguida, a tensão residual foi conferida com o multímetro e estava em 0,08 V, valor próximo de 0 V. Somente depois dessa leitura o circuito foi energizado e a coleta começou, com as pontas do instrumento posicionadas nos terminais do capacitor. Em uma nova repetição, a alimentação deve ser desligada, o capacitor deve ser descarregado e a tensão deve ser confirmada novamente próxima de 0 V antes de reiniciar o circuito. Não se deve curto-circuitar diretamente os terminais do capacitor.
+
+### 6.4. Coleta de dados experimentais
+
+A coleta ocorreu em 16 de novembro de 2026 durante uma única carga contínua do capacitor. O tempo foi acompanhado em um cronômetro de celular, e a tensão foi lida em um multímetro Minipa ET-1002 na faixa de tensão contínua, com resolução visual de 0,01 V. Antes da energização, o grupo aguardou a descarga e conferiu a tensão residual de 0,08 V. Essa leitura descreve a condição inicial e não integra os cinquenta pares da série, que começam aos 2,76 s.
+
+A Tabela 20 preserva os tempos efetivamente exibidos no cronômetro e as tensões observadas no multímetro. Foram selecionadas vinte leituras no primeiro minuto, vinte entre um e três minutos e dez entre três e cinco minutos, de modo a concentrar mais pontos no trecho em que a tensão muda mais rapidamente. Nenhuma linha foi interpolada, suavizada ou substituída por um valor teórico. O arquivo [dados-carga-rc.csv](outros/circuito-rc/dados-carga-rc.csv) conserva a mesma série em formato próprio para a geração dos gráficos.
+
+<p align="center">Tabela 20 – Tensão experimental do capacitor durante a carga do circuito RC</p>
+
+| N.º | Tempo real (s) | Tensão no capacitor (V) |
+|---:|---:|---:|
+| 1 | 2,76 | 0,28 |
+| 2 | 5,78 | 0,44 |
+| 3 | 8,76 | 0,64 |
+| 4 | 11,79 | 0,82 |
+| 5 | 14,78 | 1,00 |
+| 6 | 17,78 | 1,18 |
+| 7 | 20,77 | 1,34 |
+| 8 | 23,78 | 1,49 |
+| 9 | 26,77 | 1,63 |
+| 10 | 29,78 | 1,77 |
+| 11 | 32,79 | 1,90 |
+| 12 | 35,76 | 2,02 |
+| 13 | 38,78 | 2,13 |
+| 14 | 41,78 | 2,24 |
+| 15 | 44,76 | 2,35 |
+| 16 | 47,77 | 2,45 |
+| 17 | 50,78 | 2,54 |
+| 18 | 53,77 | 2,63 |
+| 19 | 56,78 | 2,72 |
+| 20 | 59,78 | 2,80 |
+| 21 | 64,28 | 2,92 |
+| 22 | 70,26 | 3,05 |
+| 23 | 76,28 | 3,18 |
+| 24 | 82,27 | 3,29 |
+| 25 | 88,27 | 3,40 |
+| 26 | 94,28 | 3,49 |
+| 27 | 100,27 | 3,57 |
+| 28 | 106,26 | 3,64 |
+| 29 | 112,28 | 3,70 |
+| 30 | 118,27 | 3,76 |
+| 31 | 124,26 | 3,80 |
+| 32 | 130,28 | 3,84 |
+| 33 | 136,27 | 3,88 |
+| 34 | 142,27 | 3,91 |
+| 35 | 148,28 | 3,95 |
+| 36 | 154,28 | 3,98 |
+| 37 | 160,26 | 4,01 |
+| 38 | 166,29 | 4,04 |
+| 39 | 172,27 | 4,06 |
+| 40 | 178,27 | 4,08 |
+| 41 | 187,26 | 4,13 |
+| 42 | 199,27 | 4,16 |
+| 43 | 211,28 | 4,19 |
+| 44 | 223,26 | 4,21 |
+| 45 | 235,27 | 4,24 |
+| 46 | 247,29 | 4,26 |
+| 47 | 259,26 | 4,28 |
+| 48 | 271,28 | 4,29 |
+| 49 | 283,28 | 4,30 |
+| 50 | 295,27 | 4,31 |
+
+<p align="center">Fonte: Autoria própria, a partir das leituras do ensaio de 16 de novembro de 2026.</p>
+
+A conferência entre a Tabela 20 e o arquivo CSV não encontrou diferenças nos cinquenta pares. Os tempos crescem sem duplicações e as tensões aumentam durante toda a carga. A coluna de observações do arquivo permaneceu vazia porque nenhuma ocorrência foi associada às leituras selecionadas; ainda assim, nenhum ponto foi retirado da série. A primeira leitura não representa o instante zero, e a tensão da fonte não foi medida separadamente durante o ensaio. Essas condições devem ser mantidas na interpretação do gráfico e na comparação com a curva teórica.
+
+### 6.5. Gráfico experimental
+
+A coleta de 16 de novembro de 2026 registrou 50 pares de tempo e tensão durante uma única carga do capacitor, com o circuito do projeto (*R*<sub>1</sub> de 82 kΩ, *R*<sub>2</sub> de 39 kΩ e capacitor de 2200 µF) alimentado pela saída de 5 V da ESP32. A tensão foi lida em um multímetro Minipa ET-1002, com resolução de 0,01 V, e o tempo em um cronômetro de celular. Os 50 pares estão em [dados-carga-rc.csv](outros/circuito-rc/dados-carga-rc.csv), e as condições da coleta em [registro-coleta-carga.md](outros/circuito-rc/registro-coleta-carga.md). A distribuição segue a recomendação do enunciado, com 20 leituras no primeiro minuto, 20 entre 1 e 3 min e 10 entre 3 e 5 min (INSTITUTO DE TECNOLOGIA E LIDERANÇA, 2025).
+
+Cada leitura aparece como um ponto isolado, sem linha entre os pontos, em um gráfico de dispersão com o tempo em segundos no eixo horizontal e a tensão no capacitor em volts no eixo vertical (Figura 29). A curva teórica fica para a análise comparativa, para que as medidas possam ser vistas sem a influência do modelo. O gráfico foi gerado pelo script [gera_grafico_experimental.py](outros/circuito-rc/gera_grafico_experimental.py) a partir do arquivo de dados, e por isso pode ser refeito se a série for corrigida.
+
+<p align="center">Figura 29 – Tensão medida no capacitor em função do tempo durante a carga do circuito RC, com os 50 pontos da coleta</p>
+<p align="center"><img src="assets/anexos/circuito-rc-grafico-experimental.svg" alt="Gráfico de dispersão com 50 pontos azuis: a tensão no capacitor sobe rápido de 0,28 V aos 2,76 s para 2,80 V perto de 60 s e depois cresce cada vez mais devagar até 4,31 V aos 295 s" width="70%"></p>
+<p align="center">Fonte: Autoria própria, com os dados da coleta de 16 de novembro de 2026.</p>
+
+Os pontos sobem rápido no primeiro minuto, de 0,28 V aos 2,76 s para 2,80 V aos 59,78 s, e depois sobem cada vez mais devagar. Nos dez últimos pontos, entre 187,26 s e 295,27 s, a tensão passa de 4,13 V para 4,31 V, um aumento de apenas 0,18 V. Esse formato é o da carga de um capacitor descrita na Seção 6.1.1, com a tensão se aproximando de um valor final cada vez mais devagar.
+
+Duas condições da série precisam ser consideradas na comparação com o modelo. A primeira leitura foi feita aos 2,76 s, e não no instante em que a alimentação foi ligada. A última leitura, de 4,31 V aos 295,27 s, fica abaixo dos 5 V nominais da saída da ESP32, e a tensão da fonte não foi medida durante a coleta. Por isso, a tensão final de referência da comparação segue o critério definido antes da coleta em [metodo-interpretacao.md](outros/circuito-rc/metodo-interpretacao.md).
+
+### 6.6. Análise comparativa
+
+A curva teórica usa a equação da tensão no capacitor da Seção 6.1.1 com os valores do projeto da Seção 6.2.4. A tensão final é a tensão nominal de 5 V da saída da ESP32 que alimentou o circuito na coleta, e a constante de tempo é a calculada com os componentes selecionados, *R*<sub>1</sub> = 82 kΩ, *R*<sub>2</sub> = 39 kΩ e *C* = 2200 µF.
+
+```math
+V_C(t) = 5 \left(1 - e^{-t/58{,}1}\right)
+```
+
+A curva aparece como uma linha contínua no mesmo gráfico dos 50 pontos medidos da Seção 6.5, com os mesmos eixos e a mesma escala (Figura 30). Ela foi calculada em 601 instantes entre 0 e 300 s pelo script [gera_grafico_comparativo.py](outros/circuito-rc/gera_grafico_comparativo.py), que usa os mesmos dados e os mesmos valores de *R*<sub>1</sub>, *R*<sub>2</sub> e *C*.
+
+<p align="center">Figura 30 – Tensão no capacitor durante a carga do circuito RC, com os 50 pontos medidos e a curva teórica de 5 V e τ de 58,1 s</p>
+<p align="center"><img src="assets/anexos/circuito-rc-grafico-comparativo.svg" alt="Gráfico com 50 pontos azuis medidos e uma linha laranja da curva teórica; no início os pontos ficam sobre a curva, e depois ficam abaixo dela, chegando a 4,31 V aos 295 s enquanto a curva chega a 4,97 V" width="70%"></p>
+<p align="center">Fonte: Autoria própria, com os dados da coleta de 16 de novembro de 2026 e a equação de Ling, Sanny e Moebs (2016).</p>
+
+Nos primeiros segundos, os pontos ficam praticamente sobre a curva. A primeira leitura, de 0,28 V aos 2,76 s, fica 0,05 V acima do valor teórico, e as leituras até os 15 s ficam no máximo 0,12 V abaixo dele. A partir daí, todos os pontos ficam abaixo da curva, e a diferença cresce ao longo da carga. Ela chega a 0,41 V perto de 60 s e ao valor máximo de 0,69 V aos 178,27 s, e fica em 0,66 V na última leitura (Tabela 21).
+
+<p align="center">Tabela 21 – Tensão medida e tensão teórica em instantes da coleta</p>
+
+| Tempo (s) | Tensão medida (V) | Tensão teórica (V) | Diferença, medida menos teórica (V) |
+|---:|---:|---:|---:|
+| 2,76 | 0,28 | 0,23 | +0,05 |
+| 29,78 | 1,77 | 2,00 | −0,23 |
+| 59,78 | 2,80 | 3,21 | −0,41 |
+| 118,27 | 3,76 | 4,35 | −0,59 |
+| 178,27 | 4,08 | 4,77 | −0,69 |
+| 295,27 | 4,31 | 4,97 | −0,66 |
+
+<p align="center">Fonte: Autoria própria, com os dados da coleta de 16 de novembro de 2026 e a equação da Seção 6.6.</p>
+
+As duas curvas têm a mesma forma, com subida rápida no início e aproximação cada vez mais lenta de um valor final. O que muda é esse valor final. A curva teórica se aproxima de 5 V, enquanto os pontos medidos se aproximam de um valor perto de 4,3 V, já que a tensão sobe só 0,18 V nos dez últimos pontos. Por isso, a diferença entre medida e teoria deixa de crescer no fim da coleta. As possíveis causas dessa diferença, como a tensão real da fonte, a tolerância dos componentes e o início da cronometragem, ainda não foram verificadas e ficam para a interpretação dos resultados, que segue o método definido antes da coleta em [metodo-interpretacao.md](outros/circuito-rc/metodo-interpretacao.md).
+
+### 6.7. Interpretação e conclusão
+
+Os dados experimentais apresentam o comportamento esperado para a carga de um capacitor: a tensão cresce rapidamente no início e depois se aproxima de um valor final de forma cada vez mais lenta. A alimentação utilizada foi a saída nominal de 5 V da ESP32. Já o valor de 0,08 V medido antes do ensaio corresponde à tensão residual no capacitor após a descarga e não à tensão da fonte. Essa distinção é necessária para interpretar corretamente a condição inicial da coleta.
+
+A constante de tempo experimental foi estimada pelo instante em que a tensão atingiu 63,2% da variação entre a condição inicial e a tensão final adotada. Como a tensão real da fonte não foi medida separadamente durante o ensaio e a última leitura foi de 4,31 V, foram mantidas as duas referências previstas no método de interpretação: os 5 V nominais da alimentação e o último valor observado. Para uma tensão inicial de 0,08 V, a tensão-alvo é calculada pela expressão a seguir.
+
+```math
+V_{alvo} = 0{,}08 + 0{,}632\left(V_{final} - 0{,}08\right)
+```
+
+Com *V*<sub>final</sub> = 5 V, a tensão-alvo é 3,19 V. Esse valor fica entre as leituras de 3,18 V aos 76,28 s e 3,29 V aos 82,27 s. A interpolação linear entre esses dois pontos fornece uma constante de tempo experimental de aproximadamente 76,8 s.
+
+```math
+\tau_{exp,5V} = 76{,}28 + \frac{3{,}189 - 3{,}18}{3{,}29 - 3{,}18}\left(82{,}27 - 76{,}28\right) \approx 76{,}8 \ \text{s}
+```
+
+Ao usar 4,31 V, a última tensão registrada, a tensão-alvo passa a ser 2,75 V. Ela fica entre as leituras de 2,72 V aos 56,78 s e 2,80 V aos 59,78 s. A mesma interpolação resulta em uma constante de tempo experimental de aproximadamente 58,0 s.
+
+```math
+\tau_{exp,4{,}31V} = 56{,}78 + \frac{2{,}753 - 2{,}72}{2{,}80 - 2{,}72}\left(59{,}78 - 56{,}78\right) \approx 58{,}0 \ \text{s}
+```
+
+<p align="center">Tabela 22 – Estimativas da constante de tempo experimental</p>
+
+| Referência para a tensão final | Tensão-alvo | Leituras usadas na interpolação | τ experimental | Diferença para 58,1 s | Diferença percentual |
+|---|---:|---|---:|---:|---:|
+| Saída nominal de 5 V | 3,19 V | 3,18 V aos 76,28 s e 3,29 V aos 82,27 s | 76,8 s | +18,7 s | 32,2% |
+| Última leitura de 4,31 V | 2,75 V | 2,72 V aos 56,78 s e 2,80 V aos 59,78 s | 58,0 s | −0,1 s | 0,1% |
+
+<p align="center">Fonte: Autoria própria, com os dados da coleta de 16 de novembro de 2026.</p>
+
+Quando os 5 V nominais são usados como referência final, a constante de tempo experimental fica 32,2% acima dos 58,1 s calculados para o circuito. Quando a comparação considera o último valor observado, o resultado fica 0,1% abaixo do valor teórico. A segunda estimativa mostra que a velocidade relativa de carga acompanhou de perto a previsão do projeto, mas não elimina a diferença de tensão absoluta mostrada na Figura 30. Como o ensaio não mediu separadamente a tensão efetiva da fonte nem confirmou que 4,31 V era o valor de equilíbrio do circuito, os dados não permitem atribuir toda a diferença apenas à constante de tempo ou apenas à tensão final.
+
+As possíveis fontes de diferença incluem a tolerância dos resistores e do capacitor, a tensão efetivamente fornecida pela placa, as resistências de contato da protoboard, o atraso entre a energização e o início do cronômetro e a leitura manual do multímetro. Esses fatores são hipóteses compatíveis com o procedimento, mas não foram medidos isoladamente. Uma repetição pode reduzir essa incerteza por meio da medição da tensão da fonte, da resistência e da capacitância reais antes da montagem, além do registro automático de tempo e tensão.
+
+O experimento sustenta o comportamento exponencial previsto para o circuito RC e mostra boa concordância entre a constante de tempo teórica e a estimativa normalizada pelo valor final observado. Entretanto, a tensão medida permaneceu abaixo da curva calculada com 5 V. Assim, a montagem e a coleta confirmam a forma e a escala temporal esperadas para a carga do capacitor, enquanto a diferença na tensão final deve permanecer registrada como limitação do ensaio.
+
+### 6.8. Vídeo demonstrativo
+
+O vídeo demonstrativo reúne o projeto e o cálculo do circuito, a montagem na protoboard, o procedimento de coleta, os pontos experimentais, os gráficos, a comparação com o modelo teórico e a interpretação dos resultados. A gravação tem 4 min 29 s, apresenta a narração sincronizada com as evidências do ensaio e está disponível para leitura por integrantes do domínio institucional do Inteli.
+
+<p align="center"><a href="https://drive.google.com/file/d/1iBuBnab1VAcN9u_pW-AUt369LMnqbO5o/view?usp=drivesdk">Assistir ao vídeo demonstrativo do circuito RC</a></p>

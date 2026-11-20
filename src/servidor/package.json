@@ -1,0 +1,22 @@
+{
+  "name": "solaris-servidor",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Servidor do Solaris: recebe as mensagens MQTT dos dispositivos e cria usuários do painel (chave secreta do Supabase).",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "iniciar": "node --env-file=.env servidor.mjs",
+    "test": "node --test",
+    "e2e": "node --env-file=../banco/.env --test servidor.e2e.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.119.0",
+    "aedes": "^1.2.0"
+  },
+  "devDependencies": {
+    "mqtt": "^5.16.1"
+  }
+}

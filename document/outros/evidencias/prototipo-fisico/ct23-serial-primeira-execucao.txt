@@ -1,0 +1,22 @@
+Trecho do Monitor Serial (115200 baud) da PRIMEIRA execução do CT23 (20:07), com o firmware sprint-03_esp32_v03, na rede de 2,4 GHz do celular.
+Horário local (America/Sao_Paulo, UTC-3). O servidor registra em UTC: 20:07:12 local = 23:07:12Z.
+Trecho copiado sem alteração, do início da partida até a primeira leitura após a conexão ao broker.
+Não inclui a queda de energia (brownout) que ocorreu às 20:08:39, depois deste trecho.
+
+20:07:09.141 -> LCD 16x2 encontrado em 0x27
+20:07:09.372 -> AHT10 inicializado em 0x38.
+20:07:09.372 -> OLED encontrado em 0x3C
+20:07:09.372 -> Monitor climatico iniciado.
+20:07:09.412 -> GPS configurado para 9600 baud.
+20:07:09.412 -> Entrada booleana no GPIO 27
+20:07:09.412 -> Tentando conectar ao Wi-Fi...
+20:07:09.544 -> Temperatura: 22.79 C | Umidade: 68.74 % | Estado: CONFORTAVEL
+20:07:09.544 -> GPS sem dados UART. Caracteres recebidos: 1
+20:07:11.521 -> Temperatura: 22.79 C | Umidade: 68.73 % | Estado: CONFORTAVEL
+20:07:11.559 -> GPS sem dados UART. Caracteres recebidos: 1
+20:07:11.605 -> Wi-Fi conectado. IP: 10.245.9.126
+20:07:11.651 -> Sincronizacao do relogio via NTP solicitada.
+20:07:11.651 -> Conectando ao broker MQTT 10.245.9.235:1883
+20:07:12.805 -> Conectado ao broker MQTT.
+20:07:13.545 -> Temperatura: 22.81 C | Umidade: 68.75 % | Estado: CONFORTAVEL
+20:07:13.545 -> GPS sem dados UART. Caracteres recebidos: 1

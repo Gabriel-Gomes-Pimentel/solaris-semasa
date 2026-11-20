@@ -1,0 +1,324 @@
+# Casos de teste do banco (card #159)
+# data: 17/11/2026, 11:02 (Brasília) | commit: 025b9f9 (com alterações ainda não commitadas em src/banco) | comando: npm run testar
+
+PASSOU  001  Bairro com nome repetido  | esperado: recusa com 23505 (UNIQUE) | observado: recusou com 23505 (UNIQUE) [bairro_nome_key]
+PASSOU  002  Bairro com nome novo  | esperado: aceita | observado: aceitou
+PASSOU  003  Bairro apagado enquanto há refúgio nele  | esperado: recusa com 23503 (chave estrangeira) | observado: recusou com 23503 (chave estrangeira) [refugio_bairro_id_fkey]
+PASSOU  004  Refúgio válido, com todos os valores padrão  | esperado: aceita | observado: aceitou
+PASSOU  005  O id do refúgio é gerado no formato refugio-NNN, na sequência  | esperado: refugio-007 | observado: refugio-007
+PASSOU  006  Id do refúgio fora do formato  | esperado: recusa com 23514 (CHECK) | observado: recusou com 23514 (CHECK) [refugio_id_formato]
+PASSOU  007  Id do refúgio no formato, informado à mão  | esperado: aceita | observado: aceitou
+PASSOU  008  Id de refúgio repetido, informado à mão  | esperado: recusa com 23505 (UNIQUE) | observado: recusou com 23505 (UNIQUE) [refugio_pkey]
+PASSOU  009  Tipo do refúgio inválido  | esperado: recusa com 23514 (CHECK) | observado: recusou com 23514 (CHECK) [refugio_tipo]
+PASSOU  010  Tipo 'fechado'  | esperado: aceita | observado: aceitou
+PASSOU  011  Nome com 1 caractere  | esperado: recusa com 23514 (CHECK) | observado: recusou com 23514 (CHECK) [refugio_nome_tamanho]
+PASSOU  012  Nome com 2 caracteres (limite)  | esperado: aceita | observado: aceitou
+PASSOU  013  Nome com 80 caracteres (limite)  | esperado: aceita | observado: aceitou
+PASSOU  014  Nome com 81 caracteres  | esperado: recusa com 23514 (CHECK) | observado: recusou com 23514 (CHECK) [refugio_nome_tamanho]
+PASSOU  015  Nome repetido, com outra caixa  | esperado: recusa com 23505 (UNIQUE) | observado: recusou com 23505 (UNIQUE) [refugio_nome_unico]
+PASSOU  016  Refúgio em bairro que não existe  | esperado: recusa com 23503 (chave estrangeira) | observado: recusou com 23503 (chave estrangeira) [refugio_bairro_id_fkey]
+PASSOU  017  Latitude fora de Santo André (-10)  | esperado: recusa com 23514 (CHECK) | observado: recusou com 23514 (CHECK) [refugio_latitude]
+PASSOU  018  Latitude logo abaixo do limite (-23,81)  | esperado: recusa com 23514 (CHECK) | observado: recusou com 23514 (CHECK) [refugio_latitude]
+PASSOU  019  Latitude no limite inferior (-23,80)  | esperado: aceita | observado: aceitou
+PASSOU  020  Latitude no limite superior (-23,60)  | esperado: aceita | observado: aceitou
+PASSOU  021  Latitude logo acima do limite (-23,59)  | esperado: recusa com 23514 (CHECK) | observado: recusou com 23514 (CHECK) [refugio_latitude]
+PASSOU  022  Longitude fora de Santo André (-40)  | esperado: recusa com 23514 (CHECK) | observado: recusou com 23514 (CHECK) [refugio_longitude]
+PASSOU  023  Longitude logo abaixo do limite (-46,63)  | esperado: recusa com 23514 (CHECK) | observado: recusou com 23514 (CHECK) [refugio_longitude]
+PASSOU  024  Longitude no limite inferior (-46,62)  | esperado: aceita | observado: aceitou
+PASSOU  025  Longitude no limite superior (-46,43)  | esperado: aceita | observado: aceitou
+PASSOU  026  Longitude logo acima do limite (-46,42)  | esperado: recusa com 23514 (CHECK) | observado: recusou com 23514 (CHECK) [refugio_longitude]
+PASSOU  027  Funcionamento 24 h (sem dias nem horário)  | esperado: aceita | observado: aceitou
+PASSOU  028  Funcionamento 24 h com horário preenchido  | esperado: recusa com 23514 (CHECK) | observado: recusou com 23514 (CHECK) [refugio_funcionamento]
+PASSOU  029  Funcionamento por horário, com dias e abre antes de fecha  | esperado: aceita | observado: aceitou
+PASSOU  030  Horário com abre depois de fecha  | esperado: recusa com 23514 (CHECK) | observado: recusou com 23514 (CHECK) [refugio_funcionamento]
+PASSOU  031  Horário com abre igual a fecha  | esperado: recusa com 23514 (CHECK) | observado: recusou com 23514 (CHECK) [refugio_funcionamento]
+PASSOU  032  Dia da semana inválido  | esperado: recusa com 23514 (CHECK) | observado: recusou com 23514 (CHECK) [refugio_funcionamento]
+PASSOU  033  Funcionamento por horário sem nenhum dia  | esperado: recusa com 23514 (CHECK) | observado: recusou com 23514 (CHECK) [refugio_funcionamento]
+PASSOU  034  Funcionamento por horário sem dias (nulo)  | esperado: recusa com 23514 (CHECK) | observado: recusou com 23514 (CHECK) [refugio_funcionamento]
+PASSOU  035  Refúgio apagado enquanto tem dispositivo  | esperado: recusa com 23503 (chave estrangeira) | observado: recusou com 23503 (chave estrangeira) [dispositivo_refugio_id_fkey]
+PASSOU  036  Refúgio sem dispositivo pode ser apagado  | esperado: aceita | observado: aceitou
+PASSOU  037  Dispositivo válido, ligado a um refúgio sem dispositivo  | esperado: aceita | observado: aceitou
+PASSOU  038  O intervalo de envio padrão é de 60 s  | esperado: 60 | observado: 60 s, ativo
+PASSOU  039  Id do dispositivo fora do formato (DISP-1)  | esperado: recusa com 23514 (CHECK) | observado: recusou com 23514 (CHECK) [dispositivo_id_formato]
+PASSOU  040  Id do dispositivo com um dígito só (RC-7)  | esperado: recusa com 23514 (CHECK) | observado: recusou com 23514 (CHECK) [dispositivo_id_formato]
+PASSOU  041  DOIS dispositivos no mesmo refúgio  | esperado: recusa com 23505 (UNIQUE) | observado: recusou com 23505 (UNIQUE) [dispositivo_refugio_id_key]
+PASSOU  042  Id de dispositivo repetido  | esperado: recusa com 23505 (UNIQUE) | observado: recusou com 23505 (UNIQUE) [dispositivo_pkey]
+PASSOU  043  Dispositivo de um refúgio que não existe  | esperado: recusa com 23503 (chave estrangeira) | observado: recusou com 23503 (chave estrangeira) [dispositivo_refugio_id_fkey]
+PASSOU  044  Situação 'inativo'  | esperado: aceita | observado: aceitou
+PASSOU  045  Situação inválida  | esperado: recusa com 23514 (CHECK) | observado: recusou com 23514 (CHECK) [dispositivo_situacao]
+PASSOU  046  Intervalo de envio de 29 s  | esperado: recusa com 23514 (CHECK) | observado: recusou com 23514 (CHECK) [dispositivo_intervalo]
+PASSOU  047  Intervalo de envio de 30 s (limite)  | esperado: aceita | observado: aceitou
+PASSOU  048  Intervalo de envio de 0  | esperado: recusa com 23514 (CHECK) | observado: recusou com 23514 (CHECK) [dispositivo_intervalo]
+PASSOU  049  Bateria acima de 100%  | esperado: recusa com 23514 (CHECK) | observado: recusou com 23514 (CHECK) [dispositivo_bateria]
+PASSOU  050  Bateria abaixo de 0%  | esperado: recusa com 23514 (CHECK) | observado: recusou com 23514 (CHECK) [dispositivo_bateria]
+PASSOU  051  Bateria em 0% (limite)  | esperado: aceita | observado: aceitou
+PASSOU  052  Bateria em 100% (limite)  | esperado: aceita | observado: aceitou
+PASSOU  053  Bateria e sinal nulos (sem origem no MVP)  | esperado: aceita | observado: aceitou
+PASSOU  054  Dispositivo apagado enquanto tem leituras  | esperado: recusa com 23503 (chave estrangeira) | observado: recusou com 23503 (chave estrangeira) [leitura_dispositivo_id_fkey]
+PASSOU  055  Segunda credencial para o mesmo dispositivo  | esperado: recusa com 23505 (UNIQUE) | observado: recusou com 23505 (UNIQUE) [credencial_dispositivo_pkey]
+PASSOU  056  Credencial de um dispositivo que não existe  | esperado: recusa com 23503 (chave estrangeira) | observado: recusou com 23503 (chave estrangeira) [credencial_dispositivo_dispositivo_id_fkey]
+PASSOU  057  Credencial válida (só o hash)  | esperado: aceita | observado: aceitou
+PASSOU  058  Credencial sem o hash  | esperado: recusa com 23502 (NOT NULL) | observado: recusou com 23502 (NOT NULL)
+PASSOU  059  Gravar o chave_final direto (é coluna gerada do hash)  | esperado: recusa com 428C9 (coluna gerada) | observado: recusou com 428C9 (coluna gerada)
+PASSOU  060  O chave_final é gerado dos 4 primeiros caracteres do hash, em maiúsculas  | esperado: A1B2 | observado: A1B2
+PASSOU  061  Apagar o dispositivo apaga a credencial dele  | esperado: 0 credenciais | observado: 0 credenciais
+PASSOU  062  Leitura válida em operação  | esperado: aceita | observado: aceitou
+PASSOU  063  A leitura recebe recebida_em sozinha (a hora da recepção)  | esperado: recebida_em preenchido | observado: Tue Nov 17 2026 10:58:04 GMT-0300 (Horário Padrão de Brasília)
+PASSOU  064  Estado operacional inválido  | esperado: recusa com 23514 (CHECK) | observado: recusou com 23514 (CHECK) [leitura_estado]
+PASSOU  065  Temperatura de 80 °C (limite)  | esperado: aceita | observado: aceitou
+PASSOU  066  Temperatura de 81 °C  | esperado: recusa com 23514 (CHECK) | observado: recusou com 23514 (CHECK) [leitura_estado_valores]
+PASSOU  067  Temperatura de -40 °C (limite)  | esperado: aceita | observado: aceitou
+PASSOU  068  Temperatura de -41 °C  | esperado: recusa com 23514 (CHECK) | observado: recusou com 23514 (CHECK) [leitura_estado_valores]
+PASSOU  069  Umidade de 0% (limite)  | esperado: aceita | observado: aceitou
+PASSOU  070  Umidade de -1%  | esperado: recusa com 23514 (CHECK) | observado: recusou com 23514 (CHECK) [leitura_estado_valores]
+PASSOU  071  Umidade de 100% (limite)  | esperado: aceita | observado: aceitou
+PASSOU  072  Umidade de 101%  | esperado: recusa com 23514 (CHECK) | observado: recusou com 23514 (CHECK) [leitura_estado_valores]
+PASSOU  073  Em operação com temperatura e umidade nulas  | esperado: recusa com 23514 (CHECK) | observado: recusou com 23514 (CHECK) [leitura_estado_valores]
+PASSOU  074  Em operação só com a umidade nula  | esperado: recusa com 23514 (CHECK) | observado: recusou com 23514 (CHECK) [leitura_estado_valores]
+PASSOU  075  Em operação só com a temperatura nula  | esperado: recusa com 23514 (CHECK) | observado: recusou com 23514 (CHECK) [leitura_estado_valores]
+PASSOU  076  Falha de sensor com temperatura e umidade nulas  | esperado: aceita | observado: aceitou
+PASSOU  077  Falha de sensor com temperatura e umidade preenchidas  | esperado: recusa com 23514 (CHECK) | observado: recusou com 23514 (CHECK) [leitura_estado_valores]
+PASSOU  078  Falha de sensor só com a temperatura preenchida  | esperado: recusa com 23514 (CHECK) | observado: recusou com 23514 (CHECK) [leitura_estado_valores]
+PASSOU  079  Duas leituras do mesmo dispositivo em instantes diferentes  | esperado: aceita | observado: aceitou
+PASSOU  080  Duas leituras do mesmo dispositivo no mesmo instante (reenvio)  | esperado: recusa com 23505 (UNIQUE) | observado: recusou com 23505 (UNIQUE) [leitura_unica]
+PASSOU  081  Mesmo instante em dispositivos diferentes  | esperado: aceita | observado: aceitou
+PASSOU  082  Leitura de um dispositivo que não existe  | esperado: recusa com 23503 (chave estrangeira) | observado: recusou com 23503 (chave estrangeira) [leitura_dispositivo_id_fkey]
+PASSOU  083  Leitura sem o momento da coleta  | esperado: recusa com 23502 (NOT NULL) | observado: recusou com 23502 (NOT NULL)
+PASSOU  084  Chamado válido (abre sozinho com a hora atual)  | esperado: aceita | observado: aceitou
+PASSOU  085  Chamado de um dispositivo que não existe  | esperado: recusa com 23503 (chave estrangeira) | observado: recusou com 23503 (chave estrangeira) [chamado_dispositivo_id_fkey]
+PASSOU  086  Chamado sem componente  | esperado: recusa com 23502 (NOT NULL) | observado: recusou com 23502 (NOT NULL)
+PASSOU  087  Chamado encerrado antes de aberto  | esperado: recusa com 23514 (CHECK) | observado: recusou com 23514 (CHECK) [chamado_encerramento]
+PASSOU  088  Chamado encerrado depois de aberto  | esperado: aceita | observado: aceitou
+PASSOU  089  Chamado encerrado no mesmo instante em que abriu (limite)  | esperado: aceita | observado: aceitou
+PASSOU  090  Id de chamado repetido, informado à mão  | esperado: recusa com 23505 (UNIQUE) | observado: recusou com 23505 (UNIQUE) [chamado_pkey]
+PASSOU  091  Id de usuário repetido, informado à mão  | esperado: recusa com 23505 (UNIQUE) | observado: recusou com 23505 (UNIQUE) [usuario_pkey]
+PASSOU  092  Usuário válido  | esperado: aceita | observado: aceitou
+PASSOU  093  O id do usuário é gerado no formato usuario-NNN, na sequência  | esperado: usuario-004 | observado: usuario-004, ativo=true
+PASSOU  094  Id do usuário fora do formato  | esperado: recusa com 23514 (CHECK) | observado: recusou com 23514 (CHECK) [usuario_id_formato]
+PASSOU  095  Nome do usuário com 1 caractere  | esperado: recusa com 23514 (CHECK) | observado: recusou com 23514 (CHECK) [usuario_nome_tamanho]
+PASSOU  096  Nome do usuário com 2 caracteres (limite)  | esperado: aceita | observado: aceitou
+PASSOU  097  E-mail sem arroba  | esperado: recusa com 23514 (CHECK) | observado: recusou com 23514 (CHECK) [usuario_email_forma]
+PASSOU  098  E-mail com espaço  | esperado: recusa com 23514 (CHECK) | observado: recusou com 23514 (CHECK) [usuario_email_forma]
+PASSOU  099  Perfil inválido  | esperado: recusa com 23514 (CHECK) | observado: recusou com 23514 (CHECK) [usuario_perfil]
+PASSOU  100  Perfil 'administracao'  | esperado: aceita | observado: aceitou
+PASSOU  101  E-mail repetido, com outra caixa  | esperado: recusa com 23505 (UNIQUE) | observado: recusou com 23505 (UNIQUE) [usuario_email_unico]
+PASSOU  102  Mesmo login ligado a duas linhas (auth_id repetido)  | esperado: recusa com 23505 (UNIQUE) | observado: recusou com 23505 (UNIQUE) [usuario_auth_id_key]
+PASSOU  103  Quem cadastrou é um usuário que não existe  | esperado: recusa com 23503 (chave estrangeira) | observado: recusou com 23503 (chave estrangeira) [usuario_cadastrado_por_fkey]
+PASSOU  104  Quem cadastrou é um usuário que existe  | esperado: aceita | observado: aceitou
+PASSOU  105  Registro de acesso válido  | esperado: aceita | observado: aceitou
+PASSOU  106  Registro de acesso de e-mail que não existe (usuário nulo)  | esperado: aceita | observado: aceitou
+PASSOU  107  Registro de acesso com resultado inválido  | esperado: recusa com 23514 (CHECK) | observado: recusou com 23514 (CHECK) [registro_acesso_resultado]
+PASSOU  108  Registro de acesso sem endereço IP  | esperado: recusa com 23502 (NOT NULL) | observado: recusou com 23502 (NOT NULL)
+PASSOU  109  Registro de acesso de um usuário que não existe  | esperado: recusa com 23503 (chave estrangeira) | observado: recusou com 23503 (chave estrangeira) [registro_acesso_usuario_id_fkey]
+PASSOU  110  Ligar o agora simulado  | esperado: aceita | observado: aceitou
+PASSOU  111  Segunda linha de configuração (id falso)  | esperado: recusa com 23514 (CHECK) | observado: recusou com 23514 (CHECK) [configuracao_id_check]
+PASSOU  112  Segunda linha de configuração (id repetido)  | esperado: recusa com 23505 (UNIQUE) | observado: recusou com 23505 (UNIQUE) [configuracao_pkey]
+PASSOU  113  nivel_de(25, 50)  | esperado: confortavel | observado: confortavel
+PASSOU  114  nivel_de(28.9, 40)  | esperado: confortavel | observado: confortavel
+PASSOU  115  nivel_de(29, 40)  | esperado: atencao | observado: atencao
+PASSOU  116  nivel_de(29, 39.9)  | esperado: atencao | observado: atencao
+PASSOU  117  nivel_de(31.9, 50)  | esperado: atencao | observado: atencao
+PASSOU  118  nivel_de(25, 30)  | esperado: atencao | observado: atencao
+PASSOU  119  nivel_de(32, 50)  | esperado: grave | observado: grave
+PASSOU  120  nivel_de(25, 29.9)  | esperado: grave | observado: grave
+PASSOU  121  nivel_de(33, 25)  | esperado: grave | observado: grave
+PASSOU  122  nivel_de(null, null)  | esperado: null | observado: null
+PASSOU  123  nivel_de(25, null)  | esperado: null | observado: null
+PASSOU  124  Status de RC-01 (30 s sem mensagem)  | esperado: online, desatualizada=false | observado: online, desatualizada=false
+PASSOU  125  Status de RC-02 (110 s, dentro de 2 x 60 s)  | esperado: online, desatualizada=false | observado: online, desatualizada=false
+PASSOU  126  Status de RC-03 (121 s, passou de 2 x 60 s)  | esperado: sem_comunicacao, desatualizada=true | observado: sem_comunicacao, desatualizada=true
+PASSOU  127  Status de RC-04 (a última mensagem informa falha)  | esperado: falha_sensor, desatualizada=false | observado: falha_sensor, desatualizada=false
+PASSOU  128  Status de RC-05 (em manutenção NÃO é status: o status segue a leitura)  | esperado: online, desatualizada=false | observado: online, desatualizada=false
+PASSOU  129  Exatamente 2 x o intervalo (120 s) ainda é atual  | esperado: online | observado: online, desatualizada=false
+PASSOU  130  120 s e 1 ms passa de 2 x o intervalo  | esperado: sem_comunicacao | observado: sem_comunicacao, desatualizada=true
+PASSOU  131  Com intervalo de 30 s, 61 s já é sem comunicação  | esperado: sem_comunicacao | observado: sem_comunicacao
+PASSOU  132  Dispositivo que nunca enviou leitura  | esperado: sem_comunicacao, desatualizada=true | observado: sem_comunicacao, desatualizada=true
+PASSOU  133  Leitura reenviada depois: vale a hora em que a plataforma recebeu, não a da coleta  | esperado: online | observado: online
+PASSOU  134  Com o agora simulado 1 hora à frente, todos ficam sem comunicação  | esperado: RC-01 sem_comunicacao | observado: sem_comunicacao
+PASSOU  135  Com o agora simulado desligado (nulo), vale o now()  | esperado: RC-01 online | observado: online
+PASSOU  136  ultima_leitura de RC-04 é a falha mais recente  | esperado: falha_sensor, temperatura nula | observado: falha_sensor, null
+PASSOU  137  ultima_leitura_valida de RC-04 é a última em operação (24 °C, 55%)  | esperado: 24,0 e 55,0 | observado: 24.0 e 55.0
+PASSOU  138  O app (anon) lê a visão pública  | esperado: 6 linha(s) | observado: 6 linha(s)
+PASSOU  139  O app (anon) lê a lista de bairros  | esperado: 2 linha(s) | observado: 2 linha(s)
+PASSOU  140  refugio-001: online, 32,4 °C e 38%  | esperado: online, nível grave, temperatura 32.4 | observado: online, nível grave, temperatura 32.4
+PASSOU  141  refugio-002: online, 25 °C e 50%  | esperado: online, nível confortavel, temperatura 25 | observado: online, nível confortavel, temperatura 25
+PASSOU  142  refugio-003: 121 s sem mensagem: sem nível nem temperatura (RN28)  | esperado: sem_comunicacao, nível nulo, temperatura nula | observado: sem_comunicacao, nível nulo, temperatura nula
+PASSOU  143  refugio-004: falha de sensor: sem nível (RN28)  | esperado: falha_sensor, nível nulo, temperatura nula | observado: falha_sensor, nível nulo, temperatura nula
+PASSOU  144  refugio-005: online, 29 °C e 40%, com o dispositivo em manutenção  | esperado: online, nível atencao, temperatura 29 | observado: online, nível atencao, temperatura 29
+PASSOU  145  refugio-006: refúgio sem dispositivo  | esperado: sem_comunicacao, nível nulo, temperatura nula | observado: sem_comunicacao, nível nulo, temperatura nula
+PASSOU  146  Sem leitura atual, a hora do último dado continua disponível (o app mostra 'Dado das …')  | esperado: ultima_coleta_em preenchida em refugio-003 | observado: Tue Nov 17 2026 10:56:03 GMT-0300 (Horário Padrão de Brasília)
+PASSOU  147  A visão traz o funcionamento (24 h, ou dias e horário)  | esperado: refugio-002 com dias e horário | observado: seg,ter,qua,qui,sex, 08:00:00 às 18:00:00
+PASSOU  148  A visão NÃO tem endereço, responsável, comodidades, bateria, firmware nem chave  | esperado: nenhuma dessas colunas | observado: 15 colunas, nenhuma interna
+PASSOU  149  Visão geral e Refúgios: refugio_painel devolve os 6 refúgios  | esperado: 6 linha(s) | observado: 6 linha(s)
+PASSOU  150  Refúgios: refugio-001 tem nível grave e 0,4 °C acima da rua  | esperado: grave, diferença 0,4 | observado: grave, diferença 0.4
+PASSOU  151  Refúgios: com falha de sensor não há nível, mas a última leitura válida vem à parte (24 °C)  | esperado: nível nulo, valida_temperatura_c 24 | observado: nível null, válida 24.0
+PASSOU  152  Refúgios: o refúgio sem dispositivo aparece, sem dispositivo_id, como sem comunicação  | esperado: dispositivo_id nulo, sem_comunicacao | observado: null, sem_comunicacao
+PASSOU  153  Refúgios: o detalhe traz endereço, responsável e comodidades (só o dashboard)  | esperado: campos preenchidos em refugio-001 | observado: Praça do Carmo, s/n; Equipe de gestão ambiental; Sombra,Bancos
+PASSOU  154  Histórico: as 4 leituras de refugio-004, em ordem cronológica  | esperado: 4 linhas, em ordem | observado: 4 linhas, ordem certa
+PASSOU  155  Histórico: o filtro de período (últimos 150 s) devolve só as 2 leituras mais recentes  | esperado: 2 linhas | observado: 2 linhas
+PASSOU  156  Histórico: a falha de sensor vem com temperatura e umidade nulas (lacuna no gráfico)  | esperado: 3 falhas, todas nulas | observado: 3 falhas
+PASSOU  157  Histórico: o filtro por refúgio não mistura as leituras de outro  | esperado: só leituras do RC-01 em refugio-001 | observado: RC-01
+PASSOU  158  Dispositivos: dispositivo_painel devolve os 5 dispositivos  | esperado: 5 linha(s) | observado: 5 linha(s)
+PASSOU  159  Dispositivos: sinal, problema, manutenção e bateria baixa de cada um  | esperado: RC-01 Bom; RC-02 Regular e bateria baixa; RC-03 Fraco e problema; RC-04 Sem sinal e problema; RC-05 em manutenção sem problema | observado: RC-01:Bom RC-02:Regular+bateria RC-03:Fraco+problema RC-04:Sem sinal+problema RC-05:Sem sinal+manutenção
+PASSOU  160  Dispositivos: a falha atual de RC-04 começou na primeira leitura da sequência (200 s atrás)  | esperado: falha_desde = 200 s atrás | observado: Tue Nov 17 2026 10:54:44 GMT-0300 (Horário Padrão de Brasília)
+PASSOU  161  Dispositivos: falha_desde só existe quando o status é falha de sensor  | esperado: nulo em RC-01 e RC-03 | observado: nulo nos dois
+PASSOU  162  Dispositivos: o chamado aberto aparece (RC-02 → #1) e o encerrado não (RC-01)  | esperado: RC-02 = 1; RC-01 nulo | observado: RC-02=1, RC-01=null
+PASSOU  163  Manutenção: manutencao_painel devolve só os 4 chamados abertos (o encerrado não)  | esperado: 4 linha(s) | observado: 4 linha(s)
+PASSOU  164  Manutenção: prioridade (alta, média ou baixa) de cada chamado  | esperado: #1 media; #2 alta; #3 alta; #4 baixa | observado: #1 media; #2 alta; #3 alta; #4 baixa
+PASSOU  165  Manutenção: situação de cada chamado  | esperado: #1 Em andamento; #2 Aberto, sem responsável; #3 Em andamento; #4 Em manutenção | observado: #1 Em andamento; #2 Aberto, sem responsável; #3 Em andamento; #4 Em manutenção
+PASSOU  166  Manutenção: só o chamado com prazo de ontem está atrasado  | esperado: #1 atrasado; os outros não | observado: #1 true; #2 false; #3 false; #4 false
+PASSOU  167  Nenhuma visão do dashboard tem coluna de chave  | esperado: nenhuma coluna com 'chave' | observado: nenhuma
+PASSOU  168  A consulta (Willy) lê a visão refugio_painel  | esperado: 6 linha(s) | observado: 6 linha(s)
+PASSOU  169  A consulta (Willy) lê a visão dispositivo_painel  | esperado: 5 linha(s) | observado: 5 linha(s)
+PASSOU  170  A consulta (Willy) lê a visão manutencao_painel  | esperado: 4 linha(s) | observado: 4 linha(s)
+PASSOU  171  A consulta (Willy) lê a visão historico_refugio  | esperado: 8 linha(s) | observado: 8 linha(s)
+PASSOU  172  O app NÃO lê a tabela refugio  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  173  O app NÃO lê a tabela dispositivo  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  174  O app NÃO lê a tabela leitura  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  175  O app NÃO lê a tabela chamado  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  176  O app NÃO lê a tabela usuario  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  177  O app NÃO lê a tabela credencial_dispositivo  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  178  O app NÃO lê a tabela registro_acesso  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  179  O app NÃO lê a tabela configuracao  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  180  O app NÃO lê a visão refugio_painel  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  181  O app NÃO lê a visão historico_refugio  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  182  O app NÃO lê a visão dispositivo_painel  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  183  O app NÃO lê a visão manutencao_painel  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  184  O app NÃO lê a visão ultima_leitura  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  185  O app NÃO lê a visão ultima_leitura_valida  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  186  O app NÃO lê a visão dispositivo_status  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  187  O app NÃO insere refúgio  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  188  O app NÃO insere leitura  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  189  O app NÃO insere chamado  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  190  O app NÃO insere usuário  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  191  O app NÃO atualiza refúgio  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  192  O app NÃO apaga refúgio  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  193  O app NÃO atualiza a visão pública (a visão não aceita escrita)  | esperado: recusa com 55000 (visão não atualizável) | observado: recusou com 55000 (visão não atualizável)
+PASSOU  194  O app NÃO escreve em bairro  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  195  O app NÃO executa gerar_chave_dispositivo  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  196  O app NÃO executa revogar_chave_dispositivo  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  197  O app NÃO executa perfil_atual  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  198  A consulta lê a tabela refugio  | esperado: 6 linha(s) | observado: 6 linha(s)
+PASSOU  199  A consulta lê a tabela dispositivo  | esperado: 5 linha(s) | observado: 5 linha(s)
+PASSOU  200  A consulta lê a tabela leitura  | esperado: 8 linha(s) | observado: 8 linha(s)
+PASSOU  201  A consulta lê a tabela chamado  | esperado: 5 linha(s) | observado: 5 linha(s)
+PASSOU  202  A consulta NÃO insere refúgio  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  203  A consulta NÃO atualiza dispositivo (a política filtra: 0 linhas)  | esperado: 0 linhas atualizadas | observado: 0 linhas
+PASSOU  204  A consulta NÃO insere chamado  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  205  A consulta NÃO altera uma leitura  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  206  A consulta NÃO apaga nada  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  207  A consulta NÃO lê a credencial (a política devolve 0 linhas)  | esperado: 0 linha(s) | observado: 0 linha(s)
+PASSOU  208  A consulta NÃO lê o chave_hash (permissão por coluna)  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  209  A consulta NÃO lê o registro de acessos  | esperado: 0 linha(s) | observado: 0 linha(s)
+PASSOU  210  A consulta lê só a PRÓPRIA linha de usuário  | esperado: 1 linha(s) | observado: 1 linha(s)
+PASSOU  211  A consulta muda o PRÓPRIO nome  | esperado: aceita | observado: aceitou
+PASSOU  212  A consulta NÃO muda o próprio perfil  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  213  A consulta NÃO muda o próprio e-mail  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  214  A consulta NÃO muda o próprio vínculo com o login (auth_id)  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  215  A consulta NÃO desativa o próprio usuário  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  216  A consulta NÃO muda a linha de outro usuário (a política filtra: 0 linhas)  | esperado: 0 linhas atualizadas | observado: 0 linhas
+PASSOU  217  A consulta NÃO cadastra usuário  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  218  A consulta NÃO gera chave de dispositivo  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  219  A consulta NÃO revoga chave de dispositivo  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  220  A administração insere refúgio  | esperado: aceita | observado: aceitou
+PASSOU  221  A administração insere dispositivo  | esperado: aceita | observado: aceitou
+PASSOU  222  A administração abre chamado  | esperado: aceita | observado: aceitou
+PASSOU  223  A administração encerra chamado  | esperado: aceita | observado: aceitou
+PASSOU  224  A administração atualiza refúgio  | esperado: aceita | observado: aceitou
+PASSOU  225  A administração cadastra usuário (quem cadastrou: ela mesma)  | esperado: aceita | observado: aceitou
+PASSOU  226  A administração muda o perfil de outro usuário  | esperado: aceita | observado: aceitou
+PASSOU  227  A administração lê todos os usuários  | esperado: 3 linha(s) | observado: 3 linha(s)
+PASSOU  228  A administração lê o registro de acessos  | esperado: 0 linha(s) | observado: 0 linha(s)
+PASSOU  229  A administração lê a credencial SEM o hash (chave_final, datas)  | esperado: 1 linha(s) | observado: 1 linha(s)
+PASSOU  230  A administração NÃO lê o chave_hash  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  231  A administração NÃO grava credencial direto (só pela função)  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  232  A administração NÃO altera uma leitura (o histórico não é reescrito)  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  233  A administração NÃO apaga uma leitura  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  234  A administração NÃO apaga refúgio  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  235  A administração NÃO cria um segundo dispositivo no mesmo refúgio (as restrições valem para ela também)  | esperado: recusa com 23505 (UNIQUE) | observado: recusou com 23505 (UNIQUE) [dispositivo_refugio_id_key]
+PASSOU  236  A administração NÃO cadastra refúgio fora de Santo André  | esperado: recusa com 23514 (CHECK) | observado: recusou com 23514 (CHECK) [refugio_latitude]
+PASSOU  237  A administração NÃO lê a configuração  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  238  Conta SEM cadastro (login criado, sem linha em usuario): lê 0 linhas de refugio  | esperado: 0 linha(s) | observado: 0 linha(s)
+PASSOU  239  Conta SEM cadastro (login criado, sem linha em usuario): lê 0 linhas de dispositivo  | esperado: 0 linha(s) | observado: 0 linha(s)
+PASSOU  240  Conta SEM cadastro (login criado, sem linha em usuario): lê 0 linhas de leitura  | esperado: 0 linha(s) | observado: 0 linha(s)
+PASSOU  241  Conta SEM cadastro (login criado, sem linha em usuario): lê 0 linhas de chamado  | esperado: 0 linha(s) | observado: 0 linha(s)
+PASSOU  242  Conta SEM cadastro (login criado, sem linha em usuario): lê 0 linhas de usuario  | esperado: 0 linha(s) | observado: 0 linha(s)
+PASSOU  243  Conta SEM cadastro (login criado, sem linha em usuario): lê 0 linhas de registro_acesso  | esperado: 0 linha(s) | observado: 0 linha(s)
+PASSOU  244  Conta SEM cadastro (login criado, sem linha em usuario): lê 0 linhas da credencial  | esperado: 0 linha(s) | observado: 0 linha(s)
+PASSOU  245  Conta SEM cadastro (login criado, sem linha em usuario): lê 0 linhas da visão refugio_painel  | esperado: 0 linha(s) | observado: 0 linha(s)
+PASSOU  246  Conta SEM cadastro (login criado, sem linha em usuario): lê 0 linhas da visão historico_refugio  | esperado: 0 linha(s) | observado: 0 linha(s)
+PASSOU  247  Conta SEM cadastro (login criado, sem linha em usuario): lê 0 linhas da visão dispositivo_painel  | esperado: 0 linha(s) | observado: 0 linha(s)
+PASSOU  248  Conta SEM cadastro (login criado, sem linha em usuario): lê 0 linhas da visão manutencao_painel  | esperado: 0 linha(s) | observado: 0 linha(s)
+PASSOU  249  Conta SEM cadastro (login criado, sem linha em usuario): NÃO lê a visão de apoio ultima_leitura  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  250  Conta SEM cadastro (login criado, sem linha em usuario): NÃO lê a visão de apoio ultima_leitura_valida  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  251  Conta SEM cadastro (login criado, sem linha em usuario): NÃO lê a visão de apoio dispositivo_status  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  252  Conta SEM cadastro (login criado, sem linha em usuario): lê só a visão pública (dado público)  | esperado: 6 linha(s) | observado: 6 linha(s)
+PASSOU  253  Conta SEM cadastro (login criado, sem linha em usuario): NÃO insere refúgio  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  254  Conta SEM cadastro (login criado, sem linha em usuario): NÃO insere chamado  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  255  Conta SEM cadastro (login criado, sem linha em usuario): NÃO cadastra usuário  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  256  Conta SEM cadastro (login criado, sem linha em usuario): NÃO gera chave de dispositivo  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  257  Usuário INATIVO (mesmo sendo administrador): lê 0 linhas de refugio  | esperado: 0 linha(s) | observado: 0 linha(s)
+PASSOU  258  Usuário INATIVO (mesmo sendo administrador): lê 0 linhas de dispositivo  | esperado: 0 linha(s) | observado: 0 linha(s)
+PASSOU  259  Usuário INATIVO (mesmo sendo administrador): lê 0 linhas de leitura  | esperado: 0 linha(s) | observado: 0 linha(s)
+PASSOU  260  Usuário INATIVO (mesmo sendo administrador): lê 0 linhas de chamado  | esperado: 0 linha(s) | observado: 0 linha(s)
+PASSOU  261  Usuário INATIVO (mesmo sendo administrador): lê 0 linhas de usuario  | esperado: 0 linha(s) | observado: 0 linha(s)
+PASSOU  262  Usuário INATIVO (mesmo sendo administrador): lê 0 linhas de registro_acesso  | esperado: 0 linha(s) | observado: 0 linha(s)
+PASSOU  263  Usuário INATIVO (mesmo sendo administrador): lê 0 linhas da credencial  | esperado: 0 linha(s) | observado: 0 linha(s)
+PASSOU  264  Usuário INATIVO (mesmo sendo administrador): lê 0 linhas da visão refugio_painel  | esperado: 0 linha(s) | observado: 0 linha(s)
+PASSOU  265  Usuário INATIVO (mesmo sendo administrador): lê 0 linhas da visão historico_refugio  | esperado: 0 linha(s) | observado: 0 linha(s)
+PASSOU  266  Usuário INATIVO (mesmo sendo administrador): lê 0 linhas da visão dispositivo_painel  | esperado: 0 linha(s) | observado: 0 linha(s)
+PASSOU  267  Usuário INATIVO (mesmo sendo administrador): lê 0 linhas da visão manutencao_painel  | esperado: 0 linha(s) | observado: 0 linha(s)
+PASSOU  268  Usuário INATIVO (mesmo sendo administrador): NÃO lê a visão de apoio ultima_leitura  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  269  Usuário INATIVO (mesmo sendo administrador): NÃO lê a visão de apoio ultima_leitura_valida  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  270  Usuário INATIVO (mesmo sendo administrador): NÃO lê a visão de apoio dispositivo_status  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  271  Usuário INATIVO (mesmo sendo administrador): lê só a visão pública (dado público)  | esperado: 6 linha(s) | observado: 6 linha(s)
+PASSOU  272  Usuário INATIVO (mesmo sendo administrador): NÃO insere refúgio  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  273  Usuário INATIVO (mesmo sendo administrador): NÃO insere chamado  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  274  Usuário INATIVO (mesmo sendo administrador): NÃO cadastra usuário  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  275  Usuário INATIVO (mesmo sendo administrador): NÃO gera chave de dispositivo  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  276  gerar_chave_dispositivo devolve a chave: 64 caracteres hexadecimais  | esperado: 64 hex | observado: 64 caracteres
+PASSOU  277  No banco fica SÓ o hash: o hash (64 hex) confere com o SHA-256 da chave, e a chave não está em nenhuma coluna  | esperado: hash = sha256(chave); chave ausente | observado: hash confere=true; chave na linha=false
+PASSOU  278  O chave_final vem do HASH (4 primeiros caracteres), não da chave  | esperado: chave_final = início do hash em maiúsculas | observado: 56D1 de 56d19f56…
+PASSOU  279  O chave_final é coluna gerada pelo banco, calculada só do chave_hash  | esperado: ALWAYS, expressão com chave_hash | observado: ALWAYS: upper("left"(chave_hash, 4))
+PASSOU  280  Rotacionar gera outra chave e troca o hash (a antiga deixa de valer)  | esperado: chave e hash diferentes | observado: chave diferente=true; hash diferente=true
+PASSOU  281  Revogar preenche revogada_em  | esperado: revogada_em preenchido | observado: Tue Nov 17 2026 10:58:04 GMT-0300 (Horário Padrão de Brasília)
+PASSOU  282  Gerar de novo depois de revogar limpa a revogação  | esperado: revogada_em nulo | observado: null
+PASSOU  283  Gerar chave de um dispositivo que não existe  | esperado: recusa com P0002 (registro não existe) | observado: recusou com P0002 (registro não existe)
+PASSOU  284  Cadastro completo pela administração: refúgio, dispositivo e chave, na ordem  | esperado: credencial criada para o novo dispositivo | observado: chave de 64 caracteres; credencial criada
+PASSOU  285  O servidor insere uma leitura  | esperado: aceita | observado: aceitou
+PASSOU  286  O servidor abre um chamado automático  | esperado: aceita | observado: aceitou
+PASSOU  287  O servidor registra um acesso  | esperado: aceita | observado: aceitou
+PASSOU  288  O servidor lê o hash para conferir a chave do dispositivo  | esperado: 1 linha(s) | observado: 1 linha(s)
+PASSOU  289  As restrições valem para o servidor também (leitura fora da faixa)  | esperado: recusa com 23514 (CHECK) | observado: recusou com 23514 (CHECK) [leitura_estado_valores]
+PASSOU  290  A administração cadastra o refúgio e o dispositivo juntos, e a função devolve o id do refúgio  | esperado: +1 refúgio e +1 dispositivo | observado: refugio-039; refúgios 6→7, dispositivos 5→6
+PASSOU  291  Código de dispositivo repetido: o banco recusa e NENHUM refúgio órfão fica (review do !119)  | esperado: 23505 e refúgios e dispositivos como antes | observado: 23505 (UNIQUE); refúgios 6→6, dispositivos 5→5
+PASSOU  292  Latitude fora de Santo André: recusa e não grava nada  | esperado: 23514 e nada gravado | observado: 23514 (CHECK); refúgios 6→6
+PASSOU  293  Intervalo de envio abaixo de 30 s no dispositivo: o refúgio já inserido é desfeito junto  | esperado: 23514 e nenhum refúgio novo | observado: 23514 (CHECK); refúgios 6→6
+PASSOU  294  Bairro que não existe: recusa e não grava nada  | esperado: P0002 e nada gravado | observado: P0002 (registro não existe)
+PASSOU  295  A consulta NÃO cadastra (a RLS vale, a função é SECURITY INVOKER)  | esperado: 42501 e nada gravado | observado: 42501 (permissão negada)
+PASSOU  296  O app (anon) não executa cadastrar_refugio  | esperado: recusa com 42501 (permissão negada) | observado: recusou com 42501 (permissão negada)
+PASSOU  297  O administrador INATIVO não cadastra  | esperado: 42501 e nada gravado | observado: 42501 (permissão negada)
+PASSOU  298  Chave certa: a leitura é gravada e a função responde 'registrada'  | esperado: registrada; +1 leitura | observado: registrada; leituras 8→9
+PASSOU  299  O MESMO reenvio (mesmo dispositivo e mesma coleta) não duplica: 'duplicada'  | esperado: registrada, depois duplicada; +1 leitura só | observado: registrada, duplicada; leituras 8→9
+PASSOU  300  Chave errada, dispositivo inexistente e chave vazia dão o MESMO erro (28000), sem revelar o que existe  | esperado: 28000 e mesma mensagem nos três | observado: 28000, 28000, 28000; mensagens iguais=true
+PASSOU  301  Chave de OUTRO dispositivo não grava no dispositivo pedido (o dispositivo gravado é o autenticado)  | esperado: 28000; nenhuma leitura | observado: 28000; leituras 8→8
+PASSOU  302  Chave REVOGADA para de valer na hora  | esperado: 28000 | observado: 28000
+PASSOU  303  Chave ROTACIONADA: a antiga deixa de valer e a nova vale  | esperado: antiga 28000; nova registrada | observado: antiga 28000; nova registrada
+PASSOU  304  Dispositivo INATIVO não grava, mesmo com a chave certa  | esperado: 28000 | observado: 28000
+PASSOU  305  Dispositivo em manutenção ainda grava (continua enviando)  | esperado: registrada | observado: registrada
+PASSOU  306  Coleta no futuro (mais de 5 minutos) é recusada; 4 minutos ainda passa (relógio levemente adiantado)  | esperado: 22008 com +10 min; registrada com +4 min | observado: +10 min 22008; +4 min registrada
+PASSOU  307  Coleta com mais de 7 dias é recusada (relógio errado); 6 dias passa (reenvio depois de uma queda longa)  | esperado: 22008 com 8 dias; registrada com 6 dias | observado: 8 dias 22008; 6 dias registrada
+PASSOU  308  Falha de sensor com valores nulos é aceita (nunca vira medição)  | esperado: registrada | observado: registrada
+PASSOU  309  As restrições da leitura valem: temperatura 99 °C, e em operação sem valor, são recusadas  | esperado: 23514 nos dois | observado: 23514 (CHECK); 23514 (CHECK)
+PASSOU  310  Estado operacional inválido é recusado  | esperado: 23514 | observado: 23514 (CHECK)
+PASSOU  311  O app (anon) NÃO executa registrar_leitura nem chave_do_dispositivo_vale  | esperado: 42501 nas duas | observado: 42501 (permissão negada); 42501 (permissão negada)
+PASSOU  312  A administração logada NÃO executa registrar_leitura nem chave_do_dispositivo_vale  | esperado: 42501 nas duas | observado: 42501 (permissão negada); 42501 (permissão negada)
+PASSOU  313  A consulta logada NÃO executa registrar_leitura nem chave_do_dispositivo_vale  | esperado: 42501 nas duas | observado: 42501 (permissão negada); 42501 (permissão negada)
+PASSOU  314  chave_do_dispositivo_vale responde verdadeiro só para a chave certa  | esperado: true com a chave; false com outra | observado: certa=true; errada=false
+PASSOU  315  TODA função SECURITY DEFINER do schema public tem search_path vazio (review do !119)  | esperado: nenhuma sem search_path vazio | observado: 7 funções, todas com search_path vazio
+PASSOU  316  A criação de usuário por dentro do schema auth foi removida (criar_usuario e criar_login_interno não existem)  | esperado: 0 funções | observado: 0 funções
+PASSOU  317  Toda restrição (chave primária, UNIQUE, chave estrangeira e CHECK) do esquema aparece em um caso que a viola  | esperado: nenhuma restrição sem caso de violação | observado: 41 restrições, 38 violadas por casos (as 3 chaves de identidade automática ficam de fora)
+PASSOU  318  Linhas de todas as tabelas, sequências e o agora simulado voltam exatamente ao que eram antes do teste  | esperado: foto antes = foto depois | observado: iguais (14 refúgios, 1898 leituras, agora simulado 2026-10-29 17:35:00+00)
+
+318 passaram, 0 falharam, 318 no total
+exit=0
