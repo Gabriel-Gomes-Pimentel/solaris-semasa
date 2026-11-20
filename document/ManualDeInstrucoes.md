@@ -100,7 +100,7 @@ O dispositivo precisa de uma rede Wi-Fi e de um servidor para enviar as leituras
 
 * **Protocolos de Rede:** Wi-Fi 802.11 b/g/n, na faixa de 2,4 GHz (rascunho da Sprint 3)
 * **Protocolos de Aplicação:** MQTT 3.1.1, com mensagens em JSON (rascunho da Sprint 3)
-* **Especificações do Back-end / Broker:** servidor do Solaris, que hoje roda de forma local, na rede do computador que o hospeda, na porta 1883 e sem TLS. A hospedagem definitiva ainda não foi decidida (rascunho da Sprint 3)
+* **Especificações do Back-end / Broker:** servidor do Solaris. **Hoje ele roda só em modo de teste local**, na rede do computador que o hospeda, na porta 1883 e **sem TLS (sem conexão segura)**. Esse modo existe apenas para testes: o servidor só sobe sem TLS quando a pessoa que o inicia declara isso de propósito, com a opção de ambiente `ACEITA_SEM_TLS=sim`. **Em produção o TLS é obrigatório:** o servidor não sobe sem certificado, e o firmware do protótipo ainda precisa ser adaptado para a conexão segura. A hospedagem, o certificado e a porta definitivos ainda não foram decididos (rascunho da Sprint 3)
 
 ---
 
