@@ -11,7 +11,7 @@ Casos de teste do banco de dados do Solaris (PostgreSQL no Supabase): as restri�
 - **O "agora" dos casos de status é o `now()` da transação**, que não muda durante o teste. Por isso os limites de 2 x o intervalo (120 s) são exatos.
 - **Cada restrição tem um caso que a viola e um que a respeita** (critério CR01): nos grupos de restrições, o par aparece com o mesmo assunto (por exemplo, latitude -23,81 recusada e -23,80 aceita). O caso do grupo "Cobertura" confere, no próprio banco, que **toda** restrição do esquema (chave primária, `UNIQUE`, chave estrangeira e `CHECK`) foi violada por pelo menos um caso.
 
-Última execução: **17/11/2026, 10:55** (horário de Brasília), commit c250b9e (com alterações ainda não commitadas em src/banco). **301 de 301 casos passaram.**
+Última execução: **17/11/2026, 11:02** (horário de Brasília), commit 025b9f9 (com alterações ainda não commitadas em src/banco). **318 de 318 casos passaram.**
 
 ## Resumo
 
@@ -30,10 +30,11 @@ Casos de teste do banco de dados do Solaris (PostgreSQL no Supabase): as restri�
 | Chave do dispositivo | 9 | 9 | 0 |
 | Servidor (service_role, a rotina do MQTT) | 5 | 5 | 0 |
 | Cadastro atômico do refúgio com o dispositivo (cadastrar_refugio) | 8 | 8 | 0 |
+| Ingestão do dispositivo (registrar_leitura, chamada só pelo servidor) | 17 | 17 | 0 |
 | Funções com privilégio de dono (SECURITY DEFINER) | 2 | 2 | 0 |
 | Cobertura: cada restrição do esquema foi violada por um caso | 1 | 1 | 0 |
 | O teste não deixa nada no banco | 1 | 1 | 0 |
-| **Total** | **301** | **301** | **0** |
+| **Total** | **318** | **318** | **0** |
 
 ## Casos
 
@@ -113,7 +114,7 @@ Casos de teste do banco de dados do Solaris (PostgreSQL no Supabase): as restri�
 | ID | RF / RN | Caso | Resultado esperado | Resultado observado | |
 |---|---|---|---|---|:---:|
 | 062 | RF009, RN08 | Leitura válida em operação | aceita | aceitou | Passou |
-| 063 | RN20 | A leitura recebe recebida_em sozinha (a hora da recepção) | recebida_em preenchido | Tue Nov 17 2026 10:52:02 GMT-0300 (Horário Padrão de Brasília) | Passou |
+| 063 | RN20 | A leitura recebe recebida_em sozinha (a hora da recepção) | recebida_em preenchido | Tue Nov 17 2026 10:58:04 GMT-0300 (Horário Padrão de Brasília) | Passou |
 | 064 | RF013, RN08 | Estado operacional inválido | recusa com 23514 (CHECK) | recusou com 23514 (CHECK) [leitura_estado] | Passou |
 | 065 | RN01 | Temperatura de 80 °C (limite) | aceita | aceitou | Passou |
 | 066 | RN01 | Temperatura de 81 °C | recusa com 23514 (CHECK) | recusou com 23514 (CHECK) [leitura_estado_valores] | Passou |
@@ -211,7 +212,7 @@ Casos de teste do banco de dados do Solaris (PostgreSQL no Supabase): as restri�
 | 143 | RN02, RN28 | refugio-004: falha de sensor: sem nível (RN28) | falha_sensor, nível nulo, temperatura nula | falha_sensor, nível nulo, temperatura nula | Passou |
 | 144 | RN02, RN28 | refugio-005: online, 29 °C e 40%, com o dispositivo em manutenção | online, nível atencao, temperatura 29 | online, nível atencao, temperatura 29 | Passou |
 | 145 | RN02, RN28 | refugio-006: refúgio sem dispositivo | sem_comunicacao, nível nulo, temperatura nula | sem_comunicacao, nível nulo, temperatura nula | Passou |
-| 146 | RN28 | Sem leitura atual, a hora do último dado continua disponível (o app mostra 'Dado das …') | ultima_coleta_em preenchida em refugio-003 | Tue Nov 17 2026 10:50:01 GMT-0300 (Horário Padrão de Brasília) | Passou |
+| 146 | RN28 | Sem leitura atual, a hora do último dado continua disponível (o app mostra 'Dado das …') | ultima_coleta_em preenchida em refugio-003 | Tue Nov 17 2026 10:56:03 GMT-0300 (Horário Padrão de Brasília) | Passou |
 | 147 | RN31 | A visão traz o funcionamento (24 h, ou dias e horário) | refugio-002 com dias e horário | seg,ter,qua,qui,sex, 08:00:00 às 18:00:00 | Passou |
 | 148 | RN21 | A visão NÃO tem endereço, responsável, comodidades, bateria, firmware nem chave | nenhuma dessas colunas | 15 colunas, nenhuma interna | Passou |
 
@@ -230,7 +231,7 @@ Casos de teste do banco de dados do Solaris (PostgreSQL no Supabase): as restri�
 | 157 | RN10 | Histórico: o filtro por refúgio não mistura as leituras de outro | só leituras do RC-01 em refugio-001 | RC-01 | Passou |
 | 158 | RF018 | Dispositivos: dispositivo_painel devolve os 5 dispositivos | 5 linha(s) | 5 linha(s) | Passou |
 | 159 | RF018, RF019 | Dispositivos: sinal, problema, manutenção e bateria baixa de cada um | RC-01 Bom; RC-02 Regular e bateria baixa; RC-03 Fraco e problema; RC-04 Sem sinal e problema; RC-05 em manutenção sem problema | RC-01:Bom RC-02:Regular+bateria RC-03:Fraco+problema RC-04:Sem sinal+problema RC-05:Sem sinal+manutenção | Passou |
-| 160 | RN08 | Dispositivos: a falha atual de RC-04 começou na primeira leitura da sequência (200 s atrás) | falha_desde = 200 s atrás | Tue Nov 17 2026 10:48:42 GMT-0300 (Horário Padrão de Brasília) | Passou |
+| 160 | RN08 | Dispositivos: a falha atual de RC-04 começou na primeira leitura da sequência (200 s atrás) | falha_desde = 200 s atrás | Tue Nov 17 2026 10:54:44 GMT-0300 (Horário Padrão de Brasília) | Passou |
 | 161 | RF019 | Dispositivos: falha_desde só existe quando o status é falha de sensor | nulo em RC-01 e RC-03 | nulo nos dois | Passou |
 | 162 | RF019 | Dispositivos: o chamado aberto aparece (RC-02 → #1) e o encerrado não (RC-01) | RC-02 = 1; RC-01 nulo | RC-02=1, RC-01=null | Passou |
 | 163 | RF019 | Manutenção: manutencao_painel devolve só os 4 chamados abertos (o encerrado não) | 4 linha(s) | 4 linha(s) | Passou |
@@ -368,10 +369,10 @@ Casos de teste do banco de dados do Solaris (PostgreSQL no Supabase): as restri�
 |---|---|---|---|---|:---:|
 | 276 | RF012 | gerar_chave_dispositivo devolve a chave: 64 caracteres hexadecimais | 64 hex | 64 caracteres | Passou |
 | 277 | RN21, RNF05 | No banco fica SÓ o hash: o hash (64 hex) confere com o SHA-256 da chave, e a chave não está em nenhuma coluna | hash = sha256(chave); chave ausente | hash confere=true; chave na linha=false | Passou |
-| 278 | RN21 | O chave_final vem do HASH (4 primeiros caracteres), não da chave | chave_final = início do hash em maiúsculas | 86C0 de 86c06bcb… | Passou |
+| 278 | RN21 | O chave_final vem do HASH (4 primeiros caracteres), não da chave | chave_final = início do hash em maiúsculas | 56D1 de 56d19f56… | Passou |
 | 279 | RN21 | O chave_final é coluna gerada pelo banco, calculada só do chave_hash | ALWAYS, expressão com chave_hash | ALWAYS: upper("left"(chave_hash, 4)) | Passou |
 | 280 | RF012 | Rotacionar gera outra chave e troca o hash (a antiga deixa de valer) | chave e hash diferentes | chave diferente=true; hash diferente=true | Passou |
-| 281 | RF012 | Revogar preenche revogada_em | revogada_em preenchido | Tue Nov 17 2026 10:52:02 GMT-0300 (Horário Padrão de Brasília) | Passou |
+| 281 | RF012 | Revogar preenche revogada_em | revogada_em preenchido | Tue Nov 17 2026 10:58:04 GMT-0300 (Horário Padrão de Brasília) | Passou |
 | 282 | RF012 | Gerar de novo depois de revogar limpa a revogação | revogada_em nulo | null | Passou |
 | 283 | RF012 | Gerar chave de um dispositivo que não existe | recusa com P0002 (registro não existe) | recusou com P0002 (registro não existe) | Passou |
 | 284 | RF011, RF012 | Cadastro completo pela administração: refúgio, dispositivo e chave, na ordem | credencial criada para o novo dispositivo | chave de 64 caracteres; credencial criada | Passou |
@@ -399,24 +400,46 @@ Casos de teste do banco de dados do Solaris (PostgreSQL no Supabase): as restri�
 | 296 | RN12 | O app (anon) não executa cadastrar_refugio | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
 | 297 | RN12 | O administrador INATIVO não cadastra | 42501 e nada gravado | 42501 (permissão negada) | Passou |
 
+### Ingestão do dispositivo (registrar_leitura, chamada só pelo servidor)
+
+| ID | RF / RN | Caso | Resultado esperado | Resultado observado | |
+|---|---|---|---|---|:---:|
+| 298 | RF009, RF012, RF013 | Chave certa: a leitura é gravada e a função responde 'registrada' | registrada; +1 leitura | registrada; leituras 8→9 | Passou |
+| 299 | RN10, RN20 | O MESMO reenvio (mesmo dispositivo e mesma coleta) não duplica: 'duplicada' | registrada, depois duplicada; +1 leitura só | registrada, duplicada; leituras 8→9 | Passou |
+| 300 | RF012, RNF05 | Chave errada, dispositivo inexistente e chave vazia dão o MESMO erro (28000), sem revelar o que existe | 28000 e mesma mensagem nos três | 28000, 28000, 28000; mensagens iguais=true | Passou |
+| 301 | RF012 | Chave de OUTRO dispositivo não grava no dispositivo pedido (o dispositivo gravado é o autenticado) | 28000; nenhuma leitura | 28000; leituras 8→8 | Passou |
+| 302 | RF012 | Chave REVOGADA para de valer na hora | 28000 | 28000 | Passou |
+| 303 | RF012 | Chave ROTACIONADA: a antiga deixa de valer e a nova vale | antiga 28000; nova registrada | antiga 28000; nova registrada | Passou |
+| 304 | RF012 | Dispositivo INATIVO não grava, mesmo com a chave certa | 28000 | 28000 | Passou |
+| 305 | RN19 | Dispositivo em manutenção ainda grava (continua enviando) | registrada | registrada | Passou |
+| 306 | RN20 | Coleta no futuro (mais de 5 minutos) é recusada; 4 minutos ainda passa (relógio levemente adiantado) | 22008 com +10 min; registrada com +4 min | +10 min 22008; +4 min registrada | Passou |
+| 307 | RN20 | Coleta com mais de 7 dias é recusada (relógio errado); 6 dias passa (reenvio depois de uma queda longa) | 22008 com 8 dias; registrada com 6 dias | 8 dias 22008; 6 dias registrada | Passou |
+| 308 | RN08, RN09 | Falha de sensor com valores nulos é aceita (nunca vira medição) | registrada | registrada | Passou |
+| 309 | RN01, RN16 | As restrições da leitura valem: temperatura 99 °C, e em operação sem valor, são recusadas | 23514 nos dois | 23514 (CHECK); 23514 (CHECK) | Passou |
+| 310 | RF013 | Estado operacional inválido é recusado | 23514 | 23514 (CHECK) | Passou |
+| 311 | RN21, RNF05 | O app (anon) NÃO executa registrar_leitura nem chave_do_dispositivo_vale | 42501 nas duas | 42501 (permissão negada); 42501 (permissão negada) | Passou |
+| 312 | RN21, RNF05 | A administração logada NÃO executa registrar_leitura nem chave_do_dispositivo_vale | 42501 nas duas | 42501 (permissão negada); 42501 (permissão negada) | Passou |
+| 313 | RN21, RNF05 | A consulta logada NÃO executa registrar_leitura nem chave_do_dispositivo_vale | 42501 nas duas | 42501 (permissão negada); 42501 (permissão negada) | Passou |
+| 314 | RN21 | chave_do_dispositivo_vale responde verdadeiro só para a chave certa | true com a chave; false com outra | certa=true; errada=false | Passou |
+
 ### Funções com privilégio de dono (SECURITY DEFINER)
 
 | ID | RF / RN | Caso | Resultado esperado | Resultado observado | |
 |---|---|---|---|---|:---:|
-| 298 | RNF05 | TODA função SECURITY DEFINER do schema public tem search_path vazio (review do !119) | nenhuma sem search_path vazio | 7 funções, todas com search_path vazio | Passou |
-| 299 | RNF05 | A criação de usuário por dentro do schema auth foi removida (criar_usuario e criar_login_interno não existem) | 0 funções | 0 funções | Passou |
+| 315 | RNF05 | TODA função SECURITY DEFINER do schema public tem search_path vazio (review do !119) | nenhuma sem search_path vazio | 7 funções, todas com search_path vazio | Passou |
+| 316 | RNF05 | A criação de usuário por dentro do schema auth foi removida (criar_usuario e criar_login_interno não existem) | 0 funções | 0 funções | Passou |
 
 ### Cobertura: cada restrição do esquema foi violada por um caso
 
 | ID | RF / RN | Caso | Resultado esperado | Resultado observado | |
 |---|---|---|---|---|:---:|
-| 300 | CR01 | Toda restrição (chave primária, UNIQUE, chave estrangeira e CHECK) do esquema aparece em um caso que a viola | nenhuma restrição sem caso de violação | 41 restrições, 38 violadas por casos (as 3 chaves de identidade automática ficam de fora) | Passou |
+| 317 | CR01 | Toda restrição (chave primária, UNIQUE, chave estrangeira e CHECK) do esquema aparece em um caso que a viola | nenhuma restrição sem caso de violação | 41 restrições, 38 violadas por casos (as 3 chaves de identidade automática ficam de fora) | Passou |
 
 ### O teste não deixa nada no banco
 
 | ID | RF / RN | Caso | Resultado esperado | Resultado observado | |
 |---|---|---|---|---|:---:|
-| 301 | — | Linhas de todas as tabelas, sequências e o agora simulado voltam exatamente ao que eram antes do teste | foto antes = foto depois | iguais (14 refúgios, 1898 leituras, agora simulado 2026-10-29 17:35:00+00) | Passou |
+| 318 | — | Linhas de todas as tabelas, sequências e o agora simulado voltam exatamente ao que eram antes do teste | foto antes = foto depois | iguais (14 refúgios, 1898 leituras, agora simulado 2026-10-29 17:35:00+00) | Passou |
 
 ## Falhas encontradas e o que foi feito
 

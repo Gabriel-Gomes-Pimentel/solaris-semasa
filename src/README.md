@@ -250,7 +250,7 @@ cp .env.example .env        # preencha DATABASE_URL (Session pooler) e DATABASE_
 npm run criar               # esquema, visões, acesso e operações
 npm run carregar            # carga inicial: a partir dos dados simulados dos protótipos
 npm run criar-usuario -- alice.nunes@exemplo.invalid   # o primeiro administrador (pede a senha, sem mostrá-la)
-npm run testar              # 301 casos; e npm run testar:carga (88 casos)
+npm run testar              # 318 casos; e npm run testar:carga (88 casos)
 ```
 
 Depois, desligue o "Allow new users to sign up" no painel do Supabase e **ligue o app e o dashboard**: em `src/web/app/` e `src/web/dashboard/`, copie o `.env.example` para `.env` e preencha `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY` (a chave **pública**; a secreta nunca vai para o navegador). Sem essas duas variáveis, os dois protótipos seguem com os dados simulados.
@@ -261,7 +261,7 @@ Depois, desligue o "Allow new users to sign up" no painel do Supabase e **ligue 
 |---|---|
 | Dashboard (visão geral, refúgios, histórico, dispositivos, manutenção, cadastro, usuários) | Ligado ao banco (#160) |
 | App (lista, mapa e detalhe) | Ligado ao banco, só leitura, sem a posição na requisição (#161) |
-| Recebimento das leituras por MQTT | **Falta** (rotina de servidor, com a chave secreta) |
+| Recebimento das leituras por MQTT | Feito no servidor `src/servidor` (broker que confere a chave de cada dispositivo no banco), **ainda não hospedado** e não testado com um ESP32 de verdade |
 | Entrega da chave do dispositivo | O dashboard a mostra **uma única vez**, ao gerar, com botão de copiar |
 | `registro_acesso` e a limpeza dos 6 meses | **Falta**: nada preenche a tabela |
 | Perfil de produção, backup e hospedagem definitiva | **Falta** (plano gratuito: 500 MB, pausa após 1 semana sem uso, sem backup automático) |
@@ -310,7 +310,7 @@ src/
   README.md             este guia
   firmware/             parte do dispositivo; não faz parte dos protótipos
   banco/                banco de dados PostgreSQL no Supabase: scripts SQL (ver o README da pasta)
-  servidor/             servidor Node: criação de usuários do painel (ver o README da pasta)
+  servidor/             servidor Node: broker MQTT dos dispositivos e criação de usuários (ver o README da pasta)
   web/                  protótipos web (rode os comandos desta pasta)
     package.json          scripts e lista dos pacotes (workspaces)
     package-lock.json     versões exatas das dependências (fica no Git)
