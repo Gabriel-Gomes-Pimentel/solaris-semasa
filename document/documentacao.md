@@ -1270,6 +1270,16 @@ A temperatura dos dois displays e a umidade do OLED são compatíveis com a mens
 
 **Resultado do CT30.** Executado na bancada com o firmware da Sprint 3 e o broker na rede do ESP32. Com o servidor desligado, o Serial registrou `Falha MQTT, codigo: -2` a cada 5 s, sem publicações, e a medição continuou. Com o servidor no ar, registrou `Conectado ao broker MQTT.` e as publicações foram retomadas, sem reinício do dispositivo. **Passou.** Evidência: vídeo [CT30](assets/prototipo-fisico/videos/CT-30.mp4) (Serial) e [registro do resultado](outros/evidencias/prototipo-fisico/ct30-resultado.md).
 
+**Resultado do CT23.** Executado na bancada com o firmware da Sprint 3, o broker na rede do ESP32 e o servidor no ar. Na execução limpa, o Serial registrou `Conectado ao broker MQTT.` às 20:21:11 (horário local), e o terminal do servidor registrou `RC-90 conectou` no mesmo instante. **Passou.** Evidências: vídeo `CT-23.mp4`, Serial (`ct23-serial.txt`) e log do servidor (`ct23-ct24-servidor.txt`). Na primeira execução, às 20:07, o dispositivo voltou a conectar depois de uma queda de energia às 20:08:39; a **Figura 31** mostra o terminal do servidor nesse período. Essa queda foi registrada como ocorrência e não altera o resultado da execução limpa.
+
+<p align="center">Figura 31 – Terminal do servidor do Solaris durante a primeira execução do CT23 (18/11, a partir de 20:07 local): conexões e leituras do dispositivo RC-90, com a reconexão após a queda de energia às 20:08:39.</p>
+<p align="center">
+  <img src="assets/prototipo-fisico/fotos/ct23-terminal-servidor-primeira-execucao.png" width="100%" alt="Terminal do Windows com o log do servidor do Solaris: linhas de RC-90 conectou e RC-90 leitura registrada, com horários de novembro de 2026 em UTC">
+</p>
+<p align="center">Fonte: Registro dos autores (2026).</p>
+
+**Resultado do CT24.** Na execução limpa, o Serial publicou oito vezes em `solaris/dispositivos/RC-90/leituras`, entre 20:21:39 e 20:25:09 (horário local), com `estado_operacional` igual a `em_operacao`. O servidor registrou oito leituras do RC-90, entre 20:21:40 e 20:25:09. **Passou.** Evidências: vídeo `CT-24.mp4`, Serial (`ct24-serial.txt`) e log do servidor (`ct23-ct24-servidor.txt`). Ressalva: na publicação das 20:23:09, o Monitor Serial não exibe a chave de abertura `{`; o servidor recebeu e registrou a leitura normalmente.
+
 ### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)	
 
 _Aqui você deve registrar diversas situações de uso de seu sistema como um todo, indicando exemplos de ação do usuário e resposta do sistema, apontando como o ambiente deverá estar configurado para receber a ação e produzir a resposta. Estes registros serão utilizados para testar seu sistema, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de falha nos comportamentos do sistema. <br>
