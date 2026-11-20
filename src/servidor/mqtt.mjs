@@ -7,7 +7,7 @@
  *    inativo: a conexão é recusada, sempre com a MESMA resposta;
  *  - em CADA mensagem: a chave é conferida de novo na hora de gravar (`registrar_leitura`), então uma chave revogada para de valer na
  *    próxima mensagem, e o dispositivo só publica no PRÓPRIO tópico, com o PRÓPRIO id no conteúdo.
- *  - o dispositivo NÃO assina nada (não recebe mensagem de ninguém) e não publica em outro tópico.
+ *  - o dispositivo só ASSINA o PRÓPRIO tópico de confirmação (`.../confirmacao`, onde o servidor avisa que gravou a leitura) e não publica em outro tópico.
  *
  * A confirmação do MQTT (PUBACK, em QoS 1) só sai DEPOIS de gravar no banco: se o banco falhar, o dispositivo reenvia (RN20), e o reenvio
  * não duplica (RN10). Erro de credencial ou de mensagem fecha a conexão (o MQTT não devolve motivo de erro de publicação ao cliente).
@@ -15,7 +15,7 @@
  */
 import { Aedes } from "aedes";
 import { criarLimite } from "./limite.mjs";
-import { ID_DE_DISPOSITIVO, TAMANHO_MAXIMO_BYTES, TOPICO, lerMensagem } from "./leitura.mjs";
+import { ID_DE_DISPOSITIVO, TAMANHO_MAXIMO_BYTES, TOPICO, TOPICO_CONFIRMACAO, lerMensagem } from "./leitura.mjs";
 
 const RECUSADO = 4; // CONNACK "usuário ou senha inválidos"
 
@@ -52,7 +52,15 @@ export async function criarBroker({ verificar, registrar, log = () => {}, agora 
     })().catch(() => cb(recusa("indisponível", 3), false)); // 3 = servidor indisponível; o dispositivo tenta de novo
   };
 
-  aedes.authorizeSubscribe = (client, sub, cb) => cb(recusa("o dispositivo não assina tópicos"), null);
+  // Só o tópico exato de confirmação do PRÓPRIO dispositivo (sem curinga): ele não escuta nada de outros dispositivos.
+  aedes.authorizeSubscribe = (client, sub, cb) => {
+    const id = client?.dispositivo;
+    if (!id || sub.topic !== TOPICO_CONFIRMACAO(id)) {
+      log(`${id ?? "?"}: assinatura negada`);
+      return cb(recusa("assinatura negada"), null);
+    }
+    cb(null, { ...sub, qos: Math.min(sub.qos, 1) });
+  };
 
   aedes.authorizePublish = (client, packet, cb) => {
     (async () => {
@@ -75,6 +83,8 @@ export async function criarBroker({ verificar, registrar, log = () => {}, agora 
         const r = await registrar(id, chaves.get(client), m.leitura);
         log(`${id}: leitura ${r}`);
         cb(null);
+        // avisa o dispositivo (que assinou este tópico) de que a leitura chegou ao banco
+        aedes.publish({ cmd: "publish", qos: 0, retain: false, dup: false, topic: TOPICO_CONFIRMACAO(id), payload: JSON.stringify({ situacao: r, coletada_em: m.leitura.coletadaEm }) }, () => {});
       } catch (e) {
         if (e?.inaceitavel) {
           // data fora do aceitável ou valor que o banco recusa: reenviar não adianta, então confirma e descarta (fica só no log)
