@@ -840,7 +840,7 @@ Cada CT físico pode ser rastreado de volta aos requisitos que ele verifica. CT1
 | CT físico | RF verificado | RN aplicável | Evidência / resultado observado |
 |-----------|---------------|--------------|---------------------------------|
 | CT11 | RF001, RF002, RF004 (só o nível confortável) e RF005 | RN02 e RN03 | Execução registrada na Figura 19 e no vídeo [CT11 e CT19](assets/prototipo-fisico/videos/CT11_CT-19.mp4): displays indicam aproximadamente 23,1 °C, 52% UR e CONFORTAVEL, com LED verde; o Serial registra cerca de 23,06 °C e 51,67% UR em momento próximo. A gravação não mostra todas as saídas simultaneamente. |
-| CT12 | RF001, RF004 e RF005 | RN02 e RN03 | Execução registrada no vídeo [CT12](assets/prototipo-fisico/videos/CT-12.mp4): a temperatura vai de 29 °C a 29,1 °C, e o estado passa a ATENCAO com o LED amarelo aceso. A gravação mostra o OLED, depois o LED e por fim o display, sem todas as saídas no mesmo quadro. |
+| CT12 | RF001, RF004 e RF005 | RN02 e RN03 | Execução registrada no vídeo [CT12](assets/prototipo-fisico/videos/CT-12.mp4): a temperatura vai de 29 °C a 29,1 °C, e o estado passa a ATENCAO em 29,1 °C, com o LED amarelo aceso. Presume-se o limiar de 29 °C, pois o vídeo não identifica a versão do firmware. A gravação mostra o OLED, depois o LED e por fim o display, sem todas as saídas no mesmo quadro. Serial e LEDs verde e vermelho não aparecem no vídeo e não foram verificados. |
 | CT13 | RF002, RF004 e RF005 | RN02 e RN03 | Pendente de execução e evidência física. |
 | CT14 | RF001, RF004 e RF005 | RN02 e RN03 | Pendente de execução e evidência física. |
 | CT15 | RF002, RF004 e RF005 | RN02 e RN03 | Pendente de execução e evidência física. |
@@ -1188,7 +1188,7 @@ CT11, CT12, CT17 e CT19 foram executados e têm registros audiovisuais relaciona
 <p align="center"><a href="assets/prototipo-fisico/videos/CT-17.mp4">Abrir vídeo do CT17</a></p>
 <p align="center">Fonte: Registro audiovisual dos autores (2026).</p>
 
-**CT12 — atenção por temperatura.** No vídeo, a temperatura vai de 29 °C a 29,1 °C. Na mudança, o OLED mostra o estado, depois acende o LED amarelo e por fim o display indica ATENCAO. A gravação não mostra as saídas no mesmo quadro, e a umidade não foi registrada como resultado deste caso.
+**CT12 — atenção por temperatura.** No vídeo, a temperatura vai de 29 °C a 29,1 °C, e o estado muda para ATENCAO em 29,1 °C. Na mudança, o OLED mostra o estado, depois acende o LED amarelo e por fim o display indica ATENCAO. A gravação não identifica a versão do firmware usada; como a mudança ocorre abaixo do antigo limiar de 30 °C, presume-se que o vídeo foi gravado com o limiar de 29 °C. O Monitor Serial e os LEDs verde e vermelho não aparecem no vídeo e, por isso, não foram verificados. A gravação não mostra as saídas no mesmo quadro, e a umidade não foi registrada como resultado deste caso.
 
 <p align="center"><strong>Registro audiovisual do CT12 — atenção por temperatura</strong></p>
 <p align="center"><a href="assets/prototipo-fisico/videos/CT-12.mp4">Abrir vídeo do CT12</a></p>
