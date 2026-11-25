@@ -989,7 +989,7 @@ Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, 
 
 #### Componentes do protótipo
 
-&emsp;Cada componente do protótipo tem uma função no sistema e especificações que limitam o que ele pode medir, processar ou comunicar. As especificações de catálogo vêm da documentação dos fabricantes ou dos fornecedores. Os tempos, os pinos e o comportamento vêm do firmware sprint-03_esp32_v03, que é o programa gravado no protótipo. A Tabela 28 reúne o microcontrolador e os sensores.
+&emsp;Cada componente do protótipo tem uma função no sistema e especificações que limitam o que ele pode medir, processar ou comunicar. As especificações de catálogo vêm da documentação dos fabricantes ou dos fornecedores. Os tempos e o comportamento vêm do firmware sprint-03_esp32_v03, que é o programa gravado no protótipo. O I2C e a UART, citados adiante, são formas de comunicação serial com fio. No I2C, cada componente responde por um endereço no mesmo par de fios, e na UART dois equipamentos trocam dados diretamente. A Tabela 28 reúne o microcontrolador e os sensores.
 
 <p align="center">Tabela 28 – Componentes do protótipo</p>
 
@@ -997,12 +997,15 @@ Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, 
 |---|---|---|
 | ESP32 DevKit, com o módulo ESP-32U | Executa o firmware e reúne as funções de medir, decidir, mostrar e comunicar. A cada 2 s, lê o AHT10, verifica se a leitura é válida, classifica o nível de conforto pelas faixas da RN02 e atualiza o LCD e o OLED. Os LEDs acompanham o nível a cada passagem do laço principal, e os dados do GPS são lidos de forma contínua. A cada 30 s, com a rede e o horário disponíveis, publica a última leitura por Wi-Fi e MQTT. O chip tem processador Xtensa LX6 de 32 bits, com frequência de até 240 MHz, 448 KB de ROM, 520 KB de SRAM, Wi-Fi 802.11 b/g/n na faixa de 2,4 GHz, duas interfaces I2C e três interfaces UART (ESPRESSIF SYSTEMS, 2026). As duas interfaces I2C estão em uso, uma com o AHT10 e o LCD e outra com o OLED. | Microcontrolador |
 | AHT10 | Mede a temperatura e a umidade relativa do ar, que são a entrada da classificação de conforto da RN02. O ESP32 lê as duas grandezas a cada 2 s. O sensor mede de −40 °C a +85 °C, com precisão típica de ±0,3 °C e resolução de 0,01 °C, e de 0% a 100% de umidade relativa, com precisão típica de ±2% e resolução de 0,024% (ASAIR, [s.d.]). A alimentação aceita vai de 1,8 V a 3,6 V (ASAIR, [s.d.]), e o protótipo usa 3,3 V. A comunicação é por I2C, no endereço fixo 0x38 (LINUX KERNEL ORGANIZATION, [s.d.]). Quando a leitura falha, o firmware indica a falha nas saídas e tenta reiniciar o sensor a cada 5 s. | Sensor |
+| GPS GY-GPS6MV2, com chip NEO-6M e antena | Recebe o sinal dos satélites e informa a latitude e a longitude do dispositivo ao ESP32. O chip tem receptor de 50 canais na frequência L1, atualiza a posição em até 5 Hz, tem precisão horizontal de 2,5 m e leva cerca de 32 s para obter a primeira posição em condições favoráveis (U-BLOX, 2010). A comunicação é por UART a 9600 baud, com mensagens de texto no padrão NMEA. O firmware aceita a posição quando ela é válida e tem menos de 5 s, e a mostra no Monitor Serial a cada 2 s. A posição não é publicada por MQTT, e a localização de cada refúgio vem do cadastro na plataforma (RF011). | Sensor |
 
 <p align="center">Fonte: Autoria própria, com base no firmware, na Seção 3.4.2, no Manual de Instruções e nas referências citadas.</p>
 
 &emsp;A placa montada é uma ESP32 DevKit com o módulo ESP-32U, e o modelo comercial exato não foi registrado. Ela é diferente da ESP32-S3 DevKitC-1 prevista na BOM (SEM-102, Seção 3.1.7). Por isso, as especificações da Tabela 28 são as da família ESP32, e não as da ESP32-S3.
 
-&emsp;O AHT10 tem dois limites que importam para o uso em refúgios. A faixa normal de umidade vai de 0% a 80%, e a exposição prolongada acima dela pode causar desvio temporário na leitura (ASAIR, [s.d.]). O manual do sensor também restringe o trabalho a temperaturas entre −40 °C e +80 °C (ASAIR, [s.d.]), e o firmware segue esse limite ao tratar como inválida uma temperatura acima de +80 °C.
+&emsp;O AHT10 tem dois limites que importam para o uso em refúgios. A faixa normal de umidade vai de 0% a 80%, e a exposição prolongada acima dela pode causar desvio temporário na leitura (ASAIR, [s.d.]). O manual do sensor também restringe o trabalho a temperaturas entre −40 °C e +80 °C (ASAIR, [s.d.]), que é a faixa usada pelo firmware para aceitar uma leitura.
+
+&emsp;O GPS está montado, mas ainda não há teste com posição válida. O CT19 registrou a ausência de dados na UART, com o monitoramento climático mantido, e o CT18 e o CT22 estão pendentes. A precisão de 2,5 m da Tabela 28 é um valor de catálogo, ainda não medido no protótipo.
 
 ### 3.3.7. Arquitetura Refinada da Solução (sprint 5)	
 
