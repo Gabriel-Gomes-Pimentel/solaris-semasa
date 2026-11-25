@@ -1007,6 +1007,20 @@ Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, 
 
 &emsp;O GPS está montado, mas ainda não há teste com posição válida. O CT19 registrou a ausência de dados na UART, com o monitoramento climático mantido, e o CT18 e o CT22 estão pendentes. A precisão de 2,5 m da Tabela 28 é um valor de catálogo, ainda não medido no protótipo.
 
+&emsp;A Tabela 29 resume a informação coletada por sensor, com a unidade, a faixa, a precisão, o intervalo de coleta e o destino de cada dado.
+
+<p align="center">Tabela 29 – Informação coletada pelos sensores do protótipo</p>
+
+| Sensor | Grandeza | Unidade | Faixa | Precisão de catálogo | Coleta pelo ESP32 | Destino do dado |
+|---|---|---|---|---|---|---|
+| AHT10 | Temperatura do ar | °C | −40 a +85 no sensor; −40 a +80 aceita pelo firmware | ±0,3 (típica) | A cada 2 s | LCD, OLED, classificação do nível e mensagem MQTT |
+| AHT10 | Umidade relativa do ar | % | 0 a 100 | ±2 (típica) | A cada 2 s | LCD, OLED, classificação do nível e mensagem MQTT |
+| GPS NEO-6M | Latitude e longitude | Graus decimais no Monitor Serial | Não se aplica | 2,5 m na horizontal | Leitura contínua da UART; situação informada a cada 2 s | Monitor Serial |
+
+<p align="center">Fonte: Autoria própria, com base em ASAIR ([s.d.]), U-BLOX (2010) e no firmware sprint-03_esp32_v03.</p>
+
+&emsp;A temperatura e a umidade chegam às telas e ao broker, e só elas definem o nível de conforto. O GPS não participa da classificação, e por isso uma falha de posição não interrompe a informação mostrada a quem está no refúgio.
+
 ### 3.3.7. Arquitetura Refinada da Solução (sprint 5)	
 
 _Descreva a revisão da arquitetura técnica da solução de forma detalhada (visão de arquitetura). <br>
