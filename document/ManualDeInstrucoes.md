@@ -15,6 +15,8 @@
 | 18/11/2026 | 0.1 | Vito Giuliano Martins Pinheiro | Criação do manual a partir do template, com as Figuras 1 e 2, a Seção 1.1 (componentes do kit, o que não vem no kit e softwares) e a revisão contra o protótipo físico e a lista de materiais (Sprint 3) |
 | 20/11/2026 | 0.2 | William Junior dos Santos Maia | Atualização da lista para incluir a entrada booleana GPIO 27 e ajuste da descrição do GPS conforme o firmware e as evidências registradas |
 | 20/11/2026 | 0.3 | William Junior dos Santos Maia | Correção da função do botão e distinção entre componentes montados, previstos no esquema e ainda não testados |
+| 24/11/2026 | 0.4 | Gabriel Gomes Pimentel | Montagem da Tabela 4 da Seção 6 com os materiais da montagem atual, agrupados para o plano de descarte |
+| 25/11/2026 | 0.5 | Mariana Pires de Carvalho Moussa | Inclusão da abertura da Seção 6 e dos cuidados para desconectar todas as fontes de energia antes do descarte |
 
 ---
 
@@ -171,22 +173,48 @@ Descreva os fluxos de operação entre interface e dispositivos IoT. Utilize fot
 
 ## 6. Como Descartar Este Dispositivo
 
-> **Estado:** orientação do template e tabela de descarte em rascunho. O plano será completado na Sprint 4.
+> **Estado:** tabela de materiais montada na Sprint 4; vida útil, método de descarte e riscos em preenchimento.
 
 > 📌 **Cronograma de Preenchimento:**
 > * **Rascunho / Planejamento:** Sprint 3.
 > * **Entrega Oficial e Consolidada:** Sprint 4 — Alinhado com os conteúdos de sustentabilidade e impacto ambiental da tecnologia (Semana 7).
 > * **Refinamento Final:** Sprint 5.
 
-Posicione aqui seu plano de descarte, relacionando instruções, cuidados ao manipular e listando cada grupo de componentes com uma maneira adequada de descarte consciente.
+O dispositivo combina componentes eletrônicos, duas baterias, cabos e, quando existir, o gabinete. Esses itens não devem ser colocados juntos no lixo comum, pois precisam de formas de descarte diferentes. Alguns também podem provocar acidentes ou liberar substâncias prejudiciais ao ambiente quando são danificados ou encaminhados ao local errado. As orientações desta seção ajudam a preparar o equipamento, separar seus materiais e escolher o encaminhamento adequado para cada parte.
 
-**Tabela 4 – Descarte consciente por grupo de componentes**
+Antes de iniciar a desmontagem, desligue a chave ON-OFF, desconecte o cabo da tomada e retire o cabo USB. Não toque nos componentes nem remova conexões enquanto houver alimentação pela rede elétrica ou pelo USB. Depois de desconectar essas duas fontes, retire as duas baterias e mantenha os terminais delas afastados de objetos metálicos. As baterias também alimentam o circuito e, por isso, o aparelho não está seguro para desmontagem apenas por ter sido retirado da tomada e do USB.
 
-| Grupo de Componentes | Tipo de Material | Instrução de Descarte Consciente |
-| :--- | :--- | :--- |
-| **Placas Eletrônicas / ESP32 / Sensores** | Lixo Eletrônico (E-lixo) | Encaminhar a pontos de coleta específicos (Ecopontos) para reciclagem de placas eletrônicas. |
-| **Baterias / Acumuladores / Pilhas** (as baterias 18650 do dispositivo) | Resíduo Químico / Perigoso | Entrega em postos de logística reversa de pilhas e baterias conforme legislação ambiental. |
-| **Cabos, fios jumper, protoboard e, quando existir, o gabinete impresso em 3D** | Plásticos / Polímeros | Separar conforme a resina sintética utilizada (ex.: PLA, ABS, PVC) e encaminhar para reciclagem plástica. |
+Com todas as fontes de energia desconectadas, separe os componentes sem quebrar placas, perfurar as baterias, esmagar peças ou puxar cabos pelos fios. A Tabela 4 apresenta o encaminhamento de cada grupo de materiais do dispositivo. Caso uma peça esteja deformada, aquecida, vazando ou com sinais de dano, interrompa o manuseio e mantenha-a isolada até receber orientação do ponto de coleta responsável.
+
+A Tabela 4 reúne os materiais da montagem atual do Solaris, com os mesmos números de item da Tabela 1 da Seção 1.1, e os separa em quatro grupos que pedem cuidados diferentes no descarte. Para cada material, a tabela indica do que ele é feito, a vida útil estimada, o método de descarte e o risco de descartá-lo de forma incorreta.
+
+<p align="center">Tabela 4 – Materiais do dispositivo, vida útil e método de descarte</p>
+
+| Grupo | Material (item da Tabela 1) | Vida útil estimada | Método de descarte | Risco do descarte incorreto |
+| :--- | :--- | :--- | :--- | :--- |
+| Placa e módulos eletrônicos | Placa ESP32 DevKit com o módulo ESP-32U (item 1): placa de circuito com chips e pontos de solda | | | |
+| Placa e módulos eletrônicos | Sensor AHT10 (item 2): pequena placa de circuito com o sensor soldado | | | |
+| Placa e módulos eletrônicos | Módulo GPS GY-GPS6MV2 com antena (item 3): placa de circuito e antena de cerâmica | | | |
+| Placa e módulos eletrônicos | Tela LCD 16×2 com módulo I²C (item 4): painel de cristal líquido sobre vidro, luz de fundo e placa de circuito | | | |
+| Placa e módulos eletrônicos | Tela OLED 0,96″ (item 5): painel OLED sobre vidro e placa de circuito | | | |
+| Placa e módulos eletrônicos | Antena Wi-Fi de 2,4 GHz (item 15): haste plástica com condutor metálico e conector SMA | | | |
+| Alimentação pela tomada e pelo USB | Receptáculo de entrada da rede (item 17): conector plástico com terminais metálicos | | | |
+| Alimentação pela tomada e pelo USB | Fonte de 5 V S-360-60 (item 16): fonte chaveada com placa e componentes eletrônicos | | | |
+| Alimentação pela tomada e pelo USB | Conector DC fêmea com borne (item 11): corpo plástico e contatos metálicos | | | |
+| Alimentação pela tomada e pelo USB | Módulo comutador X801 (item 12): placa de circuito com relé e bornes de parafuso | | | |
+| Alimentação pela tomada e pelo USB | Chave ON-OFF de alavanca (item 19): corpo plástico e contatos metálicos | | | |
+| Alimentação pela tomada e pelo USB | Cabo USB micro-USB (item 10): fios de cobre com capa plástica | | | |
+| Baterias e linha da bateria | Baterias de lítio 18650 Samsung ICR18650-22P (item 18, 2 unidades): células de íon de lítio com invólucro metálico | | | |
+| Baterias e linha da bateria | Regulador T8L05 (item 14): componente eletrônico de três terminais | | | |
+| Baterias e linha da bateria | Diodo zener (item 13): componente eletrônico de dois terminais | | | |
+| Sinalização, montagem e botão | LEDs de 5 mm verde, amarelo e vermelho (item 6): componentes eletrônicos com corpo de resina | | | |
+| Sinalização, montagem e botão | Resistores de 220 Ω (item 7): componentes eletrônicos com terminais metálicos | | | |
+| Sinalização, montagem e botão | Protoboard (item 8): base plástica com contatos metálicos internos | | | |
+| Sinalização, montagem e botão | Fios jumper (item 9): fios de cobre com capa plástica e pontas metálicas | | | |
+| Sinalização, montagem e botão | Botão momentâneo (item 20): corpo plástico e contatos metálicos | | | |
+| Sinalização, montagem e botão | Gabinete (caixa): ainda não existe, conforme a Tabela 2; o material entra aqui quando for definido | | | |
+
+<p align="center">Fonte: Autoria própria (2026), com base na Tabela 1 da Seção 1.1 deste manual.</p>
 
 ---
 

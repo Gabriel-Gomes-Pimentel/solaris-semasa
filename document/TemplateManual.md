@@ -132,11 +132,12 @@ Descreva os fluxos de operação entre interface e dispositivos IoT. Utilize fot
 
 ## 6. Como Descartar Este Dispositivo
 
-O dispositivo combina componentes eletrônicos, bateria, cabos e materiais do gabinete. Esses itens não devem ser colocados juntos no lixo comum, pois precisam de formas de descarte diferentes e alguns podem provocar acidentes ou liberar substâncias prejudiciais ao ambiente quando são danificados ou encaminhados ao local errado. As orientações desta seção ajudam a preparar o equipamento, separar seus materiais e escolher o encaminhamento adequado para cada parte.
+> 📌 **Cronograma de Preenchimento:**
+> * **Rascunho / Planejamento:** Sprint 3.
+> * **Entrega Oficial e Consolidada:** Sprint 4 — Alinhado com os conteúdos de sustentabilidade e impacto ambiental da tecnologia (Semana 7).
+> * **Refinamento Final:** Sprint 5.
 
-Antes de iniciar a desmontagem, desligue o dispositivo e desconecte o cabo da tomada. Não toque nos componentes nem remova conexões enquanto houver alimentação pela rede elétrica. Depois de confirmar que o equipamento está sem energia, retire primeiro a bateria e mantenha seus terminais afastados de objetos metálicos. A bateria também alimenta o circuito e, por isso, o aparelho não está seguro para desmontagem apenas por ter sido retirado da tomada.
-
-Com as duas fontes de energia removidas, separe os componentes sem quebrar placas, cortar a bateria, esmagar peças ou puxar cabos pelos fios. A tabela a seguir apresenta o encaminhamento de cada grupo de materiais do dispositivo. Caso uma peça esteja deformada, aquecida, vazando ou com sinais de dano, interrompa o manuseio e mantenha-a isolada até receber orientação do ponto de coleta responsável.
+Posicione aqui seu plano de descarte, relacionando instruções, cuidados ao manipular e listando cada grupo de componentes com uma maneira adequada de descarte consciente.
 
 | Grupo de Componentes | Tipo de Material | Instrução de Descarte Consciente |
 | :--- | :--- | :--- |
