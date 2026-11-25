@@ -986,12 +986,20 @@ Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, 
 - _Mostrar atuadores, caso existam na solução, incluindo descrições do que irão acionar (por exemplo, "Ligar motor de irrigação durante x minutos")_
 - _Mostrar o broker MQTT e o dashboard que é a interface do usuário_
 - _Mostrar ligações entre os elementos (com fio ou sem fio) – incluindo conexões com sensores e atuadores, conexão com WiFi, entre outros._
-_Faça uma tabela dos possíveis componentes utilizados. Todos os componentes devem estar presentes na arquitetura._
 
-| **Componente** | **Descrição** | **Tipo** | 
-|----------|----------|----------|
-|E.g. ESP32 WROOM 32 Devkit|E.g. Trata-se de um microcontrolador amplamente usado na indústria e em projetos educacionais, que possui interfaces mais amigáveis para conexão de componentes diversos...|E.g. Microcontrolador|
-|E.g. sensor XPTO|E.g. Este sensor mede o sinal de XYZ em unidades q/s, e possui tolerância de abcd...|E.g. Sensor|
+#### Componentes do protótipo
+
+&emsp;Cada componente do protótipo tem uma função no sistema e especificações que limitam o que ele pode medir, processar ou comunicar. As especificações de catálogo vêm da documentação dos fabricantes ou dos fornecedores. Os tempos, os pinos e o comportamento vêm do firmware sprint-03_esp32_v03, que é o programa gravado no protótipo. A Tabela 28 reúne o microcontrolador e os sensores.
+
+<p align="center">Tabela 28 – Componentes do protótipo</p>
+
+| Componente | Descrição | Tipo |
+|---|---|---|
+| ESP32 DevKit, com o módulo ESP-32U | Executa o firmware e reúne as funções de medir, decidir, mostrar e comunicar. A cada 2 s, lê o AHT10, verifica se a leitura é válida, classifica o nível de conforto pelas faixas da RN02 e atualiza o LCD e o OLED. Os LEDs acompanham o nível a cada passagem do laço principal, e os dados do GPS são lidos de forma contínua. A cada 30 s, com a rede e o horário disponíveis, publica a última leitura por Wi-Fi e MQTT. O chip tem processador Xtensa LX6 de 32 bits, com frequência de até 240 MHz, 448 KB de ROM, 520 KB de SRAM, Wi-Fi 802.11 b/g/n na faixa de 2,4 GHz, duas interfaces I2C e três interfaces UART (ESPRESSIF SYSTEMS, 2026). As duas interfaces I2C estão em uso, uma com o AHT10 e o LCD e outra com o OLED. | Microcontrolador |
+
+<p align="center">Fonte: Autoria própria, com base no firmware, na Seção 3.4.2, no Manual de Instruções e nas referências citadas.</p>
+
+&emsp;A placa montada é uma ESP32 DevKit com o módulo ESP-32U, e o modelo comercial exato não foi registrado. Ela é diferente da ESP32-S3 DevKitC-1 prevista na BOM (SEM-102, Seção 3.1.7). Por isso, as especificações da Tabela 28 são as da família ESP32, e não as da ESP32-S3.
 
 ### 3.3.7. Arquitetura Refinada da Solução (sprint 5)	
 
