@@ -71,3 +71,42 @@ Tabela 3 – Tempos e limites do firmware sprint-03_esp32_v03
 | Nível grave | Temperatura a partir de 32 °C ou umidade abaixo de 30% | TEMPERATURA_GRAVE_C e UMIDADE_GRAVE_PCT |
 
 Fonte: Autoria própria, com base no firmware.
+
+## 3. Ligações e protocolos
+
+A Tabela 4 relaciona as ligações do protótipo. Os pinos foram conferidos nas constantes do firmware e na Tabela 16 da Seção 3.4.2. O I2C e a UART são as duas formas de comunicação serial com fio entre os módulos e o ESP32.
+
+Tabela 4 – Ligações entre os elementos do protótipo
+
+| Origem e destino | Meio | Protocolo | Pino, endereço ou porta | O que trafega |
+|---|---|---|---|---|
+| AHT10 para ESP32 | Com fio | I2C a 100 kHz | GPIO 22 (SDA) e 23 (SCL), 0x38 | Temperatura e umidade |
+| ESP32 para LCD | Com fio | I2C a 100 kHz, mesmo barramento do AHT10 | GPIO 22 e 23, 0x27 ou 0x3F | Duas linhas de 16 caracteres |
+| ESP32 para OLED | Com fio | I2C, segundo barramento, iniciado a 100 kHz | GPIO 16 (SDA) e 17 (SCL), 0x3C ou 0x3D | Textos e rosto |
+| GPS para ESP32 | Com fio | UART a 9600 baud, 8N1, sentenças NMEA | GPIO 19 (RX do ESP32) e 18 (TX do ESP32) | Posição e situação do receptor |
+| ESP32 para LEDs | Com fio | Saída digital | GPIO 4 (verde), 2 (amarelo) e 15 (vermelho) | Aceso ou apagado |
+| Botão para ESP32 | Com fio | Entrada digital com pull-up | GPIO 27 e GND | Pressionado ou solto |
+| ESP32 e computador | Com fio | Serial por USB | 115200 baud | Firmware e mensagens do Monitor Serial |
+| ESP32 para servidores de horário | Sem fio | Wi-Fi e NTP | pool.ntp.org e time.google.com | Data e hora |
+| ESP32 para broker | Sem fio | Wi-Fi, TCP e MQTT 3.1.1 (OASIS, 2014), QoS 0 | Porta 1883, sem TLS no teste | Leitura em JSON |
+| Broker para ESP32 | Sem fio | Wi-Fi, TCP e MQTT 3.1.1, QoS 0 | Porta 1883, tópico de confirmação | Situação do registro em JSON |
+| Servidor para banco | Pela rede | HTTPS, função registrar_leitura | Supabase | Leitura validada |
+| Banco para dashboard e app | Pela rede | HTTPS, API do Supabase | Chave pública no .env | Leituras, situação e cadastros |
+
+Fonte: Autoria própria, com base no firmware, em src/servidor e em src/web.
+
+## 4. Mensagens trocadas por MQTT
+
+O ESP32 publica a leitura no tópico solaris/dispositivos/RC-01/leituras, em que RC-01 é o identificador de exemplo. A mensagem é um objeto JSON (BRAY, 2017) com cinco campos, montado pela função montarPayloadDaLeitura.
+
+    {"id":"RC-01","temperatura_c":28.60,"umidade_pct":52.00,"coletada_em":"2026-10-29T14:34:00-03:00","estado_operacional":"em_operacao"}
+
+Quando a leitura do AHT10 é inválida, a temperatura e a umidade são enviadas como nulas.
+
+    {"id":"RC-01","temperatura_c":null,"umidade_pct":null,"coletada_em":"2026-10-29T14:34:00-03:00","estado_operacional":"falha_sensor"}
+
+Depois de gravar a leitura, o servidor publica a confirmação em solaris/dispositivos/RC-01/confirmacao (mqtt.mjs). O valor de situacao pode ser registrada ou duplicada. Ao reconhecer um deles, o firmware mostra SRV:OK no OLED por 60 s. O recebimento dessa resposta na placa ainda não tem caso de teste executado.
+
+    {"situacao":"registrada","coletada_em":"2026-10-29T14:34:00-03:00"}
+
+Na conexão, o identificador do dispositivo é o client id e o usuário do MQTT, e a chave emitida pelo painel é a senha. O servidor confere a chave na conexão e em cada mensagem, e recusa tópico, conteúdo ou identificador de outro dispositivo. O CT23 registra a conexão válida, e o CT31, de chave inválida, está pendente. Sem Wi-Fi ou sem broker, a medição e a exibição continuam, mas o firmware não guarda as leituras para envio posterior.
