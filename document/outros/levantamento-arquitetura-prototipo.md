@@ -110,3 +110,55 @@ Depois de gravar a leitura, o servidor publica a confirmação em solaris/dispos
     {"situacao":"registrada","coletada_em":"2026-10-29T14:34:00-03:00"}
 
 Na conexão, o identificador do dispositivo é o client id e o usuário do MQTT, e a chave emitida pelo painel é a senha. O servidor confere a chave na conexão e em cada mensagem, e recusa tópico, conteúdo ou identificador de outro dispositivo. O CT23 registra a conexão válida, e o CT31, de chave inválida, está pendente. Sem Wi-Fi ou sem broker, a medição e a exibição continuam, mas o firmware não guarda as leituras para envio posterior.
+
+## 5. Divergências entre as fontes
+
+A Tabela 5 registra as diferenças que precisam ser tratadas na Seção 3.3.6. Este levantamento não altera a BOM, o esquema, o firmware nem o servidor.
+
+Tabela 5 – Divergências encontradas e tratamento proposto
+
+| Assunto | O que as fontes dizem | Tratamento proposto na Seção 3.3.6 |
+|---|---|---|
+| Placa | A BOM (SEM-102) prevê ESP32-S3; o Manual registra ESP32 DevKit com módulo ESP-32U | Descrever a placa montada e dizer que a BOM prevê outra |
+| LCD 16×2 | Montado e usado no firmware; não consta da BOM | Incluir na tabela de componentes |
+| GPS | Montado; a BOM o trata como opcional (OPC-102) | Incluir como montado, com a posição válida ainda sem demonstração |
+| Botão | O levantamento de 18 nov. diz que não há botão; a Seção 3.4.3 e o Manual de 20 nov. o incluem; as Tabelas 13, 15 e 16 e a Figura 12 não | Incluir no diagrama e na tabela depois de confirmar na bancada |
+| QoS da publicação | O README do servidor descreve QoS 1; a PubSubClient só publica em QoS 0 (O’LEARY, [s.d.]) | Descrever QoS 0, sem PUBACK, com a confirmação no tópico próprio |
+| TLS | O servidor exige TLS por padrão, na porta 8883; o teste usou a porta 1883 sem TLS e o firmware usa WiFiClient | Descrever a conexão sem TLS como limitação do teste local |
+| LoRa | O SX1276 (SEM-114) está na BOM base; não há montagem nem código | Deixar fora da arquitetura do protótipo |
+| Alimentação | A BOM prevê 12 V, LM2596 e JL-1P; o esquema v3 prevê fonte de 5 V, X801 e T8L05; os testes usaram USB | Descrever USB como a alimentação testada e as demais como previstas |
+| Faixa de temperatura | O AHT10 mede até +85 °C; o firmware aceita até +80 °C | Informar a faixa do sensor e o limite do firmware |
+| Referência cruzada | A Seção 3.4.3 cita as Tabelas 14 e 15 para componentes e pinagem; o título delas é Tabela 15 e Tabela 16 | Citar Tabela 15 e Tabela 16 |
+| Versões do firmware | O repositório não registra as versões das bibliotecas | Pedir a versão a quem compila e não presumir valor |
+
+Fonte: Autoria própria, com base nas fontes do levantamento.
+
+Três pontos dependem de confirmação da equipe antes do texto final. São a presença do botão na montagem, as versões das bibliotecas do firmware e o uso do GPS na versão da Sprint 4.
+
+## 6. Referências
+
+ADAFRUIT. *Adafruit AHTX0*. [S.l.]: GitHub, [s.d.]a. Disponível em: https://github.com/adafruit/Adafruit_AHTX0. Acesso em: 24 nov. 2026.
+
+ADAFRUIT. *Adafruit SSD1306*. [S.l.]: GitHub, [s.d.]b. Disponível em: https://github.com/adafruit/Adafruit_SSD1306. Acesso em: 24 nov. 2026.
+
+BRAY, Tim (ed.). *RFC 8259*: the JavaScript Object Notation (JSON) data interchange format. [S.l.]: Internet Engineering Task Force, dez. 2017. Disponível em: https://www.rfc-editor.org/rfc/rfc8259. Acesso em: 24 nov. 2026.
+
+ESPRESSIF SYSTEMS. *ESP32 Series Datasheet*. Xangai: Espressif Systems, 2026. Disponível em: https://documentation.espressif.com/esp32_datasheet_en.pdf. Acesso em: 24 nov. 2026.
+
+HART, Mikal. *TinyGPSPlus*. [S.l.]: GitHub, [s.d.]. Disponível em: https://github.com/mikalhart/TinyGPSPlus. Acesso em: 24 nov. 2026.
+
+LCSC ELECTRONICS. *Aosong AHT10*: temperature and humidity sensor. [S.l.]: LCSC Electronics, [s.d.]. Disponível em: https://lcsc.com/product-detail/Temperature-Humidity-Sensors_Aosong-Guangzhou-Elec-AHT10_C368909.html. Acesso em: 24 nov. 2026.
+
+LINUX KERNEL ORGANIZATION. *Kernel driver aht10*. [S.l.]: The Linux Kernel documentation, [s.d.]. Disponível em: https://docs.kernel.org/6.3/hwmon/aht10.html. Acesso em: 24 nov. 2026.
+
+MOSCAJS. *Aedes*. [S.l.]: GitHub, [s.d.]. Disponível em: https://github.com/moscajs/aedes. Acesso em: 24 nov. 2026.
+
+OASIS. *MQTT version 3.1.1*: OASIS standard. Edição de Andrew Banks e Rahul Gupta. [S.l.]: OASIS, 29 out. 2014. Disponível em: https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html. Acesso em: 24 nov. 2026.
+
+O’LEARY, Nick. *PubSubClient*. [S.l.]: GitHub, [s.d.]. Disponível em: https://github.com/knolleary/pubsubclient. Acesso em: 24 nov. 2026.
+
+SOLOMON SYSTECH. *SSD1306*: 128 x 64 dot matrix OLED/PLED segment/common driver with controller. Rev. 1.1. [S.l.]: Solomon Systech, abr. 2008. Disponível em: https://cdn-shop.adafruit.com/datasheets/SSD1306.pdf. Acesso em: 24 nov. 2026.
+
+SUPABASE. *Database*. [S.l.]: Supabase Docs, [s.d.]. Disponível em: https://supabase.com/docs/guides/database/overview. Acesso em: 24 nov. 2026.
+
+U-BLOX. *NEO-6*: u-blox 6 GPS modules: data sheet. Documento GPS.G6-HW-09005-B1. [S.l.]: u-blox, 2010. Disponível em: https://microcontroller-course.web.cern.ch/Project_Material/resources/NEO6MV2_GPS_Module_Datasheet.pdf. Acesso em: 24 nov. 2026.
