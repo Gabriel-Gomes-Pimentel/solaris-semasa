@@ -1427,7 +1427,7 @@ AJUNTAMENT DE BARCELONA. Over 500 climate shelters to beat the heat this summer.
 
 ANATEL. **Base Legal**. Brasília: Agência Nacional de Telecomunicações, 2020. Atualizado em: 7 set. 2026. Disponível em: https://www.gov.br/anatel/pt-br/regulado/certificacao-de-produtos/base-legal. Acesso em: 23 out. 2026.
 
-ASAIR. *AHT10 technical manual*: temperature and humidity sensor. [S.l.]: ASAIR, [s.d.]. Disponível em: https://server4.eca.ir/eshop/AHT10/Aosong_AHT10_en_draft_0c.pdf. Acesso em: 25 nov. 2026.
+ASAIR. **AHT10 technical manual**: temperature and humidity sensor. [S.l.]: ASAIR, [s.d.]. Disponível em: https://server4.eca.ir/eshop/AHT10/Aosong_AHT10_en_draft_0c.pdf. Acesso em: 25 nov. 2026.
 
 AUTORIDADE NACIONAL DE PROTEÇÃO DE DADOS (Brasil). **Cookies e proteção de dados pessoais**: guia orientativo. Versão 1.0. Brasília, DF: ANPD, out. 2022. Disponível em: https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-cookies-e-protecao-de-dados-pessoais.pdf. Acesso em: 21 out. 2026.
 
