@@ -27,3 +27,47 @@ Tabela 1 – Componentes eletrônicos do protótipo
 Fonte: Autoria própria, com base nas fontes indicadas em cada linha.
 
 A protoboard, cerca de 20 fios jumper e três resistores de 220 Ω completam a montagem (Manual, itens 7 a 9). O conector DC, o módulo X801, o diodo zener, o regulador T8L05, a fonte de 5 V, o receptáculo de rede, as duas células 18650 e a chave ON-OFF formam a alimentação do esquema elétrico v3 (Manual, itens 11 a 14 e 16 a 19). O Manual registra que a operação pela rede, pela bateria e a comutação entre elas ainda não foi testada.
+
+## 2. Software, servidor e interfaces
+
+A Tabela 2 mostra o software lido no código do repositório. As versões vêm dos arquivos package-lock.json de src/servidor e de src/web. O repositório não registra a versão das bibliotecas do firmware nem a do pacote de placas da Espressif.
+
+Tabela 2 – Tecnologias de software do protótipo
+
+| Elemento | Tecnologia | Versão | Função | Origem |
+|---|---|---|---|---|
+| Firmware | Linguagem do Arduino em C++ para ESP32 | sprint-03_esp32_v03 | Mede, classifica, exibe e publica | src/firmware/versoes/sprint-03_esp32_v03 |
+| Leitura do AHT10 | Adafruit_AHTX0 (ADAFRUIT, [s.d.]a) | Não registrada | Lê temperatura e umidade por I2C | Firmware, linha 4 |
+| LCD | LiquidCrystal_I2C | Não registrada | Escreve nas duas linhas do LCD | Firmware, linha 3 |
+| OLED | Adafruit_SSD1306 (ADAFRUIT, [s.d.]b) e Adafruit_GFX | Não registrada | Desenha textos e rosto | Firmware, linhas 5 e 6 |
+| GPS | TinyGPSPlus (HART, [s.d.]) | Não registrada | Interpreta as sentenças NMEA | Firmware, linha 7 |
+| Cliente MQTT | PubSubClient (O’LEARY, [s.d.]) | Não registrada | Publica em QoS 0 e assina a confirmação por MQTT 3.1.1 | Firmware, linha 10 |
+| Relógio | NTP, com pool.ntp.org e time.google.com | Não se aplica | Fornece a data e a hora da coleta | Firmware, solicitarSincronizacaoNTP |
+| Broker MQTT | Aedes (MOSCAJS, [s.d.]), em Node.js | 1.2.0 | Recebe as conexões, confere a chave do dispositivo e valida cada mensagem | src/servidor/mqtt.mjs |
+| Banco | Supabase, com PostgreSQL (SUPABASE, [s.d.]) | Cliente supabase-js 2.119.0 | Guarda leituras, cadastros e contas | src/servidor/banco.mjs e src/banco |
+| Dashboard | React, Vite, TypeScript e Leaflet | 18.3.1, 7.3.7, 5.9.3 e 1.9.4 | Interface da gestão, com login pelo Supabase Auth | src/web/dashboard |
+| App | React, Vite, React Leaflet e Capacitor | 18.3.1, 7.3.7, 4.2.1 e 7.6.10 | Interface de quem procura um refúgio, só com leitura | src/web/app |
+
+Fonte: Autoria própria, com base no código do repositório e nas referências citadas.
+
+O dashboard e o app só consultam o banco quando o arquivo .env traz o endereço e a chave pública do Supabase. Sem esses valores, usam dados simulados (banco.ts de cada interface). Ainda falta evidência de uma leitura física exibida nessas telas (Seção 3.3.5).
+
+A Tabela 3 traz os tempos e os limites do firmware usados na descrição do microcontrolador.
+
+Tabela 3 – Tempos e limites do firmware sprint-03_esp32_v03
+
+| Parâmetro | Valor | Constante |
+|---|---|---|
+| Leitura do AHT10 e atualização das telas | 2 s | INTERVALO_LEITURA_MS |
+| Publicação periódica por MQTT | 30 s | INTERVALO_PUBLICACAO_MQTT_MS |
+| Intervalo mínimo no envio pelo botão | 3 s | INTERVALO_MINIMO_ENVIO_IMEDIATO_MS |
+| Nova tentativa de Wi-Fi | 10 s | INTERVALO_RECONEXAO_WIFI_MS |
+| Nova tentativa de MQTT | 5 s | INTERVALO_RECONEXAO_MQTT_MS |
+| Nova tentativa do sensor e verificação das telas | 5 s | INTERVALO_REINICIO_SENSOR_MS e INTERVALO_VERIFICACAO_TELAS_MS |
+| Keep alive do MQTT | 30 s | KEEPALIVE_MQTT_S |
+| Buffer do MQTT | 256 bytes | TAMANHO_BUFFER_MQTT_BYTES |
+| Validade da confirmação no OLED | 60 s | VALIDADE_CONFIRMACAO_SERVIDOR_MS |
+| Nível de atenção | Temperatura a partir de 29 °C ou umidade abaixo de 40% | TEMPERATURA_ATENCAO_C e UMIDADE_ATENCAO_PCT |
+| Nível grave | Temperatura a partir de 32 °C ou umidade abaixo de 30% | TEMPERATURA_GRAVE_C e UMIDADE_GRAVE_PCT |
+
+Fonte: Autoria própria, com base no firmware.
