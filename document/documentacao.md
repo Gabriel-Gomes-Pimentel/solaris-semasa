@@ -1003,6 +1003,10 @@ Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, 
 | LEDs de 5 mm verde, amarelo e vermelho | Repetem o nível em cores. O verde acende no nível confortável, o amarelo no de atenção e o vermelho no grave. Quando a leitura do AHT10 falha, o amarelo pisca a cada 400 ms. Cada LED é ligado a uma saída digital do ESP32, nos pinos GPIO 4 (verde), 2 (amarelo) e 15 (vermelho). | Sinalização visual |
 | Resistores de 220 Ω | Limitam a corrente de cada LED, com um resistor em série por LED, para proteger o LED e a saída do ESP32. | Componente passivo |
 | Botão momentâneo | Pede o envio imediato da leitura por MQTT, sem esperar o envio periódico de 30 s. O envio respeita o intervalo mínimo de 3 s entre publicações, que protege o limite de 20 mensagens por minuto do servidor. O botão fica entre o pino GPIO 27 e o GND, com o resistor de pull-up interno do ESP32, e o firmware só aceita a mudança depois de 50 ms de leitura estável. | Entrada digital |
+| Cabo micro-USB | Alimenta a placa com 5 V a partir do computador, grava o firmware e leva as mensagens do Monitor Serial, a 115200 baud. É a alimentação usada nos testes registrados. | Alimentação e comunicação serial |
+| Alimentação pela tomada e pela bateria | Faz parte do esquema elétrico v3, e a operação pela tomada, pela bateria e a troca entre elas ainda não foram testadas. O conector DC, o módulo comutador X801, o regulador T8L05 e o diodo zener aparecem na montagem fotografada. A fonte de 5 V S-360-60, o receptáculo de entrada da rede, as duas células 18650 e a chave ON-OFF aparecem só no esquema. Pela tomada, o receptáculo recebe a rede elétrica, e a fonte alimenta o circuito pelo conector DC. Pela bateria, duas células de lítio Samsung ICR18650-22P, de 3,7 V cada, formam cerca de 8 V, que o T8L05 reduz para 5 V. O X801 escolhe entre a tomada e a bateria, e a chave ON-OFF liga e desliga o dispositivo. O modelo e a função do zener não estão registrados, e a tensão do receptáculo precisa ser confirmada antes da ligação à rede. | Alimentação não testada |
+| Protoboard e fios jumper | Sustentam e ligam os componentes sem solda. São cerca de 20 fios, dos tipos macho-macho e macho-fêmea. | Montagem |
+| Antena externa de 2,4 GHz | Recebe e transmite o sinal de Wi-Fi do módulo ESP-32U, usado para publicar as leituras e acertar o relógio. Tem conector SMA. | Comunicação sem fio |
 
 <p align="center">Fonte: Autoria própria, com base no firmware, na Seção 3.4.2, no Manual de Instruções e nas referências citadas.</p>
 
@@ -1031,6 +1035,8 @@ Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, 
 &emsp;O botão consta da lista de componentes do Manual de Instruções, mas não aparece na fotografia da montagem, e o CT27, que testa o envio pelo botão, ainda não foi executado.
 
 &emsp;A solução não tem atuador. Um atuador age sobre o ambiente, como um ventilador ou uma válvula, e nenhum componente do protótipo altera a temperatura ou a umidade do refúgio. Os LEDs, o LCD e o OLED são saídas do ESP32, mas apenas apresentam informação às pessoas. Por isso, os LEDs estão classificados como sinalização visual, e as telas, como displays. O buzzer, que dava o aviso sonoro, existiu só na simulação da Sprint 1 (Seção 3.4.1) e saiu da solução na Sprint 2, junto com o RF007.
+
+&emsp;A Tabela 28 segue a montagem registrada no Manual de Instruções, e não a BOM da Seção 3.1.7, porque as duas descrevem configurações diferentes. O LCD 16×2, a protoboard, os fios jumper, o cabo USB e a antena não constam da BOM. Já a fonte de 12 V (SEM-201), o conversor LM2596 (SEM-109), o módulo carregador JL-1P (SEM-211) e a placa de circuito impresso (SEM-101) estão na BOM, mas não fazem parte da montagem. O módulo LoRa SX1276 (SEM-114) também fica fora da tabela, porque não tem montagem nem código.
 
 ### 3.3.7. Arquitetura Refinada da Solução (sprint 5)	
 
