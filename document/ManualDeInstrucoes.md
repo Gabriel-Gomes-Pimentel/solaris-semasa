@@ -113,7 +113,7 @@ Para enviar as leituras, o dispositivo precisa de uma rede Wi-Fi e de acesso a u
 * **Frequência:** 2,4 GHz. O dispositivo não se conecta a redes de 5 GHz.
 * **Tipo de rede:** rede privada protegida por senha (WPA/WPA2-Personal), informada por nome da rede (SSID) e senha.
 * **Redes não suportadas:** redes com página de login no navegador (portal cativo, comum em Wi-Fi de visitantes) e redes corporativas que pedem usuário e senha individuais (WPA2-Enterprise).
-* **Alcance:** o dispositivo deve ficar dentro da área de cobertura do roteador, com sinal estável. Recomenda-se intensidade de sinal (RSSI) igual ou melhor que -80 dBm no ponto de instalação. Paredes, lajes e estruturas metálicas reduzem o alcance.
+* **Alcance:** o dispositivo deve ficar dentro da área de cobertura do roteador, com sinal estável. Recomenda-se intensidade de sinal (RSSI) igual ou melhor que -70 dBm no ponto de instalação. Paredes, lajes e estruturas metálicas reduzem o alcance.
 * **Roteador dual band:** se o roteador transmite 2,4 GHz e 5 GHz com o mesmo nome de rede, confirme que a faixa de 2,4 GHz está ativa. Se o dispositivo não se conectar, peça à equipe de TI uma rede separada só em 2,4 GHz.
 
 #### Broker MQTT
