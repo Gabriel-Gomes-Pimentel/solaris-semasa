@@ -18,6 +18,7 @@
 | 24/11/2026 | 0.4 | Gabriel Gomes Pimentel | Montagem da Tabela 4 da Seção 6 com os materiais da montagem atual, agrupados para o plano de descarte |
 | 25/11/2026 | 0.5 | Mariana Pires de Carvalho Moussa | Inclusão da abertura da Seção 6 e dos cuidados para desconectar todas as fontes de energia antes do descarte |
 | 25/11/2026 | 0.6 | Gabriel Gomes Pimentel | Preenchimento do grupo Placa e módulos eletrônicos da Tabela 4 e criação da seção de Referências |
+| 25/11/2026 | 0.7 | Mariana Pires de Carvalho Moussa | Preenchimento do grupo Baterias e linha da bateria da Tabela 4, com vida útil, descarte seguro e riscos |
 
 ---
 
@@ -205,9 +206,9 @@ A Tabela 4 reúne os materiais da montagem atual do Solaris, com os mesmos núme
 | Alimentação pela tomada e pelo USB | Módulo comutador X801 (item 12): placa de circuito com relé e bornes de parafuso | | | |
 | Alimentação pela tomada e pelo USB | Chave ON-OFF de alavanca (item 19): corpo plástico e contatos metálicos | | | |
 | Alimentação pela tomada e pelo USB | Cabo USB micro-USB (item 10): fios de cobre com capa plástica | | | |
-| Baterias e linha da bateria | Baterias de lítio 18650 Samsung ICR18650-22P (item 18, 2 unidades): células de íon de lítio com invólucro metálico | | | |
-| Baterias e linha da bateria | Regulador T8L05 (item 14): componente eletrônico de três terminais | | | |
-| Baterias e linha da bateria | Diodo zener (item 13): componente eletrônico de dois terminais | | | |
+| Baterias e linha da bateria | Baterias de lítio 18650 Samsung ICR18650-22P (item 18, 2 unidades): células de íon de lítio com invólucro metálico | A especificação da célula registra pelo menos 70% da capacidade nominal depois de 700 ciclos em sua condição de ensaio e pelo menos 80% depois de 300 ciclos em uma condição de carga e descarga mais intensa (SAMSUNG SDI, [s.d.]a). Na prática, substituir as duas células juntas quando a autonomia cair de forma significativa ou quando houver aquecimento anormal, vazamento, deformação, descoloração ou dano no revestimento (SAMSUNG SDI, [s.d.]b). | Desligar o dispositivo, desconectar a alimentação pela tomada e retirar as duas células sem abrir, perfurar ou amassar. Cobrir separadamente os terminais de cada célula com fita não condutiva, mantendo os rótulos legíveis, ou colocar cada uma em um saco plástico separado. Não colocar no lixo comum nem na coleta de recicláveis. Levar a um ponto da Green Eletron indicado pelo SEMASA para a logística reversa de pilhas e baterias (SEMASA, [s.d.]; UNITED STATES ENVIRONMENTAL PROTECTION AGENCY, 2026). Se alguma célula estiver danificada, deformada, aquecida ou vazando, não reutilizar nem transportar junto com as demais; pedir ao ponto de recebimento orientação para o acondicionamento. | O contato dos terminais com metal ou com outra bateria pode provocar curto-circuito, aquecimento e incêndio, inclusive durante a coleta e a triagem. Impactos, perfurações e esmagamento também podem causar incêndio ou explosão. O conteúdo de uma célula danificada pode irritar ou queimar a pele e os olhos, e o descarte comum impede a recuperação de materiais como lítio e cobalto (SAMSUNG SDI, [s.d.]b; UNITED STATES ENVIRONMENTAL PROTECTION AGENCY, 2026). |
+| Baterias e linha da bateria | Regulador T8L05 (item 14): componente eletrônico de três terminais | O fabricante não informa um prazo. Substituir quando o componente estiver trincado, com terminais quebrados, apresentar aquecimento anormal ou deixar de manter a tensão esperada mesmo com a alimentação e as conexões corretas. | Retirar primeiro as baterias e entregar o componente junto com os demais resíduos eletroeletrônicos. Não colocar no lixo comum nem na coleta de recicláveis e não tentar abrir o encapsulamento. | Se permanecer ligado a uma bateria, pode manter partes do circuito energizadas. No lixo comum, o componente pode ser quebrado ou queimado junto com outros resíduos e deixa de seguir o tratamento próprio dos resíduos eletrônicos (WORLD HEALTH ORGANIZATION, 2024). |
+| Baterias e linha da bateria | Diodo zener (item 13): componente eletrônico de dois terminais | O fabricante não informa um prazo. Substituir quando o encapsulamento ou os terminais estiverem danificados ou quando o componente deixar de limitar a tensão conforme o valor definido para o circuito. | Retirar primeiro as baterias e entregar o componente junto com os demais resíduos eletroeletrônicos. Manter os terminais protegidos para não perfurar a embalagem. Não colocar no lixo comum nem na coleta de recicláveis. | O componente pequeno pode se perder no lixo comum, ter o encapsulamento quebrado ou ser queimado com outros resíduos. O encaminhamento como resíduo eletrônico evita esse tratamento inadequado e permite recuperar parte dos materiais (WORLD HEALTH ORGANIZATION, 2024). |
 | Sinalização, montagem e botão | LEDs de 5 mm verde, amarelo e vermelho (item 6): componentes eletrônicos com corpo de resina | | | |
 | Sinalização, montagem e botão | Resistores de 220 Ω (item 7): componentes eletrônicos com terminais metálicos | | | |
 | Sinalização, montagem e botão | Protoboard (item 8): base plástica com contatos metálicos internos | | | |
@@ -245,6 +246,14 @@ Liste as situações de falha mais comuns da sua solução (tais como falta de c
 ASAIR. *AHT10 technical manual*: temperature and humidity sensor. Versão 1.1. [S. l.]: Aosong Electronics, 2019. Disponível em: https://narodmon.ru/img/sens/AHT10.pdf. Acesso em: 25 nov. 2026.
 
 BRASIL. *Lei nº 12.305, de 2 de agosto de 2010*. Institui a Política Nacional de Resíduos Sólidos; altera a Lei nº 9.605, de 12 de fevereiro de 1998; e dá outras providências. Brasília, DF: Presidência da República, 2010. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2010/lei/l12305.htm. Acesso em: 25 nov. 2026.
+
+SAMSUNG SDI. *Specification of product for lithium-ion rechargeable cell: ICR18650-22P*. [S. l.]: Samsung SDI, [s. d.]a. Disponível em: https://www.akumulator.si/img/upload/attachments/07042021151704_T9-04-ICR18650-22P_ICR18650-22P-Samsung.pdf. Acesso em: 25 nov. 2026.
+
+SAMSUNG SDI. *Safety information and precautions*. [S. l.]: Samsung SDI, [s. d.]b. Disponível em: https://www.samsungsdi.com/business/isi.html. Acesso em: 25 nov. 2026.
+
+SEMASA. *Pilhas e baterias*. Santo André: Serviço Municipal de Saneamento Ambiental de Santo André, [s. d.]. Disponível em: https://portais.santoandre.sp.gov.br/semasa/residuos/residuos-perigosos-e-outros/pilhas-e-baterias/. Acesso em: 25 nov. 2026.
+
+UNITED STATES ENVIRONMENTAL PROTECTION AGENCY. *Frequent questions on lithium-ion batteries*. Washington, DC: EPA, 2026. Disponível em: https://www.epa.gov/recycle/frequent-questions-lithium-ion-batteries. Acesso em: 25 nov. 2026.
 
 WORLD HEALTH ORGANIZATION. *Electronic waste (e-waste)*. Geneva: WHO, 2024. Disponível em: https://www.who.int/news-room/fact-sheets/detail/electronic-waste-%28e-waste%29. Acesso em: 25 nov. 2026.
 
