@@ -998,6 +998,8 @@ Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, 
 | ESP32 DevKit, com o módulo ESP-32U | Executa o firmware e reúne as funções de medir, decidir, mostrar e comunicar. A cada 2 s, lê o AHT10, verifica se a leitura é válida, classifica o nível de conforto pelas faixas da RN02 e atualiza o LCD e o OLED. Os LEDs acompanham o nível a cada passagem do laço principal, e os dados do GPS são lidos de forma contínua. A cada 30 s, com a rede e o horário disponíveis, publica a última leitura por Wi-Fi e MQTT. O chip tem processador Xtensa LX6 de 32 bits, com frequência de até 240 MHz, 448 KB de ROM, 520 KB de SRAM, Wi-Fi 802.11 b/g/n na faixa de 2,4 GHz, duas interfaces I2C e três interfaces UART (ESPRESSIF SYSTEMS, 2026). As duas interfaces I2C estão em uso, uma com o AHT10 e o LCD e outra com o OLED. | Microcontrolador |
 | AHT10 | Mede a temperatura e a umidade relativa do ar, que são a entrada da classificação de conforto da RN02. O ESP32 lê as duas grandezas a cada 2 s. O sensor mede de −40 °C a +85 °C, com precisão típica de ±0,3 °C e resolução de 0,01 °C, e de 0% a 100% de umidade relativa, com precisão típica de ±2% e resolução de 0,024% (ASAIR, [s.d.]). A alimentação aceita vai de 1,8 V a 3,6 V (ASAIR, [s.d.]), e o protótipo usa 3,3 V. A comunicação é por I2C, no endereço fixo 0x38 (LINUX KERNEL ORGANIZATION, [s.d.]). Quando a leitura falha, o firmware indica a falha nas saídas e tenta reiniciar o sensor a cada 5 s. | Sensor |
 | GPS GY-GPS6MV2, com chip NEO-6M e antena | Recebe o sinal dos satélites e informa a latitude e a longitude do dispositivo ao ESP32. O chip tem receptor de 50 canais na frequência L1, atualiza a posição em até 5 Hz, tem precisão horizontal de 2,5 m e leva cerca de 32 s para obter a primeira posição em condições favoráveis (U-BLOX, 2010). A comunicação é por UART a 9600 baud, com mensagens de texto no padrão NMEA. O firmware aceita a posição quando ela é válida e tem menos de 5 s, e a mostra no Monitor Serial a cada 2 s. A posição não é publicada por MQTT, e a localização de cada refúgio vem do cadastro na plataforma (RF011). | Sensor |
+| LCD 16×2 com módulo I2C | Mostra a medição em texto para quem está no refúgio. A primeira linha traz a temperatura, com uma casa decimal, e a umidade, sem casa decimal, no formato T:28.6C U:52%. A segunda linha traz o nível por extenso, que pode ser CONFORTAVEL, ATENCAO, GRAVE ou FALHA SENSOR. Quando a leitura do AHT10 falha, a primeira linha mostra traços no lugar dos números. A tela tem 16 colunas e 2 linhas e é atualizada a cada 2 s. Ela divide com o AHT10 o barramento I2C dos pinos GPIO 22 e 23 e responde no endereço 0x27 ou 0x3F, conforme o módulo. | Display |
+| OLED de 0,96 pol. com controlador SSD1306 | Mostra a medição de forma resumida, com um rosto que muda conforme o nível (sorriso, neutro ou triste) e o nome do nível. A última linha informa a situação do botão, com ENTRADA:ON ou ENTRADA:OFF, e a confirmação do servidor, com SRV:OK por 60 s depois de cada confirmação recebida ou SRV:-- sem ela. O controlador SSD1306 comanda uma matriz de 128 × 64 pontos e aceita comunicação por I2C (SOLOMON SYSTECH, 2008). O OLED usa o segundo barramento I2C do ESP32, nos pinos GPIO 16 e 17, responde no endereço 0x3C ou 0x3D e também é atualizado a cada 2 s. | Display |
 
 <p align="center">Fonte: Autoria própria, com base no firmware, na Seção 3.4.2, no Manual de Instruções e nas referências citadas.</p>
 
@@ -1020,6 +1022,8 @@ Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, 
 <p align="center">Fonte: Autoria própria, com base em ASAIR ([s.d.]), U-BLOX (2010) e no firmware sprint-03_esp32_v03.</p>
 
 &emsp;A temperatura e a umidade chegam às telas e ao broker, e só elas definem o nível de conforto. O GPS não participa da classificação, e por isso uma falha de posição não interrompe a informação mostrada a quem está no refúgio.
+
+&emsp;As duas telas mostram a mesma medição, e o OLED acrescenta a situação do botão e a confirmação do servidor. O firmware verifica a presença das telas a cada 5 s e continua a medir e a publicar quando uma delas falta. No CT20, com o LCD desconectado, o OLED e os LEDs continuaram funcionando (Seção 3.4.2).
 
 ### 3.3.7. Arquitetura Refinada da Solução (sprint 5)	
 
@@ -1566,6 +1570,8 @@ SMART KITS. **Módulo SX1276 LoRa 915 MHz com antena**. [S.l.]: Smart Kits, [s.d
 SMART KITS. **Sensor barométrico / pressão**. [S.l.]: Smart Kits, [s.d.]b. Disponível em: https://www.smartkits.com.br/sensores/barometrico-pressao. Acesso em: 22 out. 2026.
 
 SÓ TUDO. **Caixa Patola PB114**. [S.l.]: Só Tudo, [s.d.]. Disponível em: https://www.sotudo.com.br/produto/caixa-patola-pb-114. Acesso em: 22 out. 2026.
+
+SOLOMON SYSTECH. **SSD1306**: 128 x 64 dot matrix OLED/PLED segment/common driver with controller. Rev. 1.1. [S.l.]: Solomon Systech, abr. 2008. Disponível em: https://cdn-shop.adafruit.com/datasheets/SSD1306.pdf. Acesso em: 26 nov. 2026.
 
 U-BLOX. **NEO-6**: u-blox 6 GPS modules: data sheet. Documento GPS.G6-HW-09005-B1. [S.l.]: u-blox, 2010. Disponível em: https://microcontroller-course.web.cern.ch/Project_Material/resources/NEO6MV2_GPS_Module_Datasheet.pdf. Acesso em: 11 nov. 2026.
 
