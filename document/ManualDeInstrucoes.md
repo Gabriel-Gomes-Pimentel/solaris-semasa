@@ -16,8 +16,9 @@
 | 20/11/2026 | 0.2 | William Junior dos Santos Maia | Atualização da lista para incluir a entrada booleana GPIO 27 e ajuste da descrição do GPS conforme o firmware e as evidências registradas |
 | 20/11/2026 | 0.3 | William Junior dos Santos Maia | Correção da função do botão e distinção entre componentes montados, previstos no esquema e ainda não testados |
 | 24/11/2026 | 0.4 | Gabriel Gomes Pimentel | Montagem da Tabela 4 da Seção 6 com os materiais da montagem atual, agrupados para o plano de descarte |
-| 25/11/2026 | 0.5 | Gabriel Gomes Pimentel | Preenchimento do grupo Placa e módulos eletrônicos da Tabela 4 e criação da seção de Referências |
-| 25/11/2026 | 0.6 | Mariana Pires de Carvalho Moussa | Preenchimento do grupo Baterias e linha da bateria da Tabela 4, com vida útil, descarte seguro e riscos |
+| 25/11/2026 | 0.5 | Mariana Pires de Carvalho Moussa | Inclusão da abertura da Seção 6 e dos cuidados para desconectar todas as fontes de energia antes do descarte |
+| 25/11/2026 | 0.6 | Gabriel Gomes Pimentel | Preenchimento do grupo Placa e módulos eletrônicos da Tabela 4 e criação da seção de Referências |
+| 25/11/2026 | 0.7 | Mariana Pires de Carvalho Moussa | Preenchimento do grupo Baterias e linha da bateria da Tabela 4, com vida útil, descarte seguro e riscos |
 
 ---
 
@@ -181,7 +182,11 @@ Descreva os fluxos de operação entre interface e dispositivos IoT. Utilize fot
 > * **Entrega Oficial e Consolidada:** Sprint 4 — Alinhado com os conteúdos de sustentabilidade e impacto ambiental da tecnologia (Semana 7).
 > * **Refinamento Final:** Sprint 5.
 
-Posicione aqui seu plano de descarte, relacionando instruções, cuidados ao manipular e listando cada grupo de componentes com uma maneira adequada de descarte consciente.
+O dispositivo combina componentes eletrônicos, duas baterias, cabos e, quando existir, o gabinete. Esses itens não devem ser colocados juntos no lixo comum, pois precisam de formas de descarte diferentes. Alguns também podem provocar acidentes ou liberar substâncias prejudiciais ao ambiente quando são danificados ou encaminhados ao local errado. As orientações desta seção ajudam a preparar o equipamento, separar seus materiais e escolher o encaminhamento adequado para cada parte.
+
+Antes de iniciar a desmontagem, desligue a chave ON-OFF, desconecte o cabo da tomada e retire o cabo USB. Não toque nos componentes nem remova conexões enquanto houver alimentação pela rede elétrica ou pelo USB. Depois de desconectar essas duas fontes, retire as duas baterias e mantenha os terminais delas afastados de objetos metálicos. As baterias também alimentam o circuito e, por isso, o aparelho não está seguro para desmontagem apenas por ter sido retirado da tomada e do USB.
+
+Com todas as fontes de energia desconectadas, separe os componentes sem quebrar placas, perfurar as baterias, esmagar peças ou puxar cabos pelos fios. A Tabela 4 apresenta o encaminhamento de cada grupo de materiais do dispositivo. Caso uma peça esteja deformada, aquecida, vazando ou com sinais de dano, interrompa o manuseio e mantenha-a isolada até receber orientação do ponto de coleta responsável.
 
 A Tabela 4 reúne os materiais da montagem atual do Solaris, com os mesmos números de item da Tabela 1 da Seção 1.1, e os separa em quatro grupos que pedem cuidados diferentes no descarte. Para cada material, a tabela indica do que ele é feito, a vida útil estimada, o método de descarte e o risco de descartá-lo de forma incorreta.
 
@@ -189,9 +194,9 @@ A Tabela 4 reúne os materiais da montagem atual do Solaris, com os mesmos núme
 
 | Grupo | Material (item da Tabela 1) | Vida útil estimada | Método de descarte | Risco do descarte incorreto |
 | :--- | :--- | :--- | :--- | :--- |
-| Placa e módulos eletrônicos | Placa ESP32 DevKit com o módulo ESP-32U (item 1): placa de circuito com chips e pontos de solda | O fabricante não informa um prazo. Substituir quando a placa deixar de ligar, de receber o programa ou de conectar ao Wi-Fi, mesmo com a alimentação correta. | Desligar e retirar as baterias antes. Entregar desligada em ponto de recebimento de resíduos eletroeletrônicos ou devolver ao comerciante ou distribuidor, como prevê a logística reversa desses produtos (BRASIL, 2010). Não colocar no lixo comum nem na coleta de recicláveis. | É resíduo eletrônico, que contém materiais tóxicos, como o chumbo, e libera substâncias tóxicas quando é queimado ou desmontado de forma inadequada (WORLD HEALTH ORGANIZATION, 2024). |
+| Placa e módulos eletrônicos | Placa ESP32 DevKit com o módulo ESP-32U (item 1): placa de circuito com chips e pontos de solda | O fabricante não informa um prazo. Substituir quando a placa deixar de ligar, de receber o programa ou de conectar ao Wi-Fi, mesmo com a alimentação correta. | Desligar e retirar as baterias antes. Entregar desligada em ponto de recebimento de resíduos eletroeletrônicos ou devolver ao comerciante ou distribuidor, como prevê a logística reversa desses produtos (BRASIL, 2010). Não colocar no lixo comum nem na coleta de recicláveis. | É resíduo eletrônico, que pode conter substâncias perigosas, incluindo o chumbo, e liberar substâncias tóxicas quando é queimado ou desmontado de forma inadequada (WORLD HEALTH ORGANIZATION, 2024). |
 | Placa e módulos eletrônicos | Sensor AHT10 (item 2): pequena placa de circuito com o sensor soldado | O fabricante indica deriva menor que 0,5 % de umidade e 0,04 °C por ano em uso normal, e desvio maior quando o sensor fica muito tempo acima de 80 % de umidade (ASAIR, 2019). Substituir quando a leitura se afastar de um termo-higrômetro de referência mais do que a precisão indicada na Tabela 1. | Entregar como resíduo eletroeletrônico, junto com a placa do item 1. Não separar as peças nem colocar no lixo comum ou na coleta de recicláveis. | Mesmo pequeno, é resíduo eletrônico, com os mesmos riscos da placa do item 1 (WORLD HEALTH ORGANIZATION, 2024). |
-| Placa e módulos eletrônicos | Módulo GPS GY-GPS6MV2 com antena (item 3): placa de circuito e antena de cerâmica | O fabricante não informa um prazo. Hoje o módulo está instalado, mas ainda não fornece posição (Tabela 1); se continuar sem uso, pode ser retirado e descartado. | Entregar como resíduo eletroeletrônico, junto com a placa do item 1. Não separar as peças nem colocar no lixo comum ou na coleta de recicláveis. Manter a antena de cerâmica presa ao módulo. | Tem os mesmos riscos da placa do item 1 (WORLD HEALTH ORGANIZATION, 2024). A antena de cerâmica quebra com facilidade e pode soltar lascas. |
+| Placa e módulos eletrônicos | Módulo GPS GY-GPS6MV2 com antena (item 3): placa de circuito e antena de cerâmica | O fabricante não informa um prazo. Hoje o módulo está instalado, mas ainda não fornece posição (Tabela 1). Se continuar sem uso, retirar e guardar o módulo para reaproveitamento; o descarte fica para quando ele estiver danificado ou deixar de funcionar. | Entregar como resíduo eletroeletrônico, junto com a placa do item 1. Não separar as peças nem colocar no lixo comum ou na coleta de recicláveis. Manter a antena de cerâmica presa ao módulo. | Tem os mesmos riscos da placa do item 1 (WORLD HEALTH ORGANIZATION, 2024). A antena de cerâmica quebra com facilidade e pode soltar lascas. |
 | Placa e módulos eletrônicos | Tela LCD 16×2 com módulo I²C (item 4): painel de cristal líquido sobre vidro, luz de fundo e placa de circuito | O fabricante não informa um prazo. Substituir quando a luz de fundo apagar, quando faltarem pontos nos caracteres ou quando o vidro trincar. | Entregar como resíduo eletroeletrônico, junto com a placa do item 1. Não separar as peças nem colocar no lixo comum ou na coleta de recicláveis. Se o vidro estiver trincado, envolver a tela em papel e fita antes de entregar. | O vidro corta quando quebra, e a placa tem os mesmos riscos da placa do item 1 (WORLD HEALTH ORGANIZATION, 2024). |
 | Placa e módulos eletrônicos | Tela OLED 0,96″ (item 5): painel OLED sobre vidro e placa de circuito | O fabricante não informa um prazo. Substituir quando a tela perder brilho, apresentar pontos apagados ou o vidro trincar. | Entregar como resíduo eletroeletrônico, junto com a placa do item 1. Não separar as peças nem colocar no lixo comum ou na coleta de recicláveis. Se o vidro estiver trincado, envolver a tela em papel e fita antes de entregar. | O vidro corta quando quebra, e a placa tem os mesmos riscos da placa do item 1 (WORLD HEALTH ORGANIZATION, 2024). |
 | Placa e módulos eletrônicos | Antena Wi-Fi de 2,4 GHz (item 15): haste plástica com condutor metálico e conector SMA | O fabricante não informa um prazo. Substituir quando a haste ou o conector quebrar. | Entregar como resíduo eletroeletrônico, junto com a placa do item 1, mesmo depois de desconectada. | O risco é menor que o das placas, mas, no lixo comum, o metal e o plástico deixam de ser reaproveitados e passam a ocupar espaço em aterro. |
@@ -238,18 +243,18 @@ Liste as situações de falha mais comuns da sua solução (tais como falta de c
 
 ## Referências
 
-SAMSUNG SDI. Specification of product for lithium-ion rechargeable cell: ICR18650-22P. [S. l.]: Samsung SDI, [s. d.]a. Disponível em: https://www.akumulator.si/img/upload/attachments/07042021151704_T9-04-ICR18650-22P_ICR18650-22P-Samsung.pdf. Acesso em: 25 nov. 2026.
+ASAIR. *AHT10 technical manual*: temperature and humidity sensor. Versão 1.1. [S. l.]: Aosong Electronics, 2019. Disponível em: https://narodmon.ru/img/sens/AHT10.pdf. Acesso em: 25 nov. 2026.
 
-SAMSUNG SDI. Safety information and precautions. [S. l.]: Samsung SDI, [s. d.]b. Disponível em: https://www.samsungsdi.com/business/isi.html. Acesso em: 25 nov. 2026.
+BRASIL. *Lei nº 12.305, de 2 de agosto de 2010*. Institui a Política Nacional de Resíduos Sólidos; altera a Lei nº 9.605, de 12 de fevereiro de 1998; e dá outras providências. Brasília, DF: Presidência da República, 2010. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2010/lei/l12305.htm. Acesso em: 25 nov. 2026.
 
-SEMASA. Pilhas e baterias. Santo André: Serviço Municipal de Saneamento Ambiental de Santo André, [s. d.]. Disponível em: https://portais.santoandre.sp.gov.br/semasa/residuos/residuos-perigosos-e-outros/pilhas-e-baterias/. Acesso em: 25 nov. 2026.
+SAMSUNG SDI. *Specification of product for lithium-ion rechargeable cell: ICR18650-22P*. [S. l.]: Samsung SDI, [s. d.]a. Disponível em: https://www.akumulator.si/img/upload/attachments/07042021151704_T9-04-ICR18650-22P_ICR18650-22P-Samsung.pdf. Acesso em: 25 nov. 2026.
 
-UNITED STATES ENVIRONMENTAL PROTECTION AGENCY. Frequent questions on lithium-ion batteries. Washington, DC: EPA, 2026. Disponível em: https://www.epa.gov/recycle/frequent-questions-lithium-ion-batteries. Acesso em: 25 nov. 2026.
+SAMSUNG SDI. *Safety information and precautions*. [S. l.]: Samsung SDI, [s. d.]b. Disponível em: https://www.samsungsdi.com/business/isi.html. Acesso em: 25 nov. 2026.
 
-ASAIR. **AHT10 technical manual**: temperature and humidity sensor. Versão 1.1. [S. l.]: Aosong Electronics, 2019. Disponível em: https://narodmon.ru/img/sens/AHT10.pdf. Acesso em: 25 nov. 2026.
+SEMASA. *Pilhas e baterias*. Santo André: Serviço Municipal de Saneamento Ambiental de Santo André, [s. d.]. Disponível em: https://portais.santoandre.sp.gov.br/semasa/residuos/residuos-perigosos-e-outros/pilhas-e-baterias/. Acesso em: 25 nov. 2026.
 
-BRASIL. **Lei nº 12.305, de 2 de agosto de 2010**. Institui a Política Nacional de Resíduos Sólidos; altera a Lei nº 9.605, de 12 de fevereiro de 1998; e dá outras providências. Brasília, DF: Presidência da República, 2010. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2010/lei/l12305.htm. Acesso em: 25 nov. 2026.
+UNITED STATES ENVIRONMENTAL PROTECTION AGENCY. *Frequent questions on lithium-ion batteries*. Washington, DC: EPA, 2026. Disponível em: https://www.epa.gov/recycle/frequent-questions-lithium-ion-batteries. Acesso em: 25 nov. 2026.
 
-WORLD HEALTH ORGANIZATION. **Electronic waste (e-waste)**. Geneva: WHO, 2024. Disponível em: https://www.who.int/news-room/fact-sheets/detail/electronic-waste-%28e-waste%29. Acesso em: 25 nov. 2026.
+WORLD HEALTH ORGANIZATION. *Electronic waste (e-waste)*. Geneva: WHO, 2024. Disponível em: https://www.who.int/news-room/fact-sheets/detail/electronic-waste-%28e-waste%29. Acesso em: 25 nov. 2026.
 
 <br><br>
