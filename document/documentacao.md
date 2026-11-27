@@ -1100,6 +1100,25 @@ Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, 
 
 &emsp;A versão sprint-04_esp32_v04 ainda não tem caso de teste registrado, e a montagem documentada não inclui o HC-SR04. Por isso, a Tabela 28, a Figura 32 e a descrição desta seção seguem a versão sprint-03_esp32_v03, que é a versão testada no protótipo.
 
+#### Displays e LEDs
+
+&emsp;O LCD e o OLED são os apresentadores de informação do dispositivo, e os três LEDs fazem a sinalização visual do nível. O LCD 16×2 mostra texto em 16 colunas e 2 linhas, e o firmware escreve nele pela biblioteca LiquidCrystal_I2C, que envia os caracteres pelo módulo I2C da tela. O OLED tem uma matriz de 128 × 64 pontos de uma só cor, comandada pelo controlador SSD1306 (SOLOMON SYSTECH, 2008), e o firmware o desenha pelas bibliotecas Adafruit_SSD1306 e Adafruit_GFX, que escrevem texto e traçam círculos e linhas. A cada ciclo de 2 s, o firmware reescreve as duas linhas do LCD e redesenha o OLED inteiro, e por isso as telas mostram sempre a última leitura. A Tabela 31 resume o que cada saída mostra em cada nível e na falha do sensor, com o caso de teste que registrou cada comportamento.
+
+<p align="center">Tabela 31 – Conteúdo do LCD, do OLED e dos LEDs em cada nível e na falha do sensor</p>
+
+| Situação | LCD, primeira linha | LCD, segunda linha | OLED | LEDs | Caso de teste |
+|---|---|---|---|---|---|
+| Confortável | Temperatura e umidade, como T:23.1C U:52% | CONFORTAVEL | Medição no alto, rosto sorrindo e CONFORTAVEL | Verde aceso | CT11, executado |
+| Atenção | Temperatura e umidade | ATENCAO | Medição no alto, rosto de boca reta e ATENCAO | Amarelo aceso, sem piscar | CT12, executado para o OLED e o LED amarelo, sem registro do LCD |
+| Grave | Temperatura e umidade | GRAVE | Medição no alto, rosto triste e GRAVE | Vermelho aceso | CT14 e CT15, pendentes |
+| Falha do sensor | T:--.-C U:--% | FALHA SENSOR | Falha AHT10, rosto com olhos em X e FALHA SENSOR | Amarelo piscando a cada 400 ms | CT17, executado para o OLED e o LED amarelo, sem registro do LCD |
+
+<p align="center">Fonte: Autoria própria, com base nas funções atualizarTelaLCD, atualizarTelaOLED e atualizarLEDs do firmware sprint-03_esp32_v03 e nos registros da Seção 3.4.2.</p>
+
+&emsp;A última linha do OLED traz duas informações que o LCD não mostra. ENTRADA:ON ou ENTRADA:OFF indica se o botão está pressionado. SRV:OK aparece por 60 s depois de cada confirmação do servidor, que chega pelo tópico de confirmação do dispositivo, e, sem confirmação recente, a linha mostra SRV:--. A recepção da confirmação na placa ainda não foi testada, e o CT27, que verifica a indicação do botão, ainda não foi executado (Seção 3.4.3).
+
+&emsp;As telas e os LEDs funcionam de forma independente. O firmware procura cada tela no barramento I2C a cada 5 s e continua a medir, a acender os LEDs e a publicar quando uma delas falta, como registrou o CT20 com o LCD desconectado (Seção 3.4.2). Já a falha de um LED não é percebida pelo firmware, que só comanda a saída e não mede a corrente do LED. O CT21, que abre o circuito de cada LED para conferir as outras saídas, ainda não foi executado.
+
 ### 3.3.7. Arquitetura Refinada da Solução (sprint 5)	
 
 _Descreva a revisão da arquitetura técnica da solução de forma detalhada (visão de arquitetura). <br>
