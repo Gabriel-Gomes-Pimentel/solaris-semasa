@@ -1024,7 +1024,7 @@ Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, 
 | Rede Wi-Fi de 2,4 GHz | Liga o ESP32 ao broker MQTT e aos servidores de horário pool.ntp.org e time.google.com, que fornecem a data e a hora de cada leitura. O ESP32 usa o padrão 802.11 b/g/n e não se conecta a redes de 5 GHz. Sem rede, a medição e as telas continuam, e o firmware tenta reconectar a cada 10 s, mas as leituras desse período não são guardadas para envio posterior. | Rede |
 | Bibliotecas do firmware | A Adafruit_AHTX0 lê o AHT10, a LiquidCrystal_I2C escreve no LCD, a Adafruit_SSD1306 e a Adafruit_GFX desenham no OLED, a TinyGPSPlus interpreta as mensagens do GPS e a PubSubClient faz a comunicação MQTT. A PubSubClient usa o MQTT 3.1.1 e só publica com QoS 0, ou seja, sem confirmação de entrega pelo próprio protocolo (O’LEARY, [s.d.]). Por isso, a confirmação de registro chega em uma mensagem própria do servidor. As versões das bibliotecas não estão registradas no repositório. | Software embarcado |
 | Broker MQTT do Solaris | Programa em Node.js, a partir da versão 20.19, construído com a biblioteca Aedes 1.2.0, compatível com MQTT 3.1 e 3.1.1 (MOSCAJS, [s.d.]). Recebe a conexão de cada dispositivo, confere a chave dele, valida cada mensagem, grava a leitura no banco e devolve a confirmação no tópico do dispositivo. Nos testes, roda em um computador da rede local, na porta 1883 e sem TLS, modo que existe só para teste. | Servidor |
-| Banco de dados Supabase | Guarda as leituras, os cadastros de refúgios e de dispositivos e as contas de acesso. Cada projeto do Supabase tem um banco PostgreSQL completo (SUPABASE, [s.d.]). O servidor grava as leituras validadas por HTTPS, com a biblioteca supabase-js 2.119.0. | Banco de dados em nuvem |
+| Banco de dados Supabase | Guarda as leituras, os cadastros de refúgios e de dispositivos e as contas de acesso. Cada projeto do Supabase tem um banco PostgreSQL completo (SUPABASE, [s.d.]b). O servidor grava as leituras validadas por HTTPS, com a biblioteca supabase-js 2.119.0. | Banco de dados em nuvem |
 | Dashboard | Interface web de quem trabalha na prefeitura, para acompanhar os refúgios, o histórico, os dispositivos e a manutenção, com login pelo Supabase. Usa React 18.3.1, Vite 7.3.7, TypeScript 5.9.3 e o mapa Leaflet 1.9.4. | Interface web |
 | App da população | Interface de quem procura um refúgio, com o refúgio mais próximo e o nível de conforto, só com consulta aos dados. Usa React 18.3.1, Vite 7.3.7 e React Leaflet 4.2.1, e é empacotado com o Capacitor 7.6.10 para instalação no Android. | Interface móvel |
 
@@ -1099,6 +1099,45 @@ Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, 
 &emsp;Nessa versão, o firmware mede a distância a cada 100 ms para saber se há uma pessoa diante do dispositivo. Depois de três medições seguidas até 1 m, liga o LCD, o OLED e os LEDs. Quando passam 5 s sem nenhuma medição até 1,2 m, desliga as telas e apaga os LEDs. A leitura do AHT10, o GPS e a publicação MQTT continuam com as telas desligadas. A espera pelo eco é limitada a 7 ms, que corresponde a cerca de 1,2 m, e por isso o firmware usa só uma parte do alcance do sensor. O pino de eco do HC-SR04 trabalha em 5 V, e o próprio código indica o uso de um divisor de tensão, porque a entrada do ESP32 trabalha em 3,3 V.
 
 &emsp;A versão sprint-04_esp32_v04 ainda não tem caso de teste registrado, e a montagem documentada não inclui o HC-SR04. Por isso, a Tabela 28, a Figura 32 e a descrição desta seção seguem a versão sprint-03_esp32_v03, que é a versão testada no protótipo.
+
+#### Displays e LEDs
+
+&emsp;O LCD e o OLED são os apresentadores de informação do dispositivo, e os três LEDs fazem a sinalização visual do nível. O LCD 16×2 mostra texto em 16 colunas e 2 linhas, e o firmware escreve nele pela biblioteca LiquidCrystal_I2C, que envia os caracteres pelo módulo I2C da tela. O OLED tem uma matriz de 128 × 64 pontos de uma só cor, comandada pelo controlador SSD1306 (SOLOMON SYSTECH, 2008), e o firmware o desenha pelas bibliotecas Adafruit_SSD1306 e Adafruit_GFX, que escrevem texto e traçam círculos e linhas. A cada ciclo de 2 s, o firmware reescreve as duas linhas do LCD e redesenha o OLED inteiro, e por isso as telas mostram sempre a última leitura. A Tabela 31 resume o que cada saída mostra em cada nível e na falha do sensor, com o caso de teste que registrou cada comportamento.
+
+<p align="center">Tabela 31 – Conteúdo do LCD, do OLED e dos LEDs em cada nível e na falha do sensor</p>
+
+| Situação | LCD, primeira linha | LCD, segunda linha | OLED | LEDs | Caso de teste |
+|---|---|---|---|---|---|
+| Confortável | Temperatura e umidade, como T:23.1C U:52% | CONFORTAVEL | Medição no alto, rosto sorrindo e CONFORTAVEL | Verde aceso | CT11, executado |
+| Atenção | Temperatura e umidade | ATENCAO | Medição no alto, rosto de boca reta e ATENCAO | Amarelo aceso, sem piscar | CT12, executado para o OLED e o LED amarelo, sem registro do LCD |
+| Grave | Temperatura e umidade | GRAVE | Medição no alto, rosto triste e GRAVE | Vermelho aceso | CT14 e CT15, pendentes |
+| Falha do sensor | T:--.-C U:--% | FALHA SENSOR | Falha AHT10, rosto com olhos em X e FALHA SENSOR | Amarelo piscando a cada 400 ms | CT17, executado para o OLED e o LED amarelo, sem registro do LCD |
+
+<p align="center">Fonte: Autoria própria, com base nas funções atualizarTelaLCD, atualizarTelaOLED e atualizarLEDs do firmware sprint-03_esp32_v03 e nos registros da Seção 3.4.2.</p>
+
+&emsp;A última linha do OLED traz duas informações que o LCD não mostra. ENTRADA:ON ou ENTRADA:OFF indica se o botão está pressionado. SRV:OK aparece por 60 s depois de cada confirmação do servidor, que chega pelo tópico de confirmação do dispositivo, e, sem confirmação recente, a linha mostra SRV:--. A recepção da confirmação na placa ainda não foi testada, e o CT27, que verifica a indicação do botão, ainda não foi executado (Seção 3.4.3).
+
+&emsp;As telas e os LEDs funcionam de forma independente. O firmware procura cada tela no barramento I2C a cada 5 s e continua a medir, a acender os LEDs e a publicar quando uma delas falta, como registrou o CT20 com o LCD desconectado (Seção 3.4.2). Já a falha de um LED não é percebida pelo firmware, que só comanda a saída e não mede a corrente do LED. O CT21, que abre o circuito de cada LED para conferir as outras saídas, ainda não foi executado.
+
+&emsp;Na versão sprint-04_esp32_v04 do firmware, as saídas passam a depender da presença medida pelo HC-SR04, descrita na função dos sensores. Sem uma pessoa a até 1 m, o LCD e o OLED ficam desligados e os LEDs ficam apagados. Com presença, o LCD mostra o mesmo conteúdo da Tabela 31, e o OLED mostra só o rosto do nível, ampliado no centro da tela, sem a medição, sem o nome do nível e sem a última linha. Essa versão ainda não tem caso de teste registrado, e por isso a Tabela 31 descreve a versão sprint-03_esp32_v03.
+
+#### Broker MQTT
+
+&emsp;O broker é o programa que recebe as mensagens MQTT dos dispositivos e é a entrada das leituras na plataforma. O do Solaris é um programa em Node.js, ambiente que executa JavaScript fora do navegador, construído com a biblioteca Aedes, que implementa um servidor MQTT compatível com as versões 3.1 e 3.1.1 (MOSCAJS, [s.d.]). O código de src/servidor acrescenta à Aedes as regras de acesso e de validação do Solaris, e o mesmo programa atende o painel por uma interface HTTP separada do MQTT.
+
+&emsp;Na conexão, o dispositivo envia o identificador como usuário e a chave como senha. O identificador precisa seguir o formato RC-NN e ser igual ao identificador do cliente MQTT. O broker confere a chave no Supabase e recusa a conexão quando a chave está errada ou revogada ou quando o dispositivo está inativo, sempre com a mesma resposta, para não revelar qual dado falhou. Depois de 10 recusas em 5 min, o mesmo endereço IP deixa de ser aceito até o fim desse período. Conectado, o dispositivo só pode publicar no próprio tópico de leituras e só pode assinar o próprio tópico de confirmação.
+
+&emsp;Cada mensagem é conferida antes de ser gravada. O broker aceita até 20 mensagens por minuto de cada dispositivo, com até 512 bytes cada uma. O conteúdo precisa ser um JSON com exatamente os cinco campos do contrato, com o mesmo identificador da conexão e com a data e a hora da coleta acompanhadas do fuso. No estado *em_operacao*, a temperatura precisa estar entre −40 °C e 80 °C e a umidade, entre 0% e 100%, e, no estado *falha_sensor*, os dois valores precisam ser nulos. Uma mensagem fora dessas regras é recusada, e a conexão é fechada. A mensagem aceita é gravada no Supabase, que confere a chave de novo, e o broker responde no tópico de confirmação se a leitura foi registrada ou se já existia, caso em que ela é tratada como duplicada e não é gravada outra vez.
+
+&emsp;O servidor só funciona sem TLS, a camada que cifra a comunicação, quando isso é pedido de forma explícita na configuração, porque sem ela a chave do dispositivo trafega sem proteção. Com os certificados configurados, o MQTT usa a porta 8883 com TLS, e, sem eles, a porta 1883, que foi a usada nos testes na rede local. O CT23 registrou a conexão com credencial válida, e o CT24, oito publicações recebidas e registradas pelo servidor (Seção 3.4.3). A recusa de credencial inválida (CT31), a consulta da leitura no banco (CT28) e a publicação da falha do sensor (CT32) ainda não foram executadas.
+
+#### Dashboard e app
+
+&emsp;O dashboard é a interface da gestão, e o app, a interface da população. Os dois são aplicações web escritas em TypeScript com a biblioteca React, que monta a interface a partir de partes reutilizáveis chamadas componentes (META PLATFORMS, [s.d.]). O Vite é a ferramenta que serve a aplicação durante o desenvolvimento e gera os arquivos otimizados para publicação (VOIDZERO, [s.d.]). Os mapas usam a Leaflet, biblioteca de código aberto para mapas interativos que funciona em computadores e em celulares (AGAFONKIN, [s.d.]), e o app usa a React Leaflet, versão dela para o React. O app também é empacotado com o Capacitor, que executa uma aplicação web como app instalável no Android e em outros sistemas (IONIC, [s.d.]). As regras que as duas interfaces aplicam aos dados, como o nível de conforto, o status do dispositivo e a leitura desatualizada, ficam em um pacote compartilhado de src/web, para que o dashboard e o app façam o mesmo cálculo.
+
+&emsp;O dashboard exige login, feito pelo Supabase Auth, o serviço de autenticação do Supabase, que também permite limitar o acesso a cada linha do banco por regras chamadas Row Level Security (SUPABASE, [s.d.]a). O banco do Solaris usa essas regras nas tabelas de refúgios, dispositivos, chaves e leituras. Depois do login, o dashboard mostra os refúgios, a última leitura com data e hora, o histórico, os dispositivos e a manutenção. Cada dispositivo aparece como online, sem comunicação ou com falha de sensor. Ele passa a sem comunicação quando fica mais de duas vezes o intervalo de envio cadastrado sem mandar mensagem, e a leitura desse período deixa de ser mostrada como condição atual (RN05). O cadastro usa 60 s como intervalo padrão, enquanto o firmware publica a cada 30 s, e, com o valor padrão, o dashboard só marca o dispositivo como sem comunicação depois de 2 min sem mensagem. O app não pede login, só consulta o banco e mostra o refúgio mais próximo com o nível de conforto.
+
+&emsp;Cada tela do dashboard informa a origem dos números, com Dados do banco ou Dados simulados. O caminho do ESP32 até o banco tem evidência no CT24, mas o caminho do banco até as telas ainda não tem teste de ponta a ponta com uma leitura do protótipo físico.
 
 ### 3.3.7. Arquitetura Refinada da Solução (sprint 5)	
 
@@ -1500,6 +1539,8 @@ ABC DO ABC. Santo André atinge 50 pontos de Wi-Fi gratuito. **ABC do ABC**, 22 
 
 ACHEI COMPONENTES. **Display OLED 0,96″ I2C 128×64 branco 4 pinos**. [S.l.]: Achei Componentes, [s.d.]. Disponível em: https://www.acheicomponentes.com.br/display/display-oled-0-96-i2c-128x64-branco-4-pinos. Acesso em: 11 nov. 2026.
 
+AGAFONKIN, Volodymyr. **Leaflet**: a JavaScript library for interactive maps. [S.l.]: Leaflet, [s.d.]. Disponível em: https://leafletjs.com/. Acesso em: 27 nov. 2026.
+
 AJUNTAMENT DE BARCELONA. **Climate Shelters Network**. Barcelona: Ajuntament de Barcelona, [s.d.]. Disponível em: https://www.barcelona.cat/barcelona-pel-clima/en/specific-actions/climate-shelters-network. Acesso em: 21 out. 2026.
 
 AJUNTAMENT DE BARCELONA. Over 500 climate shelters to beat the heat this summer. **Info Barcelona**, Barcelona, 16 jun. 2026. Disponível em: https://www.barcelona.cat/infobarcelona/en/tema/climate-emergency/mes-de-500-refugis-climatics-per-combatre-la-calor-aquest-estiu-2026_1646096.html. Acesso em: 21 out. 2026.
@@ -1592,6 +1633,8 @@ INTERNATIONAL ORGANIZATION FOR STANDARDIZATION. *ISO/IEC 25010:2011*: systems an
 
 INTERNATIONAL TELECOMMUNICATION UNION. **ITU-T Recommendation X.901**: information technology: open distributed processing: reference model: overview. Genebra: ITU, 1997. Disponível em: https://www.itu.int/rec/T-REC-X.901-199708-I/en. Acesso em: 9 nov. 2026.
 
+IONIC. **Capacitor documentation**. [S.l.]: Ionic, [s.d.]. Disponível em: https://capacitorjs.com/docs. Acesso em: 27 nov. 2026.
+
 ISC/UFBA. Estudo inédito estima que ondas de calor estiveram associadas a 120 mil mortes no Brasil em duas décadas. **Instituto de Saúde Coletiva da UFBA**, Salvador, 19 jun. 2026. Disponível em: https://isc.ufba.br/estudo-inedito-estima-que-ondas-de-calor-estiveram-associadas-a-120-mil-mortes-no-brasil-em-duas-decadas/. Acesso em: 19 out. 2026. Divulga o relatório *Saúde e Ondas de Calor no Brasil* (MCTI; Fiocruz; ISC/UFBA).
 
 JH ELETRÔNICO. **Cabo de força tripolar CPU 10 A (1,5 m)**. [S.l.]: JH Eletrônico, [s.d.]. Disponível em: https://www.jheletronico.com.br/cabo-de-forca-tripolar-cpu-10a-15mt. Acesso em: 22 out. 2026.
@@ -1613,6 +1656,8 @@ MAKERHERO. **Kit de parafusos Phillips M3 de nylon 6 mm**. [S.l.]: MakerHero, [s
 MAKERHERO. **Resistor 220 Ω 1/4 W**. [S.l.]: MakerHero, [s.d.]c. Disponível em: https://www.makerhero.com/produto/resistor-220%CF%89-1-4w/. Acesso em: 22 out. 2026.
 
 MAKERHERO. **Suporte bateria 18650**. [S.l.]: MakerHero, [s.d.]d. Disponível em: https://www.makerhero.com/produto/suporte-bateria-18650/. Acesso em: 17 nov. 2026.
+
+META PLATFORMS. **React**: the library for web and native user interfaces. [S.l.]: Meta Platforms, [s.d.]. Disponível em: https://react.dev/. Acesso em: 27 nov. 2026.
 
 MILLS, David et al. *RFC 5905*: Network Time Protocol version 4: protocol and algorithms specification. [S.l.]: Internet Engineering Task Force, jun. 2010. Disponível em: https://www.rfc-editor.org/rfc/rfc5905. Acesso em: 16 nov. 2026.
 
@@ -1654,13 +1699,17 @@ SÓ TUDO. **Caixa Patola PB114**. [S.l.]: Só Tudo, [s.d.]. Disponível em: http
 
 SOLOMON SYSTECH. **SSD1306**: 128 x 64 dot matrix OLED/PLED segment/common driver with controller. Rev. 1.1. [S.l.]: Solomon Systech, abr. 2008. Disponível em: https://cdn-shop.adafruit.com/datasheets/SSD1306.pdf. Acesso em: 26 nov. 2026.
 
-SUPABASE. **Database**. [S.l.]: Supabase Docs, [s.d.]. Disponível em: https://supabase.com/docs/guides/database/overview. Acesso em: 26 nov. 2026.
+SUPABASE. **Auth**. [S.l.]: Supabase Docs, [s.d.]a. Disponível em: https://supabase.com/docs/guides/auth. Acesso em: 27 nov. 2026.
+
+SUPABASE. **Database**. [S.l.]: Supabase Docs, [s.d.]b. Disponível em: https://supabase.com/docs/guides/database/overview. Acesso em: 26 nov. 2026.
 
 U-BLOX. **NEO-6**: u-blox 6 GPS modules: data sheet. Documento GPS.G6-HW-09005-B1. [S.l.]: u-blox, 2010. Disponível em: https://microcontroller-course.web.cern.ch/Project_Material/resources/NEO6MV2_GPS_Module_Datasheet.pdf. Acesso em: 11 nov. 2026.
 
 USINAINFO. **ESP32-S3 DevKitC-1 N16R8 16 MB USB-C**. [S.l.]: UsinaInfo, [s.d.]a. Disponível em: https://www.usinainfo.com.br/esp32/esp32-s3-devkitc-1-n16r8-16mb-flash-com-wifi-e-bluetooth-com-usb-c-9361.html. Acesso em: 22 out. 2026.
 
 USINAINFO. **Espaçador plástico sextavado em nylon M3 × 10 mm, PCB fêmea × fêmea, kit com 10 unidades**. [S.l.]: UsinaInfo, [s.d.]b. Disponível em: https://www.usinainfo.com.br/espacador-plastico-m3/espacador-plastico-sextavado-em-nylon-m3-x-10mm-pcb-femea-x-femea-kit-com-10-unidades-5375.html. Acesso em: 22 out. 2026.
+
+VOIDZERO. **Getting started**: Vite. [S.l.]: VoidZero, [s.d.]. Disponível em: https://vite.dev/guide/. Acesso em: 27 nov. 2026.
 
 WORLD HEALTH ORGANIZATION. **Climate change: heat and health**. Geneva: WHO, [s.d.]. Disponível em: https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health. Acesso em: 21 out. 2026.
 
