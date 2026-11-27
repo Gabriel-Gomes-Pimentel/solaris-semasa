@@ -987,6 +987,16 @@ Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, 
 - _Mostrar o broker MQTT e o dashboard que é a interface do usuário_
 - _Mostrar ligações entre os elementos (com fio ou sem fio) – incluindo conexões com sensores e atuadores, conexão com WiFi, entre outros._
 
+#### Diagrama de blocos na visão de tecnologia
+
+&emsp;A Figura 32 mostra a arquitetura do protótipo na visão de tecnologia. Cada bloco traz o nome usado na Tabela 28, o modelo ou a tecnologia e a função no sistema, e cada ligação indica o meio, o protocolo e, quando existe, o pino ou o endereço. As linhas cheias são ligações com fio, e as tracejadas, ligações sem fio ou pela rede. O bloco de contorno tracejado reúne a alimentação pela tomada e pela bateria, que está no esquema elétrico, mas ainda não foi testada.
+
+&emsp;A Figura 32 é uma versão do diagrama de blocos da Figura 12, da Seção 3.3.5, com quatro mudanças. Cada bloco passou a trazer o modelo ou a tecnologia, como a biblioteca Aedes no broker e o React no dashboard. O bloco Plataforma foi dividido em Broker MQTT do Solaris e Banco de dados Supabase, porque são tecnologias diferentes, ligadas por HTTPS. Entraram os componentes que a Figura 12 não mostrava, que são o botão, o cabo micro-USB, a alimentação prevista, a protoboard com os fios, a antena, a rede Wi-Fi e as bibliotecas do firmware. Por fim, cada ligação passou a indicar o protocolo, e as ligações com o ESP32 também indicam o pino e o endereço. A solução não tem atuador, e por isso o diagrama não tem bloco desse tipo.
+
+<p align="center">Figura 32 – Diagrama de blocos da arquitetura do protótipo na visão de tecnologia</p>
+<p align="center"><img src="assets/arquitetura/diagrama-blocos-tecnologia.png" alt="Diagrama de blocos com o ESP32 DevKit no centro, ligado por fio ao AHT10 por I2C, ao GPS NEO-6M por UART, ao botão, ao cabo micro-USB, ao LCD 16x2 e ao OLED SSD1306 por I2C e aos LEDs por saídas digitais; a alimentação pela tomada e pela bateria aparece tracejada, como não testada; pela antena e pela rede Wi-Fi, o ESP32 troca mensagens MQTT com o broker Aedes, que grava as leituras no Supabase por HTTPS, e o Supabase atende o dashboard e o app" width="70%"></p>
+<p align="center">Fonte: Autoria própria, com base no firmware sprint-03_esp32_v03, no código de src/servidor e de src/web e na Tabela 28.</p>
+
 #### Componentes do protótipo
 
 &emsp;Cada componente do protótipo tem uma função no sistema e especificações que limitam o que ele pode medir, processar ou comunicar. As especificações de catálogo vêm da documentação dos fabricantes ou dos fornecedores. Os tempos e o comportamento vêm do firmware sprint-03_esp32_v03, que é o programa gravado no protótipo. O I2C e a UART, citados adiante, são formas de comunicação serial com fio. No I2C, cada componente responde por um endereço no mesmo par de fios, e na UART dois equipamentos trocam dados diretamente. A Tabela 28 reúne o microcontrolador, os sensores, as saídas, a alimentação, a rede e os programas que recebem, guardam e mostram as leituras.
