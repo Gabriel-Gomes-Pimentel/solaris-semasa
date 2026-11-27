@@ -1084,6 +1084,16 @@ Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, 
 
 &emsp;Os intervalos atendem aos dois usos do dispositivo. O ciclo de 2 s mantém as telas e os LEDs atualizados para quem está no refúgio. A publicação a cada 30 s gera duas leituras por minuto, e o botão pode antecipar no máximo uma publicação a cada 3 s, o que soma no máximo 20 mensagens por minuto, o limite do servidor. A medição e a exibição não dependem da rede. Sem Wi-Fi ou sem broker, o laço continua a ler o sensor e a atualizar as saídas, comportamento que o CT30 registrou com o servidor desligado (Seção 3.4.3).
 
+#### Função dos sensores
+
+&emsp;O AHT10 é a única fonte do nível de conforto. A cada ciclo, o firmware pede ao sensor a temperatura e a umidade e só aceita a leitura quando os dois valores são números válidos, a temperatura está entre −40 °C e +80 °C e a umidade, entre 0% e 100%. Se o sensor não responde ou devolve um valor fora dessas faixas, a leitura passa a ser inválida e o nível passa a ser falha do sensor. Nesse estado, o LCD mostra traços no lugar dos números, o OLED mostra Falha AHT10, o LED amarelo pisca e o firmware tenta reiniciar o sensor a cada 5 s. O CT17 registrou a falha e a volta das leituras depois da reconexão do sensor (Seção 3.4.2).
+
+&emsp;A publicação continua durante a falha do AHT10. A mensagem MQTT segue com a temperatura e a umidade nulas e com o estado operacional *falha_sensor*, para que a plataforma saiba que o dispositivo está ligado, mas sem medição. Esse envio está no código, e o CT32, que o verifica, ainda não foi executado (Seção 3.4.3).
+
+&emsp;O GPS é lido de outra forma. O NEO-6M envia mensagens de texto no padrão NMEA pela UART, e o firmware passa cada caractere recebido à biblioteca TinyGPSPlus a cada volta do laço, sem esperar o ciclo de 2 s. No ciclo de leitura, o Monitor Serial informa uma de três situações. Com uma posição válida recebida há menos de 5 s, mostra a latitude e a longitude com seis casas decimais. Com mais de 20 caracteres recebidos, mas sem posição válida, informa que o GPS recebe dados e aguarda a posição. Abaixo disso, informa que não há dados na UART e quantos caracteres chegaram. A posição não é usada em nenhuma outra parte do firmware e não aparece nas telas nem na mensagem MQTT.
+
+&emsp;O CT19 registrou a terceira situação, com o monitoramento do clima mantido, e as duas primeiras dependem do CT18 e do CT22, que ainda não foram executados (Seção 3.4.2). Por isso, o protótipo ainda não demonstrou uma posição válida, e a localização de cada refúgio continua vindo do cadastro na plataforma (RF011).
+
 ### 3.3.7. Arquitetura Refinada da Solução (sprint 5)	
 
 _Descreva a revisão da arquitetura técnica da solução de forma detalhada (visão de arquitetura). <br>
