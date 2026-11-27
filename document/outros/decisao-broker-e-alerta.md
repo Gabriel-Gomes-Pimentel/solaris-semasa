@@ -88,6 +88,18 @@ Como funciona:
 - Cada canal só liga se a configuração dele estiver no `.env` do servidor. Sem ela, ou com falha no envio, o outro canal segue.
 - Os dois recebem o mesmo texto, uma vez por mudança de status.
 
+### Registro do teste manual (27/11/2026)
+
+Os dois avisos foram enviados à mão às 11:31:34, com a configuração do `.env` do servidor, e o Resend e o ntfy responderam que aceitaram o envio. As capturas são do celular que recebeu e não mostram chave, endereço de e-mail nem o nome do tópico.
+
+| Push, pelo ntfy no navegador | E-mail, pelo Resend |
+|:---:|:---:|
+| <img src="evidencias/alerta/teste-push-ntfy-2026-11-27.jpg" alt="Notificação do Chrome no celular, vinda do ntfy.sh às 11:31, com o título Solaris: teste do alerta e o texto de que nenhum dispositivo está com problema" width="360"> | <img src="evidencias/alerta/teste-email-resend-2026-11-27.jpg" alt="E-mail aberto no celular, de Solaris às 11:31, na caixa de entrada, com o assunto Solaris: teste do alerta de manutenção e o texto de que nenhum dispositivo está com problema" width="360"> |
+
+Fonte: Registro dos autores (2026).
+
+Esse teste mostra só que os dois canais entregam no celular. Ele não testa o disparo automático por mudança de status, que é o card #256.
+
 ### Cuidados com o ntfy
 
 O risco de alguém ler ou forjar um aviso é aceito por se tratar de um MVP, com estes cuidados:
