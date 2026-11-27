@@ -1119,6 +1119,8 @@ Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, 
 
 &emsp;As telas e os LEDs funcionam de forma independente. O firmware procura cada tela no barramento I2C a cada 5 s e continua a medir, a acender os LEDs e a publicar quando uma delas falta, como registrou o CT20 com o LCD desconectado (Seção 3.4.2). Já a falha de um LED não é percebida pelo firmware, que só comanda a saída e não mede a corrente do LED. O CT21, que abre o circuito de cada LED para conferir as outras saídas, ainda não foi executado.
 
+&emsp;Na versão sprint-04_esp32_v04 do firmware, as saídas passam a depender da presença medida pelo HC-SR04, descrita na função dos sensores. Sem uma pessoa a até 1 m, o LCD e o OLED ficam desligados e os LEDs ficam apagados. Com presença, o LCD mostra o mesmo conteúdo da Tabela 31, e o OLED mostra só o rosto do nível, ampliado no centro da tela, sem a medição, sem o nome do nível e sem a última linha. Essa versão ainda não tem caso de teste registrado, e por isso a Tabela 31 descreve a versão sprint-03_esp32_v03.
+
 ### 3.3.7. Arquitetura Refinada da Solução (sprint 5)	
 
 _Descreva a revisão da arquitetura técnica da solução de forma detalhada (visão de arquitetura). <br>
