@@ -1060,6 +1060,30 @@ Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, 
 
 &emsp;O dashboard e o app só consultam o banco quando o endereço e a chave pública do Supabase estão configurados. Sem esses dados, mostram dados simulados. Ainda não há registro de uma leitura do protótipo físico exibida nessas telas (Seção 3.3.5).
 
+#### Função do microcontrolador
+
+&emsp;O ESP32 executa o firmware sprint-03_esp32_v03 em duas fases. Ao ser ligado, ele inicia os LEDs, o botão, o GPS, o barramento I2C do AHT10 e do LCD, o LCD, o AHT10, o segundo barramento I2C e o OLED, nessa ordem, e registra no Monitor Serial o resultado de cada partida. Depois, repete sem parar um laço que lê os dados do GPS, confere o botão, mantém as conexões Wi-Fi e MQTT, publica a leitura quando chega a hora, confere a presença das telas, executa o ciclo de leitura e atualiza os LEDs. Cada tarefa do laço só age quando passa o seu intervalo, medido pelo relógio interno da placa, e por isso uma tarefa não precisa esperar a outra terminar. A Tabela 30 reúne esses intervalos e o caso de teste que verifica cada um.
+
+<p align="center">Tabela 30 – Intervalos definidos no firmware do ESP32</p>
+
+| Tarefa | Intervalo | O que acontece | Caso de teste |
+|---|---|---|---|
+| Ciclo de leitura | 2 s | Lê o AHT10, classifica o nível pela RN02, escreve a leitura e a situação do GPS no Monitor Serial e atualiza o LCD e o OLED | CT11 e CT17, executados |
+| Sinalização da falha do sensor | 400 ms | O LED amarelo acende e apaga enquanto a leitura do AHT10 é inválida | CT17, executado |
+| Nova tentativa com o AHT10 | 5 s | Reinicia o sensor enquanto ele não responde | CT17, executado |
+| Presença das telas | 5 s | Procura o LCD e o OLED nos barramentos I2C | CT20, executado |
+| Publicação periódica | 30 s | Publica a última leitura por MQTT, com o broker conectado e o horário sincronizado | CT24, executado |
+| Envio pelo botão | Mínimo de 3 s entre envios | Antecipa a publicação depois que o botão é pressionado | CT27, pendente |
+| Filtro do botão | 50 ms | Aceita a mudança do botão só depois de uma leitura estável | CT27, pendente |
+| Reconexão ao Wi-Fi | 10 s | Tenta de novo a rede configurada | CT29, pendente |
+| Reconexão ao broker | 5 s | Tenta de novo a conexão MQTT | CT30, executado |
+| Validade da confirmação do servidor | 60 s | O OLED mostra SRV:OK durante esse tempo depois de cada confirmação | Recepção na placa ainda não testada |
+| Idade máxima da posição do GPS | 5 s | Uma posição mais antiga deixa de ser aceita | CT22, pendente |
+
+<p align="center">Fonte: Autoria própria, com base nas constantes do firmware sprint-03_esp32_v03 e nos casos de teste das Seções 3.4.2 e 3.4.3.</p>
+
+&emsp;Os intervalos atendem aos dois usos do dispositivo. O ciclo de 2 s mantém as telas e os LEDs atualizados para quem está no refúgio. A publicação a cada 30 s gera duas leituras por minuto, e o botão pode antecipar no máximo uma publicação a cada 3 s, o que soma no máximo 20 mensagens por minuto, o limite do servidor. A medição e a exibição não dependem da rede. Sem Wi-Fi ou sem broker, o laço continua a ler o sensor e a atualizar as saídas, comportamento que o CT30 registrou com o servidor desligado (Seção 3.4.3).
+
 ### 3.3.7. Arquitetura Refinada da Solução (sprint 5)	
 
 _Descreva a revisão da arquitetura técnica da solução de forma detalhada (visão de arquitetura). <br>
