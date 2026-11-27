@@ -987,6 +987,10 @@ Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, 
 - _Mostrar o broker MQTT e o dashboard que é a interface do usuário_
 - _Mostrar ligações entre os elementos (com fio ou sem fio) – incluindo conexões com sensores e atuadores, conexão com WiFi, entre outros._
 
+&emsp;Esta seção descreve o protótipo do Solaris pelo ponto de vista de tecnologia do RM-ODP, apresentado na metodologia. Esse ponto de vista trata da escolha das tecnologias que implementam o sistema (INTERNATIONAL TELECOMMUNICATION UNION, 1997, seção 6.2.2). Segundo a norma, a especificação de tecnologia descreve a implementação como uma configuração de objetos de tecnologia, que são os componentes de hardware e de software, lista os padrões usados e identifica os pontos do sistema real em que um teste pode observar o comportamento (INTERNATIONAL TELECOMMUNICATION UNION, 1997, seção 8.6). No protótipo, os objetos de tecnologia são a placa, os sensores, as telas, os LEDs, as bibliotecas do firmware, o broker, o banco e as interfaces. Os padrões são protocolos como I2C, UART, Wi-Fi e MQTT. Os pontos de observação são o Monitor Serial, as telas, os LEDs e o terminal do servidor, que os casos de teste da Seção 3.4 usam para registrar cada resultado.
+
+&emsp;A Seção 3.3.5 mostra o que cada bloco faz e como a medição chega à gestão e à população, sem depender do modelo de cada peça. Esta seção usa os mesmos blocos e acrescenta o que só a visão de tecnologia informa, que é o modelo de cada componente, a versão de cada programa, os pinos, os endereços e os protocolos das ligações e os tempos definidos no firmware. Assim, quem precisar trocar uma peça ou repetir um teste encontra aqui o produto exato e o valor que deve conferir.
+
 #### Diagrama de blocos na visão de tecnologia
 
 &emsp;A Figura 32 mostra a arquitetura do protótipo na visão de tecnologia. Cada bloco traz o nome usado na Tabela 28, o modelo ou a tecnologia e a função no sistema, e cada ligação indica o meio, o protocolo e, quando existe, o pino ou o endereço. As linhas cheias são ligações com fio, e as tracejadas, ligações sem fio ou pela rede. O bloco de contorno tracejado reúne a alimentação pela tomada e pela bateria, que está no esquema elétrico, mas ainda não foi testada.
@@ -1055,6 +1059,46 @@ Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, 
 &emsp;A Tabela 28 segue a montagem registrada no Manual de Instruções, e não a BOM da Seção 3.1.7, porque as duas descrevem configurações diferentes. O LCD 16×2, a protoboard, os fios jumper, o cabo USB e a antena não constam da BOM. Já a fonte de 12 V (SEM-201), o conversor LM2596 (SEM-109), o módulo carregador JL-1P (SEM-211) e a placa de circuito impresso (SEM-101) estão na BOM, mas não fazem parte da montagem. O módulo LoRa SX1276 (SEM-114) também fica fora da tabela, porque não tem montagem nem código.
 
 &emsp;O dashboard e o app só consultam o banco quando o endereço e a chave pública do Supabase estão configurados. Sem esses dados, mostram dados simulados. Ainda não há registro de uma leitura do protótipo físico exibida nessas telas (Seção 3.3.5).
+
+#### Função do microcontrolador
+
+&emsp;O ESP32 executa o firmware sprint-03_esp32_v03 em duas fases. Ao ser ligado, ele inicia os LEDs, o botão, o GPS, o barramento I2C do AHT10 e do LCD, o LCD, o AHT10, o segundo barramento I2C e o OLED, nessa ordem, e registra no Monitor Serial o resultado de cada partida. Depois, repete sem parar um laço que lê os dados do GPS, confere o botão, mantém as conexões Wi-Fi e MQTT, publica a leitura quando chega a hora, confere a presença das telas, executa o ciclo de leitura e atualiza os LEDs. Cada tarefa do laço só age quando passa o seu intervalo, medido pelo relógio interno da placa, e por isso uma tarefa não precisa esperar a outra terminar. A Tabela 30 reúne esses intervalos e o caso de teste que verifica cada um.
+
+<p align="center">Tabela 30 – Intervalos definidos no firmware do ESP32</p>
+
+| Tarefa | Intervalo | O que acontece | Caso de teste |
+|---|---|---|---|
+| Ciclo de leitura | 2 s | Lê o AHT10, classifica o nível pela RN02, escreve a leitura e a situação do GPS no Monitor Serial e atualiza o LCD e o OLED | CT11 e CT17, executados |
+| Sinalização da falha do sensor | 400 ms | O LED amarelo acende e apaga enquanto a leitura do AHT10 é inválida | CT17, executado |
+| Nova tentativa com o AHT10 | 5 s | Reinicia o sensor enquanto ele não responde | CT17, executado |
+| Presença das telas | 5 s | Procura o LCD e o OLED nos barramentos I2C | CT20, executado |
+| Publicação periódica | 30 s | Publica a última leitura por MQTT, com o broker conectado e o horário sincronizado | CT24, executado |
+| Envio pelo botão | Mínimo de 3 s entre envios | Antecipa a publicação depois que o botão é pressionado | CT27, pendente |
+| Filtro do botão | 50 ms | Aceita a mudança do botão só depois de uma leitura estável | CT27, pendente |
+| Reconexão ao Wi-Fi | 10 s | Tenta de novo a rede configurada | CT29, pendente |
+| Reconexão ao broker | 5 s | Tenta de novo a conexão MQTT | CT30, executado |
+| Validade da confirmação do servidor | 60 s | O OLED mostra SRV:OK durante esse tempo depois de cada confirmação | Recepção na placa ainda não testada |
+| Idade máxima da posição do GPS | 5 s | Uma posição mais antiga deixa de ser aceita | CT22, pendente |
+
+<p align="center">Fonte: Autoria própria, com base nas constantes do firmware sprint-03_esp32_v03 e nos casos de teste das Seções 3.4.2 e 3.4.3.</p>
+
+&emsp;Os intervalos atendem aos dois usos do dispositivo. O ciclo de 2 s mantém as telas e os LEDs atualizados para quem está no refúgio. A publicação a cada 30 s gera duas leituras por minuto, e o botão pode antecipar no máximo uma publicação a cada 3 s, o que soma no máximo 20 mensagens por minuto, o limite do servidor. A medição e a exibição não dependem da rede. Sem Wi-Fi ou sem broker, o laço continua a ler o sensor e a atualizar as saídas, comportamento que o CT30 registrou com o servidor desligado (Seção 3.4.3).
+
+#### Função dos sensores
+
+&emsp;O AHT10 é a única fonte do nível de conforto. A cada ciclo, o firmware pede ao sensor a temperatura e a umidade e só aceita a leitura quando os dois valores são números válidos, a temperatura está entre −40 °C e +80 °C e a umidade, entre 0% e 100%. Se o sensor não responde ou devolve um valor fora dessas faixas, a leitura passa a ser inválida e o nível passa a ser falha do sensor. Nesse estado, o LCD mostra traços no lugar dos números, o OLED mostra Falha AHT10, o LED amarelo pisca e o firmware tenta reiniciar o sensor a cada 5 s. O CT17 registrou a falha e a volta das leituras depois da reconexão do sensor (Seção 3.4.2).
+
+&emsp;A publicação continua durante a falha do AHT10. A mensagem MQTT segue com a temperatura e a umidade nulas e com o estado operacional *falha_sensor*, para que a plataforma saiba que o dispositivo está ligado, mas sem medição. Esse envio está no código, e o CT32, que o verifica, ainda não foi executado (Seção 3.4.3).
+
+&emsp;O GPS é lido de outra forma. O NEO-6M envia mensagens de texto no padrão NMEA pela UART, e o firmware passa cada caractere recebido à biblioteca TinyGPSPlus a cada volta do laço, sem esperar o ciclo de 2 s. No ciclo de leitura, o Monitor Serial informa uma de três situações. Com uma posição válida recebida há menos de 5 s, mostra a latitude e a longitude com seis casas decimais. Com mais de 20 caracteres recebidos, mas sem posição válida, informa que o GPS recebe dados e aguarda a posição. Abaixo disso, informa que não há dados na UART e quantos caracteres chegaram. A posição não é usada em nenhuma outra parte do firmware e não aparece nas telas nem na mensagem MQTT.
+
+&emsp;O CT19 registrou a terceira situação, com o monitoramento do clima mantido, e as duas primeiras dependem do CT18 e do CT22, que ainda não foram executados (Seção 3.4.2). Por isso, o protótipo ainda não demonstrou uma posição válida, e a localização de cada refúgio continua vindo do cadastro na plataforma (RF011).
+
+&emsp;Em 27 nov. 2026, o repositório recebeu a versão sprint-04_esp32_v04 do firmware, que acrescenta um sensor ultrassônico HC-SR04 nos pinos GPIO 25, de disparo, e GPIO 26, de eco. O sensor mede a distância até o primeiro obstáculo pelo tempo de ida e volta de um pulso de ultrassom de 40 kHz, de 2 cm a 4 m, com precisão de até 3 mm e ângulo de medição de 15°, e é alimentado com 5 V. O fabricante recomenda pelo menos 60 ms entre duas medições (ELECFREAKS, [s.d.]).
+
+&emsp;Nessa versão, o firmware mede a distância a cada 100 ms para saber se há uma pessoa diante do dispositivo. Depois de três medições seguidas até 1 m, liga o LCD, o OLED e os LEDs. Quando passam 5 s sem nenhuma medição até 1,2 m, desliga as telas e apaga os LEDs. A leitura do AHT10, o GPS e a publicação MQTT continuam com as telas desligadas. A espera pelo eco é limitada a 7 ms, que corresponde a cerca de 1,2 m, e por isso o firmware usa só uma parte do alcance do sensor. O pino de eco do HC-SR04 trabalha em 5 V, e o próprio código indica o uso de um divisor de tensão, porque a entrada do ESP32 trabalha em 3,3 V.
+
+&emsp;A versão sprint-04_esp32_v04 ainda não tem caso de teste registrado, e a montagem documentada não inclui o HC-SR04. Por isso, a Tabela 28, a Figura 32 e a descrição desta seção seguem a versão sprint-03_esp32_v03, que é a versão testada no protótipo.
 
 ### 3.3.7. Arquitetura Refinada da Solução (sprint 5)	
 
@@ -1515,6 +1559,8 @@ DIÁRIO DO GRANDE ABC. Santo André integra saneamento ambiental com gestão de 
 DIÁRIO DO GRANDE ABC. Santo André tem diferença de 7,5 °C de temperatura. **Diário do Grande ABC**, Santo André, 29 ago. 2026c. Disponível em: https://www.dgabc.com.br/Noticia/4343965/santo-andre-tem-diferenca-de-7-5%C2%B0c-de-temperatura. Acesso em: 19 out. 2026.
 
 DR. ELETRÔNICO. **Módulo regulador de tensão step-down LM2596**. [S.l.]: Dr. Eletrônico, [s.d.]. Disponível em: https://www.dreletronico.com.br/produto/modulo-regulador-de-tensao-step-down-lm2596/. Acesso em: 22 out. 2026.
+
+ELECFREAKS. **Ultrasonic Ranging Module HC-SR04**. [S.l.]: Elecfreaks, [s.d.]. Disponível em: https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf. Acesso em: 27 nov. 2026.
 
 ELETRO LIGHT. **Fonte chaveada slim 12 V, 5 A, 60 W, capa preta**. [S.l.]: Eletro Light, [s.d.]. Disponível em: https://www.eletrolight.com.br/fonte-chaveada-slim-12v-5a-60w-capa-preta-07878. Acesso em: 22 out. 2026.
 
