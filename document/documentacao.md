@@ -1094,6 +1094,12 @@ Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, 
 
 &emsp;O CT19 registrou a terceira situação, com o monitoramento do clima mantido, e as duas primeiras dependem do CT18 e do CT22, que ainda não foram executados (Seção 3.4.2). Por isso, o protótipo ainda não demonstrou uma posição válida, e a localização de cada refúgio continua vindo do cadastro na plataforma (RF011).
 
+&emsp;Em 27 nov. 2026, o repositório recebeu a versão sprint-04_esp32_v04 do firmware, que acrescenta um sensor ultrassônico HC-SR04 nos pinos GPIO 25, de disparo, e GPIO 26, de eco. O sensor mede a distância até o primeiro obstáculo pelo tempo de ida e volta de um pulso de ultrassom de 40 kHz, de 2 cm a 4 m, com precisão de até 3 mm e ângulo de medição de 15°, e é alimentado com 5 V. O fabricante recomenda pelo menos 60 ms entre duas medições (ELECFREAKS, [s.d.]).
+
+&emsp;Nessa versão, o firmware mede a distância a cada 100 ms para saber se há uma pessoa diante do dispositivo. Depois de três medições seguidas até 1 m, liga o LCD, o OLED e os LEDs. Quando passam 5 s sem nenhuma medição até 1,2 m, desliga as telas e apaga os LEDs. A leitura do AHT10, o GPS e a publicação MQTT continuam com as telas desligadas. A espera pelo eco é limitada a 7 ms, que corresponde a cerca de 1,2 m, e por isso o firmware usa só uma parte do alcance do sensor. O pino de eco do HC-SR04 trabalha em 5 V, e o próprio código indica o uso de um divisor de tensão, porque a entrada do ESP32 trabalha em 3,3 V.
+
+&emsp;A versão sprint-04_esp32_v04 ainda não tem caso de teste registrado, e a montagem documentada não inclui o HC-SR04. Por isso, a Tabela 28, a Figura 32 e a descrição desta seção seguem a versão sprint-03_esp32_v03, que é a versão testada no protótipo.
+
 ### 3.3.7. Arquitetura Refinada da Solução (sprint 5)	
 
 _Descreva a revisão da arquitetura técnica da solução de forma detalhada (visão de arquitetura). <br>
@@ -1553,6 +1559,8 @@ DIÁRIO DO GRANDE ABC. Santo André integra saneamento ambiental com gestão de 
 DIÁRIO DO GRANDE ABC. Santo André tem diferença de 7,5 °C de temperatura. **Diário do Grande ABC**, Santo André, 29 ago. 2026c. Disponível em: https://www.dgabc.com.br/Noticia/4343965/santo-andre-tem-diferenca-de-7-5%C2%B0c-de-temperatura. Acesso em: 19 out. 2026.
 
 DR. ELETRÔNICO. **Módulo regulador de tensão step-down LM2596**. [S.l.]: Dr. Eletrônico, [s.d.]. Disponível em: https://www.dreletronico.com.br/produto/modulo-regulador-de-tensao-step-down-lm2596/. Acesso em: 22 out. 2026.
+
+ELECFREAKS. **Ultrasonic Ranging Module HC-SR04**. [S.l.]: Elecfreaks, [s.d.]. Disponível em: https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf. Acesso em: 27 nov. 2026.
 
 ELETRO LIGHT. **Fonte chaveada slim 12 V, 5 A, 60 W, capa preta**. [S.l.]: Eletro Light, [s.d.]. Disponível em: https://www.eletrolight.com.br/fonte-chaveada-slim-12v-5a-60w-capa-preta-07878. Acesso em: 22 out. 2026.
 
