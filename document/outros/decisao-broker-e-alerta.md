@@ -76,7 +76,7 @@ O que o alerta **não** é: não é alerta oficial à população, que continua 
 
 ### Canais de notificação (decidido em 27/11/2026)
 
-O alerta sai por **dois canais ao mesmo tempo**, para o caso de um falhar ou atrasar. Nenhum dos dois pede um aplicativo novo no celular. Limites consultados em 27/11/2026, e nenhum dos serviços foi testado ainda.
+O alerta sai por **dois canais ao mesmo tempo**, para o caso de um falhar ou atrasar. Nenhum dos dois pede um aplicativo novo no celular. Limites consultados em 27/11/2026. No mesmo dia, um e-mail e um push de teste, enviados à mão com a configuração do `.env` do servidor, chegaram ao celular. O disparo automático do alerta é o card #256 e ainda não existe.
 
 | Canal | Papel | Limite do plano gratuito | Ponto fraco |
 |---|---|---|---|
