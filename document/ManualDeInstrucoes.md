@@ -21,6 +21,7 @@
 | 25/11/2026 | 0.7 | Mariana Pires de Carvalho Moussa | Preenchimento do grupo Baterias e linha da bateria da Tabela 4, com vida útil, descarte seguro e riscos |
 | 26/11/2026 | 0.8 | Mariana Pires de Carvalho Moussa | Preenchimento do grupo Sinalização, montagem e botão da Tabela 4 e registro da situação do gabinete |
 | 26/11/2026 | 0.9 | Gabriel Gomes Pimentel | Preenchimento do grupo Alimentação pela tomada e pelo USB da Tabela 4 |
+| 27/11/2026 | 0.10 | Gabriel Gomes Pimentel | Inclusão dos pontos de descarte em Santo André e do fechamento da Seção 6 |
 
 ---
 
@@ -219,6 +220,12 @@ A Tabela 4 reúne os materiais da montagem atual do Solaris, com os mesmos núme
 | Sinalização, montagem e botão | Gabinete (caixa): ainda não existe, conforme a Tabela 2; o material entra aqui quando for definido | Não se aplica nesta versão, pois o protótipo ainda não possui gabinete. A vida útil só poderá ser definida depois da escolha do material e da fabricação da peça. | Não há gabinete para descartar nesta versão. Quando ele for produzido, o grupo deverá identificar o material antes de escolher entre reaproveitamento, reciclagem ou outra destinação adequada. | O gabinete ausente não gera risco de descarte nesta versão. Presumir um material antes da fabricação pode levar a uma orientação de descarte incorreta. |
 
 <p align="center">Fonte: Autoria própria (2026), com base na Tabela 1 da Seção 1.1 deste manual e nas fontes citadas.</p>
+
+Em Santo André, o destino de cada parte depende do grupo de material da Tabela 4. Os resíduos eletroeletrônicos reúnem os grupos Placa e módulos eletrônicos, Alimentação pela tomada e pelo USB e Sinalização, montagem e botão, além do regulador T8L05 e do diodo zener. Eles podem ser entregues nas Estações de Coleta do SEMASA ou no ecoponto exclusivo para resíduos eletrônicos do Atrium Shopping, na Rua Giovanni Battista Pirelli, 155, Vila Homero Thon (SEMASA, [s.d.]a).
+
+As baterias seguem outro caminho. Desde 1º de outubro de 2018, as Estações de Coleta do SEMASA não recebem pilhas e baterias, que devem ser levadas aos postos da Green Eletron, entidade dos fabricantes que recebe esse material gratuitamente na cidade (SEMASA, [s.d.]b). Os dois tipos de resíduo também podem ser devolvidos ao comerciante ou ao distribuidor, que, com os fabricantes e os importadores, deve manter a logística reversa de pilhas, baterias e produtos eletroeletrônicos (BRASIL, 2010). Como os pontos de recebimento podem mudar, confira os endereços e os horários nas páginas do SEMASA e da Green Eletron antes de sair com o material.
+
+Com este plano, a equipe do SEMASA consegue retirar um dispositivo de operação sem deixá-lo energizado e sabe para onde levar cada parte dentro da rede de coleta do próprio município. O plano evita que as baterias de lítio cheguem ao lixo comum, onde podem causar incêndio no transporte, em aterros e na reciclagem (UNITED STATES ENVIRONMENTAL PROTECTION AGENCY, 2026), e que as placas eletrônicas sejam queimadas ou desmontadas de forma inadequada, o que libera substâncias tóxicas (WORLD HEALTH ORGANIZATION, 2024). Ao separar o que ainda funciona para reaproveitamento, o plano também pode reduzir a compra de peças nas próximas manutenções.
 
 ---
 
