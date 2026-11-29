@@ -1164,6 +1164,12 @@ Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, 
 
 <p align="center">Fonte: Autoria própria, com base na Figura 32, no firmware sprint-03_esp32_v03 e no código de src/servidor e de src/web.</p>
 
+&emsp;As ligações com fio usam três formas de comunicação. O I2C usa dois fios, um de dados, chamado SDA, e um de relógio, chamado SCL, que marca o ritmo da troca. O ESP32 comanda a conversa e chama cada componente por um endereço de 7 bits, e só o componente chamado responde. Por isso, o AHT10, no endereço 0x38, e o LCD, no 0x27 ou no 0x3F, dividem o mesmo par de fios. O ESP32 tem duas interfaces I2C, que trabalham no modo padrão, de 100 kbit/s, ou no modo rápido, de 400 kbit/s (ESPRESSIF SYSTEMS, 2026). O firmware usa as duas no modo padrão, uma para o AHT10 e o LCD e outra para o OLED, e procura cada tela nos dois endereços possíveis, porque o endereço muda conforme o módulo.
+
+&emsp;A UART liga dois equipamentos por dois fios, um para cada sentido, sem fio de relógio, e por isso os dois lados precisam combinar a mesma velocidade e o mesmo formato. O ESP32 tem três interfaces UART (ESPRESSIF SYSTEMS, 2026). O firmware usa a segunda para o GPS, a 9600 baud, com 8 bits de dados, sem bit de paridade e com 1 bit de parada, e a primeira para o Monitor Serial, a 115200 baud, pelo cabo USB. No GPS, o fio de saída do módulo vai ao pino de entrada do ESP32, e o contrário. Só o sentido do GPS para o ESP32 carrega dados, porque o firmware não envia comandos ao módulo.
+
+&emsp;O botão e os LEDs usam pinos digitais, que só têm dois níveis, alto, de 3,3 V, e baixo, de 0 V. O pino do botão fica em nível alto pelo resistor de pull-up interno e vai para o nível baixo quando o botão o liga ao GND. Os pinos dos LEDs são saídas, e o firmware os coloca em nível alto para acender cada LED e em nível baixo para apagá-lo. Na versão sprint-04_esp32_v04, entra mais uma ligação digital, com o HC-SR04. O ESP32 envia um pulso de 10 µs pelo GPIO 25 e mede pelo GPIO 26 a duração do pulso de eco, que é proporcional à distância. Essa ligação não aparece na Figura 32, que segue a versão testada.
+
 ### 3.3.7. Arquitetura Refinada da Solução (sprint 5)	
 
 _Descreva a revisão da arquitetura técnica da solução de forma detalhada (visão de arquitetura). <br>
