@@ -1139,6 +1139,31 @@ Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, 
 
 &emsp;Cada tela do dashboard informa a origem dos números, com Dados do banco ou Dados simulados. O caminho do ESP32 até o banco tem evidência no CT24, mas o caminho do banco até as telas ainda não tem teste de ponta a ponta com uma leitura do protótipo físico.
 
+#### Ligações e protocolos
+
+&emsp;A Tabela 13, da Seção 3.3.5, lista as ligações da visão de solução. A Figura 32 tem 14 ligações, e a Tabela 32 descreve cada uma pela visão de tecnologia, com a origem e o destino, o meio, o protocolo com os parâmetros definidos no firmware ou no servidor, o pino ou o endereço e o que trafega. As nove primeiras são ligações com fio no próprio dispositivo, e as cinco últimas passam pelo ar ou pela rede. A protoboard e os fios jumper não aparecem como uma ligação própria, porque são o suporte físico das ligações com fio.
+
+<p align="center">Tabela 32 – Ligações da arquitetura do protótipo na visão de tecnologia</p>
+
+| Ligação | Meio | Protocolo e parâmetros | Pino, endereço ou configuração | O que trafega |
+|---|---|---|---|---|
+| AHT10 e ESP32 | Com fio | I2C a 100 kHz, com o ESP32 no comando da troca | GPIO 22 (SDA) e GPIO 23 (SCL), endereço 0x38 | O pedido de medição, do ESP32 para o sensor, e a temperatura e a umidade, do sensor para o ESP32, a cada 2 s |
+| GPS NEO-6M para o ESP32 | Com fio | UART a 9600 baud, com 8 bits de dados, sem paridade e com 1 bit de parada | Saída do módulo no GPIO 19, que recebe no ESP32, e entrada do módulo no GPIO 18, que transmite no ESP32 | Mensagens de texto NMEA com a posição e a situação do receptor, lidas de forma contínua |
+| Botão para o ESP32 | Com fio | Entrada digital, com o resistor de pull-up interno do ESP32 | GPIO 27 e GND | Nível alto com o botão solto e nível baixo com o botão pressionado, aceito depois de 50 ms estável |
+| Cabo micro-USB e ESP32 | Com fio | USB, com a comunicação serial do Monitor Serial a 115200 baud | Conector micro-USB da placa | 5 V do computador, a gravação do firmware e as mensagens do Monitor Serial |
+| ESP32 para o LCD 16×2 | Com fio | I2C a 100 kHz, no mesmo barramento do AHT10 | GPIO 22 e GPIO 23, endereço 0x27 ou 0x3F | Os caracteres das duas linhas da tela, a cada 2 s |
+| ESP32 para o OLED SSD1306 | Com fio | I2C a 100 kHz, no segundo barramento do ESP32 | GPIO 16 (SDA) e GPIO 17 (SCL), endereço 0x3C ou 0x3D | A imagem inteira da tela, a cada 2 s |
+| ESP32 para os LEDs | Com fio | Saída digital, com um resistor de 220 Ω em série em cada LED | GPIO 4 (verde), GPIO 2 (amarelo) e GPIO 15 (vermelho) | Nível alto para acender e nível baixo para apagar |
+| Alimentação pela tomada e pela bateria para o ESP32 | Com fio, não testada | 5 V em corrente contínua | Conector DC, comutador X801 e regulador T8L05 do esquema elétrico v3 | Só energia, sem dados |
+| ESP32 e antena externa | Com fio | Sinal de rádio de 2,4 GHz pelo cabo da antena | Conector SMA | O sinal de Wi-Fi, nos dois sentidos |
+| Antena e rede Wi-Fi | Sem fio | Wi-Fi 802.11 b/g/n em 2,4 GHz, com o ESP32 como cliente da rede | Nome e senha da rede no arquivo de configuração do firmware | As mensagens MQTT e as consultas de horário aos servidores NTP |
+| ESP32 e broker MQTT | Sem fio até a rede local | MQTT 3.1.1 sobre TCP, porta 1883, sem TLS, QoS 0 e keep alive de 30 s | Endereço do broker no arquivo de configuração e tópicos solaris/dispositivos/RC-NN/leituras e solaris/dispositivos/RC-NN/confirmacao | O identificador e a chave na conexão, a leitura em JSON, do ESP32 para o broker, e a confirmação em JSON, do broker para o ESP32 |
+| Broker MQTT para o Supabase | Pela internet | HTTPS, pela biblioteca supabase-js 2.119.0 | Endereço do projeto e chave secreta nas variáveis de ambiente do servidor | A conferência da chave do dispositivo e a gravação de cada leitura validada |
+| Supabase para o dashboard | Pela internet | HTTPS, pela API do Supabase, com login | Endereço do projeto e chave pública nas variáveis de ambiente do dashboard | A última leitura, o histórico, os dispositivos e os cadastros |
+| Supabase para o app | Pela internet | HTTPS, pela API do Supabase, sem login | Endereço do projeto e chave pública nas variáveis de ambiente do app | O nível de conforto, a temperatura, a umidade e o horário da leitura de cada refúgio |
+
+<p align="center">Fonte: Autoria própria, com base na Figura 32, no firmware sprint-03_esp32_v03 e no código de src/servidor e de src/web.</p>
+
 ### 3.3.7. Arquitetura Refinada da Solução (sprint 5)	
 
 _Descreva a revisão da arquitetura técnica da solução de forma detalhada (visão de arquitetura). <br>
