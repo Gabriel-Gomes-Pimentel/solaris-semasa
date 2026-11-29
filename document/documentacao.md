@@ -1170,6 +1170,28 @@ Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, 
 
 &emsp;O botão e os LEDs usam pinos digitais, que só têm dois níveis, alto, de 3,3 V, e baixo, de 0 V. O pino do botão fica em nível alto pelo resistor de pull-up interno e vai para o nível baixo quando o botão o liga ao GND. Os pinos dos LEDs são saídas, e o firmware os coloca em nível alto para acender cada LED e em nível baixo para apagá-lo. Na versão sprint-04_esp32_v04, entra mais uma ligação digital, com o HC-SR04. O ESP32 envia um pulso de 10 µs pelo GPIO 25 e mede pelo GPIO 26 a duração do pulso de eco, que é proporcional à distância. Essa ligação não aparece na Figura 32, que segue a versão testada.
 
+&emsp;Na parte sem fio, o ESP32 entra na rede Wi-Fi como cliente de um ponto de acesso e não cria uma rede própria. Depois de conectado, pede a data e a hora aos servidores pool.ntp.org e time.google.com, com o fuso de Brasília, e só publica depois que o relógio está acertado, porque cada leitura leva a data e a hora da coleta. Em seguida, abre uma conexão TCP com o broker e usa o MQTT 3.1.1. Nesse protocolo, quem envia publica a mensagem em um tópico, que é um nome de canal, e o broker a entrega a quem assinou esse tópico (OASIS, 2014). O ESP32 publica no tópico de leituras e assina o tópico de confirmação, e os dois levam o identificador do próprio dispositivo. A Tabela 33 mostra uma mensagem de cada sentido.
+
+<p align="center">Tabela 33 – Mensagens MQTT enviadas e recebidas pelo ESP32</p>
+
+| Item | Mensagem enviada, com a leitura | Mensagem recebida, com a confirmação |
+|---|---|---|
+| Sentido | Do ESP32 para o broker | Do broker para o ESP32 |
+| Tópico | solaris/dispositivos/RC-90/leituras | solaris/dispositivos/RC-90/confirmacao |
+| Quando acontece | A cada 30 s, ou antes, pelo botão, com no mínimo 3 s entre dois envios | Depois que o broker grava a leitura ou a reconhece como duplicada |
+| Conteúdo | {"id":"RC-90","temperatura_c":23.37,"umidade_pct":58.88,"coletada_em":"2026-11-18T20:21:39-03:00","estado_operacional":"em_operacao"} | {"situacao":"registrada","coletada_em":"2026-11-18T20:21:39-03:00"} |
+| QoS | 0 | 0 |
+| Retenção no broker | Desligada | Desligada |
+| Origem do exemplo | Primeira publicação do CT24, copiada do Monitor Serial | Montada pela regra do broker para a mesma leitura, porque a recepção na placa ainda não foi testada |
+
+<p align="center">Fonte: Autoria própria, com base no registro do CT24 (Seção 3.4.3), no firmware sprint-03_esp32_v03 e no arquivo src/servidor/mqtt.mjs.</p>
+
+&emsp;A mensagem enviada é um JSON com cinco campos, que são o identificador do dispositivo, a temperatura em graus Celsius e a umidade relativa em porcentagem, com duas casas decimais, a data e a hora da coleta com o fuso e o estado operacional. O exemplo tem 133 bytes, abaixo do espaço de 256 bytes que o firmware reserva para a mensagem e do limite de 512 bytes do broker. Na falha do AHT10, a mensagem tem o mesmo formato, com a temperatura e a umidade nulas e o estado *falha_sensor*, como em {"id":"RC-90","temperatura_c":null,"umidade_pct":null,"coletada_em":"2026-11-18T20:21:39-03:00","estado_operacional":"falha_sensor"}. Esse formato sai do código, e o CT32, que registra a mensagem real, ainda não foi executado.
+
+&emsp;As duas mensagens usam o QoS 0, o nível de entrega mais simples do MQTT. Nele, a mensagem chega no máximo uma vez, quem recebe não responde e quem envia não tenta de novo (OASIS, 2014). A biblioteca PubSubClient só publica nesse nível (O’LEARY, [s.d.]), e por isso o dispositivo só sabe que a leitura chegou ao banco pela mensagem de confirmação, que o servidor publica depois de gravar. As duas mensagens também saem com a retenção desligada, e o broker não guarda a última mensagem para quem assinar o tópico depois (OASIS, 2014). O broker recusa uma publicação com retenção ligada.
+
+&emsp;A conexão usa um keep alive de 30 s. O ESP32 precisa mandar algum pacote ao broker dentro desse intervalo, e o broker encerra a conexão quando passa uma vez e meia esse tempo, 45 s, sem receber nada (OASIS, 2014). Quando a rede cai, o firmware tenta voltar ao Wi-Fi a cada 10 s e ao broker a cada 5 s, e, na volta, assina de novo o tópico de confirmação. Nesse período, a medição, as telas e os LEDs continuam, mas as leituras não publicadas se perdem, porque o firmware guarda só a última leitura e não mantém uma fila de envio. O mesmo acontece quando o broker não consegue gravar no banco, porque ele fecha a conexão e o firmware não reenvia a mensagem recusada. O CT30 registrou a continuidade da informação local com o servidor desligado, e o CT29, da queda do Wi-Fi, ainda não foi executado (Seção 3.4.3).
+
 ### 3.3.7. Arquitetura Refinada da Solução (sprint 5)	
 
 _Descreva a revisão da arquitetura técnica da solução de forma detalhada (visão de arquitetura). <br>
