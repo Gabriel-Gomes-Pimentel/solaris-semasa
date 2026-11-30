@@ -32,10 +32,11 @@ const PERIODOS: { valor: Periodo; rotulo: string }[] = [
 ];
 
 const indice = (n: number): CSSProperties => ({ "--i": n }) as CSSProperties;
-const OPCOES = [...refugios].sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
 
 export function Historico({ refugioInicial }: { refugioInicial: string | null }) {
-  const [refugioId, setRefugioId] = useState(OPCOES.some((r) => r.id === refugioInicial) ? refugioInicial! : "refugio-001");
+  // Montada a cada desenho: com o banco, a lista só existe depois da leitura e muda quando um refúgio é cadastrado.
+  const opcoes = [...refugios].sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+  const [refugioId, setRefugioId] = useState(opcoes.some((r) => r.id === refugioInicial) ? refugioInicial! : "refugio-001");
   const [periodo, setPeriodo] = useState<Periodo>("7d");
   const [medida, setMedida] = useState<Medida>("temperatura");
   const [inicio, setInicio] = useState(primeiroDia());
@@ -92,7 +93,7 @@ export function Historico({ refugioInicial }: { refugioInicial: string | null })
         <label className="campo-filtro painel-texto-tabela">
           <span>Refúgio</span>
           <select className="campo" value={refugioId} onChange={(e) => setRefugioId(e.target.value)}>
-            {OPCOES.map((r) => <option key={r.id} value={r.id}>{r.nome}</option>)}
+            {opcoes.map((r) => <option key={r.id} value={r.id}>{r.nome}</option>)}
           </select>
         </label>
         <div className="campo-filtro painel-texto-tabela" role="group" aria-label="Medida">

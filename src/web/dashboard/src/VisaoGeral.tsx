@@ -17,6 +17,7 @@ import {
 import type { CSSProperties } from "react";
 import { AvisoOficial, SeloNivel, SeloStatus } from "./refugios/Selos.tsx";
 import { ORIGEM_DOS_DADOS } from "./dados/banco.ts";
+import { dataBr } from "./dispositivos/Dispositivos.tsx";
 
 /** Uma linha da tabela, com os valores já calculados. */
 interface LinhaRefugio {
@@ -43,7 +44,7 @@ export function VisaoGeral() {
   return (
     <>
       <header className="cabecalho revela">
-        <p className="painel-texto-sobrelinha sobrelinha">Hoje, 29/10/2026</p>
+        <p className="painel-texto-sobrelinha sobrelinha">Hoje, {dataBr(AGORA.slice(0, 10))}</p>
         <h1 className="painel-texto-titulo">Visão geral dos refúgios</h1>
         <p className="painel-texto-tabela apoio">Base do protótipo · {ORIGEM_DOS_DADOS.toLowerCase()} · atualizado às {horaDe(AGORA)}</p>
       </header>

@@ -42,7 +42,7 @@ export function Dispositivos() {
     <>
       <header className="cabecalho cabecalho-com-acoes revela">
         <div>
-          <p className="painel-texto-sobrelinha sobrelinha">Hoje, 29/10/2026</p>
+          <p className="painel-texto-sobrelinha sobrelinha">Hoje, {dataBr(AGORA.slice(0, 10))}</p>
           <h1 className="painel-texto-titulo">Dispositivos</h1>
           <p className="painel-texto-tabela apoio">Atualizado às {horaDe(AGORA)}. {ORIGEM_DOS_DADOS}. Um dispositivo fica sem comunicação após 2 intervalos de envio (2 min) sem mandar dado.</p>
         </div>

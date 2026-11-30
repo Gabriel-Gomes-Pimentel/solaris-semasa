@@ -9,6 +9,7 @@ import { Grafico } from "./Grafico.tsx";
 import { AvisoOficial, SeloNivel, SeloStatus } from "./Selos.tsx";
 import { dataHoraDe, haQuanto, leiturasDeHoje, montarLinha, ultimaLeituraValida } from "./logica.ts";
 import { ORIGEM_DOS_DADOS } from "../dados/banco.ts";
+import { dataBr } from "../dispositivos/Dispositivos.tsx";
 
 const SITUACAO = { ativo: "Ativo", inativo: "Inativo", em_manutencao: "Em manutenção" } as const;
 const grau = (n: number | null | undefined) => (n == null ? "—" : `${formatarNumero(n)} °C`);
@@ -64,13 +65,13 @@ export function DetalheRefugio({ id }: { id: string }) {
       <section className="indicadores revela" style={indice(3)} aria-label="Leitura agora">
         <div className="cartao"><p className="painel-texto-rotulo-medio rotulo">No refúgio agora</p><p className="painel-texto-indicador">{atual ? grau(l?.temperatura_c) : "—"}</p></div>
         <div className="cartao"><p className="painel-texto-rotulo-medio rotulo">Na rua</p><p className="painel-texto-indicador">{atual ? grau(l?.temperatura_rua_c) : "—"}</p>{linha.diferenca != null ? <p className="painel-texto-tabela apoio">Refúgio {formatarNumero(Math.abs(linha.diferenca))} °C {linha.diferenca > 0 ? "mais quente" : "mais fresco"} que a rua</p> : null}</div>
-        <div className="cartao"><p className="painel-texto-rotulo-medio rotulo">Umidade do ar</p><p className="painel-texto-indicador">{atual && l?.umidade_pct != null ? `${l.umidade_pct}%` : "—"}</p></div>
+        <div className="cartao"><p className="painel-texto-rotulo-medio rotulo">Umidade do ar</p><p className="painel-texto-indicador">{atual && l?.umidade_pct != null ? `${formatarNumero(l.umidade_pct)}%` : "—"}</p></div>
         <div className="cartao">
           <p className="painel-texto-rotulo-medio rotulo">Última leitura válida</p>
           <p className="painel-texto-indicador">{valida ? grau(valida.temperatura_c) : atual && l ? horaDe(l.coletada_em) : "—"}</p>
           <p className="painel-texto-tabela apoio">
             {valida
-              ? `${valida.umidade_pct}% · ${dataHoraDe(valida.coletada_em)} · desatualizada`
+              ? `${formatarNumero(valida.umidade_pct!)}% · ${dataHoraDe(valida.coletada_em)} · desatualizada`
               : atual && l
                 ? `${haQuanto(l.coletada_em)} · atual`
                 : "Sem leitura válida registrada"}
@@ -84,7 +85,7 @@ export function DetalheRefugio({ id }: { id: string }) {
             <h2 id="titulo-grafico" className="painel-texto-secao">Temperatura hoje</h2>
             <a className="link-linha painel-texto-tabela-forte" href={`#/historico/${refugio.id}`}>Ver histórico completo ›</a>
           </div>
-          <p className="painel-texto-tabela apoio">Leituras de 29/10; sem leitura, o gráfico mostra uma lacuna em vez de ligar os pontos.</p>
+          <p className="painel-texto-tabela apoio">Leituras de {dataBr(AGORA.slice(0, 10)).slice(0, 5)}; sem leitura, o gráfico mostra uma lacuna em vez de ligar os pontos.</p>
           <Grafico leituras={leiturasDeHoje(refugio.id)} nome={refugio.nome} />
         </section>
 

@@ -7,7 +7,7 @@ import { useState, type CSSProperties } from "react";
 import { AGORA, dispositivos, horaDe } from "@solaris/compartilhado";
 import type { Perfil } from "@solaris/compartilhado";
 import { chaveRevogada, revogarChave, rotacionarChave } from "../dados/armazem.ts";
-import { MODO_BANCO, chaveRevogadaNoBanco, trocarChaveNoBanco } from "../dados/banco.ts";
+import { MODO_BANCO, ORIGEM_DOS_DADOS, chaveRevogadaNoBanco, trocarChaveNoBanco } from "../dados/banco.ts";
 import { dataHoraDe, haQuanto } from "../refugios/logica.ts";
 import { SeloDoDispositivo, dataBr } from "./Dispositivos.tsx";
 import { montarLinhaDispositivo, sensoresDe } from "./logica.ts";
@@ -98,7 +98,7 @@ export function DetalheDispositivo({ id, perfil }: { id: string; perfil: Perfil 
         <div>
           <h1 className="painel-texto-titulo">Dispositivo {d.id} <SeloDoDispositivo l={l} /></h1>
           <p className="painel-texto-tabela apoio">
-            <a className="link-linha" href={`#/refugios/${l.refugio.id}`}>{l.refugio.nome}</a> · {d.localizacao_descritiva} · Atualizado às {horaDe(AGORA)}. Dados simulados.
+            <a className="link-linha" href={`#/refugios/${l.refugio.id}`}>{l.refugio.nome}</a> · {d.localizacao_descritiva} · Atualizado às {horaDe(AGORA)}. {ORIGEM_DOS_DADOS}.
           </p>
         </div>
         <a className="botao botao-secundario painel-texto-corpo-forte" href="#/dispositivos">Voltar à lista</a>

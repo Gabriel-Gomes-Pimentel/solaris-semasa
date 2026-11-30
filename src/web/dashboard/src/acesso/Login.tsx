@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useAnimationControls } from "framer-motion";
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { usuarios } from "@solaris/compartilhado";
 import { CURVA, botao } from "../movimento.ts";
+import { MODO_BANCO } from "../dados/banco.ts";
 import { SENHA_DE_DEMONSTRACAO, entrarNoPainel, type MotivoDeFalha, type Sessao } from "./autenticacao.ts";
 import type { MotivoDeEntrada } from "./rotas.ts";
 
@@ -74,7 +75,7 @@ export function Login({ motivo, aoEntrar }: Props) {
             <li>Sensores sem comunicação e manutenção</li>
           </ul>
         </div>
-        <p className="painel-texto-tabela revela" style={{ "--i": 2 } as CSSProperties}>Protótipo com dados simulados. Nenhum dado real ou pessoal é usado.</p>
+        <p className="painel-texto-tabela revela" style={{ "--i": 2 } as CSSProperties}>{MODO_BANCO ? "Protótipo do projeto Solaris. Não é um canal de alerta oficial." : "Protótipo com dados simulados. Nenhum dado real ou pessoal é usado."}</p>
       </section>
 
       <main className="entrada-formulario">
@@ -154,32 +155,34 @@ export function Login({ motivo, aoEntrar }: Props) {
           </p>
         </motion.form>
 
-        <details className="demonstracao painel-texto-tabela revela" style={{ "--i": 1 } as CSSProperties}>
-          <summary className="painel-texto-tabela-forte">Protótipo: contas de demonstração</summary>
-          <p>
-            Senha de todas: <code>{SENHA_DE_DEMONSTRACAO}</code> (não é uma senha real; é só para testar).
-          </p>
-          <ul>
-            {usuarios.map((u) => (
-              <li key={u.id}>
-                <span>
-                  <code>{u.email}</code> · {u.perfil === "administracao" ? "Administração" : "Consulta"}
-                </span>
-                <button
-                  className="botao-texto painel-texto-tabela-forte"
-                  type="button"
-                  onClick={() => {
-                    setEmail(u.email);
-                    setSenha(SENHA_DE_DEMONSTRACAO);
-                    setErro(null);
-                  }}
-                >
-                  Usar
-                </button>
-              </li>
-            ))}
-          </ul>
-        </details>
+        {MODO_BANCO ? null : (
+          <details className="demonstracao painel-texto-tabela revela" style={{ "--i": 1 } as CSSProperties}>
+            <summary className="painel-texto-tabela-forte">Protótipo: contas de demonstração</summary>
+            <p>
+              Senha de todas: <code>{SENHA_DE_DEMONSTRACAO}</code> (não é uma senha real; é só para testar).
+            </p>
+            <ul>
+              {usuarios.map((u) => (
+                <li key={u.id}>
+                  <span>
+                    <code>{u.email}</code> · {u.perfil === "administracao" ? "Administração" : "Consulta"}
+                  </span>
+                  <button
+                    className="botao-texto painel-texto-tabela-forte"
+                    type="button"
+                    onClick={() => {
+                      setEmail(u.email);
+                      setSenha(SENHA_DE_DEMONSTRACAO);
+                      setErro(null);
+                    }}
+                  >
+                    Usar
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
       </main>
     </div>
   );

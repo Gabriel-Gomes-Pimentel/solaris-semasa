@@ -8,6 +8,7 @@ import { MapaSobDemanda } from "../MapaSobDemanda.tsx";
 import { AvisoOficial, SeloNivel, SeloStatus } from "./Selos.tsx";
 import { bairros, filtrar, SEM_FILTROS, temFiltro, todasAsLinhas, type Filtros, type FiltroNivel, type FiltroStatus } from "./logica.ts";
 import { ORIGEM_DOS_DADOS } from "../dados/banco.ts";
+import { dataBr } from "../dispositivos/Dispositivos.tsx";
 
 const Mapa = lazy(() => import("./Mapa.tsx").then((m) => ({ default: m.Mapa })));
 
@@ -45,7 +46,7 @@ export function Refugios({ vista, aoMudarVista, filtros, aoMudarFiltros }: Props
     <>
       <header className="cabecalho cabecalho-com-acoes revela">
         <div>
-          <p className="painel-texto-sobrelinha sobrelinha">Hoje, 29/10/2026</p>
+          <p className="painel-texto-sobrelinha sobrelinha">Hoje, {dataBr(AGORA.slice(0, 10))}</p>
           <h1 className="painel-texto-titulo">Refúgios</h1>
           <p className="painel-texto-tabela apoio" aria-live="polite">
             {linhas.length === todas.length
@@ -139,7 +140,7 @@ export function Refugios({ vista, aoMudarVista, filtros, aoMudarFiltros }: Props
                     <td>{x.refugio.bairro}</td>
                     <td><SeloNivel nivel={x.nivel} /></td>
                     <td className="numero">{atual && l?.temperatura_c != null ? `${formatarNumero(l.temperatura_c)} °C` : "—"}</td>
-                    <td className="numero">{atual && l?.umidade_pct != null ? `${l.umidade_pct}%` : "—"}</td>
+                    <td className="numero">{atual && l?.umidade_pct != null ? `${formatarNumero(l.umidade_pct)}%` : "—"}</td>
                     <td className="numero">{atual && l?.temperatura_rua_c != null ? `${formatarNumero(l.temperatura_rua_c)} °C` : "—"}</td>
                     <td className="numero">{x.diferenca != null ? `${x.diferenca > 0 ? "+" : x.diferenca < 0 ? "−" : ""}${formatarNumero(Math.abs(x.diferenca))} °C` : "—"}</td>
                     <td>

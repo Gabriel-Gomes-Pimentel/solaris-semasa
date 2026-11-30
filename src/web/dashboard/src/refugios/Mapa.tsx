@@ -26,7 +26,7 @@ function motivoDeAtencao(l: LinhaRefugio): string {
   if (l.status === "sem_comunicacao") return `Sem comunicação desde ${hora}`;
   if (l.status === "falha_sensor") return `Falha de sensor informada às ${hora}`;
   const u = l.refugio.leitura?.umidade_pct;
-  return `${l.nivel ? ROTULO_NIVEL[l.nivel] : ""} · ${formatarNumero(l.refugio.leitura!.temperatura_c!)} °C · umidade ${u}%`;
+  return `${l.nivel ? ROTULO_NIVEL[l.nivel] : ""} · ${formatarNumero(l.refugio.leitura!.temperatura_c!)} °C · umidade ${u == null ? "—" : formatarNumero(u)}%`;
 }
 
 const ESCAPE: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" };
@@ -163,7 +163,7 @@ export function Mapa({ linhas, modo }: Props) {
           <dl className="medidas painel-texto-tabela">
             <div><dt>No refúgio</dt><dd className="painel-texto-corpo-forte">{atual && l?.temperatura_c != null ? `${formatarNumero(l.temperatura_c)} °C` : "—"}</dd></div>
             <div><dt>Na rua</dt><dd className="painel-texto-corpo-forte">{atual && l?.temperatura_rua_c != null ? `${formatarNumero(l.temperatura_rua_c)} °C` : "—"}</dd></div>
-            <div><dt>Umidade</dt><dd className="painel-texto-corpo-forte">{atual && l?.umidade_pct != null ? `${l.umidade_pct}%` : "—"}</dd></div>
+            <div><dt>Umidade</dt><dd className="painel-texto-corpo-forte">{atual && l?.umidade_pct != null ? `${formatarNumero(l.umidade_pct)}%` : "—"}</dd></div>
           </dl>
           <p className="painel-texto-tabela apoio">
             <SeloStatus status={selecionada.status} /> {selecionada.dispositivo.id} · última leitura {l ? horaDe(l.coletada_em) : "—"}
