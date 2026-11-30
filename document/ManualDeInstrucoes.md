@@ -21,7 +21,9 @@
 | 25/11/2026 | 0.7 | Mariana Pires de Carvalho Moussa | Preenchimento do grupo Baterias e linha da bateria da Tabela 4, com vida útil, descarte seguro e riscos |
 | 26/11/2026 | 0.8 | Mariana Pires de Carvalho Moussa | Preenchimento do grupo Sinalização, montagem e botão da Tabela 4 e registro da situação do gabinete |
 | 26/11/2026 | 0.9 | Gabriel Gomes Pimentel | Preenchimento do grupo Alimentação pela tomada e pelo USB da Tabela 4 |
-| 26/11/2026 | 0.10 | Kaylan Alexandre de Paula Sathler | Requisitos de rede Wi-Fi e de acesso ao broker MQTT na Seção 1.2, no lugar do rascunho da Sprint 3; porta, TLS e tópicos ficam para o card #208 |
+| 27/11/2026 | 0.10 | Gabriel Gomes Pimentel | Inclusão dos pontos de descarte em Santo André e do fechamento da Seção 6 |
+| 27/11/2026 | 0.11 | Mariana Pires de Carvalho Moussa | Inclusão da Tabela 5 com o quadro de riscos do descarte incorreto na Seção 6 |
+| 26/11/2026 | 0.12 | Kaylan Alexandre de Paula Sathler | Requisitos de rede Wi-Fi e de acesso ao broker MQTT na Seção 1.2, no lugar do rascunho da Sprint 3; porta, TLS e tópicos ficam para o card #208 |
 
 ---
 
@@ -236,6 +238,27 @@ A Tabela 4 reúne os materiais da montagem atual do Solaris, com os mesmos núme
 
 <p align="center">Fonte: Autoria própria (2026), com base na Tabela 1 da Seção 1.1 deste manual e nas fontes citadas.</p>
 
+A Tabela 5 resume os riscos que exigem mais atenção durante a retirada e o descarte dos materiais. Ela complementa a Tabela 4 ao relacionar cada situação de descarte incorreto com uma consequência compreensível, sem substituir as orientações específicas de acondicionamento e entrega.
+
+<p align="center">Tabela 5 – Riscos do descarte incorreto dos materiais do dispositivo</p>
+
+| Nível de atenção | Materiais relacionados | Situação de descarte incorreto | Possível consequência |
+| :--- | :--- | :--- | :--- |
+| Maior | Duas baterias de lítio 18650 | Deixar os terminais em contato com metais, misturar as células soltas com outros resíduos, perfurar, esmagar ou transportar uma bateria danificada sem orientação do ponto de recebimento. | Pode ocorrer curto-circuito, aquecimento, incêndio ou explosão. O contato com o conteúdo de uma célula danificada também pode irritar ou queimar a pele e os olhos. O descarte comum ainda impede a recuperação de materiais como lítio e cobalto (SAMSUNG SDI, [s.d.]b; UNITED STATES ENVIRONMENTAL PROTECTION AGENCY, 2026). |
+| Maior | ESP32, sensor AHT10, GPS, telas, placas da fonte e do comutador, regulador e diodo | Jogar no lixo comum, quebrar, queimar ou desmontar de forma inadequada para separar as peças. | Resíduos eletrônicos podem liberar substâncias perigosas, incluindo chumbo, e contaminar o ar, o solo e a água. A exposição a essas substâncias pode prejudicar a saúde, especialmente quando há queima ou processamento informal (WORLD HEALTH ORGANIZATION, 2024). |
+| Maior durante o manuseio | Receptáculo da rede, fonte chaveada, conector, comutador e chave ON-OFF | Soltar fios, abrir a fonte ou manusear as peças enquanto a tomada, o USB ou as baterias ainda estiverem conectados. | Partes do dispositivo podem permanecer energizadas e provocar choque elétrico ou outro acidente. A fonte deve ser desconectada de modo que não possa ser religada por engano e uma falha interna deve ser examinada por pessoa qualificada (MEAN WELL, [s.d.]). |
+| Atenção | Telas LCD e OLED, LEDs, resistores, fios, conectores, chave e botão | Colocar peças com vidro trincado ou terminais expostos soltas em sacos e recipientes. | O vidro pode causar cortes, e os terminais podem perfurar embalagens e machucar quem manuseia ou transporta o resíduo. |
+| Ambiental e material | Antena, cabo USB, protoboard, fios jumper, LEDs, resistores e botão | Descartar no lixo comum, queimar cabos para retirar o cobre ou jogar fora componentes que ainda funcionam. | A queima pode liberar substâncias tóxicas, enquanto o descarte comum impede o reaproveitamento de cobre, metais, plástico e componentes funcionais (WORLD HEALTH ORGANIZATION, 2024). |
+| Não se aplica nesta versão | Gabinete | Presumir um material e definir seu descarte antes da fabricação. | O protótipo ainda não possui gabinete. A orientação só pode ser definida depois que o material da peça for escolhido e registrado. |
+
+<p align="center">Fonte: Autoria própria (2026), com base em Samsung SDI ([s.d.]b), United States Environmental Protection Agency (2026), World Health Organization (2024) e Mean Well ([s.d.]).</p>
+
+Em Santo André, o destino de cada parte depende do grupo de material da Tabela 4. Os resíduos eletroeletrônicos reúnem os grupos Placa e módulos eletrônicos, Alimentação pela tomada e pelo USB e Sinalização, montagem e botão, além do regulador T8L05 e do diodo zener. Eles podem ser entregues nas Estações de Coleta do SEMASA ou no ecoponto exclusivo para resíduos eletrônicos do Atrium Shopping, na Rua Giovanni Battista Pirelli, 155, Vila Homero Thon (SEMASA, [s.d.]a).
+
+As baterias seguem outro caminho. Desde 1º de outubro de 2018, as Estações de Coleta do SEMASA não recebem pilhas e baterias, que devem ser levadas aos postos da Green Eletron, entidade dos fabricantes que recebe esse material gratuitamente na cidade (SEMASA, [s.d.]b). Os dois tipos de resíduo também podem ser devolvidos ao comerciante ou ao distribuidor, que, com os fabricantes e os importadores, deve manter a logística reversa de pilhas, baterias e produtos eletroeletrônicos (BRASIL, 2010). Como os pontos de recebimento podem mudar, confira os endereços e os horários nas páginas do SEMASA e da Green Eletron antes de sair com o material.
+
+Com este plano, a equipe do SEMASA consegue retirar um dispositivo de operação sem deixá-lo energizado e sabe para onde levar cada parte dentro da rede de coleta do próprio município. O plano evita que as baterias de lítio cheguem ao lixo comum, onde podem causar incêndio no transporte, em aterros e na reciclagem (UNITED STATES ENVIRONMENTAL PROTECTION AGENCY, 2026), e que as placas eletrônicas sejam queimadas ou desmontadas de forma inadequada, o que libera substâncias tóxicas (WORLD HEALTH ORGANIZATION, 2024). Ao separar o que ainda funciona para reaproveitamento, o plano também pode reduzir a compra de peças nas próximas manutenções.
+
 ---
 
 ## 7. Troubleshooting
@@ -248,7 +271,7 @@ A Tabela 4 reúne os materiais da montagem atual do Solaris, com os mesmos núme
 
 Liste as situações de falha mais comuns da sua solução (tais como falta de conectividade, falta de bateria, componente inoperante etc.) e indique ações para solução desses problemas.
 
-**Tabela 5 – Problemas comuns e soluções**
+<p align="center">Tabela 6 – Problemas comuns e soluções</p>
 
 | # | Problema | Possível Solução |
 | :---: | :--- | :--- |
