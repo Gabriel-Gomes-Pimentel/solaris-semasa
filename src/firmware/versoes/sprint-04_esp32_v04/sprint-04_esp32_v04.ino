@@ -650,7 +650,8 @@ void classificarEstadoClimatico() {
 }
 
 // Atualiza os LEDs com uma única indicação por vez: primeiro desliga todas as saídas
-// e depois acende a correspondente ao estado climático. Sem presença, mantém todos apagados.
+// e depois acende a correspondente ao estado climático. A falha do sensor é indicada
+// independentemente da presença; os estados ambientais dependem da detecção de presença.
 // Verde = CONFORTAVEL; amarelo = ATENCAO; vermelho = GRAVE.
 // Em FALHA_SENSOR, o amarelo pisca para indicar que a leitura do AHT10 não é válida.
 void atualizarLEDs() {
@@ -659,12 +660,23 @@ void atualizarLEDs() {
   digitalWrite(PIN_LED_AMARELO, LOW);
   digitalWrite(PIN_LED_VERMELHO, LOW);
 
-  // A presença controla se a sinalização visual fica ativa.
+  // A falha precisa continuar visível mesmo sem presença, pois indica indisponibilidade do sensor.
+  if (estadoClimaAtual == FALHA_SENSOR) {
+    if (millis() - instanteUltimaPiscadaMs >= INTERVALO_PISCADA_LED_MS) {
+      instanteUltimaPiscadaMs = millis();
+      ledAmareloAceso = !ledAmareloAceso;
+    }
+
+    digitalWrite(PIN_LED_AMARELO, ledAmareloAceso);
+    return;
+  }
+
+  // Somente as indicações ambientais são condicionadas à presença detectada.
   if (!telasLigadasPorPresenca) {
     return;
   }
 
-  // Cada estado aciona uma saída; a falha usa o LED amarelo em padrão intermitente.
+  // Com leitura válida, cada estado ambiental aciona apenas a sua saída.
   switch (estadoClimaAtual) {
     case CONFORTAVEL:
       digitalWrite(PIN_LED_VERDE, HIGH);
@@ -679,12 +691,7 @@ void atualizarLEDs() {
       break;
 
     case FALHA_SENSOR:
-      if (millis() - instanteUltimaPiscadaMs >= INTERVALO_PISCADA_LED_MS) {
-        instanteUltimaPiscadaMs = millis();
-        ledAmareloAceso = !ledAmareloAceso;
-      }
-
-      digitalWrite(PIN_LED_AMARELO, ledAmareloAceso);
+      // Tratado antes da verificação de presença para não ocultar a falha do sensor.
       break;
   }
 }
