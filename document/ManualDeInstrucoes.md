@@ -137,7 +137,7 @@ A **Tabela 4** lista os materiais usados para montar o dispositivo, com a quanti
 | Circuito | Placa ESP32 DevKit com o módulo ESP-32U (item 1) | 1 | Recebe as ligações das outras peças e executa o programa do dispositivo. |
 | Circuito | Sensor AHT10 (item 2) | 1 | Mede a temperatura e a umidade do ar. |
 | Circuito | Módulo GPS GY-GPS6MV2 com antena (item 3) | 1 | Envia dados de localização à placa. Os testes ainda não demonstraram uma posição válida. |
-| Circuito | Tela LCD 16×2 com módulo I²C (item 4) | 1 | Escreve a temperatura, a umidade e o nível de conforto. |
+| Circuito | Tela LCD 16×2 com módulo de 4 fios (item 4) | 1 | Escreve a temperatura, a umidade e o nível de conforto. |
 | Circuito | Tela OLED 0,96″ (item 5) | 1 | Mostra a temperatura, a umidade, o nível e um rosto. |
 | Circuito | LEDs de 5 mm: verde, amarelo e vermelho (item 6) | 3 (1 de cada) | Indicam o nível de conforto pela cor. |
 | Circuito | Resistores de 220 Ω (item 7) | 3 | Um para cada LED, para limitar a corrente e não queimar o LED. |
@@ -152,7 +152,7 @@ A **Tabela 4** lista os materiais usados para montar o dispositivo, com a quanti
 
 *Fonte: Autoria própria (2026), com base na Tabela 1 da Seção 1.1 deste manual.*
 
-Para montar e testar o circuito, use somente o **cabo USB** como fonte de energia. A alimentação por tomada e bateria usa a rede elétrica de **220 V** e **baterias de lítio**, ainda não foi testada e só deve ser montada por uma pessoa habilitada.
+Para montar e testar o circuito, use somente o **cabo USB** como fonte de energia. A alimentação por tomada e bateria usa a rede elétrica de **127 V ou 220 V** e **baterias de lítio**, ainda não foi testada e só deve ser montada por uma pessoa habilitada.
 
 ### 2.2. Ferramentas
 
@@ -168,7 +168,7 @@ O encaixe na protoboard não exige solda. Separe:
 1. **Desligue toda a energia** antes de mexer nas ligações: tire o cabo USB, tire o cabo da tomada, desligue a chave ON-OFF e retire as baterias, quando a montagem tiver esses itens.
 2. **Não mexa nas ligações da rede elétrica nem das baterias** sem a orientação de uma pessoa habilitada.
 3. **Monte sobre uma mesa limpa, seca e que não conduza eletricidade**, como uma mesa de madeira, sem líquidos e sem pedaços de metal por perto.
-4. **Confira a tensão de cada peça antes de ligar:** o sensor AHT10 e o módulo GPS usam **3,3 V**, e a tela LCD usa **5 V**. Todas as peças compartilham o **GND**, que é o ponto de retorno da energia. Ligar uma peça na tensão errada pode danificá-la.
+4. **Confira a tensão das peças principais antes de ligar:** o sensor AHT10 e o módulo GPS usam **3,3 V**, e a tela LCD usa **5 V**. Todas as peças compartilham o **GND**, que é o ponto de retorno da energia. Ligar uma peça na tensão errada pode danificá-la.
 5. **Não ligue um LED sem o resistor** de 220 Ω, porque ele pode queimar.
 6. **Segure as placas pelas bordas** e não force os encaixes, para não entortar os pinos.
 7. **Mantenha os terminais das baterias longe de objetos de metal** e não use uma bateria amassada, furada, estufada ou vazando.
