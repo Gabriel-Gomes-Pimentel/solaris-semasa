@@ -276,7 +276,7 @@ Liste as situações de falha mais comuns da sua solução (tais como falta de c
 | # | Problema | Possível Solução |
 | :---: | :--- | :--- |
 | **1** | Falta de conectividade com a rede Wi-Fi | Verificar se as credenciais cadastradas estão corretas e aproximar o dispositivo do roteador. |
-| **2** | Perda de comunicação com o Broker MQTT | Checar o endereço e a porta do servidor (Seção 1.2) e reiniciar o dispositivo. |
+| **2** | Perda de comunicação com o Broker MQTT | Checar o endereço do servidor (Seção 1.2) e reiniciar o dispositivo. |
 | **3** | Sensor apresentando dados zerados ou inconsistentes | Verificar se há fios jumper soltos no circuito (Seção 2, quando escrita). |
 | **4** | Dispositivo não liga / Ausência de energia | Verificar a integridade dos cabos de alimentação, tomada ou nível de carga da bateria. |
 
