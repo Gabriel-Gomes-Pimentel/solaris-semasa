@@ -104,6 +104,7 @@
 // MQTT
 #define KEEPALIVE_MQTT_S 30
 #define TIMEOUT_SOCKET_MQTT_S 2
+#define TIMEOUT_CONEXAO_MQTT_MS 1000   // o laço fica parado enquanto a conexão não responde (o padrão do ESP32 é 3 s)
 #define TAMANHO_BUFFER_MQTT_BYTES 256
 
 LiquidCrystal_I2C lcdNoEndereco0x27(ENDERECO_LCD_PRINCIPAL, COLUNAS_LCD, LINHAS_LCD);
@@ -1098,6 +1099,7 @@ void imprimirMensagensDePartida() {
 void iniciarTemporizadores() {
   clienteMQTT.setBufferSize(TAMANHO_BUFFER_MQTT_BYTES);
   clienteMQTT.setCallback(aoReceberMensagemMQTT);
+  clienteWiFi.setConnectionTimeout(TIMEOUT_CONEXAO_MQTT_MS);
 
   instanteUltimaTentativaWiFiMs = millis() - INTERVALO_RECONEXAO_WIFI_MS;
   instanteUltimaTentativaMQTTMs = millis() - INTERVALO_RECONEXAO_MQTT_MS;
