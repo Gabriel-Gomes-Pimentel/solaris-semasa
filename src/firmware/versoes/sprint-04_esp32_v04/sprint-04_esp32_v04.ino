@@ -66,8 +66,10 @@
 #define PIN_LED_AMARELO 2
 #define PIN_LED_VERDE 4
 
-// Botão entre GPIO 27 e GND, usando o pull-up interno.
+// GPIO 27 envia a leitura e GPIO 14 reinicia o ESP32; em ambos, pressionado = HIGH.
+// Não conecte 5 V diretamente: use divisor de tensão/conversor para limitar o GPIO a 3,3 V.
 #define PIN_BOTAO 27
+#define PIN_BOTAO_RESET 14
 #define PIN_ULTRASSOM_TRIG 25
 #define PIN_ULTRASSOM_ECHO 26  // HC-SR04 ECHO fornece 5 V: use divisor ou conversor para 3,3 V.
 #define DISTANCIA_MAXIMA_PRESENCA_CM 100.0f
@@ -104,7 +106,6 @@
 // MQTT
 #define KEEPALIVE_MQTT_S 30
 #define TIMEOUT_SOCKET_MQTT_S 2
-#define TIMEOUT_CONEXAO_MQTT_MS 1000   // o laço fica parado enquanto a conexão não responde (o padrão do ESP32 é 3 s)
 #define TAMANHO_BUFFER_MQTT_BYTES 256
 
 LiquidCrystal_I2C lcdNoEndereco0x27(ENDERECO_LCD_PRINCIPAL, COLUNAS_LCD, LINHAS_LCD);
@@ -133,7 +134,7 @@ enum EstadoClima {
 class BotaoComDebounce {
   private:
     uint8_t pino;
-    bool leituraBrutaAnterior = HIGH;
+    bool leituraBrutaAnterior = LOW;
     bool estadoEstavel = false;
     unsigned long instanteMudancaMs = 0;
 
@@ -142,9 +143,9 @@ class BotaoComDebounce {
     // Parâmetro: numeroPino, o GPIO onde o botão está ligado.
     void iniciar(uint8_t numeroPino) {
       pino = numeroPino;
-      pinMode(pino, INPUT_PULLUP);
+      pinMode(pino, INPUT_PULLDOWN);
       leituraBrutaAnterior = digitalRead(pino);
-      estadoEstavel = (leituraBrutaAnterior == LOW);
+      estadoEstavel = (leituraBrutaAnterior == HIGH);
       instanteMudancaMs = millis();
     }
 
@@ -163,7 +164,7 @@ class BotaoComDebounce {
         return false;
       }
 
-      bool novoEstado = (leituraBrutaAnterior == LOW);
+      bool novoEstado = (leituraBrutaAnterior == HIGH);
       if (novoEstado == estadoEstavel) {
         return false;
       }
@@ -175,7 +176,9 @@ class BotaoComDebounce {
 };
 
 BotaoComDebounce botao;
+BotaoComDebounce botaoReset;
 bool botaoPressionado = false;
+bool botaoResetPressionado = false;
 
 float temperaturaC = NAN;
 float umidadePct = NAN;
@@ -562,9 +565,8 @@ void publicarTelemetriaMQTT() {
   }
 }
 
-// Lê o botão e, quando o estado muda, registra no monitor serial e redesenha o OLED.
-// Ao pressionar, pede o envio imediato da leitura por MQTT (sem esperar os 30 s).
-// Sem parâmetros e sem retorno; atualiza botaoPressionado.
+// Lê o botão de envio imediato, ativo em HIGH, e aplica debounce por software.
+// Ao pressionar, pede o envio da leitura por MQTT sem aguardar os 30 s.
 void atualizarBotao() {
   bool novoEstado;
 
@@ -580,6 +582,23 @@ void atualizarBotao() {
     }
 
     atualizarTelaOLED();
+  }
+}
+
+// Lê o botão de reset no GPIO 14, ativo em HIGH, com o mesmo debounce por software.
+// O ESP32 reinicia uma única vez após o pressionamento ficar estável por 50 ms.
+void atualizarBotaoReset() {
+  bool novoEstado;
+
+  if (!botaoReset.detectarMudancaConfirmada(novoEstado)) {
+    return;
+  }
+
+  botaoResetPressionado = novoEstado;
+  if (botaoResetPressionado) {
+    Serial.println("Botao de reset pressionado; reiniciando o ESP32.");
+    delay(20);
+    ESP.restart();
   }
 }
 
@@ -1057,11 +1076,13 @@ void iniciarLEDs() {
   pinMode(PIN_LED_VERDE, OUTPUT);
 }
 
-// Prepara o botão e lê o estado inicial (pressionado = LOW por causa do pull-up).
-// Sem parâmetros e sem retorno; atualiza botaoPressionado.
+// Prepara os dois botões como entradas ativas em HIGH, com pull-down interno.
+// O botão do GPIO 27 solicita publicação imediata; o do GPIO 14 reinicia o ESP32.
 void iniciarBotao() {
   botao.iniciar(PIN_BOTAO);
-  botaoPressionado = (digitalRead(PIN_BOTAO) == LOW);
+  botaoReset.iniciar(PIN_BOTAO_RESET);
+  botaoPressionado = (digitalRead(PIN_BOTAO) == HIGH);
+  botaoResetPressionado = (digitalRead(PIN_BOTAO_RESET) == HIGH);
 }
 
 // Abre a UART (Serial2) ligada ao módulo GPS. Sem parâmetros e sem retorno.
@@ -1091,6 +1112,8 @@ void imprimirMensagensDePartida() {
   Serial.println(PIN_ULTRASSOM_ECHO);
   Serial.print("Entrada booleana no GPIO ");
   Serial.println(PIN_BOTAO);
+  Serial.print("Botao de reset no GPIO ");
+  Serial.println(PIN_BOTAO_RESET);
 }
 
 // Ajusta o buffer do MQTT e os instantes iniciais dos temporizadores, para que a
@@ -1099,7 +1122,6 @@ void imprimirMensagensDePartida() {
 void iniciarTemporizadores() {
   clienteMQTT.setBufferSize(TAMANHO_BUFFER_MQTT_BYTES);
   clienteMQTT.setCallback(aoReceberMensagemMQTT);
-  clienteWiFi.setConnectionTimeout(TIMEOUT_CONEXAO_MQTT_MS);
 
   instanteUltimaTentativaWiFiMs = millis() - INTERVALO_RECONEXAO_WIFI_MS;
   instanteUltimaTentativaMQTTMs = millis() - INTERVALO_RECONEXAO_MQTT_MS;
@@ -1107,7 +1129,7 @@ void iniciarTemporizadores() {
   instanteUltimaLeituraMs = millis() - INTERVALO_LEITURA_MS;
 }
 
-// Inicializa tudo uma vez: serial, LEDs, botão, GPS, I2C, LCD, sensor, OLED e temporizadores.
+// Inicializa tudo uma vez: serial, LEDs, botões, GPS, I2C, LCD, sensor, OLED e temporizadores.
 // Só chama as funções de cada parte, nessa ordem.
 void setup() {
   Serial.begin(BAUD_RATE_SERIAL);
@@ -1133,6 +1155,7 @@ void setup() {
 void loop() {
   lerDadosDoGPS();
   atualizarBotao();
+  atualizarBotaoReset();
 
   manterConexaoWiFi();
   manterConexaoMQTT();
