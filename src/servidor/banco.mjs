@@ -3,6 +3,7 @@
  * O que o servidor pode fazer é limitado pelo código desta pasta e pelas funções do banco que ele chama (`operacoes.sql`).
  */
 import { createClient } from "@supabase/supabase-js";
+import { MARCA_AUTOMATICA } from "./alerta.mjs";
 
 export function criarBanco({ url, chaveSecreta }) {
   const sb = createClient(url, chaveSecreta, { auth: { persistSession: false, autoRefreshToken: false } });
@@ -22,6 +23,32 @@ export function criarBanco({ url, chaveSecreta }) {
         throw Object.assign(new Error("recusada"), { credencial: error.code === "28000", inaceitavel: ["22008", "23514", "23505"].includes(error.code) });
       }
       return data;
+    },
+    // ---- alerta de manutenção ----------------------------------------------------------------------------------
+    /** Status de cada dispositivo pela RN11, calculado no banco (`dispositivo_status`), com o nome do refúgio. */
+    async statusDosDispositivos() {
+      const [status, refugios] = await Promise.all([
+        sb.from("dispositivo_status").select("dispositivo_id, refugio_id, situacao, status, recebida_em"),
+        sb.from("refugio").select("id, nome"),
+      ]);
+      if (status.error || refugios.error) throw new Error("banco indisponível");
+      const nomes = new Map(refugios.data.map((r) => [r.id, r.nome]));
+      return status.data.map((d) => ({
+        id: d.dispositivo_id, refugio: nomes.get(d.refugio_id) ?? d.refugio_id, situacao: d.situacao, status: d.status, recebidaEm: d.recebida_em,
+      }));
+    },
+    async chamadosAbertos() {
+      const { data, error } = await sb.from("chamado").select("id, dispositivo_id, componente, diagnostico").is("encerrado_em", null);
+      if (error) throw new Error("banco indisponível");
+      return data.map((c) => ({ id: c.id, dispositivoId: c.dispositivo_id, componente: c.componente, automatico: c.diagnostico.startsWith(MARCA_AUTOMATICA) }));
+    },
+    async abrirChamado({ dispositivoId, componente, diagnostico }) {
+      const { error } = await sb.from("chamado").insert({ dispositivo_id: dispositivoId, componente, diagnostico });
+      if (error) throw new Error("chamado recusado");
+    },
+    async encerrarChamado(id, quando) {
+      const { error } = await sb.from("chamado").update({ encerrado_em: quando.toISOString() }).eq("id", id);
+      if (error) throw new Error("chamado recusado");
     },
     // ---- usuários ----------------------------------------------------------------------------------------------
     /** Quem é o dono deste token de login? (a chave secreta confere o token no Supabase Auth) */

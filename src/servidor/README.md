@@ -89,7 +89,18 @@ Se não aparece **nenhuma** linha quando o ESP32 liga, ele não está chegando a
 
 ### Avisos do alerta de manutenção
 
-`npm run testar-avisos` envia um aviso de teste por e-mail (Resend) e por push (ntfy) e mostra o código da resposta de cada um. No celular, o push chega pelo navegador: abra `ntfy.sh/app`, assine o tópico do `.env`, permita as notificações e ligue as notificações em segundo plano. O envio automático quando um dispositivo fica sem comunicação ou com falha de sensor **ainda não existe** (card #256). A decisão e os cuidados estão em [`decisao-broker-e-alerta.md`](../../document/outros/decisao-broker-e-alerta.md).
+`npm run testar-avisos` envia um aviso de teste por e-mail (Resend) e por push (ntfy) e mostra o código da resposta de cada um. No celular, o push chega pelo navegador: abra `ntfy.sh/app`, assine o tópico do `.env`, permita as notificações e ligue as notificações em segundo plano. A decisão e os cuidados estão em [`decisao-broker-e-alerta.md`](../../document/outros/decisao-broker-e-alerta.md).
+
+Com algum canal configurado, o servidor também envia o aviso sozinho:
+
+- A cada 15 s ele lê o status de cada dispositivo (RN11). Quando um dispositivo **ativo** passa a *sem comunicação* (mais de 2 vezes o intervalo de envio sem mensagem) ou a *falha de sensor*, abre um chamado, que aparece na tela Manutenção do dashboard, e envia o e-mail e o push.
+- O chamado aberto pelo servidor começa com "Alerta automático" e é encerrado por ele quando o problema passa. Chamado aberto por pessoas não é alterado.
+- O mesmo problema no mesmo dispositivo não avisa de novo por 10 minutos.
+- A primeira conferência depois de subir só registra como cada um está. O que mudou com o servidor desligado não é avisado.
+- Sem nenhum canal no `.env`, o alerta fica desligado e nenhum chamado é aberto.
+- Cotas do plano gratuito: 100 e-mails por dia no Resend e 250 mensagens por dia no ntfy.
+
+No terminal, as linhas começam com `alerta`: o canal ligado, o chamado aberto ou encerrado e o código da resposta de cada serviço, sem a chave, o e-mail nem o tópico.
 
 ## Para hospedar, ou trocar de broker
 
