@@ -1,0 +1,49 @@
+11:29:11 rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+11:29:12 LCD 16x2 encontrado em 0x27
+11:29:12 Tentando conectar ao Wi-Fi...
+11:29:13 Displays: DESLIGADOS
+11:29:13 Temperatura: 25.41 C | Umidade: 62.18 % | Estado: CONFORTAVEL
+11:29:14 Wi-Fi conectado. IP: <ip>
+11:29:14 Conectando ao broker MQTT <ip>:1883
+11:29:16 Falha MQTT, codigo: 4
+11:29:16 Displays: DESLIGADOS
+11:29:17 Temperatura: 25.40 C | Umidade: 62.20 % | Estado: CONFORTAVEL
+11:29:18 Displays: LIGADOS
+11:29:19 Temperatura: 25.40 C | Umidade: 62.21 % | Estado: CONFORTAVEL
+11:29:19 Conectando ao broker MQTT <ip>:1883
+11:29:20 Falha MQTT, codigo: 4
+11:29:20 Displays: LIGADOS
+11:29:21 Temperatura: 25.39 C | Umidade: 62.24 % | Estado: CONFORTAVEL
+11:29:21 Displays: LIGADOS
+11:29:23 Temperatura: 25.40 C | Umidade: 62.21 % | Estado: CONFORTAVEL
+11:29:23 Displays: LIGADOS
+11:29:24 Conectando ao broker MQTT <ip>:1883
+11:29:27 ����������������������������������������������������������������alha MQTT, codigo: -2
+11:29:27 Displays: LIGADOS
+11:29:27 Temperatura: 25.40 C | Umidade: 62.64 % | Estado: CONFORTAVEL
+11:29:28 Displays: LIGADOS
+11:29:29 Conectando ao broker MQTT <ip>:1883
+11:29:32 Falha MQTT, codigo: -2
+11:29:32 Displays: LIGADOS
+11:29:32 Temperatura: 25.42 C | Umidade: 64.35 % | Estado: CONFORTAVEL
+11:29:33 Displays: LIGADOS
+11:29:34 Conectando ao broker MQTT <ip>:1883
+11:29:37 Falha MQTT, codigo: -2
+11:29:37 Displays: LIGADOS
+11:29:37 Temperatura: 25.43 C | Umidade: 64.99 % | Estado: CONFORTAVEL
+11:29:38 Displays: LIGADOS
+11:29:39 Conectando ao broker MQTT <ip>:1883
+11:29:42 Falha MQTT, codigo: -2
+11:29:42 Displays: LIGADOS
+11:29:42 Temperatura: 25.43 C | Umidade: 64.39 % | Estado: CONFORTAVEL
+11:29:43 Displays: LIGADOS
+11:29:44 Conectando ao broker MQTT <ip>:1883
+11:29:47 Falha MQTT, codigo: -2
+11:29:47 Displays: LIGADOS
+11:29:47 Temperatura: 25.40 C | Umidade: 63.98 % | Estado: CONFORTAVEL
+11:29:48 Displays: LIGADOS
+11:29:49 Conectando ao broker MQTT <ip>:1883
+11:29:52 Falha MQTT, codigo: -2
+11:29:52 Displays: LIGADOS
+11:29:52 Temperatura: 25.41 C | Umidade: 63.49 % | Estado: CONFORTAVEL
+11:29:53 Displays: LIGADOS
