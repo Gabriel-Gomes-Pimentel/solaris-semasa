@@ -1,0 +1,4 @@
+2026-11-30T14:19:59.333Z mqtt RC-90: leitura registrada
+2026-11-30T14:20:29.513Z mqtt RC-90: leitura registrada
+2026-11-30T14:20:59.413Z mqtt RC-90: leitura registrada
+2026-11-30T14:21:29.173Z mqtt RC-90: leitura registrada
