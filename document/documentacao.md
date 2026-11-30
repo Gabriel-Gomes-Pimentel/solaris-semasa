@@ -986,12 +986,158 @@ Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, 
 - _Mostrar atuadores, caso existam na solução, incluindo descrições do que irão acionar (por exemplo, "Ligar motor de irrigação durante x minutos")_
 - _Mostrar o broker MQTT e o dashboard que é a interface do usuário_
 - _Mostrar ligações entre os elementos (com fio ou sem fio) – incluindo conexões com sensores e atuadores, conexão com WiFi, entre outros._
-_Faça uma tabela dos possíveis componentes utilizados. Todos os componentes devem estar presentes na arquitetura._
 
-| **Componente** | **Descrição** | **Tipo** | 
-|----------|----------|----------|
-|E.g. ESP32 WROOM 32 Devkit|E.g. Trata-se de um microcontrolador amplamente usado na indústria e em projetos educacionais, que possui interfaces mais amigáveis para conexão de componentes diversos...|E.g. Microcontrolador|
-|E.g. sensor XPTO|E.g. Este sensor mede o sinal de XYZ em unidades q/s, e possui tolerância de abcd...|E.g. Sensor|
+&emsp;Esta seção descreve o protótipo do Solaris pelo ponto de vista de tecnologia do RM-ODP, apresentado na metodologia. Esse ponto de vista trata da escolha das tecnologias que implementam o sistema (INTERNATIONAL TELECOMMUNICATION UNION, 1997, seção 6.2.2). Segundo a norma, a especificação de tecnologia descreve a implementação como uma configuração de objetos de tecnologia, que são os componentes de hardware e de software, lista os padrões usados e identifica os pontos do sistema real em que um teste pode observar o comportamento (INTERNATIONAL TELECOMMUNICATION UNION, 1997, seção 8.6). No protótipo, os objetos de tecnologia são a placa, os sensores, as telas, os LEDs, as bibliotecas do firmware, o broker, o banco e as interfaces. Os padrões são protocolos como I2C, UART, Wi-Fi e MQTT. Os pontos de observação são o Monitor Serial, as telas, os LEDs e o terminal do servidor, que os casos de teste da Seção 3.4 usam para registrar cada resultado.
+
+&emsp;A Seção 3.3.5 mostra o que cada bloco faz e como a medição chega à gestão e à população, sem depender do modelo de cada peça. Esta seção usa os mesmos blocos e acrescenta o que só a visão de tecnologia informa, que é o modelo de cada componente, a versão de cada programa, os pinos, os endereços e os protocolos das ligações e os tempos definidos no firmware. Assim, quem precisar trocar uma peça ou repetir um teste encontra aqui o produto exato e o valor que deve conferir.
+
+#### Diagrama de blocos na visão de tecnologia
+
+&emsp;A Figura 32 mostra a arquitetura do protótipo na visão de tecnologia. Cada bloco traz o nome usado na Tabela 28, o modelo ou a tecnologia e a função no sistema, e cada ligação indica o meio, o protocolo e, quando existe, o pino ou o endereço. As linhas cheias são ligações com fio, e as tracejadas, ligações sem fio ou pela rede. O bloco de contorno tracejado reúne a alimentação pela tomada e pela bateria, que está no esquema elétrico, mas ainda não foi testada.
+
+&emsp;A Figura 32 é uma versão do diagrama de blocos da Figura 12, da Seção 3.3.5, com quatro mudanças. Cada bloco passou a trazer o modelo ou a tecnologia, como a biblioteca Aedes no broker e o React no dashboard. O bloco Plataforma foi dividido em Broker MQTT do Solaris e Banco de dados Supabase, porque são tecnologias diferentes, ligadas por HTTPS. Entraram os componentes que a Figura 12 não mostrava, que são o botão, o cabo micro-USB, a alimentação prevista, a protoboard com os fios, a antena, a rede Wi-Fi e as bibliotecas do firmware. Por fim, cada ligação passou a indicar o protocolo, e as ligações com o ESP32 também indicam o pino e o endereço. A solução não tem atuador, e por isso o diagrama não tem bloco desse tipo.
+
+<p align="center">Figura 32 – Diagrama de blocos da arquitetura do protótipo na visão de tecnologia</p>
+<p align="center"><img src="assets/arquitetura/diagrama-blocos-tecnologia.png" alt="Diagrama de blocos com o ESP32 DevKit no centro, ligado por fio ao AHT10 por I2C, ao GPS NEO-6M por UART, ao botão, ao cabo micro-USB, ao LCD 16x2 e ao OLED SSD1306 por I2C e aos LEDs por saídas digitais; a alimentação pela tomada e pela bateria aparece tracejada, como não testada; pela antena e pela rede Wi-Fi, o ESP32 troca mensagens MQTT com o broker Aedes, que grava as leituras no Supabase por HTTPS, e o Supabase atende o dashboard e o app" width="70%"></p>
+<p align="center">Fonte: Autoria própria, com base no firmware sprint-03_esp32_v03, no código de src/servidor e de src/web e na Tabela 28.</p>
+
+#### Componentes do protótipo
+
+&emsp;Cada componente do protótipo tem uma função no sistema e especificações que limitam o que ele pode medir, processar ou comunicar. As especificações de catálogo vêm da documentação dos fabricantes ou dos fornecedores. Os tempos e o comportamento vêm do firmware sprint-03_esp32_v03, que é o programa gravado no protótipo. O I2C e a UART, citados adiante, são formas de comunicação serial com fio. No I2C, cada componente responde por um endereço no mesmo par de fios, e na UART dois equipamentos trocam dados diretamente. A Tabela 28 reúne o microcontrolador, os sensores, as saídas, a alimentação, a rede e os programas que recebem, guardam e mostram as leituras.
+
+<p align="center">Tabela 28 – Componentes do protótipo</p>
+
+| Componente | Descrição | Tipo |
+|---|---|---|
+| ESP32 DevKit, com o módulo ESP-32U | Executa o firmware e reúne as funções de medir, decidir, mostrar e comunicar. A cada 2 s, lê o AHT10, verifica se a leitura é válida, classifica o nível de conforto pelas faixas da RN02 e atualiza o LCD e o OLED. Os LEDs acompanham o nível a cada passagem do laço principal, e os dados do GPS são lidos de forma contínua. A cada 30 s, com a rede e o horário disponíveis, publica a última leitura por Wi-Fi e MQTT. O chip tem processador Xtensa LX6 de 32 bits, com frequência de até 240 MHz, 448 KB de ROM, 520 KB de SRAM, Wi-Fi 802.11 b/g/n na faixa de 2,4 GHz, duas interfaces I2C e três interfaces UART (ESPRESSIF SYSTEMS, 2026). As duas interfaces I2C estão em uso, uma com o AHT10 e o LCD e outra com o OLED. | Microcontrolador |
+| AHT10 | Mede a temperatura e a umidade relativa do ar, que são a entrada da classificação de conforto da RN02. O ESP32 lê as duas grandezas a cada 2 s. O sensor mede de −40 °C a +85 °C, com precisão típica de ±0,3 °C e resolução de 0,01 °C, e de 0% a 100% de umidade relativa, com precisão típica de ±2% e resolução de 0,024% (ASAIR, [s.d.]). A alimentação aceita vai de 1,8 V a 3,6 V (ASAIR, [s.d.]), e o protótipo usa 3,3 V. A comunicação é por I2C, no endereço fixo 0x38 (LINUX KERNEL ORGANIZATION, [s.d.]). Quando a leitura falha, o firmware indica a falha nas saídas e tenta reiniciar o sensor a cada 5 s. | Sensor |
+| GPS GY-GPS6MV2, com chip NEO-6M e antena | Recebe o sinal dos satélites e informa a latitude e a longitude do dispositivo ao ESP32. O chip tem receptor de 50 canais na frequência L1, atualiza a posição em até 5 Hz, tem precisão horizontal de 2,5 m e leva cerca de 32 s para obter a primeira posição em condições favoráveis (U-BLOX, 2010). A comunicação é por UART a 9600 baud, com mensagens de texto no padrão NMEA. O firmware aceita a posição quando ela é válida e tem menos de 5 s, e a mostra no Monitor Serial a cada 2 s. A posição não é publicada por MQTT, e a localização de cada refúgio vem do cadastro na plataforma (RF011). | Sensor |
+| LCD 16×2 com módulo I2C | Mostra a medição em texto para quem está no refúgio. A primeira linha traz a temperatura, com uma casa decimal, e a umidade, sem casa decimal, no formato T:28.6C U:52%. A segunda linha traz o nível por extenso, que pode ser CONFORTAVEL, ATENCAO, GRAVE ou FALHA SENSOR. Quando a leitura do AHT10 falha, a primeira linha mostra traços no lugar dos números. A tela tem 16 colunas e 2 linhas e é atualizada a cada 2 s. Ela divide com o AHT10 o barramento I2C dos pinos GPIO 22 e 23 e responde no endereço 0x27 ou 0x3F, conforme o módulo. | Display |
+| OLED de 0,96 pol. com controlador SSD1306 | Mostra a medição de forma resumida, com um rosto que muda conforme o nível (sorriso, neutro ou triste) e o nome do nível. A última linha informa a situação do botão, com ENTRADA:ON ou ENTRADA:OFF, e a confirmação do servidor, com SRV:OK por 60 s depois de cada confirmação recebida ou SRV:-- sem ela. O controlador SSD1306 comanda uma matriz de 128 × 64 pontos e aceita comunicação por I2C (SOLOMON SYSTECH, 2008). O OLED usa o segundo barramento I2C do ESP32, nos pinos GPIO 16 e 17, responde no endereço 0x3C ou 0x3D e também é atualizado a cada 2 s. | Display |
+| LEDs de 5 mm verde, amarelo e vermelho | Repetem o nível em cores. O verde acende no nível confortável, o amarelo no de atenção e o vermelho no grave. Quando a leitura do AHT10 falha, o amarelo pisca a cada 400 ms. Cada LED é ligado a uma saída digital do ESP32, nos pinos GPIO 4 (verde), 2 (amarelo) e 15 (vermelho). | Sinalização visual |
+| Resistores de 220 Ω | Limitam a corrente de cada LED, com um resistor em série por LED, para proteger o LED e a saída do ESP32. | Componente passivo |
+| Botão momentâneo | Pede o envio imediato da leitura por MQTT, sem esperar o envio periódico de 30 s. O envio respeita o intervalo mínimo de 3 s entre publicações, que protege o limite de 20 mensagens por minuto do servidor. O botão fica entre o pino GPIO 27 e o GND, com o resistor de pull-up interno do ESP32, e o firmware só aceita a mudança depois de 50 ms de leitura estável. | Entrada digital |
+| Cabo micro-USB | Alimenta a placa com 5 V a partir do computador, grava o firmware e leva as mensagens do Monitor Serial, a 115200 baud. É a alimentação usada nos testes registrados. | Alimentação e comunicação serial |
+| Alimentação pela tomada e pela bateria | Faz parte do esquema elétrico v3, e a operação pela tomada, pela bateria e a troca entre elas ainda não foram testadas. O conector DC, o módulo comutador X801, o regulador T8L05 e o diodo zener aparecem na montagem fotografada. A fonte de 5 V S-360-60, o receptáculo de entrada da rede, as duas células 18650 e a chave ON-OFF aparecem só no esquema. Pela tomada, o receptáculo recebe a rede elétrica, e a fonte alimenta o circuito pelo conector DC. Pela bateria, duas células de lítio Samsung ICR18650-22P, de 3,7 V cada, formam cerca de 8 V, que o T8L05 reduz para 5 V. O X801 escolhe entre a tomada e a bateria, e a chave ON-OFF liga e desliga o dispositivo. O modelo e a função do zener não estão registrados, e a tensão do receptáculo precisa ser confirmada antes da ligação à rede. | Alimentação não testada |
+| Protoboard e fios jumper | Sustentam e ligam os componentes sem solda. São cerca de 20 fios, dos tipos macho-macho e macho-fêmea. | Montagem |
+| Antena externa de 2,4 GHz | Recebe e transmite o sinal de Wi-Fi do módulo ESP-32U, usado para publicar as leituras e acertar o relógio. Tem conector SMA. | Comunicação sem fio |
+| Rede Wi-Fi de 2,4 GHz | Liga o ESP32 ao broker MQTT e aos servidores de horário pool.ntp.org e time.google.com, que fornecem a data e a hora de cada leitura. O ESP32 usa o padrão 802.11 b/g/n e não se conecta a redes de 5 GHz. Sem rede, a medição e as telas continuam, e o firmware tenta reconectar a cada 10 s, mas as leituras desse período não são guardadas para envio posterior. | Rede |
+| Bibliotecas do firmware | A Adafruit_AHTX0 lê o AHT10, a LiquidCrystal_I2C escreve no LCD, a Adafruit_SSD1306 e a Adafruit_GFX desenham no OLED, a TinyGPSPlus interpreta as mensagens do GPS e a PubSubClient faz a comunicação MQTT. A PubSubClient usa o MQTT 3.1.1 e só publica com QoS 0, ou seja, sem confirmação de entrega pelo próprio protocolo (O’LEARY, [s.d.]). Por isso, a confirmação de registro chega em uma mensagem própria do servidor. As versões das bibliotecas não estão registradas no repositório. | Software embarcado |
+| Broker MQTT do Solaris | Programa em Node.js, a partir da versão 20.19, construído com a biblioteca Aedes 1.2.0, compatível com MQTT 3.1 e 3.1.1 (MOSCAJS, [s.d.]). Recebe a conexão de cada dispositivo, confere a chave dele, valida cada mensagem, grava a leitura no banco e devolve a confirmação no tópico do dispositivo. Nos testes, roda em um computador da rede local, na porta 1883 e sem TLS, modo que existe só para teste. | Servidor |
+| Banco de dados Supabase | Guarda as leituras, os cadastros de refúgios e de dispositivos e as contas de acesso. Cada projeto do Supabase tem um banco PostgreSQL completo (SUPABASE, [s.d.]b). O servidor grava as leituras validadas por HTTPS, com a biblioteca supabase-js 2.119.0. | Banco de dados em nuvem |
+| Dashboard | Interface web de quem trabalha na prefeitura, para acompanhar os refúgios, o histórico, os dispositivos e a manutenção, com login pelo Supabase. Usa React 18.3.1, Vite 7.3.7, TypeScript 5.9.3 e o mapa Leaflet 1.9.4. | Interface web |
+| App da população | Interface de quem procura um refúgio, com o refúgio mais próximo e o nível de conforto, só com consulta aos dados. Usa React 18.3.1, Vite 7.3.7 e React Leaflet 4.2.1, e é empacotado com o Capacitor 7.6.10 para instalação no Android. | Interface móvel |
+
+<p align="center">Fonte: Autoria própria, com base no firmware, no código de src/servidor e de src/web, na Seção 3.4.2, no Manual de Instruções e nas referências citadas.</p>
+
+&emsp;A placa montada é uma ESP32 DevKit com o módulo ESP-32U, e o modelo comercial exato não foi registrado. Ela é diferente da ESP32-S3 DevKitC-1 prevista na BOM (SEM-102, Seção 3.1.7). Por isso, as especificações da Tabela 28 são as da família ESP32, e não as da ESP32-S3.
+
+&emsp;O AHT10 tem dois limites que importam para o uso em refúgios. A faixa normal de umidade vai de 0% a 80%, e a exposição prolongada acima dela pode causar desvio temporário na leitura (ASAIR, [s.d.]). O manual do sensor também restringe o trabalho a temperaturas entre −40 °C e +80 °C (ASAIR, [s.d.]), que é a faixa usada pelo firmware para aceitar uma leitura.
+
+&emsp;O GPS está montado, mas ainda não há teste com posição válida. O CT19 registrou a ausência de dados na UART, com o monitoramento climático mantido, e o CT18 e o CT22 estão pendentes. A precisão de 2,5 m da Tabela 28 é um valor de catálogo, ainda não medido no protótipo.
+
+&emsp;A Tabela 29 resume a informação coletada por sensor, com a unidade, a faixa, a precisão, o intervalo de coleta e o destino de cada dado.
+
+<p align="center">Tabela 29 – Informação coletada pelos sensores do protótipo</p>
+
+| Sensor | Grandeza | Unidade | Faixa | Precisão de catálogo | Coleta pelo ESP32 | Destino do dado |
+|---|---|---|---|---|---|---|
+| AHT10 | Temperatura do ar | °C | −40 a +85 no sensor; −40 a +80 aceita pelo firmware | ±0,3 (típica) | A cada 2 s | LCD, OLED, classificação do nível e mensagem MQTT |
+| AHT10 | Umidade relativa do ar | % | 0 a 100 | ±2 (típica) | A cada 2 s | LCD, OLED, classificação do nível e mensagem MQTT |
+| GPS NEO-6M | Latitude e longitude | Graus decimais no Monitor Serial | Não se aplica | 2,5 m na horizontal | Leitura contínua da UART; situação informada a cada 2 s | Monitor Serial |
+
+<p align="center">Fonte: Autoria própria, com base em ASAIR ([s.d.]), U-BLOX (2010) e no firmware sprint-03_esp32_v03.</p>
+
+&emsp;A temperatura e a umidade chegam às telas e ao broker, e só elas definem o nível de conforto. O GPS não participa da classificação, e por isso uma falha de posição não interrompe a informação mostrada a quem está no refúgio.
+
+&emsp;As duas telas mostram a mesma medição, e o OLED acrescenta a situação do botão e a confirmação do servidor. O firmware verifica a presença das telas a cada 5 s e continua a medir e a publicar quando uma delas falta. No CT20, com o LCD desconectado, o OLED e os LEDs continuaram funcionando (Seção 3.4.2).
+
+&emsp;O botão consta da lista de componentes do Manual de Instruções, mas não aparece na fotografia da montagem, e o CT27, que testa o envio pelo botão, ainda não foi executado.
+
+&emsp;A solução não tem atuador. Um atuador age sobre o ambiente, como um ventilador ou uma válvula, e nenhum componente do protótipo altera a temperatura ou a umidade do refúgio. Os LEDs, o LCD e o OLED são saídas do ESP32, mas apenas apresentam informação às pessoas. Por isso, os LEDs estão classificados como sinalização visual, e as telas, como displays. O buzzer, que dava o aviso sonoro, existiu só na simulação da Sprint 1 (Seção 3.4.1) e saiu da solução na Sprint 2, junto com o RF007.
+
+&emsp;A Tabela 28 segue a montagem registrada no Manual de Instruções, e não a BOM da Seção 3.1.7, porque as duas descrevem configurações diferentes. O LCD 16×2, a protoboard, os fios jumper, o cabo USB e a antena não constam da BOM. Já a fonte de 12 V (SEM-201), o conversor LM2596 (SEM-109), o módulo carregador JL-1P (SEM-211) e a placa de circuito impresso (SEM-101) estão na BOM, mas não fazem parte da montagem. O módulo LoRa SX1276 (SEM-114) também fica fora da tabela, porque não tem montagem nem código.
+
+&emsp;O dashboard e o app só consultam o banco quando o endereço e a chave pública do Supabase estão configurados. Sem esses dados, mostram dados simulados. Ainda não há registro de uma leitura do protótipo físico exibida nessas telas (Seção 3.3.5).
+
+#### Função do microcontrolador
+
+&emsp;O ESP32 executa o firmware sprint-03_esp32_v03 em duas fases. Ao ser ligado, ele inicia os LEDs, o botão, o GPS, o barramento I2C do AHT10 e do LCD, o LCD, o AHT10, o segundo barramento I2C e o OLED, nessa ordem, e registra no Monitor Serial o resultado de cada partida. Depois, repete sem parar um laço que lê os dados do GPS, confere o botão, mantém as conexões Wi-Fi e MQTT, publica a leitura quando chega a hora, confere a presença das telas, executa o ciclo de leitura e atualiza os LEDs. Cada tarefa do laço só age quando passa o seu intervalo, medido pelo relógio interno da placa, e por isso uma tarefa não precisa esperar a outra terminar. A Tabela 30 reúne esses intervalos e o caso de teste que verifica cada um.
+
+<p align="center">Tabela 30 – Intervalos definidos no firmware do ESP32</p>
+
+| Tarefa | Intervalo | O que acontece | Caso de teste |
+|---|---|---|---|
+| Ciclo de leitura | 2 s | Lê o AHT10, classifica o nível pela RN02, escreve a leitura e a situação do GPS no Monitor Serial e atualiza o LCD e o OLED | CT11 e CT17, executados |
+| Sinalização da falha do sensor | 400 ms | O LED amarelo acende e apaga enquanto a leitura do AHT10 é inválida | CT17, executado |
+| Nova tentativa com o AHT10 | 5 s | Reinicia o sensor enquanto ele não responde | CT17, executado |
+| Presença das telas | 5 s | Procura o LCD e o OLED nos barramentos I2C | CT20, executado |
+| Publicação periódica | 30 s | Publica a última leitura por MQTT, com o broker conectado e o horário sincronizado | CT24, executado |
+| Envio pelo botão | Mínimo de 3 s entre envios | Antecipa a publicação depois que o botão é pressionado | CT27, pendente |
+| Filtro do botão | 50 ms | Aceita a mudança do botão só depois de uma leitura estável | CT27, pendente |
+| Reconexão ao Wi-Fi | 10 s | Tenta de novo a rede configurada | CT29, pendente |
+| Reconexão ao broker | 5 s | Tenta de novo a conexão MQTT | CT30, executado |
+| Validade da confirmação do servidor | 60 s | O OLED mostra SRV:OK durante esse tempo depois de cada confirmação | Recepção na placa ainda não testada |
+| Idade máxima da posição do GPS | 5 s | Uma posição mais antiga deixa de ser aceita | CT22, pendente |
+
+<p align="center">Fonte: Autoria própria, com base nas constantes do firmware sprint-03_esp32_v03 e nos casos de teste das Seções 3.4.2 e 3.4.3.</p>
+
+&emsp;Os intervalos atendem aos dois usos do dispositivo. O ciclo de 2 s mantém as telas e os LEDs atualizados para quem está no refúgio. A publicação a cada 30 s gera duas leituras por minuto, e o botão pode antecipar no máximo uma publicação a cada 3 s, o que soma no máximo 20 mensagens por minuto, o limite do servidor. A medição e a exibição não dependem da rede. Sem Wi-Fi ou sem broker, o laço continua a ler o sensor e a atualizar as saídas, comportamento que o CT30 registrou com o servidor desligado (Seção 3.4.3).
+
+#### Função dos sensores
+
+&emsp;O AHT10 é a única fonte do nível de conforto. A cada ciclo, o firmware pede ao sensor a temperatura e a umidade e só aceita a leitura quando os dois valores são números válidos, a temperatura está entre −40 °C e +80 °C e a umidade, entre 0% e 100%. Se o sensor não responde ou devolve um valor fora dessas faixas, a leitura passa a ser inválida e o nível passa a ser falha do sensor. Nesse estado, o LCD mostra traços no lugar dos números, o OLED mostra Falha AHT10, o LED amarelo pisca e o firmware tenta reiniciar o sensor a cada 5 s. O CT17 registrou a falha e a volta das leituras depois da reconexão do sensor (Seção 3.4.2).
+
+&emsp;A publicação continua durante a falha do AHT10. A mensagem MQTT segue com a temperatura e a umidade nulas e com o estado operacional *falha_sensor*, para que a plataforma saiba que o dispositivo está ligado, mas sem medição. Esse envio está no código, e o CT32, que o verifica, ainda não foi executado (Seção 3.4.3).
+
+&emsp;O GPS é lido de outra forma. O NEO-6M envia mensagens de texto no padrão NMEA pela UART, e o firmware passa cada caractere recebido à biblioteca TinyGPSPlus a cada volta do laço, sem esperar o ciclo de 2 s. No ciclo de leitura, o Monitor Serial informa uma de três situações. Com uma posição válida recebida há menos de 5 s, mostra a latitude e a longitude com seis casas decimais. Com mais de 20 caracteres recebidos, mas sem posição válida, informa que o GPS recebe dados e aguarda a posição. Abaixo disso, informa que não há dados na UART e quantos caracteres chegaram. A posição não é usada em nenhuma outra parte do firmware e não aparece nas telas nem na mensagem MQTT.
+
+&emsp;O CT19 registrou a terceira situação, com o monitoramento do clima mantido, e as duas primeiras dependem do CT18 e do CT22, que ainda não foram executados (Seção 3.4.2). Por isso, o protótipo ainda não demonstrou uma posição válida, e a localização de cada refúgio continua vindo do cadastro na plataforma (RF011).
+
+&emsp;Em 27 nov. 2026, o repositório recebeu a versão sprint-04_esp32_v04 do firmware, que acrescenta um sensor ultrassônico HC-SR04 nos pinos GPIO 25, de disparo, e GPIO 26, de eco. O sensor mede a distância até o primeiro obstáculo pelo tempo de ida e volta de um pulso de ultrassom de 40 kHz, de 2 cm a 4 m, com precisão de até 3 mm e ângulo de medição de 15°, e é alimentado com 5 V. O fabricante recomenda pelo menos 60 ms entre duas medições (ELECFREAKS, [s.d.]).
+
+&emsp;Nessa versão, o firmware mede a distância a cada 100 ms para saber se há uma pessoa diante do dispositivo. Depois de três medições seguidas até 1 m, liga o LCD, o OLED e os LEDs. Quando passam 5 s sem nenhuma medição até 1,2 m, desliga as telas e apaga os LEDs. A leitura do AHT10, o GPS e a publicação MQTT continuam com as telas desligadas. A espera pelo eco é limitada a 7 ms, que corresponde a cerca de 1,2 m, e por isso o firmware usa só uma parte do alcance do sensor. O pino de eco do HC-SR04 trabalha em 5 V, e o próprio código indica o uso de um divisor de tensão, porque a entrada do ESP32 trabalha em 3,3 V.
+
+&emsp;A versão sprint-04_esp32_v04 ainda não tem caso de teste registrado, e a montagem documentada não inclui o HC-SR04. Por isso, a Tabela 28, a Figura 32 e a descrição desta seção seguem a versão sprint-03_esp32_v03, que é a versão testada no protótipo.
+
+#### Displays e LEDs
+
+&emsp;O LCD e o OLED são os apresentadores de informação do dispositivo, e os três LEDs fazem a sinalização visual do nível. O LCD 16×2 mostra texto em 16 colunas e 2 linhas, e o firmware escreve nele pela biblioteca LiquidCrystal_I2C, que envia os caracteres pelo módulo I2C da tela. O OLED tem uma matriz de 128 × 64 pontos de uma só cor, comandada pelo controlador SSD1306 (SOLOMON SYSTECH, 2008), e o firmware o desenha pelas bibliotecas Adafruit_SSD1306 e Adafruit_GFX, que escrevem texto e traçam círculos e linhas. A cada ciclo de 2 s, o firmware reescreve as duas linhas do LCD e redesenha o OLED inteiro, e por isso as telas mostram sempre a última leitura. A Tabela 31 resume o que cada saída mostra em cada nível e na falha do sensor, com o caso de teste que registrou cada comportamento.
+
+<p align="center">Tabela 31 – Conteúdo do LCD, do OLED e dos LEDs em cada nível e na falha do sensor</p>
+
+| Situação | LCD, primeira linha | LCD, segunda linha | OLED | LEDs | Caso de teste |
+|---|---|---|---|---|---|
+| Confortável | Temperatura e umidade, como T:23.1C U:52% | CONFORTAVEL | Medição no alto, rosto sorrindo e CONFORTAVEL | Verde aceso | CT11, executado |
+| Atenção | Temperatura e umidade | ATENCAO | Medição no alto, rosto de boca reta e ATENCAO | Amarelo aceso, sem piscar | CT12, executado para o OLED e o LED amarelo, sem registro do LCD |
+| Grave | Temperatura e umidade | GRAVE | Medição no alto, rosto triste e GRAVE | Vermelho aceso | CT14 e CT15, pendentes |
+| Falha do sensor | T:--.-C U:--% | FALHA SENSOR | Falha AHT10, rosto com olhos em X e FALHA SENSOR | Amarelo piscando a cada 400 ms | CT17, executado para o OLED e o LED amarelo, sem registro do LCD |
+
+<p align="center">Fonte: Autoria própria, com base nas funções atualizarTelaLCD, atualizarTelaOLED e atualizarLEDs do firmware sprint-03_esp32_v03 e nos registros da Seção 3.4.2.</p>
+
+&emsp;A última linha do OLED traz duas informações que o LCD não mostra. ENTRADA:ON ou ENTRADA:OFF indica se o botão está pressionado. SRV:OK aparece por 60 s depois de cada confirmação do servidor, que chega pelo tópico de confirmação do dispositivo, e, sem confirmação recente, a linha mostra SRV:--. A recepção da confirmação na placa ainda não foi testada, e o CT27, que verifica a indicação do botão, ainda não foi executado (Seção 3.4.3).
+
+&emsp;As telas e os LEDs funcionam de forma independente. O firmware procura cada tela no barramento I2C a cada 5 s e continua a medir, a acender os LEDs e a publicar quando uma delas falta, como registrou o CT20 com o LCD desconectado (Seção 3.4.2). Já a falha de um LED não é percebida pelo firmware, que só comanda a saída e não mede a corrente do LED. O CT21, que abre o circuito de cada LED para conferir as outras saídas, ainda não foi executado.
+
+&emsp;Na versão sprint-04_esp32_v04 do firmware, as saídas passam a depender da presença medida pelo HC-SR04, descrita na função dos sensores. Sem uma pessoa a até 1 m, o LCD e o OLED ficam desligados e os LEDs ficam apagados. Com presença, o LCD mostra o mesmo conteúdo da Tabela 31, e o OLED mostra só o rosto do nível, ampliado no centro da tela, sem a medição, sem o nome do nível e sem a última linha. Essa versão ainda não tem caso de teste registrado, e por isso a Tabela 31 descreve a versão sprint-03_esp32_v03.
+
+#### Broker MQTT
+
+&emsp;O broker é o programa que recebe as mensagens MQTT dos dispositivos e é a entrada das leituras na plataforma. O do Solaris é um programa em Node.js, ambiente que executa JavaScript fora do navegador, construído com a biblioteca Aedes, que implementa um servidor MQTT compatível com as versões 3.1 e 3.1.1 (MOSCAJS, [s.d.]). O código de src/servidor acrescenta à Aedes as regras de acesso e de validação do Solaris, e o mesmo programa atende o painel por uma interface HTTP separada do MQTT.
+
+&emsp;Na conexão, o dispositivo envia o identificador como usuário e a chave como senha. O identificador precisa seguir o formato RC-NN e ser igual ao identificador do cliente MQTT. O broker confere a chave no Supabase e recusa a conexão quando a chave está errada ou revogada ou quando o dispositivo está inativo, sempre com a mesma resposta, para não revelar qual dado falhou. Depois de 10 recusas em 5 min, o mesmo endereço IP deixa de ser aceito até o fim desse período. Conectado, o dispositivo só pode publicar no próprio tópico de leituras e só pode assinar o próprio tópico de confirmação.
+
+&emsp;Cada mensagem é conferida antes de ser gravada. O broker aceita até 20 mensagens por minuto de cada dispositivo, com até 512 bytes cada uma. O conteúdo precisa ser um JSON com exatamente os cinco campos do contrato, com o mesmo identificador da conexão e com a data e a hora da coleta acompanhadas do fuso. No estado *em_operacao*, a temperatura precisa estar entre −40 °C e 80 °C e a umidade, entre 0% e 100%, e, no estado *falha_sensor*, os dois valores precisam ser nulos. Uma mensagem fora dessas regras é recusada, e a conexão é fechada. A mensagem aceita é gravada no Supabase, que confere a chave de novo, e o broker responde no tópico de confirmação se a leitura foi registrada ou se já existia, caso em que ela é tratada como duplicada e não é gravada outra vez.
+
+&emsp;O servidor só funciona sem TLS, a camada que cifra a comunicação, quando isso é pedido de forma explícita na configuração, porque sem ela a chave do dispositivo trafega sem proteção. Com os certificados configurados, o MQTT usa a porta 8883 com TLS, e, sem eles, a porta 1883, que foi a usada nos testes na rede local. O CT23 registrou a conexão com credencial válida, e o CT24, oito publicações recebidas e registradas pelo servidor (Seção 3.4.3). A recusa de credencial inválida (CT31), a consulta da leitura no banco (CT28) e a publicação da falha do sensor (CT32) ainda não foram executadas.
+
+#### Dashboard e app
+
+&emsp;O dashboard é a interface da gestão, e o app, a interface da população. Os dois são aplicações web escritas em TypeScript com a biblioteca React, que monta a interface a partir de partes reutilizáveis chamadas componentes (META PLATFORMS, [s.d.]). O Vite é a ferramenta que serve a aplicação durante o desenvolvimento e gera os arquivos otimizados para publicação (VOIDZERO, [s.d.]). Os mapas usam a Leaflet, biblioteca de código aberto para mapas interativos que funciona em computadores e em celulares (AGAFONKIN, [s.d.]), e o app usa a React Leaflet, versão dela para o React. O app também é empacotado com o Capacitor, que executa uma aplicação web como app instalável no Android e em outros sistemas (IONIC, [s.d.]). As regras que as duas interfaces aplicam aos dados, como o nível de conforto, o status do dispositivo e a leitura desatualizada, ficam em um pacote compartilhado de src/web, para que o dashboard e o app façam o mesmo cálculo.
+
+&emsp;O dashboard exige login, feito pelo Supabase Auth, o serviço de autenticação do Supabase, que também permite limitar o acesso a cada linha do banco por regras chamadas Row Level Security (SUPABASE, [s.d.]a). O banco do Solaris usa essas regras nas tabelas de refúgios, dispositivos, chaves e leituras. Depois do login, o dashboard mostra os refúgios, a última leitura com data e hora, o histórico, os dispositivos e a manutenção. Cada dispositivo aparece como online, sem comunicação ou com falha de sensor. Ele passa a sem comunicação quando fica mais de duas vezes o intervalo de envio cadastrado sem mandar mensagem, e a leitura desse período deixa de ser mostrada como condição atual (RN05). O cadastro usa 60 s como intervalo padrão, enquanto o firmware publica a cada 30 s, e, com o valor padrão, o dashboard só marca o dispositivo como sem comunicação depois de 2 min sem mensagem. O app não pede login, só consulta o banco e mostra o refúgio mais próximo com o nível de conforto.
+
+&emsp;Cada tela do dashboard informa a origem dos números, com Dados do banco ou Dados simulados. O caminho do ESP32 até o banco tem evidência no CT24, mas o caminho do banco até as telas ainda não tem teste de ponta a ponta com uma leitura do protótipo físico.
 
 ### 3.3.7. Arquitetura Refinada da Solução (sprint 5)	
 
@@ -1393,11 +1539,15 @@ ABC DO ABC. Santo André atinge 50 pontos de Wi-Fi gratuito. **ABC do ABC**, 22 
 
 ACHEI COMPONENTES. **Display OLED 0,96″ I2C 128×64 branco 4 pinos**. [S.l.]: Achei Componentes, [s.d.]. Disponível em: https://www.acheicomponentes.com.br/display/display-oled-0-96-i2c-128x64-branco-4-pinos. Acesso em: 11 nov. 2026.
 
+AGAFONKIN, Volodymyr. **Leaflet**: a JavaScript library for interactive maps. [S.l.]: Leaflet, [s.d.]. Disponível em: https://leafletjs.com/. Acesso em: 27 nov. 2026.
+
 AJUNTAMENT DE BARCELONA. **Climate Shelters Network**. Barcelona: Ajuntament de Barcelona, [s.d.]. Disponível em: https://www.barcelona.cat/barcelona-pel-clima/en/specific-actions/climate-shelters-network. Acesso em: 21 out. 2026.
 
 AJUNTAMENT DE BARCELONA. Over 500 climate shelters to beat the heat this summer. **Info Barcelona**, Barcelona, 16 jun. 2026. Disponível em: https://www.barcelona.cat/infobarcelona/en/tema/climate-emergency/mes-de-500-refugis-climatics-per-combatre-la-calor-aquest-estiu-2026_1646096.html. Acesso em: 21 out. 2026.
 
 ANATEL. **Base Legal**. Brasília: Agência Nacional de Telecomunicações, 2020. Atualizado em: 7 set. 2026. Disponível em: https://www.gov.br/anatel/pt-br/regulado/certificacao-de-produtos/base-legal. Acesso em: 23 out. 2026.
+
+ASAIR. **AHT10 technical manual**: temperature and humidity sensor. [S.l.]: ASAIR, [s.d.]. Disponível em: https://server4.eca.ir/eshop/AHT10/Aosong_AHT10_en_draft_0c.pdf. Acesso em: 25 nov. 2026.
 
 AUTORIDADE NACIONAL DE PROTEÇÃO DE DADOS (Brasil). **Cookies e proteção de dados pessoais**: guia orientativo. Versão 1.0. Brasília, DF: ANPD, out. 2022. Disponível em: https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-cookies-e-protecao-de-dados-pessoais.pdf. Acesso em: 21 out. 2026.
 
@@ -1451,6 +1601,8 @@ DIÁRIO DO GRANDE ABC. Santo André tem diferença de 7,5 °C de temperatura. **
 
 DR. ELETRÔNICO. **Módulo regulador de tensão step-down LM2596**. [S.l.]: Dr. Eletrônico, [s.d.]. Disponível em: https://www.dreletronico.com.br/produto/modulo-regulador-de-tensao-step-down-lm2596/. Acesso em: 22 out. 2026.
 
+ELECFREAKS. **Ultrasonic Ranging Module HC-SR04**. [S.l.]: Elecfreaks, [s.d.]. Disponível em: https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf. Acesso em: 27 nov. 2026.
+
 ELETRO LIGHT. **Fonte chaveada slim 12 V, 5 A, 60 W, capa preta**. [S.l.]: Eletro Light, [s.d.]. Disponível em: https://www.eletrolight.com.br/fonte-chaveada-slim-12v-5a-60w-capa-preta-07878. Acesso em: 22 out. 2026.
 
 ELETROGATE. **Barra de pinos macho 1×40**. [S.l.]: Eletrogate, [s.d.]a. Disponível em: https://www.eletrogate.com/barra-de-pinos. Acesso em: 22 out. 2026.
@@ -1481,6 +1633,8 @@ INTERNATIONAL ORGANIZATION FOR STANDARDIZATION. *ISO/IEC 25010:2011*: systems an
 
 INTERNATIONAL TELECOMMUNICATION UNION. **ITU-T Recommendation X.901**: information technology: open distributed processing: reference model: overview. Genebra: ITU, 1997. Disponível em: https://www.itu.int/rec/T-REC-X.901-199708-I/en. Acesso em: 9 nov. 2026.
 
+IONIC. **Capacitor documentation**. [S.l.]: Ionic, [s.d.]. Disponível em: https://capacitorjs.com/docs. Acesso em: 27 nov. 2026.
+
 ISC/UFBA. Estudo inédito estima que ondas de calor estiveram associadas a 120 mil mortes no Brasil em duas décadas. **Instituto de Saúde Coletiva da UFBA**, Salvador, 19 jun. 2026. Disponível em: https://isc.ufba.br/estudo-inedito-estima-que-ondas-de-calor-estiveram-associadas-a-120-mil-mortes-no-brasil-em-duas-decadas/. Acesso em: 19 out. 2026. Divulga o relatório *Saúde e Ondas de Calor no Brasil* (MCTI; Fiocruz; ISC/UFBA).
 
 JH ELETRÔNICO. **Cabo de força tripolar CPU 10 A (1,5 m)**. [S.l.]: JH Eletrônico, [s.d.]. Disponível em: https://www.jheletronico.com.br/cabo-de-forca-tripolar-cpu-10a-15mt. Acesso em: 22 out. 2026.
@@ -1503,13 +1657,19 @@ MAKERHERO. **Resistor 220 Ω 1/4 W**. [S.l.]: MakerHero, [s.d.]c. Disponível em
 
 MAKERHERO. **Suporte bateria 18650**. [S.l.]: MakerHero, [s.d.]d. Disponível em: https://www.makerhero.com/produto/suporte-bateria-18650/. Acesso em: 17 nov. 2026.
 
+META PLATFORMS. **React**: the library for web and native user interfaces. [S.l.]: Meta Platforms, [s.d.]. Disponível em: https://react.dev/. Acesso em: 27 nov. 2026.
+
 MILLS, David et al. *RFC 5905*: Network Time Protocol version 4: protocol and algorithms specification. [S.l.]: Internet Engineering Task Force, jun. 2010. Disponível em: https://www.rfc-editor.org/rfc/rfc5905. Acesso em: 16 nov. 2026.
 
 MONTEIRO, Celso. Lista de materiais (BOM – Bill of materials): o que é e como utilizar na sua indústria. **Blog Industrial Nomus**, 4 set. 2026. Disponível em: https://www.nomus.com.br/blog-industrial/lista-de-materiais-bom/. Acesso em: 22 out. 2026.
 
+MOSCAJS. **Aedes**: barebone MQTT server that can run on any stream servers. [S.l.]: GitHub, [s.d.]. Disponível em: https://github.com/moscajs/aedes. Acesso em: 26 nov. 2026.
+
 MULT COMERCIAL. **Chave alavanca com 3 terminais liga/liga MTS-102**. [S.l.]: Mult Comercial, [s.d.]. Disponível em: https://www.multcomercial.com.br/chave-alavanca-com-3-terminais-liga-liga-mts-102.html. Acesso em: 22 out. 2026.
 
 OASIS. *MQTT version 3.1.1*: OASIS standard. Edição de Andrew Banks e Rahul Gupta. [S.l.]: OASIS, 29 out. 2014. Disponível em: https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html. Acesso em: 16 nov. 2026.
+
+O’LEARY, Nick. **PubSubClient**. [S.l.]: GitHub, [s.d.]. Disponível em: https://github.com/knolleary/pubsubclient. Acesso em: 26 nov. 2026.
 
 SANTO ANDRÉ (Município). Prefeitura Municipal. **Consulta Pública PPA 2026-2029 / LOA 2026**. Santo André: Prefeitura Municipal de Santo André, [s.d.]. Disponível em: https://web.santoandre.sp.gov.br/consulta-publica-ppa-2026-2029/tmp/. Acesso em: 21 out. 2026.
 
@@ -1537,11 +1697,19 @@ SMART KITS. **Sensor barométrico / pressão**. [S.l.]: Smart Kits, [s.d.]b. Dis
 
 SÓ TUDO. **Caixa Patola PB114**. [S.l.]: Só Tudo, [s.d.]. Disponível em: https://www.sotudo.com.br/produto/caixa-patola-pb-114. Acesso em: 22 out. 2026.
 
+SOLOMON SYSTECH. **SSD1306**: 128 x 64 dot matrix OLED/PLED segment/common driver with controller. Rev. 1.1. [S.l.]: Solomon Systech, abr. 2008. Disponível em: https://cdn-shop.adafruit.com/datasheets/SSD1306.pdf. Acesso em: 26 nov. 2026.
+
+SUPABASE. **Auth**. [S.l.]: Supabase Docs, [s.d.]a. Disponível em: https://supabase.com/docs/guides/auth. Acesso em: 27 nov. 2026.
+
+SUPABASE. **Database**. [S.l.]: Supabase Docs, [s.d.]b. Disponível em: https://supabase.com/docs/guides/database/overview. Acesso em: 26 nov. 2026.
+
 U-BLOX. **NEO-6**: u-blox 6 GPS modules: data sheet. Documento GPS.G6-HW-09005-B1. [S.l.]: u-blox, 2010. Disponível em: https://microcontroller-course.web.cern.ch/Project_Material/resources/NEO6MV2_GPS_Module_Datasheet.pdf. Acesso em: 11 nov. 2026.
 
 USINAINFO. **ESP32-S3 DevKitC-1 N16R8 16 MB USB-C**. [S.l.]: UsinaInfo, [s.d.]a. Disponível em: https://www.usinainfo.com.br/esp32/esp32-s3-devkitc-1-n16r8-16mb-flash-com-wifi-e-bluetooth-com-usb-c-9361.html. Acesso em: 22 out. 2026.
 
 USINAINFO. **Espaçador plástico sextavado em nylon M3 × 10 mm, PCB fêmea × fêmea, kit com 10 unidades**. [S.l.]: UsinaInfo, [s.d.]b. Disponível em: https://www.usinainfo.com.br/espacador-plastico-m3/espacador-plastico-sextavado-em-nylon-m3-x-10mm-pcb-femea-x-femea-kit-com-10-unidades-5375.html. Acesso em: 22 out. 2026.
+
+VOIDZERO. **Getting started**: Vite. [S.l.]: VoidZero, [s.d.]. Disponível em: https://vite.dev/guide/. Acesso em: 27 nov. 2026.
 
 WORLD HEALTH ORGANIZATION. **Climate change: heat and health**. Geneva: WHO, [s.d.]. Disponível em: https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health. Acesso em: 21 out. 2026.
 
