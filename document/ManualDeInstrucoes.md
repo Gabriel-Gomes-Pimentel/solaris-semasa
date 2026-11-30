@@ -23,6 +23,7 @@
 | 26/11/2026 | 0.9 | Gabriel Gomes Pimentel | Preenchimento do grupo Alimentação pela tomada e pelo USB da Tabela 4 |
 | 27/11/2026 | 0.10 | Gabriel Gomes Pimentel | Inclusão dos pontos de descarte em Santo André e do fechamento da Seção 6 |
 | 27/11/2026 | 0.11 | Mariana Pires de Carvalho Moussa | Inclusão da Tabela 5 com o quadro de riscos do descarte incorreto na Seção 6 |
+| 26/11/2026 | 0.12 | Kaylan Alexandre de Paula Sathler | Requisitos de rede Wi-Fi e de acesso ao broker MQTT na Seção 1.2, no lugar do rascunho da Sprint 3; porta, TLS e tópicos ficam para o card #208 |
 
 ---
 
@@ -107,11 +108,26 @@ Os números de 1 a 15 da Tabela 1 são os mesmos da Figura 1. Os itens 16 a 19 a
 *Fonte: Autoria própria (2026).*
 
 ### 1.2. Requisitos de Conectividade
-O dispositivo precisa de uma rede Wi-Fi e de um servidor para enviar as leituras:
+Para enviar as leituras, o dispositivo precisa de uma rede Wi-Fi e de acesso a um broker MQTT, o servidor que recebe as mensagens do dispositivo e as registra para que apareçam no painel e no aplicativo. Confira os itens abaixo antes da instalação.
 
-* **Protocolos de Rede:** Wi-Fi 802.11 b/g/n, na faixa de 2,4 GHz (rascunho da Sprint 3)
-* **Protocolos de Aplicação:** MQTT 3.1.1, com mensagens em JSON (rascunho da Sprint 3)
-* **Especificações do Back-end / Broker:** servidor do Solaris. **Hoje ele roda só em modo de teste local**, na rede do computador que o hospeda, na porta 1883 e **sem TLS (sem conexão segura)**. Esse modo existe apenas para testes: o servidor só sobe sem TLS quando a pessoa que o inicia declara isso de propósito, com a opção de ambiente `ACEITA_SEM_TLS=sim`. **Em produção o TLS é obrigatório:** o servidor não sobe sem certificado, e o firmware do protótipo ainda precisa ser adaptado para a conexão segura. A hospedagem, o certificado e a porta definitivos ainda não foram decididos (rascunho da Sprint 3)
+#### Rede Wi-Fi
+
+* **Frequência:** 2,4 GHz. O dispositivo não se conecta a redes de 5 GHz.
+* **Tipo de rede:** rede privada protegida por senha (WPA/WPA2-Personal), informada por nome da rede (SSID) e senha.
+* **Redes não suportadas:** redes com página de login no navegador (portal cativo, comum em Wi-Fi de visitantes) e redes corporativas que pedem usuário e senha individuais (WPA2-Enterprise).
+* **Alcance:** o dispositivo deve ficar dentro da área de cobertura do roteador, com sinal estável. Recomenda-se intensidade de sinal (RSSI) igual ou melhor que -70 dBm no ponto de instalação. Paredes, lajes e estruturas metálicas reduzem o alcance.
+* **Roteador dual band:** se o roteador transmite 2,4 GHz e 5 GHz com o mesmo nome de rede, confirme que a faixa de 2,4 GHz está ativa. Se o dispositivo não se conectar, peça à equipe de TI uma rede separada só em 2,4 GHz.
+
+#### Broker MQTT
+
+* **Broker usado:** o servidor do Solaris (Tabela 3). Ele só aceita dispositivos cadastrados, com a chave própria de cada um, gerada no painel. Nesta versão, ele roda em modo de teste, em um computador da mesma rede local do dispositivo, e ainda não tem hospedagem definitiva. Esse modo de teste não usa conexão segura (TLS).
+* **Endereço do broker:** é o endereço IP do computador onde o servidor do Solaris está em execução. O dispositivo é configurado com esse endereço (passo a passo na Seção 4).
+* **Computador do broker:** precisa ficar ligado, com o servidor do Solaris em execução, e conectado à mesma rede local do dispositivo.
+* **Comunicação entre aparelhos:** a rede precisa deixar o dispositivo alcançar o computador do broker. Redes de escola, de empresa e de visitantes costumam isolar os aparelhos entre si. Nesse caso, peça à equipe de TI que libere essa comunicação ou indique outra rede.
+* **Acesso à internet:** obrigatório, mesmo com o broker na rede local. O dispositivo acerta o relógio pela internet, nos servidores de horário pool.ntp.org e time.google.com, e só envia leituras depois disso, porque cada leitura leva a data e a hora da coleta. O servidor do Solaris também precisa de internet para gravar as leituras no banco de dados (Tabela 3).
+* **Bloqueios de rede:** firewalls ou filtros que bloqueiam conexões MQTT impedem o envio dos dados. Nesse caso, a equipe de TI precisa liberar a conexão do dispositivo ao endereço do broker, inclusive no firewall do computador que o executa.
+* **Brokers públicos:** não use brokers públicos, como o da HiveMQ (broker.hivemq.com). O dispositivo até se conecta, mas as leituras não chegam ao banco de dados nem ao painel. Além disso, esses brokers são compartilhados e não exigem conta, então outras pessoas podem ler as mensagens publicadas.
+* **Broker definitivo:** quando o servidor do Solaris for hospedado, na infraestrutura da SEMASA ou em outro serviço, o dispositivo será reconfigurado com o endereço fornecido pela equipe de TI da SEMASA (passo a passo na Seção 4). A hospedagem definitiva ainda não foi decidida.
 
 ---
 
@@ -260,7 +276,7 @@ Liste as situações de falha mais comuns da sua solução (tais como falta de c
 | # | Problema | Possível Solução |
 | :---: | :--- | :--- |
 | **1** | Falta de conectividade com a rede Wi-Fi | Verificar se as credenciais cadastradas estão corretas e aproximar o dispositivo do roteador. |
-| **2** | Perda de comunicação com o Broker MQTT | Checar o endereço e a porta do servidor (Seção 1.2) e reiniciar o dispositivo. |
+| **2** | Perda de comunicação com o Broker MQTT | Checar o endereço do servidor (Seção 1.2) e reiniciar o dispositivo. |
 | **3** | Sensor apresentando dados zerados ou inconsistentes | Verificar se há fios jumper soltos no circuito (Seção 2, quando escrita). |
 | **4** | Dispositivo não liga / Ausência de energia | Verificar a integridade dos cabos de alimentação, tomada ou nível de carga da bateria. |
 
