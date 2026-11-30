@@ -1139,6 +1139,61 @@ Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, 
 
 &emsp;Cada tela do dashboard informa a origem dos números, com Dados do banco ou Dados simulados. O caminho do ESP32 até o banco tem evidência no CT24, mas o caminho do banco até as telas ainda não tem teste de ponta a ponta com uma leitura do protótipo físico.
 
+#### Ligações e protocolos
+
+&emsp;A Tabela 13, da Seção 3.3.5, lista as ligações da visão de solução. A Figura 32 tem 14 ligações, e a Tabela 32 descreve cada uma pela visão de tecnologia, com a origem e o destino, o meio, o protocolo com os parâmetros definidos no firmware ou no servidor, o pino ou o endereço e o que trafega. As nove primeiras são ligações com fio no próprio dispositivo, e as cinco últimas passam pelo ar ou pela rede. A protoboard e os fios jumper não aparecem como uma ligação própria, porque são o suporte físico das ligações com fio.
+
+<p align="center">Tabela 32 – Ligações da arquitetura do protótipo na visão de tecnologia</p>
+
+| Ligação | Meio | Protocolo e parâmetros | Pino, endereço ou configuração | O que trafega |
+|---|---|---|---|---|
+| AHT10 e ESP32 | Com fio | I2C a 100 kHz, com o ESP32 no comando da troca | GPIO 22 (SDA) e GPIO 23 (SCL), endereço 0x38 | O pedido de medição, do ESP32 para o sensor, e a temperatura e a umidade, do sensor para o ESP32, a cada 2 s |
+| GPS NEO-6M para o ESP32 | Com fio | UART a 9600 baud, com 8 bits de dados, sem paridade e com 1 bit de parada | Saída do módulo no GPIO 19, que recebe no ESP32, e entrada do módulo no GPIO 18, que transmite no ESP32 | Mensagens de texto NMEA com a posição e a situação do receptor, lidas de forma contínua |
+| Botão para o ESP32 | Com fio | Entrada digital, com o resistor de pull-up interno do ESP32 | GPIO 27 e GND | Nível alto com o botão solto e nível baixo com o botão pressionado, aceito depois de 50 ms estável |
+| Cabo micro-USB e ESP32 | Com fio | USB, com a comunicação serial do Monitor Serial a 115200 baud | Conector micro-USB da placa | 5 V do computador, a gravação do firmware e as mensagens do Monitor Serial |
+| ESP32 para o LCD 16×2 | Com fio | I2C a 100 kHz, no mesmo barramento do AHT10 | GPIO 22 e GPIO 23, endereço 0x27 ou 0x3F | Os caracteres das duas linhas da tela, a cada 2 s |
+| ESP32 para o OLED SSD1306 | Com fio | I2C a 100 kHz, no segundo barramento do ESP32 | GPIO 16 (SDA) e GPIO 17 (SCL), endereço 0x3C ou 0x3D | A imagem inteira da tela, a cada 2 s |
+| ESP32 para os LEDs | Com fio | Saída digital, com um resistor de 220 Ω em série em cada LED | GPIO 4 (verde), GPIO 2 (amarelo) e GPIO 15 (vermelho) | Nível alto para acender e nível baixo para apagar |
+| Alimentação pela tomada e pela bateria para o ESP32 | Com fio, não testada | 5 V em corrente contínua | Conector DC, comutador X801 e regulador T8L05 do esquema elétrico v3 | Só energia, sem dados |
+| ESP32 e antena externa | Com fio | Sinal de rádio de 2,4 GHz pelo cabo da antena | Conector SMA | O sinal de Wi-Fi, nos dois sentidos |
+| Antena e rede Wi-Fi | Sem fio | Wi-Fi 802.11 b/g/n em 2,4 GHz, com o ESP32 como cliente da rede | Nome e senha da rede no arquivo de configuração do firmware | As mensagens MQTT e as consultas de horário aos servidores NTP |
+| ESP32 e broker MQTT | Sem fio até a rede local | MQTT 3.1.1 sobre TCP, porta 1883, sem TLS, QoS 0 e keep alive de 30 s | Endereço do broker no arquivo de configuração e tópicos solaris/dispositivos/RC-NN/leituras e solaris/dispositivos/RC-NN/confirmacao | O identificador e a chave na conexão, a leitura em JSON, do ESP32 para o broker, e a confirmação em JSON, do broker para o ESP32 |
+| Broker MQTT para o Supabase | Pela internet | HTTPS, pela biblioteca supabase-js 2.119.0 | Endereço do projeto e chave secreta nas variáveis de ambiente do servidor | A conferência da chave do dispositivo e a gravação de cada leitura validada |
+| Supabase para o dashboard | Pela internet | HTTPS, pela API do Supabase, com login | Endereço do projeto e chave pública nas variáveis de ambiente do dashboard | A última leitura, o histórico, os dispositivos e os cadastros |
+| Supabase para o app | Pela internet | HTTPS, pela API do Supabase, sem login | Endereço do projeto e chave pública nas variáveis de ambiente do app | O nível de conforto, a temperatura, a umidade e o horário da leitura de cada refúgio |
+
+<p align="center">Fonte: Autoria própria, com base na Figura 32, no firmware sprint-03_esp32_v03 e no código de src/servidor e de src/web.</p>
+
+&emsp;As ligações com fio usam três formas de comunicação. O I2C usa dois fios, um de dados, chamado SDA, e um de relógio, chamado SCL, que marca o ritmo da troca. O ESP32 comanda a conversa e chama cada componente por um endereço de 7 bits, e só o componente chamado responde. Por isso, o AHT10, no endereço 0x38, e o LCD, no 0x27 ou no 0x3F, dividem o mesmo par de fios. O ESP32 tem duas interfaces I2C, que trabalham no modo padrão, de 100 kbit/s, ou no modo rápido, de 400 kbit/s (ESPRESSIF SYSTEMS, 2026). O firmware usa as duas no modo padrão, uma para o AHT10 e o LCD e outra para o OLED, e procura cada tela nos dois endereços possíveis, porque o endereço muda conforme o módulo.
+
+&emsp;A UART liga dois equipamentos por dois fios, um para cada sentido, sem fio de relógio, e por isso os dois lados precisam combinar a mesma velocidade e o mesmo formato. O ESP32 tem três interfaces UART (ESPRESSIF SYSTEMS, 2026). O firmware usa a segunda para o GPS, a 9600 baud, com 8 bits de dados, sem bit de paridade e com 1 bit de parada, e a primeira para o Monitor Serial, a 115200 baud, pelo cabo USB. No GPS, o fio de saída do módulo vai ao pino de entrada do ESP32, e o contrário. Só o sentido do GPS para o ESP32 carrega dados, porque o firmware não envia comandos ao módulo.
+
+&emsp;O botão e os LEDs usam pinos digitais, que só têm dois níveis, alto, de 3,3 V, e baixo, de 0 V. O pino do botão fica em nível alto pelo resistor de pull-up interno e vai para o nível baixo quando o botão o liga ao GND. Os pinos dos LEDs são saídas, e o firmware os coloca em nível alto para acender cada LED e em nível baixo para apagá-lo. Na versão sprint-04_esp32_v04, entra mais uma ligação digital, com o HC-SR04. O ESP32 envia um pulso de 10 µs pelo GPIO 25 e mede pelo GPIO 26 a duração do pulso de eco, que é proporcional à distância. Essa ligação não aparece na Figura 32, que segue a versão testada.
+
+&emsp;Na parte sem fio, o ESP32 entra na rede Wi-Fi como cliente de um ponto de acesso e não cria uma rede própria. Depois de conectado, pede a data e a hora aos servidores pool.ntp.org e time.google.com, com o fuso de Brasília, e só publica depois que o relógio está acertado, porque cada leitura leva a data e a hora da coleta. Em seguida, abre uma conexão TCP com o broker e usa o MQTT 3.1.1. Nesse protocolo, quem envia publica a mensagem em um tópico, que é um nome de canal, e o broker a entrega a quem assinou esse tópico (OASIS, 2014). O ESP32 publica no tópico de leituras e assina o tópico de confirmação, e os dois levam o identificador do próprio dispositivo. A Tabela 33 mostra uma mensagem de cada sentido.
+
+<p align="center">Tabela 33 – Mensagens MQTT enviadas e recebidas pelo ESP32</p>
+
+| Item | Mensagem enviada, com a leitura | Mensagem recebida, com a confirmação |
+|---|---|---|
+| Sentido | Do ESP32 para o broker | Do broker para o ESP32 |
+| Tópico | solaris/dispositivos/RC-90/leituras | solaris/dispositivos/RC-90/confirmacao |
+| Quando acontece | A cada 30 s, ou antes, pelo botão, com no mínimo 3 s entre dois envios | Depois que o broker grava a leitura ou a reconhece como duplicada |
+| Conteúdo | {"id":"RC-90","temperatura_c":23.37,"umidade_pct":58.88,"coletada_em":"2026-11-18T20:21:39-03:00","estado_operacional":"em_operacao"} | {"situacao":"registrada","coletada_em":"2026-11-18T20:21:39-03:00"} |
+| QoS | 0 | 0 |
+| Retenção no broker | Desligada | Desligada |
+| Origem do exemplo | Primeira publicação do CT24, copiada do Monitor Serial | Montada pela regra do broker para a mesma leitura, porque a recepção na placa ainda não foi testada |
+
+<p align="center">Fonte: Autoria própria, com base no registro do CT24 (Seção 3.4.3), no firmware sprint-03_esp32_v03 e no arquivo src/servidor/mqtt.mjs.</p>
+
+&emsp;A mensagem enviada é um JSON com cinco campos, que são o identificador do dispositivo, a temperatura em graus Celsius e a umidade relativa em porcentagem, com duas casas decimais, a data e a hora da coleta com o fuso e o estado operacional. O exemplo tem 133 bytes, abaixo do espaço de 256 bytes que o firmware reserva para a mensagem e do limite de 512 bytes do broker. Na falha do AHT10, a mensagem tem o mesmo formato, com a temperatura e a umidade nulas e o estado *falha_sensor*, como em {"id":"RC-90","temperatura_c":null,"umidade_pct":null,"coletada_em":"2026-11-18T20:21:39-03:00","estado_operacional":"falha_sensor"}. Esse formato sai do código, e o CT32, que registra a mensagem real, ainda não foi executado.
+
+&emsp;As duas mensagens usam o QoS 0, o nível de entrega mais simples do MQTT. Nele, a mensagem chega no máximo uma vez, quem recebe não responde e quem envia não tenta de novo (OASIS, 2014). A biblioteca PubSubClient só publica nesse nível (O’LEARY, [s.d.]), e por isso o dispositivo só sabe que a leitura chegou ao banco pela mensagem de confirmação, que o servidor publica depois de gravar. As duas mensagens também saem com a retenção desligada, e o broker não guarda a última mensagem para quem assinar o tópico depois (OASIS, 2014). O broker recusa uma publicação com retenção ligada.
+
+&emsp;A conexão usa um keep alive de 30 s. O ESP32 precisa mandar algum pacote ao broker dentro desse intervalo, e o broker encerra a conexão quando passa uma vez e meia esse tempo, 45 s, sem receber nada (OASIS, 2014). Quando a rede cai, o firmware tenta voltar ao Wi-Fi a cada 10 s e ao broker a cada 5 s, e, na volta, assina de novo o tópico de confirmação. Nesse período, a medição, as telas e os LEDs continuam, mas as leituras não publicadas se perdem, porque o firmware guarda só a última leitura e não mantém uma fila de envio. O mesmo acontece quando o broker não consegue gravar no banco, porque ele fecha a conexão e o firmware não reenvia a mensagem recusada. O CT30 registrou a continuidade da informação local com o servidor desligado, e o CT29, da queda do Wi-Fi, ainda não foi executado (Seção 3.4.3).
+
+&emsp;A segurança da ligação MQTT no protótipo depende do identificador e da chave enviados na conexão e das regras de tópico descritas na parte Broker MQTT. O firmware abre a conexão com a classe WiFiClient, que não cifra os dados, e por isso não consegue se ligar à porta 8883, que exige TLS, e usa a porta 1883. Nesse modo, a chave do dispositivo e as leituras passam sem proteção pela rede Wi-Fi, e outro equipamento da mesma rede pode lê-las. O broker já aceita TLS na porta 8883 quando tem os certificados, mas o firmware ainda não tem uma versão com cifra, e o uso com TLS ainda não foi testado. A chave e a senha da rede ficam em um arquivo de configuração que o repositório não guarda. Já as ligações do broker com o Supabase e do Supabase com o dashboard e o app usam HTTPS, que cifra a comunicação pela internet.
+
 ### 3.3.7. Arquitetura Refinada da Solução (sprint 5)	
 
 _Descreva a revisão da arquitetura técnica da solução de forma detalhada (visão de arquitetura). <br>
