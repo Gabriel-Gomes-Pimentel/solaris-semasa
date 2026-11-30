@@ -22,9 +22,34 @@ A Tabela 1 reúne as seis necessidades que nenhuma das onze US atende. As três 
 | N2 | Alice Nunes | Exportar os dados dos refúgios para fora do painel | Usar o histórico de leituras em relatórios e análises da gestão | Nenhum. O RF016 e o RF017 tratam de ver e guardar o histórico | A US-8 trata de consultar o histórico no painel. A Seção 3.2.1 registra que esse desejo da Alice não tem RF |
 | N3 | Dona Cida e Willy Moussa | Saber se há água no ponto de hidratação. Para o Willy, saber também quando o ponto precisa de reabastecimento ou tem consumo anormal | A Dona Cida decide se fica no ponto, e o Willy vai ao ponto certo antes que a água acabe ou se perca | RF020 a RF025, todos planejados | A US-2 só cita o RF020 a RF025 como requisitos relacionados, e nenhuma US tem a água como meta. O TAPI coloca o ponto de hidratação como função complementar e proíbe a reposição automática |
 | N4 | Willy Moussa | Instalar, configurar e ligar o dispositivo no refúgio seguindo um passo a passo | Instalar sozinho, sem depender da equipe que construiu o protótipo | Nenhum. O RF008 e o RF012 tratam da rede e da chave, e não de como instalar | A US-4 orienta a compra e a montagem para a equipe do projeto. As Seções 3, 4 e 5 do Manual de Instruções, que o Willy usaria, não têm US |
-| N5 | Willy Moussa | Resolver no local as falhas mais comuns, como falta de Wi-Fi, falta de energia e sensor sem leitura | Recuperar o ponto na mesma visita, sem levar o dispositivo embora | RF003, RF008 e RF018 indicam a falha, mas nenhum diz o que fazer com ela | A US-8 aponta qual ponto tem problema, e não como resolver. A Seção 7 do Manual de Instruções não tem US |
+| N5 | Willy Moussa | Resolver no local as falhas mais comuns, como falta de Wi-Fi, falta de energia e sensor sem leitura | Recuperar o ponto na própria visita, quando a falha tiver uma solução simples | RF003, RF008 e RF018 indicam a falha, mas nenhum diz o que fazer com ela | A US-8 aponta qual ponto tem problema, e não como resolver. A Seção 7 do Manual de Instruções não tem US |
 | N6 | Willy Moussa | Saber como desmontar o dispositivo e onde descartar cada parte ao fim da vida útil | Descartar placas, baterias e cabos sem risco e sem jogá-los no lixo comum | Nenhum | Nenhuma US trata do fim da vida útil. A Seção 6 do Manual de Instruções, escrita na Sprint 4, não tem US |
 
-A N1 e a N2 são desejos das personas e não necessidades críticas. A ficha da Seção 3.2.1 ordena dores, necessidades e desejos em três níveis, e os dois itens aparecem como desejos. Mesmo assim, entram no levantamento porque são as únicas pedidas pelas personas de gestão e de manutenção que ainda não têm RF nem US.
+A N1 e a N2 são desejos das personas e não necessidades críticas. A ficha da Seção 3.2.1 ordena dores, necessidades e desejos em três níveis, e os dois itens aparecem como desejos. Mesmo assim, entram no levantamento porque a própria Seção 3.2.1 diz que os dois ainda não têm RF, e nenhuma US os atende.
 
 A N3 junta duas personas porque as duas dependem da mesma medição da água. Na N4, na N5 e na N6, o Willy é a persona porque a Seção 3.2.1 o descreve como quem mantém os pontos e recebe os avisos de manutenção. Nenhuma das seis necessidades pede dado pessoal de quem usa o refúgio.
+
+## Necessidades já cobertas por uma User Story
+
+Dentro dos cinco temas, a análise também encontrou necessidades que uma US já atende. A Tabela 2 mostra cada uma com a US que a cobre, para que nenhuma nova US repita uma existente.
+
+<p align="center">Tabela 2 – Necessidades descartadas por já terem User Story</p>
+
+| Tema | Persona | Necessidade | US que já atende |
+|---|---|---|---|
+| GPS | Alice Nunes | Saber onde está cada dispositivo, com a posição marcada como válida só depois de o GPS encontrar sinal | US-5 (critério 4) e US-7 (critério 4) |
+| GPS | Willy Moussa | Encontrar o ponto com problema pelo cadastro e pela localização | US-8 (critério 4) |
+| Manutenção | Willy Moussa | Ver quais pontos estão sem comunicação ou com falha no sensor | US-8 (critérios 2 e 4), com o RF018 e o RF019 |
+| Manutenção | Alice Nunes | Distinguir a falta de sinal do GPS de uma falha na ligação com o módulo | US-6 (critério 5) e US-7 (critério 4) |
+| Uso do dashboard | Alice Nunes | Entrar no painel com login e senha e ver a última leitura e o histórico de cada refúgio | US-8 (critérios 1, 2, 3 e 5), com o RF014 a RF017 |
+| Uso do dashboard | Alice Nunes e Willy Moussa | Reconhecer os estados no painel sem depender só da cor | US-9 (critérios 2 e 3) |
+| Manual | Dona Cida | Entender no próprio refúgio o nível de conforto e a orientação, sem celular | História de exibição local registrada na US-3 e US-5 (critério 2) |
+| Manual | Dona Cida | Encontrar o refúgio mais próximo e ver como ele está | US-10 |
+
+A Seção 3.2.2 também aponta, na fase F02 da jornada, a necessidade de a Dona Cida encontrar um refúgio no trajeto sem usar celular. Ela não entra na Tabela 1 porque a própria seção a trata como uma frente de divulgação dos refúgios que vai além do dispositivo, e a US-10 já atende quem tem celular.
+
+## Entrega da Sprint 4 sem necessidade declarada
+
+O firmware sprint-04_esp32_v04 acrescenta o sensor ultrassônico HC-SR04 para detectar presença. As telas e os LEDs só acendem quando alguém fica a até 100 cm do dispositivo e apagam alguns segundos depois que a pessoa sai, enquanto as leituras, o GPS e o MQTT continuam funcionando. Essa mudança altera o que a Dona Cida vê ao chegar ao refúgio, mas não tem US nem RF. O RF005 ainda diz que o display mostra as leituras continuamente.
+
+O código não registra o motivo da mudança, e por isso este levantamento não a transforma em necessidade de persona. A decisão sobre o comportamento das telas precisa ser registrada na atualização dos RF, para que o RF005 e o firmware digam a mesma coisa.
