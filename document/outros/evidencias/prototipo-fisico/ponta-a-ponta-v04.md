@@ -58,4 +58,4 @@ Ocorrência fora do teste: entre 12:04 e 12:46 a placa não conectou porque o co
 ## Fora desta execução
 
 - CT27 (envio pelo botão): pendente, botão não conectado em 30/11/2026.
-- `SRV:OK` no OLED: o firmware v04 não tem esse texto, o OLED mostra só o rosto. A confirmação é conferida pelo Serial.
+- `SRV:OK` no OLED: o firmware v04 não tem esse texto, o OLED mostra só o rosto (decisão de 30/11/2026). A confirmação é conferida pelo Serial.
