@@ -53,3 +53,13 @@ A Seção 3.2.2 também aponta, na fase F02 da jornada, a necessidade de a Dona 
 O firmware sprint-04_esp32_v04 acrescenta o sensor ultrassônico HC-SR04 para detectar presença. As telas e os LEDs só acendem quando alguém fica a até 100 cm do dispositivo e apagam alguns segundos depois que a pessoa sai, enquanto as leituras, o GPS e o MQTT continuam funcionando. Essa mudança altera o que a Dona Cida vê ao chegar ao refúgio, mas não tem US nem RF. O RF005 ainda diz que o display mostra as leituras continuamente.
 
 O código não registra o motivo da mudança, e por isso este levantamento não a transforma em necessidade de persona. A decisão sobre o comportamento das telas precisa ser registrada na atualização dos RF, para que o RF005 e o firmware digam a mesma coisa.
+
+## Uso deste levantamento
+
+As seis necessidades da Tabela 1 servem de base para as novas User Stories, numeradas a partir da US-12. Cada nova US deve manter a persona, a necessidade e o benefício da tabela e citar os RF que a atendem. Onde a tabela diz que não há RF, o requisito precisa ser criado na Seção 3.3.1 ou a US precisa explicar por que fica sem ele. A N1, a N2 e a N3 continuam sujeitas às restrições do TAPI: nenhuma pode coletar dado pessoal, apresentar o aviso como alerta oficial ou acionar a reposição automática de água.
+
+## Referências
+
+GRUPO AMPARELI. *User Stories US-1 a US-11 do projeto Solaris*. Issues 105 a 113, 122 e 126 do repositório graduacao/2026-2b/t28/g03. São Paulo: Inteli, 2026. Disponível em: https://git.inteli.edu.br/graduacao/2026-2b/t28/g03/-/issues. Acesso em: 30 nov. 2026.
+
+SEMASA. *Dispositivo IoT para refúgios climáticos*: Termo de Abertura do Projeto Inteli (TAPI), 1AMD4 – Solução para IoT. Santo André: SEMASA, 2026.
