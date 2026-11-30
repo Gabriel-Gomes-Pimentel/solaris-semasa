@@ -3,7 +3,6 @@
  * para ajustar o ponto. Os campos de latitude e longitude continuam valendo e podem ser preenchidos à mão.
  */
 import L from "leaflet";
-import "leaflet/dist/leaflet.css";
 import { useEffect, useRef } from "react";
 import { POSICAO_PADRAO } from "@solaris/compartilhado";
 import { lerNumero } from "./validacao.ts";

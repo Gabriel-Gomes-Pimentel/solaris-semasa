@@ -3,13 +3,14 @@
  * (RF011, RF012 e RN07). A localização se escolhe no mapa ou se digita; a latitude e a longitude alimentam o mapa do app.
  * No protótipo o cadastro grava só nos dados simulados da sessão. A chave do dispositivo não aparece (RN21).
  */
-import { useRef, useState, type CSSProperties, type FormEvent } from "react";
+import { lazy, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { dispositivos, refugios } from "@solaris/compartilhado";
 import { registrarCadastro } from "../dados/armazem.ts";
 import { MODO_BANCO, cadastrarNoBanco } from "../dados/banco.ts";
-import { MapaDeLocalizacao } from "./MapaDeLocalizacao.tsx";
+import { MapaSobDemanda } from "../MapaSobDemanda.tsx";
 import { FORM_VAZIO, criarRegistros, validarCadastro, type Erros, type FormCadastro } from "./validacao.ts";
 
+const MapaDeLocalizacao = lazy(() => import("./MapaDeLocalizacao.tsx").then((m) => ({ default: m.MapaDeLocalizacao })));
 const indice = (n: number): CSSProperties => ({ "--i": n }) as CSSProperties;
 const ORDEM: (keyof FormCadastro)[] = ["nome", "tipo", "bairro", "endereco", "latitude", "longitude", "fecha", "codigo", "descricaoLocal", "intervalo"];
 const ROTULO_ERRO: Partial<Record<keyof FormCadastro, string>> = { codigo: "Código do dispositivo", nome: "Nome do refúgio" };
@@ -103,7 +104,9 @@ export function Cadastro() {
           {erro("endereco")}
 
           <p className="painel-texto-tabela-forte">Localização</p>
-          <MapaDeLocalizacao latitude={f.latitude} longitude={f.longitude} aoEscolher={(la, lo) => { muda("latitude", la.toFixed(5).replace(".", ",")); muda("longitude", lo.toFixed(5).replace(".", ",")); }} />
+          <MapaSobDemanda className="mapa mapa-pequeno">
+            <MapaDeLocalizacao latitude={f.latitude} longitude={f.longitude} aoEscolher={(la, lo) => { muda("latitude", la.toFixed(5).replace(".", ",")); muda("longitude", lo.toFixed(5).replace(".", ",")); }} />
+          </MapaSobDemanda>
           <p className="painel-texto-tabela apoio">Clique no mapa ou arraste o pino; a latitude e a longitude abaixo também podem ser digitadas.</p>
           <div className="duas-colunas">
             <div>

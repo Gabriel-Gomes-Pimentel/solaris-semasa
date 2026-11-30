@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { chamadoDe, dispositivoDe, funcionamentoDe, historicoDe, paraBrasilia, refugioDe } from "./mapeamento.ts";
+import { chamadoDe, dispositivoDe, funcionamentoDe, historicoDe, inicioDaReleitura, juntarHistorico, paraBrasilia, refugioDe } from "./mapeamento.ts";
 
 const painel = {
   id: "refugio-001", nome: "Praça", tipo: "aberto", bairro: "Centro", endereco: "Rua A", latitude: "-23.65662", longitude: -46.52866,
@@ -35,5 +35,34 @@ describe("mapeamento do banco para o contrato", () => {
     const h = historicoDe([l("2026-10-29T13:00:00Z", 30), l("2026-10-29T12:00:00Z", null)]);
     expect(h.r.map((x) => x.coletada_em)).toEqual(["2026-10-29T09:00:00-03:00", "2026-10-29T10:00:00-03:00"]);
     expect(h.r[0].temperatura_c).toBeNull();
+  });
+});
+
+describe("releitura só das leituras novas (card #275)", () => {
+  const leitura = (coletada_em: string) => ({ coletada_em, temperatura_c: 25, umidade_pct: 60, estado_operacional: "em_operacao" as const, temperatura_rua_c: null });
+  const horas = (h: Record<string, { coletada_em: string }[]>) => Object.fromEntries(Object.entries(h).map(([r, l]) => [r, l.map((x) => x.coletada_em.slice(11, 19))]));
+
+  it("sem histórico lê tudo; com histórico parte de 5 min antes da leitura mais nova", () => {
+    expect(inicioDaReleitura({}, "2026-11-30T12:00:00-03:00", 60)).toBeNull();
+    expect(inicioDaReleitura({ a: [] }, "2026-11-30T12:00:00-03:00", 60)).toBeNull();
+    const h = { a: [leitura("2026-11-30T10:00:00-03:00")], b: [leitura("2026-11-30T11:00:00-03:00")] };
+    expect(inicioDaReleitura(h, "2026-11-30T12:00:00-03:00", 60)).toBe("2026-11-30T13:55:00.000Z");
+  });
+  it("a margem cobre duas vezes o maior intervalo e o relógio adiantado de um dispositivo não passa do agora", () => {
+    const h = { a: [leitura("2026-11-30T11:00:00-03:00")] };
+    expect(inicioDaReleitura(h, "2026-11-30T12:00:00-03:00", 600)).toBe("2026-11-30T13:40:00.000Z");
+    expect(inicioDaReleitura({ a: [leitura("2026-12-30T11:00:00-03:00")] }, "2026-11-30T12:00:00-03:00", 60)).toBe("2026-11-30T14:55:00.000Z");
+  });
+  it("junta sem repetir, põe a atrasada no lugar e guarda o mesmo instante de dois refúgios", () => {
+    const igual = leitura("2026-11-30T10:00:00-03:00");
+    const h = { a: [igual, leitura("2026-11-30T10:02:00-03:00")] };
+    juntarHistorico(h, { a: [igual, leitura("2026-11-30T10:01:00-03:00"), leitura("2026-11-30T10:03:00-03:00"), leitura("2026-11-30T10:03:00-03:00")], b: [igual] } as typeof h);
+    expect(horas(h)).toEqual({ a: ["10:00:00", "10:01:00", "10:02:00", "10:03:00"], b: ["10:00:00"] });
+  });
+  it("refúgio sem novidade mantém a mesma lista", () => {
+    const lista = [leitura("2026-11-30T10:00:00-03:00")];
+    const h = { a: lista };
+    juntarHistorico(h, { a: [leitura("2026-11-30T10:00:00-03:00")] });
+    expect(h.a).toBe(lista);
   });
 });

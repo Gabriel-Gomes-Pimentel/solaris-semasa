@@ -27,7 +27,7 @@ export interface Sessao {
 }
 
 /** Por que o login não deu certo (mensagens claras na tela, sem detalhe técnico). */
-export type MotivoDeFalha = "credencial_invalida" | "campos_vazios";
+export type MotivoDeFalha = "credencial_invalida" | "campos_vazios" | "sem_conexao";
 
 export type ResultadoDoLogin =
   | { ok: true; sessao: Sessao }
@@ -61,7 +61,12 @@ export function entrar(email: string, senha: string, agora: number): ResultadoDo
 export async function entrarNoPainel(email: string, senha: string, agora: number): Promise<ResultadoDoLogin> {
   if (!MODO_BANCO) return entrar(email, senha, agora);
   if (email.trim() === "" || senha === "") return entrar(email, senha, agora); // mesma resposta de campos vazios
-  const u = await entrarNoBanco(email, senha);
+  let u: Awaited<ReturnType<typeof entrarNoBanco>>;
+  try {
+    u = await entrarNoBanco(email, senha);
+  } catch {
+    return { ok: false, motivo: "sem_conexao", campoEmail: false, campoSenha: false }; // a biblioteca do banco não foi baixada
+  }
   if (!u) return { ok: false, motivo: "credencial_invalida", campoEmail: true, campoSenha: true };
   return { ok: true, sessao: criarSessao({ id: u.id, nome: u.nome, email: email.trim(), perfil: u.perfil }, agora) };
 }

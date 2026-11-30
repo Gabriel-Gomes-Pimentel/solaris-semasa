@@ -2,12 +2,14 @@
  * Tela "Refúgios": todos os refúgios em lista ou em mapa, com busca e filtros por nível, bairro e status (P3 do Figma).
  * Os filtros e a vista ficam no `App` para sobreviver a ir ao detalhe e voltar.
  */
-import type { CSSProperties } from "react";
+import { lazy, type CSSProperties } from "react";
 import { AGORA, formatarNumero, horaDe } from "@solaris/compartilhado";
-import { Mapa } from "./Mapa.tsx";
+import { MapaSobDemanda } from "../MapaSobDemanda.tsx";
 import { AvisoOficial, SeloNivel, SeloStatus } from "./Selos.tsx";
 import { bairros, filtrar, SEM_FILTROS, temFiltro, todasAsLinhas, type Filtros, type FiltroNivel, type FiltroStatus } from "./logica.ts";
 import { ORIGEM_DOS_DADOS } from "../dados/banco.ts";
+
+const Mapa = lazy(() => import("./Mapa.tsx").then((m) => ({ default: m.Mapa })));
 
 export type Vista = "lista" | "mapa" | "calor";
 
@@ -104,7 +106,9 @@ export function Refugios({ vista, aoMudarVista, filtros, aoMudarFiltros }: Props
         </section>
       ) : vista !== "lista" ? (
         <div className="revela" style={{ "--i": 2 } as CSSProperties}>
-          <Mapa key={vista} linhas={linhas} modo={vista === "calor" ? "calor" : "pontos"} />
+          <MapaSobDemanda className="mapa">
+            <Mapa key={vista} linhas={linhas} modo={vista === "calor" ? "calor" : "pontos"} />
+          </MapaSobDemanda>
         </div>
       ) : (
         <div className="tabela-rolavel revela" style={{ "--i": 2 } as CSSProperties}>

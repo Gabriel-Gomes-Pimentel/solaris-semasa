@@ -8,11 +8,11 @@
  * (RLS e visões): quem não tem cadastro ativo lê zero linhas. A chave do dispositivo só aparece uma vez, quando é gerada (`trocarChaveNoBanco`);
  * depois disso o banco só devolve o final do hash.
  */
-import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { chamados, definirAgora, dispositivos, historico, refugios, usuarios, type Perfil, type Usuario } from "@solaris/compartilhado";
 import type { FormCadastro } from "../cadastro/validacao.ts";
 import { lerNumero } from "../cadastro/validacao.ts";
-import { chamadoDe, dispositivoDe, historicoDe, paraBrasilia, refugioDe } from "./mapeamento.ts";
+import { chamadoDe, dispositivoDe, historicoDe, inicioDaReleitura, juntarHistorico, paraBrasilia, refugioDe } from "./mapeamento.ts";
 
 const URL = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 const CHAVE_PUBLICA = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined;
@@ -23,10 +23,13 @@ export const MODO_BANCO = Boolean(URL && CHAVE_PUBLICA);
 /** O que as telas escrevem como origem dos números ("Dados simulados" só quando de fato são). */
 export const ORIGEM_DOS_DADOS = MODO_BANCO ? "Dados do banco" : "Dados simulados";
 
-let cliente: SupabaseClient | null = null;
-function banco(): SupabaseClient {
+let cliente: Promise<SupabaseClient> | null = null;
+/** A biblioteca do Supabase só é baixada quando o painel vai falar com o banco, para a tela de entrada aparecer antes. */
+function banco(): Promise<SupabaseClient> {
   // A sessão do login fica no sessionStorage: some ao fechar a aba, como a sessão do painel.
-  cliente ??= createClient(URL!, CHAVE_PUBLICA!, { auth: { storage: globalThis.sessionStorage, autoRefreshToken: true } });
+  cliente ??= import("@supabase/supabase-js").then(({ createClient }) =>
+    createClient(URL!, CHAVE_PUBLICA!, { auth: { storage: globalThis.sessionStorage, autoRefreshToken: true } }),
+  );
   return cliente;
 }
 
@@ -38,9 +41,9 @@ export interface UsuarioLogado {
 
 /** Entra com e-mail e senha (Supabase Auth) e confere que a conta tem cadastro ativo em `usuario`. `null` = recusado. */
 export async function entrarNoBanco(email: string, senha: string): Promise<UsuarioLogado | null> {
-  const { data, error } = await banco().auth.signInWithPassword({ email: email.trim().toLowerCase(), password: senha });
+  const { data, error } = await (await banco()).auth.signInWithPassword({ email: email.trim().toLowerCase(), password: senha });
   if (error || !data.user) return null;
-  const u = await banco().from("usuario").select("id, nome, perfil").eq("auth_id", data.user.id).maybeSingle();
+  const u = await (await banco()).from("usuario").select("id, nome, perfil").eq("auth_id", data.user.id).maybeSingle();
   if (!u.data) {
     await sairDoBanco(); // conta sem cadastro (ou inativa): estar logado não basta (README do banco)
     return null;
@@ -49,14 +52,21 @@ export async function entrarNoBanco(email: string, senha: string): Promise<Usuar
 }
 
 export async function sairDoBanco(): Promise<void> {
-  await banco().auth.signOut();
+  historicoLidoEm = null; // a próxima entrada lê o histórico inteiro de novo
+  await (await banco()).auth.signOut();
 }
 
-/** Lê tudo, em páginas (o PostgREST devolve no máximo 1.000 linhas por chamada). */
-async function lerTudo(visao: string, ordem: string): Promise<Record<string, unknown>[]> {
+/**
+ * Lê tudo, em páginas (o PostgREST devolve no máximo 1.000 linhas por chamada). A ordem precisa distinguir as linhas:
+ * com empate, uma linha pode faltar ou se repetir entre duas páginas. `desde` limita às leituras a partir desse instante.
+ */
+async function lerTudo(visao: string, ordem: string[], desde: string | null = null): Promise<Record<string, unknown>[]> {
   const tudo: Record<string, unknown>[] = [];
   for (let de = 0; ; de += 1000) {
-    const { data, error } = await banco().from(visao).select("*").order(ordem).range(de, de + 999);
+    let consulta = (await banco()).from(visao).select("*");
+    for (const coluna of ordem) consulta = consulta.order(coluna);
+    if (desde) consulta = consulta.gte("coletada_em", desde);
+    const { data, error } = await consulta.range(de, de + 999);
     if (error) throw new Error(`Não foi possível ler ${visao}.`);
     tudo.push(...data);
     if (data.length < 1000) return tudo;
@@ -69,16 +79,25 @@ const revogadas = new Set<string>();
 /** A chave do dispositivo está revogada? (Só a administração enxerga a credencial; para a consulta é sempre falso.) */
 export const chaveRevogadaNoBanco = (id: string) => revogadas.has(id);
 
-/** Troca o conteúdo das listas das telas pelo que está no banco. Chamar depois do login e depois de cada escrita. */
-export async function carregarDoBanco(): Promise<void> {
+/** O "agora" do banco na última leitura que deu certo. `null` = o histórico ainda não veio do banco. */
+let historicoLidoEm: string | null = null;
+
+/**
+ * Troca o conteúdo das listas das telas pelo que está no banco. Chamar depois do login e depois de cada escrita.
+ * Com `soLeiturasNovas` (a releitura automática), o histórico já carregado fica e só as leituras recentes são buscadas.
+ */
+export async function carregarDoBanco({ soLeiturasNovas = false } = {}): Promise<void> {
+  const desde =
+    soLeiturasNovas && historicoLidoEm ? inicioDaReleitura(historico, historicoLidoEm, Math.max(0, ...dispositivos.map((d) => d.intervalo_envio_s))) : null;
+  const b = await banco();
   const [agora, refs, disps, cham, hist, cred, usrs] = await Promise.all([
-    banco().rpc("agora"),
-    lerTudo("refugio_painel", "id"),
-    lerTudo("dispositivo_painel", "id"),
-    lerTudo("manutencao_painel", "chamado_id"),
-    lerTudo("historico_refugio", "coletada_em"),
-    banco().from("credencial_dispositivo").select("dispositivo_id, chave_final, revogada_em"), // só a administração lê
-    banco().from("usuario").select("id, nome, email, perfil").order("id"), // a administração lê todos; a consulta, só a própria
+    b.rpc("agora"),
+    lerTudo("refugio_painel", ["id"]),
+    lerTudo("dispositivo_painel", ["id"]),
+    lerTudo("manutencao_painel", ["chamado_id"]),
+    lerTudo("historico_refugio", ["coletada_em", "dispositivo_id"], desde),
+    b.from("credencial_dispositivo").select("dispositivo_id, chave_final, revogada_em"), // só a administração lê
+    b.from("usuario").select("id, nome, email, perfil").order("id"), // a administração lê todos; a consulta, só a própria
   ]);
   if (agora.error || typeof agora.data !== "string") throw new Error("Não foi possível ler o horário do banco.");
   for (const k of Object.keys(finais)) delete finais[k];
@@ -92,8 +111,9 @@ export async function carregarDoBanco(): Promise<void> {
   refugios.splice(0, refugios.length, ...refs.map(refugioDe));
   dispositivos.splice(0, dispositivos.length, ...disps.map((d) => dispositivoDe(d, finais)));
   chamados.splice(0, chamados.length, ...cham.map(chamadoDe));
-  for (const k of Object.keys(historico)) delete historico[k];
-  Object.assign(historico, historicoDe(hist));
+  if (!desde) for (const k of Object.keys(historico)) delete historico[k];
+  juntarHistorico(historico, historicoDe(hist));
+  historicoLidoEm = paraBrasilia(agora.data);
 }
 
 const MENSAGENS: Record<string, string> = {
@@ -107,7 +127,7 @@ const mensagemDe = (e: { code?: string } | null) => (e?.code && MENSAGENS[e.code
 /** Grava o refúgio e o dispositivo (RF011, RF012) em UMA operação do banco: se um dos dois for recusado, nenhum fica. Devolve a mensagem se ele recusar. */
 export async function cadastrarNoBanco(f: FormCadastro): Promise<{ id: string } | { erro: string }> {
   const em24h = f.funcionamento === "24h";
-  const { data, error } = await banco().rpc("cadastrar_refugio", {
+  const { data, error } = await (await banco()).rpc("cadastrar_refugio", {
     p_nome: f.nome.trim(),
     p_tipo: f.tipo,
     p_bairro: f.bairro.trim(),
@@ -137,7 +157,7 @@ export async function cadastrarNoBanco(f: FormCadastro): Promise<{ id: string } 
  * armazenamento do navegador) nem escrevê-la no console.
  */
 export async function trocarChaveNoBanco(id: string, acao: "rotacionar" | "revogar"): Promise<{ erro: string } | { chave: string | null }> {
-  const { data, error } = await banco().rpc(acao === "rotacionar" ? "gerar_chave_dispositivo" : "revogar_chave_dispositivo", { p_dispositivo_id: id });
+  const { data, error } = await (await banco()).rpc(acao === "rotacionar" ? "gerar_chave_dispositivo" : "revogar_chave_dispositivo", { p_dispositivo_id: id });
   if (error) return { erro: mensagemDe(error) };
   await carregarDoBanco();
   return { chave: acao === "rotacionar" ? (data as string) : null };
@@ -145,13 +165,13 @@ export async function trocarChaveNoBanco(id: string, acao: "rotacionar" | "revog
 
 /** Salva o nome de quem está logado (a consulta só altera o próprio nome; o banco confere). Devolve a mensagem de erro, se houver. */
 export async function salvarNomeNoBanco(usuarioId: string, nome: string): Promise<string | null> {
-  const { error } = await banco().from("usuario").update({ nome }).eq("id", usuarioId);
+  const { error } = await (await banco()).from("usuario").update({ nome }).eq("id", usuarioId);
   return error ? mensagemDe(error) : null;
 }
 
 /** Troca a senha de quem está logado. A senha atual é conferida pelo Supabase Auth (entrando de novo com ela). */
 export async function trocarSenhaNoBanco(atual: string, nova: string): Promise<"ok" | "atual_incorreta" | "erro"> {
-  const b = banco();
+  const b = await banco();
   const email = (await b.auth.getUser()).data.user?.email;
   if (!email) return "erro";
   if ((await b.auth.signInWithPassword({ email, password: atual })).error) return "atual_incorreta";
@@ -173,7 +193,7 @@ const API = (import.meta.env.VITE_API_URL as string | undefined) ?? ""; // vazio
  * que não pode ir para o navegador; ele confere de novo que quem pede é administração ativa. Devolve a mensagem de erro, se houver.
  */
 export async function cadastrarUsuarioNoBanco(u: NovoUsuario): Promise<string | null> {
-  const token = (await banco().auth.getSession()).data.session?.access_token;
+  const token = (await (await banco()).auth.getSession()).data.session?.access_token;
   if (!token) return "Sua sessão expirou. Entre de novo.";
   const r = await fetch(`${API}/api/usuarios`, { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` }, body: JSON.stringify(u) });
   if (r.status === 201) {

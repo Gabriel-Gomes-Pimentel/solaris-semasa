@@ -4,7 +4,6 @@
  * Cada marcador é focável pelo teclado (Tab e Enter) e a cor nunca é a única pista do nível.
  */
 import L from "leaflet";
-import "leaflet/dist/leaflet.css";
 import { useEffect, useRef, useState } from "react";
 import { LEGENDA_CALOR, POSICAO_PADRAO, formatarNumero, horaDe, pontosDeCalor, ROTULO_NIVEL, ROTULO_STATUS } from "@solaris/compartilhado";
 import { camadaDeCalor } from "@solaris/compartilhado/calor-leaflet";

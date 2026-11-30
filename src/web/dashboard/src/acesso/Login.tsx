@@ -93,6 +93,11 @@ export function Login({ motivo, aoEntrar }: Props) {
                 E-mail ou senha incorretos. Confira e tente de novo.
               </motion.p>
             ) : null}
+            {erro?.motivo === "sem_conexao" ? (
+              <motion.p key="conexao" className="aviso aviso-grave painel-texto-tabela" role="alert" {...aviso}>
+                Não foi possível falar com o banco. Confira a rede e recarregue a página.
+              </motion.p>
+            ) : null}
           </AnimatePresence>
 
           <label className="painel-texto-tabela-forte" htmlFor="email">E-mail</label>
