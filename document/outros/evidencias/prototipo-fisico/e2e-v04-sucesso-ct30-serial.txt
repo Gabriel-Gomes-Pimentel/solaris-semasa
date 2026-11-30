@@ -1,0 +1,149 @@
+10:45:01 AHT10 inicializado em 0x38.
+10:45:01 Tentando conectar ao Wi-Fi...
+10:45:01 Temperatura: 24.96 C | Umidade: 67.55 % | Estado: CONFORTAVEL
+10:45:02 Wi-Fi conectado. IP: <ip-do-dispositivo>
+10:45:02 Conectando ao broker MQTT <ip-do-servidor>:1883
+10:45:05 Falha MQTT, codigo: -2
+10:45:05 Temperatura: 24.96 C | Umidade: 68.27 % | Estado: CONFORTAVEL
+10:45:07 Conectando ao broker MQTT <ip-do-servidor>:1883
+10:45:08 Conectado ao broker MQTT.
+10:45:08 Assinando solaris/dispositivos/RC-90/confirmacao
+10:45:08 Temperatura: 24.98 C | Umidade: 68.03 % | Estado: CONFORTAVEL
+10:45:10 Temperatura: 24.99 C | Umidade: 68.17 % | Estado: CONFORTAVEL
+10:45:12 Temperatura: 24.99 C | Umidade: 68.51 % | Estado: CONFORTAVEL
+10:45:14 Temperatura: 25.02 C | Umidade: 68.97 % | Estado: CONFORTAVEL
+10:45:16 Temperatura: 25.02 C | Umidade: 68.71 % | Estado: CONFORTAVEL
+10:45:18 Temperatura: 25.05 C | Umidade: 68.54 % | Estado: CONFORTAVEL
+10:45:20 Temperatura: 25.03 C | Umidade: 68.69 % | Estado: CONFORTAVEL
+10:45:22 Temperatura: 25.01 C | Umidade: 68.17 % | Estado: CONFORTAVEL
+10:45:24 Temperatura: 25.02 C | Umidade: 67.91 % | Estado: CONFORTAVEL
+10:45:26 Temperatura: 25.01 C | Umidade: 67.50 % | Estado: CONFORTAVEL
+10:45:28 Temperatura: 24.99 C | Umidade: 66.91 % | Estado: CONFORTAVEL
+10:45:30 Temperatura: 24.99 C | Umidade: 66.56 % | Estado: CONFORTAVEL
+10:45:31 MQTT publicado em solaris/dispositivos/RC-90/leituras: {"id":"RC-90","temperatura_c":24.99,"umidade_pct":66.56,"coletada_em":"2026-11-30T10:45:30-03:00","estado_operacional":"em_operacao"}
+10:45:31 MQTT recebido em solaris/dispositivos/RC-90/confirmacao: {"situacao":"registrada","coletada_em":"2026-11-30T10:45:30-03:00"}
+10:45:32 Temperatura: 24.99 C | Umidade: 66.38 % | Estado: CONFORTAVEL
+10:45:34 Temperatura: 24.98 C | Umidade: 66.31 % | Estado: CONFORTAVEL
+10:45:36 Temperatura: 24.97 C | Umidade: 66.10 % | Estado: CONFORTAVEL
+10:45:38 Temperatura: 24.99 C | Umidade: 66.10 % | Estado: CONFORTAVEL
+10:45:40 Temperatura: 24.97 C | Umidade: 66.17 % | Estado: CONFORTAVEL
+10:45:42 Temperatura: 24.98 C | Umidade: 66.36 % | Estado: CONFORTAVEL
+10:45:44 Temperatura: 24.98 C | Umidade: 66.37 % | Estado: CONFORTAVEL
+10:45:48 Temperatura: 24.98 C | Umidade: 66.11 % | Estado: CONFORTAVEL
+10:45:50 Temperatura: 24.96 C | Umidade: 65.96 % | Estado: CONFORTAVEL
+10:45:52 Temperatura: 24.97 C | Umidade: 65.93 % | Estado: CONFORTAVEL
+10:45:54 Temperatura: 24.96 C | Umidade: 65.87 % | Estado: CONFORTAVEL
+10:45:56 Temperatura: 24.97 C | Umidade: 65.84 % | Estado: CONFORTAVEL
+10:45:58 Temperatura: 24.94 C | Umidade: 65.76 % | Estado: CONFORTAVEL
+10:46:00 Temperatura: 24.95 C | Umidade: 65.72 % | Estado: CONFORTAVEL
+10:46:01 MQTT publicado em solaris/dispositivos/RC-90/leituras: {"id":"RC-90","temperatura_c":24.95,"umidade_pct":65.72,"coletada_em":"2026-11-30T10:46:00-03:00","estado_operacional":"em_operacao"}
+10:46:02 MQTT recebido em solaris/dispositivos/RC-90/confirmacao: {"situacao":"registrada","coletada_em":"2026-11-30T10:46:00-03:00"}
+10:46:02 Temperatura: 24.95 C | Umidade: 65.71 % | Estado: CONFORTAVEL
+10:46:04 Temperatura: 24.95 C | Umidade: 65.65 % | Estado: CONFORTAVEL
+10:46:06 Temperatura: 24.96 C | Umidade: 65.65 % | Estado: CONFORTAVEL
+10:46:08 Temperatura: 24.93 C | Umidade: 65.59 % | Estado: CONFORTAVEL
+10:46:10 Temperatura: 24.93 C | Umidade: 65.57 % | Estado: CONFORTAVEL
+10:46:12 Temperatura: 24.94 C | Umidade: 65.58 % | Estado: CONFORTAVEL
+10:46:14 Temperatura: 24.94 C | Umidade: 65.54 % | Estado: CONFORTAVEL
+10:46:16 Temperatura: 24.94 C | Umidade: 65.52 % | Estado: CONFORTAVEL
+10:46:18 Temperatura: 24.94 C | Umidade: 65.56 % | Estado: CONFORTAVEL
+10:46:20 Temperatura: 24.95 C | Umidade: 65.50 % | Estado: CONFORTAVEL
+10:46:22 Temperatura: 24.94 C | Umidade: 65.48 % | Estado: CONFORTAVEL
+10:46:24 Temperatura: 24.93 C | Umidade: 65.51 % | Estado: CONFORTAVEL
+10:46:26 Temperatura: 24.93 C | Umidade: 65.43 % | Estado: CONFORTAVEL
+10:46:28 Temperatura: 24.93 C | Umidade: 65.44 % | Estado: CONFORTAVEL
+10:46:30 Temperatura: 24.94 C | Umidade: 65.43 % | Estado: CONFORTAVEL
+10:46:31 MQTT publicado em solaris/dispositivos/RC-90/leituras: {"id":"RC-90","temperatura_c":24.94,"umidade_pct":65.43,"coletada_em":"2026-11-30T10:46:30-03:00","estado_operacional":"em_operacao"}
+10:46:32 MQTT recebido em solaris/dispositivos/RC-90/confirmacao: {"situacao":"registrada","coletada_em":"2026-11-30T10:46:30-03:00"}
+10:46:32 Temperatura: 24.94 C | Umidade: 65.38 % | Estado: CONFORTAVEL
+10:46:34 Temperatura: 24.94 C | Umidade: 65.33 % | Estado: CONFORTAVEL
+10:46:35 Conectando ao broker MQTT <ip-do-servidor>:1883
+10:46:38 Falha MQTT, codigo: -2
+10:46:38 Temperatura: 24.93 C | Umidade: 65.33 % | Estado: CONFORTAVEL
+10:46:40 Conectando ao broker MQTT <ip-do-servidor>:1883
+10:46:43 Falha MQTT, codigo: -2
+10:46:43 Temperatura: 24.94 C | Umidade: 65.17 % | Estado: CONFORTAVEL
+10:46:45 Conectando ao broker MQTT <ip-do-servidor>:1883
+10:46:48 Falha MQTT, codigo: -2
+10:46:48 Temperatura: 24.94 C | Umidade: 65.11 % | Estado: CONFORTAVEL
+10:46:50 Conectando ao broker MQTT <ip-do-servidor>:1883
+10:46:53 ����������������������������������������������������������������lha MQTT, codigo: -2
+10:46:53 Temperatura: 24.92 C | Umidade: 65.18 % | Estado: CONFORTAVEL
+10:46:55 Conectando ao broker MQTT <ip-do-servidor>:1883
+10:46:58 Falha MQTT, codigo: -2
+10:46:58 Temperatura: 24.92 C | Umidade: 65.18 % | Estado: CONFORTAVEL
+10:47:00 Conectando ao broker MQTT <ip-do-servidor>:1883
+10:47:03 Falha MQTT, codigo: -2
+10:47:03 Temperatura: 24.92 C | Umidade: 65.13 % | Estado: CONFORTAVEL
+10:47:05 Conectando ao broker MQTT <ip-do-servidor>:1883
+10:47:08 Falha MQTT, codigo: -2
+10:47:08 Temperatura: 24.92 C | Umidade: 65.08 % | Estado: CONFORTAVEL
+10:47:10 Conectando ao broker MQTT <ip-do-servidor>:1883
+10:47:13 Falha MQTT, codigo: -2
+10:47:13 Temperatura: 24.90 C | Umidade: 64.92 % | Estado: CONFORTAVEL
+10:47:15 Conectando ao broker MQTT <ip-do-servidor>:1883
+10:47:18 Falha MQTT, codigo: -2
+10:47:18 Temperatura: 24.89 C | Umidade: 64.98 % | Estado: CONFORTAVEL
+10:47:20 Conectando ao broker MQTT <ip-do-servidor>:1883
+10:47:23 Falha MQTT, codigo: -2
+10:47:23 Temperatura: 24.91 C | Umidade: 65.01 % | Estado: CONFORTAVEL
+10:47:25 Conectando ao broker MQTT <ip-do-servidor>:1883
+10:47:28 Falha MQTT, codigo: -2
+10:47:28 Temperatura: 24.95 C | Umidade: 64.93 % | Estado: CONFORTAVEL
+10:47:30 Conectando ao broker MQTT <ip-do-servidor>:1883
+10:47:33 Falha MQTT, codigo: -2
+10:47:33 Temperatura: 24.92 C | Umidade: 64.87 % | Estado: CONFORTAVEL
+10:47:35 Conectando ao broker MQTT <ip-do-servidor>:1883
+10:47:38 Falha MQTT, codigo: -2
+10:47:38 Temperatura: 24.93 C | Umidade: 64.89 % | Estado: CONFORTAVEL
+10:47:40 Conectando ao broker MQTT <ip-do-servidor>:1883
+10:47:43 Falha MQTT, codigo: -2
+10:47:43 Temperatura: 24.92 C | Umidade: 64.96 % | Estado: CONFORTAVEL
+10:47:45 Conectando ao broker MQTT <ip-do-servidor>:1883
+10:47:48 Falha MQTT, codigo: -2
+10:47:48 Temperatura: 24.93 C | Umidade: 64.90 % | Estado: CONFORTAVEL
+10:47:50 Conectando ao broker MQTT <ip-do-servidor>:1883
+10:47:53 Falha MQTT, codigo: -2
+10:47:53 Temperatura: 24.93 C | Umidade: 64.82 % | Estado: CONFORTAVEL
+10:47:55 Conectando ao broker MQTT <ip-do-servidor>:1883
+10:47:58 Falha MQTT, codigo: -2
+10:47:58 Temperatura: 24.93 C | Umidade: 64.83 % | Estado: CONFORTAVEL
+10:48:00 Conectando ao broker MQTT <ip-do-servidor>:1883
+10:48:03 Falha MQTT, codigo: -2
+10:48:03 Temperatura: 24.91 C | Umidade: 64.84 % | Estado: CONFORTAVEL
+10:48:05 Conectando ao broker MQTT <ip-do-servidor>:1883
+10:48:08 Falha MQTT, codigo: -2
+10:48:08 Temperatura: 24.92 C | Umidade: 64.83 % | Estado: CONFORTAVEL
+10:48:10 Conectando ao broker MQTT <ip-do-servidor>:1883
+10:48:13 Falha MQTT, codigo: -2
+10:48:13 Temperatura: 24.90 C | Umidade: 64.83 % | Estado: CONFORTAVEL
+10:48:15 Conectando ao broker MQTT <ip-do-servidor>:1883
+10:48:18 Falha MQTT, codigo: -2
+10:48:18 Temperatura: 24.92 C | Umidade: 64.88 % | Estado: CONFORTAVEL
+10:48:20 Conectando ao broker MQTT <ip-do-servidor>:1883
+10:48:23 ����������������������������������������������������������������lha MQTT, codigo: -2
+10:48:23 Temperatura: 24.90 C | Umidade: 64.88 % | Estado: CONFORTAVEL
+10:48:25 Conectando ao broker MQTT <ip-do-servidor>:1883
+10:48:27 Conectado ao broker MQTT.
+10:48:27 Assinando solaris/dispositivos/RC-90/confirmacao
+10:48:27 MQTT publicado em solaris/dispositivos/RC-90/leituras: {"id":"RC-90","temperatura_c":24.90,"umidade_pct":64.88,"coletada_em":"2026-11-30T10:48:26-03:00","estado_operacional":"em_operacao"}
+10:48:27 Temperatura: 24.89 C | Umidade: 64.88 % | Estado: CONFORTAVEL
+10:48:28 MQTT recebido em solaris/dispositivos/RC-90/confirmacao: {"situacao":"registrada","coletada_em":"2026-11-30T10:48:26-03:00"}
+10:48:29 Temperatura: 24.90 C | Umidade: 64.89 % | Estado: CONFORTAVEL
+10:48:31 Temperatura: 24.90 C | Umidade: 64.90 % | Estado: CONFORTAVEL
+10:48:33 Temperatura: 24.90 C | Umidade: 64.89 % | Estado: CONFORTAVEL
+10:48:35 Temperatura: 24.91 C | Umidade: 64.88 % | Estado: CONFORTAVEL
+10:48:37 Temperatura: 24.89 C | Umidade: 64.85 % | Estado: CONFORTAVEL
+10:48:39 Temperatura: 24.90 C | Umidade: 64.81 % | Estado: CONFORTAVEL
+10:48:41 Temperatura: 24.89 C | Umidade: 64.84 % | Estado: CONFORTAVEL
+10:48:43 Temperatura: 24.91 C | Umidade: 64.83 % | Estado: CONFORTAVEL
+10:48:45 Temperatura: 24.89 C | Umidade: 64.83 % | Estado: CONFORTAVEL
+10:48:47 Temperatura: 24.89 C | Umidade: 64.87 % | Estado: CONFORTAVEL
+10:48:49 Temperatura: 24.90 C | Umidade: 64.80 % | Estado: CONFORTAVEL
+10:48:51 Temperatura: 24.90 C | Umidade: 64.83 % | Estado: CONFORTAVEL
+10:48:53 Temperatura: 24.89 C | Umidade: 64.86 % | Estado: CONFORTAVEL
+10:48:55 Temperatura: 24.89 C | Umidade: 64.81 % | Estado: CONFORTAVEL
+10:48:57 MQTT publicado em solaris/dispositivos/RC-90/leituras: {"id":"RC-90","temperatura_c":24.89,"umidade_pct":64.81,"coletada_em":"2026-11-30T10:48:56-03:00","estado_operacional":"em_operacao"}
+10:48:57 Temperatura: 24.89 C | Umidade: 64.81 % | Estado: CONFORTAVEL
+10:48:58 MQTT recebido em solaris/dispositivos/RC-90/confirmacao: {"situacao":"registrada","coletada_em":"2026-11-30T10:48:56-03:00"}
+10:48:59 Temperatura: 24.90 C | Umidade: 64.83 % | Estado: CONFORTAVEL

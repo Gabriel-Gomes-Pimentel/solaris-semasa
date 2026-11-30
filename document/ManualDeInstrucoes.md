@@ -23,7 +23,8 @@
 | 26/11/2026 | 0.9 | Gabriel Gomes Pimentel | Preenchimento do grupo Alimentação pela tomada e pelo USB da Tabela 4 |
 | 27/11/2026 | 0.10 | Gabriel Gomes Pimentel | Inclusão dos pontos de descarte em Santo André e do fechamento da Seção 6 |
 | 27/11/2026 | 0.11 | Mariana Pires de Carvalho Moussa | Inclusão da Tabela 5 com o quadro de riscos do descarte incorreto na Seção 6 |
-| 30/11/2026 | 0.12 | Arthur Augusto Proença Gonçalves | Materiais, ferramentas e cuidados antes da montagem na Seção 2; as tabelas seguintes foram renumeradas (as antigas Tabelas 4, 5 e 6 passam a ser 5, 6 e 7) |
+| 26/11/2026 | 0.12 | Kaylan Alexandre de Paula Sathler | Requisitos de rede Wi-Fi e de acesso ao broker MQTT na Seção 1.2, no lugar do rascunho da Sprint 3; porta, TLS e tópicos ficam para o card #208 |
+| 30/11/2026 | 0.13 | Arthur Augusto Proença Gonçalves | Materiais, ferramentas e cuidados antes da montagem na Seção 2; as tabelas seguintes foram renumeradas (as antigas Tabelas 4, 5 e 6 passam a ser 5, 6 e 7) |
 
 ---
 
@@ -108,11 +109,26 @@ Os números de 1 a 15 da Tabela 1 são os mesmos da Figura 1. Os itens 16 a 19 a
 *Fonte: Autoria própria (2026).*
 
 ### 1.2. Requisitos de Conectividade
-O dispositivo precisa de uma rede Wi-Fi e de um servidor para enviar as leituras:
+Para enviar as leituras, o dispositivo precisa de uma rede Wi-Fi e de acesso a um broker MQTT, o servidor que recebe as mensagens do dispositivo e as registra para que apareçam no painel e no aplicativo. Confira os itens abaixo antes da instalação.
 
-* **Protocolos de Rede:** Wi-Fi 802.11 b/g/n, na faixa de 2,4 GHz (rascunho da Sprint 3)
-* **Protocolos de Aplicação:** MQTT 3.1.1, com mensagens em JSON (rascunho da Sprint 3)
-* **Especificações do Back-end / Broker:** servidor do Solaris. **Hoje ele roda só em modo de teste local**, na rede do computador que o hospeda, na porta 1883 e **sem TLS (sem conexão segura)**. Esse modo existe apenas para testes: o servidor só sobe sem TLS quando a pessoa que o inicia declara isso de propósito, com a opção de ambiente `ACEITA_SEM_TLS=sim`. **Em produção o TLS é obrigatório:** o servidor não sobe sem certificado, e o firmware do protótipo ainda precisa ser adaptado para a conexão segura. A hospedagem, o certificado e a porta definitivos ainda não foram decididos (rascunho da Sprint 3)
+#### Rede Wi-Fi
+
+* **Frequência:** 2,4 GHz. O dispositivo não se conecta a redes de 5 GHz.
+* **Tipo de rede:** rede privada protegida por senha (WPA/WPA2-Personal), informada por nome da rede (SSID) e senha.
+* **Redes não suportadas:** redes com página de login no navegador (portal cativo, comum em Wi-Fi de visitantes) e redes corporativas que pedem usuário e senha individuais (WPA2-Enterprise).
+* **Alcance:** o dispositivo deve ficar dentro da área de cobertura do roteador, com sinal estável. Recomenda-se intensidade de sinal (RSSI) igual ou melhor que -70 dBm no ponto de instalação. Paredes, lajes e estruturas metálicas reduzem o alcance.
+* **Roteador dual band:** se o roteador transmite 2,4 GHz e 5 GHz com o mesmo nome de rede, confirme que a faixa de 2,4 GHz está ativa. Se o dispositivo não se conectar, peça à equipe de TI uma rede separada só em 2,4 GHz.
+
+#### Broker MQTT
+
+* **Broker usado:** o servidor do Solaris (Tabela 3). Ele só aceita dispositivos cadastrados, com a chave própria de cada um, gerada no painel. Nesta versão, ele roda em modo de teste, em um computador da mesma rede local do dispositivo, e ainda não tem hospedagem definitiva. Esse modo de teste não usa conexão segura (TLS).
+* **Endereço do broker:** é o endereço IP do computador onde o servidor do Solaris está em execução. O dispositivo é configurado com esse endereço (passo a passo na Seção 4).
+* **Computador do broker:** precisa ficar ligado, com o servidor do Solaris em execução, e conectado à mesma rede local do dispositivo.
+* **Comunicação entre aparelhos:** a rede precisa deixar o dispositivo alcançar o computador do broker. Redes de escola, de empresa e de visitantes costumam isolar os aparelhos entre si. Nesse caso, peça à equipe de TI que libere essa comunicação ou indique outra rede.
+* **Acesso à internet:** obrigatório, mesmo com o broker na rede local. O dispositivo acerta o relógio pela internet, nos servidores de horário pool.ntp.org e time.google.com, e só envia leituras depois disso, porque cada leitura leva a data e a hora da coleta. O servidor do Solaris também precisa de internet para gravar as leituras no banco de dados (Tabela 3).
+* **Bloqueios de rede:** firewalls ou filtros que bloqueiam conexões MQTT impedem o envio dos dados. Nesse caso, a equipe de TI precisa liberar a conexão do dispositivo ao endereço do broker, inclusive no firewall do computador que o executa.
+* **Brokers públicos:** não use brokers públicos, como o da HiveMQ (broker.hivemq.com). O dispositivo até se conecta, mas as leituras não chegam ao banco de dados nem ao painel. Além disso, esses brokers são compartilhados e não exigem conta, então outras pessoas podem ler as mensagens publicadas.
+* **Broker definitivo:** quando o servidor do Solaris for hospedado, na infraestrutura da SEMASA ou em outro serviço, o dispositivo será reconfigurado com o endereço fornecido pela equipe de TI da SEMASA (passo a passo na Seção 4). A hospedagem definitiva ainda não foi decidida.
 
 ---
 
@@ -128,7 +144,7 @@ Antes de começar a montagem, separe os materiais e as ferramentas desta seção
 
 ### 2.1. Materiais
 
-A **Tabela 4** lista os materiais usados para montar o dispositivo, com a quantidade e a função de cada um na montagem. Os números são os mesmos da **Tabela 1** e da **Figura 1** da Seção 1.1, em que estão as especificações de cada peça. Os itens foram separados em duas partes: a do circuito que lê, mostra e envia as informações, e a da alimentação por tomada e bateria, que aparece no esquema elétrico e ainda não foi testada.
+A **Tabela 4** lista os materiais usados para montar o dispositivo, com a quantidade e a função de cada um na montagem. Os números são os mesmos da **Tabela 1** da Seção 1.1, em que estão as especificações de cada peça. Os itens 1 a 15 aparecem na **Figura 1**, e os itens 16 a 19, na **Figura 2**. Os itens foram separados em duas partes: a do circuito que lê, mostra e envia as informações, e a da alimentação por tomada e bateria, que aparece no esquema elétrico e ainda não foi testada.
 
 **Tabela 4 – Materiais para a montagem do dispositivo**
 
@@ -136,7 +152,7 @@ A **Tabela 4** lista os materiais usados para montar o dispositivo, com a quanti
 | :--- | :--- | :---: | :--- |
 | Circuito | Placa ESP32 DevKit com o módulo ESP-32U (item 1) | 1 | Recebe as ligações das outras peças e executa o programa do dispositivo. |
 | Circuito | Sensor AHT10 (item 2) | 1 | Mede a temperatura e a umidade do ar. |
-| Circuito | Módulo GPS GY-GPS6MV2 com antena (item 3) | 1 | Envia dados de localização à placa. Os testes ainda não demonstraram uma posição válida. |
+| Circuito | Módulo GPS GY-GPS6MV2 com antena (item 3) | 1 | Pode enviar dados de localização à placa. Os testes ainda não demonstraram uma posição válida. |
 | Circuito | Tela LCD 16×2 com módulo de 4 fios (item 4) | 1 | Escreve a temperatura, a umidade e o nível de conforto. |
 | Circuito | Tela OLED 0,96″ (item 5) | 1 | Mostra a temperatura, a umidade, o nível e um rosto. |
 | Circuito | LEDs de 5 mm: verde, amarelo e vermelho (item 6) | 3 (1 de cada) | Indicam o nível de conforto pela cor. |
@@ -146,8 +162,8 @@ A **Tabela 4** lista os materiais usados para montar o dispositivo, com a quanti
 | Circuito | Cabo USB com ponta micro-USB (item 10) | 1 | Alimenta a placa com 5 V e permite gravar o programa. |
 | Circuito | Antena Wi-Fi de 2,4 GHz (item 15) | 1 | É ligada ao conector de antena da placa para melhorar o sinal de Wi-Fi. |
 | Circuito | Botão momentâneo (item 20) | 1 | Pede o envio imediato de uma leitura. |
-| Alimentação por tomada e bateria | Conector DC fêmea (item 11), módulo comutador X801 (item 12), diodo zener (item 13) e regulador T8L05 (item 14) | 1 de cada | Fazem, no esquema elétrico, a entrada da energia da fonte, a escolha entre tomada e bateria e a redução da tensão da bateria. |
-| Alimentação por tomada e bateria | Fonte de 5 V (item 16), receptáculo de entrada da rede (item 17) e chave ON-OFF (item 19) | 1 de cada | Fazem, no esquema elétrico, a alimentação pela tomada e o liga e desliga do dispositivo. |
+| Alimentação por tomada e bateria | Conector DC fêmea (item 11), módulo comutador X801 (item 12), diodo zener (item 13) e regulador T8L05 (item 14) | 1 de cada | No esquema elétrico, o conector recebe a energia da fonte, o módulo X801 escolhe entre tomada e bateria e o regulador reduz a tensão da bateria. A função do diodo zener não está documentada. |
+| Alimentação por tomada e bateria | Fonte de 5 V (item 16), receptáculo de entrada da rede (item 17) e chave ON-OFF (item 19) | 1 de cada | Fazem, no esquema elétrico, a alimentação pela tomada e servem para ligar e desligar o dispositivo. |
 | Alimentação por tomada e bateria | Baterias de lítio 18650 (item 18) | 2 | São a fonte alternativa representada no esquema elétrico. |
 
 *Fonte: Autoria própria (2026), com base na Tabela 1 da Seção 1.1 deste manual.*
@@ -158,7 +174,7 @@ Para montar e testar o circuito, use somente o **cabo USB** como fonte de energi
 
 O encaixe na protoboard não exige solda. Separe:
 
-* **Chave de fenda pequena:** para apertar os bornes de parafuso (os pontos em que o fio é preso por um parafuso) do conector DC e do módulo X801, na parte de alimentação.
+* **Chave de fenda pequena:** para apertar os bornes de parafuso (os pontos em que o fio é preso por um parafuso) do conector DC e do módulo X801, na parte de alimentação, que só deve ser montada por uma pessoa habilitada.
 * **Computador com porta USB:** para gravar o programa na placa, alimentar o circuito durante a montagem e ler as mensagens que o dispositivo envia. O computador não vem no kit (Tabela 2).
 
 ### 2.3. Cuidados antes de começar
@@ -168,7 +184,7 @@ O encaixe na protoboard não exige solda. Separe:
 1. **Desligue toda a energia** antes de mexer nas ligações: tire o cabo USB, tire o cabo da tomada, desligue a chave ON-OFF e retire as baterias, quando a montagem tiver esses itens.
 2. **Não mexa nas ligações da rede elétrica nem das baterias** sem a orientação de uma pessoa habilitada.
 3. **Monte sobre uma mesa limpa, seca e que não conduza eletricidade**, como uma mesa de madeira, sem líquidos e sem pedaços de metal por perto.
-4. **Confira a tensão das peças principais antes de ligar:** o sensor AHT10 e o módulo GPS usam **3,3 V**, e a tela LCD usa **5 V**. Todas as peças compartilham o **GND**, que é o ponto de retorno da energia. Ligar uma peça na tensão errada pode danificá-la.
+4. **Confira a tensão das peças principais antes de ligar** (a tensão é a força da energia elétrica, medida em volts, V): o sensor AHT10 e o módulo GPS usam **3,3 V**, e a tela LCD usa **5 V**. A tensão da tela OLED ainda será confirmada no esquema de ligação. Todas as peças compartilham o **GND**, que é o ponto de retorno da energia. Ligar uma peça na tensão errada pode danificá-la.
 5. **Não ligue um LED sem o resistor** de 220 Ω, porque ele pode queimar.
 6. **Segure as placas pelas bordas** e não force os encaixes, para não entortar os pinos.
 7. **Mantenha os terminais das baterias longe de objetos de metal** e não use uma bateria amassada, furada, estufada ou vazando.
@@ -309,7 +325,7 @@ Liste as situações de falha mais comuns da sua solução (tais como falta de c
 | # | Problema | Possível Solução |
 | :---: | :--- | :--- |
 | **1** | Falta de conectividade com a rede Wi-Fi | Verificar se as credenciais cadastradas estão corretas e aproximar o dispositivo do roteador. |
-| **2** | Perda de comunicação com o Broker MQTT | Checar o endereço e a porta do servidor (Seção 1.2) e reiniciar o dispositivo. |
+| **2** | Perda de comunicação com o Broker MQTT | Checar o endereço do servidor (Seção 1.2) e reiniciar o dispositivo. |
 | **3** | Sensor apresentando dados zerados ou inconsistentes | Verificar se há fios jumper soltos no circuito (Seção 2, quando escrita). |
 | **4** | Dispositivo não liga / Ausência de energia | Verificar a integridade dos cabos de alimentação, tomada ou nível de carga da bateria. |
 

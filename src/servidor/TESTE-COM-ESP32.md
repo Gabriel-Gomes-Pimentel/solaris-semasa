@@ -9,7 +9,7 @@ ESP32 + AHT10 ──Wi-Fi──► servidor (seu computador, porta 1883) ──�
 ## 0. O que você precisa
 
 - O ESP32 do protótipo (a placa ESP32 DevKit com o AHT10 nos GPIOs 22 e 23, como na Tabela 13 da documentação) e um cabo USB.
-- Um computador com Node 20.19 ou mais novo e o repositório (esta branch, `feat/#192/...`, ou a `dev` depois do merge).
+- Um computador com Node 20.19 ou mais novo e o repositório atualizado na `dev`.
 - O `src/banco/.env` preenchido (o mesmo dos cards de banco): dele saem a URL e a chave secreta do Supabase.
 - **O computador e o ESP32 na mesma rede Wi-Fi.** Atenção: redes de escola e de empresa costumam **isolar** os aparelhos entre si, e o ESP não alcança o computador. Se for o caso, use o **roteador de casa ou o ponto de acesso do celular**. A rede tem de ser de **2,4 GHz** (o ESP32 não usa 5 GHz).
 - Arduino IDE 2, com o pacote de placas **esp32** (Espressif) e as bibliotecas **PubSubClient** (Nick O'Leary) e **Adafruit AHTX0** (instale também a Adafruit BusIO, se pedir).
