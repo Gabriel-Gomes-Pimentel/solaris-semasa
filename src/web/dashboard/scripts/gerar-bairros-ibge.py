@@ -3,7 +3,8 @@ Gera src/relatorio/bairros-ibge.json com os bairros de Santo André do Censo 202
 Fontes e limites: document/outros/levantamento-dados-investimento.md. Só usa a biblioteca padrão do Python.
 
 Uso:  python scripts/gerar-bairros-ibge.py <pasta>
-A pasta precisa ter, baixados do IBGE: Agregados_por_bairros_demografia_BR.zip, SP_bairros_CD2022.gpkg e api-idade.json
+A pasta precisa ter, baixados do IBGE: Agregados_por_bairros_demografia_BR.zip,
+Agregados_por_bairros_entorno_domicilios_BR.zip (no site o nome tem acento), SP_bairros_CD2022.gpkg e api-idade.json
 (resposta da API de agregados 9514 para o município, por faixa etária).
 """
 import csv
@@ -32,8 +33,9 @@ def numero(texto):
     return int(texto) if texto.strip().isdigit() else 0  # "X" e "." são valores omitidos pelo IBGE
 
 
-def demografia(pasta):
-    z = zipfile.ZipFile(pasta / "Agregados_por_bairros_demografia_BR.zip")
+def tabela(pasta, arquivo):
+    """As linhas de Santo André de um CSV de agregados por bairro, pelo código do bairro."""
+    z = zipfile.ZipFile(pasta / arquivo)
     bruto = z.read(z.namelist()[0])
     try:
         texto = bruto.decode("utf-8-sig")
@@ -42,6 +44,17 @@ def demografia(pasta):
     separador = ";" if texto.split("\n")[0].count(";") > texto.split("\n")[0].count(",") else ","
     linhas = csv.DictReader(io.StringIO(texto), delimiter=separador)
     return {x["CD_BAIRRO"]: x for x in linhas if x["CD_BAIRRO"].startswith(MUNICIPIO)}
+
+
+def arborizacao(x):
+    """Domicílios com a face da rua observada e quantos deles sem nenhuma árvore (dicionário do entorno do IBGE).
+    V05030 = sem árvores, V05031 a V05033 = 1 ou mais. Com algum valor omitido ("X"), o bairro fica sem o dado."""
+    colunas = [x[c].strip() for c in ("V05030", "V05031", "V05032", "V05033")]
+    if not all(c.isdigit() for c in colunas):
+        return None, None
+    valores = [int(c) for c in colunas]
+    assert sum(valores) <= numero(x["V05000"]), f"{x['CD_BAIRRO']}: mais domicílios observados que o total"
+    return sum(valores), valores[0]
 
 
 def conferir(dados, pasta):
@@ -112,8 +125,9 @@ def simplificar(anel, folga=0.00015):
 
 
 def main(pasta):
-    dados = demografia(pasta)
+    dados = tabela(pasta, "Agregados_por_bairros_demografia_BR.zip")
     conferir(dados, pasta)
+    entorno = tabela(pasta, "Agregados_por_bairros_entorno_domicilios_BR.zip")
     banco = sqlite3.connect(pasta / "SP_bairros_CD2022.gpkg")
     saida = []
     consulta = "select CD_BAIRRO, NM_BAIRRO, AREA_KM2, geom from SP_bairros_CD2022 where CD_MUN like ? order by NM_BAIRRO"
@@ -121,15 +135,19 @@ def main(pasta):
         externos = [p[0] for p in aneis(geom)]
         _, lon, lat = max((centroide(a) for a in externos), key=lambda c: abs(c[0]))
         x = dados[codigo]
+        observados, sem_arvore = arborizacao(entorno[codigo]) if codigo in entorno else (None, None)
         saida.append({
             "codigo": codigo, "nome": nome, "populacao": numero(x["V01006"]),
             "idosos": numero(x["V01040"]) + numero(x["V01041"]), "area_km2": round(float(area), 3),
             "latitude": round(lat, 5), "longitude": round(lon, 5),
+            "domicilios_observados": observados, "domicilios_sem_arvore": sem_arvore,
             "contornos": [[[round(a, 5), round(b, 5)] for a, b in simplificar(anel)] for anel in externos],
         })
     assert len(saida) == len(dados) == 113, (len(saida), len(dados))
     SAIDA.parent.mkdir(exist_ok=True)
     SAIDA.write_text(json.dumps(saida, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
+    com = [b for b in saida if b["domicilios_observados"]]
+    print(f"arborização em {len(com)} bairros: {sum(b['domicilios_sem_arvore'] for b in com)} de {sum(b['domicilios_observados'] for b in com)} domicílios sem árvore")
     print(f"{len(saida)} bairros, {sum(b['populacao'] for b in saida)} habitantes, {sum(b['idosos'] for b in saida)} com 60 anos ou mais, {SAIDA.stat().st_size} bytes")
 
 

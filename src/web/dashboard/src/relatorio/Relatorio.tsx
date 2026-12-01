@@ -20,6 +20,7 @@ import {
   diaADia,
   diaDe,
   linhasDoPeriodo,
+  pctSemArvore,
   periodoDe,
   rede,
   type LinhaDoRelatorio,
@@ -346,12 +347,13 @@ export function Relatorio() {
           Ordem: moradores com 60 anos ou mais.
         </p>
         {cidade.some((l) => l.simulado) ? <p className="marca painel-texto-tabela">Usa o cadastro de refúgios do protótipo, com dados simulados; não é a lista oficial da cidade.</p> : null}
-        <Tabela colunas={["Bairro", "60 anos ou mais", "Moradores", "Refúgio mais próximo", "Distância do centro do bairro"]}>
+        <Tabela colunas={["Bairro", "60 anos ou mais", "Moradores", "Casas sem árvore na rua", "Refúgio mais próximo", "Distância do centro do bairro"]}>
           {semCobertura.slice(0, todosOsBairros ? undefined : 10).map(({ bairro, maisProximo }) => (
             <tr key={bairro.codigo}>
               <th scope="row">{bairro.nome}</th>
               <td>{formatarNumero(bairro.idosos, 0)}</td>
               <td>{formatarNumero(bairro.populacao, 0)}</td>
+              <td>{valor(pctSemArvore(bairro), "%", 0)}</td>
               <td>{maisProximo?.nome ?? "Nenhum"}</td>
               <td>{maisProximo ? `${formatarNumero(maisProximo.km)} km` : "—"}</td>
             </tr>
@@ -362,7 +364,10 @@ export function Relatorio() {
             {todosOsBairros ? "Mostrar só os 10 primeiros" : `Mostrar os ${semCobertura.length} bairros`}
           </button>
         ) : null}
-        <p className="painel-texto-tabela apoio">Fonte: IBGE, Censo 2022, agregados e limites por bairro. Não muda com o período escolhido.</p>
+        <p className="painel-texto-tabela apoio">
+          Fonte: IBGE, Censo 2022, agregados, entorno dos domicílios e limites por bairro. "Casas sem árvore na rua" é a parte dos domicílios observados sem
+          nenhuma árvore no trecho da rua em frente. Não muda com o período escolhido.
+        </p>
       </Secao>
 
       <Secao titulo="Investimentos já anunciados em Santo André" i={8}>
@@ -378,7 +383,7 @@ export function Relatorio() {
 
       <Secao titulo="O que este relatório não mede" i={9}>
         <ul className="relatorio-lista painel-texto-corpo">
-          <li>Ventilação, árvores e o entorno de cada refúgio.</li>
+          <li>Ventilação, árvores e o entorno de cada refúgio (a arborização do IBGE é do bairro, não do refúgio).</li>
           <li>Custo das intervenções.</li>
           <li>Quanto um refúgio novo ou uma obra vai reduzir o calor: não há previsão, por falta de medições reais em volume.</li>
           <li>Quantas pessoas usam cada refúgio.</li>

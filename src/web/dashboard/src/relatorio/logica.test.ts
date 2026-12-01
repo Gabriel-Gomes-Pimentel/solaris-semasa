@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Leitura } from "@solaris/compartilhado";
 import { dispositivos, refugios } from "@solaris/compartilhado";
 import bairros from "./bairros-ibge.json";
-import { aMelhorar, alivioPorCaracteristica, bairrosSemCobertura, csvDoRelatorio, dentroDoAnel, diaADia, diaDe, linhasDoPeriodo, medir, periodoAnterior, periodoDe, rede } from "./logica.ts";
+import { aMelhorar, alivioPorCaracteristica, bairrosSemCobertura, csvDoRelatorio, dentroDoAnel, diaADia, diaDe, linhasDoPeriodo, medir, pctSemArvore, periodoAnterior, periodoDe, rede } from "./logica.ts";
 
 const l = (coletada_em: string, temperatura_c: number | null, temperatura_rua_c: number | null = null, umidade_pct: number | null = 50): Leitura => ({
   coletada_em, temperatura_c, temperatura_rua_c, umidade_pct: temperatura_c === null ? null : umidade_pct, estado_operacional: temperatura_c === null ? "falha_sensor" : "em_operacao",
@@ -91,6 +91,12 @@ describe("onde falta refúgio", () => {
   const quadrado = [[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]];
   it("ponto dentro e fora do contorno", () => {
     expect([dentroDoAnel(0.5, 0.5, quadrado), dentroDoAnel(1.5, 0.5, quadrado)]).toEqual([true, false]);
+  });
+  it("arborização é uma parte entre 0 e 100, ou não medida", () => {
+    const partes = bairros.map(pctSemArvore);
+    expect(partes.filter((p) => p !== null)).toHaveLength(96); // nos outros 17 o IBGE não traz o entorno (".")
+    expect(partes.every((p) => p === null || (p >= 0 && p <= 100))).toBe(true);
+    expect(pctSemArvore({ ...bairros[0]!, domicilios_observados: null, domicilios_sem_arvore: null })).toBeNull();
   });
   it("ordena por pessoas de 60 anos ou mais e ignora o ponto de bancada", () => {
     const linhas = linhasDoPeriodo(refugios, dispositivos, {}, periodoDe("dia", "2026-10-29"), AGORA);

@@ -14,7 +14,7 @@ Fontes que podem sustentar o relatório dos refúgios (o que funciona, por que e
 | Fonte | O que traz | Nível | Termos | Situação |
 |-------|-----------|-------|--------|----------|
 | IBGE, Censo 2022, [agregados por bairro](https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Agregados_por_Setores_Censitarios/Agregados_por_Bairro_csv/): `Agregados_por_bairros_basico_BR_20260520.zip` (724.481 bytes) e `Agregados_por_bairros_demografia_BR.zip` (1.315.108 bytes) | População e idade | Bairro, arquivo nacional | A página diz "Todos os arquivos aqui disponíveis são públicos"; não há licença escrita | Usado o de demografia: 113 bairros de Santo André. O básico não é usado |
-| IBGE, Censo 2022, [entorno dos domicílios](https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Agregados_por_Setores_Censitarios_Caracteristicas_urbanisticas_do_entorno_dos_domicilios/Agregados_por_Bairro_csv/): `Agregados_por_bairros_entorno_domicílios_BR.zip` (1.043.569 bytes) | Características urbanísticas ao redor das casas | Bairro, arquivo nacional | Mesmos termos | Baixado, ainda não usado: o significado das colunas não foi verificado (falta o dicionário) |
+| IBGE, Censo 2022, [entorno dos domicílios](https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Agregados_por_Setores_Censitarios_Caracteristicas_urbanisticas_do_entorno_dos_domicilios/Agregados_por_Bairro_csv/): `Agregados_por_bairros_entorno_domicílios_BR.zip` (1.043.569 bytes) | Características urbanísticas ao redor das casas | Bairro, arquivo nacional | Mesmos termos | Usada a arborização (V05030 a V05033), conforme o `dicionarios_de_dados_entorno.zip` (27.093 bytes, mesma pasta do IBGE) |
 | IBGE, [malha de bairros de SP](https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Agregados_por_Setores_Censitarios/malha_com_atributos/bairros/gpkg/UF/SP/): `SP_bairros_CD2022.gpkg` (8.925.184 bytes) | Limites dos bairros | Bairro | Mesmos termos | Usados nome, área e contorno |
 | API do IBGE, agregado 9514 (`servicodados.ibge.gov.br/api/v3/agregados/9514`) | População por idade (Censo 2022) | Município para cima | Não informados | Sem nível de bairro; usada só para conferir as somas dos bairros |
 | [Diário do Grande ABC, 05/11/2026](https://www.dgabc.com.br/Noticia/4367109/santo-andre-tera-rs-1-85-milhao-para-arborizacao-e-combate-ao-calor) | Santo André: R$ 1,85 milhão (R$ 1,83 milhão federal, FNMA, e R$ 19 mil do município); R$ 499,5 mil para o Plano Local de Enfrentamento ao Calor Urbano e cerca de R$ 1,35 milhão em arborização na Vila Guaraciaba e no Condomínio Maracanã | Município e dois locais | Imprensa | Sem prazo nem contrato citados; falta confirmar em fonte oficial |
@@ -31,6 +31,7 @@ A busca também achou páginas em `prefeituradesantoandre.org`, que avisa não s
 - O significado das colunas de idade (`V01031` a `V01041`, total por faixa) foi **inferido por conferência** com a API 9514 para o município, não por dicionário oficial. As 11 faixas somadas nos bairros ficam entre 0,04% e 0,35% do total municipal; o script falha se a diferença passar de 0,5%.
 - Moradores vêm de `V01006`; "60 anos ou mais" é `V01040` + `V01041`.
 - Em 476 linhas do arquivo nacional, o total de uma faixa não é a soma de homens e mulheres; o script usa as colunas de total.
+- Arborização, pelo dicionário oficial do entorno: `V05030` conta domicílios em face sem árvores; `V05031` a `V05033`, com 1 a 2, 3 a 4 e 5 ou mais. A tela mostra `V05030` sobre a soma das quatro colunas. Em 96 bairros há o dado (75.174 de 277.728 domicílios observados sem árvore, 27%); nos outros 17 o arquivo traz "." e a tela mostra não medido. É a rua em frente às casas do bairro, não o entorno do refúgio.
 - O contorno é simplificado (cerca de 15 m) e o ponto do bairro é o centro geométrico, não o centro de moradores.
 
 ## Regras do relatório
@@ -73,7 +74,6 @@ São 14 refúgios com dados simulados e um real, em poucos dias. Um modelo trein
 
 ## O que falta
 
-- Dicionário do entorno do IBGE (`dicionarios_de_dados_entorno.zip`, 26 KB) para usar arborização e outras características ao redor das casas.
 - Temperatura da rua de uma estação de referência para os dispositivos reais (candidatas: INMET ou Open-Meteo; termos a conferir).
 - Fonte oficial dos investimentos municipais (Diário Oficial ou Portal da Transparência).
 - Termos de uso do OpenFreeMap e da UrbVerde.

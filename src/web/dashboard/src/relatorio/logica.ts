@@ -204,9 +204,16 @@ export interface BairroIbge {
   area_km2: number;
   latitude: number;
   longitude: number;
+  /** Domicílios com a quadra em frente observada pelo Censo e quantos sem nenhuma árvore; `null` quando o IBGE omite. */
+  domicilios_observados: number | null;
+  domicilios_sem_arvore: number | null;
   /** Anéis externos do bairro, em [longitude, latitude]. */
   contornos: number[][][];
 }
+
+/** Parte dos domicílios sem nenhuma árvore na face da rua, em %; `null` sem o dado. */
+export const pctSemArvore = (b: BairroIbge): number | null =>
+  b.domicilios_observados && b.domicilios_sem_arvore !== null ? (100 * b.domicilios_sem_arvore) / b.domicilios_observados : null;
 
 export function distanciaKm(aLat: number, aLon: number, bLat: number, bLon: number): number {
   const x = (bLon - aLon) * 111.32 * Math.cos((aLat * Math.PI) / 180);
