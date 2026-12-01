@@ -1,0 +1,708 @@
+/*
+ * Visual "planta da cidade" (card #276): o painel é uma prancha de projeto urbano. Papel, tinta, linhas e cantos retos;
+ * o azul de planta marca o que se pode clicar e o laranja do sol aparece só como assinatura; as cores de calor ficam
+ * para o nível, sempre com a palavra. Sem sombra, vidro, brilho ou pílula. Uma família só (Archivo), usada larga nos
+ * títulos e estreita nos números. Vem por último, para valer sobre o estilo base; os tokens do app não mudam.
+ */
+:root {
+  --painel-cor-fundo: #ecede8;
+  --painel-cor-superficie: #f9f9f6;
+  --painel-cor-superficie-suave: #e1e3db;
+  --painel-cor-texto: #14181c;
+  --painel-cor-texto-apoio: #474e55;
+  --painel-cor-borda: #c3c7bd;
+  --painel-cor-borda-controle: #666d74;
+  --painel-cor-acao: #1b35b5;
+  --painel-cor-acao-pressionada: #101f73;
+  --painel-cor-sobre-acao: #ffffff;
+  --painel-cor-foco: #1b35b5;
+  --painel-cor-destaque: #ff5a1f;
+  --painel-cor-painel-menu: #14181c;
+  --painel-cor-texto-sobre-menu: #f9f9f6;
+  --painel-cor-confortavel: #0b6a58;
+  --painel-cor-sobre-confortavel: #ffffff;
+  --painel-cor-confortavel-suave: #dcebe3;
+  --painel-cor-confortavel-texto: #07503f;
+  --painel-cor-atencao: #e8a200;
+  --painel-cor-sobre-atencao: #14181c;
+  --painel-cor-atencao-suave: #faebc3;
+  --painel-cor-atencao-texto: #6e4a00;
+  --painel-cor-grave: #b5240b;
+  --painel-cor-sobre-grave: #ffffff;
+  --painel-cor-grave-suave: #f6dad2;
+  --painel-cor-grave-texto: #95200a;
+  --painel-cor-sem-nivel: #535960;
+  --painel-cor-sobre-sem-nivel: #ffffff;
+  --painel-cor-sem-nivel-suave: #e0e2df;
+  --painel-cor-sem-nivel-texto: #43494f;
+  --painel-cor-temp-refugio: #1b35b5;
+  --painel-cor-temp-cidade: #a8460f;
+  --painel-cor-grafico-umidade: #0b607c;
+  --painel-cor-grafico-grade: #d8dbd2;
+  --painel-raio-pequeno: 0;
+  --painel-raio-medio: 0;
+  --painel-raio-grande: 0;
+  --painel-raio-pilula: 0;
+  --sombra-1: none;
+  --sombra-2: none;
+  --fonte: "Archivo", system-ui, sans-serif;
+  --transicao: 260ms var(--curva);
+}
+
+body,
+body [class*="painel-texto-"],
+.selo {
+  font-family: var(--fonte);
+}
+
+body .painel-texto-titulo,
+body .painel-texto-titulo-grande,
+body .painel-texto-marca {
+  font-weight: 800;
+  font-stretch: 118%;
+  letter-spacing: -0.015em;
+}
+
+body .painel-texto-secao {
+  font-weight: 700;
+  font-stretch: 110%;
+}
+
+body .painel-texto-indicador {
+  font-size: 56px;
+  line-height: 56px;
+  font-weight: 700;
+  font-stretch: 62%;
+  font-variant-numeric: tabular-nums;
+}
+
+body .painel-texto-sobrelinha,
+body .painel-texto-rotulo-medio,
+body .painel-texto-rotulo-pequeno {
+  letter-spacing: 0;
+}
+
+a {
+  color: var(--painel-cor-acao);
+}
+
+/* ---------- Moldura: a barra do alto é o carimbo da prancha ---------- */
+.painel {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  border-bottom: 2px solid var(--painel-cor-texto);
+  background: var(--painel-cor-superficie);
+  font-size: 14px;
+}
+
+.topo-marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 8px 20px;
+  border-right: 2px solid var(--painel-cor-texto);
+  font-size: 24px;
+  font-weight: 900;
+  font-stretch: 125%;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+/* O sol da marca: um quarto de círculo, como um símbolo de escala no desenho. */
+.topo-marca::before {
+  content: "";
+  width: 22px;
+  height: 22px;
+  border-radius: 100% 0 0 0;
+  background: var(--painel-cor-destaque);
+}
+
+.topo-nome-marca > span {
+  display: block;
+  color: var(--painel-cor-texto-apoio);
+  font-size: 11px;
+  font-weight: 600;
+  font-stretch: 80%;
+  letter-spacing: 0;
+}
+
+.topo-itens {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.topo-usuario {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 4px;
+  padding: 0 12px;
+  border-left: 1px solid var(--painel-cor-borda);
+}
+
+.topo-nome {
+  display: grid;
+  margin-right: 8px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.topo-nome small {
+  color: var(--painel-cor-texto-apoio);
+  font-weight: 400;
+}
+
+.topo-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 14px;
+  border: 0;
+  background: none;
+  color: var(--painel-cor-texto);
+  font: 600 14px var(--fonte);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.topo-item:hover {
+  background: var(--painel-cor-superficie-suave);
+}
+
+.topo-item[aria-current="page"] {
+  font-weight: 800;
+}
+
+.topo-indicador {
+  position: absolute;
+  right: 0;
+  bottom: -2px;
+  left: 0;
+  height: 6px;
+  background: var(--painel-cor-texto);
+}
+
+.topo-item:focus-visible {
+  outline: 3px solid var(--painel-cor-foco);
+  outline-offset: -3px;
+}
+
+.topo-atualizacao {
+  align-self: center;
+  margin: 0;
+  padding: 0 12px;
+  color: var(--painel-cor-texto-apoio);
+  font-variant-numeric: tabular-nums;
+}
+
+.topo-atualizacao-atrasada {
+  color: var(--painel-cor-grave-texto);
+  font-weight: 700;
+}
+
+.conteudo-interno {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+/* ---------- Cabeçalho de cada tela: o quadro de título ---------- */
+.cabecalho {
+  position: relative;
+  padding: var(--painel-espaco-4) var(--painel-espaco-5);
+  border: 2px solid var(--painel-cor-texto);
+  background: var(--painel-cor-superficie);
+}
+
+/* A cota do desenho: uma linha laranja que se traça quando a tela abre. */
+.cabecalho::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: -2px;
+  width: 96px;
+  height: 6px;
+  background: var(--painel-cor-destaque);
+  transform-origin: left;
+  animation: tracar 900ms var(--curva) 200ms backwards;
+}
+
+@keyframes tracar {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.sobrelinha {
+  color: var(--painel-cor-texto-apoio);
+  font-weight: 600;
+}
+
+/* ---------- Tabelas: linhas de prancha, sem caixa ---------- */
+.tabela-rolavel {
+  position: relative; /* o texto só para leitor de tela fica preso aqui, sem alargar a página no celular */
+  border: 0;
+  border-top: 2px solid var(--painel-cor-texto);
+  border-bottom: 2px solid var(--painel-cor-texto);
+}
+
+.tabela th,
+.tabela thead th {
+  background: transparent;
+}
+
+.tabela thead th {
+  border-bottom: 1px solid var(--painel-cor-texto);
+  color: var(--painel-cor-texto);
+  font-weight: 700;
+  font-stretch: 85%;
+}
+
+.link-linha {
+  color: var(--painel-cor-texto);
+  font-weight: 700;
+  text-decoration-color: var(--painel-cor-acao);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* ---------- Cartões e indicadores ---------- */
+.cartao {
+  border: 1px solid var(--painel-cor-borda);
+  border-top: 2px solid var(--painel-cor-texto);
+}
+
+/* ---------- Selos: marca quadrada e a palavra ---------- */
+.selo {
+  padding: 0;
+  background: transparent;
+}
+
+.selo::before {
+  width: 10px;
+  height: 10px;
+  border-radius: 0;
+  opacity: 1;
+}
+
+.selo-confortavel,
+.selo-status-online,
+.selo-atencao,
+.selo-grave,
+.selo-sem-nivel,
+.selo-status-sem_comunicacao,
+.selo-status-falha_sensor {
+  background: transparent;
+}
+
+.selo-grave,
+.selo-status-falha_sensor,
+.selo-status-sem_comunicacao {
+  font-weight: 800;
+}
+
+/* ---------- Controles ---------- */
+.botao {
+  border: 2px solid var(--painel-cor-texto);
+  font-family: var(--fonte);
+}
+
+.botao-primario {
+  background: var(--painel-cor-texto);
+  color: var(--painel-cor-superficie);
+}
+
+.botao-primario:hover {
+  background: var(--painel-cor-acao);
+  border-color: var(--painel-cor-acao);
+}
+
+.botao-secundario {
+  border: 2px solid var(--painel-cor-texto);
+  background: transparent;
+  color: var(--painel-cor-texto);
+}
+
+.botao-secundario:hover {
+  background: var(--painel-cor-texto);
+  color: var(--painel-cor-superficie);
+}
+
+.botao:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.segmento {
+  gap: 0;
+  padding: 0;
+  border: 2px solid var(--painel-cor-texto);
+  background: var(--painel-cor-superficie);
+}
+
+.segmento-botao[aria-pressed="true"] {
+  background: var(--painel-cor-texto);
+  color: var(--painel-cor-superficie);
+}
+
+.segmento-botao:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.campo {
+  border: 1.5px solid var(--painel-cor-texto);
+  background: var(--painel-cor-superficie);
+}
+
+.aviso {
+  border-left: 6px solid currentcolor;
+}
+
+/* ---------- Entrada ---------- */
+.entrada-lado {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 47px, rgb(255 255 255 / 8%) 47px 48px),
+    repeating-linear-gradient(90deg, transparent 0 47px, rgb(255 255 255 / 8%) 47px 48px),
+    var(--painel-cor-painel-menu);
+}
+
+.entrada-sobrelinha {
+  color: var(--painel-cor-destaque);
+}
+
+.cartao-entrada {
+  border: 2px solid var(--painel-cor-texto);
+}
+
+/* ---------- Tela inicial ---------- */
+.visao-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--painel-espaco-3);
+  margin-bottom: var(--painel-espaco-3);
+}
+
+.visao-topo h1 {
+  margin: 0;
+}
+
+.conteudo-interno:has(.maquete) {
+  max-width: none;
+  padding: var(--painel-espaco-3) var(--painel-espaco-4);
+}
+
+/* Versão leve: cada refúgio numa escala de temperatura. */
+.vg-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--painel-espaco-4) var(--painel-espaco-7);
+  padding: var(--painel-espaco-4) var(--painel-espaco-5);
+  border: 2px solid var(--painel-cor-texto);
+  background: var(--painel-cor-superficie);
+}
+
+.vg-topo p,
+.vg-titulo {
+  margin: 0;
+}
+
+.vg-titulo {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.vg-ancora {
+  font-size: clamp(72px, 10vw, 128px);
+  font-weight: 700;
+  font-stretch: 62%;
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+}
+
+.vg-ancora span {
+  margin-left: 4px;
+  font-size: 0.24em;
+  vertical-align: top;
+}
+
+.vg-resumo {
+  display: grid;
+  gap: var(--painel-espaco-1);
+  max-width: 46ch;
+}
+
+.vg-apoio,
+.vg-legenda {
+  color: var(--painel-cor-texto-apoio);
+  font-size: 13px;
+}
+
+.vg-tabela {
+  width: 100%;
+  margin-top: var(--painel-espaco-5);
+  border-collapse: collapse;
+  border-top: 2px solid var(--painel-cor-texto);
+  border-bottom: 2px solid var(--painel-cor-texto);
+  font-size: 14px;
+}
+
+.vg-tabela th,
+.vg-tabela td {
+  padding: var(--painel-espaco-2) var(--painel-espaco-3);
+  border-bottom: 1px solid var(--painel-cor-borda);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.vg-tabela thead th {
+  border-bottom-color: var(--painel-cor-texto);
+}
+
+.vg-tabela tbody th {
+  display: grid;
+  row-gap: 3px;
+  font-weight: 400;
+}
+
+.vg-nome {
+  justify-self: start;
+  color: var(--painel-cor-texto);
+  font-weight: 700;
+  text-decoration-color: var(--painel-cor-acao);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+.vg-escala {
+  width: 46%;
+}
+
+.vg-regua {
+  position: relative;
+  display: block;
+  height: 20px;
+  margin: 0 12px;
+}
+
+.vg-regua > * {
+  position: absolute;
+}
+
+.vg-tabela thead .vg-regua span {
+  top: 0;
+  transform: translateX(-50%);
+  font-size: 12px;
+}
+
+.vg-guia {
+  top: -8px;
+  bottom: -8px;
+  border-left: 1px dashed var(--painel-cor-borda-controle);
+}
+
+.vg-ligacao {
+  top: 9px;
+  height: 2px;
+  background: var(--painel-cor-borda-controle);
+}
+
+.vg-rua {
+  top: 4px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--painel-cor-texto);
+  border-radius: 50%;
+  background: var(--painel-cor-fundo);
+  transform: translateX(-50%);
+}
+
+.vg-dentro {
+  top: 0;
+  width: 6px;
+  height: 20px;
+  background: var(--painel-cor-confortavel);
+  transform: translateX(-50%);
+  transition: left 700ms var(--curva);
+}
+
+.vg-dentro.nivel-atencao { background: var(--painel-cor-atencao); }
+.vg-dentro.nivel-grave { background: var(--painel-cor-grave); }
+.vg-dentro.nivel-sem { background: var(--painel-cor-sem-nivel); }
+
+.vg-numero {
+  width: 1%;
+  white-space: nowrap;
+  text-align: right !important;
+}
+
+.vg-valor {
+  font-size: 30px;
+  font-weight: 700;
+  font-stretch: 62%;
+  font-variant-numeric: tabular-nums;
+}
+
+.vg-situacao {
+  font-weight: 600;
+}
+
+.vg-situacao.nivel-confortavel { color: var(--painel-cor-confortavel-texto); }
+.vg-situacao.nivel-atencao { color: var(--painel-cor-atencao-texto); }
+.vg-situacao.nivel-grave,
+.vg-situacao.nivel-problema { color: var(--painel-cor-grave-texto); }
+.vg-valor.nivel-atencao { color: var(--painel-cor-atencao-texto); }
+.vg-valor.nivel-grave { color: var(--painel-cor-grave-texto); }
+
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Leitura nova: uma marca de sol atrás do número, que some. */
+.leitura-nova {
+  animation: nova 1800ms var(--curva);
+}
+
+@keyframes nova {
+  from {
+    background: color-mix(in srgb, var(--painel-cor-destaque) 55%, transparent);
+  }
+}
+
+/* ---------- Carregando e erro: a prancha ainda sendo desenhada ---------- */
+.estado {
+  display: grid;
+  gap: var(--painel-espaco-4);
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--painel-espaco-7) var(--painel-espaco-4);
+}
+
+.estado p {
+  margin: 0;
+}
+
+.estado-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--painel-espaco-4);
+}
+
+.esqueleto {
+  display: grid;
+  gap: 14px;
+  padding: var(--painel-espaco-5);
+  border: 2px solid var(--painel-cor-texto);
+}
+
+.esqueleto i {
+  display: block;
+  height: 14px;
+  background: var(--painel-cor-borda);
+  transform-origin: left;
+  animation: desenhar 1400ms var(--curva) infinite alternate;
+  animation-delay: calc(var(--i) * 140ms);
+}
+
+.esqueleto i:first-child {
+  height: 34px;
+}
+
+@keyframes desenhar {
+  from {
+    transform: scaleX(0.08);
+  }
+}
+
+@media (max-width: 800px) {
+  .topo-marca {
+    flex: 1;
+    padding: 8px 12px;
+    border-right: 0;
+    font-size: 19px;
+  }
+
+  .topo-usuario {
+    padding: 0;
+    border-left: 0;
+  }
+
+  .topo-usuario .topo-item {
+    padding: 0 10px;
+    font-size: 13px;
+  }
+
+  .topo-atualizacao {
+    order: 4;
+    flex-basis: 100%;
+    padding: 2px 12px;
+    font-size: 12px;
+  }
+
+  .topo-itens {
+    flex-basis: 100%;
+    flex-wrap: nowrap;
+    order: 3;
+    overflow-x: auto;
+    border-top: 1px solid var(--painel-cor-borda);
+  }
+
+  .topo-item {
+    min-height: 44px;
+    white-space: nowrap;
+  }
+
+  .topo-nome,
+  .topo-nome-marca > span {
+    display: none;
+  }
+
+  .vg-escala {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cabecalho::after,
+  .leitura-nova,
+  .esqueleto i {
+    animation: none;
+  }
+
+  .vg-dentro,
+  .maquete-fila i {
+    transition: none;
+  }
+}
+
+@media print {
+  .topo {
+    display: none !important;
+  }
+
+  .painel {
+    display: block;
+  }
+}

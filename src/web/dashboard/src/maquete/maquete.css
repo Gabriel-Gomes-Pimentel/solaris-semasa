@@ -1,0 +1,347 @@
+/* ---------- Maquete do calor: uma prancha com ficha, planta, lista e a régua das horas (card #276) ---------- */
+.maquete {
+  display: grid;
+  grid-template-columns: minmax(240px, 300px) minmax(0, 1fr) minmax(220px, 270px);
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  grid-template-areas: "ficha mapa fila" "regua regua regua" "legenda legenda legenda";
+  height: max(540px, calc(100dvh - 152px));
+  border: 2px solid var(--painel-cor-texto);
+  background: var(--painel-cor-superficie);
+}
+
+.maquete p,
+.maquete h2 {
+  margin: 0;
+}
+
+.maquete-ficha {
+  grid-area: ficha;
+  display: flex;
+  flex-direction: column;
+  gap: var(--painel-espaco-2);
+  min-width: 0;
+  overflow-y: auto;
+  padding: var(--painel-espaco-5) var(--painel-espaco-4);
+  border-right: 2px solid var(--painel-cor-texto);
+}
+
+.maquete-bairro,
+.maquete-apoio {
+  color: var(--painel-cor-texto-apoio);
+  font-size: 14px;
+}
+
+.maquete-nome {
+  font-size: clamp(24px, 2.4vw, 34px);
+  font-stretch: 115%;
+  font-weight: 800;
+  line-height: 1.02;
+}
+
+.maquete .maquete-numero {
+  margin-top: var(--painel-espaco-3);
+  font-size: clamp(88px, 9.5vw, 150px);
+  font-stretch: 62%;
+  font-weight: 700;
+  line-height: 0.85;
+  font-variant-numeric: tabular-nums;
+}
+
+.maquete-numero span {
+  margin-left: 4px;
+  font-size: 0.22em;
+  vertical-align: top;
+}
+
+.maquete-situacao {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.maquete-abrir {
+  align-self: flex-start;
+  margin-top: auto;
+  text-decoration: none;
+}
+
+.maquete-mapa {
+  grid-area: mapa;
+  position: relative;
+  min-height: 0;
+}
+
+.maquete-tela {
+  position: absolute !important;
+  inset: 0;
+}
+
+.maquete .maquete-carregando {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: repeating-linear-gradient(0deg, transparent 0 31px, var(--painel-cor-borda) 31px 32px), repeating-linear-gradient(90deg, transparent 0 31px, var(--painel-cor-borda) 31px 32px) var(--painel-cor-fundo);
+  font-weight: 700;
+}
+
+.maquete-fila {
+  grid-area: fila;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  border-left: 2px solid var(--painel-cor-texto);
+  list-style: none;
+}
+
+.maquete-fila button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 var(--painel-espaco-2);
+  width: 100%;
+  min-height: 56px;
+  padding: var(--painel-espaco-2) var(--painel-espaco-3);
+  border: 0;
+  border-bottom: 1px solid var(--painel-cor-borda);
+  background: transparent;
+  color: var(--painel-cor-texto);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+}
+
+.maquete-fila button:hover {
+  background: var(--painel-cor-superficie-suave);
+}
+
+.maquete-fila button[aria-pressed="true"] {
+  background: var(--painel-cor-texto);
+  color: var(--painel-cor-superficie);
+}
+
+.maquete-fila-nome {
+  font-weight: 700;
+}
+
+.maquete-fila b {
+  grid-row: span 2;
+  align-self: center;
+  font-size: 28px;
+  font-stretch: 62%;
+  font-variant-numeric: tabular-nums;
+}
+
+.maquete-fila i {
+  grid-column: 1 / -1;
+  width: calc(var(--v) * 100%);
+  height: 3px;
+  margin-top: 4px;
+  background: var(--cor-nivel, var(--painel-cor-sem-nivel));
+  transition: width 600ms var(--curva);
+}
+
+.maquete-fila small {
+  font-size: 12px;
+}
+
+/* A cor do nível reforça a palavra, que está sempre escrita. */
+.maquete .nivel-confortavel { --cor-nivel: var(--painel-cor-confortavel); --texto-nivel: var(--painel-cor-confortavel-texto); }
+.maquete .nivel-atencao { --cor-nivel: var(--painel-cor-atencao); --texto-nivel: var(--painel-cor-atencao-texto); }
+.maquete .nivel-grave { --cor-nivel: var(--painel-cor-grave); --texto-nivel: var(--painel-cor-grave-texto); }
+.maquete .nivel-sem,
+.maquete .nivel-problema { --cor-nivel: var(--painel-cor-sem-nivel); --texto-nivel: var(--painel-cor-sem-nivel-texto); }
+
+.maquete-ficha .maquete-numero,
+.maquete-ficha .maquete-situacao {
+  color: var(--texto-nivel);
+}
+
+/* Pinos: uma bandeira de planta, com a haste até o lugar. */
+.maquete .pino {
+  display: grid;
+  justify-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.maquete .pino span {
+  padding: 2px 6px;
+  border: 2px solid var(--painel-cor-texto);
+  border-bottom: 5px solid var(--cor-nivel);
+  background: var(--painel-cor-superficie);
+  color: var(--painel-cor-texto);
+  font-size: 15px;
+  font-stretch: 70%;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.maquete .pino::after {
+  content: "";
+  width: 2px;
+  height: 16px;
+  background: var(--painel-cor-texto);
+}
+
+.maquete .pino-ativo {
+  z-index: 3;
+}
+
+.maquete .pino-ativo span {
+  background: var(--painel-cor-texto);
+  color: var(--painel-cor-superficie);
+  font-size: 18px;
+}
+
+.maquete button:focus-visible,
+.maquete input:focus-visible {
+  outline: 3px solid var(--painel-cor-foco);
+  outline-offset: -3px;
+}
+
+.maquete .pino:focus-visible {
+  outline-offset: 2px;
+}
+
+/* A régua das horas. */
+.maquete-regua {
+  grid-area: regua;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--painel-espaco-4);
+  padding: var(--painel-espaco-3) var(--painel-espaco-4);
+  border-top: 2px solid var(--painel-cor-texto);
+}
+
+.maquete-regua .botao {
+  min-width: 140px;
+}
+
+.maquete-trilho input {
+  display: block;
+  width: 100%;
+  height: 36px;
+  margin: 0;
+  appearance: none;
+  background:
+    repeating-linear-gradient(90deg, var(--painel-cor-texto) 0 1px, transparent 1px calc(100% / 48)) bottom / 100% 10px no-repeat,
+    linear-gradient(var(--painel-cor-texto), var(--painel-cor-texto)) bottom / 100% 2px no-repeat;
+  cursor: ew-resize;
+}
+
+.maquete-trilho input::-webkit-slider-thumb {
+  width: 6px;
+  height: 36px;
+  appearance: none;
+  border: 0;
+  background: var(--painel-cor-destaque);
+  outline: 1.5px solid var(--painel-cor-texto);
+}
+
+.maquete-trilho input::-moz-range-thumb {
+  width: 6px;
+  height: 36px;
+  border: 1.5px solid var(--painel-cor-texto);
+  border-radius: 0;
+  background: var(--painel-cor-destaque);
+}
+
+.maquete-horas {
+  position: relative;
+  height: 18px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.maquete-horas span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+.maquete-horas span:first-child {
+  transform: none;
+}
+
+.maquete-relogio {
+  display: grid;
+  justify-items: end;
+}
+
+.maquete-relogio strong {
+  font-size: 40px;
+  font-stretch: 62%;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.maquete-relogio span {
+  color: var(--painel-cor-texto-apoio);
+  font-size: 12px;
+}
+
+.maquete-legenda {
+  grid-area: legenda;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--painel-espaco-4);
+  padding: var(--painel-espaco-2) var(--painel-espaco-4);
+  border-top: 1px solid var(--painel-cor-borda);
+  color: var(--painel-cor-texto-apoio);
+  font-size: 12px;
+}
+
+.maquete-legenda p {
+  font-size: 12px;
+}
+
+.maquete .maplibregl-ctrl-attrib {
+  font-size: 11px;
+}
+
+@media (max-width: 1100px) {
+  .maquete {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(340px, 52vh) auto auto auto auto;
+    grid-template-areas: "mapa" "regua" "ficha" "fila" "legenda";
+    height: auto;
+  }
+
+  .maquete-ficha {
+    border-top: 2px solid var(--painel-cor-texto);
+    border-right: 0;
+  }
+
+  .maquete .maquete-numero {
+    margin-top: 0;
+    font-size: 80px;
+  }
+
+  .maquete-fila {
+    max-height: 320px;
+    border-left: 0;
+    border-top: 2px solid var(--painel-cor-texto);
+  }
+}
+
+@media (max-width: 600px) {
+  .maquete-regua {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--painel-espaco-2) var(--painel-espaco-3);
+  }
+
+  .maquete-trilho {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .maquete-horas span:nth-child(even) {
+    display: none;
+  }
+}

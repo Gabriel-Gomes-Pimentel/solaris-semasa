@@ -14,6 +14,7 @@ import { MODO_BANCO, carregarDoBanco, sairDoBanco } from "./dados/banco.ts";
 import { guardarSessao, lerSessao, podeAcessar, renovarSessao, sessaoValida, type Sessao } from "./acesso/autenticacao.ts";
 import { ir, lerRota, telaInterna, type RotaAtual } from "./acesso/rotas.ts";
 import { Cadastro } from "./cadastro/Cadastro.tsx";
+import { Carregando, ErroDeLeitura } from "./Estados.tsx";
 import { Usuarios } from "./usuarios/Usuarios.tsx";
 import { DetalheDispositivo } from "./dispositivos/DetalheDispositivo.tsx";
 import { Dispositivos } from "./dispositivos/Dispositivos.tsx";
@@ -82,13 +83,19 @@ export function App() {
   // Com sessão válida, lê o banco (no login e quando a aba é recarregada). Sem permissão no banco, volta para a entrada.
   const logado = valida && sessao.usuarioId;
   // Releitura silenciosa a cada 10 s (o dispositivo envia a cada 30 s): o painel acompanha o banco sem recarregar a aba.
-  const [, setRelido] = useState(0);
+  // O horário da última leitura que deu certo redesenha as telas e aparece no alto.
+  const [lidoEm, setLidoEm] = useState<number | null>(null);
+  const [tentativa, setTentativa] = useState(0); // "Tentar de novo" refaz a carga inicial
   useEffect(() => {
     if (!MODO_BANCO || !logado) return;
     let ativo = true;
     setDados("carregando");
     carregarDoBanco().then(
-      () => ativo && setDados("pronto"),
+      () => {
+        if (!ativo) return;
+        setDados("pronto");
+        setLidoEm(Date.now());
+      },
       () => ativo && setDados("erro"),
     );
     const id = window.setInterval(() => {
@@ -97,7 +104,7 @@ export function App() {
         () => {
           if (!ativo) return;
           setDados("pronto"); // se a carga inicial falhou, uma releitura que funciona tira o painel da tela de erro
-          setRelido((n) => n + 1);
+          setLidoEm(Date.now());
         },
         () => undefined, // falha numa releitura: mantém o que já está na tela
       );
@@ -106,7 +113,7 @@ export function App() {
       ativo = false;
       window.clearInterval(id);
     };
-  }, [logado]);
+  }, [logado, tentativa]);
 
   // Guardas de acesso: rodam antes de desenhar qualquer tela interna.
   useEffect(() => {
@@ -143,21 +150,15 @@ export function App() {
       );
     }
     if (!valida) return null; // a guarda acima já está redirecionando para a entrada
-    if (dados === "carregando") return <p className="painel-texto-corpo" role="status" style={{ padding: 32 }}>Carregando os dados do banco…</p>;
-    if (dados === "erro") {
-      return (
-        <p className="painel-texto-corpo" role="alert" style={{ padding: 32 }}>
-          Não foi possível ler o banco. <a href="#/entrar" onClick={() => encerrar(false)}>Entrar de novo</a>
-        </p>
-      );
-    }
+    if (dados === "carregando") return <Carregando />;
+    if (dados === "erro") return <ErroDeLeitura aoTentar={() => setTentativa((n) => n + 1)} aoSair={() => encerrar(false)} />;
     if (rota.tela === "acesso-negado") return <Pagina key="acesso-negado"><AcessoNegado /></Pagina>;
     if (!podeAcessar(sessao.perfil, rota.tela)) return null; // a guarda acima redireciona
 
     // A mesma chave para todas as telas internas: o menu fica parado e só o conteúdo muda (ver `Painel`).
     return (
       <Pagina key="painel">
-        <Painel sessao={sessao} rota={rota.tela} subtela={rota.itemId} aoSair={() => encerrar(false)}>
+        <Painel sessao={sessao} rota={rota.tela} subtela={rota.itemId} aoSair={() => encerrar(false)} lidoEm={MODO_BANCO ? lidoEm : null}>
           {conteudoDe(rota)}
         </Painel>
       </Pagina>
