@@ -524,6 +524,7 @@ body .painel-texto-rotulo-pequeno {
 
 .botao-primario:hover {
   background: var(--painel-cor-acao);
+  color: var(--painel-cor-sobre-acao);
 }
 
 .segmento {

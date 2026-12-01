@@ -223,7 +223,14 @@ export function Maquete({ aoFalhar }: { aoFalhar: (motivo: string) => void }) {
     if (!m || !fonte) return;
     const posicao = sol(dados.current.instante);
     if (m.getZoom() < 14 || posicao.altura <= 0) return void fonte.setData(VAZIO);
-    const features = m.queryRenderedFeatures({ layers: ["predios"] }).slice(0, 1400).flatMap((p) => {
+    // Das construções carregadas, não só das desenhadas: as da clareira do refúgio continuam fazendo sombra nele.
+    const aVista = m.getBounds();
+    const construcoes = m.querySourceFeatures("omt", { sourceLayer: "building" }).filter((p) => {
+      const g = p.geometry;
+      const ponto = g.type === "Polygon" ? g.coordinates[0]?.[0] : g.type === "MultiPolygon" ? g.coordinates[0]?.[0]?.[0] : undefined;
+      return ponto !== undefined && aVista.contains(ponto as Ponto);
+    });
+    const features = construcoes.slice(0, 1400).flatMap((p) => {
       const g = p.geometry;
       const aneis = g.type === "Polygon" ? [g.coordinates[0]!] : g.type === "MultiPolygon" ? g.coordinates.map((c) => c[0]!) : [];
       return aneis.map((a) => ({
@@ -305,14 +312,18 @@ export function Maquete({ aoFalhar }: { aoFalhar: (motivo: string) => void }) {
   const desenhos = useRef(new globalThis.Map<string, ReturnType<typeof logoNoChao>>());
   useEffect(() => {
     const m = mapa.current;
-    if (!m || !pronto) return;
+    if (!m || !pronto || !m.getLayer("predios")) return; // sem as camadas, o estilo ainda não carregou
     // Uma clareira em volta de cada refúgio, para a logo aparecer entre as construções.
     m.setFilter("predios", [">", ["distance", { type: "MultiPoint", coordinates: dados.current.lista.map((q) => [q.refugio.longitude, q.refugio.latitude]) }], 70]);
   }, [pronto, lista.length]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!pronto) return;
     let quadro = 0;
+    let anterior: number | null = null;
     const passo = (agoraMs: number) => {
+      // Quanto falta andar depende do tempo passado, não do número de quadros: em um computador lento a coluna não atrasa.
+      const avanco = 1 - 0.86 ** (Math.min(1000, agoraMs - (anterior ?? agoraMs - 16.7)) / 16.7);
+      anterior = agoraMs;
       const { lista: todos, escolhido: id, vista: atualDaVista, escuro: noEscuro } = dados.current;
       inicioDaFormacao.current ??= agoraMs;
       const passado = agoraMs - inicioDaFormacao.current;
@@ -336,7 +347,7 @@ export function Maquete({ aoFalhar }: { aoFalhar: (motivo: string) => void }) {
         const calor = atualDaVista === "calor";
         const alvo = calor ? 0 : alturaDaColuna(q.temperatura) * crescido(3);
         const antes = alturas.current[q.refugio.id] ?? 0;
-        const depois = calmo || Math.abs(alvo - antes) < 0.5 ? alvo : antes + (alvo - antes) * 0.14;
+        const depois = calmo || Math.abs(alvo - antes) < 0.5 ? alvo : antes + (alvo - antes) * avanco;
         falta ||= depois !== alvo;
         alturas.current[q.refugio.id] = depois;
         const pecas = PECAS_VERDES.map((peca, k) => ({ anel: logo[peca], cor: cores[k]!, altura: calor ? 0 : ALTURA_DA_PECA[k]! * (ativo ? 1.4 : 1) * crescido(k) }));
