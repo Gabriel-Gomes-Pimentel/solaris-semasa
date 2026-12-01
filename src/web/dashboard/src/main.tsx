@@ -11,6 +11,7 @@ import "./estilo.css";
 import "./refugios/refugios.css";
 import "./historico/historico.css";
 import "./gestao.css";
+import "./refugios/mapa.css";
 import "./tema.css"; // identidade do Solaris (card #276): vem por último para valer sobre o estilo base
 
 if (!MODO_BANCO) restaurar(); // repõe, nesta aba, o que o cadastro gravou na sessão (com o banco, o que vale é o do banco)

@@ -1,0 +1,372 @@
+/*
+ * Mapas dos refúgios (card #276): Santo André em destaque, o resto apagado, e bolinhas que respondem ao mouse e ao
+ * teclado. O nome e a temperatura só aparecem na bolinha apontada ou escolhida.
+ */
+.mapa-moldura {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--folha);
+  box-shadow: var(--sombra-1);
+}
+
+.mapa-moldura .mapa {
+  height: clamp(480px, calc(100dvh - 250px), 760px);
+  border: 0;
+  border-radius: 0;
+}
+
+.mapa-cidade {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 500;
+  min-height: var(--painel-alvo-toque-painel);
+  padding: 0 16px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--painel-cor-painel-menu);
+  color: var(--painel-cor-texto-sobre-menu);
+  box-shadow: var(--sombra-2);
+  cursor: pointer;
+  transition: transform 260ms var(--mola);
+}
+
+.mapa-cidade:hover {
+  transform: scale(1.06);
+}
+
+/* Fora da cidade o mapa fica apagado; o limite se desenha quando o mapa abre. */
+.fora-da-cidade {
+  fill: var(--painel-cor-fundo);
+  fill-opacity: 0.82;
+  animation: surgir 900ms ease backwards;
+}
+
+.limite-halo {
+  stroke: var(--painel-cor-confortavel);
+  stroke-width: 12;
+  stroke-opacity: 0.22;
+  stroke-linejoin: round;
+  animation: respirar-limite 3600ms ease-in-out 1800ms infinite;
+}
+
+.limite-cidade {
+  stroke: var(--painel-cor-painel-menu);
+  stroke-width: 3;
+  stroke-opacity: 1;
+  stroke-linejoin: round;
+  animation: tracar-limite 2200ms var(--curva) 200ms backwards;
+}
+
+@keyframes tracar-limite {
+  from {
+    stroke-dasharray: 0 100000;
+  }
+
+  to {
+    stroke-dasharray: 100000 0;
+  }
+}
+
+@keyframes respirar-limite {
+  50% {
+    stroke-width: 20;
+    stroke-opacity: 0.1;
+  }
+}
+
+.mapa[data-modo="calor"] .leaflet-overlay-pane .leaflet-layer {
+  animation: surgir 1400ms ease backwards;
+}
+
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--painel-espaco-2) var(--painel-espaco-4);
+  margin: var(--painel-espaco-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legenda li {
+  display: flex;
+  align-items: center;
+  gap: var(--painel-espaco-2);
+}
+
+/* As bolinhas. */
+.marcador-leaflet {
+  background: none;
+  border: 0;
+}
+
+.ponto {
+  --cor: var(--painel-cor-sem-nivel);
+  --sobre: var(--painel-cor-sobre-sem-nivel);
+  position: absolute;
+  top: -15px;
+  left: -15px;
+  display: block;
+  animation: pingar 800ms var(--mola) backwards;
+  animation-delay: calc(var(--i, 0) * 70ms + 700ms);
+}
+
+.ponto-confortavel { --cor: var(--painel-cor-confortavel); --sobre: var(--painel-cor-sobre-confortavel); }
+.ponto-atencao { --cor: var(--painel-cor-atencao); --sobre: var(--painel-cor-sobre-atencao); }
+.ponto-grave { --cor: var(--painel-cor-grave); --sobre: var(--painel-cor-sobre-grave); }
+
+@keyframes pingar {
+  from {
+    opacity: 0;
+    transform: translateY(-46px) scale(0.3);
+  }
+}
+
+.ponto-bola {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: var(--cor);
+  color: var(--sobre);
+  box-shadow: 0 3px 10px rgb(23 64 43 / 35%);
+  transition: transform 320ms var(--mola), box-shadow 320ms ease;
+}
+
+.ponto-bola svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* A grave emite ondas. */
+.ponto-grave .ponto-bola::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border: 3px solid var(--cor);
+  border-radius: 50%;
+  animation: onda 1800ms ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes onda {
+  to {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+
+.ponto-etiqueta {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  display: grid;
+  padding: 7px 14px;
+  border-radius: 16px 5px 16px 16px;
+  background: var(--painel-cor-painel-menu);
+  color: var(--painel-cor-texto-sobre-menu);
+  box-shadow: var(--sombra-2);
+  font: 400 12px/1.3 var(--fonte);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 10px) scale(0.7);
+  transform-origin: bottom center;
+  transition: opacity 200ms ease, transform 360ms var(--mola);
+  pointer-events: none;
+}
+
+.ponto-etiqueta strong {
+  font-size: 13px;
+}
+
+.marcador-leaflet:hover .ponto-bola,
+.marcador-leaflet:focus-visible .ponto-bola {
+  transform: scale(1.3);
+}
+
+.marcador-leaflet:hover .ponto-etiqueta,
+.marcador-leaflet:focus-visible .ponto-etiqueta,
+.ponto-escolhido .ponto-etiqueta {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+.ponto-escolhido .ponto-bola {
+  transform: scale(1.4);
+  box-shadow: 0 0 0 5px var(--painel-cor-destaque), 0 6px 16px rgb(23 64 43 / 40%);
+}
+
+.marcador-leaflet:focus-visible {
+  outline: none;
+}
+
+.marcador-leaflet:focus-visible .ponto-bola {
+  outline: 3px solid var(--painel-cor-foco);
+  outline-offset: 4px;
+}
+
+/* De longe e no mapa de calor as bolinhas encolhem. */
+.mapa-afastado .ponto-bola,
+.mapa[data-modo="calor"] .ponto-bola {
+  width: 22px;
+  height: 22px;
+  margin: 4px;
+  border-width: 2px;
+}
+
+.mapa-afastado .ponto-bola svg,
+.mapa[data-modo="calor"] .ponto-bola svg {
+  width: 11px;
+  height: 11px;
+}
+
+.ponto-legenda {
+  position: static;
+  animation: none;
+}
+
+.ponto-legenda .ponto-bola {
+  width: 22px;
+  height: 22px;
+  border-width: 2px;
+  box-shadow: none;
+}
+
+.ponto-legenda .ponto-bola svg {
+  width: 12px;
+  height: 12px;
+}
+
+.ponto-legenda.ponto-grave .ponto-bola::after {
+  content: none;
+}
+
+.mapa-ficha {
+  animation: brotar-cartao 600ms var(--mola);
+}
+
+.mapa-ficha h2,
+.mapa-ficha p {
+  margin: 0;
+}
+
+.mapa-atencao summary {
+  cursor: pointer;
+}
+
+.mapa-atencao[open] .lista-atencao {
+  animation: aparecer 360ms var(--curva) backwards;
+}
+
+/* ---------- Configurações: tela inicial e desempenho ---------- */
+.ajustes {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--painel-espaco-6);
+  margin-top: var(--painel-espaco-4);
+}
+
+.ajustes h2 {
+  margin: 0 0 var(--painel-espaco-3);
+}
+
+.ajustes-opcoes {
+  display: grid;
+  gap: var(--painel-espaco-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ajustes-opcao {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 var(--painel-espaco-3);
+  padding: var(--painel-espaco-3) var(--painel-espaco-4);
+  border: 2px solid var(--painel-cor-superficie-suave);
+  border-radius: 18px 6px 18px 18px;
+  cursor: pointer;
+  transition: border-color 260ms ease, background-color 260ms ease, transform 300ms var(--mola);
+}
+
+.ajustes-opcao:hover {
+  transform: translateX(4px);
+}
+
+.ajustes-opcao:has(input:checked) {
+  border-color: var(--painel-cor-painel-menu);
+  background: var(--painel-cor-fundo);
+}
+
+.ajustes-opcao input {
+  grid-row: span 2;
+  align-self: center;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--painel-cor-painel-menu);
+}
+
+.ajustes-veredito {
+  margin: 0 0 var(--painel-espaco-3);
+  padding: var(--painel-espaco-3) var(--painel-espaco-4);
+  border-radius: 18px 6px 18px 18px;
+  background: var(--painel-cor-confortavel-suave);
+  color: var(--painel-cor-confortavel-texto);
+}
+
+.ajustes-veredito-leve {
+  background: var(--painel-cor-atencao-suave);
+  color: var(--painel-cor-atencao-texto);
+}
+
+.ajustes-lista {
+  margin: 0 0 var(--painel-espaco-3);
+}
+
+.ajustes-lista > div {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) auto;
+  gap: var(--painel-espaco-3);
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--painel-cor-superficie-suave);
+}
+
+/* A marca repete em cor o que o texto do resultado já diz. */
+.ajustes-lista > div::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--painel-cor-confortavel);
+}
+
+.ajustes-lista > .ajustes-ruim::before {
+  background: var(--painel-cor-atencao);
+}
+
+.ajustes-lista dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-animacoes="ligadas"]) :is(
+    .fora-da-cidade, .limite-halo, .limite-cidade, .mapa[data-modo="calor"] .leaflet-layer, .ponto, .ponto-bola::after, .mapa-ficha, .mapa-atencao .lista-atencao
+  ),
+  :root:not([data-animacoes="ligadas"]) .ponto-grave .ponto-bola::after {
+    animation: none;
+  }
+
+  :root:not([data-animacoes="ligadas"]) :is(.ponto-bola, .ponto-etiqueta, .ajustes-opcao, .mapa-cidade) {
+    transition: none;
+  }
+}

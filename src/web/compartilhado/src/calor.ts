@@ -72,3 +72,23 @@ export function metros(a: { lat: number; lng: number }, b: { lat: number; lng: n
   const dx = (a.lng - b.lng) * 111_320 * Math.cos((a.lat * Math.PI) / 180);
   return Math.hypot(dx, dy);
 }
+
+/**
+ * A cor de um lugar do mapa, como [vermelho, verde, azul, opacidade] de 0 a 255: a média das temperaturas dos pontos
+ * com peso 1/distância², e a cor some a `ALCANCE_M` do sensor mais próximo. É a conta do mapa de calor em 2D e em 3D.
+ */
+export function amostraDeCalor(alvo: { lat: number; lng: number }, pontos: readonly PontoCalor[], cores: Cor[]): [number, number, number, number] {
+  let soma = 0;
+  let pesos = 0;
+  let menor = Infinity;
+  for (const p of pontos) {
+    const d = Math.max(metros(alvo, p), 1);
+    if (d < menor) menor = d;
+    const w = 1 / (d * d);
+    soma += w * p.t;
+    pesos += w;
+  }
+  if (!pesos) return [0, 0, 0, 0];
+  const alfa = Math.max(0, 1 - menor / ALCANCE_M) ** 0.8 * OPACIDADE_MAXIMA;
+  return [...corDe(soma / pesos, cores), Math.round(alfa * 255)];
+}

@@ -3,11 +3,11 @@
  * sombras estimadas pelas construções e a régua das horas de hoje. A lista ao lado diz o mesmo em texto, para quem não
  * usa o mapa. Se o 3D falhar, avisa quem chamou para abrir a versão leve. Mapa: OpenFreeMap (dados do OpenStreetMap).
  */
-import { AttributionControl, Map as Mapa3D, Marker, setWorkerUrl, type GeoJSONSource, type StyleSpecification } from "maplibre-gl";
+import { AttributionControl, Map as Mapa3D, Marker, setWorkerUrl, type GeoJSONSource, type ImageSource, type StyleSpecification } from "maplibre-gl";
 import urlDoWorker from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { AGORA, ROTULO_NIVEL, ROTULO_STATUS, formatarNumero, horaDe } from "@solaris/compartilhado";
+import { AGORA, LEGENDA_CALOR, ROTULO_NIVEL, ROTULO_STATUS, formatarNumero, horaDe } from "@solaris/compartilhado";
 import { haQuanto } from "../refugios/logica.ts";
 import { ORIGEM_DOS_DADOS } from "../dados/banco.ts";
 import { dataBr } from "../dispositivos/Dispositivos.tsx";
@@ -15,6 +15,7 @@ import {
   ESCALA_DA_COLUNA, alturaDaColuna, base, horaDoMinuto, instanteDe, minutoDe, parteDaEscala, primeiroMinuto, quadros, sol, sombraDe, type Ponto, type Quadro,
 } from "./logica.ts";
 import "./maquete.css";
+import { desenharZonas } from "./zonas.ts";
 import { Logo } from "../marca/Logo.tsx";
 import { menosMovimento } from "../movimento.ts";
 
@@ -101,6 +102,7 @@ export function Maquete({ aoFalhar }: { aoFalhar: (motivo: string) => void }) {
   const fim = minutoDe(agora);
   const [volta, setVolta] = useState<number | null>(null); // `null` = agora
   const [tocando, setTocando] = useState(false);
+  const [vista, setVista] = useState<"colunas" | "calor">("colunas");
   const minuto = volta === null ? fim : Math.min(volta, fim);
   const presente = minuto >= fim;
   const instante = presente ? agora : instanteDe(minuto);
@@ -113,8 +115,8 @@ export function Maquete({ aoFalhar }: { aoFalhar: (motivo: string) => void }) {
   const [pronto, setPronto] = useState(false);
   const marcadores = useRef(new globalThis.Map<string, Marker>());
   const alturas = useRef<Record<string, number>>({});
-  const dados = useRef({ lista, escolhido, instante });
-  dados.current = { lista, escolhido, instante };
+  const dados = useRef({ lista, escolhido, instante, vista });
+  dados.current = { lista, escolhido, instante, vista };
   const falhar = useRef(aoFalhar);
   falhar.current = aoFalhar;
   const orbita = useRef(0);
@@ -212,7 +214,8 @@ export function Maquete({ aoFalhar }: { aoFalhar: (motivo: string) => void }) {
     const passo = () => {
       let falta = false;
       const features = dados.current.lista.map((q) => {
-        const alvo = alturaDaColuna(q.temperatura);
+        // Nas zonas de calor as colunas descem até o chão.
+        const alvo = dados.current.vista === "calor" ? 0 : alturaDaColuna(q.temperatura);
         const antes = alturas.current[q.refugio.id] ?? 0;
         const depois = calmo || Math.abs(alvo - antes) < 0.5 ? alvo : antes + (alvo - antes) * 0.12;
         falta ||= depois !== alvo;
@@ -230,7 +233,45 @@ export function Maquete({ aoFalhar }: { aoFalhar: (motivo: string) => void }) {
       window.clearTimeout(espera);
       cancelAnimationFrame(quadro);
     };
-  }, [assinatura, pronto, calmo]);
+  }, [assinatura, vista, pronto, calmo]);
+
+  // Zonas de calor: a mesma conta do mapa de calor, pintada no chão, com as construções mais transparentes.
+  const calorDaHora = lista.map((q) => `${q.refugio.id}:${q.temperatura}`).sort().join("|");
+  useEffect(() => {
+    const m = mapa.current;
+    if (!m || !pronto || !m.getLayer("predios")) return;
+    const calor = vista === "calor";
+    m.setPaintProperty("predios", "fill-extrusion-opacity", calor ? 0.42 : 0.92);
+    if (!calor) {
+      if (m.getLayer("zonas")) m.setPaintProperty("zonas", "raster-opacity", 0);
+      return;
+    }
+    const pontos = dados.current.lista.flatMap((q) => (q.temperatura === null ? [] : [{ lat: q.refugio.latitude, lng: q.refugio.longitude, t: q.temperatura }]));
+    const imagem = desenharZonas(pontos, [token("confortavel"), token("atencao"), token("grave")]);
+    if (!imagem) return void (m.getLayer("zonas") && m.setPaintProperty("zonas", "raster-opacity", 0));
+    const fonte = m.getSource<ImageSource>("zonas");
+    if (fonte) fonte.updateImage(imagem);
+    else {
+      m.addSource("zonas", { type: "image", ...imagem });
+      m.addLayer({ id: "zonas", type: "raster", source: "zonas", paint: { "raster-opacity": 0, "raster-opacity-transition": { duration: calmo ? 0 : 900 }, "raster-fade-duration": 0 } }, "nomes");
+    }
+    m.setPaintProperty("zonas", "raster-opacity", 1);
+  }, [vista, calorDaHora, pronto, calmo]);
+
+  // Ao trocar de vista a câmera se afasta para as zonas, ou volta ao refúgio escolhido.
+  const primeiraVista = useRef(true);
+  useEffect(() => {
+    const m = mapa.current;
+    if (primeiraVista.current) return void (primeiraVista.current = false);
+    const q = dados.current.lista.find((x) => x.refugio.id === dados.current.escolhido);
+    if (!m || !q) return;
+    pararOrbita();
+    const destino = vista === "calor"
+      ? { center: [q.refugio.longitude, q.refugio.latitude] as [number, number], zoom: 13.1, pitch: 42, padding: folga() }
+      : { center: [q.refugio.longitude, q.refugio.latitude] as [number, number], zoom: 15.9, pitch: 61, padding: folga() };
+    if (calmo) m.jumpTo(destino);
+    else m.flyTo({ ...destino, duration: 2200, curve: 1.3 });
+  }, [vista, calmo]);
 
   // A hora muda o sol: luz, sombras e o tom do chão.
   useEffect(() => {
@@ -252,11 +293,13 @@ export function Maquete({ aoFalhar }: { aoFalhar: (motivo: string) => void }) {
     const q = dados.current.lista.find((x) => x.refugio.id === escolhido);
     if (!m || !pronto || !q) return;
     pararOrbita();
-    const destino = { center: [q.refugio.longitude, q.refugio.latitude] as [number, number], zoom: 15.9, pitch: 61, bearing: m.getBearing() + 55, padding: folga() };
+    const calor = dados.current.vista === "calor";
+    const destino = { center: [q.refugio.longitude, q.refugio.latitude] as [number, number], zoom: calor ? 13.6 : 15.9, pitch: calor ? 42 : 61, bearing: m.getBearing() + (calor ? 0 : 55), padding: folga() };
     if (calmo) return void m.jumpTo(destino);
     const chegada = primeiroVoo.current;
     primeiroVoo.current = false;
     m.flyTo({ ...destino, duration: chegada ? 4200 : 2600, curve: 1.5 });
+    if (calor) return;
     m.once("moveend", () => {
       const inicio = performance.now();
       let antes = inicio;
@@ -285,13 +328,9 @@ export function Maquete({ aoFalhar }: { aoFalhar: (motivo: string) => void }) {
   if (!atual) return <p className="painel-texto-corpo">Nenhum refúgio cadastrado.</p>;
   const inicio = primeiroMinuto();
   const dentroRua = atual.temperatura !== null && atual.rua !== null ? atual.rua - atual.temperatura : null;
-  const marcas = Array.from({ length: Math.floor((fim - inicio) / 60) + 1 }, (_, i) => inicio + i * 60).filter((m) => m <= fim);
 
-  const parte = (minuto - inicio) / Math.max(1, fim - inicio);
   const ceu = sol(instante);
   const periodo = ceu.altura <= 0 ? "noite" : ceu.altura < 25 ? "manha" : "dia";
-  // O sol anda sobre o arco da régua; a altura dele no arco é a altura real do sol naquela hora.
-  const subida = Math.max(0, Math.sin((Math.max(0, ceu.altura) * Math.PI) / 180));
 
   return (
     <div className={`maquete maquete-${periodo}`}>
@@ -342,12 +381,29 @@ export function Maquete({ aoFalhar }: { aoFalhar: (motivo: string) => void }) {
         ))}
       </ol>
 
+      <div className="maquete-vistas">
+        <div className="segmento" role="group" aria-label="O que o mapa mostra">
+          {(["colunas", "calor"] as const).map((v) => (
+            <button key={v} type="button" className="segmento-botao painel-texto-tabela-forte" aria-pressed={vista === v} onClick={() => setVista(v)}>
+              {v === "colunas" ? "Colunas" : "Zonas de calor"}
+            </button>
+          ))}
+        </div>
+        {vista === "calor" ? (
+          <div className="maquete-escala">
+            <span className="legenda-calor-barra" aria-hidden="true" />
+            <span className="maquete-escala-pontas"><span>até 26 °C</span><span>29 °C</span><span>32 °C ou mais</span></span>
+            <span>{LEGENDA_CALOR.nota}</span>
+          </div>
+        ) : null}
+      </div>
+
       <div className="maquete-base">
         <p className="maquete-legenda">
-          Altura da coluna: temperatura, de {ESCALA_DA_COLUNA.de} a {ESCALA_DA_COLUNA.ate} °C. Sombras estimadas pelas construções do OpenStreetMap. {ORIGEM_DOS_DADOS}.
-          Não é alerta oficial. Alertas: Defesa Civil.
+          {vista === "colunas" ? `Altura da coluna: temperatura, de ${ESCALA_DA_COLUNA.de} a ${ESCALA_DA_COLUNA.ate} °C. ` : "Zonas estimadas a partir dos sensores dos refúgios. "}
+          {ORIGEM_DOS_DADOS}. Não é alerta oficial. Alertas: Defesa Civil.
         </p>
-        <div className="maquete-regua">
+        <div className="maquete-regua" style={{ "--parte": (minuto - inicio) / Math.max(1, fim - inicio) } as CSSProperties}>
           <button
             type="button" className="maquete-tocar" aria-label={tocando ? "Pausar" : "Rever o dia"} aria-pressed={tocando}
             onClick={() => {
@@ -355,27 +411,19 @@ export function Maquete({ aoFalhar }: { aoFalhar: (motivo: string) => void }) {
               setTocando(!tocando);
             }}
           >
-            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
               {tocando ? <path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" /> : <path d="M8 5.2v13.6L19 12z" />}
             </svg>
           </button>
-          <div className="maquete-trilho" style={{ "--parte": parte, "--subida": subida } as CSSProperties}>
-            <svg className="maquete-arco" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M0 40 Q50 -34 100 40" fill="none" vectorEffect="non-scaling-stroke" />
-            </svg>
-            <span className="maquete-sol" aria-hidden="true" />
-            <input
-              type="range" min={inicio} max={fim} step={5} value={minuto} aria-label="Hora de hoje"
-              aria-valuetext={presente ? `agora, ${horaDoMinuto(fim)}` : horaDoMinuto(minuto)}
-              onChange={(e) => { setTocando(false); const v = Number(e.target.value); setVolta(v >= fim - 4 ? null : v); }}
-            />
-            <div className="maquete-horas" aria-hidden="true">
-              {marcas.map((m) => <span key={m} style={{ left: `${((m - inicio) / Math.max(1, fim - inicio)) * 100}%` }}>{horaDoMinuto(m).slice(0, 2)}h</span>)}
-            </div>
-          </div>
-          <p className="maquete-relogio">
+          <span className="maquete-ponta" aria-hidden="true">{horaDoMinuto(inicio)}</span>
+          <input
+            type="range" min={inicio} max={fim} step={5} value={minuto} aria-label="Hora de hoje"
+            aria-valuetext={presente ? `agora, ${horaDoMinuto(fim)}` : horaDoMinuto(minuto)}
+            onChange={(e) => { setTocando(false); const v = Number(e.target.value); setVolta(v >= fim - 4 ? null : v); }}
+          />
+          <p className="maquete-relogio" title={dataBr(AGORA.slice(0, 10))}>
             <strong>{horaDoMinuto(minuto)}</strong>
-            <span>{presente ? "agora" : "releitura"} · {dataBr(AGORA.slice(0, 10))}</span>
+            <span>{presente ? "agora" : "releitura"}</span>
           </p>
         </div>
       </div>

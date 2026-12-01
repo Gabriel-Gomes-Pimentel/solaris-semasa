@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { AGORA, historico, refugios } from "@solaris/compartilhado";
 import { todasAsLinhas } from "../refugios/logica.ts";
 import { ATRASO_NA_RELEITURA_MIN, alturaDaColuna, envoltoria, instanteDe, minutoDe, primeiroMinuto, quadroDe, quadros, sol, sombraDe } from "./logica.ts";
-import { modoInicial, motivoDaLeve } from "./preferencia.ts";
+import { QUADRO_LENTO_MS, ehDesenhoPorSoftware, modoInicial, motivoDaLeve } from "./preferencia.ts";
+import { cantosDe } from "./zonas.ts";
 
 const agora = Date.parse(AGORA);
 
@@ -60,14 +61,32 @@ describe("maquete ou versão leve", () => {
   const bom = { webgl2: true, menosMovimento: false, memoriaGb: 8, nucleos: 8 };
   it("a leve entra sozinha sem 3D, em aparelho fraco ou com menos movimento", () => {
     expect(modoInicial(bom, null)).toBe("3d");
-    for (const fraco of [{ webgl2: false }, { menosMovimento: true }, { memoriaGb: 2 }, { nucleos: 2 }]) {
+    for (const fraco of [{ webgl2: false }, { software: true }, { quadroMs: QUADRO_LENTO_MS + 1 }, { menosMovimento: true }, { memoriaGb: 2 }, { nucleos: 2 }]) {
       expect(modoInicial({ ...bom, ...fraco }, null)).toBe("leve");
       expect(motivoDaLeve({ ...bom, ...fraco })).not.toBeNull();
     }
+  });
+  it("reconhece o desenho feito pelo processador e aceita um teste rápido", () => {
+    for (const nome of ["Google SwiftShader", "llvmpipe (LLVM 15.0)", "Microsoft Basic Render Driver"]) expect(ehDesenhoPorSoftware(nome)).toBe(true);
+    for (const nome of ["ANGLE (Intel, Intel(R) UHD Graphics 620)", "Apple M2", "NVIDIA GeForce RTX 3060"]) expect(ehDesenhoPorSoftware(nome)).toBe(false);
+    expect(modoInicial({ ...bom, quadroMs: QUADRO_LENTO_MS }, null)).toBe("3d");
   });
   it("a escolha à mão vale, menos sem 3D", () => {
     expect(modoInicial(bom, "leve")).toBe("leve");
     expect(modoInicial({ ...bom, menosMovimento: true }, "3d")).toBe("3d");
     expect(modoInicial({ ...bom, webgl2: false }, "3d")).toBe("leve");
+  });
+});
+
+describe("zonas de calor", () => {
+  it("a imagem cobre os sensores com folga, de cima à esquerda no sentido horário", () => {
+    const [no, ne, se, so] = cantosDe([{ lat: -23.66, lng: -46.53, t: 30 }, { lat: -23.69, lng: -46.5, t: 25 }]);
+    expect([no[0], so[0]]).toEqual([so[0], no[0]]);
+    expect(no[1]).toBe(ne[1]);
+    expect(se[1]).toBe(so[1]);
+    expect(no[0]).toBeLessThan(-46.54);
+    expect(ne[0]).toBeGreaterThan(-46.49);
+    expect(no[1]).toBeGreaterThan(-23.65);
+    expect(se[1]).toBeLessThan(-23.7);
   });
 });

@@ -32,6 +32,7 @@ A busca também achou páginas em `prefeituradesantoandre.org`, que avisa não s
 - Moradores vêm de `V01006`; "60 anos ou mais" é `V01040` + `V01041`.
 - Em 476 linhas do arquivo nacional, o total de uma faixa não é a soma de homens e mulheres; o script usa as colunas de total.
 - Arborização, pelo dicionário oficial do entorno: `V05030` conta domicílios em face sem árvores; `V05031` a `V05033`, com 1 a 2, 3 a 4 e 5 ou mais. A tela mostra `V05030` sobre a soma das quatro colunas. Em 96 bairros há o dado (75.174 de 277.728 domicílios observados sem árvore, 27%); nos outros 17 o arquivo traz "." e a tela mostra não medido. É a rua em frente às casas do bairro, não o entorno do refúgio.
+- O mesmo script gera `refugios/limite-santo-andre.json`, o contorno usado nos mapas: as arestas que pertencem a um só bairro, em duas partes (a urbana e a de Paranapiacaba), somando 169 km² como os bairros. Frestas menores que 0,05 km² ficam de fora.
 - O contorno é simplificado (cerca de 15 m) e o ponto do bairro é o centro geométrico, não o centro de moradores.
 
 ## Regras do relatório

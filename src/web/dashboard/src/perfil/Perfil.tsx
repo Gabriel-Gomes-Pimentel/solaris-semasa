@@ -1,6 +1,7 @@
 /**
  * Tela "Configurações do perfil" (P8 do Figma): nome, e-mail institucional e troca de senha de quem usa o painel.
- * Só os dados da Tabela 3 da LGPD: sem foto, telefone, cargo, setor ou preferências. É uma SIMULAÇÃO: o nome novo vale
+ * Só os dados da Tabela 3 da LGPD: sem foto, telefone, cargo ou setor. A escolha da tela inicial fica só no navegador, fora
+ * do perfil. É uma SIMULAÇÃO: o nome novo vale
  * só nesta sessão e a senha nova não é guardada em lugar nenhum (a senha de demonstração continua valendo).
  */
 import { useRef, useState, type CSSProperties, type FormEvent } from "react";
@@ -8,6 +9,7 @@ import { usuarios } from "@solaris/compartilhado";
 import { MODO_BANCO, salvarNomeNoBanco, trocarSenhaNoBanco } from "../dados/banco.ts";
 import { TEMPO_DE_SESSAO_MS, type Sessao } from "../acesso/autenticacao.ts";
 import { validarNome, validarSenha, type ErrosDeSenha } from "./logica.ts";
+import { AjustesDaTela } from "./AjustesDaTela.tsx";
 
 const indice = (n: number): CSSProperties => ({ "--i": n }) as CSSProperties;
 
@@ -71,9 +73,13 @@ export function Perfil({ sessao, aoMudarNome }: Props) {
     <>
       <header className="cabecalho revela">
         <p className="painel-texto-sobrelinha sobrelinha">Perfil e configurações</p>
-        <h1 className="painel-texto-titulo">Configurações do perfil</h1>
+        <h1 className="painel-texto-titulo">Configurações</h1>
         <p className="painel-texto-tabela apoio">Seus dados de acesso ao painel. {MODO_BANCO ? "Suas alterações são gravadas no banco." : "Protótipo com dados simulados: nada é enviado a um servidor."}</p>
       </header>
+
+      <div className="revela" style={indice(1)}>
+        <AjustesDaTela />
+      </div>
 
       <div className="detalhe-grade detalhe-grade-iguais revela" style={indice(1)}>
         <form className="cartao formulario" onSubmit={salvarNome} noValidate aria-labelledby="titulo-dados">

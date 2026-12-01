@@ -1,5 +1,6 @@
 """
-Gera src/relatorio/bairros-ibge.json com os bairros de Santo André do Censo 2022, a partir de arquivos públicos do IBGE.
+Gera, a partir de arquivos públicos do IBGE (Censo 2022), src/relatorio/bairros-ibge.json com os bairros de Santo André
+e src/refugios/limite-santo-andre.json com o contorno do município, usado nos mapas.
 Fontes e limites: document/outros/levantamento-dados-investimento.md. Só usa a biblioteca padrão do Python.
 
 Uso:  python scripts/gerar-bairros-ibge.py <pasta>
@@ -18,6 +19,7 @@ from pathlib import Path
 
 MUNICIPIO = "3547809"
 SAIDA = Path(__file__).resolve().parent.parent / "src" / "relatorio" / "bairros-ibge.json"
+LIMITE = SAIDA.parent.parent / "refugios" / "limite-santo-andre.json"
 # Colunas "total por faixa" do arquivo de demografia, com as faixas da API que cada uma soma. O sentido foi inferido por
 # conferência com a API; a soma dos bairros precisa ficar a menos de 0,5% do total oficial, senão o script falha.
 FAIXAS = {
@@ -124,15 +126,56 @@ def simplificar(anel, folga=0.00015):
     return simplificar(anel[: i + 1], folga)[:-1] + simplificar(anel[i:], folga)
 
 
+def contorno(todos_os_aneis):
+    """O contorno da união dos bairros: as arestas que aparecem em um só deles, emendadas em anéis [lon, lat]."""
+    vezes = {}
+    for anel in todos_os_aneis:
+        pontos = [(round(a, 7), round(b, 7)) for a, b in anel]
+        for aresta in zip(pontos, pontos[1:]):
+            chave = frozenset(aresta)
+            if len(chave) == 2:
+                vezes[chave] = vezes.get(chave, 0) + 1
+    vizinhos = {}
+    for chave, n in vezes.items():
+        if n == 1:
+            a, b = tuple(chave)
+            vizinhos.setdefault(a, []).append(b)
+            vizinhos.setdefault(b, []).append(a)
+    aneis_fechados = []
+    while vizinhos:
+        inicio = next(iter(vizinhos))
+        anel, atual = [inicio], inicio
+        while atual in vizinhos:
+            proximo = vizinhos[atual].pop()
+            vizinhos[proximo].remove(atual)
+            for ponto in (atual, proximo):
+                if not vizinhos[ponto]:
+                    del vizinhos[ponto]
+            anel.append(proximo)
+            atual = proximo
+            if atual == inicio:
+                break
+        assert anel[0] == anel[-1], "contorno aberto: os bairros vizinhos não compartilham os mesmos pontos"
+        aneis_fechados.append([list(p) for p in anel])
+    return aneis_fechados
+
+
+def area_km2(anel):
+    return abs(centroide(anel)[0]) * 101.9 * 110.9  # graus para km, na latitude de Santo André
+
+
 def main(pasta):
     dados = tabela(pasta, "Agregados_por_bairros_demografia_BR.zip")
     conferir(dados, pasta)
     entorno = tabela(pasta, "Agregados_por_bairros_entorno_domicilios_BR.zip")
     banco = sqlite3.connect(pasta / "SP_bairros_CD2022.gpkg")
     saida = []
+    todos = []
     consulta = "select CD_BAIRRO, NM_BAIRRO, AREA_KM2, geom from SP_bairros_CD2022 where CD_MUN like ? order by NM_BAIRRO"
     for codigo, nome, area, geom in banco.execute(consulta, (MUNICIPIO + "%",)):
-        externos = [p[0] for p in aneis(geom)]
+        poligonos = aneis(geom)
+        todos += [anel for p in poligonos for anel in p]
+        externos = [p[0] for p in poligonos]
         _, lon, lat = max((centroide(a) for a in externos), key=lambda c: abs(c[0]))
         x = dados[codigo]
         observados, sem_arvore = arborizacao(entorno[codigo]) if codigo in entorno else (None, None)
@@ -146,6 +189,15 @@ def main(pasta):
     assert len(saida) == len(dados) == 113, (len(saida), len(dados))
     SAIDA.parent.mkdir(exist_ok=True)
     SAIDA.write_text(json.dumps(saida, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
+    # Frestas menores que 0,05 km² entre bairros não são parte do limite da cidade.
+    limite = sorted((a for a in contorno(todos) if len(a) > 3 and area_km2(a) > 0.05), key=area_km2, reverse=True)
+    # A cidade vem em duas partes (a urbana, ao norte, e a de Paranapiacaba, ao sul): confere a soma dos anéis.
+    cidade = sum(area_km2(a) for a in limite)
+    soma = sum(b["area_km2"] for b in saida)
+    assert abs(cidade - soma) / soma < 0.03, f"o contorno tem {cidade:.1f} km2 e os bairros somam {soma:.1f}"
+    simples = [[[round(a, 5), round(b, 5)] for a, b in simplificar(anel, 0.00008)] for anel in limite]
+    LIMITE.write_text(json.dumps(simples, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
+    print(f"limite: {len(simples)} anéis, {[round(area_km2(a), 2) for a in limite][:5]} km2, bairros somam {soma:.1f} km2, {LIMITE.stat().st_size} bytes")
     com = [b for b in saida if b["domicilios_observados"]]
     print(f"arborização em {len(com)} bairros: {sum(b['domicilios_sem_arvore'] for b in com)} de {sum(b['domicilios_observados'] for b in com)} domicílios sem árvore")
     print(f"{len(saida)} bairros, {sum(b['populacao'] for b in saida)} habitantes, {sum(b['idosos'] for b in saida)} com 60 anos ou mais, {SAIDA.stat().st_size} bytes")
