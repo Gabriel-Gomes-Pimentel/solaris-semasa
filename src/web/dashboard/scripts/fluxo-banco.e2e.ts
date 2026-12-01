@@ -137,6 +137,50 @@ describe("administração", () => {
     expect(await m.entrarNoBanco(EMAILS.novo, SENHAS.novo)).toBeNull(); // a senha antiga não vale mais
     expect((await m.entrarNoBanco(EMAILS.novo, SENHAS.trocada))?.perfil).toBe("consulta");
   });
+
+  it("edita e exclui usuários; conta de administração não é excluída nem rebaixada, e o e-mail e o login acompanham", async () => {
+    await m.entrarNoBanco(EMAILS.admin, SENHAS.admin);
+    await m.carregarDoBanco();
+    const emailEditado = `editado-${SUFIXO}@exemplo.invalid`;
+    const cria = async (nome: string, email: string, perfil: "consulta" | "administracao") => {
+      expect(await m.cadastrarUsuarioNoBanco({ nome, email, perfil, senha: SENHAS.novo })).toBeNull();
+      const { data } = await servico.from("usuario").select("id, auth_id").eq("email", email).single();
+      criados.auth.push(data!.auth_id);
+      return data!;
+    };
+    const alvo = await cria("Para Editar", `para-editar-${SUFIXO}@exemplo.invalid`, "consulta");
+    expect(await m.alterarUsuarioNoBanco(alvo.id, { nome: "Nome Editado", email: emailEditado, perfil: "consulta" })).toBeNull();
+    expect((await servico.from("usuario").select("nome, email").eq("id", alvo.id).single()).data).toEqual({ nome: "Nome Editado", email: emailEditado });
+    expect((await servico.auth.admin.getUserById(alvo.auth_id)).data.user?.email).toBe(emailEditado); // o login mudou junto
+    expect((await m.entrarNoBanco(emailEditado, SENHAS.novo))?.perfil).toBe("consulta");
+    await m.entrarNoBanco(EMAILS.admin, SENHAS.admin);
+    expect(await m.alterarUsuarioNoBanco(alvo.id, { nome: "Nome Editado", email: EMAILS.novo, perfil: "consulta" })).toMatch(/já tem cadastro/);
+
+    const outroAdmin = await cria("Outro Admin", `outro-admin-${SUFIXO}@exemplo.invalid`, "administracao");
+    expect(await m.excluirUsuarioNoBanco(outroAdmin.id)).toMatch(/administração/i);
+    expect(await m.alterarUsuarioNoBanco(outroAdmin.id, { nome: "Outro Admin", email: `outro-admin-${SUFIXO}@exemplo.invalid`, perfil: "consulta" })).toMatch(/só o nome/i);
+    expect(await m.alterarUsuarioNoBanco(outroAdmin.id, { nome: "Outro Admin Certo", email: `outro-admin-${SUFIXO}@exemplo.invalid`, perfil: "administracao" })).toBeNull();
+    const proprio = (await servico.from("usuario").select("id").eq("email", EMAILS.admin).single()).data!;
+    expect(await m.excluirUsuarioNoBanco(proprio.id)).toMatch(/própria|administração/i);
+    expect((await servico.from("usuario").select("perfil").in("id", [outroAdmin.id, proprio.id])).data).toEqual([{ perfil: "administracao" }, { perfil: "administracao" }]);
+
+    expect(await m.excluirUsuarioNoBanco(alvo.id)).toBeNull();
+    expect((await servico.from("usuario").select("id").eq("id", alvo.id)).data).toHaveLength(0);
+    expect((await servico.auth.admin.getUserById(alvo.auth_id)).data.user).toBeNull(); // o login também foi apagado
+    expect(await m.entrarNoBanco(emailEditado, SENHAS.novo)).toBeNull();
+    await m.entrarNoBanco(EMAILS.admin, SENHAS.admin);
+    expect(await m.excluirUsuarioNoBanco("usuario-999999")).toMatch(/não encontrado/i);
+  });
+
+  it("cadastra refúgio em bairro do IBGE (que não existia antes) com o endereço montado", async () => {
+    await m.entrarNoBanco(EMAILS.admin, SENHAS.admin);
+    const r = await m.cadastrarNoBanco({ ...FORM, codigo: "RC-95", nome: `Praça Guiomar ${SUFIXO}`, bairro: "Vila Guiomar", endereco: "Rua Silveiras", numero: "73", complemento: "Portão 2", cep: "09071100" });
+    expect("id" in r).toBe(true);
+    if ("id" in r) criados.refugios.push(r.id);
+    criados.dispositivos.push("RC-95");
+    const { data } = await servico.from("refugio").select("endereco, bairro:bairro_id(nome)").eq("nome", `Praça Guiomar ${SUFIXO}`).single();
+    expect(data).toMatchObject({ endereco: "Rua Silveiras, 73, Portão 2, Vila Guiomar, CEP 09071-100", bairro: { nome: "Vila Guiomar" } });
+  });
 });
 
 describe("consulta", () => {
@@ -153,7 +197,7 @@ describe("consulta", () => {
     expect(await contar("refugio")).toBe(antes);
     const k = await m.trocarChaveNoBanco("RC-01", "rotacionar");
     expect("erro" in k).toBe(true);
-    expect(await m.cadastrarUsuarioNoBanco({ nome: "Intruso", email: `intruso-${SUFIXO}@exemplo.invalid`, perfil: "administracao", senha: "senha-forte-123" })).toMatch(/perfil/i);
+    expect(await m.cadastrarUsuarioNoBanco({ nome: "Intruso", email: `intruso-${SUFIXO}@exemplo.invalid`, perfil: "administracao", senha: "senha-forte-123" })).toMatch(/administração/i);
     expect((await servico.from("usuario").select("id").eq("email", `intruso-${SUFIXO}@exemplo.invalid`)).data).toHaveLength(0);
   });
 });
