@@ -398,7 +398,7 @@ O subtotal conhecido da configuração base é **R&#36;&nbsp;320,79**, já inclu
 
 Os botões presentes no Wokwi são controles de teste da simulação da Sprint 1 (Seção 3.4.1). Eles não foram incluídos na BOM por não integrarem a configuração física considerada nesta lista.
 
-O sensor de temperatura e umidade da configuração base passou a ser o AHT10, ligado por I²C, no lugar do DHT22 usado no Wokwi (Seção 3.4.1). O DHT22 saiu da BOM, e o código SEM-112 deixou de ser usado. O display OLED 0,96″ I²C 128×64, módulo GM009605 v4.3 com controlador SSD1306, entrou na BOM porque faz parte da montagem física da Seção 3.4.2. O resistor pull-up de 10 kΩ (SEM-104), previsto para o DHT22, também saiu da BOM. Na montagem física, o AHT10 está ligado direto ao barramento I²C, sem resistor externo (Tabelas 23 e 24), e respondeu nos casos CT11 e CT17 da Seção 3.4.2. Se o módulo AHT10 comprado para a PCB não trouxer pull-up nas linhas SDA e SCL, o resistor volta à lista.
+O sensor de temperatura e umidade da configuração base passou a ser o AHT10, ligado por I²C, no lugar do DHT22 usado no Wokwi (Seção 3.4.1). O DHT22 saiu da BOM, e o código SEM-112 deixou de ser usado. O display OLED 0,96″ I²C 128×64, módulo GM009605 v4.3 com controlador SSD1306, entrou na BOM porque faz parte da montagem física da Seção 3.4.2. O resistor pull-up de 10 kΩ (SEM-104), previsto para o DHT22, também saiu da BOM. Na montagem física, o AHT10 está ligado direto ao barramento I²C, sem resistor externo (Tabelas 24 e 25), e respondeu nos casos CT11 e CT17 da Seção 3.4.2. Se o módulo AHT10 comprado para a PCB não trouxer pull-up nas linhas SDA e SCL, o resistor volta à lista.
 
 O display TFT SPI de 2,8″ saiu da configuração base e passou para a Tabela 5 como expansão em avaliação (OPC-104). Ele seria uma alternativa ao OLED (SEM-116) da montagem física, e não um segundo display da mesma unidade, e depende da confirmação do controlador, da compatibilidade e da viabilidade de integração. Por isso, o seu custo não entra no subtotal base. No Wokwi foi usado um LCD I²C 20×4 por ser o modelo disponível no simulador. Ele permite demonstrar a interface durante os testes, mas não define o display da configuração física.
 
@@ -787,7 +787,7 @@ As oito características da ISO/IEC 25010:2011 têm um requisito cada uma, do RN
 
 ### 3.3.4. Matriz de Rastreabilidade (RTM) (sprints 1 a 5)
 
-A matriz relaciona as personas da Seção 3.2.1 aos requisitos funcionais, às regras de negócio e aos casos especificados no [planejamento de testes](outros/planejamento-rn-rtm.md). Os casos CT-RN verificam diretamente cada regra de negócio, enquanto os casos CT-RF complementam os comportamentos funcionais que não são totalmente cobertos por uma RN isolada. No protótipo Wokwi, CT01, CT03, CT07 e CT09 têm capturas nas Figuras 16 a 19; CT02, CT04, CT05, CT06, CT08 e CT10 têm resultados registrados no Monitor Serial na Seção 3.4.1. CT07 e CT08 documentam a versão da Sprint 1, que ainda incluía aviso sonoro. Os CTs físicos CT11–CT22 complementam o rastreamento na Sprint 2, e os CT23–CT35 descrevem a integração MQTT e suas condições de falha na Sprint 3. Há evidências de execução física para CT11, CT12, CT17, CT19 e CT20 na Seção 3.4.2; CT13–CT16, CT18 e CT21–CT22 permanecem pendentes. A matriz também mantém visível a lacuna de rastreabilidade do GPS, que está no escopo, mas ainda não tem RF específico para posição ou diagnóstico do receptor. A matriz identifica as evidências disponíveis: CT23, CT24, CT30 e CT32 passaram, o CT31 passou para a recusa da chave, com a conferência visual das telas pendente, e o CT25 passou parcialmente. A chegada da confirmação ao ESP32 foi registrada no Monitor Serial em 30/11, com a versão sprint-04_esp32_v04, e os demais casos da Tabela 27 continuam pendentes conforme seus registros. Os requisitos não funcionais da Seção 3.3.3 aparecem em uma segunda tabela, cada um com o caso CT-RNF que verifica sua métrica. Os requisitos do aplicativo (RF026 a RF032) e os do dashboard já presentes no protótipo web (RF011, RF014, RF015, RF016, RF018 e RF019) têm como evidência os casos automatizados CT-A e CT-D, descritos em [casos-de-teste.md](outros/evidencias/prototipo-web/casos-de-teste.md). O RF007 e a RN15, retirados na Sprint 2 junto com o aviso sonoro, não aparecem na matriz, e o caso CT-RN15 também saiu do planejamento de testes.
+A matriz relaciona as personas da Seção 3.2.1 aos requisitos funcionais, às regras de negócio e aos casos especificados no [planejamento de testes](outros/planejamento-rn-rtm.md). Os casos CT-RN verificam diretamente cada regra de negócio, enquanto os casos CT-RF complementam os comportamentos funcionais que não são totalmente cobertos por uma RN isolada. No protótipo Wokwi, CT01, CT03, CT07 e CT09 têm capturas nas Figuras 16 a 19; CT02, CT04, CT05, CT06, CT08 e CT10 têm resultados registrados no Monitor Serial na Seção 3.4.1. CT07 e CT08 documentam a versão da Sprint 1, que ainda incluía aviso sonoro. Os CTs físicos CT11–CT22 complementam o rastreamento na Sprint 2, e os CT23–CT35 descrevem a integração MQTT e suas condições de falha na Sprint 3. Há evidências de execução física para CT11, CT12, CT17, CT19 e CT20 na Seção 3.4.2; CT13–CT16, CT18 e CT21–CT22 permanecem pendentes. A matriz também mantém visível a lacuna de rastreabilidade do GPS, que está no escopo, mas ainda não tem RF específico para posição ou diagnóstico do receptor. A matriz identifica as evidências disponíveis: CT23, CT24, CT30 e CT32 passaram, o CT31 passou para a recusa da chave, com a conferência visual das telas pendente, e o CT25 passou parcialmente. A chegada da confirmação ao ESP32 foi registrada no Monitor Serial em 30/11, com a versão sprint-04_esp32_v04, e os demais casos da Tabela 28 continuam pendentes conforme seus registros. Os requisitos não funcionais da Seção 3.3.3 aparecem em uma segunda tabela, cada um com o caso CT-RNF que verifica sua métrica. Os requisitos do aplicativo (RF026 a RF032) e os do dashboard já presentes no protótipo web (RF011, RF014, RF015, RF016, RF018 e RF019) têm como evidência os casos automatizados CT-A e CT-D, descritos em [casos-de-teste.md](outros/evidencias/prototipo-web/casos-de-teste.md). O RF007 e a RN15, retirados na Sprint 2 junto com o aviso sonoro, não aparecem na matriz, e o caso CT-RN15 também saiu do planejamento de testes.
 
 | Persona | RF | RN aplicável | Caso de Teste | Evidência ou status da evidência |
 |---------|----|-------------|---------------|---------------------------------|
@@ -878,7 +878,7 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 &emsp;O AHT10 é o sensor de temperatura e umidade relativa do ar. Mede de −40 °C a +85 °C, com precisão de ±0,3 °C, e de 0% a 100% de umidade relativa, com precisão de ±2% (LCSC ELECTRONICS, [s.d.]). Comunica-se com o ESP32 por I2C, no endereço 0x38 (LINUX KERNEL ORGANIZATION, [s.d.]), pelos GPIOs 22 (SDA) e 23 (SCL). O protótipo o alimenta com 3,3 V, dentro da faixa de 1,8 V a 3,6 V indicada para o componente (LCSC ELECTRONICS, [s.d.]). As leituras do AHT10 são a entrada da classificação de conforto da RN02.
 
-&emsp;O GPS NEO-6M é o receptor de posição do dispositivo. O módulo GY-GPS6MV2 usa o chip NEO-6M, da u-blox, que tem 50 canais, usa o sinal GPS L1, atualiza a posição em até 5 Hz e tem erro horizontal de 2,5 m com bom sinal (U-BLOX, 2010). Ele informa a latitude e a longitude ao ESP32 por UART, em sentenças NMEA a 9600 baud, que é a taxa padrão do chip, pelos GPIOs 19 (RX do ESP32) e 18 (TX do ESP32); a UART não usa endereço. O chip opera de 2,7 V a 3,6 V (U-BLOX, 2010), e o protótipo o alimenta com 3,3 V. Em ambiente fechado, o receptor pode ficar sem posição, e nesse caso o monitoramento climático continua, como verificam os casos CT18 e CT19 da Seção 3.4.2. Nenhum requisito funcional usa a posição do GPS até aqui: a latitude e a longitude de cada refúgio vêm do cadastro na plataforma (RF011). Por isso, o GPS permanece em teste no protótipo, e o seu uso na solução ainda será definido. A pinagem completa está na Tabela 24.
+&emsp;O GPS NEO-6M é o receptor de posição do dispositivo. O módulo GY-GPS6MV2 usa o chip NEO-6M, da u-blox, que tem 50 canais, usa o sinal GPS L1, atualiza a posição em até 5 Hz e tem erro horizontal de 2,5 m com bom sinal (U-BLOX, 2010). Ele informa a latitude e a longitude ao ESP32 por UART, em sentenças NMEA a 9600 baud, que é a taxa padrão do chip, pelos GPIOs 19 (RX do ESP32) e 18 (TX do ESP32); a UART não usa endereço. O chip opera de 2,7 V a 3,6 V (U-BLOX, 2010), e o protótipo o alimenta com 3,3 V. Em ambiente fechado, o receptor pode ficar sem posição, e nesse caso o monitoramento climático continua, como verificam os casos CT18 e CT19 da Seção 3.4.2. Nenhum requisito funcional usa a posição do GPS até aqui: a latitude e a longitude de cada refúgio vêm do cadastro na plataforma (RF011). Por isso, o GPS permanece em teste no protótipo, e o seu uso na solução ainda será definido. A pinagem completa está na Tabela 25.
 
 #### Displays e LEDs
 
@@ -946,7 +946,7 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 #### Ligações entre os elementos
 
-&emsp;A Tabela 13 reúne cada ligação do diagrama da Figura 12, com o meio, o protocolo, os pinos ou o endereço e o que trafega por ela. As ligações com fio entre o ESP32, os sensores, os displays e os LEDs estão montadas no protótipo físico, e os pinos seguem a Tabela 24 da Seção 3.4.2. A publicação por Wi-Fi e MQTT está implementada e foi registrada nos CT23 e CT24; o CT25 permanece parcial e o CT30 passou. A integração do dashboard com leituras reais ainda não tem evidência de ponta a ponta.
+&emsp;A Tabela 13 reúne cada ligação do diagrama da Figura 12, com o meio, o protocolo, os pinos ou o endereço e o que trafega por ela. As ligações com fio entre o ESP32, os sensores, os displays e os LEDs estão montadas no protótipo físico, e os pinos seguem a Tabela 25 da Seção 3.4.2. A publicação por Wi-Fi e MQTT está implementada e foi registrada nos CT23 e CT24; o CT25 permanece parcial e o CT30 passou. A integração do dashboard com leituras reais ainda não tem evidência de ponta a ponta.
 
 <p align="center">Tabela 13 – Ligações entre os elementos da arquitetura</p>
 
@@ -963,9 +963,9 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 | Banco → dashboard | Pela rede | HTTPS pela API do Supabase | URL e chave pública configuradas no `.env` do dashboard | Última leitura, histórico, status dos devices e cadastros |
 | Banco → app | Pela rede | HTTPS pela API do Supabase | URL e chave pública configuradas no `.env` do app | Nível de conforto, temperatura, umidade e horário da leitura de cada refúgio |
 
-<p align="center">Fonte: Autoria própria, com base na Figura 12, na Tabela 24 e nos requisitos RF008 a RF019 e RNF06.</p>
+<p align="center">Fonte: Autoria própria, com base na Figura 12, na Tabela 25 e nos requisitos RF008 a RF019 e RNF06.</p>
 
-&emsp;A alimentação do dispositivo vem de uma entrada USB de 5 V no ESP32. O pino 3V3 do ESP32 alimenta o AHT10 e o GPS com 3,3 V, o pino 5V alimenta o LCD, e todos os módulos compartilham o mesmo GND (Tabela 24).
+&emsp;A alimentação do dispositivo vem de uma entrada USB de 5 V no ESP32. O pino 3V3 do ESP32 alimenta o AHT10 e o GPS com 3,3 V, o pino 5V alimenta o LCD, e todos os módulos compartilham o mesmo GND (Tabela 25).
 
 &emsp;Quando a rede Wi-Fi cai, as ligações com fio não são afetadas: o ESP32 continua lendo o AHT10, classificando o nível de conforto e atualizando o LCD, o OLED e os LEDs, de modo que a informação local segue disponível a quem está no refúgio. O que não chega à plataforma não aparece no dashboard como condição atual, e, quando a conexão volta, as leituras enviadas depois conservam o momento original da coleta (RN20). O teste previsto para o RNF04 verifica essa continuidade com o Wi-Fi desligado por 30 min no protótipo físico.
 
@@ -1111,6 +1111,23 @@ _Vídeo de explicação sobre a arquitetura do protótipo físico: (coloque aqui
 
 &emsp;Na versão sprint-04_esp32_v04 do firmware, as saídas passam a depender da presença medida pelo HC-SR04, descrita na função dos sensores. Sem uma pessoa a até 1 m, o LCD e o OLED ficam desligados e os LEDs ficam apagados. Com presença, o LCD mostra o mesmo conteúdo da Tabela 17, e o OLED mostra só o rosto do nível, ampliado no centro da tela, sem a medição, sem o nome do nível e sem a última linha. O CT32, executado em 30/11, registrou nessa versão o LCD com `FALHA SENSOR`, o rosto de falha no OLED e o LED amarelo piscando. A Tabela 17 descreve a versão sprint-03_esp32_v03.
 
+&emsp;Hoje, a interface local informa a condição, mas não diz o que a pessoa deve fazer com ela. O LCD mostra o nome do nível, o OLED mostra o rosto e os LEDs mostram a cor, e quem não conhece a escala precisa decidir sozinho se fica, se procura água ou se pede ajuda. A RN04 pede que, nos níveis de atenção e grave, a interface local apresente orientações sobre sombra, hidratação e redução da exposição ao calor, e o RF006, que trata disso no display, continua planejado. O app já mostra uma orientação curta por nível, guardada no pacote compartilhado de src/web, com os textos "Pode ficar aqui.", "Beba água. Fique na sombra." e "Fique em local fresco. Passou mal? Ligue 192." (RN30).
+
+&emsp;A proposta para o dispositivo é usar as mesmas orientações do app, para que a pessoa receba a mesma mensagem no refúgio e no celular. Como a segunda linha do LCD tem 16 colunas e o firmware escreve sem acentos, cada orientação foi dividida em frases de até 15 caracteres, que se alternam com o nome do nível a cada ciclo de 2 s. A Tabela 18 mostra a proposta para cada situação. Ela ainda não está no firmware, e os textos precisam ser validados com o SEMASA e com a Secretaria de Saúde antes do uso em ambiente real, como pede a RN04. A orientação não é alerta oficial (RN06).
+
+<p align="center">Tabela 18 – Proposta de orientação na interface local por situação</p>
+
+| Situação | O que a interface mostra hoje | Orientação proposta na segunda linha do LCD | O que se espera da pessoa |
+|---|---|---|---|
+| Confortável | CONFORTAVEL, rosto sorrindo e LED verde | PODE FICAR AQUI | Permanecer no refúgio sem cuidado especial |
+| Atenção | ATENCAO, rosto de boca reta e LED amarelo | BEBA AGUA, alternando com FIQUE NA SOMBRA | Beber água e ficar na sombra enquanto estiver no local |
+| Grave | GRAVE, rosto triste e LED vermelho | FIQUE NO FRESCO, alternando com PASSOU MAL? 192 | Procurar um lugar fresco e ligar para o SAMU se passar mal |
+| Falha do sensor | FALHA SENSOR, rosto com olhos em X e LED amarelo piscando | SEM MEDICAO | Saber que o dispositivo não está medindo e não tomar a tela como condição atual |
+
+<p align="center">Fonte: Autoria própria, com base na RN04, na RN06, na RN30, no arquivo src/web/compartilhado/src/regras.ts e na Tabela 17.</p>
+
+&emsp;A proposta não muda o OLED nem os LEDs, que continuam a mostrar o nível pelo rosto e pela cor. Assim, a cor nunca é o único sinal, porque o nome do nível, o rosto e a orientação aparecem juntos. Quando o firmware passar a mostrar a orientação, o CT12, do nível de atenção, e o CT14 e o CT15, do nível grave, precisam registrar também o texto da segunda linha do LCD.
+
 #### Broker MQTT
 
 &emsp;O broker é o programa que recebe as mensagens MQTT dos dispositivos e é a entrada das leituras na plataforma. O do Solaris é um programa em Node.js, ambiente que executa JavaScript fora do navegador, construído com a biblioteca Aedes, que implementa um servidor MQTT compatível com as versões 3.1 e 3.1.1 (MOSCAJS, [s.d.]). O código de src/servidor acrescenta à Aedes as regras de acesso e de validação do Solaris, e o mesmo programa atende o painel por uma interface HTTP separada do MQTT.
@@ -1131,9 +1148,9 @@ _Vídeo de explicação sobre a arquitetura do protótipo físico: (coloque aqui
 
 #### Ligações e protocolos
 
-&emsp;A Tabela 13, da Seção 3.3.5, lista as ligações da visão de solução. A Figura 13 tem 14 ligações, e a Tabela 18 descreve cada uma pela visão de tecnologia, com a origem e o destino, o meio, o protocolo com os parâmetros definidos no firmware ou no servidor, o pino ou o endereço e o que trafega. As nove primeiras são ligações com fio no próprio dispositivo, e as cinco últimas passam pelo ar ou pela rede. A protoboard e os fios jumper não aparecem como uma ligação própria, porque são o suporte físico das ligações com fio.
+&emsp;A Tabela 13, da Seção 3.3.5, lista as ligações da visão de solução. A Figura 13 tem 14 ligações, e a Tabela 19 descreve cada uma pela visão de tecnologia, com a origem e o destino, o meio, o protocolo com os parâmetros definidos no firmware ou no servidor, o pino ou o endereço e o que trafega. As nove primeiras são ligações com fio no próprio dispositivo, e as cinco últimas passam pelo ar ou pela rede. A protoboard e os fios jumper não aparecem como uma ligação própria, porque são o suporte físico das ligações com fio.
 
-<p align="center">Tabela 18 – Ligações da arquitetura do protótipo na visão de tecnologia</p>
+<p align="center">Tabela 19 – Ligações da arquitetura do protótipo na visão de tecnologia</p>
 
 | Ligação | Meio | Protocolo e parâmetros | Pino, endereço ou configuração | O que trafega |
 |---|---|---|---|---|
@@ -1160,9 +1177,9 @@ _Vídeo de explicação sobre a arquitetura do protótipo físico: (coloque aqui
 
 &emsp;O botão e os LEDs usam pinos digitais, que só têm dois níveis, alto, de 3,3 V, e baixo, de 0 V. O pino do botão fica em nível alto pelo resistor de pull-up interno e vai para o nível baixo quando o botão o liga ao GND. Os pinos dos LEDs são saídas, e o firmware os coloca em nível alto para acender cada LED e em nível baixo para apagá-lo. Na versão sprint-04_esp32_v04, entra mais uma ligação digital, com o HC-SR04. O ESP32 envia um pulso de 10 µs pelo GPIO 25 e mede pelo GPIO 26 a duração do pulso de eco, que é proporcional à distância. Essa ligação não aparece na Figura 13, que segue a versão testada.
 
-&emsp;Na parte sem fio, o ESP32 entra na rede Wi-Fi como cliente de um ponto de acesso e não cria uma rede própria. Depois de conectado, pede a data e a hora aos servidores pool.ntp.org e time.google.com, com o fuso de Brasília, e só publica depois que o relógio está acertado, porque cada leitura leva a data e a hora da coleta. Em seguida, abre uma conexão TCP com o broker e usa o MQTT 3.1.1. Nesse protocolo, quem envia publica a mensagem em um tópico, que é um nome de canal, e o broker a entrega a quem assinou esse tópico (OASIS, 2014). O ESP32 publica no tópico de leituras e assina o tópico de confirmação, e os dois levam o identificador do próprio dispositivo. A Tabela 19 mostra uma mensagem de cada sentido.
+&emsp;Na parte sem fio, o ESP32 entra na rede Wi-Fi como cliente de um ponto de acesso e não cria uma rede própria. Depois de conectado, pede a data e a hora aos servidores pool.ntp.org e time.google.com, com o fuso de Brasília, e só publica depois que o relógio está acertado, porque cada leitura leva a data e a hora da coleta. Em seguida, abre uma conexão TCP com o broker e usa o MQTT 3.1.1. Nesse protocolo, quem envia publica a mensagem em um tópico, que é um nome de canal, e o broker a entrega a quem assinou esse tópico (OASIS, 2014). O ESP32 publica no tópico de leituras e assina o tópico de confirmação, e os dois levam o identificador do próprio dispositivo. A Tabela 20 mostra uma mensagem de cada sentido.
 
-<p align="center">Tabela 19 – Mensagens MQTT enviadas e recebidas pelo ESP32</p>
+<p align="center">Tabela 20 – Mensagens MQTT enviadas e recebidas pelo ESP32</p>
 
 | Item | Mensagem enviada, com a leitura | Mensagem recebida, com a confirmação |
 |---|---|---|
@@ -1186,15 +1203,15 @@ _Vídeo de explicação sobre a arquitetura do protótipo físico: (coloque aqui
 
 #### Interação completa, do botão à tela
 
-&emsp;As partes anteriores descrevem cada bloco e cada ligação. Esta parte segue uma única interação do começo ao fim, para mostrar como os blocos trabalham juntos. Ela começa quando alguém aperta o botão do dispositivo para pedir o envio imediato da leitura e termina quando a confirmação do servidor aparece no OLED e a leitura pode ser vista no dashboard. A Tabela 20 mostra cada passo, quem age, o que acontece e onde o passo pode ser observado, com a situação do teste de cada um. A descrição segue o firmware sprint-03_esp32_v03 e o arquivo src/servidor/mqtt.mjs.
+&emsp;As partes anteriores descrevem cada bloco e cada ligação. Esta parte segue uma única interação do começo ao fim, para mostrar como os blocos trabalham juntos. Ela começa quando alguém aperta o botão do dispositivo para pedir o envio imediato da leitura e termina quando a confirmação do servidor aparece no OLED e a leitura pode ser vista no dashboard. A Tabela 21 mostra cada passo, quem age, o que acontece e onde o passo pode ser observado, com a situação do teste de cada um. A descrição segue o firmware sprint-03_esp32_v03 e o arquivo src/servidor/mqtt.mjs.
 
-<p align="center">Tabela 20 – Interação completa, do aperto do botão à confirmação na tela</p>
+<p align="center">Tabela 21 – Interação completa, do aperto do botão à confirmação na tela</p>
 
 | Passo | Quem age | O que acontece | Onde se observa | Situação do teste |
 |---|---|---|---|---|
 | 1 | Pessoa no refúgio | Aperta o botão. O GPIO 27 passa do nível alto para o baixo, e o firmware só aceita a mudança depois de 50 ms de leitura estável | Última linha do OLED muda para ENTRADA:ON, e o Monitor Serial registra "Entrada booleana estabilizada: true (pressionada)" | CT27, pendente |
 | 2 | ESP32 | Guarda o pedido de envio imediato. Se já passaram 3 s desde a última publicação, com o broker conectado e o relógio acertado, publica na volta seguinte do laço. Se não, o pedido fica guardado até essas condições valerem | Monitor Serial | CT27, pendente |
-| 3 | ESP32 para o broker | Monta a mensagem JSON com os cinco campos da Tabela 19 e a publica no tópico solaris/dispositivos/RC-NN/leituras, com QoS 0 | Monitor Serial registra "MQTT publicado em" seguido do tópico e da mensagem | CT24, executado com a publicação periódica |
+| 3 | ESP32 para o broker | Monta a mensagem JSON com os cinco campos da Tabela 20 e a publica no tópico solaris/dispositivos/RC-NN/leituras, com QoS 0 | Monitor Serial registra "MQTT publicado em" seguido do tópico e da mensagem | CT24, executado com a publicação periódica |
 | 4 | Broker MQTT | Confere o tópico, o limite de mensagens, o tamanho e os campos, e grava a leitura no Supabase por HTTPS. Uma mensagem fora das regras é recusada, e a conexão é fechada | Terminal do servidor | CT24, executado |
 | 5 | Broker para o ESP32 | Publica no tópico solaris/dispositivos/RC-NN/confirmacao a situação da leitura, registrada ou duplicada, com a data e a hora da coleta | Monitor Serial registra "MQTT recebido em" seguido do tópico e da confirmação | Recepção registrada com a versão sprint-04_esp32_v04, em 30/11 |
 | 6 | ESP32 | Reconhece a palavra registrada ou duplicada e redesenha o OLED | Última linha do OLED mostra SRV:OK durante 60 s e depois volta a SRV:-- | Não observado na placa |
@@ -1204,7 +1221,7 @@ _Vídeo de explicação sobre a arquitetura do protótipo físico: (coloque aqui
 
 &emsp;O botão só antecipa o envio e não muda o que a pessoa vê no LCD e nos LEDs, que continuam a mostrar a medição a cada 2 s. Para quem está no refúgio, o retorno visível do aperto é a última linha do OLED, que mostra ENTRADA:ON enquanto o botão está apertado e SRV:OK quando o servidor confirma o registro. A confirmação também diz se a leitura já existia, e nesse caso o servidor responde duplicada e não grava a leitura de novo. Se a rede ou o broker estão fora do ar, os passos 3 a 6 não acontecem, a linha continua em SRV:-- e a medição local segue normalmente, como na Seção 3.3.6, parte Ligações e protocolos.
 
-&emsp;A versão sprint-04_esp32_v04, publicada no repositório em 30/11, muda três pontos dessa interação. O botão de envio passa a ser lido com o resistor de pull-down interno, e por isso o nível alto indica o botão apertado. Entra um segundo botão, no GPIO 14, que reinicia o ESP32. E o OLED passa a mostrar só o rosto do nível, sem a última linha, e por isso o SRV:OK deixa de aparecer, embora o firmware continue a registrar a confirmação no Monitor Serial. A Tabela 20 segue a versão sprint-03_esp32_v03, que é a versão da montagem documentada.
+&emsp;A versão sprint-04_esp32_v04, publicada no repositório em 30/11, muda três pontos dessa interação. O botão de envio passa a ser lido com o resistor de pull-down interno, e por isso o nível alto indica o botão apertado. Entra um segundo botão, no GPIO 14, que reinicia o ESP32. E o OLED passa a mostrar só o rosto do nível, sem a última linha, e por isso o SRV:OK deixa de aparecer, embora o firmware continue a registrar a confirmação no Monitor Serial. A Tabela 21 segue a versão sprint-03_esp32_v03, que é a versão da montagem documentada.
 
 ### 3.3.7. Arquitetura Refinada da Solução (sprint 5)	
 
@@ -1239,7 +1256,7 @@ Os limites usados nesta versão demonstrativa são: **confortável** quando a te
 
 #### Esquema elétrico completo da Sprint 1 (versão histórica)
 
-Além do circuito funcional demonstrado no Wokwi, o grupo elaborou na Sprint 1 um esquema elétrico completo para orientar a montagem física. A **Figura 15** registra essa versão, anterior à retirada do aviso sonoro e à troca do DHT22 pelo AHT10, e por isso não representa a configuração física atual, descrita nas Tabelas 23 e 24 da Seção 3.4.2. O esquema detalha a alimentação e os componentes da solução. Na alimentação pela rede, a fonte chaveada recebe 220 V~ da tomada e fornece 12 V; um conversor step-down LM2596 reduz essa tensão para 5 V. Como alternativa, uma bateria de 9 V alimenta um segundo step-down, também ajustado para 5 V (a BOM da Seção 3.1.7 passou a prever bateria de lítio 18650 com módulo carregador UPS). Uma chave seleciona entre as duas fontes, e uma chave geral liga ou desliga o circuito após essa seleção.
+Além do circuito funcional demonstrado no Wokwi, o grupo elaborou na Sprint 1 um esquema elétrico completo para orientar a montagem física. A **Figura 15** registra essa versão, anterior à retirada do aviso sonoro e à troca do DHT22 pelo AHT10, e por isso não representa a configuração física atual, descrita nas Tabelas 24 e 25 da Seção 3.4.2. O esquema detalha a alimentação e os componentes da solução. Na alimentação pela rede, a fonte chaveada recebe 220 V~ da tomada e fornece 12 V; um conversor step-down LM2596 reduz essa tensão para 5 V. Como alternativa, uma bateria de 9 V alimenta um segundo step-down, também ajustado para 5 V (a BOM da Seção 3.1.7 passou a prever bateria de lítio 18650 com módulo carregador UPS). Uma chave seleciona entre as duas fontes, e uma chave geral liga ou desliga o circuito após essa seleção.
 
 No circuito completo dessa versão, a parte de monitoramento incluía a ESP32-S3, o buzzer, três LEDs com resistores, o sensor DHT22 para temperatura e umidade relativa, o receptor GPS/GNSS GY-NEO6MV2 e o sensor de vazão YF-S201, destinado ao monitoramento do fluxo de água. O esquema também representava um display LCD TFT de 2,8 polegadas, cuja implementação dependeria de avaliar alimentação, interface, disponibilidade de pinos e integração com o firmware. O protótipo Wokwi documentado acima usa um LCD 20×4 por I2C. A etapa de alimentação por rede/bateria e as chaves do esquema completo não são simuladas no Wokwi. Na configuração atual, o buzzer saiu da solução e o sensor passou a ser o AHT10 (Seção 3.4.2).
 
@@ -1290,9 +1307,9 @@ As **Figuras 16 a 19** registram quatro situações complementares da tabela. A 
   <sup>Fonte: Autoria própria, captura do simulador Wokwi (2026).</sup>
 </div>
 
-Além das quatro capturas, os casos restantes foram executados no mesmo projeto Wokwi. A **Tabela 22** registra as entradas ajustadas e os resultados observados no Monitor Serial; para CT08 e CT10, também registra as mensagens de transição após a ação no botão. O CT03 foi repetido em 32,0 °C para verificar o limite exato, pois a captura da Figura 17 registra 32,4 °C.
+Além das quatro capturas, os casos restantes foram executados no mesmo projeto Wokwi. A **Tabela 23** registra as entradas ajustadas e os resultados observados no Monitor Serial; para CT08 e CT10, também registra as mensagens de transição após a ação no botão. O CT03 foi repetido em 32,0 °C para verificar o limite exato, pois a captura da Figura 17 registra 32,4 °C.
 
-<div align="center"><sub>Tabela 22 – Registros complementares de execução dos casos de teste no Wokwi</sub></div>
+<div align="center"><sub>Tabela 23 – Registros complementares de execução dos casos de teste no Wokwi</sub></div>
 
 | Caso | Entrada e ação executadas | Resultado observado no Monitor Serial | Verificação |
 |------|---------------------------|---------------------------------------|-------------|
@@ -1312,9 +1329,9 @@ Nesta versão, o código comanda LEDs, buzzer e LCD, mas não mede eletricamente
 
 #### Componentes e pinagem da montagem
 
-Na montagem física registrada em 06/11, a placa ESP32 DevKit está conectada ao sensor AHT10, ao receptor GPS GY-GPS6MV2 (GY-NEO6MV2), a três LEDs, a um OLED SSD1306 e a um LCD I2C 16×2. O modelo exato da placa não está identificado no registro, por isso esta seção descreve a placa como ESP32 DevKit e usa a pinagem do firmware anexado. O AHT10 e o LCD compartilham o barramento I2C nos GPIOs 22 e 23; o OLED usa um segundo barramento nos GPIOs 16 e 17; o GPS comunica pela UART nos GPIOs 19 e 18. A **Tabela 23** lista os componentes, e a **Tabela 24** registra a pinagem.
+Na montagem física registrada em 06/11, a placa ESP32 DevKit está conectada ao sensor AHT10, ao receptor GPS GY-GPS6MV2 (GY-NEO6MV2), a três LEDs, a um OLED SSD1306 e a um LCD I2C 16×2. O modelo exato da placa não está identificado no registro, por isso esta seção descreve a placa como ESP32 DevKit e usa a pinagem do firmware anexado. O AHT10 e o LCD compartilham o barramento I2C nos GPIOs 22 e 23; o OLED usa um segundo barramento nos GPIOs 16 e 17; o GPS comunica pela UART nos GPIOs 19 e 18. A **Tabela 24** lista os componentes, e a **Tabela 25** registra a pinagem.
 
-<div align="center"><sub>Tabela 23 – Componentes do protótipo físico offline</sub></div>
+<div align="center"><sub>Tabela 24 – Componentes do protótipo físico offline</sub></div>
 
 | Componente | Função | Interface | Alimentação | Observação |
 |------------|--------|-----------|-------------|------------|
@@ -1329,7 +1346,7 @@ Na montagem física registrada em 06/11, a placa ESP32 DevKit está conectada ao
 
 O AHT10 e o LCD dividem o mesmo barramento I2C nos GPIOs 22 (SDA) e 23 (SCL), com endereços distintos: 0x38 para o AHT10 e 0x27 ou 0x3F para o LCD. O OLED usa um barramento I2C separado nos GPIOs 16 (SDA) e 17 (SCL), com endereço 0x3C ou 0x3D. O GPS usa UART a 9600 baud: TX do módulo vai ao GPIO 19 (RX do ESP32) e RX do módulo ao GPIO 18 (TX do ESP32). O Monitor Serial opera a 115200 baud.
 
-<div align="center"><sub>Tabela 24 – Pinagem da montagem do protótipo físico</sub></div>
+<div align="center"><sub>Tabela 25 – Pinagem da montagem do protótipo físico</sub></div>
 
 | Sinal | Componente | Pino do ESP32 | Observação |
 |-------|------------|------------------|------------|
@@ -1349,7 +1366,7 @@ O AHT10 e o LCD dividem o mesmo barramento I2C nos GPIOs 22 (SDA) e 23 (SCL), co
 
 <div align="center"><sup>Fonte: Autoria própria (2026).</sup></div>
 
-O buzzer consta no protótipo Wokwi e no esquema completo, mas não aparece instalado nesta montagem física; por isso, os CTs físicos não registram saída sonora como componente executado. A **Figura 20** mostra a montagem energizada e a **Figura 21** a montagem desligada. Os vídeos das execuções dos CT11, CT17 e CT19 são relacionados após a Tabela 25.
+O buzzer consta no protótipo Wokwi e no esquema completo, mas não aparece instalado nesta montagem física; por isso, os CTs físicos não registram saída sonora como componente executado. A **Figura 20** mostra a montagem energizada e a **Figura 21** a montagem desligada. Os vídeos das execuções dos CT11, CT17 e CT19 são relacionados após a Tabela 26.
 
 <p align="center">Figura 20 – Protótipo físico energizado em 06/11, com ESP32, AHT10, GPS, OLED, LCD 16×2 e LEDs; o estado confortável é indicado nos displays e pelo LED verde.</p>
 <p align="center">
@@ -1367,9 +1384,9 @@ O buzzer consta no protótipo Wokwi e no esquema completo, mas não aparece inst
 
 Os casos abaixo especificam verificações reproduzíveis para a montagem offline. As entradas são lidas pelo AHT10; as saídas podem ser observadas nos LEDs, no LCD 16×2, no OLED e no Monitor Serial. No CT16, os limiares são verificados com leituras reais que cruzam cada faixa, sem exigir setpoints decimais exatos. A classificação segue a lógica do projeto: **CONFORTAVEL** quando a temperatura está abaixo de 29 °C e a umidade é igual ou superior a 40%; **ATENCAO** quando a temperatura é igual ou superior a 29 °C e menor que 32 °C, ou a umidade fica abaixo de 40%; e **GRAVE** quando a temperatura é igual ou superior a 32 °C ou a umidade fica abaixo de 30%. O estado grave tem precedência sobre atenção.
 
-CT11, CT12, CT17, CT19 e CT20 foram executados e têm registros audiovisuais relacionados após a Tabela 25. Os demais casos continuam como procedimentos planejados, sem resultado atribuído. No CT11, os displays mostram valores arredondados próximos aos do Serial e o mesmo estado confortável; a gravação alterna entre a montagem e o Monitor Serial, sem exibir todas as saídas no mesmo quadro. No CT17, a falha do AHT10 é sinalizada no OLED e pelo LED amarelo, e a sequência registra a retomada da leitura. No CT19, o Serial indica ausência de dados UART do GPS enquanto o monitoramento climático continua. Sem realimentação elétrica dos LEDs ou dos displays, o firmware não detecta se um componente de saída deixou de acender ou exibir; a única detecção é a presença do módulo LCD no barramento I2C.
+CT11, CT12, CT17, CT19 e CT20 foram executados e têm registros audiovisuais relacionados após a Tabela 26. Os demais casos continuam como procedimentos planejados, sem resultado atribuído. No CT11, os displays mostram valores arredondados próximos aos do Serial e o mesmo estado confortável; a gravação alterna entre a montagem e o Monitor Serial, sem exibir todas as saídas no mesmo quadro. No CT17, a falha do AHT10 é sinalizada no OLED e pelo LED amarelo, e a sequência registra a retomada da leitura. No CT19, o Serial indica ausência de dados UART do GPS enquanto o monitoramento climático continua. Sem realimentação elétrica dos LEDs ou dos displays, o firmware não detecta se um componente de saída deixou de acender ou exibir; a única detecção é a presença do módulo LCD no barramento I2C.
 
-<div align="center"><sub>Tabela 25 – Casos de teste do protótipo físico offline</sub></div>
+<div align="center"><sub>Tabela 26 – Casos de teste do protótipo físico offline</sub></div>
 
 | CT | Entradas previstas e objetivo | Pré-condição | Procedimento | Pós-condição e saídas esperadas |
 |----|-------------------------------|--------------|--------------|---------------------------------|
@@ -1422,15 +1439,15 @@ Após executar os testes, relacionar os resultados observados e as evidências d
 
 ### 3.4.3. Protótipo do Projeto com MQTT e I2C (sprint 3)	
 
-&emsp;Esta seção descreve os casos de uso e de teste previstos para o protótipo físico com comunicação MQTT e displays por I2C. O firmware da Sprint 3 acrescenta conexão Wi-Fi, horário obtido pela rede (NTP), publicação das leituras no servidor do Solaris, assinatura do tópico de confirmação do próprio dispositivo e um botão no GPIO 27. Ao ser pressionado, o botão pede o envio da leitura sem esperar os 30 s do envio periódico; o firmware respeita pelo menos 3 s entre publicações. Quando recebe uma confirmação, o callback registra a mensagem no Serial e o OLED mostra `SRV:OK` por 60 s. A recepção da confirmação foi registrada no Monitor Serial em 30/11, com a versão sprint-04_esp32_v04; a indicação no OLED, da Sprint 3, não foi observada na placa. Os casos descrevem a configuração necessária, a ação de quem opera o dispositivo e a resposta esperada. A numeração dos casos de teste continua a partir do CT23, após o CT22 registrado na Tabela 25.
+&emsp;Esta seção descreve os casos de uso e de teste previstos para o protótipo físico com comunicação MQTT e displays por I2C. O firmware da Sprint 3 acrescenta conexão Wi-Fi, horário obtido pela rede (NTP), publicação das leituras no servidor do Solaris, assinatura do tópico de confirmação do próprio dispositivo e um botão no GPIO 27. Ao ser pressionado, o botão pede o envio da leitura sem esperar os 30 s do envio periódico; o firmware respeita pelo menos 3 s entre publicações. Quando recebe uma confirmação, o callback registra a mensagem no Serial e o OLED mostra `SRV:OK` por 60 s. A recepção da confirmação foi registrada no Monitor Serial em 30/11, com a versão sprint-04_esp32_v04; a indicação no OLED, da Sprint 3, não foi observada na placa. Os casos descrevem a configuração necessária, a ação de quem opera o dispositivo e a resposta esperada. A numeração dos casos de teste continua a partir do CT23, após o CT22 registrado na Tabela 26.
 
 O firmware publica mensagens no tópico `solaris/dispositivos/<id>/leituras` e assina somente `solaris/dispositivos/<id>/confirmacao`. O servidor permite essa assinatura apenas para o próprio dispositivo e, após registrar ou reconhecer como duplicada uma leitura, publica um JSON com a situação e o horário da coleta. O callback do ESP32 registra a resposta recebida no Serial e, se a situação for `registrada` ou `duplicada`, mostra `SRV:OK` no OLED por 60 s. Essa comunicação está implementada no código; a chegada da mensagem à placa continua pendente de teste e evidência.
 
 #### Configuração do ambiente
 
-&emsp;A Tabela 26 reúne a configuração que vale para todos os casos. Cada caso da seção seguinte parte dela e indica apenas o que muda. Os componentes e a pinagem da montagem são os das Tabelas 23 e 24 da Seção 3.4.2, e o botão do GPIO 27 é a única ligação acrescentada. O AHT10 e o LCD 16×2 dividem um barramento I2C, nos GPIOs 22 e 23, e o OLED usa um segundo barramento I2C, nos GPIOs 16 e 17. Como o firmware só publica a leitura depois de saber a data e a hora, a rede Wi-Fi precisa ter acesso à internet para o NTP. A chave do dispositivo e a senha da rede ficam no arquivo `mqtt_config.h`, que o Git ignora, e não aparecem na documentação nem nas evidências (RN21).
+&emsp;A Tabela 27 reúne a configuração que vale para todos os casos. Cada caso da seção seguinte parte dela e indica apenas o que muda. Os componentes e a pinagem da montagem são os das Tabelas 24 e 25 da Seção 3.4.2, e o botão do GPIO 27 é a única ligação acrescentada. O AHT10 e o LCD 16×2 dividem um barramento I2C, nos GPIOs 22 e 23, e o OLED usa um segundo barramento I2C, nos GPIOs 16 e 17. Como o firmware só publica a leitura depois de saber a data e a hora, a rede Wi-Fi precisa ter acesso à internet para o NTP. A chave do dispositivo e a senha da rede ficam no arquivo `mqtt_config.h`, que o Git ignora, e não aparecem na documentação nem nas evidências (RN21).
 
-<div align="center"><sub>Tabela 26 – Configuração base do ambiente dos casos de teste do protótipo com MQTT e I2C</sub></div>
+<div align="center"><sub>Tabela 27 – Configuração base do ambiente dos casos de teste do protótipo com MQTT e I2C</sub></div>
 
 | Item | Configuração necessária | Observação |
 |---|---|---|
@@ -1450,13 +1467,13 @@ O firmware publica mensagens no tópico `solaris/dispositivos/<id>/leituras` e a
 
 #### Casos de uso e de teste
 
-&emsp;A Tabela 27 reúne os procedimentos e resultados documentados para o protótipo físico. Todos os casos partem da configuração da Tabela 26, e cada linha indica o que muda no ambiente e na ação. Os níveis seguem a RN02: confortável quando a temperatura está abaixo de 29 °C e a umidade é de 40% ou mais, atenção a partir de 29 °C ou com umidade abaixo de 40%, e grave a partir de 32 °C ou com umidade abaixo de 30%. Entre os fluxos nominais, CT23 e CT24 passaram, CT25 passou parcialmente, e CT26 a CT28 estão pendentes. Entre as condições de falha dos CT29 a CT35, o CT30, o CT31 e o CT32 têm execução registrada: o CT30 e o CT32 passaram, o CT31 passou para a recusa da chave, com a conferência visual das telas pendente, e os demais permanecem pendentes. A assinatura do tópico de confirmação está implementada no firmware e autorizada pelo servidor, e a entrega da mensagem à placa foi registrada no Monitor Serial em 30/11, com a versão sprint-04_esp32_v04. Os CT30, CT31 e CT32 executados em 30/11, já na Sprint 4, têm o resultado registrado nesta seção, junto da definição de cada caso, e a consolidação dos resultados da Sprint 4 fica na Seção 3.4.4.
+&emsp;A Tabela 28 reúne os procedimentos e resultados documentados para o protótipo físico. Todos os casos partem da configuração da Tabela 27, e cada linha indica o que muda no ambiente e na ação. Os níveis seguem a RN02: confortável quando a temperatura está abaixo de 29 °C e a umidade é de 40% ou mais, atenção a partir de 29 °C ou com umidade abaixo de 40%, e grave a partir de 32 °C ou com umidade abaixo de 30%. Entre os fluxos nominais, CT23 e CT24 passaram, CT25 passou parcialmente, e CT26 a CT28 estão pendentes. Entre as condições de falha dos CT29 a CT35, o CT30, o CT31 e o CT32 têm execução registrada: o CT30 e o CT32 passaram, o CT31 passou para a recusa da chave, com a conferência visual das telas pendente, e os demais permanecem pendentes. A assinatura do tópico de confirmação está implementada no firmware e autorizada pelo servidor, e a entrega da mensagem à placa foi registrada no Monitor Serial em 30/11, com a versão sprint-04_esp32_v04. Os CT30, CT31 e CT32 executados em 30/11, já na Sprint 4, têm o resultado registrado nesta seção, junto da definição de cada caso, e a consolidação dos resultados da Sprint 4 fica na Seção 3.4.4.
 
-<div align="center"><sub>Tabela 27 – Casos de teste do protótipo físico com MQTT e I2C</sub></div>
+<div align="center"><sub>Tabela 28 – Casos de teste do protótipo físico com MQTT e I2C</sub></div>
 
 | CT | Configuração do ambiente | Ação do usuário | Resposta esperada do sistema | RF e RN | Resultado e evidência |
 |---|---|---|---|---|---|
-| CT23 | Configuração base (Tabela 26), com o servidor em execução e o ESP32 desligado. | Ligar o ESP32 pelo cabo USB e abrir o Monitor Serial a 115200 baud. | O Serial registra o início de cada componente, nesta ordem (`LCD 16x2 encontrado em 0x…`, `AHT10 inicializado em 0x38.` e `OLED encontrado em 0x…`), depois dois pares de linhas, em ordem que pode variar entre as execuções: `Wi-Fi conectado. IP: …` seguida de `Sincronizacao do relogio via NTP solicitada.`, e `Conectando ao broker MQTT <endereço>:1883` seguida de `Conectado ao broker MQTT.`. O terminal do servidor registra `<id> conectou`. | RF008 e RF012 | Passou para conexão Wi-Fi/MQTT com credencial válida. Evidências: [vídeo CT23](assets/prototipo-fisico/videos/CT-23.mp4), [trecho do Serial](outros/evidencias/prototipo-fisico/ct23-serial.txt) e [log do servidor](outros/evidencias/prototipo-fisico/ct23-ct24-servidor.txt). |
+| CT23 | Configuração base (Tabela 27), com o servidor em execução e o ESP32 desligado. | Ligar o ESP32 pelo cabo USB e abrir o Monitor Serial a 115200 baud. | O Serial registra o início de cada componente, nesta ordem (`LCD 16x2 encontrado em 0x…`, `AHT10 inicializado em 0x38.` e `OLED encontrado em 0x…`), depois dois pares de linhas, em ordem que pode variar entre as execuções: `Wi-Fi conectado. IP: …` seguida de `Sincronizacao do relogio via NTP solicitada.`, e `Conectando ao broker MQTT <endereço>:1883` seguida de `Conectado ao broker MQTT.`. O terminal do servidor registra `<id> conectou`. | RF008 e RF012 | Passou para conexão Wi-Fi/MQTT com credencial válida. Evidências: [vídeo CT23](assets/prototipo-fisico/videos/CT-23.mp4), [trecho do Serial](outros/evidencias/prototipo-fisico/ct23-serial.txt) e [log do servidor](outros/evidencias/prototipo-fisico/ct23-ct24-servidor.txt). |
 | CT24 | Configuração base, com o ESP32 conectado ao broker (CT23) e o AHT10 respondendo. | Manter o dispositivo ligado por pelo menos 2 min, sem alterar o ambiente, e registrar as linhas de publicação do Serial. | A cada 30 s o Serial mostra `MQTT publicado em solaris/dispositivos/<id>/leituras:` seguido de um JSON com `id`, `temperatura_c`, `umidade_pct`, `coletada_em` em ISO 8601 com fuso (`-03:00`) e `estado_operacional` igual a `em_operacao`. | RF009, RF010 e RF013; RN08 e RN24 | Passou para publicação em operação e registro no servidor. Evidências: [vídeo CT24](assets/prototipo-fisico/videos/CT-24.mp4), [trecho do Serial](outros/evidencias/prototipo-fisico/ct24-serial.txt) e [log do servidor](outros/evidencias/prototipo-fisico/ct23-ct24-servidor.txt). |
 | CT25 | Configuração base, com o ambiente em condição confortável (temperatura abaixo de 29 °C e umidade a partir de 40%) e o ESP32 publicando. | Comparar, no mesmo instante, o LCD, o OLED, o LED aceso e a última mensagem publicada no Serial. | O LCD e o OLED mostram temperatura e umidade compatíveis com a mensagem, considerando o arredondamento e o ciclo de leitura de 2 s, e o nível `CONFORTAVEL`. O LED verde fica aceso, e os outros dois, apagados. | RF004 e RF005; RN02 e RN03 | Passou em parte. Vídeo [CT25](assets/prototipo-fisico/videos/CT-25.mp4) e [trecho do Monitor Serial](outros/evidencias/prototipo-fisico/ct25-serial.txt). Não aparecem no quadro a umidade do LCD nem a palavra completa do nível no LCD. |
 | CT26 | Configuração base, com o ESP32 publicando e a umidade em 30% ou mais. | Aquecer o AHT10, por exemplo com ar morno, até a temperatura ficar entre 29 °C e 32 °C. | O LCD e o OLED mostram `ATENCAO`, o LED amarelo fica aceso sem piscar, e a mensagem publicada em seguida traz `temperatura_c` entre 29 e 32 e `em_operacao`. | RF004, RF005 e RF010; RN02 | Pendente de execução e evidência física. |
@@ -1826,9 +1843,9 @@ Essa é uma equação diferencial, isto é, uma equação que liga a carga à su
 V_C(t) = V_0 \left(1 - e^{-t/\tau}\right), \qquad \tau = R_{eq} \, C
 ```
 
-Cada símbolo da equação tem um significado físico e uma unidade no Sistema Internacional (Tabela 28).
+Cada símbolo da equação tem um significado físico e uma unidade no Sistema Internacional (Tabela 29).
 
-<p align="center">Tabela 28 – Símbolos da equação da tensão no capacitor durante a carga</p>
+<p align="center">Tabela 29 – Símbolos da equação da tensão no capacitor durante a carga</p>
 
 | Símbolo | Significado | Unidade no SI |
 |---|---|---|
@@ -1859,9 +1876,9 @@ O valor de τ também diz se a carga é rápida ou lenta. Um resistor maior limi
 
 A inclinação da curva no início traz outra leitura de τ. Em *t* = 0, a corrente é *I*<sub>0</sub> = *V*<sub>0</sub> / *R*<sub>eq</sub> (LING; SANNY; MOEBS, 2016), e a tensão no capacitor sobe a uma taxa de *I*<sub>0</sub> / *C* = *V*<sub>0</sub> / τ. Se essa taxa inicial se mantivesse, o capacitor chegaria à tensão da fonte exatamente em *t* = τ (reta tracejada da Figura 28). A subida, porém, desacelera, e em τ a tensão está em 63,2%.
 
-A cada novo intervalo de τ, a diferença que ainda falta para a tensão da fonte cai para cerca de 36,8% (e<sup>−1</sup> ≈ 0,368) do que faltava antes, e a tensão passa de 63,2% em τ para 99,3% em 5τ (Tabela 29).
+A cada novo intervalo de τ, a diferença que ainda falta para a tensão da fonte cai para cerca de 36,8% (e<sup>−1</sup> ≈ 0,368) do que faltava antes, e a tensão passa de 63,2% em τ para 99,3% em 5τ (Tabela 30).
 
-<p align="center">Tabela 29 – Tensão no capacitor em múltiplos da constante de tempo</p>
+<p align="center">Tabela 30 – Tensão no capacitor em múltiplos da constante de tempo</p>
 
 | Tempo | Fração de *V*<sub>0</sub>, 1 − e<sup>−*t*/τ</sup> | *V*<sub>C</sub> com *V*<sub>0</sub> = 5 V |
 |---|---|---|
@@ -1881,9 +1898,9 @@ A equação de *V*<sub>C</sub>(*t*) parte de algumas hipóteses. A fonte mantém
 
 ### 6.2. Projeto e cálculo do circuito
 
-O projeto do circuito segue as condições do enunciado do Artefato de Física (INSTITUTO DE TECNOLOGIA E LIDERANÇA, 2025). O capacitor é de 2200 µF, o resistor *R*<sub>1</sub> é o valor atribuído a cada grupo, e a constante de tempo τ do circuito deve ficar em torno de 60 s, com margem de erro de 10 s para mais ou para menos. Ao grupo 3, a Tabela 1 do enunciado atribui *R*<sub>1</sub> = 82 kΩ. Falta definir o resistor *R*<sub>2</sub>, que deve ser um dos quatro valores da Tabela 2 do enunciado e o mais próximo do valor calculado (Tabela 30).
+O projeto do circuito segue as condições do enunciado do Artefato de Física (INSTITUTO DE TECNOLOGIA E LIDERANÇA, 2025). O capacitor é de 2200 µF, o resistor *R*<sub>1</sub> é o valor atribuído a cada grupo, e a constante de tempo τ do circuito deve ficar em torno de 60 s, com margem de erro de 10 s para mais ou para menos. Ao grupo 3, a Tabela 1 do enunciado atribui *R*<sub>1</sub> = 82 kΩ. Falta definir o resistor *R*<sub>2</sub>, que deve ser um dos quatro valores da Tabela 2 do enunciado e o mais próximo do valor calculado (Tabela 31).
 
-<p align="center">Tabela 30 – Dados de partida do projeto do circuito RC</p>
+<p align="center">Tabela 31 – Dados de partida do projeto do circuito RC</p>
 
 | Grandeza | Valor | Origem |
 |---|---|---|
@@ -1939,9 +1956,9 @@ O enunciado aceita τ entre 50 s e 70 s, e as resistências equivalentes dessa f
 
 #### 6.2.3. Escolha do R2 entre os valores disponíveis
 
-O enunciado pede o resistor da Tabela 2 que mais se aproxima do valor calculado, de 40,9 kΩ (INSTITUTO DE TECNOLOGIA E LIDERANÇA, 2025). Para cada candidato, a Tabela 31 mostra a diferença para o valor calculado, a resistência equivalente com *R*<sub>1</sub> = 82 kΩ e a constante de tempo resultante, obtida de τ = *R*<sub>eq</sub> · *C* com *C* = 2,2 × 10<sup>−3</sup> F.
+O enunciado pede o resistor da Tabela 2 que mais se aproxima do valor calculado, de 40,9 kΩ (INSTITUTO DE TECNOLOGIA E LIDERANÇA, 2025). Para cada candidato, a Tabela 32 mostra a diferença para o valor calculado, a resistência equivalente com *R*<sub>1</sub> = 82 kΩ e a constante de tempo resultante, obtida de τ = *R*<sub>eq</sub> · *C* com *C* = 2,2 × 10<sup>−3</sup> F.
 
-<p align="center">Tabela 31 – Comparação dos valores disponíveis de R2 com o valor calculado</p>
+<p align="center">Tabela 32 – Comparação dos valores disponíveis de R2 com o valor calculado</p>
 
 | *R*<sub>2</sub> | Diferença para 40,9 kΩ | *R*<sub>eq</sub> | τ | Diferença para 60 s | Dentro de 50 s a 70 s |
 |---|---|---|---|---|---|
@@ -1968,9 +1985,9 @@ Com ela, a constante de tempo teórica do circuito fica assim. A unidade sai em 
 \tau = R_{eq} \, C = 26\,430 \ \Omega \times 2{,}2 \times 10^{-3} \ \text{F} \approx 58{,}1 \ \text{s}
 ```
 
-Esse valor está 1,9 s abaixo dos 60 s do enunciado, uma diferença de 3,1%, e dentro da faixa de 50 s a 70 s (Tabela 32). Como *R*<sub>1</sub> e *R*<sub>2</sub> têm dois algarismos significativos, o resultado vale cerca de 58 s, e o terceiro algarismo é mantido para que os cálculos seguintes não acumulem arredondamento.
+Esse valor está 1,9 s abaixo dos 60 s do enunciado, uma diferença de 3,1%, e dentro da faixa de 50 s a 70 s (Tabela 33). Como *R*<sub>1</sub> e *R*<sub>2</sub> têm dois algarismos significativos, o resultado vale cerca de 58 s, e o terceiro algarismo é mantido para que os cálculos seguintes não acumulem arredondamento.
 
-<p align="center">Tabela 32 – Valores teóricos do circuito projetado</p>
+<p align="center">Tabela 33 – Valores teóricos do circuito projetado</p>
 
 | Grandeza | Valor |
 |---|---|
@@ -2013,9 +2030,9 @@ O grupo aguardou a descarga do capacitor antes de iniciar o ensaio. Em seguida, 
 
 A coleta ocorreu em 16 de novembro de 2026 durante uma única carga contínua do capacitor. O tempo foi acompanhado em um cronômetro de celular, e a tensão foi lida em um multímetro Minipa ET-1002 na faixa de tensão contínua, com resolução visual de 0,01 V. Antes da energização, o grupo aguardou a descarga e conferiu a tensão residual de 0,08 V. Essa leitura descreve a condição inicial e não integra os cinquenta pares da série, que começam aos 2,76 s.
 
-A Tabela 33 preserva os tempos efetivamente exibidos no cronômetro e as tensões observadas no multímetro. Foram selecionadas vinte leituras no primeiro minuto, vinte entre um e três minutos e dez entre três e cinco minutos, de modo a concentrar mais pontos no trecho em que a tensão muda mais rapidamente. Nenhuma linha foi interpolada, suavizada ou substituída por um valor teórico. O arquivo [dados-carga-rc.csv](outros/circuito-rc/dados-carga-rc.csv) conserva a mesma série em formato próprio para a geração dos gráficos.
+A Tabela 34 preserva os tempos efetivamente exibidos no cronômetro e as tensões observadas no multímetro. Foram selecionadas vinte leituras no primeiro minuto, vinte entre um e três minutos e dez entre três e cinco minutos, de modo a concentrar mais pontos no trecho em que a tensão muda mais rapidamente. Nenhuma linha foi interpolada, suavizada ou substituída por um valor teórico. O arquivo [dados-carga-rc.csv](outros/circuito-rc/dados-carga-rc.csv) conserva a mesma série em formato próprio para a geração dos gráficos.
 
-<p align="center">Tabela 33 – Tensão experimental do capacitor durante a carga do circuito RC</p>
+<p align="center">Tabela 34 – Tensão experimental do capacitor durante a carga do circuito RC</p>
 
 | N.º | Tempo real (s) | Tensão no capacitor (V) |
 |---:|---:|---:|
@@ -2072,7 +2089,7 @@ A Tabela 33 preserva os tempos efetivamente exibidos no cronômetro e as tensõe
 
 <p align="center">Fonte: Autoria própria, a partir das leituras do ensaio de 16 de novembro de 2026.</p>
 
-A conferência entre a Tabela 33 e o arquivo CSV não encontrou diferenças nos cinquenta pares. Os tempos crescem sem duplicações e as tensões aumentam durante toda a carga. A coluna de observações do arquivo permaneceu vazia porque nenhuma ocorrência foi associada às leituras selecionadas; ainda assim, nenhum ponto foi retirado da série. A primeira leitura não representa o instante zero, e a tensão da fonte não foi medida separadamente durante o ensaio. Essas condições devem ser mantidas na interpretação do gráfico e na comparação com a curva teórica.
+A conferência entre a Tabela 34 e o arquivo CSV não encontrou diferenças nos cinquenta pares. Os tempos crescem sem duplicações e as tensões aumentam durante toda a carga. A coluna de observações do arquivo permaneceu vazia porque nenhuma ocorrência foi associada às leituras selecionadas; ainda assim, nenhum ponto foi retirado da série. A primeira leitura não representa o instante zero, e a tensão da fonte não foi medida separadamente durante o ensaio. Essas condições devem ser mantidas na interpretação do gráfico e na comparação com a curva teórica.
 
 ### 6.5. Gráfico experimental
 
@@ -2102,9 +2119,9 @@ A curva aparece como uma linha contínua no mesmo gráfico dos 50 pontos medidos
 <p align="center"><img src="assets/anexos/circuito-rc-grafico-comparativo.svg" alt="Gráfico com 50 pontos azuis medidos e uma linha laranja da curva teórica; no início os pontos ficam sobre a curva, e depois ficam abaixo dela, chegando a 4,31 V aos 295 s enquanto a curva chega a 4,97 V" width="70%"></p>
 <p align="center">Fonte: Autoria própria, com os dados da coleta de 16 de novembro de 2026 e a equação de Ling, Sanny e Moebs (2016).</p>
 
-Nos primeiros segundos, os pontos ficam praticamente sobre a curva. A primeira leitura, de 0,28 V aos 2,76 s, fica 0,05 V acima do valor teórico, e as leituras até os 15 s ficam no máximo 0,12 V abaixo dele. A partir daí, todos os pontos ficam abaixo da curva, e a diferença cresce ao longo da carga. Ela chega a 0,41 V perto de 60 s e ao valor máximo de 0,69 V aos 178,27 s, e fica em 0,66 V na última leitura (Tabela 34).
+Nos primeiros segundos, os pontos ficam praticamente sobre a curva. A primeira leitura, de 0,28 V aos 2,76 s, fica 0,05 V acima do valor teórico, e as leituras até os 15 s ficam no máximo 0,12 V abaixo dele. A partir daí, todos os pontos ficam abaixo da curva, e a diferença cresce ao longo da carga. Ela chega a 0,41 V perto de 60 s e ao valor máximo de 0,69 V aos 178,27 s, e fica em 0,66 V na última leitura (Tabela 35).
 
-<p align="center">Tabela 34 – Tensão medida e tensão teórica em instantes da coleta</p>
+<p align="center">Tabela 35 – Tensão medida e tensão teórica em instantes da coleta</p>
 
 | Tempo (s) | Tensão medida (V) | Tensão teórica (V) | Diferença, medida menos teórica (V) |
 |---:|---:|---:|---:|
@@ -2141,7 +2158,7 @@ Ao usar 4,31 V, a última tensão registrada, a tensão-alvo passa a ser 2,75 V.
 \tau_{exp,4{,}31V} = 56{,}78 + \frac{2{,}753 - 2{,}72}{2{,}80 - 2{,}72}\left(59{,}78 - 56{,}78\right) \approx 58{,}0 \ \text{s}
 ```
 
-<p align="center">Tabela 35 – Estimativas da constante de tempo experimental</p>
+<p align="center">Tabela 36 – Estimativas da constante de tempo experimental</p>
 
 | Referência para a tensão final | Tensão-alvo | Leituras usadas na interpolação | τ experimental | Diferença para 58,1 s | Diferença percentual |
 |---|---:|---|---:|---:|---:|
