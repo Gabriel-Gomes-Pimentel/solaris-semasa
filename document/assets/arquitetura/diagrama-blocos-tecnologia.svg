@@ -14,9 +14,9 @@
 <rect x="30" y="210" width="330" height="140" rx="12" fill="#dbe9f8" stroke="#2f6aa3" stroke-width="2.5"/>
 <text x="195.0" y="238" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1a1a1a" text-anchor="middle">GPS GY-GPS6MV2, com</text>
 <text x="195.0" y="258" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1a1a1a" text-anchor="middle">chip NEO-6M e antena</text>
-<text x="195.0" y="284" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13" fill="#1a1a1a" text-anchor="middle">Sensor</text>
-<text x="195.0" y="302" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13" fill="#1a1a1a" text-anchor="middle">Latitude e longitude no Monitor</text>
-<text x="195.0" y="320" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13" fill="#1a1a1a" text-anchor="middle">Serial; posição válida não testada</text>
+<text x="195.0" y="284" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13" fill="#1a1a1a" text-anchor="middle">Sensor em experimento, fora da</text>
+<text x="195.0" y="302" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13" fill="#1a1a1a" text-anchor="middle">configuração principal; posição</text>
+<text x="195.0" y="320" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13" fill="#1a1a1a" text-anchor="middle">só no Monitor Serial, não testada</text>
 <rect x="30" y="370" width="330" height="120" rx="12" fill="#dbe9f8" stroke="#2f6aa3" stroke-width="2.5"/>
 <text x="195.0" y="398" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1a1a1a" text-anchor="middle">Botão momentâneo</text>
 <text x="195.0" y="424" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13" fill="#1a1a1a" text-anchor="middle">Entrada digital</text>
