@@ -21,6 +21,8 @@ import { Dispositivos } from "./dispositivos/Dispositivos.tsx";
 import { Manutencao } from "./manutencao/Manutencao.tsx";
 import { MapaSobDemanda } from "./MapaSobDemanda.tsx";
 import { Painel } from "./Painel.tsx";
+import { Abertura } from "./marca/Abertura.tsx";
+import { animacoesLigadas, aplicarAnimacoes } from "./movimento.ts";
 import { Perfil } from "./perfil/Perfil.tsx";
 import { Historico } from "./historico/Historico.tsx";
 import { DetalheRefugio } from "./refugios/DetalheRefugio.tsx";
@@ -86,6 +88,7 @@ export function App() {
   // O horário da última leitura que deu certo redesenha as telas e aparece no alto.
   const [lidoEm, setLidoEm] = useState<number | null>(null);
   const [tentativa, setTentativa] = useState(0); // "Tentar de novo" refaz a carga inicial
+  const [animacoes, setAnimacoes] = useState(animacoesLigadas);
   useEffect(() => {
     if (!MODO_BANCO || !logado) return;
     let ativo = true;
@@ -128,7 +131,8 @@ export function App() {
 
   return (
     // "user": quem pede menos movimento no sistema fica só com os fades, sem deslocamentos.
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion={animacoes ? "never" : "user"}>
+      <Abertura />
       {telaAtual()}
     </MotionConfig>
   );
@@ -158,7 +162,13 @@ export function App() {
     // A mesma chave para todas as telas internas: o menu fica parado e só o conteúdo muda (ver `Painel`).
     return (
       <Pagina key="painel">
-        <Painel sessao={sessao} rota={rota.tela} subtela={rota.itemId} aoSair={() => encerrar(false)} lidoEm={MODO_BANCO ? lidoEm : null}>
+        <Painel sessao={sessao} rota={rota.tela} subtela={rota.itemId} aoSair={() => encerrar(false)} lidoEm={MODO_BANCO ? lidoEm : null}
+          animacoes={animacoes}
+          aoMudarAnimacoes={(ligadas) => {
+            aplicarAnimacoes(ligadas);
+            setAnimacoes(ligadas);
+          }}
+        >
           {conteudoDe(rota)}
         </Painel>
       </Pagina>

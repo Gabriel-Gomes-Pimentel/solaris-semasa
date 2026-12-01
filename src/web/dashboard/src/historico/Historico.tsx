@@ -60,7 +60,7 @@ export function Historico({ refugioInicial }: { refugioInicial: string | null })
   function exportar() {
     if (!leituras.length) return setSemDados(recorte);
     setSemDados(null);
-    baixarCsv(`historico-solaris-${refugioId}-${new Date(Date.parse(leituras[0]!.coletada_em)).toISOString().slice(0, 10)}.csv`, csvDoHistorico(refugio.nome, leituras));
+    baixarCsv(`historico-solaris-${refugioId}-${leituras[0]!.coletada_em.slice(0, 10)}.csv`, csvDoHistorico(refugio.nome, leituras));
   }
 
   const primeira = leituras[0];

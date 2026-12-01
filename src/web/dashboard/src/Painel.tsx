@@ -4,7 +4,8 @@
  */
 import { motion } from "framer-motion";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { MOLA } from "./movimento.ts";
+import { MOLA, sistemaPedeMenosMovimento } from "./movimento.ts";
+import { Logo } from "./marca/Logo.tsx";
 import { podeAcessar, type Rota, type Sessao } from "./acesso/autenticacao.ts";
 
 const ITENS: { rota: Rota; rotulo: string }[] = [
@@ -26,6 +27,8 @@ interface Props {
   aoSair: () => void;
   /** Quando o banco foi lido pela última vez (`null` com os dados simulados). */
   lidoEm?: number | null;
+  animacoes: boolean;
+  aoMudarAnimacoes: (ligadas: boolean) => void;
   children: ReactNode;
 }
 
@@ -48,7 +51,7 @@ function Atualizacao({ lidoEm }: { lidoEm: number }) {
   );
 }
 
-export function Painel({ sessao, rota, subtela = null, aoSair, lidoEm = null, children }: Props) {
+export function Painel({ sessao, rota, subtela = null, aoSair, lidoEm = null, animacoes, aoMudarAnimacoes, children }: Props) {
   const conteudo = useRef<HTMLElement>(null);
 
   // Cada tela abre no topo, na hora: sem isso a rolagem suave do CSS "voava" até o alto ao trocar de tela.
@@ -62,21 +65,27 @@ export function Painel({ sessao, rota, subtela = null, aoSair, lidoEm = null, ch
         Pular para o conteúdo
       </a>
       <nav className="topo" aria-label="Menu principal">
-        <p className="topo-marca">
-          <span className="topo-nome-marca">Solaris<span>SEMASA Santo André</span></span>
-        </p>
+        <a className="topo-marca" href="#/visao-geral" aria-label="Solaris, visão geral">
+          <Logo className="topo-logo" formar />
+          <span className="topo-nome-marca">Solaris<small>SEMASA · Santo André</small></span>
+        </a>
         <ul className="topo-itens">
           {ITENS.filter((entrada) => podeAcessar(sessao.perfil, entrada.rota)).map((entrada) => (
             <li key={entrada.rota}>
               <a className="topo-item" href={`#/${entrada.rota}`} aria-current={entrada.rota === rota ? "page" : undefined}>
-                {entrada.rotulo}
                 {entrada.rota === rota ? <motion.span className="topo-indicador" layoutId="menu-ativo" transition={MOLA} /> : null}
+                <span className="topo-rotulo">{entrada.rotulo}</span>
               </a>
             </li>
           ))}
         </ul>
-        {lidoEm === null ? null : <Atualizacao lidoEm={lidoEm} />}
         <div className="topo-usuario">
+          {lidoEm === null ? null : <Atualizacao lidoEm={lidoEm} />}
+          {sistemaPedeMenosMovimento() ? (
+            <button className="topo-item topo-animacoes" type="button" aria-pressed={animacoes} onClick={() => aoMudarAnimacoes(!animacoes)}>
+              {animacoes ? "Animações ligadas" : "Ligar animações"}
+            </button>
+          ) : null}
           <span className="topo-nome">
             {sessao.nome} <small>{sessao.perfil === "administracao" ? "Administração" : "Consulta"}</small>
           </span>
@@ -89,7 +98,8 @@ export function Painel({ sessao, rota, subtela = null, aoSair, lidoEm = null, ch
         </div>
       </nav>
       <main className="conteudo" id="conteudo-principal" tabIndex={-1} ref={conteudo}>
-        <div className="conteudo-interno" key={`${rota}/${subtela ?? ""}`}>
+        <div className="conteudo-interno" key={`${rota}/${subtela ?? ""}/${animacoes}`}>
+          {rota === "visao-geral" ? null : <Logo className="marca-dagua" formar />}
           {children}
         </div>
       </main>

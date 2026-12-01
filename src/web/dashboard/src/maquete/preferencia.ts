@@ -2,6 +2,8 @@
  * Maquete 3D ou versão leve (card #276). A leve entra sozinha sem WebGL 2, com pedido de menos movimento ou em aparelho
  * fraco; a escolha feita à mão fica guardada neste navegador e vale sobre o automático (menos sem WebGL 2).
  */
+import { menosMovimento } from "../movimento.ts";
+
 export type Modo = "3d" | "leve";
 
 export interface Aparelho {
@@ -33,7 +35,7 @@ export function lerAparelho(): Aparelho {
     // sem WebGL
   }
   const n = navigator as Navigator & { deviceMemory?: number };
-  return { webgl2, menosMovimento: window.matchMedia("(prefers-reduced-motion: reduce)").matches, memoriaGb: n.deviceMemory, nucleos: n.hardwareConcurrency };
+  return { webgl2, menosMovimento: menosMovimento(), memoriaGb: n.deviceMemory, nucleos: n.hardwareConcurrency };
 }
 
 export function lerEscolha(): Modo | null {

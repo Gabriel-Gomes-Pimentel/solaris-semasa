@@ -9,6 +9,7 @@ import { CURVA, botao } from "../movimento.ts";
 import { MODO_BANCO } from "../dados/banco.ts";
 import { SENHA_DE_DEMONSTRACAO, entrarNoPainel, type MotivoDeFalha, type Sessao } from "./autenticacao.ts";
 import type { MotivoDeEntrada } from "./rotas.ts";
+import { Logo } from "../marca/Logo.tsx";
 
 interface Props {
   /** Por que a pessoa voltou à entrada (sessão expirada), se for o caso. */
@@ -60,9 +61,12 @@ export function Login({ motivo, aoEntrar }: Props) {
   return (
     <div className="entrada">
       <section className="entrada-lado">
-        <div className="revela">
-          <p className="painel-texto-marca entrada-marca">Solaris</p>
-          <p className="painel-texto-sobrelinha entrada-sobrelinha">SEMASA · Prefeitura de Santo André</p>
+        <div className="entrada-assinatura">
+          <Logo className="entrada-logo" formar titulo="Logo do Solaris" />
+          <div className="revela" style={{ "--i": 8 } as CSSProperties}>
+            <p className="painel-texto-marca entrada-marca">Solaris</p>
+            <p className="painel-texto-sobrelinha entrada-sobrelinha">SEMASA · Prefeitura de Santo André</p>
+          </div>
         </div>
         <div className="entrada-texto revela" style={{ "--i": 1 } as CSSProperties}>
           <h1 className="painel-texto-titulo-grande">Painel de acompanhamento dos refúgios climáticos</h1>

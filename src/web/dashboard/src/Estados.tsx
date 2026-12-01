@@ -1,15 +1,11 @@
 /** O que aparece enquanto o banco é lido e quando a leitura falha. */
-import type { CSSProperties } from "react";
-
-const LINHAS = [62, 100, 88, 96, 74];
+import { Logo } from "./marca/Logo.tsx";
 
 export function Carregando() {
   return (
-    <div className="estado painel-texto-corpo" role="status">
+    <div className="estado estado-carregando painel-texto-corpo" role="status">
+      <Logo className="estado-logo" repetir />
       <p>Carregando os dados do banco…</p>
-      <div className="esqueleto" aria-hidden="true">
-        {LINHAS.map((largura, i) => <i key={largura} style={{ width: `${largura}%`, "--i": i } as CSSProperties} />)}
-      </div>
     </div>
   );
 }

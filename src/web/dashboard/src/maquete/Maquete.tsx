@@ -9,13 +9,14 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { AGORA, ROTULO_NIVEL, ROTULO_STATUS, formatarNumero, horaDe } from "@solaris/compartilhado";
 import { haQuanto } from "../refugios/logica.ts";
-import { AvisoOficial } from "../refugios/Selos.tsx";
 import { ORIGEM_DOS_DADOS } from "../dados/banco.ts";
 import { dataBr } from "../dispositivos/Dispositivos.tsx";
 import {
   ESCALA_DA_COLUNA, alturaDaColuna, base, horaDoMinuto, instanteDe, minutoDe, parteDaEscala, primeiroMinuto, quadros, sol, sombraDe, type Ponto, type Quadro,
 } from "./logica.ts";
 import "./maquete.css";
+import { Logo } from "../marca/Logo.tsx";
+import { menosMovimento } from "../movimento.ts";
 
 setWorkerUrl(urlDoWorker);
 
@@ -69,26 +70,33 @@ function estilo(): StyleSpecification {
   };
 }
 
+/** O espaço que os painéis ocupam sobre o mapa, para o refúgio escolhido ficar no meio do que sobra. */
+const folga = () => (window.innerWidth <= 900 ? { top: 20, bottom: 20, left: 0, right: 0 } : { top: 90, bottom: 150, left: Math.min(380, window.innerWidth * 0.3), right: 290 });
+
 /** O número grande desliza até o valor novo; com menos movimento, troca na hora. */
 function Contador({ valor, calmo }: { valor: number; calmo: boolean }) {
   const [mostrado, setMostrado] = useState(valor);
   const atual = useRef(valor);
+  // Pelo relógio, não por quadros: em um computador lento o número não fica para trás mostrando a temperatura antiga.
   useEffect(() => {
+    const de = atual.current;
+    const inicio = performance.now();
     let quadro = 0;
-    const passo = () => {
-      const falta = valor - atual.current;
-      atual.current = calmo || Math.abs(falta) < 0.05 ? valor : atual.current + falta * 0.18;
+    const passo = (t: number) => {
+      const k = calmo || document.hidden ? 1 : Math.min(1, Math.max(0, (t - inicio) / 450));
+      atual.current = de + (valor - de) * (1 - (1 - k) ** 3);
       setMostrado(atual.current);
-      if (atual.current !== valor) quadro = requestAnimationFrame(passo);
+      if (k < 1) quadro = requestAnimationFrame(passo);
     };
-    quadro = requestAnimationFrame(passo);
+    if (calmo || document.hidden) passo(inicio);
+    else quadro = requestAnimationFrame(passo);
     return () => cancelAnimationFrame(quadro);
   }, [valor, calmo]);
   return <>{formatarNumero(mostrado)}</>;
 }
 
 export function Maquete({ aoFalhar }: { aoFalhar: (motivo: string) => void }) {
-  const [calmo] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [calmo] = useState(menosMovimento);
   const agora = Date.parse(AGORA);
   const fim = minutoDe(agora);
   const [volta, setVolta] = useState<number | null>(null); // `null` = agora
@@ -111,6 +119,7 @@ export function Maquete({ aoFalhar }: { aoFalhar: (motivo: string) => void }) {
   falhar.current = aoFalhar;
   const orbita = useRef(0);
   const pararOrbita = () => cancelAnimationFrame(orbita.current);
+  const primeiroVoo = useRef(true);
 
   /** Sombras das construções à vista, para o sol do instante escolhido. */
   const sombrear = useRef(() => {});
@@ -135,14 +144,14 @@ export function Maquete({ aoFalhar }: { aoFalhar: (motivo: string) => void }) {
     let m: Mapa3D;
     try {
       m = new Mapa3D({
-        container: caixa.current!, style: estilo(), center: CENTRO, zoom: 13.2, pitch: calmo ? 55 : 0, bearing: -20, maxPitch: 70,
+        container: caixa.current!, style: estilo(), center: CENTRO, zoom: 12.4, pitch: calmo ? 55 : 0, bearing: -48, maxPitch: 70,
         attributionControl: false, canvasContextAttributes: { antialias: true },
       });
     } catch {
       falhar.current("este navegador não conseguiu desenhar o mapa em 3D");
       return;
     }
-    m.addControl(new AttributionControl({ compact: false }), "bottom-right");
+    m.addControl(new AttributionControl({ compact: false }), "bottom-left");
     mapa.current = m;
     const marcas = marcadores.current;
     // Só desiste se nada do mapa chegou: em uma aba escondida o navegador não desenha, e isso não é falha.
@@ -164,6 +173,7 @@ export function Maquete({ aoFalhar }: { aoFalhar: (motivo: string) => void }) {
       pararOrbita();
       marcas.clear();
       mapa.current = null;
+      setPronto(false); // um mapa novo só é desenhado depois de carregar o dele
       m.remove();
     };
   }, [calmo]);
@@ -178,6 +188,7 @@ export function Maquete({ aoFalhar }: { aoFalhar: (motivo: string) => void }) {
         const botao = document.createElement("button");
         botao.type = "button";
         botao.append(document.createElement("span"));
+        botao.style.setProperty("--i", String(marcadores.current.size));
         botao.addEventListener("click", () => setEscolhido(q.refugio.id));
         marca = new Marker({ element: botao, anchor: "bottom" }).setLngLat([q.refugio.longitude, q.refugio.latitude]).addTo(m);
         marcadores.current.set(q.refugio.id, marca);
@@ -214,14 +225,17 @@ export function Maquete({ aoFalhar }: { aoFalhar: (motivo: string) => void }) {
       mapa.current?.getSource<GeoJSONSource>("colunas")?.setData({ type: "FeatureCollection", features });
       if (falta) quadro = requestAnimationFrame(passo);
     };
-    quadro = requestAnimationFrame(passo);
-    return () => cancelAnimationFrame(quadro);
+    const espera = window.setTimeout(() => (quadro = requestAnimationFrame(passo)), calmo || Object.keys(alturas.current).length ? 0 : 1600);
+    return () => {
+      window.clearTimeout(espera);
+      cancelAnimationFrame(quadro);
+    };
   }, [assinatura, pronto, calmo]);
 
   // A hora muda o sol: luz, sombras e o tom do chão.
   useEffect(() => {
     const m = mapa.current;
-    if (!m || !pronto) return;
+    if (!m || !pronto || !m.getLayer("predios")) return; // sem as camadas, o estilo ainda não carregou
     const s = sol(instante);
     // Noite, sol baixo ou dia: o chão, as construções e a luz mudam juntos.
     const [chao, predio, luz] = s.altura <= 0 ? ["#b9bdca", "#d6d9e4", "#c3ccff"] : s.altura < 25 ? ["#e6e1d9", "#fbf8f2", "#ffedd8"] : ["#e2e4dc", "#f8f8f4", "#ffffff"];
@@ -238,9 +252,11 @@ export function Maquete({ aoFalhar }: { aoFalhar: (motivo: string) => void }) {
     const q = dados.current.lista.find((x) => x.refugio.id === escolhido);
     if (!m || !pronto || !q) return;
     pararOrbita();
-    const destino = { center: [q.refugio.longitude, q.refugio.latitude] as [number, number], zoom: 15.9, pitch: 60, bearing: m.getBearing() + 40 };
+    const destino = { center: [q.refugio.longitude, q.refugio.latitude] as [number, number], zoom: 15.9, pitch: 61, bearing: m.getBearing() + 55, padding: folga() };
     if (calmo) return void m.jumpTo(destino);
-    m.flyTo({ ...destino, duration: 2400, curve: 1.5 });
+    const chegada = primeiroVoo.current;
+    primeiroVoo.current = false;
+    m.flyTo({ ...destino, duration: chegada ? 4200 : 2600, curve: 1.5 });
     m.once("moveend", () => {
       const inicio = performance.now();
       let antes = inicio;
@@ -271,17 +287,34 @@ export function Maquete({ aoFalhar }: { aoFalhar: (motivo: string) => void }) {
   const dentroRua = atual.temperatura !== null && atual.rua !== null ? atual.rua - atual.temperatura : null;
   const marcas = Array.from({ length: Math.floor((fim - inicio) / 60) + 1 }, (_, i) => inicio + i * 60).filter((m) => m <= fim);
 
+  const parte = (minuto - inicio) / Math.max(1, fim - inicio);
+  const ceu = sol(instante);
+  const periodo = ceu.altura <= 0 ? "noite" : ceu.altura < 25 ? "manha" : "dia";
+  // O sol anda sobre o arco da régua; a altura dele no arco é a altura real do sol naquela hora.
+  const subida = Math.max(0, Math.sin((Math.max(0, ceu.altura) * Math.PI) / 180));
+
   return (
-    <div className="maquete">
-      <section className="maquete-ficha" aria-live={tocando ? "off" : "polite"}>
+    <div className={`maquete maquete-${periodo}`}>
+      <div className="maquete-mapa">
+        <div ref={caixa} className="maquete-tela" role="application" aria-label="Maquete em três dimensões dos refúgios de Santo André" />
+        <div className="maquete-veu" aria-hidden="true" />
+        {pronto ? null : (
+          <div className="maquete-carregando" role="status">
+            <Logo className="estado-logo" repetir />
+            <p>Desenhando a cidade…</p>
+          </div>
+        )}
+      </div>
+
+      <section className="maquete-ficha" aria-live={tocando ? "off" : "polite"} key={atual.refugio.id}>
         <p className="maquete-bairro">{atual.refugio.bairro}</p>
         <h2 className="maquete-nome">{atual.refugio.nome}</h2>
-        <p className={`maquete-numero ${classeDe(atual)}`} key={atual.refugio.id + (presente ? atual.coletadaEm : "")}>
+        <p className={`maquete-numero ${classeDe(atual)}`}>
           {atual.temperatura === null ? "—" : <Contador valor={atual.temperatura} calmo={calmo} />}
           {atual.temperatura === null ? null : <span>°C</span>}
         </p>
         <p className={`maquete-situacao ${classeDe(atual)}`}>{situacaoDe(atual)}</p>
-        <p>
+        <p className="maquete-frase">
           {dentroRua === null
             ? atual.temperatura === null ? "Sem leitura que valha neste horário." : "Sem temperatura da rua para comparar."
             : `Na rua faz ${graus(atual.rua)}. Aqui dentro está ${formatarNumero(Math.abs(dentroRua))}° ${dentroRua >= 0 ? "mais fresco" : "mais quente"}.`}
@@ -291,59 +324,60 @@ export function Maquete({ aoFalhar }: { aoFalhar: (motivo: string) => void }) {
             ? atual.coletadaEm ? `Última leitura às ${horaDe(atual.coletadaEm)}, ${haQuanto(atual.coletadaEm)}${atual.status === "sem_comunicacao" ? " (desatualizada)" : ""}.` : "Nunca enviou leitura."
             : "Releitura do histórico, não é a condição atual."}
         </p>
-        <a className="botao botao-secundario painel-texto-corpo-forte maquete-abrir" href={`#/refugios/${atual.refugio.id}`}>Abrir o refúgio</a>
+        <a className="botao botao-primario painel-texto-corpo-forte maquete-abrir" href={`#/refugios/${atual.refugio.id}`}>Abrir o refúgio</a>
       </section>
 
-      <div className="maquete-mapa">
-        <div ref={caixa} className="maquete-tela" role="application" aria-label="Maquete em três dimensões dos refúgios de Santo André" />
-        {pronto ? null : <p className="maquete-carregando" role="status">Desenhando a cidade…</p>}
-      </div>
-
       <ol className="maquete-fila" aria-label="Refúgios do mais quente ao mais fresco">
-        {lista.map((q) => (
-          <li key={q.refugio.id}>
+        {lista.map((q, i) => (
+          <li key={q.refugio.id} style={{ "--i": i } as CSSProperties}>
             <button type="button" className={classeDe(q)} aria-pressed={q.refugio.id === atual.refugio.id} onClick={() => setEscolhido(q.refugio.id)}>
               <span className="maquete-fila-nome">{q.refugio.nome}</span>
               <b key={presente ? q.coletadaEm : null} className={presente ? "leitura-nova" : undefined}>{graus(q.temperatura)}</b>
-              <small>{situacaoDe(q)}</small>
-              <i aria-hidden="true" style={{ "--v": q.temperatura === null ? 0 : parteDaEscala(q.temperatura) } as CSSProperties} />
+              <small>
+                <i aria-hidden="true" style={{ "--v": q.temperatura === null ? 0 : parteDaEscala(q.temperatura) } as CSSProperties} />
+                {situacaoDe(q)}
+              </small>
             </button>
           </li>
         ))}
       </ol>
 
-      <div className="maquete-regua">
-        <button
-          type="button" className="botao botao-primario painel-texto-corpo-forte"
-          onClick={() => {
-            if (!tocando && presente) setVolta(inicio);
-            setTocando(!tocando);
-          }}
-        >
-          {tocando ? "Pausar" : "Rever o dia"}
-        </button>
-        <div className="maquete-trilho">
-          <input
-            type="range" min={inicio} max={fim} step={5} value={minuto} aria-label="Hora de hoje"
-            aria-valuetext={presente ? `agora, ${horaDoMinuto(fim)}` : horaDoMinuto(minuto)}
-            onChange={(e) => { setTocando(false); const v = Number(e.target.value); setVolta(v >= fim - 4 ? null : v); }}
-          />
-          <div className="maquete-horas" aria-hidden="true">
-            {marcas.map((m) => <span key={m} style={{ left: `${((m - inicio) / Math.max(1, fim - inicio)) * 100}%` }}>{horaDoMinuto(m).slice(0, 2)}h</span>)}
+      <div className="maquete-base">
+        <p className="maquete-legenda">
+          Altura da coluna: temperatura, de {ESCALA_DA_COLUNA.de} a {ESCALA_DA_COLUNA.ate} °C. Sombras estimadas pelas construções do OpenStreetMap. {ORIGEM_DOS_DADOS}.
+          Não é alerta oficial. Alertas: Defesa Civil.
+        </p>
+        <div className="maquete-regua">
+          <button
+            type="button" className="maquete-tocar" aria-label={tocando ? "Pausar" : "Rever o dia"} aria-pressed={tocando}
+            onClick={() => {
+              if (!tocando && presente) setVolta(inicio);
+              setTocando(!tocando);
+            }}
+          >
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              {tocando ? <path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" /> : <path d="M8 5.2v13.6L19 12z" />}
+            </svg>
+          </button>
+          <div className="maquete-trilho" style={{ "--parte": parte, "--subida": subida } as CSSProperties}>
+            <svg className="maquete-arco" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 40 Q50 -34 100 40" fill="none" vectorEffect="non-scaling-stroke" />
+            </svg>
+            <span className="maquete-sol" aria-hidden="true" />
+            <input
+              type="range" min={inicio} max={fim} step={5} value={minuto} aria-label="Hora de hoje"
+              aria-valuetext={presente ? `agora, ${horaDoMinuto(fim)}` : horaDoMinuto(minuto)}
+              onChange={(e) => { setTocando(false); const v = Number(e.target.value); setVolta(v >= fim - 4 ? null : v); }}
+            />
+            <div className="maquete-horas" aria-hidden="true">
+              {marcas.map((m) => <span key={m} style={{ left: `${((m - inicio) / Math.max(1, fim - inicio)) * 100}%` }}>{horaDoMinuto(m).slice(0, 2)}h</span>)}
+            </div>
           </div>
+          <p className="maquete-relogio">
+            <strong>{horaDoMinuto(minuto)}</strong>
+            <span>{presente ? "agora" : "releitura"} · {dataBr(AGORA.slice(0, 10))}</span>
+          </p>
         </div>
-        <p className="maquete-relogio">
-          <strong>{horaDoMinuto(minuto)}</strong>
-          <span>{presente ? "agora" : "releitura"} · {dataBr(AGORA.slice(0, 10))}</span>
-        </p>
-      </div>
-
-      <div className="maquete-legenda">
-        <p>
-          Altura da coluna: temperatura dentro do refúgio, de {ESCALA_DA_COLUNA.de} a {ESCALA_DA_COLUNA.ate} °C. Sombras estimadas pelo sol da hora e pela altura das
-          construções no OpenStreetMap. {ORIGEM_DOS_DADOS}.
-        </p>
-        <AvisoOficial />
       </div>
     </div>
   );
