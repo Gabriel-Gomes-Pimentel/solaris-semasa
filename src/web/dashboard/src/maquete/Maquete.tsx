@@ -71,8 +71,26 @@ function estilo(): StyleSpecification {
   };
 }
 
+/** Os painéis sobre o mapa, que se recolhem um a um ou todos de uma vez. */
+type Painel = "ficha" | "lista" | "horas";
+type Visiveis = Record<Painel, boolean> & { cheia: boolean };
+const TODOS_OS_PAINEIS: Record<Painel, boolean> = { ficha: true, lista: true, horas: true };
+
+/** A alça de um painel: fica na beira dele e o recolhe; recolhido, fica na beira da tela e o traz de volta. */
+function Aba({ painel, aberto, rotulo, nome, aoAlternar }: { painel: Painel; aberto: boolean; rotulo: string; nome: string; aoAlternar: () => void }) {
+  return (
+    <button type="button" className={`maquete-aba maquete-aba-${painel}`} aria-expanded={aberto} aria-label={`${aberto ? "Recolher" : "Mostrar"} ${nome}`} title={`${aberto ? "Recolher" : "Mostrar"} ${nome}`} onClick={aoAlternar}>
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg>
+      <span>{rotulo}</span>
+    </button>
+  );
+}
+
 /** O espaço que os painéis ocupam sobre o mapa, para o refúgio escolhido ficar no meio do que sobra. */
-const folga = () => (window.innerWidth <= 900 ? { top: 20, bottom: 20, left: 0, right: 0 } : { top: 90, bottom: 150, left: Math.min(380, window.innerWidth * 0.3), right: 290 });
+const folga = (v: Visiveis) =>
+  window.innerWidth <= 900
+    ? { top: 20, bottom: 20, left: 0, right: 0 }
+    : { top: v.cheia ? 30 : 90, bottom: v.horas ? 150 : 60, left: v.ficha ? Math.min(380, window.innerWidth * 0.3) : 0, right: v.lista ? 290 : 0 };
 
 /** O número grande desliza até o valor novo; com menos movimento, troca na hora. */
 function Contador({ valor, calmo }: { valor: number; calmo: boolean }) {
@@ -103,6 +121,36 @@ export function Maquete({ aoFalhar }: { aoFalhar: (motivo: string) => void }) {
   const [volta, setVolta] = useState<number | null>(null); // `null` = agora
   const [tocando, setTocando] = useState(false);
   const [vista, setVista] = useState<"colunas" | "calor">("colunas");
+  const [paineis, setPaineis] = useState(TODOS_OS_PAINEIS);
+  const [legenda, setLegenda] = useState(true);
+  const [cheia, setCheia] = useState(false);
+  const raiz = useRef<HTMLDivElement>(null);
+  const algumAberto = paineis.ficha || paineis.lista || paineis.horas || (vista === "calor" && legenda);
+  const alternar = (p: Painel) => setPaineis((v) => ({ ...v, [p]: !v[p] }));
+  const recolherOuMostrarTudo = () => {
+    const abrir = !algumAberto;
+    setPaineis({ ficha: abrir, lista: abrir, horas: abrir });
+    setLegenda(abrir);
+  };
+
+  /** Tela cheia: a do navegador quando ele deixa; senão, a maquete cobre a janela. Nos dois casos o menu some. */
+  const alternarTelaCheia = () => {
+    if (!cheia) raiz.current?.requestFullscreen?.().catch(() => undefined);
+    else if (document.fullscreenElement) void document.exitFullscreen();
+    setCheia(!cheia);
+  };
+  useEffect(() => {
+    // Quem sai pelo Esc ou pelo navegador volta à tela normal.
+    const aoMudar = () => !document.fullscreenElement && setCheia(false);
+    const aoTeclar = (e: KeyboardEvent) => e.key === "Escape" && setCheia(false);
+    document.addEventListener("fullscreenchange", aoMudar);
+    document.addEventListener("keydown", aoTeclar);
+    return () => {
+      document.removeEventListener("fullscreenchange", aoMudar);
+      document.removeEventListener("keydown", aoTeclar);
+      if (document.fullscreenElement) void document.exitFullscreen();
+    };
+  }, []);
   const minuto = volta === null ? fim : Math.min(volta, fim);
   const presente = minuto >= fim;
   const instante = presente ? agora : instanteDe(minuto);
@@ -115,8 +163,9 @@ export function Maquete({ aoFalhar }: { aoFalhar: (motivo: string) => void }) {
   const [pronto, setPronto] = useState(false);
   const marcadores = useRef(new globalThis.Map<string, Marker>());
   const alturas = useRef<Record<string, number>>({});
-  const dados = useRef({ lista, escolhido, instante, vista });
-  dados.current = { lista, escolhido, instante, vista };
+  const visiveis: Visiveis = { ...paineis, cheia };
+  const dados = useRef({ lista, escolhido, instante, vista, visiveis });
+  dados.current = { lista, escolhido, instante, vista, visiveis };
   const falhar = useRef(aoFalhar);
   falhar.current = aoFalhar;
   const orbita = useRef(0);
@@ -267,11 +316,23 @@ export function Maquete({ aoFalhar }: { aoFalhar: (motivo: string) => void }) {
     if (!m || !q) return;
     pararOrbita();
     const destino = vista === "calor"
-      ? { center: [q.refugio.longitude, q.refugio.latitude] as [number, number], zoom: 13.1, pitch: 42, padding: folga() }
-      : { center: [q.refugio.longitude, q.refugio.latitude] as [number, number], zoom: 15.9, pitch: 61, padding: folga() };
+      ? { center: [q.refugio.longitude, q.refugio.latitude] as [number, number], zoom: 13.1, pitch: 42, padding: folga(dados.current.visiveis) }
+      : { center: [q.refugio.longitude, q.refugio.latitude] as [number, number], zoom: 15.9, pitch: 61, padding: folga(dados.current.visiveis) };
     if (calmo) m.jumpTo(destino);
     else m.flyTo({ ...destino, duration: 2200, curve: 1.3 });
   }, [vista, calmo]);
+
+  // Ao recolher um painel ou mudar de tela, o refúgio volta para o meio do espaço que sobrou.
+  const primeiraFolga = useRef(true);
+  useEffect(() => {
+    if (primeiraFolga.current) return void (primeiraFolga.current = false);
+    // Um instante para o mapa assumir o tamanho novo.
+    const espera = window.setTimeout(() => {
+      pararOrbita();
+      mapa.current?.easeTo({ padding: folga(dados.current.visiveis), duration: calmo ? 0 : 700 });
+    }, 150);
+    return () => window.clearTimeout(espera);
+  }, [paineis, cheia, calmo]);
 
   // A hora muda o sol: luz, sombras e o tom do chão.
   useEffect(() => {
@@ -294,7 +355,7 @@ export function Maquete({ aoFalhar }: { aoFalhar: (motivo: string) => void }) {
     if (!m || !pronto || !q) return;
     pararOrbita();
     const calor = dados.current.vista === "calor";
-    const destino = { center: [q.refugio.longitude, q.refugio.latitude] as [number, number], zoom: calor ? 13.6 : 15.9, pitch: calor ? 42 : 61, bearing: m.getBearing() + (calor ? 0 : 55), padding: folga() };
+    const destino = { center: [q.refugio.longitude, q.refugio.latitude] as [number, number], zoom: calor ? 13.6 : 15.9, pitch: calor ? 42 : 61, bearing: m.getBearing() + (calor ? 0 : 55), padding: folga(dados.current.visiveis) };
     if (calmo) return void m.jumpTo(destino);
     const chegada = primeiroVoo.current;
     primeiroVoo.current = false;
@@ -333,7 +394,10 @@ export function Maquete({ aoFalhar }: { aoFalhar: (motivo: string) => void }) {
   const periodo = ceu.altura <= 0 ? "noite" : ceu.altura < 25 ? "manha" : "dia";
 
   return (
-    <div className={`maquete maquete-${periodo}`}>
+    <div
+      ref={raiz}
+      className={["maquete", `maquete-${periodo}`, cheia ? "maquete-cheia" : "", ...(["ficha", "lista", "horas"] as const).map((p) => (paineis[p] ? "" : `sem-${p}`))].filter(Boolean).join(" ")}
+    >
       <div className="maquete-mapa">
         <div ref={caixa} className="maquete-tela" role="application" aria-label="Maquete em três dimensões dos refúgios de Santo André" />
         <div className="maquete-veu" aria-hidden="true" />
@@ -345,6 +409,7 @@ export function Maquete({ aoFalhar }: { aoFalhar: (motivo: string) => void }) {
         )}
       </div>
 
+      <Aba painel="ficha" aberto={paineis.ficha} rotulo="Refúgio" nome="a ficha do refúgio" aoAlternar={() => alternar("ficha")} />
       <section className="maquete-ficha" aria-live={tocando ? "off" : "polite"} key={atual.refugio.id}>
         <p className="maquete-bairro">{atual.refugio.bairro}</p>
         <h2 className="maquete-nome">{atual.refugio.nome}</h2>
@@ -366,6 +431,7 @@ export function Maquete({ aoFalhar }: { aoFalhar: (motivo: string) => void }) {
         <a className="botao botao-primario painel-texto-corpo-forte maquete-abrir" href={`#/refugios/${atual.refugio.id}`}>Abrir o refúgio</a>
       </section>
 
+      <Aba painel="lista" aberto={paineis.lista} rotulo="Lista" nome="a lista dos refúgios" aoAlternar={() => alternar("lista")} />
       <ol className="maquete-fila" aria-label="Refúgios do mais quente ao mais fresco">
         {lista.map((q, i) => (
           <li key={q.refugio.id} style={{ "--i": i } as CSSProperties}>
@@ -382,6 +448,7 @@ export function Maquete({ aoFalhar }: { aoFalhar: (motivo: string) => void }) {
       </ol>
 
       <div className="maquete-vistas">
+        <div className="maquete-controles">
         <div className="segmento" role="group" aria-label="O que o mapa mostra">
           {(["colunas", "calor"] as const).map((v) => (
             <button key={v} type="button" className="segmento-botao painel-texto-tabela-forte" aria-pressed={vista === v} onClick={() => setVista(v)}>
@@ -389,7 +456,18 @@ export function Maquete({ aoFalhar }: { aoFalhar: (motivo: string) => void }) {
             </button>
           ))}
         </div>
+          <button type="button" className="maquete-botao" onClick={recolherOuMostrarTudo}>{algumAberto ? "Recolher tudo" : "Mostrar tudo"}</button>
+          <button type="button" className="maquete-botao" aria-pressed={cheia} onClick={alternarTelaCheia}>
+            <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+              <path d={cheia ? "M6 2v4H2M10 2v4h4M6 14v-4H2M10 14v-4h4" : "M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4"} />
+            </svg>
+            {cheia ? "Sair da tela cheia" : "Tela cheia"}
+          </button>
+        </div>
         {vista === "calor" ? (
+          <button type="button" className="maquete-botao" aria-expanded={legenda} onClick={() => setLegenda(!legenda)}>{legenda ? "Recolher legenda" : "Mostrar legenda"}</button>
+        ) : null}
+        {vista === "calor" && legenda ? (
           <div className="maquete-escala">
             <span className="legenda-calor-barra" aria-hidden="true" />
             <span className="maquete-escala-pontas"><span>até 26 °C</span><span>29 °C</span><span>32 °C ou mais</span></span>
@@ -398,6 +476,7 @@ export function Maquete({ aoFalhar }: { aoFalhar: (motivo: string) => void }) {
         ) : null}
       </div>
 
+      <Aba painel="horas" aberto={paineis.horas} rotulo="Horas" nome="a régua das horas" aoAlternar={() => alternar("horas")} />
       <div className="maquete-base">
         <p className="maquete-legenda">
           {vista === "colunas" ? `Altura da coluna: temperatura, de ${ESCALA_DA_COLUNA.de} a ${ESCALA_DA_COLUNA.ate} °C. ` : "Zonas estimadas a partir dos sensores dos refúgios. "}

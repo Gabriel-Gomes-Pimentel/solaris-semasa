@@ -578,3 +578,283 @@
     transition: none !important;
   }
 }
+
+/* ---------- Painéis que se recolhem e tela cheia ---------- */
+.maquete-controles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.maquete-botao,
+.maquete-aba {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--painel-alvo-toque-painel);
+  border: 0;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--painel-cor-superficie) 94%, transparent);
+  box-shadow: var(--sombra-1);
+  color: var(--painel-cor-painel-menu);
+  font: 600 13px var(--fonte);
+  cursor: pointer;
+}
+
+.maquete-botao {
+  padding: 0 14px;
+  transition: transform 260ms var(--mola), background-color 220ms ease;
+}
+
+.maquete-botao:hover {
+  background: var(--painel-cor-superficie);
+  transform: translateY(-2px);
+}
+
+.maquete svg:is(.maquete-botao svg, .maquete-aba svg) {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* A alça fica na beira do painel; o texto só aparece quando ele está recolhido. */
+.maquete-aba {
+  position: absolute;
+  z-index: 3;
+  min-width: 26px;
+  padding: 0 4px;
+  transition: right 600ms cubic-bezier(0.3, 1.1, 0.3, 1), left 600ms cubic-bezier(0.3, 1.1, 0.3, 1), padding 300ms ease;
+}
+
+.maquete-aba span {
+  display: none;
+}
+
+.maquete-aba svg {
+  transition: transform 500ms var(--mola);
+}
+
+.maquete-aba-ficha {
+  top: 150px;
+  left: 0;
+  border-radius: 0 16px 16px 0;
+}
+
+.maquete-aba-lista {
+  top: 140px;
+  right: 280px;
+  border-radius: 16px 0 0 16px;
+}
+
+.maquete-aba-lista svg {
+  transform: rotate(180deg);
+}
+
+.maquete-aba-horas {
+  bottom: 18px;
+  left: calc(50% + min(318px, 50% - 44px));
+}
+
+.maquete-aba-horas svg {
+  transform: rotate(-90deg);
+}
+
+.sem-ficha .maquete-aba-ficha,
+.sem-lista .maquete-aba-lista,
+.sem-horas .maquete-aba-horas {
+  padding: 0 14px 0 10px;
+}
+
+.sem-ficha .maquete-aba-ficha span,
+.sem-lista .maquete-aba-lista span,
+.sem-horas .maquete-aba-horas span {
+  display: inline;
+}
+
+.sem-ficha .maquete-aba-ficha svg {
+  transform: rotate(180deg);
+}
+
+.sem-lista .maquete-aba-lista {
+  right: 0;
+}
+
+.sem-lista .maquete-aba-lista svg {
+  transform: none;
+}
+
+.sem-horas .maquete-aba-horas {
+  bottom: 10px;
+  left: calc(50% - 48px);
+  border-radius: 99px;
+}
+
+.sem-horas .maquete-aba-horas svg {
+  transform: rotate(90deg);
+}
+
+.maquete-ficha,
+.maquete-fila {
+  transition: transform 600ms cubic-bezier(0.3, 1.1, 0.3, 1), opacity 350ms ease, visibility 0s;
+}
+
+.maquete-regua {
+  transition: transform 600ms cubic-bezier(0.3, 1.1, 0.3, 1), opacity 350ms ease, visibility 0s, background-color 280ms ease, box-shadow 280ms ease;
+}
+
+.maquete-legenda {
+  transition: transform 600ms cubic-bezier(0.3, 1.1, 0.3, 1);
+}
+
+.sem-ficha .maquete-ficha {
+  transform: translateX(calc(-100% - 60px));
+}
+
+.sem-lista .maquete-fila {
+  transform: translateX(calc(100% + 40px));
+}
+
+.sem-horas .maquete-regua {
+  transform: translateY(160%);
+}
+
+/* Recolhido some também para o teclado e o leitor de tela, depois que termina de sair. */
+.sem-ficha .maquete-ficha,
+.sem-lista .maquete-fila,
+.sem-horas .maquete-regua {
+  opacity: 0;
+  visibility: hidden;
+  transition-delay: 0s, 0s, 600ms;
+}
+
+.sem-ficha .maquete-ficha > * {
+  pointer-events: none;
+}
+
+/* O aviso de origem e de alerta continua à vista, rente à base. */
+.sem-horas .maquete-legenda {
+  transform: translateY(14px);
+}
+
+.sem-ficha .maquete-veu {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ceu) 85%, transparent) 0, transparent 20%);
+}
+
+/* Tela cheia: o mapa toma a janela, o menu some e os painéis sobem. */
+.maquete-cheia {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  width: 100%;
+  height: 100dvh;
+  min-height: 0;
+}
+
+.painel:has(.maquete-cheia) .topo {
+  display: none;
+}
+
+.painel .maquete-cheia .maquete-vistas {
+  top: 16px;
+}
+
+.painel .maquete-cheia .maquete-ficha,
+.painel .maquete-cheia .maquete-aba-ficha {
+  top: 40px;
+}
+
+.painel .maquete-cheia .maquete-fila,
+.painel .maquete-cheia .maquete-aba-lista {
+  top: 72px;
+}
+
+.painel:has(.maquete) .maquete-cheia:has(.maquete-escala) :is(.maquete-fila, .maquete-aba-lista) {
+  top: 250px;
+}
+
+.maquete-cheia.sem-ficha .maquete-veu {
+  background: none;
+}
+
+/* A legenda das zonas empurra a lista para baixo (a regra de largura média está no tema). */
+.maquete:has(.maquete-escala) .maquete-fila,
+.maquete:has(.maquete-escala) .maquete-aba-lista {
+  top: 296px;
+}
+
+@media (max-width: 900px) {
+  .maquete-cheia {
+    overflow-y: auto;
+  }
+
+  .maquete-cheia .maquete-mapa {
+    height: calc(100dvh - 120px);
+  }
+
+  /* No celular as alças viram botões entre o mapa e cada painel. */
+  .maquete-aba,
+  .sem-ficha .maquete-aba-ficha,
+  .sem-lista .maquete-aba-lista,
+  .sem-horas .maquete-aba-horas {
+    position: static;
+    align-self: center;
+    padding: 0 16px 0 12px;
+    border-radius: 99px;
+  }
+
+  .maquete-aba span {
+    display: inline;
+  }
+
+  /* Seta para cima recolhe; para baixo, mostra. */
+  .maquete .maquete-aba svg {
+    transform: rotate(90deg);
+  }
+
+  .maquete.sem-ficha .maquete-aba-ficha svg,
+  .maquete.sem-lista .maquete-aba-lista svg,
+  .maquete.sem-horas .maquete-aba-horas svg {
+    transform: rotate(-90deg);
+  }
+
+  .maquete-aba-horas {
+    order: 2;
+    z-index: 3;
+    margin: 8px 0 34px;
+  }
+
+  .maquete-aba-ficha {
+    order: 3;
+    margin-top: 10px;
+  }
+
+  .maquete-aba-lista {
+    order: 4;
+    margin: 10px 0;
+  }
+
+  .sem-ficha .maquete-ficha,
+  .sem-lista .maquete-fila,
+  .sem-horas .maquete-regua {
+    display: none;
+  }
+
+  .sem-horas .maquete-legenda {
+    transform: none;
+  }
+
+  .maquete-controles {
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-animacoes="ligadas"]) .maquete-aba,
+  :root:not([data-animacoes="ligadas"]) .maquete-botao {
+    transition: none;
+  }
+}

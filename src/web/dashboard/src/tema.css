@@ -907,12 +907,17 @@ body .painel-texto-rotulo-pequeno {
 
 @media (min-width: 901px) and (max-width: 1180px) {
   .painel:has(.maquete) .maquete-ficha,
-  .painel:has(.maquete) .maquete-fila {
+  .painel:has(.maquete) .maquete-fila,
+  .painel:has(.maquete) .maquete-aba {
     top: 200px;
   }
 
-  .painel:has(.maquete) .maquete:has(.maquete-escala) .maquete-fila {
-    top: 320px;
+  .painel:has(.maquete) .maquete-aba-horas {
+    top: auto;
+  }
+
+  .painel:has(.maquete) .maquete:has(.maquete-escala) :is(.maquete-fila, .maquete-aba-lista) {
+    top: 354px;
   }
 }
 
