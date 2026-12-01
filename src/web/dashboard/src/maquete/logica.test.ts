@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { AGORA, historico, refugios } from "@solaris/compartilhado";
 import { todasAsLinhas } from "../refugios/logica.ts";
-import { ATRASO_NA_RELEITURA_MIN, alturaDaColuna, envoltoria, instanteDe, minutoDe, primeiroMinuto, quadroDe, quadros, sol, sombraDe } from "./logica.ts";
+import { ATRASO_NA_RELEITURA_MIN, alturaDaColuna, envoltoria, instanteDe, logoNoChao, minutoDe, primeiroMinuto, quadroDe, quadros, sol, sombraDe } from "./logica.ts";
 import { QUADRO_LENTO_MS, ehDesenhoPorSoftware, modoInicial, motivoDaLeve } from "./preferencia.ts";
 import { cantosDe } from "./zonas.ts";
 
@@ -88,5 +88,23 @@ describe("zonas de calor", () => {
     expect(ne[0]).toBeGreaterThan(-46.49);
     expect(no[1]).toBeGreaterThan(-23.65);
     expect(se[1]).toBeLessThan(-23.7);
+  });
+});
+
+describe("a logo no chão", () => {
+  it("cada peça fecha o contorno, cabe na largura e o sol fica no refúgio", () => {
+    const p = logoNoChao(-46.53, -23.66, 120);
+    const metros = (a: number, b: number) => Math.abs(a - b) * 101_900;
+    for (const anel of Object.values(p)) {
+      expect(anel.length).toBeGreaterThan(20);
+      expect(anel[0]![0]).toBeCloseTo(anel.at(-1)![0], 9);
+      expect(anel.every(([x]) => metros(x, -46.53) <= 121)).toBe(true);
+    }
+    const centro = p.sol.slice(0, -1).reduce((s, [x, y]) => [s[0]! + x / 24, s[1]! + y / 24], [0, 0]);
+    expect(centro[0]).toBeCloseTo(-46.53, 6);
+    expect(centro[1]).toBeCloseTo(-23.66, 6);
+    // Como na marca, a copa fica a oeste e acima do sol.
+    expect(Math.min(...p.copa.map(([x]) => x))).toBeLessThan(-46.53);
+    expect(Math.max(...p.copa.map(([, y]) => y))).toBeGreaterThan(-23.66);
   });
 });

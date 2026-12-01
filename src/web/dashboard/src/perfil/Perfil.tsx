@@ -10,6 +10,7 @@ import { MODO_BANCO, salvarNomeNoBanco, trocarSenhaNoBanco } from "../dados/banc
 import { TEMPO_DE_SESSAO_MS, type Sessao } from "../acesso/autenticacao.ts";
 import { validarNome, validarSenha, type ErrosDeSenha } from "./logica.ts";
 import { AjustesDaTela } from "./AjustesDaTela.tsx";
+import { Aparencia } from "./Aparencia.tsx";
 
 const indice = (n: number): CSSProperties => ({ "--i": n }) as CSSProperties;
 
@@ -78,6 +79,7 @@ export function Perfil({ sessao, aoMudarNome }: Props) {
       </header>
 
       <div className="revela" style={indice(1)}>
+        <Aparencia />
         <AjustesDaTela />
       </div>
 

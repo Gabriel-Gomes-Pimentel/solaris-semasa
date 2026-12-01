@@ -5,6 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Solaris — Painel de acompanhamento dos refúgios climáticos</title>
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <!-- O tema antes do primeiro desenho, para a tela não piscar clara (o mesmo cálculo de src/tema.ts). -->
+    <script>
+      try {
+        var t = localStorage.getItem("solaris.tema");
+        document.documentElement.dataset.tema = t === "escuro" || (t !== "claro" && matchMedia("(prefers-color-scheme: dark)").matches) ? "escuro" : "claro";
+      } catch (e) {}
+    </script>
     <!-- Fontes do dashboard: Fraunces (nome e títulos, como na marca) e Bricolage Grotesque. Sem internet, usa a do sistema. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

@@ -15,6 +15,7 @@
   --fonte-titulo: "Fraunces", Georgia, serif;
   --mola: cubic-bezier(0.2, 1.35, 0.35, 1);
   --transicao: 320ms var(--curva);
+  --tinta-forte: var(--painel-cor-painel-menu);
 }
 
 body,
@@ -36,7 +37,7 @@ body .painel-texto-secao {
   font-family: var(--fonte-titulo);
   font-variation-settings: "SOFT" 100;
   font-weight: 600;
-  color: var(--painel-cor-painel-menu);
+  color: var(--tinta-forte);
 }
 
 /* Os números grandes na largura normal da fonte, com folga entre as letras e as palavras. */
@@ -51,7 +52,7 @@ body .painel-texto-indicador {
 
 /* A cor de Grave e de Atenção no número continua valendo. */
 body .painel-texto-indicador:not(.texto-grave, .texto-atencao) {
-  color: var(--painel-cor-painel-menu);
+  color: var(--tinta-forte);
 }
 
 .indicadores > .cartao {
@@ -128,7 +129,7 @@ body .painel-texto-rotulo-pequeno {
   display: flex;
   align-items: center;
   gap: 10px;
-  color: var(--painel-cor-painel-menu);
+  color: var(--tinta-forte);
   text-decoration: none;
 }
 
@@ -223,7 +224,7 @@ body .painel-texto-rotulo-pequeno {
   position: absolute;
   inset: 0;
   border-radius: 99px;
-  background: var(--painel-cor-fundo);
+  background: var(--painel-cor-texto-sobre-menu);
 }
 
 .topo-rotulo {
@@ -326,7 +327,7 @@ body .painel-texto-rotulo-pequeno {
 
 .visao-titulo {
   margin: 0 0 var(--painel-espaco-3);
-  color: var(--painel-cor-painel-menu);
+  color: var(--tinta-forte);
 }
 
 .conteudo-interno:has(.maquete) > .visao-aviso {
@@ -344,7 +345,7 @@ body .painel-texto-rotulo-pequeno {
 }
 
 .cabecalho h1 {
-  color: var(--painel-cor-painel-menu);
+  color: var(--tinta-forte);
   font-size: 40px;
   line-height: 1.1;
 }
@@ -430,7 +431,7 @@ body .painel-texto-rotulo-pequeno {
 
 .tabela thead th {
   border-bottom: 2px solid var(--painel-cor-superficie-suave);
-  color: var(--painel-cor-painel-menu);
+  color: var(--tinta-forte);
   font-weight: 700;
 }
 
@@ -443,7 +444,7 @@ body .painel-texto-rotulo-pequeno {
 }
 
 .link-linha {
-  color: var(--painel-cor-painel-menu);
+  color: var(--tinta-forte);
   font-weight: 700;
   text-decoration-color: var(--painel-cor-destaque);
   text-decoration-thickness: 2px;
@@ -615,7 +616,7 @@ body .painel-texto-rotulo-pequeno {
   place-content: center;
   justify-items: center;
   gap: 6px;
-  background: #eff4ea;
+  background: var(--painel-cor-fundo);
   cursor: pointer;
 }
 
@@ -626,7 +627,7 @@ body .painel-texto-rotulo-pequeno {
 
 .abertura-nome {
   margin: 0;
-  color: var(--painel-cor-painel-menu);
+  color: var(--tinta-forte);
   font-family: var(--fonte-titulo);
   font-variation-settings: "SOFT" 100;
   font-size: clamp(56px, 11vw, 96px);
@@ -776,7 +777,7 @@ body .painel-texto-rotulo-pequeno {
 
 .vg-nome {
   justify-self: start;
-  color: var(--painel-cor-painel-menu);
+  color: var(--tinta-forte);
   font-weight: 700;
   text-decoration-color: var(--painel-cor-destaque);
   text-decoration-thickness: 2px;

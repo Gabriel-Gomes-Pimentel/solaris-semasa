@@ -30,8 +30,8 @@ export function Logo({ className = "", formar = false, repetir = false, titulo }
     <svg className={classes} viewBox={CAIXA} role={titulo ? "img" : undefined} aria-label={titulo} aria-hidden={titulo ? undefined : true} focusable="false">
       <defs>
         <linearGradient id={`${id}copa`} x1="0.8" y1="0" x2="0.1" y2="1">
-          <stop offset="0" stopColor="#0d7440" />
-          <stop offset="1" stopColor="#07422a" />
+          <stop offset="0" style={{ stopColor: "var(--logo-copa-1, #0d7440)" }} />
+          <stop offset="1" style={{ stopColor: "var(--logo-copa-2, #07422a)" }} />
         </linearGradient>
         <linearGradient id={`${id}sol`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#f79b26" />
@@ -39,8 +39,8 @@ export function Logo({ className = "", formar = false, repetir = false, titulo }
         </linearGradient>
       </defs>
       <path className="logo-copa" d={PECAS.copa} fill={`url(#${id}copa)`} />
-      <path className="logo-folha" d={PECAS.folha} fill="#0f6f44" />
-      <path className="logo-colina" d={PECAS.colina} fill="#27925a" />
+      <path className="logo-folha" d={PECAS.folha} style={{ fill: "var(--logo-folha, #0f6f44)" }} />
+      <path className="logo-colina" d={PECAS.colina} style={{ fill: "var(--logo-colina, #27925a)" }} />
       <circle className="logo-sol" {...PECAS.sol} fill={`url(#${id}sol)`} />
     </svg>
   );

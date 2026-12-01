@@ -11,6 +11,7 @@ import { camadaDeCalor } from "@solaris/compartilhado/calor-leaflet";
 import { precisamDeAtencao, type LinhaRefugio } from "./logica.ts";
 import { DESENHO_DO_NIVEL, SeloNivel, SeloStatus } from "./Selos.tsx";
 import contorno from "./limite-santo-andre.json";
+import { useTemaEscuro } from "../tema.ts";
 
 /** Os anéis do município em [latitude, longitude], que é a ordem do Leaflet. */
 const ANEIS = contorno.map((anel) => anel.map(([lng, lat]) => [lat!, lng!] as [number, number]));
@@ -63,6 +64,7 @@ export function Mapa({ linhas, modo }: Props) {
   const l = selecionada.refugio.leitura;
   const t = temperaturaAtual(selecionada);
   const atencao = precisamDeAtencao(linhas);
+  const escuro = useTemaEscuro();
 
   const caixa = useRef<HTMLDivElement>(null);
   const mapa = useRef<L.Map | null>(null);
@@ -139,7 +141,7 @@ export function Mapa({ linhas, modo }: Props) {
     return () => {
       calor.remove();
     };
-  }, [estados, modo]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [estados, modo, escuro]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // A escolhida ganha destaque (só a classe muda, para o foco do teclado não se perder).
   useEffect(() => {

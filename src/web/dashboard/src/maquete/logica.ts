@@ -5,6 +5,7 @@
  */
 import { AGORA, calcularNivel, historico, refugios, type Nivel, type Refugio, type StatusDispositivo } from "@solaris/compartilhado";
 import { montarLinha, umidadeQueExplica } from "../refugios/logica.ts";
+import { PECAS } from "../marca/Logo.tsx";
 
 const MINUTO = 60_000;
 const FUSO_MS = 3 * 60 * MINUTO; // Brasília, UTC−3
@@ -126,4 +127,47 @@ export function sombraDe(anel: Ponto[], alturaM: number, posicao: { altura: numb
   const dx = (comprimento * Math.sin(direcao)) / GRAU_LON;
   const dy = (comprimento * Math.cos(direcao)) / GRAU_LAT;
   return envoltoria([...anel, ...anel.map(([x, y]): Ponto => [x + dx, y + dy])]);
+}
+
+/** Os pontos de um traçado da logo (só M, C e Z), com cada curva repartida em trechos retos. */
+function pontosDoTracado(d: string, partes = 8): Ponto[] {
+  const itens = d.match(/[MCZ]|-?\d+(\.\d+)?/g) ?? [];
+  const pontos: Ponto[] = [];
+  let i = 0;
+  let comando = "";
+  const numero = () => Number(itens[i++]);
+  while (i < itens.length) {
+    if (/[MCZ]/.test(itens[i]!)) comando = itens[i++]!;
+    if (comando === "M") pontos.push([numero(), numero()]);
+    else if (comando === "C") {
+      const [x0, y0] = pontos.at(-1)!;
+      const [x1, y1, x2, y2, x3, y3] = [numero(), numero(), numero(), numero(), numero(), numero()];
+      for (let k = 1; k <= partes; k++) {
+        const t = k / partes;
+        const u = 1 - t;
+        pontos.push([u ** 3 * x0 + 3 * u * u * t * x1 + 3 * u * t * t * x2 + t ** 3 * x3, u ** 3 * y0 + 3 * u * u * t * y1 + 3 * u * t * t * y2 + t ** 3 * y3]);
+      }
+    }
+  }
+  return pontos;
+}
+
+const DESENHO = {
+  copa: pontosDoTracado(PECAS.copa),
+  folha: pontosDoTracado(PECAS.folha),
+  colina: pontosDoTracado(PECAS.colina),
+  sol: Array.from({ length: 25 }, (_, i): Ponto => [PECAS.sol.cx + PECAS.sol.r * Math.cos((i / 24) * 2 * Math.PI), PECAS.sol.cy + PECAS.sol.r * Math.sin((i / 24) * 2 * Math.PI)]),
+};
+
+export type PecaDaLogo = keyof typeof DESENHO;
+
+/**
+ * A logo deitada no chão, com `largura` em metros e o norte para cima. O centro do sol cai no ponto do refúgio: é dele que
+ * sobe a coluna da temperatura.
+ */
+export function logoNoChao(lon: number, lat: number, largura: number): Record<PecaDaLogo, Ponto[]> {
+  const metros = largura / 1130; // metros por unidade do desenho
+  const noChao = ([x, y]: Ponto): Ponto => [lon + ((x - PECAS.sol.cx) * metros) / GRAU_LON, lat - ((y - PECAS.sol.cy) * metros) / GRAU_LAT];
+  const fechar = (p: Ponto[]) => [...p, p[0]!].map(noChao);
+  return { copa: fechar(DESENHO.copa), folha: fechar(DESENHO.folha), colina: fechar(DESENHO.colina), sol: DESENHO.sol.map(noChao) };
 }

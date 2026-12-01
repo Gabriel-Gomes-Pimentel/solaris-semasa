@@ -12,10 +12,13 @@ import { haQuanto } from "../refugios/logica.ts";
 import { ORIGEM_DOS_DADOS } from "../dados/banco.ts";
 import { dataBr } from "../dispositivos/Dispositivos.tsx";
 import {
-  ESCALA_DA_COLUNA, alturaDaColuna, base, horaDoMinuto, instanteDe, minutoDe, parteDaEscala, primeiroMinuto, quadros, sol, sombraDe, type Ponto, type Quadro,
+  ESCALA_DA_COLUNA, alturaDaColuna, horaDoMinuto, instanteDe, minutoDe, parteDaEscala, primeiroMinuto, logoNoChao, quadros, sol, sombraDe, type PecaDaLogo, type Ponto, type Quadro,
 } from "./logica.ts";
 import "./maquete.css";
 import { desenharZonas } from "./zonas.ts";
+import { paletaDe, type Paleta } from "./paleta.ts";
+import contorno from "../refugios/limite-santo-andre.json";
+import { useTemaEscuro } from "../tema.ts";
 import { Logo } from "../marca/Logo.tsx";
 import { menosMovimento } from "../movimento.ts";
 
@@ -36,7 +39,14 @@ const graus = (v: number | null) => (v === null ? "—" : `${formatarNumero(v)}�
 const token = (nome: string) => getComputedStyle(document.documentElement).getPropertyValue(`--painel-cor-${nome}`).trim();
 const corDe = (q: Quadro) => token(q.status !== "online" ? "sem-nivel" : q.nivel === "atencao" ? "atencao" : q.nivel === "grave" ? "grave" : "confortavel");
 
-function estilo(): StyleSpecification {
+/** O que fica fora de Santo André: o mundo com a cidade recortada. */
+const FORA_DA_CIDADE = {
+  type: "Feature" as const, properties: {},
+  geometry: { type: "Polygon" as const, coordinates: [[[-180, -85], [180, -85], [180, 85], [-180, 85], [-180, -85]], ...contorno] },
+};
+const LIMITE_DA_CIDADE = { type: "Feature" as const, properties: {}, geometry: { type: "MultiLineString" as const, coordinates: contorno } };
+
+function estilo(p: Paleta): StyleSpecification {
   const largura = ["interpolate", ["exponential", 1.6], ["zoom"], 12, 0.6, 17, 11];
   return {
     version: 8,
@@ -45,31 +55,57 @@ function estilo(): StyleSpecification {
       omt: { type: "vector", url: "https://tiles.openfreemap.org/planet" },
       sombras: { type: "geojson", data: VAZIO },
       colunas: { type: "geojson", data: VAZIO },
+      fora: { type: "geojson", data: FORA_DA_CIDADE },
+      limite: { type: "geojson", data: LIMITE_DA_CIDADE },
     },
     layers: [
-      { id: "chao", type: "background", paint: { "background-color": "#e2e4dc" } },
-      { id: "verde", type: "fill", source: "omt", "source-layer": "park", paint: { "fill-color": "#b9cdb0" } },
-      { id: "mato", type: "fill", source: "omt", "source-layer": "landcover", filter: ["in", "class", "grass", "wood"], paint: { "fill-color": "#c2d2b8" } },
-      { id: "agua", type: "fill", source: "omt", "source-layer": "water", paint: { "fill-color": "#a7bfd0" } },
-      { id: "ruas", type: "line", source: "omt", "source-layer": "transportation", paint: { "line-color": "#fbfbf8", "line-width": largura as never } },
-      { id: "sombras", type: "fill", source: "sombras", paint: { "fill-color": "#1d2447", "fill-opacity": 0.2, "fill-antialias": false } },
+      { id: "chao", type: "background", paint: { "background-color": p.chao } },
+      { id: "verde", type: "fill", source: "omt", "source-layer": "park", paint: { "fill-color": p.parque } },
+      { id: "mato", type: "fill", source: "omt", "source-layer": "landcover", filter: ["in", "class", "grass", "wood"], paint: { "fill-color": p.mato } },
+      { id: "agua", type: "fill", source: "omt", "source-layer": "water", paint: { "fill-color": p.agua } },
+      { id: "ruas", type: "line", source: "omt", "source-layer": "transportation", paint: { "line-color": p.rua, "line-width": largura as never } },
+      { id: "fora", type: "fill", source: "fora", paint: { "fill-color": p.fora, "fill-opacity": 0.66 } },
+      { id: "limite-brilho", type: "line", source: "limite", paint: { "line-color": p.limite, "line-width": 14, "line-blur": 9, "line-opacity": 0.5 } },
+      { id: "limite", type: "line", source: "limite", paint: { "line-color": p.limite, "line-width": 2.5 } },
+      { id: "sombras", type: "fill", source: "sombras", paint: { "fill-color": p.sombra, "fill-opacity": 0.2, "fill-antialias": false } },
       {
         id: "nomes", type: "symbol", source: "omt", "source-layer": "transportation_name", minzoom: 15.5,
         layout: { "symbol-placement": "line", "text-field": ["get", "name"], "text-font": ["Noto Sans Regular"], "text-size": 11 },
-        paint: { "text-color": "#4a5158", "text-halo-color": "#fbfbf8", "text-halo-width": 1.4 },
+        paint: { "text-color": p.nomeDaRua, "text-halo-color": p.rua, "text-halo-width": 1.4 },
       },
       {
         id: "predios", type: "fill-extrusion", source: "omt", "source-layer": "building", minzoom: 13,
         paint: {
-          "fill-extrusion-color": "#f8f8f4",
+          "fill-extrusion-color": p.predio,
           "fill-extrusion-height": ["interpolate", ["linear"], ["zoom"], 13, 0, 14.2, ["coalesce", ["get", "render_height"], 5]],
           "fill-extrusion-opacity": 0.92,
         },
       },
-      { id: "colunas", type: "fill-extrusion", source: "colunas", paint: { "fill-extrusion-color": ["get", "cor"], "fill-extrusion-height": ["get", "altura"], "fill-extrusion-opacity": 0.95 } },
+      { id: "colunas", type: "fill-extrusion", source: "colunas", paint: { "fill-extrusion-color": ["get", "cor"], "fill-extrusion-height": ["get", "altura"], "fill-extrusion-opacity": 0.96 } },
     ],
   };
 }
+
+/** Troca as cores de um mapa já desenhado (hora do dia ou tema). */
+function pintar(m: Mapa3D, p: Paleta): void {
+  const cores: [string, Parameters<Mapa3D["setPaintProperty"]>[1], string][] = [
+    ["chao", "background-color", p.chao], ["verde", "fill-color", p.parque], ["mato", "fill-color", p.mato], ["agua", "fill-color", p.agua],
+    ["ruas", "line-color", p.rua], ["fora", "fill-color", p.fora], ["limite-brilho", "line-color", p.limite], ["limite", "line-color", p.limite],
+    ["sombras", "fill-color", p.sombra], ["nomes", "text-color", p.nomeDaRua], ["nomes", "text-halo-color", p.rua], ["predios", "fill-extrusion-color", p.predio],
+  ];
+  for (const [camada, propriedade, cor] of cores) m.setPaintProperty(camada, propriedade, cor);
+  m.setSky({ "sky-color": p.ceu, "horizon-color": p.horizonte, "fog-color": p.horizonte, "sky-horizon-blend": 0.7, "horizon-fog-blend": 0.7, "fog-ground-blend": 0.82 });
+}
+
+/** A logo no chão: largura em metros (a do refúgio escolhido é maior) e a altura de cada peça verde. */
+const LARGURA_DA_LOGO = 120;
+const LARGURA_DA_LOGO_ESCOLHIDA = 175;
+const ALTURA_DA_PECA = [14, 10, 7];
+const PECAS_VERDES: PecaDaLogo[] = ["copa", "folha", "colina"];
+/** A logo se forma: um refúgio depois do outro, e em cada um as peças em ordem, com o sol (a coluna) por último. */
+const ATRASO_POR_REFUGIO_MS = 70;
+const ATRASO_POR_PECA_MS = 230;
+const CRESCIMENTO_MS = 650;
 
 /** Os painéis sobre o mapa, que se recolhem um a um ou todos de uma vez. */
 type Painel = "ficha" | "lista" | "horas";
@@ -116,11 +152,18 @@ function Contador({ valor, calmo }: { valor: number; calmo: boolean }) {
 
 export function Maquete({ aoFalhar }: { aoFalhar: (motivo: string) => void }) {
   const [calmo] = useState(menosMovimento);
+  const escuro = useTemaEscuro();
   const agora = Date.parse(AGORA);
   const fim = minutoDe(agora);
   const [volta, setVolta] = useState<number | null>(null); // `null` = agora
   const [tocando, setTocando] = useState(false);
   const [vista, setVista] = useState<"colunas" | "calor">("colunas");
+  // A lista entra deslizando só uma vez: depois, mudar de ordem não pode fazer os nomes sumirem e voltarem.
+  const [listaChegou, setListaChegou] = useState(false);
+  useEffect(() => {
+    const espera = window.setTimeout(() => setListaChegou(true), 2200);
+    return () => window.clearTimeout(espera);
+  }, []);
   const [paineis, setPaineis] = useState(TODOS_OS_PAINEIS);
   const [legenda, setLegenda] = useState(true);
   const [cheia, setCheia] = useState(false);
@@ -164,8 +207,8 @@ export function Maquete({ aoFalhar }: { aoFalhar: (motivo: string) => void }) {
   const marcadores = useRef(new globalThis.Map<string, Marker>());
   const alturas = useRef<Record<string, number>>({});
   const visiveis: Visiveis = { ...paineis, cheia };
-  const dados = useRef({ lista, escolhido, instante, vista, visiveis });
-  dados.current = { lista, escolhido, instante, vista, visiveis };
+  const dados = useRef({ lista, escolhido, instante, vista, visiveis, escuro });
+  dados.current = { lista, escolhido, instante, vista, visiveis, escuro };
   const falhar = useRef(aoFalhar);
   falhar.current = aoFalhar;
   const orbita = useRef(0);
@@ -195,7 +238,7 @@ export function Maquete({ aoFalhar }: { aoFalhar: (motivo: string) => void }) {
     let m: Mapa3D;
     try {
       m = new Mapa3D({
-        container: caixa.current!, style: estilo(), center: CENTRO, zoom: 12.4, pitch: calmo ? 55 : 0, bearing: -48, maxPitch: 70,
+        container: caixa.current!, style: estilo(paletaDe(dados.current.escuro, "dia")), center: CENTRO, zoom: 12.4, pitch: calmo ? 55 : 0, bearing: -48, maxPitch: 70,
         attributionControl: false, canvasContextAttributes: { antialias: true },
       });
     } catch {
@@ -224,6 +267,7 @@ export function Maquete({ aoFalhar }: { aoFalhar: (motivo: string) => void }) {
       pararOrbita();
       marcas.clear();
       mapa.current = null;
+      inicioDaFormacao.current = null; // um mapa novo forma as logos de novo
       setPronto(false); // um mapa novo só é desenhado depois de carregar o dele
       m.remove();
     };
@@ -255,29 +299,56 @@ export function Maquete({ aoFalhar }: { aoFalhar: (motivo: string) => void }) {
     }
   });
 
-  // As colunas sobem e descem até a altura da hora.
-  const assinatura = lista.map((q) => `${q.refugio.id}:${q.temperatura}:${q.status}:${q.nivel}`).sort().join("|") + escolhido;
+  // A logo no chão de cada refúgio e a coluna que sai do sol dela, até a altura da hora.
+  const assinatura = lista.map((q) => `${q.refugio.id}:${q.temperatura}:${q.status}:${q.nivel}`).sort().join("|") + escolhido + escuro;
+  const inicioDaFormacao = useRef<number | null>(null);
+  const desenhos = useRef(new globalThis.Map<string, ReturnType<typeof logoNoChao>>());
+  useEffect(() => {
+    const m = mapa.current;
+    if (!m || !pronto) return;
+    // Uma clareira em volta de cada refúgio, para a logo aparecer entre as construções.
+    m.setFilter("predios", [">", ["distance", { type: "MultiPoint", coordinates: dados.current.lista.map((q) => [q.refugio.longitude, q.refugio.latitude]) }], 70]);
+  }, [pronto, lista.length]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!pronto) return;
     let quadro = 0;
-    const passo = () => {
+    const passo = (agoraMs: number) => {
+      const { lista: todos, escolhido: id, vista: atualDaVista, escuro: noEscuro } = dados.current;
+      inicioDaFormacao.current ??= agoraMs;
+      const passado = agoraMs - inicioDaFormacao.current;
+      const cores = paletaDe(noEscuro, "dia").logo;
+      // A ordem de formação não muda quando a lista se reordena pela temperatura.
+      const ordem = todos.map((q) => q.refugio.id).sort();
       let falta = false;
-      const features = dados.current.lista.map((q) => {
-        // Nas zonas de calor as colunas descem até o chão.
-        const alvo = dados.current.vista === "calor" ? 0 : alturaDaColuna(q.temperatura);
+      const features = todos.flatMap((q) => {
+        const ativo = q.refugio.id === id;
+        const largura = ativo ? LARGURA_DA_LOGO_ESCOLHIDA : LARGURA_DA_LOGO;
+        const chave = `${q.refugio.id}:${largura}`;
+        let logo = desenhos.current.get(chave);
+        if (!logo) desenhos.current.set(chave, (logo = logoNoChao(q.refugio.longitude, q.refugio.latitude, largura)));
+        const crescido = (peca: number) => {
+          if (calmo) return 1;
+          const k = Math.min(1, Math.max(0, (passado - ordem.indexOf(q.refugio.id) * ATRASO_POR_REFUGIO_MS - peca * ATRASO_POR_PECA_MS) / CRESCIMENTO_MS));
+          falta ||= k < 1;
+          return 1 - (1 - k) ** 3;
+        };
+        // Nas zonas de calor tudo desce até o chão.
+        const calor = atualDaVista === "calor";
+        const alvo = calor ? 0 : alturaDaColuna(q.temperatura) * crescido(3);
         const antes = alturas.current[q.refugio.id] ?? 0;
-        const depois = calmo || Math.abs(alvo - antes) < 0.5 ? alvo : antes + (alvo - antes) * 0.12;
+        const depois = calmo || Math.abs(alvo - antes) < 0.5 ? alvo : antes + (alvo - antes) * 0.14;
         falta ||= depois !== alvo;
         alturas.current[q.refugio.id] = depois;
-        return {
-          type: "Feature" as const, properties: { cor: corDe(q), altura: depois },
-          geometry: { type: "Polygon" as const, coordinates: [base(q.refugio.longitude, q.refugio.latitude, q.refugio.id === dados.current.escolhido ? 30 : 20)] },
-        };
+        const pecas = PECAS_VERDES.map((peca, k) => ({ anel: logo[peca], cor: cores[k]!, altura: calor ? 0 : ALTURA_DA_PECA[k]! * (ativo ? 1.4 : 1) * crescido(k) }));
+        return [...pecas, { anel: logo.sol, cor: corDe(q), altura: depois }]
+          .filter((x) => x.altura > 0.3)
+          .map((x) => ({ type: "Feature" as const, properties: { cor: x.cor, altura: x.altura }, geometry: { type: "Polygon" as const, coordinates: [x.anel] } }));
       });
       mapa.current?.getSource<GeoJSONSource>("colunas")?.setData({ type: "FeatureCollection", features });
       if (falta) quadro = requestAnimationFrame(passo);
     };
-    const espera = window.setTimeout(() => (quadro = requestAnimationFrame(passo)), calmo || Object.keys(alturas.current).length ? 0 : 1600);
+    // A primeira formação espera a câmera começar a descer.
+    const espera = window.setTimeout(() => (quadro = requestAnimationFrame(passo)), calmo || inicioDaFormacao.current !== null ? 0 : 1600);
     return () => {
       window.clearTimeout(espera);
       cancelAnimationFrame(quadro);
@@ -305,7 +376,7 @@ export function Maquete({ aoFalhar }: { aoFalhar: (motivo: string) => void }) {
       m.addLayer({ id: "zonas", type: "raster", source: "zonas", paint: { "raster-opacity": 0, "raster-opacity-transition": { duration: calmo ? 0 : 900 }, "raster-fade-duration": 0 } }, "nomes");
     }
     m.setPaintProperty("zonas", "raster-opacity", 1);
-  }, [vista, calorDaHora, pronto, calmo]);
+  }, [vista, calorDaHora, pronto, calmo, escuro]);
 
   // Ao trocar de vista a câmera se afasta para as zonas, ou volta ao refúgio escolhido.
   const primeiraVista = useRef(true);
@@ -334,19 +405,17 @@ export function Maquete({ aoFalhar }: { aoFalhar: (motivo: string) => void }) {
     return () => window.clearTimeout(espera);
   }, [paineis, cheia, calmo]);
 
-  // A hora muda o sol: luz, sombras e o tom do chão.
+  // A hora muda o sol (luz e sombras) e, com o tema, as cores da cidade e do céu.
   useEffect(() => {
     const m = mapa.current;
     if (!m || !pronto || !m.getLayer("predios")) return; // sem as camadas, o estilo ainda não carregou
     const s = sol(instante);
-    // Noite, sol baixo ou dia: o chão, as construções e a luz mudam juntos.
-    const [chao, predio, luz] = s.altura <= 0 ? ["#b9bdca", "#d6d9e4", "#c3ccff"] : s.altura < 25 ? ["#e6e1d9", "#fbf8f2", "#ffedd8"] : ["#e2e4dc", "#f8f8f4", "#ffffff"];
-    m.setPaintProperty("chao", "background-color", chao);
-    m.setPaintProperty("predios", "fill-extrusion-color", predio);
-    m.setLight({ anchor: "map", position: [1.4, s.azimute, Math.min(80, Math.max(20, 90 - s.altura))], color: luz, intensity: 0.45 });
+    const p = paletaDe(escuro, s.altura <= 0 ? "noite" : s.altura < 25 ? "manha" : "dia");
+    pintar(m, p);
+    m.setLight({ anchor: "map", position: [1.4, s.azimute, Math.min(80, Math.max(20, 90 - s.altura))], color: p.luz, intensity: 0.45 });
     const espera = window.setTimeout(() => sombrear.current(), 80);
     return () => window.clearTimeout(espera);
-  }, [instante, pronto]);
+  }, [instante, pronto, escuro]);
 
   // Escolher um refúgio leva a câmera até ele, que depois gira devagar por alguns segundos.
   useEffect(() => {
@@ -434,7 +503,7 @@ export function Maquete({ aoFalhar }: { aoFalhar: (motivo: string) => void }) {
       <Aba painel="lista" aberto={paineis.lista} rotulo="Lista" nome="a lista dos refúgios" aoAlternar={() => alternar("lista")} />
       <div className="maquete-fila">
         <p className="maquete-fila-topo">Refúgios · {lista.length}</p>
-        <ol aria-label="Refúgios do mais quente ao mais fresco">
+        <ol className={listaChegou ? "assentada" : undefined} aria-label="Refúgios do mais quente ao mais fresco">
         {lista.map((q, i) => (
           <li key={q.refugio.id} style={{ "--i": i } as CSSProperties}>
             <button type="button" className={classeDe(q)} aria-pressed={q.refugio.id === atual.refugio.id} onClick={() => setEscolhido(q.refugio.id)}>
@@ -482,7 +551,7 @@ export function Maquete({ aoFalhar }: { aoFalhar: (motivo: string) => void }) {
       <Aba painel="horas" aberto={paineis.horas} rotulo="Horas" nome="a régua das horas" aoAlternar={() => alternar("horas")} />
       <div className="maquete-base">
         <p className="maquete-legenda">
-          {vista === "colunas" ? `Altura da coluna: temperatura, de ${ESCALA_DA_COLUNA.de} a ${ESCALA_DA_COLUNA.ate} °C. ` : "Zonas estimadas a partir dos sensores dos refúgios. "}
+          {vista === "colunas" ? `Cada refúgio é a logo no chão; o sol dela sobe com a temperatura, de ${ESCALA_DA_COLUNA.de} a ${ESCALA_DA_COLUNA.ate} °C. ` : "Zonas estimadas a partir dos sensores dos refúgios. "}
           {ORIGEM_DOS_DADOS}. Não é alerta oficial. Alertas: Defesa Civil.
         </p>
         <div className="maquete-regua" style={{ "--parte": (minuto - inicio) / Math.max(1, fim - inicio) } as CSSProperties}>

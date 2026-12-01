@@ -92,7 +92,7 @@
   font-size: clamp(30px, 3.2vw, 46px);
   font-weight: 600;
   line-height: 1.02;
-  color: var(--painel-cor-painel-menu);
+  color: var(--tinta-forte);
 }
 
 .maquete .maquete-numero {
@@ -148,7 +148,7 @@
   height: 52px;
   padding: 0 52px 0 14px;
   border-bottom: 1px solid var(--painel-cor-superficie-suave);
-  color: var(--painel-cor-painel-menu);
+  color: var(--tinta-forte);
   font: 600 17px var(--fonte-titulo);
 }
 
@@ -165,6 +165,10 @@
 .maquete-fila li {
   animation: entrar-da-direita 700ms cubic-bezier(0.2, 1.1, 0.3, 1) backwards;
   animation-delay: calc(var(--i) * 70ms + 300ms);
+}
+
+.maquete-fila ol.assentada li {
+  animation: none;
 }
 
 @keyframes entrar-da-direita {
@@ -231,11 +235,11 @@
 }
 
 /* A cor do nível reforça a palavra, que está sempre escrita. */
-.maquete .nivel-confortavel { --cor-nivel: var(--painel-cor-confortavel); --texto-nivel: var(--painel-cor-confortavel-texto); }
-.maquete .nivel-atencao { --cor-nivel: var(--painel-cor-atencao); --texto-nivel: var(--painel-cor-atencao-texto); }
-.maquete .nivel-grave { --cor-nivel: var(--painel-cor-grave); --texto-nivel: var(--painel-cor-grave-texto); }
+.maquete .nivel-confortavel { --sobre-nivel: var(--painel-cor-sobre-confortavel); --cor-nivel: var(--painel-cor-confortavel); --texto-nivel: var(--painel-cor-confortavel-texto); }
+.maquete .nivel-atencao { --sobre-nivel: var(--painel-cor-sobre-atencao); --cor-nivel: var(--painel-cor-atencao); --texto-nivel: var(--painel-cor-atencao-texto); }
+.maquete .nivel-grave { --sobre-nivel: var(--painel-cor-sobre-grave); --cor-nivel: var(--painel-cor-grave); --texto-nivel: var(--painel-cor-grave-texto); }
 .maquete .nivel-sem,
-.maquete .nivel-problema { --cor-nivel: var(--painel-cor-sem-nivel); --texto-nivel: var(--painel-cor-sem-nivel-texto); }
+.maquete .nivel-problema { --sobre-nivel: var(--painel-cor-sobre-sem-nivel); --cor-nivel: var(--painel-cor-sem-nivel); --texto-nivel: var(--painel-cor-sem-nivel-texto); }
 
 .maquete-ficha .maquete-numero,
 .maquete-ficha .maquete-situacao {
@@ -256,9 +260,9 @@
 
 .maquete .pino span {
   padding: 3px 10px;
-  border-radius: 99px;
+  border-radius: 14px 3px 14px 14px;
   background: var(--cor-nivel);
-  color: #fff;
+  color: var(--sobre-nivel);
   font-size: 14px;
   font-weight: 700;
   font-stretch: 80%;
@@ -267,9 +271,6 @@
   animation-delay: calc(var(--i, 0) * 110ms + 2200ms);
 }
 
-.maquete .nivel-atencao.pino span {
-  color: var(--painel-cor-sobre-atencao);
-}
 
 @keyframes brotar {
   from {
@@ -357,7 +358,7 @@
   border-radius: 99px;
   background: color-mix(in srgb, var(--painel-cor-superficie) 90%, transparent);
   box-shadow: var(--sombra-1);
-  color: var(--painel-cor-painel-menu);
+  color: var(--tinta-forte);
   transition: background-color 280ms ease, box-shadow 280ms ease;
 }
 
@@ -619,7 +620,7 @@
   border-radius: 99px;
   background: color-mix(in srgb, var(--painel-cor-superficie) 94%, transparent);
   box-shadow: var(--sombra-1);
-  color: var(--painel-cor-painel-menu);
+  color: var(--tinta-forte);
   font: 600 13px var(--fonte);
   cursor: pointer;
 }

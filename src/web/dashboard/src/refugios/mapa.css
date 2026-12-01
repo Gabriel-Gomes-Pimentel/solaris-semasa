@@ -51,7 +51,7 @@
 }
 
 .limite-cidade {
-  stroke: var(--painel-cor-painel-menu);
+  stroke: var(--tinta-forte);
   stroke-width: 3;
   stroke-opacity: 1;
   stroke-linejoin: round;
@@ -301,7 +301,7 @@
 }
 
 .ajustes-opcao:has(input:checked) {
-  border-color: var(--painel-cor-painel-menu);
+  border-color: var(--tinta-forte);
   background: var(--painel-cor-fundo);
 }
 
@@ -310,7 +310,7 @@
   align-self: center;
   width: 20px;
   height: 20px;
-  accent-color: var(--painel-cor-painel-menu);
+  accent-color: var(--tinta-forte);
 }
 
 .ajustes-veredito {
@@ -369,4 +369,20 @@
   :root:not([data-animacoes="ligadas"]) :is(.ponto-bola, .ponto-etiqueta, .ajustes-opcao, .mapa-cidade) {
     transition: none;
   }
+}
+
+.aparencia {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  align-items: center;
+  margin-top: var(--painel-espaco-4);
+}
+
+.aparencia h2,
+.aparencia p {
+  margin: 0;
+}
+
+.aparencia .segmento {
+  justify-self: end;
+  max-width: 100%;
 }
