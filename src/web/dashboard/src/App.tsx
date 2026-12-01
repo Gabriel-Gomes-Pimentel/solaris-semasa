@@ -7,7 +7,7 @@
  * - O perfil de consulta que tenta abrir o cadastro vai para "Você não tem acesso a esta área".
  */
 import { MotionConfig } from "framer-motion";
-import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { lazy, useCallback, useEffect, useState, type ReactNode } from "react";
 import { AcessoNegado } from "./acesso/AcessoNegado.tsx";
 import { Login } from "./acesso/Login.tsx";
 import { MODO_BANCO, carregarDoBanco, sairDoBanco } from "./dados/banco.ts";
@@ -18,6 +18,7 @@ import { Usuarios } from "./usuarios/Usuarios.tsx";
 import { DetalheDispositivo } from "./dispositivos/DetalheDispositivo.tsx";
 import { Dispositivos } from "./dispositivos/Dispositivos.tsx";
 import { Manutencao } from "./manutencao/Manutencao.tsx";
+import { MapaSobDemanda } from "./MapaSobDemanda.tsx";
 import { Painel } from "./Painel.tsx";
 import { Perfil } from "./perfil/Perfil.tsx";
 import { Historico } from "./historico/Historico.tsx";
@@ -25,6 +26,9 @@ import { DetalheRefugio } from "./refugios/DetalheRefugio.tsx";
 import { Refugios, type Vista } from "./refugios/Refugios.tsx";
 import { SEM_FILTROS, type Filtros } from "./refugios/logica.ts";
 import { VisaoGeral } from "./VisaoGeral.tsx";
+
+// O relatório e os dados dos bairros só são baixados quando alguém abre a tela.
+const Relatorio = lazy(() => import("./relatorio/Relatorio.tsx").then((m) => ({ default: m.Relatorio })));
 
 /** De quanto em quanto tempo a tela confere se a sessão expirou (ms). */
 const CONFERENCIA_MS = 15_000;
@@ -169,6 +173,7 @@ export function App() {
     if (r.tela === "historico") return <Historico refugioInicial={r.itemId} />;
     if (r.tela === "dispositivos") return r.itemId ? <DetalheDispositivo id={r.itemId} perfil={sessao!.perfil} /> : <Dispositivos />;
     if (r.tela === "manutencao") return <Manutencao />;
+    if (r.tela === "relatorio") return <MapaSobDemanda className="cartao" oque="o relatório"><Relatorio /></MapaSobDemanda>;
     if (r.tela === "cadastro") return <Cadastro />;
     if (r.tela === "usuarios") return <Usuarios />;
     return <Perfil sessao={sessao!} aoMudarNome={mudarNome} />;

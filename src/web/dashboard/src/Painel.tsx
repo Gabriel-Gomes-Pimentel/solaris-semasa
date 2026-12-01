@@ -13,6 +13,7 @@ const ITENS: { rota: Rota; rotulo: string }[] = [
   { rota: "historico", rotulo: "Histórico" },
   { rota: "dispositivos", rotulo: "Dispositivos" },
   { rota: "manutencao", rotulo: "Manutenção" },
+  { rota: "relatorio", rotulo: "Relatório" },
   { rota: "cadastro", rotulo: "Cadastro" },
   { rota: "usuarios", rotulo: "Usuários" },
 ];

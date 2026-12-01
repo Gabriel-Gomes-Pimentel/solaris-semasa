@@ -8,6 +8,7 @@ import { SeloDoDispositivo, dataBr } from "../dispositivos/Dispositivos.tsx";
 import { dataHoraDe } from "../refugios/logica.ts";
 import { ROTULO_PRIORIDADE, exportarCsv, linhasDeManutencao, resumirManutencao } from "./logica.ts";
 import { ORIGEM_DOS_DADOS } from "../dados/banco.ts";
+import { baixarCsv } from "../dados/csv.ts";
 
 const indice = (n: number): CSSProperties => ({ "--i": n }) as CSSProperties;
 
@@ -15,16 +16,7 @@ export function Manutencao() {
   const linhas = linhasDeManutencao();
   const r = resumirManutencao(linhas);
 
-  function exportar() {
-    // BOM no começo para o Excel abrir os acentos certos; o arquivo só existe no aparelho de quem exportou.
-    const blob = new Blob(["﻿" + exportarCsv(linhas)], { type: "text/csv;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "manutencao-solaris.csv";
-    a.click();
-    URL.revokeObjectURL(url);
-  }
+  const exportar = () => baixarCsv("manutencao-solaris.csv", exportarCsv(linhas));
 
   return (
     <>

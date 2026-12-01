@@ -7,7 +7,7 @@ import type { Rota } from "./autenticacao.ts";
 /** Telas do dashboard: as internas (que pedem sessão) e as de acesso. */
 export type Tela = Rota | "entrar" | "acesso-negado";
 
-const TELAS_INTERNAS: Rota[] = ["visao-geral", "refugios", "historico", "dispositivos", "manutencao", "cadastro", "usuarios", "configuracoes"];
+const TELAS_INTERNAS: Rota[] = ["visao-geral", "refugios", "historico", "dispositivos", "manutencao", "relatorio", "cadastro", "usuarios", "configuracoes"];
 
 /** Motivos que a tela de entrada pode mostrar (vêm no endereço: `#/entrar?motivo=sessao-expirada`). */
 export type MotivoDeEntrada = "sessao-expirada" | null;

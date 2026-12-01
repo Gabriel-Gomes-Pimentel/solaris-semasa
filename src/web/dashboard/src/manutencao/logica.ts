@@ -5,6 +5,7 @@
 import { AGORA, chamados, type Chamado } from "@solaris/compartilhado";
 import { montarLinhaDispositivo, type LinhaDispositivo } from "../dispositivos/logica.ts";
 import { dispositivos } from "@solaris/compartilhado";
+import { montarCsv } from "../dados/csv.ts";
 
 export type Prioridade = "alta" | "media" | "baixa";
 export const ROTULO_PRIORIDADE: Record<Prioridade, string> = { alta: "Alta", media: "Média", baixa: "Baixa" };
@@ -65,12 +66,6 @@ export function resumirManutencao(linhas: LinhaManutencao[]): ResumoManutencao {
   };
 }
 
-/** Uma célula do CSV: entre aspas, com aspas dobradas; texto que começa com = + - @ ganha um apóstrofo (evita fórmula em planilha). */
-function celula(valor: string): string {
-  const seguro = /^[=+\-@]/.test(valor) ? `'${valor}` : valor;
-  return `"${seguro.replace(/"/g, '""')}"`;
-}
-
 /** Relatório de manutenção em CSV (sem a chave do dispositivo e sem dado pessoal). */
 export function exportarCsv(linhas: LinhaManutencao[]): string {
   const cabecalho = ["Chamado", "Prioridade", "Refúgio", "Dispositivo", "Componente", "Diagnóstico", "Aberto em", "Prazo", "Equipe", "Situação"];
@@ -86,9 +81,7 @@ export function exportarCsv(linhas: LinhaManutencao[]): string {
       l.chamado.prazo ?? "Sem prazo",
       l.chamado.equipe ?? "Sem responsável",
       l.situacao,
-    ]
-      .map(celula)
-      .join(";"),
+    ],
   );
-  return [cabecalho.map(celula).join(";"), ...corpo].join("\r\n");
+  return montarCsv([cabecalho, ...corpo]);
 }

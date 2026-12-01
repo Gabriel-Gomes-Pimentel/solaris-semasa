@@ -34,7 +34,7 @@ export type ResultadoDoLogin =
   | { ok: false; motivo: MotivoDeFalha; campoEmail: boolean; campoSenha: boolean };
 
 /** Telas internas e quem pode abrir cada uma. O cadastro de dispositivos é só da administração (RN12). */
-export type Rota = "visao-geral" | "refugios" | "historico" | "dispositivos" | "manutencao" | "cadastro" | "usuarios" | "configuracoes";
+export type Rota = "visao-geral" | "refugios" | "historico" | "dispositivos" | "manutencao" | "relatorio" | "cadastro" | "usuarios" | "configuracoes";
 
 const SO_ADMINISTRACAO: Rota[] = ["cadastro", "usuarios"];
 
