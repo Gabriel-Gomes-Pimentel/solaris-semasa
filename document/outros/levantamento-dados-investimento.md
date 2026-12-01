@@ -41,6 +41,18 @@ A busca também achou páginas em `prefeituradesantoandre.org`, que avisa não s
 - Bairro sem refúgio: nenhum refúgio dentro do contorno e centro a mais de 0,8 km em linha reta (limite escolhido pelo projeto).
 - Os 14 refúgios originais são simulados. A maior temperatura simulada (52,8 °C, Escola Vila Luzita, com a rua a 56,6 °C) é implausível para Santo André e pesa na máxima e nas horas fora do conforto.
 
+## Conferência de três números
+
+Feita em 01/12/2026, com os dados simulados, na semana de 26/10/2026 em andamento até 29/10 às 14:35. Os valores da tela foram refeitos por um cálculo à parte, em Python, direto de `historico.json`, sem usar o código do dashboard.
+
+| Número | Tela | Cálculo à parte |
+|--------|------|-----------------|
+| Paço Municipal, mais fresco que a rua | 5,2 °C (17 leituras) | 5,2 °C (17 leituras) |
+| Praça do Carmo, horas fora do conforto | 25,3% | 22 de 87 horas, 25,3% |
+| Temperatura média dos refúgios | 23,2 °C (14 refúgios, 1.224 leituras) | 23,22 °C (14 refúgios, 1.224 leituras) |
+
+Com o banco ligado, a tela ainda não foi conferida.
+
 ## Efeito de intervenções, segundo estudos
 
 Revisão sistemática: LI, X. et al. *A Systematic Review of the Cooling Effects of Urban Forests*. Arboriculture & Urban Forestry, 2026. DOI 10.48044/jauf.2026.003. [Texto](https://auf.isa-arbor.com/content/early/2026/01/12/jauf.2026.003). 73 estudos.
