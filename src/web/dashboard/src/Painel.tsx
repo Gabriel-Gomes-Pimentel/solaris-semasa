@@ -1,5 +1,5 @@
 /**
- * Moldura do painel depois do login: menu lateral (com o nome de quem entrou e o botão Sair) e a tela escolhida.
+ * Moldura do painel depois do login: barra no alto (menu, nome de quem entrou e o botão Sair) e a tela escolhida.
  * O item "Cadastro" só aparece para o perfil de administração; as ações de administração ficam escondidas da consulta (RN12).
  */
 import { motion } from "framer-motion";
@@ -35,36 +35,32 @@ export function Painel({ sessao, rota, subtela = null, aoSair, children }: Props
   }, [rota, subtela]);
 
   return (
-    <div className="painel">
+    <div className="painel pedra">
       <a className="pular" href="#conteudo-principal" onClick={(e) => { e.preventDefault(); document.getElementById("conteudo-principal")?.focus(); }}>
         Pular para o conteúdo
       </a>
-      <nav className="menu" aria-label="Menu principal">
-        <div>
-          <p className="painel-texto-marca menu-marca">Solaris</p>
-          <p className="painel-texto-sobrelinha menu-sobrelinha">Semasa</p>
-          <ul className="menu-itens">
-            {ITENS.filter((entrada) => podeAcessar(sessao.perfil, entrada.rota)).map((entrada) => (
-              <li key={entrada.rota}>
-                <a
-                  className={entrada.rota === rota ? "menu-item menu-item-ativo painel-texto-corpo-forte" : "menu-item painel-texto-corpo-forte"}
-                  href={`#/${entrada.rota}`}
-                  aria-current={entrada.rota === rota ? "page" : undefined}
-                >
-                  {entrada.rota === rota ? <motion.span className="menu-indicador" layoutId="menu-ativo" transition={MOLA} /> : null}
-                  <span className="menu-rotulo">{entrada.rotulo}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="menu-usuario">
-          <p className="painel-texto-corpo-forte">{sessao.nome}</p>
-          <p className="painel-texto-tabela menu-perfil">{sessao.perfil === "administracao" ? "Administração" : "Consulta"}</p>
-          <a className="menu-item painel-texto-corpo-forte" href="#/configuracoes">
-            Configurações do perfil
+      <nav className="topo" aria-label="Menu principal">
+        <p className="topo-marca">
+          Solaris <span>SEMASA Santo André</span>
+        </p>
+        <ul className="topo-itens">
+          {ITENS.filter((entrada) => podeAcessar(sessao.perfil, entrada.rota)).map((entrada) => (
+            <li key={entrada.rota}>
+              <a className="topo-item" href={`#/${entrada.rota}`} aria-current={entrada.rota === rota ? "page" : undefined}>
+                {entrada.rotulo}
+                {entrada.rota === rota ? <motion.span className="topo-indicador" layoutId="menu-ativo" transition={MOLA} /> : null}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div className="topo-usuario">
+          <span>
+            {sessao.nome} <span className="topo-perfil">{sessao.perfil === "administracao" ? "Administração" : "Consulta"}</span>
+          </span>
+          <a className="topo-item" href="#/configuracoes" aria-current={rota === "configuracoes" ? "page" : undefined}>
+            Configurações
           </a>
-          <button className="menu-item menu-sair painel-texto-corpo-forte" type="button" onClick={aoSair}>
+          <button className="topo-item" type="button" onClick={aoSair}>
             Sair
           </button>
         </div>

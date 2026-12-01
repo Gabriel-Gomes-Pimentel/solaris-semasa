@@ -10,6 +10,7 @@ import "./estilo.css";
 import "./refugios/refugios.css";
 import "./historico/historico.css";
 import "./gestao.css";
+import "./pedra.css"; // amostra do redesenho (card #276): vem por último para valer sobre o estilo antigo
 
 if (!MODO_BANCO) restaurar(); // repõe, nesta aba, o que o cadastro gravou na sessão (com o banco, o que vale é o do banco)
 createRoot(document.getElementById("raiz")!).render(
