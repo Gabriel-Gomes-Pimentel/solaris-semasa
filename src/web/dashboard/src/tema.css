@@ -608,15 +608,32 @@ body .painel-texto-rotulo-pequeno {
   from { opacity: 0; }
 }
 
-/* A cortina se recolhe em círculo para o canto onde a logo mora. */
+/* A saída: o fundo some e a logo e o nome viajam até o lugar deles na tela (ver `marca/voo.ts`). */
 .abertura-saindo {
+  background-color: transparent;
   pointer-events: none;
-  animation: recolher 900ms cubic-bezier(0.7, 0, 0.2, 1) forwards;
+  transition: background-color 700ms ease 150ms;
 }
 
-@keyframes recolher {
-  from { clip-path: circle(150% at 40px 36px); }
-  to { clip-path: circle(0% at 40px 36px); }
+.abertura-logo,
+.abertura-nome {
+  transform-origin: 0 0;
+  transition: transform 950ms cubic-bezier(0.7, 0, 0.2, 1), color 950ms ease, opacity 700ms ease;
+}
+
+.abertura-saindo .abertura-assinatura {
+  opacity: 0;
+  transition: opacity 250ms ease;
+  animation: none;
+}
+
+/* Sem destino na tela (ou com menos movimento), tudo só se apaga. */
+.abertura-saindo:not(.abertura-voando) > * {
+  opacity: 0;
+}
+
+:root[data-abertura="voando"] :is(.entrada-logo > *, .entrada-marca, .topo-logo > *, .topo-nome-marca) {
+  visibility: hidden;
 }
 
 /* ---------- Versão leve: cada refúgio numa escala de temperatura ---------- */
@@ -971,7 +988,7 @@ body .painel-texto-rotulo-pequeno {
 @media (prefers-reduced-motion: reduce) {
   :root:not([data-animacoes="ligadas"]) :is(
     .topo-itens, .topo-usuario, .topo-nome-marca, .cabecalho::after, .indicadores > .cartao, .indicadores .painel-texto-indicador,
-    .grafico-refugio, .grafico-rua, .vg-ligacao, .vg-dentro, .leitura-nova, .abertura-nome span, .abertura-saindo
+    .grafico-refugio, .grafico-rua, .vg-ligacao, .vg-dentro, .leitura-nova, .abertura-nome span
   ),
   :root:not([data-animacoes="ligadas"]) .cabecalho::after,
   :root:not([data-animacoes="ligadas"]) .entrada-lado::before,
