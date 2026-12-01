@@ -50,7 +50,7 @@
 }
 
 .cabecalho-com-acoes h1 .selo {
-  font: 600 14px/20px Manrope, system-ui, sans-serif;
+  font: 600 14px/20px var(--fonte);
   letter-spacing: 0;
 }
 
