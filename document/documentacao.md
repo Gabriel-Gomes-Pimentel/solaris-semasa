@@ -1223,6 +1223,37 @@ _Vídeo de explicação sobre a arquitetura do protótipo físico: (coloque aqui
 
 &emsp;A versão sprint-04_esp32_v04, publicada no repositório em 30/11, muda três pontos dessa interação. O botão de envio passa a ser lido com o resistor de pull-down interno, e por isso o nível alto indica o botão apertado. Entra um segundo botão, no GPIO 14, que reinicia o ESP32. E o OLED passa a mostrar só o rosto do nível, sem a última linha, e por isso o SRV:OK deixa de aparecer, embora o firmware continue a registrar a confirmação no Monitor Serial. A Tabela 21 segue a versão sprint-03_esp32_v03, que é a versão da montagem documentada.
 
+#### Responsável por cada função
+
+&emsp;Cada função do protótipo tem um bloco responsável, ou seja, a parte da Figura 13 que executa aquela função e que deve ser verificada quando ela falha. A Tabela 22 reúne as funções, o bloco responsável, o que ainda depende de outro bloco e a situação de cada uma. As quatro últimas linhas tratam das interfaces web e dizem o que já usa uma leitura do protótipo físico e o que ainda precisa ser demonstrado.
+
+<p align="center">Tabela 22 – Funções do protótipo, bloco responsável e situação</p>
+
+| Função | Bloco responsável | Depende de | Situação |
+|---|---|---|---|
+| Medir a temperatura e a umidade | AHT10 | ESP32, que pede a leitura a cada 2 s | Demonstrada no CT11 |
+| Validar a leitura e classificar o nível | ESP32 | AHT10 e faixas da RN02 | Confortável demonstrado no CT11 e atenção no CT12; grave pendente no CT14 e no CT15 |
+| Mostrar a medição e o nível | LCD e OLED | ESP32 | Demonstrada no CT11 e, na falha do sensor, no CT17 |
+| Sinalizar o nível pela cor | LEDs | ESP32 | Verde no CT11, amarelo no CT12 e pisca da falha no CT17 |
+| Orientar a pessoa | LCD, pela proposta da Tabela 18 | ESP32 e validação dos textos com o SEMASA | Proposta, fora do firmware |
+| Pedir o envio imediato | Botão | ESP32 | Implementada, com o CT27 pendente |
+| Informar a posição | GPS NEO-6M, como experimento | ESP32 | Sem posição válida, com o CT19 registrando a falta de dados e o CT18 e o CT22 pendentes |
+| Dar a data e a hora da leitura | ESP32 | Rede Wi-Fi e servidores NTP | Demonstrada no CT24 |
+| Publicar a leitura | ESP32 | Rede Wi-Fi e broker | Demonstrada no CT24 |
+| Identificar o dispositivo e recusar chave inválida | Broker MQTT | Supabase | Demonstrada no CT23 e no CT31 |
+| Validar e gravar a leitura | Broker MQTT | Supabase | Demonstrada no CT24; consulta direta ao banco pendente no CT28 |
+| Confirmar o registro ao dispositivo | Broker MQTT | ESP32, que assina o tópico de confirmação | Recepção registrada no Monitor Serial com a v04; SRV:OK não observado |
+| Mostrar a última leitura e o histórico à gestão | Dashboard | Supabase e login | Demonstrada nos casos CT-D06 e CT-D08 do protótipo web, sem leitura do protótipo físico |
+| Mostrar o status do dispositivo e a manutenção | Dashboard | Supabase e intervalo de envio cadastrado | Demonstrada nos casos CT-D06 e CT-D07 do protótipo web, sem leitura do protótipo físico |
+| Mostrar à população o refúgio mais próximo e a condição | App | Supabase | Demonstrada nos casos CT-A04 a CT-A09 do protótipo web, sem leitura do protótipo físico |
+| Levar uma leitura física até as telas | Broker, Supabase, dashboard e app em conjunto | Todos os blocos da rede | Sem teste de ponta a ponta; a leitura física chega ao banco (CT24), mas ainda não foi registrada nas telas |
+
+<p align="center">Fonte: Autoria própria, com base na Figura 13, nas Tabelas 14, 17 e 21 e nos casos de teste das Seções 3.4.2 e 3.4.3.</p>
+
+&emsp;A tabela mostra onde a cadeia está completa e onde ainda falta prova. No dispositivo, a medição, a classificação, a exibição e a publicação têm evidência, e a orientação e o GPS ainda não. Na rede, a leitura física chega ao broker e ao banco. Nas interfaces web, as telas passaram nos casos do protótipo web, mas nenhuma leitura do protótipo físico foi registrada no dashboard ou no app. Esse é o próximo teste necessário para dizer que a solução funciona de ponta a ponta.
+
+&emsp;O texto desta seção, a Figura 13 e as Tabelas 14, 19 e 22 descrevem o mesmo conjunto de componentes, com o GPS como experimento e a alimentação pela tomada e pela bateria como prevista e não testada. O vídeo de explicação da arquitetura deve seguir essa mesma configuração e as mesmas limitações.
+
 ### 3.3.7. Arquitetura Refinada da Solução (sprint 5)	
 
 _Descreva a revisão da arquitetura técnica da solução de forma detalhada (visão de arquitetura). <br>
