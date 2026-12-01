@@ -8,7 +8,9 @@ import { AGORA, LIMITES, formatarNumero, refugios } from "@solaris/compartilhado
 import { AvisoOficial, SeloNivel } from "../refugios/Selos.tsx";
 import { GraficoHistorico } from "./GraficoHistorico.tsx";
 import { ORIGEM_DOS_DADOS } from "../dados/banco.ts";
+import { baixarCsv } from "../dados/csv.ts";
 import {
+  csvDoHistorico,
   dataCompleta,
   duracao,
   duracaoDeHoras,
@@ -41,6 +43,8 @@ export function Historico({ refugioInicial }: { refugioInicial: string | null })
   const [medida, setMedida] = useState<Medida>("temperatura");
   const [inicio, setInicio] = useState(primeiroDia());
   const [fim, setFim] = useState(ultimoDia());
+  // O aviso de "nada para exportar" vale só para o recorte em que foi pedido.
+  const [semDados, setSemDados] = useState<string | null>(null);
 
   const refugio = refugios.find((r) => r.id === refugioId)!;
   const janela = janelaDe(periodo, inicio, fim);
@@ -51,6 +55,13 @@ export function Historico({ refugioInicial }: { refugioInicial: string | null })
   const unidade = medida === "temperatura" ? "°C" : "%";
   const casas = medida === "umidade" ? 0 : 1;
   const numero = (v: number | null) => (v === null ? "—" : `${formatarNumero(v, casas)} ${unidade}`);
+
+  const recorte = `${refugioId}/${periodo}/${inicio}/${fim}`;
+  function exportar() {
+    if (!leituras.length) return setSemDados(recorte);
+    setSemDados(null);
+    baixarCsv(`historico-solaris-${refugioId}-${new Date(Date.parse(leituras[0]!.coletada_em)).toISOString().slice(0, 10)}.csv`, csvDoHistorico(refugio.nome, leituras));
+  }
 
   const primeira = leituras[0];
   const ultima = leituras[leituras.length - 1];
@@ -65,7 +76,9 @@ export function Historico({ refugioInicial }: { refugioInicial: string | null })
             Compare {medida === "temperatura" ? "a temperatura dentro do refúgio com a da rua" : "a umidade dentro do refúgio com os limites"} e veja quando ele entrou em Atenção ou Grave. {ORIGEM_DOS_DADOS}.
           </p>
         </div>
+        <button className="botao botao-secundario painel-texto-corpo-forte" type="button" onClick={exportar}>Exportar CSV</button>
       </header>
+      {semDados === recorte ? <p className="aviso aviso-atencao painel-texto-tabela" role="alert">Não há leituras neste período para exportar.</p> : null}
 
       <section className="filtros revela" style={indice(1)} aria-label="Período, refúgio e medida">
         <div className="campo-filtro painel-texto-tabela" role="group" aria-label="Período">

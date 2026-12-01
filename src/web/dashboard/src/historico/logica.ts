@@ -5,6 +5,7 @@
  * é preenchida com a medição anterior (RN08, RN09 e RN16): no gráfico ela vira lacuna.
  */
 import { AGORA, LIMITES, calcularNivel, historico, type Leitura, type Nivel } from "@solaris/compartilhado";
+import { montarCsv } from "../dados/csv.ts";
 
 export type Periodo = "24h" | "7d" | "30d" | "datas";
 export type Medida = "temperatura" | "umidade";
@@ -201,4 +202,19 @@ export function dataCompleta(ms: number): string {
   const d = new Date(ms - FUSO_MS);
   const dois = (n: number) => String(n).padStart(2, "0");
   return `${dois(d.getUTCDate())}/${dois(d.getUTCMonth() + 1)}/${d.getUTCFullYear()}`;
+}
+
+/** As leituras do período, uma por linha, no horário de Brasília. O que não foi medido sai vazio, nunca como zero. */
+export function csvDoHistorico(refugio: string, leituras: Leitura[]): string {
+  const n = (v: number | null | undefined) => (v === null || v === undefined ? "" : String(v).replace(".", ","));
+  return montarCsv([
+    ["Data", "Hora", "Refúgio", "Temperatura no refúgio (°C)", "Umidade (%)", "Temperatura na rua (°C)", "Estado do sensor"],
+    ...leituras.map((x) => {
+      const ms = Date.parse(x.coletada_em);
+      return [
+        dataCompleta(ms), new Date(ms - FUSO_MS).toISOString().slice(11, 16), refugio,
+        n(x.temperatura_c), n(x.umidade_pct), n(x.temperatura_rua_c), x.estado_operacional === "falha_sensor" ? "Falha de sensor" : "Em operação",
+      ];
+    }),
+  ]);
 }
