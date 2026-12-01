@@ -207,6 +207,115 @@ button:disabled {
   opacity: 0.55;
 }
 
+/* Busca de endereço do cadastro. */
+.busca-endereco {
+  display: grid;
+  gap: var(--painel-espaco-1);
+}
+
+.busca-endereco p {
+  margin: 0;
+}
+
+.busca-endereco p:empty {
+  display: none;
+}
+
+.busca-sugestoes {
+  margin: 0;
+  padding: var(--painel-espaco-1);
+  list-style: none;
+  border: 1px solid var(--painel-cor-borda);
+  border-radius: var(--painel-raio-pequeno);
+}
+
+.busca-sugestoes button {
+  display: grid;
+  width: 100%;
+  min-height: var(--painel-alvo-toque-painel);
+  padding: var(--painel-espaco-2) var(--painel-espaco-3);
+  border: 0;
+  border-radius: var(--painel-raio-pequeno);
+  background: transparent;
+  color: var(--painel-cor-texto);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.busca-sugestoes button:hover,
+.busca-sugestoes button:focus-visible {
+  background: var(--painel-cor-superficie-suave);
+}
+
+.busca-sugestoes span {
+  color: var(--painel-cor-texto-apoio);
+}
+
+/* Gestão de usuários. */
+.usuarios-cartao {
+  margin-top: var(--painel-espaco-4);
+}
+
+.usuarios-barra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--painel-espaco-3);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.usuarios-barra .campo {
+  flex: 1 1 240px;
+  max-width: 380px;
+}
+
+a.botao {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.usuarios-acoes {
+  display: inline-flex;
+  gap: var(--painel-espaco-3);
+  align-items: center;
+  white-space: nowrap;
+}
+
+.formulario-estreito {
+  max-width: 640px;
+  margin-top: var(--painel-espaco-5);
+}
+
+.formulario .campo:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.perfis {
+  margin: var(--painel-espaco-2) 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.formulario .perfil-opcao {
+  display: flex;
+  gap: var(--painel-espaco-2);
+  align-items: baseline;
+  margin: var(--painel-espaco-2) 0 0;
+  cursor: pointer;
+}
+
+.perfil-opcao input {
+  accent-color: var(--painel-cor-acao);
+}
+
+.perfis:disabled .perfil-opcao {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
 @media (max-width: 1000px) {
   .cadastro-grade {
     grid-template-columns: minmax(0, 1fr);

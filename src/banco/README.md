@@ -15,7 +15,7 @@ Scripts do banco do MVP: **PostgreSQL no Supabase** (decisão e regras de acesso
 | `remover.sql` | Apaga tudo o que os três criaram, **dados inclusos** | Não |
 | `executar.mjs` | `npm run criar` e `npm run remover`: roda os arquivos acima no banco do `.env` | — |
 | `criar-usuario.mjs` | `npm run criar-usuario -- <e-mail>`: cria o login de um usuário que já está em `usuario` (o primeiro administrador), pela API administrativa do Supabase. Pede a senha sem mostrá-la | — |
-| `migracoes/` | Para o banco que **já existe** (o `criar` não roda em cima de tabelas): `npm run migrar` aplica `001-operacoes-e-funcoes-seguras.sql` e `002-ingestao.sql` | — |
+| `migracoes/` | Para o banco que **já existe** (o `criar` não roda em cima de tabelas): `npm run migrar` aplica `001-operacoes-e-funcoes-seguras.sql`, `002-ingestao.sql` e `003-protege-administradores.sql` (em conta de administração, quem está logado só muda o nome) | — |
 | `carregar.mjs` | `npm run carregar`: a carga inicial, a partir dos dados simulados dos protótipos | — |
 | `conexao.mjs` | A conexão (com o certificado verificado), usada pelos scripts | — |
 | `testes/` | Os casos de teste do banco: `npm run testar` e `npm run testar:carga` (seção "Testes") | — |
@@ -60,7 +60,7 @@ O login dos servidores do SEMASA fica com o **Supabase Auth** (decisão do #156)
 1. **Desligue o cadastro aberto** no painel do Supabase (**Authentication → Sign In / Providers → desative "Allow new users to sign up"**; o nome do botão pode variar). Só a administração cria usuários (RN12). Com o cadastro aberto, qualquer pessoa com a chave pública criaria uma conta.
 2. **Estar logado não basta.** Quem lê o painel precisa ter uma linha **ativa** em `usuario`: as políticas das tabelas e as visões do dashboard exigem `perfil_atual() is not null`. Uma conta sem cadastro, ou de usuário inativo, lê zero linhas, não escreve nada e só vê a visão pública (que é dado público, como no app).
 3. **O primeiro administrador:** `npm run criar-usuario -- alice.nunes@exemplo.invalid` (ou o e-mail de quem for). O script pede a senha no terminal, sem mostrá-la, cria o login e liga à linha de `usuario`. Troque o e-mail de demonstração pelo real antes, se for o caso (`update usuario set email = '...' where ...`).
-4. **Os demais usuários:** a administração cadastra pelo dashboard, na tela **Usuários** (nome, e-mail, perfil e senha inicial). Quem cria o login é o **servidor** (`src/servidor`, rota `POST /api/usuarios`), com a chave secreta e a API administrativa do Supabase: ele confere que quem pede é administração ativa, cria o login e a linha em `usuario`, e apaga o login se a linha falhar. A pessoa troca a senha em **Configurações do perfil** (a troca pede a senha atual).
+4. **Os demais usuários:** a administração cadastra pelo dashboard, na tela **Usuários** (nome, e-mail, perfil e senha inicial), onde também edita e exclui contas. Conta de administração não pode ser excluída e nela só o nome muda; para rebaixar ou remover uma, só direto no banco, por quem tem a conexão. Quem cria o login é o **servidor** (`src/servidor`, rota `POST /api/usuarios`), com a chave secreta e a API administrativa do Supabase: ele confere que quem pede é administração ativa, cria o login e a linha em `usuario`, e apaga o login se a linha falhar. A pessoa troca a senha em **Configurações do perfil** (a troca pede a senha atual).
 
 O servidor precisa estar no ar para cadastrar usuários pelo dashboard (`npm run iniciar` em `src/servidor`, README de lá). Sem ele, o primeiro administrador sai pelo `criar-usuario` acima.
 

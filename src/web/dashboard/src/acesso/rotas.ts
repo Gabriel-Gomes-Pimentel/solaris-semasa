@@ -26,7 +26,7 @@ export function lerRota(hash: string): RotaAtual {
   if (caminho === "acesso-negado") return { tela: "acesso-negado", motivo: null, itemId: null };
   const [tela, itemId = null] = (caminho ?? "").split("/");
   const interna = TELAS_INTERNAS.find((t) => t === tela);
-  return { tela: interna ?? "entrar", motivo, itemId: ["refugios", "historico", "dispositivos"].includes(interna ?? "") ? itemId : null };
+  return { tela: interna ?? "entrar", motivo, itemId: ["refugios", "historico", "dispositivos", "usuarios"].includes(interna ?? "") ? itemId : null };
 }
 
 /** Vai para uma tela (troca o `#`, o que dispara `hashchange`). */

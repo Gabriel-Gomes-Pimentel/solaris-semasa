@@ -11,7 +11,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { chamados, definirAgora, dispositivos, historico, refugios, usuarios, type Perfil, type Usuario } from "@solaris/compartilhado";
 import type { FormCadastro } from "../cadastro/validacao.ts";
-import { lerNumero } from "../cadastro/validacao.ts";
+import { bairroDaLista, enderecoCompleto, lerNumero } from "../cadastro/validacao.ts";
 import { chamadoDe, dispositivoDe, historicoDe, inicioDaReleitura, juntarHistorico, paraBrasilia, refugioDe } from "./mapeamento.ts";
 
 const URL = import.meta.env.VITE_SUPABASE_URL as string | undefined;
@@ -130,8 +130,8 @@ export async function cadastrarNoBanco(f: FormCadastro): Promise<{ id: string } 
   const { data, error } = await (await banco()).rpc("cadastrar_refugio", {
     p_nome: f.nome.trim(),
     p_tipo: f.tipo,
-    p_bairro: f.bairro.trim(),
-    p_endereco: f.endereco.trim(),
+    p_bairro: bairroDaLista(f.bairro),
+    p_endereco: enderecoCompleto(f),
     p_latitude: lerNumero(f.latitude),
     p_longitude: lerNumero(f.longitude),
     p_funcionamento_24h: em24h,
@@ -189,20 +189,26 @@ export interface NovoUsuario {
 const API = (import.meta.env.VITE_API_URL as string | undefined) ?? ""; // vazio: o mesmo endereço do painel (em desenvolvimento, o proxy do Vite leva /api ao servidor)
 
 /**
- * A administração cadastra um servidor (login e perfil). Quem cria o login é o SERVIDOR (`src/servidor`), com a chave secreta do Supabase,
- * que não pode ir para o navegador; ele confere de novo que quem pede é administração ativa. Devolve a mensagem de erro, se houver.
+ * Os logins são criados, alterados e apagados pelo SERVIDOR (`src/servidor`), com a chave secreta do Supabase, que não pode ir para o
+ * navegador; ele confere de novo que quem pede é administração ativa e aplica as regras. Devolve a mensagem de erro, se houver.
  */
-export async function cadastrarUsuarioNoBanco(u: NovoUsuario): Promise<string | null> {
+async function pedirAoServidor(metodo: "POST" | "PATCH" | "DELETE", caminho: string, corpo?: object): Promise<string | null> {
   const token = (await (await banco()).auth.getSession()).data.session?.access_token;
   if (!token) return "Sua sessão expirou. Entre de novo.";
-  const r = await fetch(`${API}/api/usuarios`, { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` }, body: JSON.stringify(u) });
-  if (r.status === 201) {
-    await carregarDoBanco();
-    return null;
-  }
+  const r = await fetch(`${API}/api/usuarios${caminho}`, {
+    method: metodo,
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+    body: corpo && JSON.stringify(corpo),
+  });
   if (r.status === 401) return "Sua sessão expirou. Entre de novo.";
-  if (r.status === 403) return "Seu perfil não pode fazer esta ação.";
-  if (r.status === 409) return "Esse e-mail já tem cadastro.";
-  if (r.status === 400) return ((await r.json().catch(() => null)) as { erro?: string } | null)?.erro ?? "Confira os campos.";
-  return "Não foi possível cadastrar agora. Tente de novo.";
+  const erro = r.ok ? undefined : ((await r.json().catch(() => null)) as { erro?: string } | null)?.erro;
+  // Relê mesmo quando deu errado (a conta pode ter mudado pela metade); falhar aqui não desfaz o que o servidor já fez.
+  await carregarDoBanco({ soLeiturasNovas: true }).catch(() => undefined);
+  if (r.ok) return null;
+  // O nosso servidor sempre responde com a frase do erro; sem ela, quem respondeu foi o proxy, com o servidor desligado.
+  return erro ? `${erro[0]!.toUpperCase()}${erro.slice(1)}.` : "O servidor do Solaris não respondeu. Confira se ele está ligado e tente de novo.";
 }
+
+export const cadastrarUsuarioNoBanco = (u: NovoUsuario) => pedirAoServidor("POST", "", u);
+export const alterarUsuarioNoBanco = (id: string, u: Omit<NovoUsuario, "senha">) => pedirAoServidor("PATCH", `/${id}`, u);
+export const excluirUsuarioNoBanco = (id: string) => pedirAoServidor("DELETE", `/${id}`);

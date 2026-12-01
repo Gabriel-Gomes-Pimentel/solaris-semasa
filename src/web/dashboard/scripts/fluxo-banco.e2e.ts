@@ -40,7 +40,7 @@ async function conta(email: string, pw: string, perfil: "administracao" | "consu
 const contar = async (tabela: string) => (await servico.from(tabela).select("*", { count: "exact", head: true })).count ?? -1;
 
 const FORM = {
-  nome: `Praça de Teste ${SUFIXO}`, tipo: "aberto" as const, bairro: "Centro", endereco: "Rua de Teste, 1", latitude: "-23,6600", longitude: "-46,5300",
+  nome: `Praça de Teste ${SUFIXO}`, tipo: "aberto" as const, bairro: "Centro", endereco: "Rua de Teste", numero: "1", complemento: "", cep: "", latitude: "-23,6600", longitude: "-46,5300",
   funcionamento: "24h" as const, abre: "08:00", fecha: "18:00", codigo: "RC-97", descricaoLocal: "Poste de teste", intervalo: "60", situacao: "ativo" as const,
 };
 

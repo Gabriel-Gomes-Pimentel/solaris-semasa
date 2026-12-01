@@ -12,7 +12,7 @@ import { abrir, mascarar } from "./conexao.mjs";
 const PLANOS = {
   criar: ["esquema.sql", "visoes.sql", "consultas.sql", "acesso.sql", "operacoes.sql", "ingestao.sql"],
   remover: ["remover.sql"],
-  migrar: ["migracoes/001-operacoes-e-funcoes-seguras.sql", "migracoes/002-ingestao.sql"], // banco que já existe: ver o cabeçalho do arquivo
+  migrar: ["migracoes/001-operacoes-e-funcoes-seguras.sql", "migracoes/002-ingestao.sql", "migracoes/003-protege-administradores.sql"], // banco que já existe: ver o cabeçalho do arquivo
 };
 
 const [acao, ...flags] = process.argv.slice(2);

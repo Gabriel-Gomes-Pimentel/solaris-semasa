@@ -139,7 +139,8 @@ Personas: Alice Nunes, gestora ambiental, e Willy Moussa, técnico de manutenç�
 | **Dispositivos** (`#/dispositivos`) | Status, bateria e sinal, com os que têm problema em destaque; detalhe com sensores e credencial (rotacionar e revogar a chave, só administração; a chave nunca aparece inteira) | RF012, RF018, RF019, RN11, RN21 |
 | **Manutenção** (`#/manutencao`) | Chamados por prioridade (calculada: alta se sem comunicação ou falha de sensor, média com bateria abaixo de 20%) e exportação em CSV, sem a chave | RF019, RN17 |
 | **Relatório** (`#/relatorio`) | Um dia, uma semana ou um mês, comparado com o período anterior: temperatura, umidade, horas fora do conforto e diferença para a rua, no conjunto e por refúgio; o que funciona, onde melhorar e os bairros sem refúgio por perto (Censo 2022, com arborização); exporta em CSV e em PDF pela impressão. Não faz previsão. Fontes e limites em [`levantamento-dados-investimento.md`](../document/outros/levantamento-dados-investimento.md) | RN02, RN06, RN08 |
-| **Cadastro** (`#/cadastro`, só administração) | Cadastra refúgio e dispositivo, com a localização escolhida no mapa; valida o código `RC-00` único, as coordenadas dentro de Santo André e o vínculo de um dispositivo por refúgio. **Grava só na sessão do navegador** (`sessionStorage`): some ao fechar a aba e não altera o app | RF011, RF012, RN07, RN12 |
+| **Cadastro** (`#/cadastro`, só administração) | Cadastra refúgio e dispositivo: o **CEP ou o endereço** preenchem rua, bairro e coordenadas (ViaCEP e Photon), a pessoa completa número e complemento e pode ajustar o pino; o bairro precisa ser um dos que estão no banco; valida o código `RC-00` único, as coordenadas dentro de Santo André e o vínculo de um dispositivo por refúgio. Com o banco ligado, grava no banco; sem ele, **só na sessão do navegador** (`sessionStorage`) | RF011, RF012, RN07, RN12 |
+| **Usuários** (`#/usuarios`, só administração, só com o banco) | Lista com busca, e páginas para cadastrar (`/novo`) e editar (`/<id>`) nome, e-mail e perfil; exclui contas de consulta, com confirmação. **Conta de administração não pode ser excluída** e nela só o nome muda | RF014, RN12 |
 | **Perfil** (`#/configuracoes`) | Aparência (tema claro, escuro ou o do sistema, que é o padrão) e tela inicial e desempenho, guardados só no navegador; nome, e-mail institucional (só leitura) e troca de senha simulada, só com os dados da LGPD | RF014, RN12 |
 
 Regras que valem em todas as telas: **só há nível com leitura atual**; leitura com mais de 2× o intervalo de envio é "desatualizada" e some a temperatura atual; **falha de sensor** é o estado atual, sem nível e sem temperatura; "em manutenção" é a situação do cadastro, não um status.
@@ -304,6 +305,7 @@ Para abrir o app no celular, com os dois na mesma rede: `npm run app -- --host` 
 | `qrcode-generator` | QR code do link do site, desenhado em SVG |
 | framer-motion | Animações do dashboard (menu, botões e erro de login) |
 | MapLibre GL JS 6 e [OpenFreeMap](https://openfreemap.org) | Maquete 3D do dashboard, baixada só quando aparece; dados do OpenStreetMap, sem chave (termos do serviço ainda não conferidos) |
+| [ViaCEP](https://viacep.com.br) e [Photon](https://photon.komoot.io) | Busca de endereço no cadastro: CEP, sugestões e coordenadas (OpenStreetMap), sem chave. Só o texto buscado sai do navegador. Serviços públicos sem garantia, com limite de uso (termos do ViaCEP não conferidos) |
 | Vitest e `tsx` | Testes e scripts em TypeScript (tokens e dados) |
 
 ### 5.3 Estrutura

@@ -508,6 +508,9 @@ try {
   await s.aceita(G9, "RF011", "A administração atualiza refúgio", "update refugio set responsavel = 'Setor X' where id = 'refugio-001'", "authenticated", A);
   await s.aceita(G9, "RN12", "A administração cadastra usuário (quem cadastrou: ela mesma)", usuario({ cadastrado_por: "'usuario-001'" }), "authenticated", A);
   await s.aceita(G9, "RN12", "A administração muda o perfil de outro usuário", `update usuario set perfil = 'administracao' where auth_id = '${C}'`, "authenticated", A);
+  await s.aceita(G9, "RN12", "A administração corrige o nome de outra administração", `update usuario set nome = 'Nome certo' where auth_id = '${I}'`, "authenticated", A);
+  await s.recusa(G9, "RN12", "A administração NÃO rebaixa outra administração", `update usuario set perfil = 'consulta' where auth_id = '${I}'`, "42501", "authenticated", A);
+  await s.recusa(G9, "RN12", "A administração NÃO muda o e-mail de outra administração", `update usuario set email = 'outro@exemplo.invalid' where auth_id = '${I}'`, "42501", "authenticated", A);
   await s.conta(G9, "RN12", "A administração lê todos os usuários", "select * from usuario", 3, "authenticated", A);
   await s.conta(G9, "RNF05", "A administração lê o registro de acessos", "select * from registro_acesso", 0, "authenticated", A);
   await s.conta(G9, "RN21", "A administração lê a credencial SEM o hash (chave_final, datas)", "select dispositivo_id, chave_final, criada_em, revogada_em from credencial_dispositivo", 1, "authenticated", A);

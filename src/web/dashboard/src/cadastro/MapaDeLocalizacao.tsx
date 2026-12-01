@@ -10,12 +10,14 @@ import { lerNumero } from "./validacao.ts";
 interface Props {
   latitude: string;
   longitude: string;
+  /** Muda quando a busca de endereço acha um ponto: o mapa se aproxima dele. */
+  foco: number;
   aoEscolher: (latitude: number, longitude: number) => void;
 }
 
 const ICONE = L.divIcon({ className: "pino-cadastro", html: '<span class="pino-cadastro-ponto"></span>', iconSize: [0, 0] });
 
-export function MapaDeLocalizacao({ latitude, longitude, aoEscolher }: Props) {
+export function MapaDeLocalizacao({ latitude, longitude, foco, aoEscolher }: Props) {
   const caixa = useRef<HTMLDivElement>(null);
   const mapa = useRef<L.Map | null>(null);
   const pino = useRef<L.Marker | null>(null);
@@ -57,6 +59,11 @@ export function MapaDeLocalizacao({ latitude, longitude, aoEscolher }: Props) {
     } else pino.current.setLatLng([lat, lon]);
     if (!m.getBounds().contains([lat, lon])) m.panTo([lat, lon]);
   }, [latitude, longitude]);
+
+  // Depois do efeito do pino, para ele já estar no ponto novo.
+  useEffect(() => {
+    if (foco && pino.current) mapa.current?.setView(pino.current.getLatLng(), 17);
+  }, [foco]);
 
   return <div className="mapa mapa-pequeno" ref={caixa} role="region" aria-label="Mapa para escolher a localização do refúgio (opcional: os campos de latitude e longitude fazem o mesmo)" />;
 }

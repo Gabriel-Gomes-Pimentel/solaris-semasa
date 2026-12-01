@@ -186,7 +186,7 @@ export function App() {
     if (r.tela === "manutencao") return <Manutencao />;
     if (r.tela === "relatorio") return <MapaSobDemanda className="cartao" oque="o relatório"><Relatorio /></MapaSobDemanda>;
     if (r.tela === "cadastro") return <Cadastro />;
-    if (r.tela === "usuarios") return <Usuarios />;
+    if (r.tela === "usuarios") return <Usuarios id={r.itemId} sessao={sessao!} aoMudarNome={mudarNome} />;
     return <Perfil sessao={sessao!} aoMudarNome={mudarNome} />;
   }
 
