@@ -432,7 +432,9 @@ export function Maquete({ aoFalhar }: { aoFalhar: (motivo: string) => void }) {
       </section>
 
       <Aba painel="lista" aberto={paineis.lista} rotulo="Lista" nome="a lista dos refúgios" aoAlternar={() => alternar("lista")} />
-      <ol className="maquete-fila" aria-label="Refúgios do mais quente ao mais fresco">
+      <div className="maquete-fila">
+        <p className="maquete-fila-topo">Refúgios · {lista.length}</p>
+        <ol aria-label="Refúgios do mais quente ao mais fresco">
         {lista.map((q, i) => (
           <li key={q.refugio.id} style={{ "--i": i } as CSSProperties}>
             <button type="button" className={classeDe(q)} aria-pressed={q.refugio.id === atual.refugio.id} onClick={() => setEscolhido(q.refugio.id)}>
@@ -445,7 +447,8 @@ export function Maquete({ aoFalhar }: { aoFalhar: (motivo: string) => void }) {
             </button>
           </li>
         ))}
-      </ol>
+        </ol>
+      </div>
 
       <div className="maquete-vistas">
         <div className="maquete-controles">

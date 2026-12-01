@@ -130,13 +130,34 @@
   top: 140px;
   right: 18px;
   bottom: 100px;
+  display: flex;
+  flex-direction: column;
   width: 262px;
-  margin: 0;
-  padding: 8px;
-  overflow-y: auto;
+  padding: 0 4px 8px 8px;
+  overflow: hidden;
   border-radius: 26px 8px 26px 26px;
   background: color-mix(in srgb, var(--painel-cor-superficie) 92%, transparent);
   box-shadow: var(--sombra-2);
+}
+
+/* O cabeçalho não rola: é nele que fica o botão de recolher. */
+.maquete .maquete-fila-topo {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: 52px;
+  padding: 0 52px 0 14px;
+  border-bottom: 1px solid var(--painel-cor-superficie-suave);
+  color: var(--painel-cor-painel-menu);
+  font: 600 17px var(--fonte-titulo);
+}
+
+.maquete-fila ol {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 6px 4px 0 0;
+  overflow-y: auto;
   list-style: none;
   scrollbar-width: thin;
 }
@@ -856,5 +877,23 @@
   :root:not([data-animacoes="ligadas"]) .maquete-aba,
   :root:not([data-animacoes="ligadas"]) .maquete-botao {
     transition: none;
+  }
+}
+
+/* Com a lista aberta, o botão de recolher é um círculo dentro do cabeçalho dela (recolhida, volta a ser a alça na beira). */
+@media (min-width: 901px) {
+  .maquete:not(.sem-lista) .maquete-aba-lista {
+    right: 26px;
+    width: var(--painel-alvo-toque-painel);
+    margin-top: 6px;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--painel-cor-superficie-suave);
+    box-shadow: none;
+  }
+
+  .maquete:not(.sem-lista) .maquete-aba-lista:hover {
+    background: var(--painel-cor-painel-menu);
+    color: var(--painel-cor-texto-sobre-menu);
   }
 }
