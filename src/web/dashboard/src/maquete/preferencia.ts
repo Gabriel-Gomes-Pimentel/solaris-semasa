@@ -53,7 +53,7 @@ void main() {
 const CANTOS = `#version 300 es
 void main() { gl_Position = vec4(vec2((gl_VertexID << 1) & 2, gl_VertexID & 2) * 2.0 - 1.0, 0.0, 1.0); }`;
 
-/** Desenha alguns quadros pesados fora da tela e devolve o tempo do quadro do meio; `undefined` se não deu para medir. */
+/** Desenha alguns quadros pesados fora da tela e devolve o tempo do mais rápido; `undefined` se não deu para medir. */
 export function medirDesenho(gl: WebGL2RenderingContext): number | undefined {
   const programa = gl.createProgram();
   for (const [tipo, fonte] of [[gl.VERTEX_SHADER, CANTOS], [gl.FRAGMENT_SHADER, TRABALHO]] as const) {
@@ -79,8 +79,8 @@ export function medirDesenho(gl: WebGL2RenderingContext): number | undefined {
     gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel); // espera a placa terminar
     if (i > 0) tempos.push(performance.now() - antes);
   }
-  tempos.sort((a, b) => a - b);
-  return tempos[Math.floor(tempos.length / 2)];
+  // O aquecimento e o que mais estiver rodando só deixam um quadro mais lento: o mais rápido é o que mostra a máquina.
+  return tempos.length ? Math.min(...tempos) : undefined;
 }
 
 function lerTeste(): number | undefined {
