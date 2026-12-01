@@ -78,7 +78,7 @@ export function Dispositivos() {
           <p className="painel-texto-tabela apoio">Tente outro código ou limpe os filtros.</p>
         </section>
       ) : (
-        <div className="tabela-rolavel revela" style={indice(3)}>
+        <div className="tabela-rolavel tabela-dispositivos revela" style={indice(3)}>
           <table className="tabela painel-texto-tabela">
             <caption className="so-leitor">Dispositivos, com os que têm problema primeiro</caption>
             <thead>

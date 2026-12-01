@@ -39,13 +39,66 @@ body .painel-texto-secao {
   color: var(--painel-cor-painel-menu);
 }
 
+/* Os números grandes na largura normal da fonte, com folga entre as letras e as palavras. */
 body .painel-texto-indicador {
-  font-size: 60px;
-  line-height: 62px;
-  font-weight: 500;
-  font-stretch: 75%;
-  font-variant-numeric: tabular-nums;
+  font-size: clamp(36px, 3.4vw, 46px);
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  word-spacing: 0.06em;
+  font-variant-numeric: lining-nums;
+}
+
+/* A cor de Grave e de Atenção no número continua valendo. */
+body .painel-texto-indicador:not(.texto-grave, .texto-atencao) {
   color: var(--painel-cor-painel-menu);
+}
+
+.indicadores > .cartao {
+  gap: 10px;
+  padding: 22px 26px 24px;
+}
+
+.indicadores .rotulo {
+  font-size: 14px;
+}
+
+.indicadores .apoio {
+  line-height: 1.55;
+}
+
+/* ---------- Dispositivos: a tabela com mais ar ---------- */
+.tabela-dispositivos .tabela {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.tabela-dispositivos .tabela th {
+  white-space: nowrap;
+}
+
+.tabela-dispositivos .tabela th,
+.tabela-dispositivos .tabela td {
+  padding: 18px 10px;
+}
+
+.tabela-dispositivos .tabela td:first-child {
+  min-width: 190px;
+  padding-left: 22px;
+}
+
+.tabela-dispositivos .tabela th:first-child {
+  padding-left: 22px;
+}
+
+.tabela-dispositivos .bateria {
+  white-space: nowrap;
+}
+
+.tabela-dispositivos .sublinha {
+  margin-top: 4px;
+  font-size: 12.5px;
+  white-space: nowrap;
 }
 
 body .painel-texto-sobrelinha,
