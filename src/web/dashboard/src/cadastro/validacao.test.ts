@@ -51,7 +51,9 @@ describe("validação do cadastro", () => {
 
   it("só aceita bairro da lista (o banco recusa os outros) e CEP de 8 dígitos", () => {
     expect(erros({ bairro: "vila bastos" })).toEqual({});
-    expect(erros({ bairro: "Vila Guiomar" }).bairro).toMatch(/lista/);
+    expect(erros({ bairro: "Vila Guiomar" })).toEqual({}); // bairro do IBGE
+    expect(erros({ bairro: "Santa Terezinha" })).toEqual({}); // a outra grafia de Santa Teresinha
+    expect(erros({ bairro: "Paranapiacaba" }).bairro).toMatch(/lista/); // fora dos limites aceitos (RN29)
     expect(erros({ cep: "0904" }).cep).toBeDefined();
     expect(erros({ cep: "09040040" })).toEqual({});
   });

@@ -232,7 +232,7 @@ Em `src/web/compartilhado/src/regras.ts`. Todas recebem o instante atual como pa
 
 | Tabela | O que guarda | Dado pessoal? |
 |---|---|:---:|
-| `bairro` | Os 16 bairros e o centro de cada um | Não |
+| `bairro` | Os 105 bairros (os 16 dos protótipos e os do IBGE) e o centro de cada um | Não |
 | `refugio` | Nome, tipo, bairro, endereço, coordenadas e funcionamento | Não |
 | `dispositivo` | Um por refúgio: situação, intervalo de envio, firmware | Não |
 | `credencial_dispositivo` | **Só o hash** da chave do dispositivo (e o final, gerado do hash) | Não |

@@ -60,8 +60,14 @@ export function lerNumero(texto: string): number | null {
 
 const simples = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").trim().toLowerCase();
 
+/** Como o IBGE e os Correios escrevem um bairro que está na lista com outra grafia. */
+const OUTRA_GRAFIA: Record<string, string> = { "santa terezinha": "santa teresinha" };
+
 /** O nome do bairro como está no banco, achado sem diferenciar acentos; "" se não estiver na lista. */
-export const bairroDaLista = (nome: string): string => BAIRROS.find((b) => simples(b.nome) === simples(nome))?.nome ?? "";
+export const bairroDaLista = (nome: string): string => {
+  const procurado = OUTRA_GRAFIA[simples(nome)] ?? simples(nome);
+  return BAIRROS.find((b) => simples(b.nome) === procurado)?.nome ?? "";
+};
 
 /** CEP com 8 dígitos, com ou sem hífen. */
 export const ehCep = (texto: string): boolean => /^\s*\d{5}-?\d{3}\s*$/.test(texto);

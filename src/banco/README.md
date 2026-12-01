@@ -15,7 +15,7 @@ Scripts do banco do MVP: **PostgreSQL no Supabase** (decisão e regras de acesso
 | `remover.sql` | Apaga tudo o que os três criaram, **dados inclusos** | Não |
 | `executar.mjs` | `npm run criar` e `npm run remover`: roda os arquivos acima no banco do `.env` | — |
 | `criar-usuario.mjs` | `npm run criar-usuario -- <e-mail>`: cria o login de um usuário que já está em `usuario` (o primeiro administrador), pela API administrativa do Supabase. Pede a senha sem mostrá-la | — |
-| `migracoes/` | Para o banco que **já existe** (o `criar` não roda em cima de tabelas): `npm run migrar` aplica `001-operacoes-e-funcoes-seguras.sql`, `002-ingestao.sql` e `003-protege-administradores.sql` (em conta de administração, quem está logado só muda o nome) | — |
+| `migracoes/` | Para o banco que **já existe** (o `criar` não roda em cima de tabelas): `npm run migrar` aplica `001-operacoes-e-funcoes-seguras.sql`, `002-ingestao.sql`, `003-protege-administradores.sql` (em conta de administração, quem está logado só muda o nome) e `004-bairros-ibge.sql` (acrescenta os bairros do IBGE) | — |
 | `carregar.mjs` | `npm run carregar`: a carga inicial, a partir dos dados simulados dos protótipos | — |
 | `conexao.mjs` | A conexão (com o certificado verificado), usada pelos scripts | — |
 | `testes/` | Os casos de teste do banco: `npm run testar` e `npm run testar:carga` (seção "Testes") | — |
@@ -42,7 +42,7 @@ O `.env` nunca vai para o Git, e o script não imprime nenhum valor dele (os err
 
 ## Carga inicial
 
-`npm run carregar` converte os **mesmos dados simulados dos protótipos** (`src/web/compartilhado`: os JSON e a lista de bairros) em linhas: 16 bairros, 14 refúgios, 14 dispositivos com a credencial, 1.898 leituras, 5 chamados e 2 usuários de demonstração. Tudo em uma transação: se algo falha, nada é gravado. Só roda em banco **vazio** (para recarregar: `npm run remover`, `npm run criar` e `npm run carregar`).
+`npm run carregar` converte os **mesmos dados simulados dos protótipos** (`src/web/compartilhado`: os JSON e a lista de bairros) em linhas: 105 bairros, 14 refúgios, 14 dispositivos com a credencial, 1.898 leituras, 5 chamados e 2 usuários de demonstração. Tudo em uma transação: se algo falha, nada é gravado. Só roda em banco **vazio** (para recarregar: `npm run remover`, `npm run criar` e `npm run carregar`).
 
 - **Credenciais dos dispositivos.** Os dados simulados não têm a chave de nenhum dispositivo. Cada um recebe um hash de um valor aleatório descartado, então **nenhuma chave funciona** até a administração gerar uma (`gerar_chave_dispositivo`). O banco guarda **só o hash**: o `chave_final` (que a tela mostra como `•••• 4F2A`) é uma coluna **gerada pelo banco a partir dos 4 primeiros caracteres do hash**, e não um pedaço da chave.
 - **Usuários de demonstração** (Alice, administração, e Willy, consulta; e-mails em `exemplo.invalid`): entram **sem senha e sem login ligado**. Para entrar pelo dashboard, crie os dois no Supabase (**Authentication → Users**, com uma senha de vocês, nunca a `solaris-demo`) e ligue cada um: `update usuario set auth_id = '<id do usuário no Authentication>' where email = 'alice.nunes@exemplo.invalid';`.
@@ -116,7 +116,7 @@ Dois comandos, os dois contra o banco do `.env` (mesmo `.env` e certificado da c
 
 | Comando | O que testa | Casos |
 |---|---|---:|
-| `npm run testar` | Restrições do esquema (cada uma violada e respeitada), valores calculados (nível, status, desatualizada), a visão pública do app, as consultas do dashboard por tela, as permissões por perfil (app, consulta, administração, conta sem cadastro, usuário inativo e servidor) e a chave do dispositivo | 318 |
+| `npm run testar` | Restrições do esquema (cada uma violada e respeitada), valores calculados (nível, status, desatualizada), a visão pública do app, as consultas do dashboard por tela, as permissões por perfil (app, consulta, administração, conta sem cadastro, usuário inativo e servidor) e a chave do dispositivo | 321 |
 | `npm run testar:carga` | A carga inicial: quantidades, credenciais e usuários, cobertura do seed (3 níveis, 3 status e leituras desatualizadas) e a **comparação com a lógica TypeScript dos protótipos**, refúgio por refúgio. Precisa da carga feita (`npm run carregar`) | 88 |
 
 - **Não deixam nada no banco.** Tudo roda dentro de uma transação que é **desfeita** no fim (o `npm run testar` monta o próprio cenário depois de um `TRUNCATE` também desfeito). Se o banco tem a carga, os dados e as sequências voltam como estavam: o último caso de cada relatório confere isso.

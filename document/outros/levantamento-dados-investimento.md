@@ -6,7 +6,7 @@ Fontes que podem sustentar o relatório dos refúgios (o que funciona, por que e
 
 | Fonte | Nível | Campos | Limite |
 |-------|-------|--------|--------|
-| Banco do Solaris, `refugio` e `bairro` | Refúgio e bairro | Tipo, comodidades, horário, coordenadas; 16 bairros com o ponto central | 6 dos 16 bairros têm refúgio. Não há população, área nem custo. |
+| Banco do Solaris, `refugio` e `bairro` | Refúgio e bairro | Tipo, comodidades, horário, coordenadas; 105 bairros com o ponto central | Só 6 deles têm refúgio nos dados simulados. Não há população, área nem custo. |
 | Banco do Solaris, `leitura` | Dispositivo | Temperatura e umidade, estado e temperatura da rua | Os 14 refúgios originais usam dados simulados, inclusive a temperatura da rua. O dispositivo real não mede a rua. |
 
 ## Dados públicos
