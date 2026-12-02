@@ -43,3 +43,9 @@ A Tabela 2 mostra os requisitos que cada nova US cita. Quando nenhum RF atual at
 | US-17 | Nenhum. A necessidade é atendida pela Seção 6 do Manual de Instruções, e a criação de um RF fica para a revisão da Seção 3.3.1 | Nenhuma | Nenhum |
 
 A US-12, a US-13 e a US-17 são as que ainda não têm RF próprio. Elas indicam o que a revisão dos RF da Seção 3.3.1 precisa decidir, e só depois dessa revisão a Matriz de Rastreabilidade da Seção 3.3.4 deve ligar cada uma a um requisito.
+
+## Referências
+
+GRUPO AMPARELI. *User Stories US-12 a US-17 do projeto Solaris*. Issues 282 a 287 do repositório graduacao/2026-2b/t28/g03. São Paulo: Inteli, 2026. Disponível em: https://git.inteli.edu.br/graduacao/2026-2b/t28/g03/-/issues. Acesso em: 2 dez. 2026.
+
+SEMASA. *Dispositivo IoT para refúgios climáticos*: Termo de Abertura do Projeto Inteli (TAPI), 1AMD4 – Solução para IoT. Santo André: SEMASA, 2026.
