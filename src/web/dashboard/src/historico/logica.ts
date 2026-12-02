@@ -23,6 +23,7 @@ const FUSO_MS = 3 * HORA; // Brasília, UTC−3
 /** Primeiro dia com dados simulados (AAAA-MM-DD), usado como limite do "Escolher datas". */
 export function primeiroDia(): string {
   const todas = Object.values(historico).flat();
+  if (!todas.length) return ultimoDia(); // sem nenhuma leitura, Math.min() daria uma data inválida
   return new Date(Math.min(...todas.map((l) => Date.parse(l.coletada_em))) - FUSO_MS).toISOString().slice(0, 10);
 }
 

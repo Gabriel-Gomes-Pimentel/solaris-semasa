@@ -36,9 +36,15 @@ const PERIODOS: { valor: Periodo; rotulo: string }[] = [
 const indice = (n: number): CSSProperties => ({ "--i": n }) as CSSProperties;
 
 export function Historico({ refugioInicial }: { refugioInicial: string | null }) {
+  // Sem nenhum refúgio não há o que desenhar.
+  if (!refugios.length) return <p className="painel-texto-tabela apoio">Nenhum refúgio cadastrado.</p>;
+  return <HistoricoDosRefugios refugioInicial={refugioInicial} />;
+}
+
+function HistoricoDosRefugios({ refugioInicial }: { refugioInicial: string | null }) {
   // Montada a cada desenho: com o banco, a lista só existe depois da leitura e muda quando um refúgio é cadastrado.
   const opcoes = [...refugios].sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
-  const [refugioId, setRefugioId] = useState(opcoes.some((r) => r.id === refugioInicial) ? refugioInicial! : "refugio-001");
+  const [refugioId, setRefugioId] = useState(opcoes.some((r) => r.id === refugioInicial) ? refugioInicial! : opcoes[0]!.id); // nunca um id fixo: com o banco os simulados não existem
   const [periodo, setPeriodo] = useState<Periodo>("7d");
   const [medida, setMedida] = useState<Medida>("temperatura");
   const [inicio, setInicio] = useState(primeiroDia());
