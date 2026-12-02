@@ -648,7 +648,7 @@ Os requisitos funcionais (RF) descrevem o que a solução deve fazer para monito
 
 O status de cada RF distingue implementação de evidência de teste. “Implementado” indica que há código correspondente; o resultado dos CTs informa o que foi demonstrado e o que ainda está pendente. O protótipo físico publica por MQTT no servidor local, que autentica o device e grava leituras no banco. O dashboard e o aplicativo podem consultar o Supabase quando configurados, mas ainda não há evidência de ponta a ponta de uma leitura física exibida nas interfaces.
 
-Os requisitos RF001 a RF008 tratam do dispositivo instalado no refúgio climático.
+Os requisitos RF001 a RF008, o RF033 e o RF034 tratam do dispositivo instalado no refúgio climático. O RF033 e o RF034 entraram na Sprint 4 e ficam nesta tabela, embora a numeração siga a ordem em que foram criados.
 
 | ID    | Requisito | Descrição | Prioridade | Status |
 |-------|-----------|-----------|------------|--------|
@@ -660,6 +660,8 @@ Os requisitos RF001 a RF008 tratam do dispositivo instalado no refúgio climáti
 | RF006 | Exibir orientações sobre o calor | Nos níveis de atenção e grave, o display deve apresentar orientações curtas de proteção, como procurar sombra e se hidratar. | Média | Planejado |
 | RF007 | Retirado na Sprint 2 | Identificador mantido para não alterar a numeração dos demais requisitos. O nível grave é comunicado pelo display e pelo LED vermelho (RF005). | Não se aplica | Retirado |
 | RF008 | Conectar à rede WiFi | O dispositivo deve conectar-se a uma rede WiFi configurada, indicar o estado da conexão e tentar reconectar automaticamente em caso de queda. | Alta | Implementado no firmware; CT23 passou e CT29 está pendente |
+| RF033 | Ligar a interface local pela presença | O dispositivo deve ligar os displays e os LEDs de nível quando detectar uma pessoa diante dele e apagá-los depois que ela se afastar, sem interromper a medição, a classificação, o envio das leituras e a indicação de falha do sensor. A distância de detecção e o tempo de espera antes de apagar são parâmetros configuráveis. | Média | Implementado no firmware sprint-04_esp32_v04, com o sensor ultrassônico HC-SR04; nenhum caso de teste executado |
+| RF034 | Reiniciar o dispositivo no local | O dispositivo deve ter um botão que reinicia a placa, para que a pessoa da manutenção recupere o funcionamento no local sem desligar a alimentação. | Média | Implementado no firmware sprint-04_esp32_v04, com o botão no GPIO 14; nenhum caso de teste executado |
 
 Os requisitos RF009 a RF013 tratam da transmissão dos dados e dos devices na plataforma.
 
