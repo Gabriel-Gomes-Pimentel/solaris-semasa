@@ -16,16 +16,15 @@ import iconeAbaInstalar from "../assets/icone-aba-instalar.svg";
 import iconeAbaRefugios from "../assets/icone-aba-refugios.svg";
 import iconeAbaSobre from "../assets/icone-aba-sobre.svg";
 import iconeInfo from "../assets/icone-info.svg";
-/* Logo em 72x72 px: o dobro dos 36 px da tela, nítido em tela de alta densidade. */
-import logo from "../assets/logo-72.png";
+import { Logo } from "../../../dashboard/src/marca/Logo.tsx";
 
 /** Cabeçalho com a marca, o contexto da lista ("PERTO DE VOCÊ", que abre a troca de bairro) e, no computador, a navegação. */
 export function Cabecalho({ contexto, aoTrocarBairro }: { contexto?: string; aoTrocarBairro?: () => void }) {
   return (
     <header className="cabecalho">
       <span className="marca">
-        <img className="marca-logo" src={logo} alt="Solaris" width={36} height={36} />
-        <span className="marca-nome app-texto-marca" aria-hidden="true">
+        <Logo className="marca-logo topo-logo" formar titulo="Solaris" />
+        <span className="marca-nome topo-nome-marca app-texto-marca" aria-hidden="true">
           Solaris
         </span>
       </span>

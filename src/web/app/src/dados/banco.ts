@@ -60,15 +60,22 @@ async function pegar(caminho: string): Promise<unknown> {
   }
 }
 
+/**
+ * Os 14 refúgios da carga inicial são simulados: com o banco ligado o app mostra só os reais, como o dashboard.
+ * shortcut: a visão pública não traz o dispositivo, então a origem sai do id do refúgio; com mais refúgios reais, marcar a origem no banco.
+ */
+const SIMULADO = /^refugio-0(0[1-9]|1[0-4])$/;
+
 interface Guardado {
   linhas: Linha[];
   agora: string;
 }
 
 function aplicar(g: Guardado): void {
-  refugios.splice(0, refugios.length, ...g.linhas.map(refugioPublicoDe));
+  const reais = g.linhas.filter((l) => !SIMULADO.test(String(l.id)));
+  refugios.splice(0, refugios.length, ...reais.map(refugioPublicoDe));
   statusDoBanco.clear();
-  for (const l of g.linhas) statusDoBanco.set(String(l.id), l.status as StatusDispositivo);
+  for (const l of reais) statusDoBanco.set(String(l.id), l.status as StatusDispositivo);
   definirAgora(g.agora);
 }
 

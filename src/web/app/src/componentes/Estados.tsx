@@ -1,6 +1,7 @@
 /**
  * Estados da tela inicial do app (card #70): carregando (Figma 93:573) e lista vazia (Figma 93:524).
  */
+import { Logo } from "../../../dashboard/src/marca/Logo.tsx";
 import iconeVazio from "../assets/icone-vazio.svg";
 
 /** Quantas linhas de esqueleto aparecem enquanto a lista carrega. */
@@ -13,6 +14,7 @@ export function Carregando() {
       <p className="visualmente-oculto" role="status">
         Buscando refúgios
       </p>
+      <Logo className="carregando-logo" repetir />
       <ul className="esqueleto" aria-hidden="true">
         {Array.from({ length: LINHAS_ESQUELETO }, (_, i) => (
           <li key={i} className="esqueleto-linha">

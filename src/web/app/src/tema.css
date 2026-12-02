@@ -377,3 +377,214 @@
     border-color: var(--app-cor-sol);
   }
 }
+
+/* ---------- A logo: abertura, cabeçalho e marca d'água ---------- */
+.marca-logo {
+  width: 36px;
+  height: 40px;
+  border-radius: 0;
+}
+
+.abertura {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 6px;
+  background: var(--app-cor-papel);
+  cursor: pointer;
+}
+
+.abertura-logo {
+  width: min(240px, 60vw);
+  height: min(262px, 65vw);
+}
+
+.abertura-nome {
+  margin: 0;
+  color: var(--app-cor-floresta);
+  font-family: "Fraunces", Georgia, serif;
+  font-variation-settings: "SOFT" 100;
+  font-size: 56px;
+  font-weight: 650;
+  line-height: 1.1;
+}
+
+.abertura-nome span {
+  display: inline-block;
+  animation: letra 800ms var(--mola) backwards;
+  animation-delay: calc(var(--i) * 75ms + 1000ms);
+}
+
+.abertura-assinatura {
+  margin: 0;
+  color: var(--app-cor-folha);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  animation: entrar 700ms ease 1650ms backwards;
+}
+
+.abertura-logo,
+.abertura-nome {
+  transform-origin: 0 0;
+  transition: transform 950ms cubic-bezier(0.7, 0, 0.2, 1), color 950ms ease, opacity 700ms ease;
+}
+
+.abertura-saindo {
+  background-color: transparent;
+  pointer-events: none;
+  transition: background-color 700ms ease 150ms;
+}
+
+.abertura-saindo .abertura-assinatura {
+  opacity: 0;
+  transition: opacity 250ms ease;
+  animation: none;
+}
+
+.abertura-saindo:not(.abertura-voando) > * {
+  opacity: 0;
+}
+
+:root[data-abertura="voando"] :is(.topo-logo > *, .topo-nome-marca) {
+  visibility: hidden;
+}
+
+.localizacao {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.marca-dagua {
+  position: absolute;
+  right: -70px;
+  bottom: -20px;
+  z-index: -1;
+  width: 260px;
+  height: 285px;
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.carregando {
+  position: relative;
+}
+
+.carregando-logo {
+  width: 96px;
+  height: 105px;
+  margin: 0 auto var(--app-esp-4);
+}
+
+/* ---------- Movimento com a cara do Solaris ---------- */
+/* O sol do ícone de localização irradia. */
+.localizacao-icone {
+  position: relative;
+}
+
+.localizacao-icone::before,
+.localizacao-icone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--app-cor-sol);
+  border-radius: inherit;
+  opacity: 0;
+  animation: irradiar 2800ms ease-out infinite;
+}
+
+.localizacao-icone::after {
+  animation-delay: 1400ms;
+}
+
+.localizacao-texto,
+.localizacao-acoes > *,
+.so-no-celular {
+  animation: brotar 560ms var(--mola) backwards;
+}
+
+.localizacao-texto { animation-delay: 80ms; }
+.localizacao-acoes > :nth-child(2) { animation-delay: 160ms; }
+.localizacao-acoes > :nth-child(3) { animation-delay: 240ms; }
+.so-no-celular { animation-delay: 300ms; }
+
+.info-ponto {
+  animation: brotar 560ms var(--mola) backwards;
+}
+
+.info-ponto:nth-child(2) { animation-delay: 100ms; }
+.info-ponto:nth-child(3) { animation-delay: 200ms; }
+
+/* Pinos pingam no mapa. Usa `scale`, que não briga com o `transform` com que o Leaflet posiciona o pino. */
+.pino {
+  animation: pingar 520ms var(--mola) backwards;
+}
+
+.pino:nth-child(2n) { animation-delay: 110ms; }
+.pino:nth-child(3n) { animation-delay: 220ms; }
+
+/* "Você" é um sol pulsando. */
+.mapa-voce-ponto {
+  animation: pulsar-voce 2400ms ease-in-out infinite;
+}
+
+.aba-ativa {
+  animation: assentar 420ms var(--mola);
+}
+
+.selo img,
+.detalhe-nivel svg,
+.detalhe-icone-redondo {
+  animation: pingar 620ms var(--mola) 160ms backwards;
+}
+
+/* O topo do detalhe se abre a partir do alto, como a luz subindo. */
+.detalhe-topo {
+  animation: clarear 620ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.detalhe-corpo > *,
+.detalhe > .atualizacao,
+.calor {
+  animation: brotar 560ms var(--mola) 220ms backwards;
+}
+
+@keyframes letra {
+  from { opacity: 0; transform: translateY(70%) rotate(8deg); }
+}
+
+@keyframes irradiar {
+  0% { opacity: 0.9; transform: scale(1); }
+  80%, 100% { opacity: 0; transform: scale(1.55); }
+}
+
+@keyframes pingar {
+  from { opacity: 0; scale: 0.2; }
+}
+
+@keyframes pulsar-voce {
+  50% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--app-cor-sol) 0%, transparent); }
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--app-cor-sol) 60%, transparent); }
+}
+
+@keyframes assentar {
+  from { transform: scale(0.82); }
+}
+
+@keyframes clarear {
+  from { clip-path: inset(0 0 100% 0 round 36px); }
+  to { clip-path: inset(0 0 0 0 round 0 0 36px 36px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .abertura,
+  .localizacao-icone::before,
+  .localizacao-icone::after {
+    display: none;
+  }
+}

@@ -13,6 +13,7 @@ import { montarDetalhe, type SituacaoDetalhe } from "../detalhe.ts";
 import type { ItemRefugio } from "../itens.ts";
 import { Atualizacao, type EstadoAtualizacao } from "./Atualizacao.tsx";
 import { CalorDoRefugio } from "./CalorDoRefugio.tsx";
+import { NumeroSubindo } from "./NumeroSubindo.tsx";
 import { AvisoOficial } from "./Moldura.tsx";
 
 interface PropsDetalhe {
@@ -105,7 +106,7 @@ export function DetalheRefugio({ item, todos, agora, semConexao, atualizacao, mu
             <>
               <p className="detalhe-temperatura" aria-label={`Temperatura ${detalhe.temperatura} graus Celsius`}>
                 <span className="app-texto-numero" aria-hidden="true">
-                  {detalhe.temperatura}
+                  <NumeroSubindo texto={detalhe.temperatura} />
                 </span>
                 <span className="detalhe-unidade app-texto-corpo-forte" aria-hidden="true">
                   °C

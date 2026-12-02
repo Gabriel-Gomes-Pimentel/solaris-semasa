@@ -30,6 +30,7 @@ import {
 import iconeInstalar from "./assets/icone-instalar-faixa.svg";
 import { foto, quaisMudaram } from "./atualizacao.ts";
 import { Atualizacao, type EstadoAtualizacao } from "./componentes/Atualizacao.tsx";
+import { Abertura } from "./componentes/Abertura.tsx";
 import { DetalheRefugio } from "./componentes/DetalheRefugio.tsx";
 import { EscolherBairro } from "./componentes/EscolherBairro.tsx";
 import { Carregando, ListaVazia } from "./componentes/Estados.tsx";
@@ -83,6 +84,7 @@ export function App() {
   const navegacao = useMemo(() => ({ aba, instalado, irPara: setAba }), [aba, instalado]);
   return (
     <ProvedorNavegacao value={navegacao}>
+      <Abertura />
       <Principal />
     </ProvedorNavegacao>
   );
@@ -287,7 +289,7 @@ function Principal() {
           <>
             <div className="lista-titulo app-texto-rotulo">
               <span>Mais perto primeiro</span>
-              <span>{itens.length} refúgios</span>
+              <span>{itens.length === 1 ? "1 refúgio" : `${itens.length} refúgios`}</span>
             </div>
             <ListaRefugios
               // Trocar o bairro recomeça a lista do topo (do mais perto).
