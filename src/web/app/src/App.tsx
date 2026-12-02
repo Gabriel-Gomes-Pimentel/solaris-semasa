@@ -132,9 +132,10 @@ function Principal() {
       if (origem === "banco") setFalhou(false);
       setDadosProntos(true);
       setRelida((n) => n + 1);
-      emCurso.current = null;
       return origem === "banco";
-    })();
+    })().finally(() => {
+      emCurso.current = null;
+    });
     return emCurso.current;
   }, []);
   useEffect(() => {

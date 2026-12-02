@@ -78,6 +78,18 @@
     flex: none;
     overflow: visible;
   }
+
+  /* O mapa fica no alto enquanto a lista rola: tocar num pino mostra a linha logo abaixo dele. */
+  .conteudo > .mapa {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    box-shadow: 0 0 0 var(--app-margem-tela) var(--app-cor-papel);
+  }
+
+  .linha {
+    scroll-margin-top: calc(var(--app-altura-mapa) + var(--app-esp-6));
+  }
 }
 
 /* ---------- Atualização ---------- */
