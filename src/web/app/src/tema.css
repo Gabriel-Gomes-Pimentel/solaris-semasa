@@ -84,7 +84,7 @@
     position: sticky;
     top: 0;
     z-index: 1;
-    box-shadow: 0 0 0 var(--app-margem-tela) var(--app-cor-papel);
+    box-shadow: var(--app-margem-tela) 0 0 var(--app-cor-papel), calc(-1 * var(--app-margem-tela)) 0 0 var(--app-cor-papel); /* só dos lados: em cima e embaixo cobriria os vizinhos */
   }
 
   .linha {
@@ -587,4 +587,9 @@
   .localizacao-icone::after {
     display: none;
   }
+}
+
+/* O foco vai ao título só para o leitor de tela anunciar a tela nova: sem o contorno. */
+.localizacao-texto h1:focus {
+  outline: none;
 }
