@@ -44,10 +44,20 @@ export function refugioPublicoDe(r: Linha): Refugio {
   };
 }
 
+/** Passado este tempo a leitura é dada como perdida: o "Atualizando…" nunca fica para sempre. */
+const ESPERA_MAXIMA_MS = 8000;
+
 async function pegar(caminho: string): Promise<unknown> {
-  const r = await fetch(`${URL}/rest/v1/${caminho}`, { method: "GET", headers: { apikey: CHAVE_PUBLICA!, Range: "0-999" } });
-  if (!r.ok) throw new Error(`falha ${r.status}`);
-  return r.json();
+  // AbortController e não AbortSignal.timeout: o WebView de celulares antigos não tem o segundo.
+  const controle = new AbortController();
+  const prazo = setTimeout(() => controle.abort(), ESPERA_MAXIMA_MS);
+  try {
+    const r = await fetch(`${URL}/rest/v1/${caminho}`, { method: "GET", headers: { apikey: CHAVE_PUBLICA!, Range: "0-999" }, signal: controle.signal });
+    if (!r.ok) throw new Error(`falha ${r.status}`);
+    return await r.json();
+  } finally {
+    clearTimeout(prazo);
+  }
 }
 
 interface Guardado {

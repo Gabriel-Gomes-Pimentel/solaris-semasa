@@ -11,6 +11,7 @@ import { useEffect, useRef } from "react";
 import { abertoAgora, formatarNumero, pontosDeCalor, textoFuncionamento } from "@solaris/compartilhado";
 import { montarDetalhe, type SituacaoDetalhe } from "../detalhe.ts";
 import type { ItemRefugio } from "../itens.ts";
+import { Atualizacao, type EstadoAtualizacao } from "./Atualizacao.tsx";
 import { CalorDoRefugio } from "./CalorDoRefugio.tsx";
 import { AvisoOficial } from "./Moldura.tsx";
 
@@ -20,6 +21,9 @@ interface PropsDetalhe {
   todos: ItemRefugio[];
   agora: string;
   semConexao: boolean;
+  atualizacao: EstadoAtualizacao;
+  /** O refúgio mudou na última releitura. */
+  mudou: boolean;
   /** Volta para a lista. */
   aoVoltar: () => void;
 }
@@ -63,7 +67,7 @@ function Icone({ situacao, nivel }: { situacao: SituacaoDetalhe; nivel: string |
   );
 }
 
-export function DetalheRefugio({ item, todos, agora, semConexao, aoVoltar }: PropsDetalhe) {
+export function DetalheRefugio({ item, todos, agora, semConexao, atualizacao, mudou, aoVoltar }: PropsDetalhe) {
   const { refugio, distanciaKm } = item;
   const detalhe = montarDetalhe(item, semConexao, agora);
   const tom = detalhe.nivel ?? "sem-nivel";
@@ -82,7 +86,7 @@ export function DetalheRefugio({ item, todos, agora, semConexao, aoVoltar }: Pro
         </p>
       )}
       <main className="detalhe">
-        <header className={`detalhe-topo detalhe-${tom}`}>
+        <header className={`detalhe-topo detalhe-${tom}${mudou ? " detalhe-mudou" : ""}`}>
           <button type="button" className="detalhe-voltar app-texto-apoio-forte" onClick={aoVoltar}>
             <svg viewBox="0 0 24 24" width={24} height={24} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round">
               <path d="m15 5-7 7 7 7" />
@@ -122,6 +126,8 @@ export function DetalheRefugio({ item, todos, agora, semConexao, aoVoltar }: Pro
           )}
           <p className="app-texto-apoio">{detalhe.apoio}</p>
         </header>
+
+        <Atualizacao {...atualizacao} />
 
         {detalhe.nivel && (
           <CalorDoRefugio

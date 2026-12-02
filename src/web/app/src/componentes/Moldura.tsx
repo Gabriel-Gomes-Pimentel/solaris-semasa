@@ -19,8 +19,8 @@ import iconeInfo from "../assets/icone-info.svg";
 /* Logo em 72x72 px: o dobro dos 36 px da tela, nítido em tela de alta densidade. */
 import logo from "../assets/logo-72.png";
 
-/** Cabeçalho branco com a marca, o contexto da lista ("PERTO DE VOCÊ") e, no computador, a navegação. */
-export function Cabecalho({ contexto }: { contexto?: string }) {
+/** Cabeçalho com a marca, o contexto da lista ("PERTO DE VOCÊ", que abre a troca de bairro) e, no computador, a navegação. */
+export function Cabecalho({ contexto, aoTrocarBairro }: { contexto?: string; aoTrocarBairro?: () => void }) {
   return (
     <header className="cabecalho">
       <span className="marca">
@@ -29,7 +29,16 @@ export function Cabecalho({ contexto }: { contexto?: string }) {
           Solaris
         </span>
       </span>
-      {contexto && <span className="contexto app-texto-rotulo">{contexto}</span>}
+      {contexto && aoTrocarBairro ? (
+        <button type="button" className="contexto contexto-botao app-texto-rotulo" aria-haspopup="dialog" aria-label={`${contexto}. Trocar bairro`} onClick={aoTrocarBairro}>
+          {contexto}
+          <svg viewBox="0 0 24 24" width={16} height={16} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+      ) : (
+        contexto && <span className="contexto app-texto-rotulo">{contexto}</span>
+      )}
       <Navegacao lugar="cabecalho" />
     </header>
   );
