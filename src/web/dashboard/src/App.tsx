@@ -24,6 +24,7 @@ import { Painel } from "./Painel.tsx";
 import { Abertura } from "./marca/Abertura.tsx";
 import { animacoesLigadas, aplicarAnimacoes } from "./movimento.ts";
 import { Perfil } from "./perfil/Perfil.tsx";
+import { ProtecaoDeTela } from "./ProtecaoDeTela.tsx";
 import { Historico } from "./historico/Historico.tsx";
 import { DetalheRefugio } from "./refugios/DetalheRefugio.tsx";
 import { Refugios, type Vista } from "./refugios/Refugios.tsx";
@@ -169,7 +170,7 @@ export function App() {
             setAnimacoes(ligadas);
           }}
         >
-          {conteudoDe(rota)}
+          <ProtecaoDeTela rota={`${rota.tela}/${rota.itemId ?? ""}`}>{conteudoDe(rota)}</ProtecaoDeTela>
         </Painel>
       </Pagina>
     );
