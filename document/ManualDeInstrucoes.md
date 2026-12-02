@@ -30,6 +30,7 @@
 | 30/11/2026 | 0.16 | Arthur Augusto Proença Gonçalves | Conferência da montagem, teste inicial e orientações em caso de falha na Seção 2.5, com o resultado esperado a confirmar na bancada |
 | 01/12/2026 | 0.17 | Arthur Augusto Proença Gonçalves | Dois botões do programa v04 (envio no GPIO 27 e reinício no GPIO 14, ligados ao 3V3) na Tabela 1, na Tabela 4, no passo a passo e na verificação da Seção 2, com o teste inicial ajustado ao v04 |
 | 01/12/2026 | 0.18 | Arthur Augusto Proença Gonçalves | Como ligar e desligar o dispositivo, significado das luzes (Tabela 5) e ações em caso de erro na Seção 5; as tabelas seguintes foram renumeradas (as antigas Tabelas 5, 6 e 7 passam a ser 6, 7 e 8) |
+| 02/12/2026 | 0.19 | Arthur Augusto Proença Gonçalves | Uso dos botões de envio e de reinício (Tabela 6) e o que cada tela mostra (Tabela 7 e Figuras 3 e 4) na Seção 5; as tabelas seguintes foram renumeradas (as antigas Tabelas 6, 7 e 8 passam a ser 8, 9 e 10) |
 
 ---
 
@@ -434,7 +435,7 @@ Descreva passo a passo como configurar os dispositivos IoT utilizando os equipam
 
 ## 5. Guia de Operação
 
-> **Estado:** ligar, desligar e interpretar as luzes foram escritos na Sprint 4, a partir do programa **sprint-04_esp32_v04**. Nos testes dessa versão, o LED amarelo piscando na falha do sensor foi observado em 30/11/2026. As cores de cada nível ainda precisam ser conferidas na bancada com essa versão, e as fotos serão incluídas depois. O uso dos botões e das telas e a leitura do painel e dos alertas estão em preenchimento.
+> **Estado:** ligar, desligar, interpretar as luzes, usar os botões e ler as telas foram escritos na Sprint 4, a partir do programa **sprint-04_esp32_v04**. Nos testes dessa versão, o LED amarelo piscando e as duas telas na falha do sensor foram observados em 30/11/2026. As cores de cada nível e o funcionamento dos botões ainda precisam ser conferidos na bancada com essa versão, e as fotos das luzes serão incluídas depois. A leitura do painel e dos alertas está em preenchimento.
 
 > 📌 **Cronograma de Preenchimento:**
 > * **Entrega Oficial e Consolidada:** Sprint 4.
@@ -468,11 +469,11 @@ As luzes de nível e as telas dependem do **sensor de presença HC-SR04** (item 
 1. Retire o cabo USB da porta do computador.
 2. Confira se as telas e as luzes do dispositivo ficaram apagadas.
 
-Não é preciso fazer mais nada antes de retirar o cabo. O botão de reinício **não desliga** o dispositivo: ele apenas o liga de novo desde o começo. Enquanto o dispositivo está desligado, nenhuma leitura é feita.
+Não é preciso fazer mais nada antes de retirar o cabo. O botão de reinício **não desliga** o dispositivo: ele apenas o liga de novo desde o começo (Seção 5.4). Enquanto o dispositivo está desligado, nenhuma leitura é feita.
 
 ### 5.2. O que cada luz significa
 
-O dispositivo tem três luzes (LEDs): **verde**, **amarela** e **vermelha**. O programa acende **no máximo uma de cada vez**. Quando as telas estão ligadas, o visor LCD também escreve o nome da situação, para que a cor não seja o único aviso. A **Tabela 5** mostra o que cada luz significa e o que fazer.
+O dispositivo tem três luzes (LEDs): **verde**, **amarela** e **vermelha**. O programa acende **no máximo uma de cada vez**. Quando as telas estão ligadas, o visor LCD também escreve o nome da situação, para que a cor não seja o único aviso (Seção 5.5). A **Tabela 5** mostra o que cada luz significa e o que fazer.
 
 **Tabela 5 – Luzes do dispositivo, significado e ação de quem está no local**
 
@@ -501,7 +502,7 @@ As orientações para os três níveis são as mesmas do aplicativo. Elas ainda 
 
 1. Não considere o que o dispositivo mostrava antes como a condição atual do local.
 2. Espere cerca de 15 segundos. O dispositivo tenta voltar a usar o sensor sozinho.
-3. Se continuar piscando, aperte uma vez o **botão de reinício**.
+3. Se continuar piscando, aperte uma vez o **botão de reinício** (Seção 5.4).
 4. Se ainda continuar, retire o cabo USB e avise a equipe responsável. A equipe deve conferir o sensor AHT10 (passos 8 a 11 da Seção 2.4).
 
 **Todas as luzes apagadas**
@@ -520,6 +521,61 @@ Retire o cabo USB e avise a equipe responsável, que deve fazer a conferência d
 
 Ao avisar a equipe, diga qual luz estava acesa ou piscando, o que o visor mostrava e o que você já tentou. Para outros problemas, consulte a Seção 7.
 
+### 5.4. Como usar os botões
+
+O dispositivo tem **dois botões**, montados nos passos 27 a 31 da Seção 2.4. Os dois funcionam com as telas ligadas ou apagadas, e **nenhuma tela ou luz muda quando um botão é apertado**. Para saber se o botão funcionou, confira o resultado descrito na **Tabela 6**.
+
+Se os botões não tiverem etiqueta, confirme com a equipe qual é o de **envio** (ligado ao GPIO 27) e qual é o de **reinício** (ligado ao GPIO 14) antes de apertar. Não confunda com os dois botõezinhos da própria placa ESP32 (EN e BOOT), que não são usados na operação.
+
+**Tabela 6 – Botões do dispositivo, ação e resultado**
+
+| Botão | Como apertar | O que acontece | Quando usar |
+| :--- | :--- | :--- | :--- |
+| **Envio** | Uma vez, segurando por cerca de 1 segundo | O dispositivo envia a leitura atual na hora, sem esperar os 30 segundos do envio normal. | Para conferir se uma leitura nova chega ao painel, por exemplo logo depois de ligar o dispositivo. |
+| **Envio** | Várias vezes seguidas | O dispositivo envia no máximo uma leitura a cada 3 segundos. Os apertos extras não se acumulam: sai uma leitura na hora e, se houve outro aperto, mais uma 3 segundos depois da primeira. | Não é preciso apertar de novo: um aperto basta. |
+| **Envio** | Segurado | Sai um único envio, por mais tempo que o botão fique apertado. | Não é preciso segurar. |
+| **Reinício** | Uma vez | O dispositivo reinicia: as telas e as luzes se apagam por um instante, ele volta a medir a cada 2 segundos e se conecta de novo ao Wi-Fi e ao servidor. | Quando a luz amarela continua piscando (Seção 5.3) ou quando o dispositivo parece travado. |
+| **Reinício** | Segurado | Há um único reinício, por mais tempo que o botão fique apertado. | Não é preciso segurar. |
+
+*Fonte: Autoria própria (2026), com base no firmware sprint-04_esp32_v04.*
+
+O envio imediato só sai se o dispositivo estiver conectado ao Wi-Fi e ao servidor e com o relógio acertado. Se não estiver, o pedido fica guardado e o envio sai assim que a conexão voltar. O botão de envio também não liga as telas: elas dependem só da presença de alguém a até 1 metro (Seção 5.1).
+
+O reinício **não apaga nada configurado** no dispositivo, porque o Wi-Fi, o endereço do servidor e a chave ficam gravados no programa. Só se perdem as leituras que ainda não tinham sido enviadas. Depois de reiniciar, o envio normal acontece cerca de 30 segundos depois de ligar.
+
+**Exemplos de uso**
+
+* **Conferir a conexão depois de ligar o dispositivo.** Aperte o botão de envio e veja no painel se a leitura chegou. Sem o botão, seria preciso esperar até 30 segundos.
+* **Luz amarela piscando que não passa.** Aperte uma vez o botão de reinício. Se a luz continuar piscando, siga os próximos passos da Seção 5.3.
+* **Apertou o botão de reinício sem querer.** Espere alguns segundos: o dispositivo volta sozinho e só as leituras ainda não enviadas se perdem.
+
+### 5.5. O que cada tela mostra
+
+O dispositivo tem duas telas, que mostram a mesma situação de maneiras diferentes: o **visor LCD**, com texto em duas linhas, e a **tela OLED**, com um rosto. As duas ligam quando alguém chega a até 1 metro do sensor de presença e se apagam cerca de 5 segundos depois que a pessoa se afasta (Seção 5.1). Elas se atualizam a cada 2 segundos. A **Tabela 7** mostra o que cada tela exibe em cada situação, a **Figura 3** mostra as duas na falha do sensor, e a **Figura 4**, no nível confortável.
+
+**Tabela 7 – O que as telas mostram em cada situação**
+
+| Situação | LCD, linha 1 | LCD, linha 2 | Tela OLED |
+| :--- | :--- | :--- | :--- |
+| Confortável | Temperatura e umidade, como `T:25.0C U:50%` | `CONFORTAVEL` | Rosto sorrindo |
+| Atenção | Temperatura e umidade | `ATENCAO` | Rosto de boca reta |
+| Grave | Temperatura e umidade | `GRAVE` | Rosto triste |
+| Falha do sensor | `T:--.-C U:--%` | `FALHA SENSOR` | Rosto com os olhos em X |
+
+*Fonte: Autoria própria (2026), com base no firmware sprint-04_esp32_v04.*
+
+Na linha 1 do LCD, o `T` é a temperatura do ar em graus Celsius, com uma casa decimal, e o `U`, a umidade relativa do ar em porcentagem. O sensor pode variar em até 0,3 °C na temperatura e 2 pontos percentuais na umidade (Tabela 1, item 2). Os textos do LCD não têm acento. O símbolo `--` no lugar dos números quer dizer que **não há leitura válida**: nesse caso, não use a tela para saber a condição do local e siga a Seção 5.3.
+
+Na versão v04, a tela OLED mostra **somente o rosto**, e as telas não mostram a conexão, a hora, a posição do GPS nem o estado dos botões. A cor da luz e o rosto da tela OLED indicam o mesmo nível, e o nome está escrito na linha 2 do LCD.
+
+*Figura 3: Dispositivo com a versão v04 do programa na falha do sensor (teste de 30/11/2026). O LCD mostra `T:--.-C U:--%` e `FALHA SENSOR`, a tela OLED mostra o rosto com os olhos em X, e o LED amarelo aparece aceso no instante da foto, porque pisca na falha.*
+![Figura 3 - Montagem com o LCD mostrando FALHA SENSOR, o OLED com o rosto de olhos em X e o LED amarelo aceso](assets/prototipo-fisico/fotos/ct32-v04-falha-do-sensor.jpg)
+*Fonte: Registro dos autores (2026).*
+
+*Figura 4: Dispositivo em nível confortável (foto de 06/11/2026, com a versão anterior do programa). O LCD mostra `T:26.0C U:56%` e `CONFORTAVEL`, o LED verde está aceso e o rosto sorri. Nessa versão a tela OLED mostrava também a medição e o nome do nível; na v04, ela mostra só o rosto.*
+![Figura 4 - Montagem energizada com o LCD mostrando T:26.0C U:56% e CONFORTAVEL, o OLED com rosto sorrindo e o LED verde aceso](assets/prototipo-fisico/fotos/prototipo-fisico-on.jpeg)
+*Fonte: Registro dos autores (2026).*
+
 ---
 
 ## 6. Como Descartar Este Dispositivo
@@ -535,11 +591,11 @@ O dispositivo combina componentes eletrônicos, duas baterias, cabos e, quando e
 
 Antes de iniciar a desmontagem, desligue a chave ON-OFF, desconecte o cabo da tomada e retire o cabo USB. Não toque nos componentes nem remova conexões enquanto houver alimentação pela rede elétrica ou pelo USB. Depois de desconectar essas duas fontes, retire as duas baterias e mantenha os terminais delas afastados de objetos metálicos. As baterias também alimentam o circuito e, por isso, o aparelho não está seguro para desmontagem apenas por ter sido retirado da tomada e do USB.
 
-Com todas as fontes de energia desconectadas, separe os componentes sem quebrar placas, perfurar as baterias, esmagar peças ou puxar cabos pelos fios. A Tabela 6 apresenta o encaminhamento de cada grupo de materiais do dispositivo. Caso uma peça esteja deformada, aquecida, vazando ou com sinais de dano, interrompa o manuseio e mantenha-a isolada até receber orientação do ponto de coleta responsável.
+Com todas as fontes de energia desconectadas, separe os componentes sem quebrar placas, perfurar as baterias, esmagar peças ou puxar cabos pelos fios. A Tabela 8 apresenta o encaminhamento de cada grupo de materiais do dispositivo. Caso uma peça esteja deformada, aquecida, vazando ou com sinais de dano, interrompa o manuseio e mantenha-a isolada até receber orientação do ponto de coleta responsável.
 
-A Tabela 6 reúne os materiais da montagem atual do Solaris, com os mesmos números de item da Tabela 1 da Seção 1.1, e os separa em quatro grupos que pedem cuidados diferentes no descarte. Para cada material, a tabela indica do que ele é feito, a vida útil estimada, o método de descarte e o risco de descartá-lo de forma incorreta.
+A Tabela 8 reúne os materiais da montagem atual do Solaris, com os mesmos números de item da Tabela 1 da Seção 1.1, e os separa em quatro grupos que pedem cuidados diferentes no descarte. Para cada material, a tabela indica do que ele é feito, a vida útil estimada, o método de descarte e o risco de descartá-lo de forma incorreta.
 
-<p align="center">Tabela 6 – Materiais do dispositivo, vida útil e método de descarte</p>
+<p align="center">Tabela 8 – Materiais do dispositivo, vida útil e método de descarte</p>
 
 | Grupo | Material (item da Tabela 1) | Vida útil estimada | Método de descarte | Risco do descarte incorreto |
 | :--- | :--- | :--- | :--- | :--- |
@@ -567,9 +623,9 @@ A Tabela 6 reúne os materiais da montagem atual do Solaris, com os mesmos núme
 
 <p align="center">Fonte: Autoria própria (2026), com base na Tabela 1 da Seção 1.1 deste manual e nas fontes citadas.</p>
 
-A Tabela 7 resume os riscos que exigem mais atenção durante a retirada e o descarte dos materiais. Ela complementa a Tabela 6 ao relacionar cada situação de descarte incorreto com uma consequência compreensível, sem substituir as orientações específicas de acondicionamento e entrega.
+A Tabela 9 resume os riscos que exigem mais atenção durante a retirada e o descarte dos materiais. Ela complementa a Tabela 8 ao relacionar cada situação de descarte incorreto com uma consequência compreensível, sem substituir as orientações específicas de acondicionamento e entrega.
 
-<p align="center">Tabela 7 – Riscos do descarte incorreto dos materiais do dispositivo</p>
+<p align="center">Tabela 9 – Riscos do descarte incorreto dos materiais do dispositivo</p>
 
 | Nível de atenção | Materiais relacionados | Situação de descarte incorreto | Possível consequência |
 | :--- | :--- | :--- | :--- |
@@ -582,7 +638,7 @@ A Tabela 7 resume os riscos que exigem mais atenção durante a retirada e o des
 
 <p align="center">Fonte: Autoria própria (2026), com base em Samsung SDI ([s.d.]b), United States Environmental Protection Agency (2026), World Health Organization (2024) e Mean Well ([s.d.]).</p>
 
-Em Santo André, o destino de cada parte depende do grupo de material da Tabela 6. Os resíduos eletroeletrônicos reúnem os grupos Placa e módulos eletrônicos, Alimentação pela tomada e pelo USB e Sinalização, montagem e botão, além do regulador T8L05 e do diodo zener. Eles podem ser entregues nas Estações de Coleta do SEMASA ou no ecoponto exclusivo para resíduos eletrônicos do Atrium Shopping, na Rua Giovanni Battista Pirelli, 155, Vila Homero Thon (SEMASA, [s.d.]a).
+Em Santo André, o destino de cada parte depende do grupo de material da Tabela 8. Os resíduos eletroeletrônicos reúnem os grupos Placa e módulos eletrônicos, Alimentação pela tomada e pelo USB e Sinalização, montagem e botão, além do regulador T8L05 e do diodo zener. Eles podem ser entregues nas Estações de Coleta do SEMASA ou no ecoponto exclusivo para resíduos eletrônicos do Atrium Shopping, na Rua Giovanni Battista Pirelli, 155, Vila Homero Thon (SEMASA, [s.d.]a).
 
 As baterias seguem outro caminho. Desde 1º de outubro de 2018, as Estações de Coleta do SEMASA não recebem pilhas e baterias, que devem ser levadas aos postos da Green Eletron, entidade dos fabricantes que recebe esse material gratuitamente na cidade (SEMASA, [s.d.]b). Os dois tipos de resíduo também podem ser devolvidos ao comerciante ou ao distribuidor, que, com os fabricantes e os importadores, deve manter a logística reversa de pilhas, baterias e produtos eletroeletrônicos (BRASIL, 2010). Como os pontos de recebimento podem mudar, confira os endereços e os horários nas páginas do SEMASA e da Green Eletron antes de sair com o material.
 
@@ -600,7 +656,7 @@ Com este plano, a equipe do SEMASA consegue retirar um dispositivo de operação
 
 Liste as situações de falha mais comuns da sua solução (tais como falta de conectividade, falta de bateria, componente inoperante etc.) e indique ações para solução desses problemas.
 
-<p align="center">Tabela 8 – Problemas comuns e soluções</p>
+<p align="center">Tabela 10 – Problemas comuns e soluções</p>
 
 | # | Problema | Possível Solução |
 | :---: | :--- | :--- |
