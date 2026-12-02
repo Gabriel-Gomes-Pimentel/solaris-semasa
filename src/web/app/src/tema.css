@@ -593,3 +593,8 @@
 .localizacao-texto h1:focus {
   outline: none;
 }
+
+/* Em WebView mais antigo o botão não estica os filhos sozinho, e a barra do nível sumia. */
+.linha {
+  align-items: stretch;
+}
