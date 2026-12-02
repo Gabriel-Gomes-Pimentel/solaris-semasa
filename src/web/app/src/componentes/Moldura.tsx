@@ -10,13 +10,14 @@
  * lugar de "Instalar" (Figma A6). Quem sabe qual aba está aberta é o `App`, que passa o estado pelo contexto
  * `ProvedorNavegacao`, para o cabeçalho e a barra inferior não precisarem receber nada por propriedade.
  */
-import { createContext, useContext } from "react";
+import { createContext, useContext, useEffect } from "react";
 import iconeAbaCompartilhar from "../assets/icone-aba-compartilhar.svg";
 import iconeAbaInstalar from "../assets/icone-aba-instalar.svg";
 import iconeAbaRefugios from "../assets/icone-aba-refugios.svg";
 import iconeAbaSobre from "../assets/icone-aba-sobre.svg";
 import iconeInfo from "../assets/icone-info.svg";
 import { Logo } from "../../../dashboard/src/marca/Logo.tsx";
+import { guardarTema, useTemaEscuro } from "../../../dashboard/src/tema.ts";
 
 /** Cabeçalho com a marca, o contexto da lista ("PERTO DE VOCÊ", que abre a troca de bairro) e, no computador, a navegação. */
 export function Cabecalho({ contexto, aoTrocarBairro }: { contexto?: string; aoTrocarBairro?: () => void }) {
@@ -38,8 +39,34 @@ export function Cabecalho({ contexto, aoTrocarBairro }: { contexto?: string; aoT
       ) : (
         contexto && <span className="contexto app-texto-rotulo">{contexto}</span>
       )}
+      <BotaoTema />
       <Navegacao lugar="cabecalho" />
     </header>
+  );
+}
+
+/**
+ * Troca entre claro e escuro. Sem escolha, vale o tema do celular.
+ * Usa o tema.ts do dashboard, que guarda no aparelho só "claro" ou "escuro", nada sobre quem usa (RN18).
+ */
+function BotaoTema() {
+  const escuro = useTemaEscuro();
+  // No app instalado, as barras do Android acompanham (MainActivity.java).
+  useEffect(() => (window as { SolarisBarras?: { pintar(e: boolean): void } }).SolarisBarras?.pintar(escuro), [escuro]);
+  const rotulo = escuro ? "Usar tema claro" : "Usar tema escuro";
+  return (
+    <button type="button" className="tema-botao" aria-label={rotulo} title={rotulo} onClick={() => guardarTema(escuro ? "claro" : "escuro")}>
+      <svg key={String(escuro)} viewBox="0 0 24 24" width={24} height={24} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
+        {escuro ? (
+          <>
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5" />
+          </>
+        ) : (
+          <path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z" />
+        )}
+      </svg>
+    </button>
   );
 }
 

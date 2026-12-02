@@ -598,3 +598,166 @@
 .linha {
   align-items: stretch;
 }
+
+/* ---------- Resposta ao toque e troca de tela ---------- */
+:where(button, a.botao-principal) {
+  transition: transform 180ms var(--mola), background-color 200ms, color 200ms, border-color 200ms;
+}
+
+.linha:active,
+.opcao-compartilhar:active,
+.faixa-instalar:active {
+  transform: scale(0.98);
+}
+
+.contexto-botao:active,
+.aba:active,
+.detalhe-voltar:active,
+.link:active,
+.opcao-instalar:active {
+  transform: scale(0.95);
+}
+
+.bairro:active {
+  background: var(--app-cor-floresta-suave);
+}
+
+.conteudo {
+  animation: entrar 360ms var(--mola) backwards;
+}
+
+/*
+ * ---------- Tema escuro ----------
+ * Começa no tema do celular e o botão do cabeçalho troca, com as cores noturnas do dashboard. Só troca os valores dos tokens e acerta o que não vem deles:
+ * os ícones são arquivos escuros e o mapa só existe claro. Só a palavra do tema escolhido fica guardada. Contraste em `contraste.test.ts`.
+ */
+:root[data-tema="escuro"] {
+  color-scheme: dark;
+  --app-cor-papel: #0f1a14;
+  --app-cor-superficie: #17261d;
+  --app-cor-linha: #30483a;
+  --app-cor-tinta: #e8f1ea;
+  --app-cor-tinta-suave: #b3c6b9;
+  --app-cor-floresta: #8fd3a8;
+  --app-cor-folha: #7ddba6;
+  --app-cor-sol: #f2b540;
+  --app-cor-sol-claro: #ffc857;
+  --app-cor-sol-texto: #f7cf7a;
+  --app-cor-sobre-floresta: #0c1a12;
+  --app-cor-floresta-suave: #213528;
+  --app-cor-conf: #5cc489;
+  --app-cor-sobre-conf: #08180f;
+  --app-cor-conf-suave: #1c3a28;
+  --app-cor-atencao: #f2b540;
+  --app-cor-sobre-atencao: #14181c;
+  --app-cor-atencao-suave: #3b2f12;
+  --app-cor-grave: #ff8266;
+  --app-cor-sobre-grave: #1c0804;
+  --app-cor-grave-suave: #421e16;
+  --app-cor-sem-nivel: #aab6ae;
+  --app-cor-sobre-sem-nivel: #0f1a14;
+  --app-cor-sem-nivel-suave: #28342d;
+  --app-cor-mapa-base: #17261d;
+  --app-cor-foco: #f2b540;
+  --sombra-1: 0 1px 2px rgb(0 0 0 / 45%), 0 8px 22px rgb(0 0 0 / 30%);
+  --sombra-2: 0 6px 14px rgb(0 0 0 / 45%), 0 16px 36px rgb(0 0 0 / 45%);
+  --logo-copa-1: #62cf92;
+  --logo-copa-2: #2f9a63;
+  --logo-folha: #45b377;
+  --logo-colina: #7ddba6;
+}
+
+:root[data-tema="escuro"] .tela img:not(.leaflet-tile) {
+  filter: brightness(0) invert(0.85);
+}
+
+:root[data-tema="escuro"] .tela .selo img,
+:root[data-tema="escuro"] .tela .opcao-instalar img,
+:root[data-tema="escuro"] .tela .botao-principal img,
+:root[data-tema="escuro"] .tela .localizacao-icone img {
+  filter: brightness(0);
+}
+
+:root[data-tema="escuro"] .navegacao-inferior {
+  background: #2b573f;
+  color: #f1f6ed;
+}
+
+:root[data-tema="escuro"] .navegacao-inferior .aba {
+  color: #f1f6ed;
+}
+
+:root[data-tema="escuro"] .tela .navegacao-inferior .aba img {
+  filter: brightness(0) invert(1);
+}
+
+:root[data-tema="escuro"] .navegacao-inferior .aba-ativa {
+  background: #f1f6ed;
+  color: #17402b;
+}
+
+:root[data-tema="escuro"] .tela .navegacao-inferior .aba-ativa img {
+  filter: brightness(0) invert(0.2) sepia(1) saturate(3) hue-rotate(90deg);
+}
+
+/* Sem nível, o topo cinza claro ofusca à noite: fica no tom suave. Os níveis seguem com a cor cheia. */
+:root[data-tema="escuro"] .detalhe-sem-nivel {
+  background: var(--app-cor-sem-nivel-suave);
+  color: var(--app-cor-tinta);
+}
+
+:root[data-tema="escuro"] .detalhe-sem-nivel .detalhe-icone-redondo {
+  background: color-mix(in srgb, var(--app-cor-tinta) 14%, transparent);
+}
+
+:root[data-tema="escuro"] .detalhe-topo.detalhe-sem-nivel :focus-visible {
+  outline-color: var(--app-cor-foco);
+}
+
+/* O véu usa a cor da tinta, que no escuro é clara. */
+:root[data-tema="escuro"] .janela-bairro::backdrop {
+  background: rgb(0 0 0 / 65%);
+}
+
+/* As imagens do OpenStreetMap só existem claras: o filtro escurece só elas, não os pinos nem o calor. */
+:root[data-tema="escuro"] .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.9);
+}
+
+:root[data-tema="escuro"] .mapa .leaflet-bar a {
+  border-color: var(--app-cor-linha);
+}
+
+.cabecalho {
+  gap: var(--app-esp-2);
+}
+
+.cabecalho .marca {
+  margin-right: auto;
+}
+
+.tema-botao {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--app-alvo-minimo);
+  height: var(--app-alvo-minimo);
+  border-radius: 50%;
+  color: var(--app-cor-floresta);
+}
+
+.tema-botao svg {
+  animation: pingar 420ms var(--mola);
+}
+
+.tema-botao:active {
+  transform: scale(0.9);
+}
+
+/* Com o botão de tema ao lado, nome de bairro longo precisa caber em menos linhas. */
+.cabecalho .contexto-botao {
+  padding-inline: var(--app-esp-3);
+  border-radius: 20px;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
