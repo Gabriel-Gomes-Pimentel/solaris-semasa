@@ -115,8 +115,8 @@ export function DetalheRefugio({ id }: { id: string }) {
             <div><dt>Situação do cadastro</dt><dd>{SITUACAO[dispositivo.situacao]}</dd></div>
             <div><dt>Última leitura</dt><dd>{l ? `${horaDe(l.coletada_em)} (${haQuanto(l.coletada_em)})${linha.desatualizada ? " · desatualizada" : ""}` : "—"}</dd></div>
             <div><dt>Intervalo de envio</dt><dd>{dispositivo.intervalo_envio_s} s</dd></div>
-            <div><dt>Sinal Wi-Fi</dt><dd>{dispositivo.sinal_wifi_dbm != null ? `${dispositivo.sinal_wifi_dbm} dBm` : "Sem sinal"}</dd></div>
-            <div><dt>Bateria</dt><dd>{dispositivo.bateria_pct != null ? `${dispositivo.bateria_pct}%` : "Desligado"}</dd></div>
+            {dispositivo.sinal_wifi_dbm != null || status === "sem_comunicacao" ? <div><dt>Sinal Wi-Fi</dt><dd>{dispositivo.sinal_wifi_dbm != null ? `${dispositivo.sinal_wifi_dbm} dBm` : "Sem sinal"}</dd></div> : null}
+            {dispositivo.bateria_pct != null ? <div><dt>Bateria</dt><dd>{`${dispositivo.bateria_pct}%`}</dd></div> : null}
             <div><dt>Firmware</dt><dd>{dispositivo.firmware}</dd></div>
             <div><dt>Próxima manutenção</dt><dd>{dispositivo.proxima_manutencao.split("-").reverse().join("/")}</dd></div>
           </dl>

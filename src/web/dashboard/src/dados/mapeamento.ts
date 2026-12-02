@@ -69,6 +69,13 @@ export function chamadoDe(r: Linha): Chamado {
   };
 }
 
+/**
+ * Os 14 dispositivos da carga inicial (RC-01 a RC-14) são simulados: com o banco ligado o painel não os mostra, só o que é real.
+ * shortcut: a origem sai do código do dispositivo; com mais placas reais, marcar a origem no banco.
+ */
+export const CODIGOS_SIMULADOS: readonly string[] = Array.from({ length: 14 }, (_, i) => `RC-${String(i + 1).padStart(2, "0")}`);
+export const ehSimulado = (codigo: unknown): boolean => CODIGOS_SIMULADOS.includes(String(codigo));
+
 const MARGEM_MINIMA_MS = 5 * 60_000;
 
 /**

@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { chamadoDe, dispositivoDe, funcionamentoDe, historicoDe, inicioDaReleitura, juntarHistorico, paraBrasilia, refugioDe } from "./mapeamento.ts";
+import { CODIGOS_SIMULADOS, chamadoDe, dispositivoDe, ehSimulado, funcionamentoDe, historicoDe, inicioDaReleitura, juntarHistorico, paraBrasilia, refugioDe } from "./mapeamento.ts";
+
+describe("dispositivos simulados", () => {
+  it("RC-01 a RC-14 são simulados; a placa real e as novas não", () => {
+    expect(["RC-01", "RC-09", "RC-14"].every(ehSimulado)).toBe(true);
+    expect(["RC-15", "RC-90", "RC-97"].some(ehSimulado)).toBe(false);
+    expect(CODIGOS_SIMULADOS).toHaveLength(14);
+  });
+});
 
 const painel = {
   id: "refugio-001", nome: "Praça", tipo: "aberto", bairro: "Centro", endereco: "Rua A", latitude: "-23.65662", longitude: -46.52866,

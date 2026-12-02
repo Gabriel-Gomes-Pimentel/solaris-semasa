@@ -4,6 +4,7 @@
  */
 import { LIMITES, calcularNivel, type Dispositivo, type Leitura, type Refugio } from "@solaris/compartilhado";
 import { montarCsv } from "../dados/csv.ts";
+import { ehSimulado } from "../dados/mapeamento.ts";
 
 export type Tipo = "dia" | "semana" | "mes";
 
@@ -97,7 +98,7 @@ export function medir(todas: Leitura[], periodo: Periodo, agora: number): Medida
 /** O dispositivo de bancada: as leituras são reais, mas o ponto não é um refúgio da cidade e fica fora dos totais. */
 export const DISPOSITIVOS_DE_BANCADA = ["RC-90"];
 // shortcut: a origem sai do código do dispositivo (RC-01 a RC-14 são da simulação); com mais placas reais, marcar a origem no banco.
-const CODIGOS_SIMULADOS = /^RC-(0[1-9]|1[0-4])$/;
+
 
 export interface LinhaDoRelatorio {
   refugio: Refugio;
@@ -120,7 +121,7 @@ export function linhasDoPeriodo(
     const codigo = dispositivo?.id ?? "";
     const leituras = historico[refugio.id] ?? [];
     return {
-      refugio, dispositivo, simulado: CODIGOS_SIMULADOS.test(codigo), bancada: DISPOSITIVOS_DE_BANCADA.includes(codigo),
+      refugio, dispositivo, simulado: ehSimulado(codigo), bancada: DISPOSITIVOS_DE_BANCADA.includes(codigo),
       atual: medir(leituras, periodo, agora), anterior: medir(leituras, antes, agoraDoAnterior),
     };
   });

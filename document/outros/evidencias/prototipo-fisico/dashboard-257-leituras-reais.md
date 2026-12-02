@@ -26,6 +26,11 @@
 | 10:27:30 | 10:27:31 | em operação | 24,3 | 60,5 |
 | 10:27:00 | 10:27:00 | em operação | 24,3 | 59,9 |
 
+## Ajustes feitos depois de ver o painel com a placa real
+
+- **Dispositivos simulados escondidos.** Com o banco ligado, o painel não mostra mais os 14 dispositivos simulados (RC-01 a RC-14) nem os refúgios, chamados e histórico deles; eles continuam no banco, que o app usa. O painel passou de "1 de 15 online, 13 sem comunicação" para "1 de 1 online". Sem o banco ligado (dados simulados do protótipo), nada muda.
+- **Bateria e sinal só aparecem se algum dispositivo informar.** O firmware v04 não envia nenhum dos dois, então a coluna e o contador de bateria, a coluna de sinal e as linhas dessas medidas na ficha do dispositivo e do refúgio ficam escondidos, no lugar de "Sem sinal" e "Desligado". Nos dados simulados, que trazem bateria e sinal, continuam aparecendo.
+
 ## Dois defeitos achados com dados reais e corrigidos
 
 1. **Wi-Fi "com defeito" com o dispositivo online.** O firmware v04 não informa a intensidade do sinal, e o painel entendia "sem valor" como defeito. Agora o Wi-Fi só aparece com defeito quando o dispositivo está sem comunicação, e sem intensidade informada o painel diz "Intensidade não informada". Teste automático em `dispositivos/logica.test.ts`.
@@ -37,14 +42,12 @@
 |---|---|
 | `dashboard-257-lcd-da-placa.jpg` | O LCD da placa com T:24.3C U:60% e CONFORTAVEL, o LED verde aceso e a carinha feliz no OLED |
 | `dashboard-257-detalhe-do-refugio.jpg` | Detalhe do refúgio: nível, temperatura e umidade agora e "Última leitura válida 10:37, atual" |
-| `dashboard-257-grafico-e-dispositivo.jpg` | "Temperatura hoje" com a lacuna entre as leituras de 00h e as de 10h, e o dispositivo RC-90 online |
 | `dashboard-257-historico-resumo.jpg` | Histórico de 7 dias: médias e o aviso das falhas de sensor de 30/11 |
 | `dashboard-257-historico-grafico.jpg` | Histórico: gráfico por hora e ocorrências |
-| `dashboard-257-dispositivo-rc90.jpg` | Dispositivo RC-90: online, sensores funcionando, credencial só com o final |
-| `dashboard-257-lista-de-dispositivos.jpg` | Lista de dispositivos: 1 de 15 online, os demais (simulados) sem comunicação |
+| (a refazer) | Lista de dispositivos, ficha do RC-90 e gráfico "Temperatura hoje" depois das correções abaixo, com só o RC-90 no painel |
 
 ## Limites
 - O CA01 foi comparado com o LCD e o banco, não com o Monitor Serial.
 - O horário do histórico de 30/11 (falhas de sensor às 11:11 a 11:20) vem de testes anteriores com o sensor retirado.
-- A bateria e o sinal de Wi-Fi não são enviados pelo firmware v04, por isso aparecem como "Desligado ou sem leitura" e "Intensidade não informada".
-- Nos dados simulados, os outros 14 refúgios aparecem "Sem comunicação" por estarmos com o banco em tempo real.
+- A bateria e o sinal de Wi-Fi não são enviados pelo firmware v04 (decisão da seção 8 do modelo de dados: não estender a mensagem agora); por isso o painel não os mostra.
+- Com os simulados escondidos, o Relatório mostra só o RC-90 como "teste de bancada" e diz que não há leitura de refúgios da cidade no período.

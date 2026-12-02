@@ -12,7 +12,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { chamados, definirAgora, dispositivos, historico, refugios, usuarios, type Perfil, type Usuario } from "@solaris/compartilhado";
 import type { FormCadastro } from "../cadastro/validacao.ts";
 import { bairroDaLista, enderecoCompleto, lerNumero } from "../cadastro/validacao.ts";
-import { chamadoDe, dispositivoDe, historicoDe, inicioDaReleitura, juntarHistorico, paraBrasilia, refugioDe } from "./mapeamento.ts";
+import { CODIGOS_SIMULADOS, chamadoDe, dispositivoDe, ehSimulado, historicoDe, inicioDaReleitura, juntarHistorico, paraBrasilia, refugioDe } from "./mapeamento.ts";
 
 const URL = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 const CHAVE_PUBLICA = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined;
@@ -60,12 +60,13 @@ export async function sairDoBanco(): Promise<void> {
  * Lê tudo, em páginas (o PostgREST devolve no máximo 1.000 linhas por chamada). A ordem precisa distinguir as linhas:
  * com empate, uma linha pode faltar ou se repetir entre duas páginas. `desde` limita às leituras a partir desse instante.
  */
-async function lerTudo(visao: string, ordem: string[], desde: string | null = null): Promise<Record<string, unknown>[]> {
+async function lerTudo(visao: string, ordem: string[], desde: string | null = null, fora: readonly string[] = []): Promise<Record<string, unknown>[]> {
   const tudo: Record<string, unknown>[] = [];
   for (let de = 0; ; de += 1000) {
     let consulta = (await banco()).from(visao).select("*");
     for (const coluna of ordem) consulta = consulta.order(coluna);
     if (desde) consulta = consulta.gte("coletada_em", desde);
+    if (fora.length) consulta = consulta.not("dispositivo_id", "in", `(${fora.join(",")})`); // só as visões com dispositivo_id
     const { data, error } = await consulta.range(de, de + 999);
     if (error) throw new Error(`Não foi possível ler ${visao}.`);
     tudo.push(...data);
@@ -94,8 +95,8 @@ export async function carregarDoBanco({ soLeiturasNovas = false } = {}): Promise
     b.rpc("agora"),
     lerTudo("refugio_painel", ["id"]),
     lerTudo("dispositivo_painel", ["id"]),
-    lerTudo("manutencao_painel", ["chamado_id"]),
-    lerTudo("historico_refugio", ["coletada_em", "dispositivo_id"], desde),
+    lerTudo("manutencao_painel", ["chamado_id"], null, CODIGOS_SIMULADOS),
+    lerTudo("historico_refugio", ["coletada_em", "dispositivo_id"], desde, CODIGOS_SIMULADOS),
     b.from("credencial_dispositivo").select("dispositivo_id, chave_final, revogada_em"), // só a administração lê
     b.from("usuario").select("id, nome, email, perfil").order("id"), // a administração lê todos; a consulta, só a própria
   ]);
@@ -108,8 +109,11 @@ export async function carregarDoBanco({ soLeiturasNovas = false } = {}): Promise
   }
   definirAgora(paraBrasilia(agora.data));
   usuarios.splice(0, usuarios.length, ...((usrs.data ?? []) as Usuario[]));
-  refugios.splice(0, refugios.length, ...refs.map(refugioDe));
-  dispositivos.splice(0, dispositivos.length, ...disps.map((d) => dispositivoDe(d, finais)));
+  // Os simulados ficam no banco (o app os usa), mas o painel mostra só o que é real: tira os dispositivos e os refúgios deles.
+  const reais = disps.filter((d) => !ehSimulado(d.id));
+  const refugiosSimulados = new Set(disps.filter((d) => ehSimulado(d.id)).map((d) => String(d.refugio_id)));
+  refugios.splice(0, refugios.length, ...refs.filter((r) => !refugiosSimulados.has(String(r.id))).map(refugioDe));
+  dispositivos.splice(0, dispositivos.length, ...reais.map((d) => dispositivoDe(d, finais)));
   chamados.splice(0, chamados.length, ...cham.map(chamadoDe));
   if (!desde) for (const k of Object.keys(historico)) delete historico[k];
   juntarHistorico(historico, historicoDe(hist));

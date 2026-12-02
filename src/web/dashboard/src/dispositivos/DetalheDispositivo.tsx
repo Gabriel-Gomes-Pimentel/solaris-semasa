@@ -144,8 +144,8 @@ export function DetalheDispositivo({ id, perfil }: { id: string; perfil: Perfil 
           <dl className="ficha painel-texto-tabela">
             <div><dt>Situação do cadastro</dt><dd>{{ ativo: "Ativo", inativo: "Inativo", em_manutencao: "Em manutenção" }[d.situacao]}</dd></div>
             <div><dt>Última leitura</dt><dd>{l.leitura ? `${horaDe(l.leitura.coletada_em)} (${haQuanto(l.leitura.coletada_em)})${l.desatualizada ? " · desatualizada" : ""}` : "Ainda sem leitura"}</dd></div>
-            <div><dt>Sinal Wi-Fi</dt><dd>{d.sinal_wifi_dbm !== null ? `${d.sinal_wifi_dbm} dBm · ${l.sinal.toLowerCase()}` : "Sem sinal"}</dd></div>
-            <div><dt>Bateria</dt><dd>{d.bateria_pct !== null ? `${d.bateria_pct}%${l.bateriaBaixa ? " · baixa" : ""}` : "Desligado ou sem leitura"}</dd></div>
+            {d.sinal_wifi_dbm !== null || l.status === "sem_comunicacao" ? <div><dt>Sinal Wi-Fi</dt><dd>{d.sinal_wifi_dbm !== null ? `${d.sinal_wifi_dbm} dBm · ${l.sinal.toLowerCase()}` : "Sem sinal"}</dd></div> : null}
+            {d.bateria_pct !== null ? <div><dt>Bateria</dt><dd>{`${d.bateria_pct}%${l.bateriaBaixa ? " · baixa" : ""}`}</dd></div> : null}
             <div><dt>Firmware</dt><dd>{d.firmware}</dd></div>
             <div><dt>Próxima manutenção</dt><dd>{dataBr(d.proxima_manutencao)}</dd></div>
           </dl>

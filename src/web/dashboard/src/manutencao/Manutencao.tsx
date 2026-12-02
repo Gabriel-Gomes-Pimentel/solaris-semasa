@@ -3,7 +3,7 @@
  * (RF019 e RN17). A prioridade é calculada pela regra escrita na tela; a chave do dispositivo não aparece nem sai no CSV (RN21).
  */
 import type { CSSProperties } from "react";
-import { AGORA, horaDe } from "@solaris/compartilhado";
+import { AGORA, dispositivos, horaDe } from "@solaris/compartilhado";
 import { SeloDoDispositivo, dataBr } from "../dispositivos/Dispositivos.tsx";
 import { dataHoraDe } from "../refugios/logica.ts";
 import { ROTULO_PRIORIDADE, exportarCsv, linhasDeManutencao, resumirManutencao } from "./logica.ts";
@@ -61,7 +61,7 @@ export function Manutencao() {
         </table>
       </div>
       <p className="painel-texto-tabela apoio revela" style={indice(3)}>
-        Prioridade: <strong>alta</strong> quando o dispositivo está sem comunicação ou com falha de sensor; <strong>média</strong> com bateria abaixo de 20%; <strong>baixa</strong> nos demais casos (manutenção programada, chamado aberto pela gestão). Última atualização: {dataHoraDe(AGORA)}.
+        Prioridade: <strong>alta</strong> quando o dispositivo está sem comunicação ou com falha de sensor; {dispositivos.some((d) => d.bateria_pct !== null) ? <><strong>média</strong> com bateria abaixo de 20%; </> : null}<strong>baixa</strong> nos demais casos (manutenção programada, chamado aberto pela gestão). Última atualização: {dataHoraDe(AGORA)}.
       </p>
     </>
   );
