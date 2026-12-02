@@ -898,3 +898,27 @@
     color: var(--painel-cor-texto-sobre-menu);
   }
 }
+
+/* A temperatura da ficha na largura normal da fonte, com folga, como os números dos indicadores (card #277). */
+.maquete .maquete-numero {
+  margin: 14px 0 10px;
+  font-size: clamp(72px, 7.5vw, 112px);
+  font-stretch: 100%;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.maquete .maquete-numero span {
+  position: relative;
+  top: 0.5em; /* o grau na altura do topo dos algarismos, não acima */
+  margin-left: 14px;
+  font-size: 0.28em;
+}
+
+@media (max-width: 720px) {
+  .maquete .maquete-numero {
+    font-size: 72px;
+  }
+}

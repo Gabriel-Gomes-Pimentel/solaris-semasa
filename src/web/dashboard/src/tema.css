@@ -1081,3 +1081,104 @@ body .painel-texto-rotulo-pequeno {
     box-shadow: none;
   }
 }
+
+/* ---------- A conta de quem entrou: bolinha, nome e o menu com Configurações e Sair ---------- */
+.topo-usuario {
+  position: relative;
+  z-index: 60; /* o menu aberto passa por cima da tela, inclusive da maquete */
+  gap: 8px;
+  padding: 5px 6px 5px 16px;
+}
+
+.perfil-menu {
+  position: relative;
+}
+
+.perfil-botao {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 3px 12px 3px 4px;
+  border: 0;
+  border-radius: 99px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.perfil-botao:hover,
+.perfil-botao[aria-expanded="true"] {
+  background: var(--painel-cor-superficie-suave);
+}
+
+.perfil-botao .topo-nome {
+  margin: 0;
+}
+
+.perfil-botao > svg {
+  transition: transform 200ms ease;
+}
+
+.perfil-botao[aria-expanded="true"] > svg {
+  transform: rotate(180deg);
+}
+
+.perfil-bolinha {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--painel-cor-painel-menu);
+  color: var(--painel-cor-texto-sobre-menu);
+}
+
+.perfil-opcoes {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 220px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border-radius: 20px;
+  background: var(--painel-cor-superficie);
+  box-shadow: var(--sombra-2, var(--sombra-1));
+  animation: perfil-abrir 180ms ease-out;
+}
+
+.perfil-opcoes[hidden] {
+  display: none;
+}
+
+.perfil-opcoes :is(a, button) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.perfil-opcoes :is(a:hover, button:hover, a[aria-current="page"]) {
+  background: var(--painel-cor-superficie-suave);
+}
+
+@keyframes perfil-abrir {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}

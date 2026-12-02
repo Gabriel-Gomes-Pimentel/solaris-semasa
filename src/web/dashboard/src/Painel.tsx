@@ -1,11 +1,12 @@
 /**
- * Moldura do painel depois do login: barra no alto (menu, nome de quem entrou e o botão Sair) e a tela escolhida.
+ * Moldura do painel depois do login: barra no alto (menu e a conta de quem entrou) e a tela escolhida.
  * O item "Cadastro" só aparece para o perfil de administração; as ações de administração ficam escondidas da consulta (RN12).
  */
 import { motion } from "framer-motion";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { MOLA, sistemaPedeMenosMovimento } from "./movimento.ts";
 import { Logo } from "./marca/Logo.tsx";
+import { MenuDoPerfil } from "./MenuDoPerfil.tsx";
 import { podeAcessar, type Rota, type Sessao } from "./acesso/autenticacao.ts";
 
 const ITENS: { rota: Rota; rotulo: string }[] = [
@@ -86,15 +87,7 @@ export function Painel({ sessao, rota, subtela = null, aoSair, lidoEm = null, an
               {animacoes ? "Animações ligadas" : "Ligar animações"}
             </button>
           ) : null}
-          <span className="topo-nome">
-            {sessao.nome} <small>{sessao.perfil === "administracao" ? "Administração" : "Consulta"}</small>
-          </span>
-          <a className="topo-item" href="#/configuracoes" aria-current={rota === "configuracoes" ? "page" : undefined}>
-            Configurações
-          </a>
-          <button className="topo-item" type="button" onClick={aoSair}>
-            Sair
-          </button>
+          <MenuDoPerfil sessao={sessao} naTelaDeConfiguracoes={rota === "configuracoes"} aoSair={aoSair} />
         </div>
       </nav>
       <main className="conteudo" id="conteudo-principal" tabIndex={-1} ref={conteudo}>
