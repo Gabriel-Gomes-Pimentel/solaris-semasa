@@ -12,7 +12,7 @@
 | Uma leitura física aparece no dashboard com data e hora corretas | Passou | A leitura de 10:27:00 aparece no painel como "Última leitura válida 10:27", "atual", com a mesma hora que o banco gravou (coletada 10:27:00, recebida 10:27:00). |
 | **CA01:** a leitura mostrada é igual à do dispositivo, com uma casa decimal | Passou, **com o LCD e o banco no lugar do Monitor Serial** | O Monitor Serial não estava mais disponível no momento do registro. A comparação foi feita com o LCD da placa (24,3 °C, umidade 60%, que é 59,9% arredondado) e com o valor gravado no banco para a mesma leitura (24,3 °C e 59,9%). |
 | Histórico e status coerentes com o dispositivo | Passou, depois de duas correções (abaixo) | O status do RC-90 é "Online" e o histórico mostra as leituras do dia. |
-| **CA02:** leitura desatualizada marcada (RN05) | **Não executado aqui** | Será conferido ao desligar a placa no teste do #256. |
+| **CA02:** leitura desatualizada marcada (RN05) | Passou | Com a placa desligada às 13:00 (última leitura 13:00:15), às 13:02 a ficha do RC-90 mostrou o status "Sem comunicação", o aviso "sem comunicação desde 02/12 13:00; o nível do refúgio não é calculado e a última leitura não aparece como atual" e "Última leitura 13:00 (há 2 min) · desatualizada". Ao religar, voltou a "Online" e "atual". |
 | **CA03:** a releitura automática continua | Passou | O selo "Atualizado há X s" avança, e a temperatura e a umidade mudam sozinhas (24,3 → 24,7 °C e 59,9 → 66,3% em 10 min, com a mão perto do sensor). |
 
 ### As seis últimas leituras do `RC-90` no banco (10:27 a 10:29)
@@ -44,10 +44,14 @@
 | `dashboard-257-detalhe-do-refugio.jpg` | Detalhe do refúgio: nível, temperatura e umidade agora e "Última leitura válida 10:37, atual" |
 | `dashboard-257-historico-resumo.jpg` | Histórico de 7 dias: médias e o aviso das falhas de sensor de 30/11 |
 | `dashboard-257-historico-grafico.jpg` | Histórico: gráfico por hora e ocorrências |
-| (a refazer) | Lista de dispositivos, ficha do RC-90 e gráfico "Temperatura hoje" depois das correções abaixo, com só o RC-90 no painel |
+| `dashboard-257-lista-de-dispositivos.jpg` | Lista de dispositivos com só o RC-90, online, depois de esconder os simulados |
+| `dashboard-257-dispositivo-rc90-online.jpg` | Ficha do RC-90 online: os três componentes funcionando (Wi-Fi com "Intensidade não informada") e a última leitura em "há 29 s" |
+| `dashboard-257-dispositivo-sem-comunicacao.jpg` | Ficha do RC-90 com a placa desligada: "Sem comunicação" e leitura desatualizada (CA02) |
+| `dashboard-257-grafico-de-hoje.jpg` | "Temperatura hoje" com lacunas onde a placa ficou sem enviar |
 
 ## Limites
 - O CA01 foi comparado com o LCD e o banco, não com o Monitor Serial.
 - O horário do histórico de 30/11 (falhas de sensor às 11:11 a 11:20) vem de testes anteriores com o sensor retirado.
 - A bateria e o sinal de Wi-Fi não são enviados pelo firmware v04 (decisão da seção 8 do modelo de dados: não estender a mensagem agora); por isso o painel não os mostra.
+- As capturas de 02/12 depois das 13:00 foram tiradas no painel de pré-visualização do app, que estava estreito, por isso aparecem no formato de celular.
 - Com os simulados escondidos, o Relatório mostra só o RC-90 como "teste de bancada" e diz que não há leitura de refúgios da cidade no período.
