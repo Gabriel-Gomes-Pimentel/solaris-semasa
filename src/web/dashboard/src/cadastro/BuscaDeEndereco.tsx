@@ -1,6 +1,6 @@
 /**
- * O campo "CEP ou endereço" do cadastro: com 8 dígitos consulta o CEP e acha o ponto; com texto, sugere endereços de Santo André
- * enquanto se digita. Quem usa recebe o endereço escolhido; os campos continuam editáveis à mão.
+ * Os campos "CEP" e "Rua ou praça" do cadastro. Com 8 dígitos o CEP preenche a rua, o bairro e o ponto; na rua, sugere
+ * endereços de Santo André enquanto se digita. Só o que a pessoa digita é pesquisado, não o que a própria busca preencheu.
  */
 import { useEffect, useRef, useState } from "react";
 import { consultarCep, melhorPonto, procurarNoMapa, type Lugar } from "./endereco.ts";
@@ -17,15 +17,30 @@ export interface Escolha {
 
 const ESPERA_MS = 400;
 
-export function BuscaDeEndereco({ aoEscolher }: { aoEscolher: (e: Escolha) => void }) {
+interface Props {
+  cep: string;
+  rua: string;
+  erroCep?: string;
+  erroRua?: string;
+  aoDigitar: (campo: "cep" | "endereco", valor: string) => void;
+  aoEscolher: (e: Escolha) => void;
+}
+
+export function CamposDeEndereco({ cep: cepDigitado, rua, erroCep, erroRua, aoDigitar, aoEscolher }: Props) {
   const [busca, setBusca] = useState("");
   const [sugestoes, setSugestoes] = useState<Lugar[]>([]);
   const [recado, setRecado] = useState("");
   const escolher = useRef(aoEscolher);
   escolher.current = aoEscolher;
 
+  function digitar(campo: "cep" | "endereco", valor: string) {
+    aoDigitar(campo, valor);
+    setBusca(valor);
+  }
+
   useEffect(() => {
     setSugestoes([]);
+    if (!busca) return; // preenchido pela busca: o recado fica
     setRecado("");
     const pedido = busca.trim();
     const cep = ehCep(pedido);
@@ -66,18 +81,28 @@ export function BuscaDeEndereco({ aoEscolher }: { aoEscolher: (e: Escolha) => vo
 
   function usar(l: Lugar) {
     escolher.current({ logradouro: l.logradouro, numero: l.numero, bairro: l.bairro, cep: l.cep, ponto: l });
+    setBusca("");
     setSugestoes([]);
     setRecado("Endereço preenchido. Confira o número e o pino no mapa.");
   }
 
+  const campo = (id: string, erro?: string) => ({
+    id: `cad-${id}`,
+    name: id,
+    className: erro ? "campo campo-erro" : "campo",
+    autoComplete: "off",
+    "aria-invalid": erro ? (true as const) : undefined,
+    onKeyDown: (e: React.KeyboardEvent) => e.key === "Enter" && e.preventDefault(), // Enter aqui não envia o cadastro
+  });
   return (
     <div className="busca-endereco">
-      <label className="painel-texto-tabela-forte" htmlFor="cad-busca">CEP ou endereço</label>
-      <input
-        id="cad-busca" className="campo" type="search" value={busca} autoComplete="off" placeholder="09040-040 ou Rua Coronel Oliveira Lima"
-        aria-describedby="cad-busca-ajuda" onChange={(e) => setBusca(e.target.value)}
-        onKeyDown={(e) => e.key === "Enter" && e.preventDefault()} // Enter aqui não envia o cadastro
-      />
+      <label className="painel-texto-tabela-forte" htmlFor="cad-cep">CEP (se souber)</label>
+      <input {...campo("cep", erroCep)} inputMode="numeric" value={cepDigitado} placeholder="09040-040" onChange={(e) => digitar("cep", e.target.value)} />
+      {erroCep ? <p className="erro-campo painel-texto-tabela">{erroCep}</p> : null}
+
+      <label className="painel-texto-tabela-forte" htmlFor="cad-endereco">Rua ou praça</label>
+      <input {...campo("endereco", erroRua)} value={rua} placeholder="Comece a digitar: Coronel Oliveira Lima" aria-describedby="cad-busca-ajuda" onChange={(e) => digitar("endereco", e.target.value)} />
+      {erroRua ? <p className="erro-campo painel-texto-tabela">{erroRua}</p> : null}
       {sugestoes.length ? (
         <ul className="busca-sugestoes" aria-label="Endereços encontrados">
           {sugestoes.map((l) => (
@@ -91,7 +116,7 @@ export function BuscaDeEndereco({ aoEscolher }: { aoEscolher: (e: Escolha) => vo
         </ul>
       ) : null}
       <p className="painel-texto-tabela apoio" role="status">{recado}</p>
-      <p id="cad-busca-ajuda" className="painel-texto-tabela apoio">Busca do ViaCEP e do OpenStreetMap (Photon): só o texto digitado aqui é enviado a eles.</p>
+      <p id="cad-busca-ajuda" className="painel-texto-tabela apoio">Busca do ViaCEP e do OpenStreetMap (Photon): só o endereço digitado é enviado a eles.</p>
     </div>
   );
 }

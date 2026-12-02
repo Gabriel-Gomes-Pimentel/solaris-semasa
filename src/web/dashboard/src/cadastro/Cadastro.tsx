@@ -1,7 +1,7 @@
 /**
  * Tela "Cadastro" (P6 do Figma), só para a administração: cadastra um refúgio e o dispositivo vinculado a ele
- * (RF011, RF012 e RN07). O CEP ou o endereço preenchem rua, bairro e ponto no mapa; tudo continua editável à mão, e a latitude
- * e a longitude alimentam o mapa do app.
+ * (RF011, RF012 e RN07). O CEP ou a rua preenchem o endereço, o bairro e o ponto no mapa; as coordenadas vêm
+ * da busca ou do clique no mapa e ninguém as digita.
  * No protótipo o cadastro grava só nos dados simulados da sessão. A chave do dispositivo não aparece (RN21).
  */
 import { lazy, useRef, useState, type CSSProperties, type FormEvent } from "react";
@@ -9,7 +9,7 @@ import { BAIRROS, dispositivos, refugios } from "@solaris/compartilhado";
 import { registrarCadastro } from "../dados/armazem.ts";
 import { MODO_BANCO, cadastrarNoBanco } from "../dados/banco.ts";
 import { MapaSobDemanda } from "../MapaSobDemanda.tsx";
-import { BuscaDeEndereco, type Escolha } from "./BuscaDeEndereco.tsx";
+import { CamposDeEndereco, type Escolha } from "./BuscaDeEndereco.tsx";
 import { pontoDoNumero, procurarNoMapa } from "./endereco.ts";
 import { FORM_VAZIO, bairroDaLista, criarRegistros, lerNumero, validarCadastro, type Erros, type FormCadastro } from "./validacao.ts";
 
@@ -56,11 +56,24 @@ export function Cadastro() {
     if (e.ponto) setFoco((n) => n + 1);
   }
 
-  function pontoDaPessoa(mudanca: Partial<Pick<FormCadastro, "latitude" | "longitude">>) {
+  function pontoDaPessoa(latitude: number, longitude: number) {
     versaoDoPonto.current++;
     pontoDaBusca.current = false;
     setAvisoDoNumero("");
-    for (const [campo, valor] of Object.entries(mudanca)) muda(campo as "latitude" | "longitude", valor);
+    muda("latitude", grau(latitude));
+    muda("longitude", grau(longitude));
+    setErros((x) => ({ ...x, latitude: undefined, longitude: undefined }));
+  }
+
+  function digitarEndereco(campo: "cep" | "endereco", valor: string) {
+    muda(campo, valor);
+    // Rua digitada de novo: o ponto da busca anterior não vale mais.
+    if (campo === "endereco" && pontoDaBusca.current) {
+      versaoDoPonto.current++;
+      pontoDaBusca.current = false;
+      setBairroDoMapa("");
+      setF((atual) => ({ ...atual, latitude: "", longitude: "" }));
+    }
   }
 
   async function conferirNumero() {
@@ -88,10 +101,15 @@ export function Cadastro() {
   async function enviar(e: FormEvent) {
     e.preventDefault();
     const novos = validarCadastro(f, refugios, dispositivos);
+    // Latitude e longitude não são campos da tela: o problema é um só, o ponto no mapa.
+    if (novos.latitude || novos.longitude) {
+      novos.latitude = f.latitude ? "O ponto está fora de Santo André: ajuste no mapa." : "Marque o local: escolha o endereço ou clique no mapa.";
+      delete novos.longitude;
+    }
     setErros(novos);
     const primeiro = ORDEM.find((c) => novos[c]);
     if (primeiro) {
-      (formulario.current?.querySelector(`[name="${primeiro}"]`) as HTMLElement | null)?.focus();
+      (formulario.current?.querySelector(primeiro === "latitude" ? "#cad-local" : `[name="${primeiro}"]`) as HTMLElement | null)?.focus();
       return;
     }
     setErroDoBanco("");
@@ -155,11 +173,7 @@ export function Cadastro() {
           </fieldset>
           {erro("tipo")}
 
-          <BuscaDeEndereco key={limpezas} aoEscolher={usarEndereco} />
-
-          <label className="painel-texto-tabela-forte" htmlFor="cad-endereco">Rua ou praça</label>
-          <input {...campo("endereco")} value={f.endereco} onChange={(e) => muda("endereco", e.target.value)} />
-          {erro("endereco")}
+          <CamposDeEndereco key={limpezas} cep={f.cep} rua={f.endereco} erroCep={erros.cep} erroRua={erros.endereco} aoDigitar={digitarEndereco} aoEscolher={usarEndereco} />
 
           <div className="duas-colunas">
             <div>
@@ -174,44 +188,26 @@ export function Cadastro() {
           </div>
           {avisoDoNumero ? <p className="painel-texto-tabela apoio" role="status">{avisoDoNumero}</p> : null}
 
-          <div className="duas-colunas">
-            <div>
-              <label className="painel-texto-tabela-forte" htmlFor="cad-bairro">Bairro</label>
-              <select {...campo("bairro")} value={f.bairro} onChange={(e) => muda("bairro", e.target.value)}>
-                <option value="">Escolha o bairro</option>
-                {BAIRROS.map((b) => <option key={b.nome}>{b.nome}</option>)}
-              </select>
-              {erro("bairro")}
-            </div>
-            <div>
-              <label className="painel-texto-tabela-forte" htmlFor="cad-cep">CEP (opcional)</label>
-              <input {...campo("cep")} inputMode="numeric" value={f.cep} onChange={(e) => muda("cep", e.target.value)} placeholder="09000-000" />
-              {erro("cep")}
-            </div>
-          </div>
+          <label className="painel-texto-tabela-forte" htmlFor="cad-bairro">Bairro</label>
+          <select {...campo("bairro")} value={f.bairro} onChange={(e) => muda("bairro", e.target.value)}>
+            <option value="">Escolha o bairro</option>
+            {BAIRROS.map((b) => <option key={b.nome}>{b.nome}</option>)}
+          </select>
+          {erro("bairro")}
           {bairroDoMapa && !bairroDaLista(bairroDoMapa) ? (
             <p className="confirmacao painel-texto-tabela" role="status">
               A busca diz que o bairro é “{bairroDoMapa}”, que ainda não está na lista do banco. Para gravar certo, peça para incluí-lo antes de cadastrar.
             </p>
           ) : null}
 
-          <p className="painel-texto-tabela-forte">Localização</p>
-          <MapaSobDemanda className="mapa mapa-pequeno">
-            <MapaDeLocalizacao latitude={f.latitude} longitude={f.longitude} foco={foco} aoEscolher={(la, lo) => pontoDaPessoa({ latitude: grau(la), longitude: grau(lo) })} />
+          <p id="cad-local" tabIndex={-1} className="painel-texto-tabela-forte">Localização</p>
+          <MapaSobDemanda className="mapa mapa-cadastro">
+            <MapaDeLocalizacao latitude={f.latitude} longitude={f.longitude} foco={foco} aoEscolher={pontoDaPessoa} />
           </MapaSobDemanda>
-          <p className="painel-texto-tabela apoio">A busca marca o ponto. Para ajustar, clique no mapa, arraste o pino ou digite abaixo.</p>
-          <div className="duas-colunas">
-            <div>
-              <label className="painel-texto-tabela-forte" htmlFor="cad-latitude">Latitude</label>
-              <input {...campo("latitude")} inputMode="decimal" value={f.latitude} onChange={(e) => pontoDaPessoa({ latitude: e.target.value })} placeholder="-23,6600" />
-              {erro("latitude")}
-            </div>
-            <div>
-              <label className="painel-texto-tabela-forte" htmlFor="cad-longitude">Longitude</label>
-              <input {...campo("longitude")} inputMode="decimal" value={f.longitude} onChange={(e) => pontoDaPessoa({ longitude: e.target.value })} placeholder="-46,5300" />
-              {erro("longitude")}
-            </div>
-          </div>
+          <p className="painel-texto-tabela apoio" role="status">
+            {f.latitude && f.longitude ? "Local marcado. Se precisar, clique no mapa ou arraste o ponto." : "A busca de endereço marca o ponto. Se não achar, clique no mapa."}
+          </p>
+          {erro("latitude")}
 
           <label className="painel-texto-tabela-forte" htmlFor="cad-funcionamento">Funcionamento</label>
           <select name="funcionamento" id="cad-funcionamento" className="campo" value={f.funcionamento} onChange={(e) => muda("funcionamento", e.target.value as FormCadastro["funcionamento"])}>

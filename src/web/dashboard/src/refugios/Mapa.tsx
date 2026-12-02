@@ -10,14 +10,8 @@ import { LEGENDA_CALOR, formatarNumero, horaDe, pontosDeCalor, ROTULO_NIVEL, ROT
 import { camadaDeCalor } from "@solaris/compartilhado/calor-leaflet";
 import { precisamDeAtencao, type LinhaRefugio } from "./logica.ts";
 import { DESENHO_DO_NIVEL, SeloNivel, SeloStatus } from "./Selos.tsx";
-import contorno from "./limite-santo-andre.json";
+import { PARTE_URBANA, criarMapaDeSantoAndre } from "./santoAndre.ts";
 import { useTemaEscuro } from "../tema.ts";
-
-/** Os anéis do município em [latitude, longitude], que é a ordem do Leaflet. */
-const ANEIS = contorno.map((anel) => anel.map(([lng, lat]) => [lat!, lng!] as [number, number]));
-/** A parte urbana (ao norte), onde estão os refúgios: é nela que o mapa abre. */
-const PARTE_URBANA = ANEIS.reduce((a, b) => (Math.max(...b.map((p) => p[0])) > Math.max(...a.map((p) => p[0])) ? b : a));
-const MUNDO: [number, number][] = [[85, -180], [85, 180], [-85, 180], [-85, -180]];
 
 const temperaturaAtual = (l: LinhaRefugio) => (l.status === "online" ? (l.refugio.leitura?.temperatura_c ?? null) : null);
 
@@ -40,7 +34,7 @@ const ESCAPE: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;",
 const escapar = (texto: string) => texto.replace(/[&<>"]/g, (c) => ESCAPE[c]!);
 
 /** O desenho da bolinha, centrado no ponto, com a etiqueta que só aparece quando é preciso. */
-function iconeDoMarcador(l: LinhaRefugio, ordem: number): L.DivIcon {
+export function iconeDoMarcador(l: LinhaRefugio, ordem: number): L.DivIcon {
   const nivel = l.status === "online" && l.nivel ? l.nivel : "sem-nivel";
   return L.divIcon({
     className: "marcador-leaflet",
@@ -79,26 +73,7 @@ export function Mapa({ linhas, modo }: Props) {
 
   // Cria o mapa uma vez e o desfaz ao sair da tela.
   useEffect(() => {
-    const m = L.map(caixa.current!, { zoomControl: true, attributionControl: true, zoomSnap: 0.25, minZoom: 10 });
-    // Visto de longe, as bolinhas encolhem para não se amontoar.
-    const ajustarZoom = () => caixa.current?.classList.toggle("mapa-afastado", m.getZoom() < 13);
-    m.on("zoomend", ajustarZoom);
-    m.fitBounds(L.latLngBounds(PARTE_URBANA), { padding: [16, 16] });
-    ajustarZoom();
-    m.setMaxBounds(L.latLngBounds(ANEIS.flat()).pad(0.35));
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> · limite: IBGE',
-    }).addTo(m);
-    // Por cima do mapa e do calor, por baixo das bolinhas: apaga o que está fora de Santo André e traça o limite.
-    const painel = m.createPane("santo-andre");
-    painel.style.zIndex = "450";
-    painel.style.pointerEvents = "none";
-    const desenho = L.svg({ pane: "santo-andre", padding: 1 });
-    const base = { renderer: desenho, interactive: false };
-    L.polygon([MUNDO, ...ANEIS], { ...base, stroke: false, fillRule: "evenodd", className: "fora-da-cidade" }).addTo(m);
-    L.polygon(ANEIS, { ...base, fill: false, className: "limite-halo" }).addTo(m);
-    L.polygon(ANEIS, { ...base, fill: false, className: "limite-cidade" }).addTo(m);
+    const m = criarMapaDeSantoAndre(caixa.current!);
     camada.current = L.layerGroup().addTo(m);
     mapa.current = m;
     const mapaMarcadores = marcadores.current;
