@@ -1,0 +1,50 @@
+# Leituras reais do protótipo no dashboard (card #257, Seção 3.4.4)
+
+- **Quando:** 02/12/2026, das 10:27 às 10:37 (horário de Brasília).
+- **Dispositivo:** `RC-90` (refúgio "Refúgio de teste ESP"), firmware `sprint-04_esp32_v04`, publicando a cada 30 s, ligado ao servidor do projeto pelo hotspot do celular.
+- **Dashboard:** modo banco (`Dados do banco`), com o "agora simulado" desligado, logado com perfil de administração.
+- Sem e-mail, chave, rede ou IP nas imagens. A chave aparece só com o final mascarado, como no painel.
+
+## O que foi conferido
+
+| Critério do card | Resultado | Como |
+|---|---|---|
+| Uma leitura física aparece no dashboard com data e hora corretas | Passou | A leitura de 10:27:00 aparece no painel como "Última leitura válida 10:27", "atual", com a mesma hora que o banco gravou (coletada 10:27:00, recebida 10:27:00). |
+| **CA01:** a leitura mostrada é igual à do dispositivo, com uma casa decimal | Passou, **com o LCD e o banco no lugar do Monitor Serial** | O Monitor Serial não estava mais disponível no momento do registro. A comparação foi feita com o LCD da placa (24,3 °C, umidade 60%, que é 59,9% arredondado) e com o valor gravado no banco para a mesma leitura (24,3 °C e 59,9%). |
+| Histórico e status coerentes com o dispositivo | Passou, depois de duas correções (abaixo) | O status do RC-90 é "Online" e o histórico mostra as leituras do dia. |
+| **CA02:** leitura desatualizada marcada (RN05) | **Não executado aqui** | Será conferido ao desligar a placa no teste do #256. |
+| **CA03:** a releitura automática continua | Passou | O selo "Atualizado há X s" avança, e a temperatura e a umidade mudam sozinhas (24,3 → 24,7 °C e 59,9 → 66,3% em 10 min, com a mão perto do sensor). |
+
+### As seis últimas leituras do `RC-90` no banco (10:27 a 10:29)
+
+| Coletada | Recebida pelo servidor | Estado | Temperatura (°C) | Umidade (%) |
+|---|---|---|---|---|
+| 10:29:30 | 10:29:31 | em operação | 24,3 | 62,7 |
+| 10:29:00 | 10:29:01 | em operação | 24,2 | 62,1 |
+| 10:28:30 | 10:28:30 | em operação | 24,3 | 61,4 |
+| 10:28:00 | 10:28:01 | em operação | 24,3 | 60,7 |
+| 10:27:30 | 10:27:31 | em operação | 24,3 | 60,5 |
+| 10:27:00 | 10:27:00 | em operação | 24,3 | 59,9 |
+
+## Dois defeitos achados com dados reais e corrigidos
+
+1. **Wi-Fi "com defeito" com o dispositivo online.** O firmware v04 não informa a intensidade do sinal, e o painel entendia "sem valor" como defeito. Agora o Wi-Fi só aparece com defeito quando o dispositivo está sem comunicação, e sem intensidade informada o painel diz "Intensidade não informada". Teste automático em `dispositivos/logica.test.ts`.
+2. **Gráficos ligavam leituras separadas por horas.** O "Temperatura hoje" e o histórico traçavam uma reta entre a leitura de 00h e as de 10h, sem nenhuma leitura no meio, o que parecia um dado contínuo. Agora mais de 3 h sem leitura abre uma lacuna (o simulado envia de hora em hora e não é afetado).
+
+## Capturas
+
+| Arquivo | O que mostra |
+|---|---|
+| `dashboard-257-lcd-da-placa.jpg` | O LCD da placa com T:24.3C U:60% e CONFORTAVEL, o LED verde aceso e a carinha feliz no OLED |
+| `dashboard-257-detalhe-do-refugio.jpg` | Detalhe do refúgio: nível, temperatura e umidade agora e "Última leitura válida 10:37, atual" |
+| `dashboard-257-grafico-e-dispositivo.jpg` | "Temperatura hoje" com a lacuna entre as leituras de 00h e as de 10h, e o dispositivo RC-90 online |
+| `dashboard-257-historico-resumo.jpg` | Histórico de 7 dias: médias e o aviso das falhas de sensor de 30/11 |
+| `dashboard-257-historico-grafico.jpg` | Histórico: gráfico por hora e ocorrências |
+| `dashboard-257-dispositivo-rc90.jpg` | Dispositivo RC-90: online, sensores funcionando, credencial só com o final |
+| `dashboard-257-lista-de-dispositivos.jpg` | Lista de dispositivos: 1 de 15 online, os demais (simulados) sem comunicação |
+
+## Limites
+- O CA01 foi comparado com o LCD e o banco, não com o Monitor Serial.
+- O horário do histórico de 30/11 (falhas de sensor às 11:11 a 11:20) vem de testes anteriores com o sensor retirado.
+- A bateria e o sinal de Wi-Fi não são enviados pelo firmware v04, por isso aparecem como "Desligado ou sem leitura" e "Intensidade não informada".
+- Nos dados simulados, os outros 14 refúgios aparecem "Sem comunicação" por estarmos com o banco em tempo real.
