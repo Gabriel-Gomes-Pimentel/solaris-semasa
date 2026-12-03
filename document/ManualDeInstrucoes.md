@@ -211,7 +211,7 @@ Faça esta parte **uma vez** em cada computador que for gravar o programa.
 
 #### O que você precisa
 
-* Um **computador com Windows** e acesso à internet. [CONFIRMAR: o grupo testou a gravação só no Windows? Se também em macOS ou Linux, indicar aqui.]
+* Um **computador com Windows** e acesso à internet. A gravação do programa foi testada só no Windows.
 * O **cabo USB** do kit (item 10 da Tabela 1). Ele precisa ser um cabo **de dados**: alguns cabos só carregam o celular e não deixam o computador "enxergar" a placa.
 * A **placa ESP32** do dispositivo (item 1).
 
@@ -220,7 +220,7 @@ Faça esta parte **uma vez** em cada computador que for gravar o programa.
 O **Arduino IDE** é o programa em que o firmware é aberto e gravado na placa. O Solaris usa o **Arduino IDE 2**.
 
 1. No navegador, abra a página oficial de downloads do Arduino: `https://www.arduino.cc/en/software`.
-2. Baixe o **Arduino IDE 2** para Windows. Versão usada pelo grupo: [CONFIRMAR: versão exata do Arduino IDE, por exemplo 2.3.x].
+2. Baixe o **Arduino IDE 2** para Windows.
 3. Abra o arquivo baixado e siga o instalador, aceitando as opções que já vêm marcadas.
 4. Se o Windows perguntar se deseja instalar **drivers** (programas que fazem o computador reconhecer placas ligadas no USB), clique em **Instalar**.
 5. Abra o Arduino IDE.
@@ -234,20 +234,20 @@ O Arduino IDE não vem pronto para a placa ESP32. É preciso instalar o **pacote
    `https://espressif.github.io/arduino-esp32/package_esp32_index.json`
 3. Abra **Ferramentas > Placa > Gerenciador de Placas**.
 4. Na busca, digite **esp32**.
-5. Escolha o pacote **esp32**, de **Espressif Systems**, e clique em **Instalar**. Não confunda com o pacote "Arduino ESP32 Boards", que é de outra placa. Versão usada pelo grupo: [CONFIRMAR: versão do pacote esp32 da Espressif usada na gravação].
+5. Escolha o pacote **esp32**, de **Espressif Systems**, e clique em **Instalar**. Não confunda com o pacote "Arduino ESP32 Boards", que é de outra placa.
 6. Espere a instalação terminar. Ela pode demorar alguns minutos.
 7. Confira: em **Ferramentas > Placa > esp32**, deve aparecer a opção **ESP32 Dev Module**, que é a usada pelo Solaris.
 
 #### Passo 3 – Conferir o driver USB da placa
 
-A placa tem um pequeno chip que faz a ponte entre o USB e a ESP32. O Windows precisa de um **driver** para esse chip.
+A placa tem um pequeno chip que faz a ponte entre o USB e a ESP32. O chip fica na placa DevKit, ao lado da entrada micro-USB. O Windows precisa de um **driver** para esse chip.
 
 1. Ligue a placa ao computador com o cabo USB.
 2. Abra o **Gerenciador de Dispositivos** do Windows (clique com o botão direito no botão Iniciar e escolha **Gerenciador de Dispositivos**).
 3. Abra o grupo **Portas (COM e LPT)**. A placa deve aparecer como uma porta **COM** com um número, por exemplo **COM3**. Anote esse número: ele será usado na gravação (Seção 3.2).
 4. Se nenhuma porta nova aparecer, ou se aparecer um aparelho com um triângulo amarelo:
    1. Troque o cabo por outro cabo **de dados** e tente de novo.
-   2. Se continuar, instale o driver do chip USB da placa, baixado do site do fabricante do chip, e reinicie o computador. [CONFIRMAR: qual é o chip USB da placa do protótipo (por exemplo CP2102, da Silicon Labs, ou CH340, da WCH), que vem escrito no próprio chip, perto do conector USB.]
+   2. Se continuar, instale o driver do chip **CP210x**, da Silicon Labs, baixado do site da fabricante, e reinicie o computador.
 
 #### Passo 4 – Instalar as bibliotecas
 
@@ -257,18 +257,16 @@ A placa tem um pequeno chip que faz a ponte entre o USB e a ESP32. O Windows pre
 2. Para cada biblioteca da lista, digite o nome na busca, confira o autor e clique em **Instalar**.
 3. Se o Arduino IDE perguntar se deseja instalar também as **dependências** (outras bibliotecas de que ela precisa), clique em **Instalar tudo**.
 
-| Nome para buscar | Autor | Para que serve no Solaris | Versão usada |
-| :--- | :--- | :--- | :--- |
-| Adafruit AHTX0 | Adafruit | Ler o sensor de temperatura e umidade AHT10 (item 2). Instala junto a Adafruit BusIO e a Adafruit Unified Sensor. | [CONFIRMAR] |
-| Adafruit SSD1306 | Adafruit | Desenhar na tela OLED (item 5). | [CONFIRMAR] |
-| Adafruit GFX Library | Adafruit | Desenhar letras e formas na tela OLED, junto com a anterior. | [CONFIRMAR] |
-| LiquidCrystal I2C | [CONFIRMAR: autor da biblioteca usada; o firmware usa o arquivo `LiquidCrystal_I2C.h`] | Escrever na tela LCD 16×2 (item 4). | [CONFIRMAR] |
-| TinyGPSPlus | Mikal Hart | Ler as mensagens do módulo GPS (item 3). | [CONFIRMAR] |
-| PubSubClient | Nick O'Leary | Enviar as leituras ao servidor do Solaris por MQTT, o "idioma" de mensagens entre o dispositivo e o servidor. | [CONFIRMAR] |
+| Nome para buscar | Autor | Para que serve no Solaris |
+| :--- | :--- | :--- |
+| Adafruit AHTX0 | Adafruit | Ler o sensor de temperatura e umidade AHT10 (item 2). Instala junto a Adafruit BusIO e a Adafruit Unified Sensor. |
+| Adafruit SSD1306 | Adafruit | Desenhar na tela OLED (item 5). |
+| Adafruit GFX Library | Adafruit | Desenhar letras e formas na tela OLED, junto com a anterior. |
+| LiquidCrystal I2C | Frank de Brabander | Escrever na tela LCD 16×2 (item 4). |
+| TinyGPSPlus | Mikal Hart | Ler as mensagens do módulo GPS (item 3). |
+| PubSubClient | Nick O'Leary | Enviar as leituras ao servidor do Solaris por MQTT, o "idioma" de mensagens entre o dispositivo e o servidor. |
 
 As bibliotecas `WiFi`, `Wire` e `time`, também usadas pelo firmware, **já vêm com o pacote esp32** do Passo 2 e não precisam ser instaladas.
-
-Para descobrir a versão instalada de cada biblioteca, abra **Ferramentas > Gerenciar Bibliotecas**, busque o nome e leia o número ao lado de **INSTALADO**.
 
 Com isso, o computador está pronto. A gravação do programa na placa está na Seção 3.2.
 
