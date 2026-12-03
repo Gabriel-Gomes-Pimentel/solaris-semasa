@@ -26,6 +26,7 @@
 | 26/11/2026 | 0.12 | Kaylan Alexandre de Paula Sathler | Requisitos de rede Wi-Fi e de acesso ao broker MQTT na Seção 1.2, no lugar do rascunho da Sprint 3; porta, TLS e tópicos ficam para o card #208 |
 | 30/11/2026 | 0.13 | Arthur Augusto Proença Gonçalves | Materiais, ferramentas e cuidados antes da montagem na Seção 2; as tabelas seguintes foram renumeradas (as antigas Tabelas 4, 5 e 6 passam a ser 5, 6 e 7) |
 | 30/11/2026 | 0.14 | Kaylan Alexandre de Paula Sathler | Inclusão do sensor ultrassônico HC-SR04 (item 21) na Tabela 1 e nos textos da Seção 1.1 |
+| 03/12/2026 | 0.15 | Mariana Pires de Carvalho Moussa | Separação do kit demonstrado por USB das alimentações ainda não testadas e correção da quantidade de protoboards e da ligação atual do botão |
 
 ---
 
@@ -41,6 +42,8 @@
 Esta seção identifica os componentes visíveis no protótipo físico, os itens previstos no esquema elétrico e o sensor de distância previsto no firmware v04. A **Figura 1** mostra a montagem fotografada, com cada peça identificada por um número. A **Tabela 1** descreve os itens numerados, suas quantidades e funções; ela também indica quando um item aparece apenas no esquema ou não consta na lista de materiais. A presença no esquema não comprova que a função elétrica foi testada. A **Tabela 2** lista os recursos externos necessários, e a **Tabela 3** os programas, serviços e equipamentos usados para acompanhar as leituras.
 
 O Solaris mede a temperatura e a umidade do ar em um refúgio climático, diz se o ambiente está confortável, em atenção ou grave, e mostra isso no próprio dispositivo (telas e luzes) e, pela internet, no painel da prefeitura e no aplicativo da população. Na versão v04 do programa, as telas e as luzes só ligam quando alguém chega perto, percebido por um sensor de distância (item 21).
+
+A configuração reproduzida e testada na bancada usa alimentação pelo cabo USB. O kit dessa configuração é formado pela placa ESP32 DevKit com módulo ESP-32U, AHT10, GPS em caráter experimental, LCD 16×2, OLED, três LEDs, três resistores de 220 Ω, duas protoboards de tamanho completo, cerca de vinte jumpers, cabo micro-USB, antena Wi-Fi e um botão momentâneo. A fonte ligada à rede, as baterias, o comutador e os componentes associados à alimentação alternativa continuam separados como proposta ainda não validada. O HC-SR04 aparece no programa v04, mas não integra o kit demonstrado porque a montagem e o funcionamento dele ainda não têm registro.
 
 > ⚠️ **Aviso de segurança.** O dispositivo tem entrada de **220 V** da tomada e **baterias de lítio**. **Desconecte a alimentação** (tire o cabo da tomada, desligue a chave ON-OFF e retire as baterias) **antes de manusear o circuito**. **Não altere as ligações da rede elétrica nem das baterias** sem a orientação de uma pessoa habilitada. Esta lista descreve as peças para você reconhecê-las, e não é instrução para abrir, ligar ou modificar a parte elétrica.
 
@@ -61,7 +64,7 @@ Os números de 1 a 15 da Tabela 1 são os mesmos da Figura 1. Os itens 16 a 19 a
 | **5** | Tela OLED 0,96″ | 1 | Mostra a temperatura, a umidade, o nível e um rosto (sorriso, neutro ou triste). | 128 × 64 pontos; módulo de 4 pinos (I²C). | SEM-116 |
 | **6** | LEDs de 5 mm: verde, amarelo e vermelho | 3 (1 de cada) | São as luzes de aviso: **verde** = confortável, **amarelo** = atenção (pisca quando o sensor falha) e **vermelho** = grave. | 5 mm. | SEM-111 |
 | **7** | Resistores de 220 Ω | 3 | Protegem os LEDs: cada resistor limita a corrente de um LED para ele não queimar. | 220 ohms (Ω), ¼ W. | SEM-103 |
-| **8** | Protoboard | 1 | Placa cheia de furinhos onde as peças são encaixadas e ligadas **sem solda**. | Tamanho normal. | Não consta (a lista prevê uma placa de circuito impresso) |
+| **8** | Protoboards | 2 | Placas cheias de furos onde as peças são encaixadas e ligadas sem solda. | Duas unidades de tamanho completo, com 63 colunas numeradas, unidas na montagem fotografada. | Não constam (a lista prevê uma placa de circuito impresso) |
 | **9** | Fios jumper | cerca de 20 | Fios com ponta de encaixe que ligam as peças entre si e à protoboard. | Dois tipos: macho-macho e macho-fêmea. | Não consta |
 | **10** | Cabo USB (micro-USB) | 1 | Alimenta a placa com 5 V e permite gravar o programa e ver as mensagens no computador. | Ponta micro-USB na placa. | Não consta |
 | **11** | Conector DC fêmea (jack) | 1 | É a entrada da energia que vem da fonte ligada na tomada. | Com borne de parafuso. | Não consta |
@@ -73,7 +76,7 @@ Os números de 1 a 15 da Tabela 1 são os mesmos da Figura 1. Os itens 16 a 19 a
 | **17** | Receptáculo de entrada da rede | 1 | Recebe o cabo de alimentação da tomada, conforme o esquema. A ligação à rede ainda não foi testada. | O esquema mostra 220 V~, mas a representação do receptáculo está marcada como 120 V; tensão e modelo precisam ser confirmados antes de energizar. | SEM-204 (entrada C14) |
 | **18** | Baterias de lítio 18650 | 2 | Fonte alternativa representada no esquema elétrico; o funcionamento do dispositivo alimentado por bateria ainda não foi testado. | Samsung ICR18650-22P, 3,7 V cada (cerca de 8 V no conjunto). | A BOM prevê uma célula 18650 no módulo carregador JL-1P |
 | **19** | Chave ON-OFF de alavanca | 1 | Liga e desliga o dispositivo. | Chave de alavanca de 2 posições. | SEM-207 (chave geral ON-OFF) |
-| **20** | Botão momentâneo | 1 | Ao ser pressionado, pede o envio imediato da leitura por MQTT, sem esperar os 30 s do envio periódico. O envio respeita o intervalo mínimo de 3 s entre publicações. | Ligado entre GPIO 27 e GND; pull-up interno; debounce por software, com 50 ms estáveis. | Não consta na lista de materiais |
+| **20** | Botão momentâneo | 1 | Ao ser pressionado, pede o envio imediato da leitura por MQTT, sem esperar os 30 s do envio periódico. O envio respeita o intervalo mínimo de 3 s entre publicações. | Na versão v04 testada, fica entre GPIO 27 e 3V3, com pull-down interno e debounce por software de 50 ms. | Não consta na lista de materiais |
 | **21** | Sensor ultrassônico HC-SR04 | 1 | Mede a distância até o primeiro obstáculo à frente do dispositivo. O programa v04 usa a medida só para saber se alguém está perto: com alguém a até 1 m, liga as telas e as luzes; sem ninguém por perto por cerca de 5 s, desliga. Não conta nem identifica pessoas, e a medida não é enviada ao painel. Esse programa ainda não tem teste registrado, e o sensor não aparece na montagem fotografada. | Mede de 2 cm a 4 m (o programa usa até cerca de 1,2 m); 5 V; disparo no GPIO 25 e eco no GPIO 26. O eco sai em 5 V e a entrada da placa aceita 3,3 V: o programa indica usar um divisor de tensão, mas essa ligação não está documentada. | Não consta |
 
 *Fonte: Autoria própria (2026), com base no protótipo físico, no esquema elétrico atualizado, no firmware v04 e na lista de materiais da Seção 3.1.7 da documentação.*
@@ -82,7 +85,7 @@ Os números de 1 a 15 da Tabela 1 são os mesmos da Figura 1. Os itens 16 a 19 a
 ![Figura 2 - Ilustração genérica da fonte de 5 V, do receptáculo de 220 V, das baterias 18650 e da chave ON-OFF](assets/prototipo-fisico/fotos/figura-2-componentes-fora-da-foto.png)
 *Fonte: Autoria própria (2026).*
 
-**Diferenças entre a montagem, o esquema e a lista de materiais.** A Tabela 1 identifica os componentes visíveis na montagem e os itens que aparecem apenas no esquema. A montagem fotografada usa a placa ESP32 comum, o AHT10, os displays, os LEDs e a protoboard; a alimentação demonstrada na foto é USB. O módulo comutador X801, o regulador T8L05, o diodo zener, a fonte da rede e as baterias aparecem no esquema ou na fotografia, mas a alimentação por rede e bateria não foi testada. A BOM descreve outra configuração planejada, com ESP32-S3, fonte de 12 V, conversor LM2596, célula 18650 e módulo carregador JL-1P. A tela LCD 16×2, a protoboard, os fios jumper, o cabo USB, a antena e o sensor ultrassônico HC-SR04 não constam na BOM. O HC-SR04 vem do firmware v04, que ainda não tem teste registrado. Portanto, a presença de um componente na foto ou no esquema não comprova o funcionamento da alimentação correspondente.
+*Diferenças entre a montagem, o esquema e a lista de materiais.* A Tabela 1 identifica os componentes da configuração demonstrada por USB e os itens que aparecem apenas no esquema ou no programa. A montagem fotografada usa a placa ESP32 comum, o AHT10, os displays, os LEDs e duas protoboards; a alimentação demonstrada na foto é USB. O módulo comutador X801, o regulador T8L05, o diodo zener, a fonte da rede e as baterias aparecem no esquema ou na fotografia, mas a alimentação por rede e bateria não foi testada. A BOM descreve outra configuração planejada, com ESP32-S3, fonte de 12 V, conversor LM2596, célula 18650 e módulo carregador JL-1P. A tela LCD 16×2, as protoboards, os fios jumper, o cabo USB, a antena e o sensor ultrassônico HC-SR04 não constam na BOM. O HC-SR04 vem do firmware v04, mas ainda não tem montagem nem teste registrados. Portanto, a presença de um componente na foto, no esquema ou no programa não comprova o funcionamento dele na configuração atual.
 
 **Tabela 2 – O que não vem no kit**
 
@@ -142,7 +145,7 @@ Para enviar as leituras, o dispositivo precisa de uma rede Wi-Fi e de acesso a u
 > * **Entrega Oficial e Consolidada:** Sprint 4 — O protótipo físico estará montado e integrado.
 > * **Refinamento Final:** Sprint 5.
 
-Antes de começar a montagem, separe os materiais e as ferramentas desta seção e leia os cuidados de segurança. A montagem do protótipo é feita em uma **protoboard**, uma placa cheia de furinhos em que as peças são encaixadas e ligadas sem solda.
+Antes de começar a montagem, separe os materiais e as ferramentas desta seção e leia os cuidados de segurança. A montagem demonstrada usa duas protoboards de tamanho completo unidas, placas cheias de furos em que as peças são encaixadas e ligadas sem solda.
 
 ### 2.1. Materiais
 
@@ -159,7 +162,7 @@ A **Tabela 4** lista os materiais usados para montar o dispositivo, com a quanti
 | Circuito | Tela OLED 0,96″ (item 5) | 1 | Mostra a temperatura, a umidade, o nível e um rosto. |
 | Circuito | LEDs de 5 mm: verde, amarelo e vermelho (item 6) | 3 (1 de cada) | Indicam o nível de conforto pela cor. |
 | Circuito | Resistores de 220 Ω (item 7) | 3 | Um para cada LED, para limitar a corrente e não queimar o LED. |
-| Circuito | Protoboard de tamanho normal (item 8) | 1 | Base em que as peças são encaixadas sem solda. |
+| Circuito | Protoboards de tamanho completo, com 63 colunas numeradas (item 8) | 2 | Bases unidas em que as peças são encaixadas sem solda. |
 | Circuito | Fios jumper macho-macho e macho-fêmea (item 9) | cerca de 20 | Ligam as peças entre si e à protoboard. |
 | Circuito | Cabo USB com ponta micro-USB (item 10) | 1 | Alimenta a placa com 5 V e permite gravar o programa. |
 | Circuito | Antena Wi-Fi de 2,4 GHz (item 15) | 1 | É ligada ao conector de antena da placa para melhorar o sinal de Wi-Fi. |
