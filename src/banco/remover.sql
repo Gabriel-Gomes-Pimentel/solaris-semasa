@@ -5,7 +5,7 @@ begin;
 
 drop view if exists manutencao_painel, dispositivo_painel, historico_refugio, refugio_painel, refugio_publico, dispositivo_status, ultima_leitura_valida, ultima_leitura;
 
-drop table if exists configuracao, registro_acesso, usuario, chamado, leitura, credencial_dispositivo, dispositivo, refugio, bairro cascade;
+drop table if exists alerta_lido, configuracao, registro_acesso, usuario, chamado, leitura, credencial_dispositivo, dispositivo, refugio, bairro cascade;
 
 drop function if exists nivel_de(numeric, numeric);
 drop function if exists agora();

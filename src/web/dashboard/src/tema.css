@@ -1182,3 +1182,17 @@ body .painel-texto-rotulo-pequeno {
     transform: translateY(-6px);
   }
 }
+
+/* Sino de notificações: usa a mesma caixa do menu da conta */
+.sino-menu { position: static; } /* a caixa se alinha à direita da pílula, não ao sino, para caber no celular */
+.sino-botao { position: relative; justify-content: center; width: 44px; padding: 0; }
+.sino-botao > svg,
+.sino-botao[aria-expanded="true"] > svg { transform: none; }
+.sino-conta { position: absolute; top: 2px; right: 0; min-width: 18px; padding: 0 5px; border-radius: 99px; background: var(--painel-cor-painel-menu); color: var(--painel-cor-texto-sobre-menu); font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; }
+.sino-opcoes { width: min(340px, calc(100vw - 32px)); max-height: min(420px, 70vh); overflow-y: auto; }
+.sino-opcoes ul { margin: 0; padding: 0; list-style: none; }
+.sino-topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 14px; }
+.sino-vazio { margin: 0; padding: 8px 14px 12px; }
+.sino-opcoes a.sino-item { flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 14px; font-weight: 400; }
+.sino-novo { background: var(--painel-cor-superficie-suave); }
+.sino-item small { opacity: 0.75; }

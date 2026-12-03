@@ -519,6 +519,25 @@ try {
     if (e?.constraint) s.violadas.add(e.constraint);
     return { ok: e?.code === "23505", obs: e ? `recusou [${e.constraint}]` : "aceitou (devia recusar)" };
   });
+  const LIDO = (u, c = "(select min(id) from chamado)") => `insert into alerta_lido (usuario_id, chamado_id) values ('${u}', ${c})`;
+  await s.recusa(G9, "RF019", "Alerta lido de chamado que não existe", LIDO("usuario-002", "999999"), "23503");
+  await s.recusa(G9, "RF019", "Alerta lido de usuário que não existe", LIDO("usuario-999"), "23503");
+  await s.caso({ grupo: G9, rn: "RF019", descricao: "O mesmo alerta não é marcado duas vezes pela mesma pessoa", esperado: "recusa a segunda" }, async () => {
+    await client.query(LIDO("usuario-001"));
+    const e = await s.tentar(LIDO("usuario-001"));
+    if (e?.constraint) s.violadas.add(e.constraint);
+    return { ok: e?.code === "23505", obs: e ? `recusou [${e.constraint}]` : "aceitou (devia recusar)" };
+  });
+  await s.aceita(G9, "RN12", "A consulta marca o próprio alerta como lido", LIDO("usuario-002"), "authenticated", C);
+  await s.recusa(G9, "RN12", "Ninguém marca alerta em nome de outra pessoa", LIDO("usuario-001"), "42501", "authenticated", C);
+  await s.recusa(G9, "RN12", "O usuário INATIVO não marca alerta", LIDO("usuario-003"), "42501", "authenticated", I);
+  await s.recusa(G9, "RN12", "O app (anon) não lê as marcações", "select * from alerta_lido", "42501", "anon");
+  await s.caso({ grupo: G9, rn: "RN12", descricao: "Cada pessoa só vê as próprias marcações", esperado: "só a dela" }, async () => {
+    await client.query(LIDO("usuario-001"));
+    await client.query(LIDO("usuario-002"));
+    const r = await s.como("authenticated", C, () => s.linhas("select usuario_id from alerta_lido"));
+    return { ok: r.length === 1 && r[0].usuario_id === "usuario-002", obs: `${r.length} linha(s)` };
+  });
   const MARCAR = (id) => `update usuario set geral = true where auth_id = '${id}'`;
   await s.recusa(G9, "RN12", "A administração NÃO se torna geral", MARCAR(A), "42501", "authenticated", A);
   await s.recusa(G9, "RN12", "A consulta NÃO se torna geral", MARCAR(C), "42501", "authenticated", C);

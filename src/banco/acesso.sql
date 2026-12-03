@@ -121,6 +121,7 @@ alter table leitura                enable row level security;
 alter table chamado                enable row level security;
 alter table usuario                enable row level security;
 alter table registro_acesso        enable row level security;
+alter table alerta_lido            enable row level security;
 alter table configuracao           enable row level security;   -- sem política: ninguém lê nem escreve pela API
 
 -- ---------------------------------------------------------------------------
@@ -174,5 +175,13 @@ create policy usuario_atualizar on usuario for update to authenticated
 -- Registro de acessos: só a administração lê; quem grava é o servidor.
 grant select on registro_acesso to authenticated;
 create policy registro_acesso_ler on registro_acesso for select to authenticated using (perfil_atual() = 'administracao');
+
+grant select, insert on alerta_lido to authenticated;
+-- Cada pessoa ativa vê e grava só as PRÓPRIAS marcações; ninguém altera nem apaga.
+create policy alerta_lido_ler on alerta_lido for select to authenticated
+  using (exists (select 1 from usuario u where u.id = usuario_id and u.auth_id = auth.uid() and u.ativo));
+create policy alerta_lido_inserir on alerta_lido for insert to authenticated
+  with check (exists (select 1 from usuario u where u.id = usuario_id and u.auth_id = auth.uid() and u.ativo));
+
 
 commit;

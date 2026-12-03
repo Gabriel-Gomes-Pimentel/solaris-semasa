@@ -10,6 +10,7 @@
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { chamados, definirAgora, dispositivos, historico, refugios, usuarios, type Perfil, type Usuario } from "@solaris/compartilhado";
+import { MARCA_AUTOMATICA, montarAlertas, type Alerta } from "../alertas/logica.ts";
 import type { FormCadastro } from "../cadastro/validacao.ts";
 import { bairroDaLista, enderecoCompleto, lerNumero } from "../cadastro/validacao.ts";
 import { CODIGOS_SIMULADOS, chamadoDe, dispositivoDe, ehSimulado, historicoDe, inicioDaReleitura, juntarHistorico, paraBrasilia, refugioDe } from "./mapeamento.ts";
@@ -91,7 +92,7 @@ export async function carregarDoBanco({ soLeiturasNovas = false } = {}): Promise
   const desde =
     soLeiturasNovas && historicoLidoEm ? inicioDaReleitura(historico, historicoLidoEm, Math.max(0, ...dispositivos.map((d) => d.intervalo_envio_s))) : null;
   const b = await banco();
-  const [agora, refs, disps, cham, hist, cred, usrs] = await Promise.all([
+  const [agora, refs, disps, cham, hist, cred, usrs, avisos, lidos] = await Promise.all([
     b.rpc("agora"),
     lerTudo("refugio_painel", ["id"]),
     lerTudo("dispositivo_painel", ["id"]),
@@ -99,6 +100,8 @@ export async function carregarDoBanco({ soLeiturasNovas = false } = {}): Promise
     lerTudo("historico_refugio", ["coletada_em", "dispositivo_id"], desde, CODIGOS_SIMULADOS),
     b.from("credencial_dispositivo").select("dispositivo_id, chave_final, revogada_em"), // só a administração lê
     b.from("usuario").select("id, nome, email, perfil, geral").order("id"), // a administração lê todos; a consulta, só a própria
+    b.from("chamado").select("id, dispositivo_id, componente, diagnostico, aberto_em, encerrado_em").like("diagnostico", `${MARCA_AUTOMATICA}%`).order("aberto_em", { ascending: false }).limit(30),
+    b.from("alerta_lido").select("chamado_id"), // a política devolve só as marcações de quem está logado
   ]);
   if (agora.error || typeof agora.data !== "string") throw new Error("Não foi possível ler o horário do banco.");
   for (const k of Object.keys(finais)) delete finais[k];
@@ -115,9 +118,21 @@ export async function carregarDoBanco({ soLeiturasNovas = false } = {}): Promise
   refugios.splice(0, refugios.length, ...refs.filter((r) => !refugiosSimulados.has(String(r.id))).map(refugioDe));
   dispositivos.splice(0, dispositivos.length, ...reais.map((d) => dispositivoDe(d, finais)));
   chamados.splice(0, chamados.length, ...cham.map(chamadoDe));
+  alertas.splice(0, alertas.length, ...montarAlertas(avisos.data ?? [], lidos.data ?? [], dispositivos, refugios));
   if (!desde) for (const k of Object.keys(historico)) delete historico[k];
   juntarHistorico(historico, historicoDe(hist));
   historicoLidoEm = paraBrasilia(agora.data);
+}
+
+/** Os alertas do sino, os mais novos primeiro. */
+export const alertas: Alerta[] = [];
+
+export async function marcarAlertasLidos(usuarioId: string, ids: number[]): Promise<void> {
+  const { error } = await (await banco())
+    .from("alerta_lido")
+    .upsert(ids.map((chamado_id) => ({ usuario_id: usuarioId, chamado_id })), { onConflict: "usuario_id,chamado_id", ignoreDuplicates: true });
+  if (error) throw new Error("não foi possível marcar");
+  for (const a of alertas) if (ids.includes(a.id)) a.lido = true;
 }
 
 const MENSAGENS: Record<string, string> = {

@@ -7,6 +7,8 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "re
 import { MOLA, sistemaPedeMenosMovimento } from "./movimento.ts";
 import { Logo } from "./marca/Logo.tsx";
 import { MenuDoPerfil } from "./MenuDoPerfil.tsx";
+import { Sino } from "./alertas/Sino.tsx";
+import { MODO_BANCO } from "./dados/banco.ts";
 import { podeAcessar, type Rota, type Sessao } from "./acesso/autenticacao.ts";
 
 const ITENS: { rota: Rota; rotulo: string }[] = [
@@ -87,6 +89,7 @@ export function Painel({ sessao, rota, subtela = null, aoSair, lidoEm = null, an
               {animacoes ? "Animações ligadas" : "Ligar animações"}
             </button>
           ) : null}
+          {MODO_BANCO ? <Sino usuarioId={sessao.usuarioId} /> : null}
           <MenuDoPerfil sessao={sessao} naTelaDeConfiguracoes={rota === "configuracoes"} aoSair={aoSair} />
         </div>
       </nav>

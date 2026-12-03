@@ -169,6 +169,16 @@ create unique index usuario_email_unico on usuario (lower(email));
 create unique index usuario_um_so_geral on usuario ((true)) where geral;
 
 -- ---------------------------------------------------------------------------
+-- alerta_lido: quem já leu cada alerta no sino do painel (#256)
+-- ---------------------------------------------------------------------------
+create table alerta_lido (
+  chamado_id  integer     not null references chamado (id) on delete cascade,
+  usuario_id  text        not null references usuario (id) on delete cascade,
+  lido_em     timestamptz not null default now(),
+  primary key (usuario_id, chamado_id)
+);
+
+-- ---------------------------------------------------------------------------
 -- registro_acesso: auditoria do painel; retenção de 6 meses (política de privacidade, 3.1.6.7)
 -- ---------------------------------------------------------------------------
 create table registro_acesso (
