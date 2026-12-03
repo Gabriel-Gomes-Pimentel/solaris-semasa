@@ -3,7 +3,7 @@
 Um processo Node que guarda a **chave secreta do Supabase** (que não pode ir para o navegador nem para o dispositivo) e faz dois trabalhos:
 
 1. **Recebe as mensagens MQTT dos dispositivos (ESP32)** e grava as leituras no banco, só se o dispositivo for um dos nossos (RF009, RF010, RF012, RF013).
-2. **Cria usuários do painel** (`POST /api/usuarios`), pela API administrativa do Supabase, quando quem pede é administração ativa (RN12).
+2. **Gerencia os usuários do painel**, pela API administrativa do Supabase, quando quem pede é administração ativa (RN12): cadastra (`POST /api/usuarios`), edita nome, e-mail e perfil (`PATCH /api/usuarios/<id>`) e exclui (`DELETE /api/usuarios/<id>`). Conta de administração não pode ser excluída e nela só o nome muda; a regra também está no banco (`acesso.sql`, migração `003`). A **administração geral** é a exceção: edita e exclui as outras contas de administração (a dela é protegida de todos).
 
 O dashboard continua sendo um site estático. Ele **não** recebe nem grava as leituras: elas chegam aqui e entram no banco, e o dashboard as lê do banco como lê o resto.
 
@@ -45,7 +45,7 @@ cd src/servidor
 npm install
 cp .env.example .env   # SUPABASE_URL e SUPABASE_SECRET_KEY; TLS_CERT e TLS_KEY (ou ACEITA_SEM_TLS=sim só para testar)
 npm run iniciar
-npm test               # 33 testes, sem rede e sem banco (o banco é trocado por um falso)
+npm test               # 41 testes, sem rede e sem banco (o banco é trocado por um falso)
 npm run e2e            # ingestão de ponta a ponta (cria 2 dispositivos de teste com ids RC-NN livres e apaga só o que criou; precisa do .env de src/banco e de SOLARIS_E2E_BANCO_DE_TESTE=sim, num banco de TESTE)
 ```
 
@@ -59,7 +59,7 @@ Lista curta para quem vai levar o servidor para outra máquina. O detalhe de cad
 
 1. Instale o Node 20.19 ou mais novo, atualize o repositório e rode `npm install` em `src/servidor`.
 2. Copie `.env.example` para `.env` e preencha `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `MQTT_PORTA=1883`, `HTTP_PORTA=3000` e `ACEITA_SEM_TLS=sim`. Para os avisos, `RESEND_API_KEY`, `ALERTA_EMAIL_PARA` e `NTFY_TOPICO`. Os valores passam entre pessoas por um meio privado, nunca pelo Git nem pelo grupo.
-3. Rode `npm test` (33 testes).
+3. Rode `npm test` (41 testes).
 4. Ponha o computador e o ESP32 na **mesma rede Wi-Fi de 2,4 GHz, com internet**. Redes que isolam os aparelhos, como a Inteli-Alunos, não servem: use o ponto de acesso de um celular.
 5. Veja o IPv4 do computador (`ipconfig`) e libere a porta 1883 no firewall (passo 3 do `TESTE-COM-ESP32.md`). Remova a regra depois.
 6. Rode `npm run iniciar`. Têm de aparecer `MQTT na porta 1883` e `API na porta 3000`. O erro `EADDRINUSE` quer dizer que já há um servidor aberto nessa porta.

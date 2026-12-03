@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { AGORA, refugios } from "@solaris/compartilhado";
-import { SEM_FILTROS, dataHoraDe, filtrar, haQuanto, precisamDeAtencao, temFiltro, todasAsLinhas, ultimaLeituraValida } from "./logica.ts";
+import { SEM_FILTROS, dataHoraDe, filtrar, haQuanto, precisamDeAtencao, temFiltro, todasAsLinhas, ultimaLeituraValida, ESCALA, montarLinha, posicaoNaEscala, resumirAgora, umidadeQueExplica } from "./logica.ts";
 
 const linhas = todasAsLinhas();
 const ids = (l: typeof linhas) => l.map((x) => x.refugio.id);
@@ -79,5 +79,37 @@ describe("apoio da tela", () => {
     expect(haQuanto("2026-10-29T14:33:00-03:00", AGORA)).toBe("há 2 min");
     expect(haQuanto("2026-10-29T13:02:00-03:00", AGORA)).toBe("há 1 h 33 min");
     expect(haQuanto("2026-10-29T14:34:40-03:00", AGORA)).toBe("há 20 s");
+  });
+});
+
+describe("topo e escala da visão geral (card #276)", () => {
+  const base = montarLinha(refugios[0]!);
+  const linha = (status: typeof base.status, nivel: typeof base.nivel, t: number | null, rua: number | null, u: number | null = 50) => ({
+    ...base,
+    status,
+    nivel,
+    diferenca: status === "online" && t !== null && rua !== null ? t - rua : null,
+    refugio: { ...base.refugio, leitura: { ...base.refugio.leitura!, temperatura_c: t, temperatura_rua_c: rua, umidade_pct: u } },
+  });
+
+  it("conta só quem está online e tira a média da rua só de quem informa", () => {
+    const r = resumirAgora([
+      linha("online", "grave", 32.4, 32), linha("online", "confortavel", 26.8, 32), linha("online", "atencao", 29, null),
+      linha("sem_comunicacao", null, 20, 40), linha("falha_sensor", null, null, 40),
+    ]);
+    expect(r).toMatchObject({ online: 3, acimaDoConforto: 2, semComunicacao: 1, comFalha: 1, ruaMedia: 32 });
+    expect(r.maisFresco?.diferenca).toBeCloseTo(-5.2);
+  });
+  it("sem ninguém online não inventa número", () => {
+    expect(resumirAgora([linha("sem_comunicacao", null, 25, 30)])).toMatchObject({ online: 0, acimaDoConforto: 0, ruaMedia: null, maisFresco: null });
+  });
+  it("mostra a umidade só quando é ela que explica o nível", () => {
+    expect(umidadeQueExplica(linha("online", "atencao", 28.7, 31, 37))).toBe(37);
+    expect(umidadeQueExplica(linha("online", "atencao", 30, 31, 37))).toBeNull();
+    expect(umidadeQueExplica(linha("online", "grave", 30, 31, 25))).toBe(25);
+    expect(umidadeQueExplica(linha("online", "confortavel", 25, 31, 55))).toBeNull();
+  });
+  it("temperatura fora da escala fica na ponta", () => {
+    expect([posicaoNaEscala(ESCALA.de - 5), posicaoNaEscala(30), posicaoNaEscala(ESCALA.ate + 5)]).toEqual([0, 50, 100]);
   });
 });

@@ -1,0 +1,1198 @@
+/*
+ * Identidade do Solaris no painel (card #276). As cores são as do dashboard (tokens compartilhados: o verde de sempre);
+ * o que é daqui são as formas e o movimento tirados da logo: cantos de folha (um canto mais fechado, os outros macios),
+ * o sol âmbar, o menu em cápsula e entradas com mola. Títulos e nome em Fraunces, como na marca; o resto em Bricolage
+ * Grotesque. Vem por último, para valer sobre o estilo base; os tokens do app não mudam.
+ */
+:root {
+  --painel-raio-pequeno: 14px;
+  --painel-raio-medio: 22px;
+  --painel-raio-grande: 30px;
+  --folha: 30px 8px 30px 30px;
+  --sombra-1: 0 1px 2px rgb(23 64 43 / 5%), 0 10px 28px rgb(23 64 43 / 6%);
+  --sombra-2: 0 6px 14px rgb(23 64 43 / 12%), 0 18px 44px rgb(23 64 43 / 14%);
+  --fonte: "Bricolage Grotesque", system-ui, sans-serif;
+  --fonte-titulo: "Fraunces", Georgia, serif;
+  --mola: cubic-bezier(0.2, 1.35, 0.35, 1);
+  --transicao: 320ms var(--curva);
+  --tinta-forte: var(--painel-cor-painel-menu);
+}
+
+body,
+body [class*="painel-texto-"],
+.selo {
+  font-family: var(--fonte);
+}
+
+body .painel-texto-titulo,
+body .painel-texto-titulo-grande,
+body .painel-texto-marca {
+  font-family: var(--fonte-titulo);
+  font-variation-settings: "SOFT" 100;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+body .painel-texto-secao {
+  font-family: var(--fonte-titulo);
+  font-variation-settings: "SOFT" 100;
+  font-weight: 600;
+  color: var(--tinta-forte);
+}
+
+/* Os números grandes na largura normal da fonte, com folga entre as letras e as palavras. */
+body .painel-texto-indicador {
+  font-size: clamp(36px, 3.4vw, 46px);
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  word-spacing: 0.06em;
+  font-variant-numeric: lining-nums;
+}
+
+/* A cor de Grave e de Atenção no número continua valendo. */
+body .painel-texto-indicador:not(.texto-grave, .texto-atencao) {
+  color: var(--tinta-forte);
+}
+
+.indicadores > .cartao {
+  gap: 10px;
+  padding: 22px 26px 24px;
+}
+
+.indicadores .rotulo {
+  font-size: 14px;
+}
+
+.indicadores .apoio {
+  line-height: 1.55;
+}
+
+/* ---------- Dispositivos: a tabela com mais ar ---------- */
+.tabela-dispositivos .tabela {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.tabela-dispositivos .tabela th {
+  white-space: nowrap;
+}
+
+.tabela-dispositivos .tabela th,
+.tabela-dispositivos .tabela td {
+  padding: 18px 10px;
+}
+
+.tabela-dispositivos .tabela td:first-child {
+  min-width: 190px;
+  padding-left: 22px;
+}
+
+.tabela-dispositivos .tabela th:first-child {
+  padding-left: 22px;
+}
+
+.tabela-dispositivos .bateria {
+  white-space: nowrap;
+}
+
+.tabela-dispositivos .sublinha {
+  margin-top: 4px;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+body .painel-texto-sobrelinha,
+body .painel-texto-rotulo-medio,
+body .painel-texto-rotulo-pequeno {
+  letter-spacing: 0;
+}
+
+/* ---------- Moldura: a logo, a cápsula do menu e quem entrou ---------- */
+.painel {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 12px 18px;
+  font-size: 14px;
+}
+
+.topo-marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--tinta-forte);
+  text-decoration: none;
+}
+
+.topo-logo {
+  width: 46px;
+  height: 50px;
+  transition: transform 700ms var(--mola);
+}
+
+.topo-marca:hover .topo-logo {
+  transform: rotate(-12deg) scale(1.1);
+}
+
+.topo-nome-marca {
+  display: grid;
+  font-family: var(--fonte-titulo);
+  font-variation-settings: "SOFT" 100;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1;
+  animation: chegar-marca 900ms var(--mola) 900ms backwards;
+}
+
+.topo-nome-marca small {
+  color: var(--painel-cor-confortavel);
+  font-family: var(--fonte);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@keyframes chegar-marca {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+}
+
+.topo-itens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin: 0;
+  padding: 5px;
+  border-radius: 99px;
+  background: var(--painel-cor-painel-menu);
+  box-shadow: var(--sombra-2);
+  list-style: none;
+  animation: descer 800ms var(--mola) 100ms backwards;
+}
+
+@keyframes descer {
+  from {
+    opacity: 0;
+    transform: translateY(-70px);
+  }
+}
+
+.topo-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--painel-alvo-toque-painel);
+  padding: 0 14px;
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  color: inherit;
+  font: 600 14px var(--fonte);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 280ms ease, background-color 280ms ease, transform 280ms var(--mola);
+}
+
+.topo-itens .topo-item {
+  color: var(--painel-cor-texto-sobre-menu);
+}
+
+.topo-itens .topo-item:hover {
+  transform: translateY(-2px);
+  background: rgb(255 255 255 / 12%);
+}
+
+.topo-itens .topo-item[aria-current="page"] {
+  color: var(--painel-cor-painel-menu);
+  background: none;
+}
+
+/* A gota clara que desliza (com mola) até o item escolhido. */
+.topo-indicador {
+  position: absolute;
+  inset: 0;
+  border-radius: 99px;
+  background: var(--painel-cor-texto-sobre-menu);
+}
+
+.topo-rotulo {
+  position: relative;
+}
+
+.topo-usuario {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  padding: 5px 6px 5px 16px;
+  border-radius: 99px;
+  background: var(--painel-cor-superficie);
+  box-shadow: var(--sombra-1);
+  animation: descer 800ms var(--mola) 220ms backwards;
+}
+
+.topo-usuario .topo-item:hover,
+.topo-usuario .topo-item[aria-current="page"] {
+  background: var(--painel-cor-superficie-suave);
+}
+
+.topo-nome {
+  display: grid;
+  margin-right: 8px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.topo-nome small {
+  color: var(--painel-cor-texto-apoio);
+  font-weight: 400;
+}
+
+.topo-animacoes {
+  background: var(--painel-cor-atencao-suave);
+}
+
+.topo-item:focus-visible,
+.topo-marca:focus-visible {
+  outline: 3px solid var(--painel-cor-destaque);
+  outline-offset: 2px;
+}
+
+.topo-atualizacao {
+  margin: 0 8px 0 0;
+  color: var(--painel-cor-texto-apoio);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.topo-atualizacao-atrasada {
+  color: var(--painel-cor-grave-texto);
+  font-weight: 700;
+}
+
+.conteudo-interno {
+  overflow-x: clip; /* a logo ao fundo sai pela direita sem criar rolagem */
+  position: relative;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  isolation: isolate;
+}
+
+/* A logo grande ao fundo, que se forma a cada tela. */
+.marca-dagua {
+  position: absolute;
+  top: -26px;
+  right: -34px;
+  z-index: -1;
+  width: 330px;
+  height: 360px;
+  opacity: 0.13;
+  pointer-events: none;
+}
+
+/* ---------- Tela inicial em tela cheia, com o menu por cima do mapa ---------- */
+.painel:has(.maquete) {
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.painel:has(.maquete) .topo {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.painel:has(.maquete) .topo > * {
+  pointer-events: auto;
+}
+
+.conteudo-interno:has(.maquete) {
+  max-width: none;
+  height: 100%;
+  padding: 0;
+}
+
+.visao-titulo {
+  margin: 0 0 var(--painel-espaco-3);
+  color: var(--tinta-forte);
+}
+
+.conteudo-interno:has(.maquete) > .visao-aviso {
+  position: absolute;
+  top: 84px;
+  left: 28px;
+  z-index: 4;
+}
+
+/* ---------- Cabeçalho de cada tela ---------- */
+.cabecalho {
+  position: relative;
+  padding: var(--painel-espaco-2) 0 var(--painel-espaco-4);
+  border-bottom: 0;
+}
+
+.cabecalho h1 {
+  color: var(--tinta-forte);
+  font-size: 40px;
+  line-height: 1.1;
+}
+
+/* Um horizonte desenhado sob o título: a curva da folha, com o sol que percorre a linha. */
+.cabecalho::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: min(440px, 70%);
+  height: 6px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--painel-cor-painel-menu), var(--painel-cor-confortavel) 55%, var(--painel-cor-destaque));
+  transform-origin: left;
+  animation: tracar 1300ms var(--curva) 250ms backwards;
+}
+
+@keyframes tracar {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.sobrelinha {
+  color: var(--painel-cor-confortavel);
+  font-weight: 700;
+}
+
+/* ---------- Superfícies com canto de folha ---------- */
+.cartao,
+.cartao-entrada,
+.tabela-rolavel {
+  border: 0;
+  border-radius: var(--folha);
+  box-shadow: var(--sombra-1);
+}
+
+.cartao {
+  transition: transform 420ms var(--mola), box-shadow 320ms ease;
+}
+
+.indicadores > .cartao {
+  animation: brotar-cartao 800ms var(--mola) backwards;
+}
+
+.indicadores > .cartao:nth-child(2) { animation-delay: 120ms; }
+.indicadores > .cartao:nth-child(3) { animation-delay: 240ms; }
+.indicadores > .cartao:nth-child(4) { animation-delay: 360ms; }
+
+.indicadores > .cartao:hover {
+  transform: translateY(-6px) rotate(-0.6deg);
+  box-shadow: var(--sombra-2);
+}
+
+@keyframes brotar-cartao {
+  from {
+    opacity: 0;
+    transform: translateY(46px) scale(0.86) rotate(-3deg);
+  }
+}
+
+.indicadores .painel-texto-indicador {
+  animation: subir-numero 900ms var(--mola) 300ms backwards;
+}
+
+@keyframes subir-numero {
+  from {
+    opacity: 0;
+    transform: translateY(60%);
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+.tabela-rolavel {
+  position: relative; /* o texto só para leitor de tela fica preso aqui, sem alargar a página no celular */
+}
+
+.tabela th,
+.tabela thead th {
+  background: var(--painel-cor-superficie);
+}
+
+.tabela thead th {
+  border-bottom: 2px solid var(--painel-cor-superficie-suave);
+  color: var(--tinta-forte);
+  font-weight: 700;
+}
+
+.tabela tbody tr {
+  transition: background-color 260ms ease, box-shadow 260ms ease;
+}
+
+.tabela tbody tr:hover {
+  box-shadow: inset 5px 0 0 var(--painel-cor-destaque);
+}
+
+.link-linha {
+  color: var(--tinta-forte);
+  font-weight: 700;
+  text-decoration-color: var(--painel-cor-destaque);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* Entradas mais marcadas: os blocos sobem com mola e as linhas deslizam do lado. */
+.revela {
+  animation-duration: 900ms;
+  animation-timing-function: var(--mola);
+}
+
+.revela-linha {
+  animation: deslizar 700ms var(--mola) backwards;
+  animation-delay: calc(var(--i, 0) * 55ms + 300ms);
+}
+
+@keyframes deslizar {
+  from {
+    opacity: 0;
+    transform: translateX(-56px);
+  }
+}
+
+/* As linhas dos gráficos se desenham. */
+.grafico-refugio,
+.grafico-rua {
+  animation: desenhar-linha 1700ms var(--curva) 350ms backwards;
+}
+
+@keyframes desenhar-linha {
+  from {
+    clip-path: inset(-10% 100% -10% 0);
+  }
+
+  to {
+    clip-path: inset(-10% 0 -10% 0);
+  }
+}
+
+/* ---------- Selos e controles ---------- */
+.selo {
+  border-radius: 99px;
+  white-space: nowrap;
+}
+
+.tabela td:last-child .link-linha {
+  white-space: nowrap;
+}
+
+.botao,
+.segmento,
+.segmento-botao {
+  border-radius: 99px;
+}
+
+.botao {
+  font-family: var(--fonte);
+  transition: background-color var(--transicao), color var(--transicao), transform 300ms var(--mola), box-shadow var(--transicao);
+}
+
+.botao:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--sombra-1);
+}
+
+.botao:disabled,
+.segmento-botao:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.botao-primario {
+  background: var(--painel-cor-painel-menu);
+  color: var(--painel-cor-texto-sobre-menu);
+}
+
+.botao-primario:hover {
+  background: var(--painel-cor-acao);
+  color: var(--painel-cor-sobre-acao);
+}
+
+.segmento {
+  background: var(--painel-cor-superficie);
+  box-shadow: var(--sombra-1);
+}
+
+.segmento-botao[aria-pressed="true"] {
+  background: var(--painel-cor-painel-menu);
+  color: var(--painel-cor-texto-sobre-menu);
+}
+
+.campo {
+  border-radius: var(--painel-raio-pequeno);
+}
+
+/* ---------- Entrada: a logo se forma sobre o verde ---------- */
+.entrada-lado {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0 64px 64px 0;
+  background: radial-gradient(120% 90% at 85% 8%, #24603f, var(--painel-cor-painel-menu) 62%);
+}
+
+/* Dois morros ao fundo, como na logo, que respiram devagar. */
+.entrada-lado::before,
+.entrada-lado::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 5%);
+  animation: morro 11s ease-in-out infinite alternate;
+}
+
+.entrada-lado::before {
+  width: 90%;
+  aspect-ratio: 1;
+  bottom: -62%;
+  left: -28%;
+}
+
+.entrada-lado::after {
+  width: 80%;
+  aspect-ratio: 1;
+  right: -30%;
+  bottom: -55%;
+  animation-delay: -5s;
+}
+
+@keyframes morro {
+  to {
+    transform: translate(6%, -7%) scale(1.07);
+  }
+}
+
+.entrada-lado > * {
+  position: relative;
+  z-index: 1;
+}
+
+.entrada-assinatura {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.entrada-logo {
+  width: 108px;
+  height: 118px;
+  padding: 10px;
+  border-radius: 50%;
+  background: var(--painel-cor-fundo);
+}
+
+.entrada-marca {
+  font-size: 44px;
+  line-height: 1;
+}
+
+.cartao-entrada {
+  animation-duration: 1000ms;
+}
+
+/* ---------- Abertura ---------- */
+.abertura {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 6px;
+  background: var(--painel-cor-fundo);
+  cursor: pointer;
+}
+
+.abertura-logo {
+  width: min(300px, 60vw);
+  height: min(328px, 65vw);
+}
+
+.abertura-nome {
+  margin: 0;
+  color: var(--tinta-forte);
+  font-family: var(--fonte-titulo);
+  font-variation-settings: "SOFT" 100;
+  font-size: clamp(56px, 11vw, 96px);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.abertura-nome span {
+  display: inline-block;
+  animation: letra 800ms var(--mola) backwards;
+  animation-delay: calc(var(--i) * 75ms + 1150ms);
+}
+
+@keyframes letra {
+  from {
+    opacity: 0;
+    transform: translateY(70%) rotate(8deg);
+  }
+}
+
+.abertura-assinatura {
+  margin: 0;
+  color: var(--painel-cor-confortavel);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  animation: surgir 700ms ease 1850ms backwards;
+}
+
+@keyframes surgir {
+  from { opacity: 0; }
+}
+
+/* A saída: o fundo some e a logo e o nome viajam até o lugar deles na tela (ver `marca/voo.ts`). */
+.abertura-saindo {
+  background-color: transparent;
+  pointer-events: none;
+  transition: background-color 700ms ease 150ms;
+}
+
+.abertura-logo,
+.abertura-nome {
+  transform-origin: 0 0;
+  transition: transform 950ms cubic-bezier(0.7, 0, 0.2, 1), color 950ms ease, opacity 700ms ease;
+}
+
+.abertura-saindo .abertura-assinatura {
+  opacity: 0;
+  transition: opacity 250ms ease;
+  animation: none;
+}
+
+/* Sem destino na tela (ou com menos movimento), tudo só se apaga. */
+.abertura-saindo:not(.abertura-voando) > * {
+  opacity: 0;
+}
+
+:root[data-abertura="voando"] :is(.entrada-logo > *, .entrada-marca, .topo-logo > *, .topo-nome-marca) {
+  visibility: hidden;
+}
+
+/* ---------- Versão leve: cada refúgio numa escala de temperatura ---------- */
+.vg-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--painel-espaco-4) var(--painel-espaco-7);
+  padding: var(--painel-espaco-5) var(--painel-espaco-6);
+  border-radius: var(--folha);
+  background: var(--painel-cor-painel-menu);
+  color: var(--painel-cor-texto-sobre-menu);
+}
+
+.vg-topo p,
+.vg-titulo {
+  margin: 0;
+}
+
+.vg-titulo {
+  font-family: var(--fonte-titulo);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.vg-ancora {
+  font-size: clamp(88px, 12vw, 150px);
+  font-weight: 400;
+  font-stretch: 75%;
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+}
+
+.vg-ancora span {
+  margin-left: 6px;
+  color: var(--painel-cor-destaque);
+  font-size: 0.24em;
+  font-weight: 700;
+  vertical-align: top;
+}
+
+.vg-resumo {
+  display: grid;
+  gap: var(--painel-espaco-1);
+  max-width: 46ch;
+}
+
+.vg-topo .vg-apoio {
+  opacity: 0.75;
+}
+
+.vg-apoio,
+.vg-legenda {
+  font-size: 13px;
+}
+
+.vg-tabela {
+  width: 100%;
+  margin-top: var(--painel-espaco-5);
+  overflow: hidden;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: var(--folha);
+  background: var(--painel-cor-superficie);
+  box-shadow: var(--sombra-1);
+  font-size: 14px;
+}
+
+.vg-tabela th,
+.vg-tabela td {
+  padding: var(--painel-espaco-3) var(--painel-espaco-4);
+  border-bottom: 1px solid var(--painel-cor-superficie-suave);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.vg-tabela tbody th {
+  display: grid;
+  row-gap: 3px;
+  font-weight: 400;
+}
+
+.vg-tabela tbody .vg-apoio {
+  color: var(--painel-cor-texto-apoio);
+}
+
+.vg-nome {
+  justify-self: start;
+  color: var(--tinta-forte);
+  font-weight: 700;
+  text-decoration-color: var(--painel-cor-destaque);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.vg-escala {
+  width: 46%;
+}
+
+.vg-regua {
+  position: relative;
+  display: block;
+  height: 20px;
+  margin: 0 12px;
+}
+
+.vg-regua > * {
+  position: absolute;
+}
+
+.vg-tabela thead .vg-regua span {
+  top: 0;
+  transform: translateX(-50%);
+  font-size: 12px;
+}
+
+.vg-guia {
+  top: -10px;
+  bottom: -10px;
+  border-left: 1px dashed var(--painel-cor-borda-controle);
+}
+
+.vg-ligacao {
+  top: 8px;
+  height: 4px;
+  border-radius: 99px;
+  background: var(--painel-cor-borda);
+  animation: esticar 1100ms var(--mola) 600ms backwards;
+}
+
+@keyframes esticar {
+  from { transform: scaleX(0); }
+}
+
+.vg-rua {
+  top: 3px;
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--painel-cor-texto-apoio);
+  border-radius: 50%;
+  background: var(--painel-cor-superficie);
+  transform: translateX(-50%);
+}
+
+.vg-dentro {
+  top: 1px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--painel-cor-confortavel);
+  translate: -50% 0;
+  transition: left 900ms var(--mola);
+  animation: brotar-cartao 900ms var(--mola) 900ms backwards;
+}
+
+.vg-dentro.nivel-atencao { background: var(--painel-cor-atencao); }
+.vg-dentro.nivel-grave { background: var(--painel-cor-grave); }
+.vg-dentro.nivel-sem { background: var(--painel-cor-sem-nivel); }
+
+.vg-numero {
+  width: 1%;
+  white-space: nowrap;
+  text-align: right !important;
+}
+
+.vg-valor {
+  font-size: 30px;
+  font-weight: 600;
+  font-stretch: 75%;
+  font-variant-numeric: tabular-nums;
+}
+
+.vg-situacao {
+  font-weight: 600;
+}
+
+.vg-situacao.nivel-confortavel { color: var(--painel-cor-confortavel-texto); }
+.vg-situacao.nivel-atencao { color: var(--painel-cor-atencao-texto); }
+.vg-situacao.nivel-grave,
+.vg-situacao.nivel-problema { color: var(--painel-cor-grave-texto); }
+.vg-valor.nivel-atencao { color: var(--painel-cor-atencao-texto); }
+.vg-valor.nivel-grave { color: var(--painel-cor-grave-texto); }
+
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Leitura nova: um brilho de sol atrás do número, que some. */
+.leitura-nova {
+  border-radius: 8px;
+  animation: nova 2200ms var(--curva);
+}
+
+@keyframes nova {
+  from {
+    background: color-mix(in srgb, var(--painel-cor-destaque) 65%, transparent);
+  }
+}
+
+/* ---------- Carregando e erro ---------- */
+.estado {
+  display: grid;
+  justify-items: center;
+  gap: var(--painel-espaco-4);
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--painel-espaco-7) var(--painel-espaco-4);
+  text-align: center;
+}
+
+.estado p {
+  margin: 0;
+}
+
+.estado-carregando {
+  align-content: center;
+  min-height: 100dvh;
+}
+
+.estado-logo {
+  width: 130px;
+  height: 142px;
+}
+
+.estado-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--painel-espaco-4);
+}
+
+/* ---------- Telas estreitas ---------- */
+@media (max-width: 1360px) {
+  .topo {
+    gap: 8px;
+  }
+
+  .topo-item {
+    padding: 0 10px;
+  }
+
+  .topo-nome {
+    display: none;
+  }
+}
+
+@media (max-width: 1180px) {
+  .topo-itens {
+    order: 3;
+    flex-basis: 100%;
+    flex-wrap: nowrap;
+    justify-content: safe center;
+    overflow-x: auto;
+  }
+
+  .topo-item {
+    white-space: nowrap;
+  }
+
+  .painel:has(.maquete) .maquete-vistas {
+    top: 146px;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1180px) {
+  .painel:has(.maquete) .maquete-ficha,
+  .painel:has(.maquete) .maquete-fila,
+  .painel:has(.maquete) .maquete-aba {
+    top: 200px;
+  }
+
+  .painel:has(.maquete) .maquete-aba-horas {
+    top: auto;
+  }
+
+  .painel:has(.maquete) .maquete:has(.maquete-escala) :is(.maquete-fila, .maquete-aba-lista) {
+    top: 354px;
+  }
+}
+
+@media (max-width: 900px) {
+  .segmento-botao {
+    padding: 0 var(--painel-espaco-3);
+  }
+
+  /* No celular o menu não flutua sobre o mapa. */
+  .painel:has(.maquete) {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .painel:has(.maquete) .topo {
+    position: static;
+  }
+
+  .conteudo-interno:has(.maquete) {
+    height: auto;
+  }
+
+  .painel:has(.maquete) .maquete-vistas {
+    top: auto;
+  }
+
+  .conteudo-interno:has(.maquete) > .visao-aviso {
+    position: static;
+    margin: 0 10px 8px;
+  }
+
+  .topo {
+    padding: 8px 10px;
+  }
+
+  .topo-logo {
+    width: 34px;
+    height: 37px;
+  }
+
+  .topo-nome-marca {
+    font-size: 22px;
+  }
+
+  .topo-usuario {
+    padding: 2px 4px;
+  }
+
+  .topo-usuario .topo-item {
+    padding: 0 8px;
+    font-size: 12px;
+  }
+
+  .topo-nome,
+  .topo-nome-marca small {
+    display: none;
+  }
+
+  .marca-dagua {
+    width: 190px;
+    height: 208px;
+    right: -50px;
+  }
+
+  .vg-escala {
+    display: none;
+  }
+
+  .entrada-lado {
+    border-radius: 0 0 40px 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-animacoes="ligadas"]) :is(
+    .topo-itens, .topo-usuario, .topo-nome-marca, .cabecalho::after, .indicadores > .cartao, .indicadores .painel-texto-indicador,
+    .grafico-refugio, .grafico-rua, .vg-ligacao, .vg-dentro, .leitura-nova, .abertura-nome span
+  ),
+  :root:not([data-animacoes="ligadas"]) .cabecalho::after,
+  :root:not([data-animacoes="ligadas"]) .entrada-lado::before,
+  :root:not([data-animacoes="ligadas"]) .entrada-lado::after {
+    animation: none;
+  }
+
+  :root:not([data-animacoes="ligadas"]) .revela-linha {
+    animation-name: so-surgir;
+  }
+
+  :root:not([data-animacoes="ligadas"]) :is(.botao, .topo-item, .cartao, .topo-logo, .vg-dentro) {
+    transition: none;
+  }
+}
+
+@media print {
+  .topo,
+  .marca-dagua,
+  .abertura {
+    display: none !important;
+  }
+
+  .painel {
+    display: block;
+  }
+
+  .cartao,
+  .tabela-rolavel {
+    box-shadow: none;
+  }
+}
+
+/* ---------- A conta de quem entrou: bolinha, nome e o menu com Configurações e Sair ---------- */
+.topo-usuario {
+  position: relative;
+  z-index: 60; /* o menu aberto passa por cima da tela, inclusive da maquete */
+  gap: 8px;
+  padding: 5px 6px 5px 16px;
+}
+
+.perfil-menu {
+  position: relative;
+}
+
+.perfil-botao {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 3px 12px 3px 4px;
+  border: 0;
+  border-radius: 99px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.perfil-botao:hover,
+.perfil-botao[aria-expanded="true"] {
+  background: var(--painel-cor-superficie-suave);
+}
+
+.perfil-botao .topo-nome {
+  margin: 0;
+}
+
+.perfil-botao > svg {
+  transition: transform 200ms ease;
+}
+
+.perfil-botao[aria-expanded="true"] > svg {
+  transform: rotate(180deg);
+}
+
+.perfil-bolinha {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--painel-cor-painel-menu);
+  color: var(--painel-cor-texto-sobre-menu);
+}
+
+.perfil-opcoes {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 220px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border-radius: 20px;
+  background: var(--painel-cor-superficie);
+  box-shadow: var(--sombra-2, var(--sombra-1));
+  animation: perfil-abrir 180ms ease-out;
+}
+
+.perfil-opcoes[hidden] {
+  display: none;
+}
+
+.perfil-opcoes :is(a, button) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.perfil-opcoes :is(a:hover, button:hover, a[aria-current="page"]) {
+  background: var(--painel-cor-superficie-suave);
+}
+
+@keyframes perfil-abrir {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+/* Sino de notificações: usa a mesma caixa do menu da conta */
+.sino-menu { position: static; } /* a caixa se alinha à direita da pílula, não ao sino, para caber no celular */
+.sino-botao { position: relative; justify-content: center; width: 44px; padding: 0; }
+.sino-botao > svg,
+.sino-botao[aria-expanded="true"] > svg { transform: none; }
+.sino-conta { position: absolute; top: 2px; right: 0; min-width: 18px; padding: 0 5px; border-radius: 99px; background: var(--painel-cor-painel-menu); color: var(--painel-cor-texto-sobre-menu); font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; }
+.sino-opcoes { width: min(340px, calc(100vw - 32px)); max-height: min(420px, 70vh); overflow-y: auto; }
+.sino-opcoes ul { margin: 0; padding: 0; list-style: none; }
+.sino-topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 14px; }
+.sino-vazio { margin: 0; padding: 8px 14px 12px; }
+.sino-opcoes a.sino-item { flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 14px; font-weight: 400; }
+.sino-novo { background: var(--painel-cor-superficie-suave); }
+.sino-item small { opacity: 0.75; }
