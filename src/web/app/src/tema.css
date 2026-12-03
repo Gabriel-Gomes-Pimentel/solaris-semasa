@@ -1,0 +1,763 @@
+/*
+ * Identidade do Solaris no app, a mesma do dashboard (card #278): o verde de sempre, menu em cápsula, cartões com cantos
+ * de folha, nome e títulos em Fraunces e entradas com mola. As cores são os tokens do app; o texto continua em Atkinson
+ * Hyperlegible, escolhida pela legibilidade (card #68). Vem por último, para valer sobre o estilo base.
+ */
+:root {
+  --folha: 24px 6px 24px 24px;
+  --sombra-1: 0 1px 2px rgb(23 64 43 / 6%), 0 8px 22px rgb(23 64 43 / 8%);
+  --sombra-2: 0 6px 14px rgb(23 64 43 / 14%), 0 16px 36px rgb(23 64 43 / 16%);
+  --mola: cubic-bezier(0.2, 1.35, 0.35, 1);
+}
+
+.marca-nome,
+.titulo h1,
+.info-titulo h1,
+.localizacao-texto h1,
+.janela-bairro-topo h2,
+.vazio-titulo,
+.detalhe-nome h1 {
+  font-family: "Fraunces", Georgia, serif;
+  font-variation-settings: "SOFT" 100;
+  font-weight: 650;
+}
+
+/* ---------- Cabeçalho e título ---------- */
+.cabecalho {
+  background: var(--app-cor-papel);
+}
+
+.marca-logo {
+  background: transparent;
+}
+
+.contexto {
+  padding: 6px var(--app-esp-3);
+  border-radius: 999px;
+  background: var(--app-cor-floresta-suave);
+  color: var(--app-cor-floresta);
+}
+
+.titulo-linha {
+  flex-wrap: wrap;
+  gap: 0 var(--app-esp-3);
+}
+
+.faixa-instalar {
+  width: auto;
+  margin: 0 var(--app-margem-tela) var(--app-esp-1);
+  border-radius: 999px;
+}
+
+.contexto-botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: var(--app-alvo-minimo);
+  padding-inline: var(--app-esp-4);
+  text-transform: uppercase;
+}
+
+.titulo h1 {
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+/* No celular a tela inteira rola: a lista não fica presa numa fresta embaixo do mapa. */
+@media (max-width: 1023px) {
+  .tela > .conteudo {
+    overflow-y: auto;
+  }
+
+  .conteudo > * {
+    flex-shrink: 0;
+  }
+
+  .conteudo > .lista {
+    flex: none;
+    overflow: visible;
+  }
+
+  /* O mapa fica no alto enquanto a lista rola: tocar num pino mostra a linha logo abaixo dele. */
+  .conteudo > .mapa {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    box-shadow: var(--app-margem-tela) 0 0 var(--app-cor-papel), calc(-1 * var(--app-margem-tela)) 0 0 var(--app-cor-papel); /* só dos lados: em cima e embaixo cobriria os vizinhos */
+  }
+
+  .linha {
+    scroll-margin-top: calc(var(--app-altura-mapa) + var(--app-esp-6));
+  }
+}
+
+/* ---------- Atualização ---------- */
+.atualizacao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--app-esp-3);
+}
+
+.atualizacao-hora {
+  color: var(--app-cor-tinta-suave);
+}
+
+.atualizacao-antiga {
+  color: var(--app-cor-tinta);
+  font-weight: 700;
+}
+
+.atualizar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--app-alvo-minimo);
+  padding: 0 var(--app-esp-3);
+  border-radius: 999px;
+  background: var(--app-cor-floresta-suave);
+  color: var(--app-cor-floresta);
+}
+
+.atualizar[aria-disabled="true"] {
+  cursor: progress;
+}
+
+.atualizacao-falha {
+  flex-basis: 100%;
+  color: var(--app-cor-grave);
+}
+
+.atualizacao-falha:empty {
+  display: none;
+}
+
+.detalhe > .atualizacao {
+  justify-content: space-between;
+  padding: var(--app-esp-3) var(--app-margem-tela) 0;
+}
+
+.girando {
+  animation: girar 900ms linear infinite;
+}
+
+/* ---------- Mapa, filtros e lista ---------- */
+.mapa {
+  margin: 0 var(--app-margem-tela);
+  border-radius: var(--folha);
+  box-shadow: var(--sombra-1);
+}
+
+.filtro {
+  border-radius: 999px;
+  transition: background-color 200ms, color 200ms, transform 200ms var(--mola);
+}
+
+.filtro:active,
+.atualizar:active,
+.botao-principal:active,
+.botao-secundario:active {
+  transform: scale(0.97);
+}
+
+.lista-titulo {
+  border: 0;
+  background: transparent;
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-esp-3);
+  padding: var(--app-esp-1) var(--app-margem-tela) var(--app-esp-3);
+  background: transparent;
+}
+
+.lista > li {
+  animation: brotar 520ms var(--mola) backwards;
+}
+
+.lista > li:nth-child(2) { animation-delay: 60ms; }
+.lista > li:nth-child(3) { animation-delay: 120ms; }
+.lista > li:nth-child(4) { animation-delay: 180ms; }
+.lista > li:nth-child(n + 5) { animation-delay: 240ms; }
+
+.linha {
+  padding: var(--app-esp-4);
+  border: 2px solid transparent;
+  border-radius: var(--folha);
+  background: var(--app-cor-superficie);
+  box-shadow: var(--sombra-1);
+}
+
+.linha-selecionada {
+  border-color: var(--app-cor-floresta);
+  background: var(--app-cor-floresta-suave);
+}
+
+/* O refúgio que mudou na releitura acende em âmbar e volta. */
+.linha-mudou {
+  animation: mudou 4s ease-out;
+}
+
+.detalhe-mudou .detalhe-temperatura,
+.detalhe-mudou .detalhe-titulo-sem-dado {
+  animation: pulsar 900ms var(--mola);
+}
+
+.selo {
+  border-radius: 999px;
+}
+
+.esqueleto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-esp-3);
+  padding: 0 var(--app-margem-tela);
+}
+
+.esqueleto-linha {
+  border: 0;
+  border-radius: var(--folha);
+  background: var(--app-cor-superficie);
+  animation: respirar 1.4s ease-in-out infinite;
+}
+
+.carregando {
+  background: transparent;
+}
+
+/* ---------- Menu em cápsula ---------- */
+.navegacao-inferior {
+  gap: var(--app-esp-1);
+  height: auto;
+  margin: 0 var(--app-margem-tela) max(var(--app-esp-2), env(safe-area-inset-bottom));
+  padding: 4px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--app-cor-floresta);
+  box-shadow: var(--sombra-2);
+}
+
+.navegacao-inferior .aba {
+  gap: 2px;
+  min-height: var(--app-alvo-minimo);
+  padding: var(--app-esp-1) var(--app-esp-2);
+  border: 0;
+  border-radius: 999px;
+  color: var(--app-cor-sobre-floresta);
+  justify-content: center;
+  transition: background-color 220ms, color 220ms;
+}
+
+/* Os ícones são arquivos escuros; sobre o verde ficam claros. */
+.navegacao-inferior .aba img {
+  filter: brightness(0) invert(1);
+}
+
+.navegacao-inferior .aba-ativa {
+  background: var(--app-cor-papel);
+  color: var(--app-cor-floresta);
+}
+
+.navegacao-inferior .aba-ativa img {
+  filter: none;
+}
+
+.navegacao-inferior :focus-visible {
+  outline-color: var(--app-cor-sol-claro);
+}
+
+/* ---------- Botões, detalhe, janela e telas de informação ---------- */
+.botao-principal,
+.botao-secundario,
+.opcao-instalar {
+  border-radius: 999px;
+  transition: transform 200ms var(--mola);
+}
+
+.detalhe-topo {
+  border-radius: 0 0 36px 36px;
+  box-shadow: var(--sombra-1);
+}
+
+.detalhe {
+  animation: entrar 360ms var(--mola) backwards;
+}
+
+.calor-mapa,
+.info-arquivo-icone,
+.qr {
+  border-radius: var(--folha);
+}
+
+.janela-bairro {
+  border-radius: var(--folha);
+  box-shadow: var(--sombra-2);
+}
+
+.janela-bairro[open] {
+  animation: entrar 320ms var(--mola);
+}
+
+.bairros-busca {
+  border-radius: 999px;
+  padding-inline: var(--app-esp-4);
+}
+
+.info-pontos,
+.passos,
+.opcoes-compartilhar,
+.info-arquivo {
+  margin-inline: var(--app-margem-tela);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--folha);
+  background: var(--app-cor-superficie);
+  box-shadow: var(--sombra-1);
+}
+
+.info,
+.localizacao {
+  animation: entrar 360ms var(--mola) backwards;
+}
+
+.localizacao-icone {
+  border-radius: 52px 14px 52px 52px;
+}
+
+/* Computador: o menu volta para o cabeçalho, e o mapa ocupa a coluna da direita sem cartão. */
+@media (min-width: 1024px) {
+  .navegacao-inferior {
+    display: none;
+  }
+
+  .mapa {
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+@keyframes brotar {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+}
+
+@keyframes entrar {
+  from { opacity: 0; transform: translateY(10px); }
+}
+
+@keyframes girar {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes mudou {
+  0%, 35% { border-color: var(--app-cor-sol); background: var(--app-cor-atencao-suave); }
+}
+
+@keyframes pulsar {
+  40% { transform: scale(1.06); }
+}
+
+@keyframes respirar {
+  50% { opacity: 0.55; }
+}
+
+/* Quem pede menos movimento fica sem entradas, giros e pulsos; o destaque do que mudou vira só a borda, sem animar. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .linha-mudou {
+    border-color: var(--app-cor-sol);
+  }
+}
+
+/* ---------- A logo: abertura, cabeçalho e marca d'água ---------- */
+.marca-logo {
+  width: 36px;
+  height: 40px;
+  border-radius: 0;
+}
+
+.abertura {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 6px;
+  background: var(--app-cor-papel);
+  cursor: pointer;
+}
+
+.abertura-logo {
+  width: min(240px, 60vw);
+  height: min(262px, 65vw);
+}
+
+.abertura-nome {
+  margin: 0;
+  color: var(--app-cor-floresta);
+  font-family: "Fraunces", Georgia, serif;
+  font-variation-settings: "SOFT" 100;
+  font-size: 56px;
+  font-weight: 650;
+  line-height: 1.1;
+}
+
+.abertura-nome span {
+  display: inline-block;
+  animation: letra 800ms var(--mola) backwards;
+  animation-delay: calc(var(--i) * 75ms + 1000ms);
+}
+
+.abertura-assinatura {
+  margin: 0;
+  color: var(--app-cor-folha);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  animation: entrar 700ms ease 1650ms backwards;
+}
+
+.abertura-logo,
+.abertura-nome {
+  transform-origin: 0 0;
+  transition: transform 950ms cubic-bezier(0.7, 0, 0.2, 1), color 950ms ease, opacity 700ms ease;
+}
+
+.abertura-saindo {
+  background-color: transparent;
+  pointer-events: none;
+  transition: background-color 700ms ease 150ms;
+}
+
+.abertura-saindo .abertura-assinatura {
+  opacity: 0;
+  transition: opacity 250ms ease;
+  animation: none;
+}
+
+.abertura-saindo:not(.abertura-voando) > * {
+  opacity: 0;
+}
+
+:root[data-abertura="voando"] :is(.topo-logo > *, .topo-nome-marca) {
+  visibility: hidden;
+}
+
+.localizacao {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.marca-dagua {
+  position: absolute;
+  right: -70px;
+  bottom: -20px;
+  z-index: -1;
+  width: 260px;
+  height: 285px;
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.carregando {
+  position: relative;
+}
+
+.carregando-logo {
+  width: 96px;
+  height: 105px;
+  margin: 0 auto var(--app-esp-4);
+}
+
+/* ---------- Movimento com a cara do Solaris ---------- */
+/* O sol do ícone de localização irradia. */
+.localizacao-icone {
+  position: relative;
+}
+
+.localizacao-icone::before,
+.localizacao-icone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--app-cor-sol);
+  border-radius: inherit;
+  opacity: 0;
+  animation: irradiar 2800ms ease-out infinite;
+}
+
+.localizacao-icone::after {
+  animation-delay: 1400ms;
+}
+
+.localizacao-texto,
+.localizacao-acoes > *,
+.so-no-celular {
+  animation: brotar 560ms var(--mola) backwards;
+}
+
+.localizacao-texto { animation-delay: 80ms; }
+.localizacao-acoes > :nth-child(2) { animation-delay: 160ms; }
+.localizacao-acoes > :nth-child(3) { animation-delay: 240ms; }
+.so-no-celular { animation-delay: 300ms; }
+
+.info-ponto {
+  animation: brotar 560ms var(--mola) backwards;
+}
+
+.info-ponto:nth-child(2) { animation-delay: 100ms; }
+.info-ponto:nth-child(3) { animation-delay: 200ms; }
+
+/* Pinos pingam no mapa. Usa `scale`, que não briga com o `transform` com que o Leaflet posiciona o pino. */
+.pino {
+  animation: pingar 520ms var(--mola) backwards;
+}
+
+.pino:nth-child(2n) { animation-delay: 110ms; }
+.pino:nth-child(3n) { animation-delay: 220ms; }
+
+/* "Você" é um sol pulsando. */
+.mapa-voce-ponto {
+  animation: pulsar-voce 2400ms ease-in-out infinite;
+}
+
+.aba-ativa {
+  animation: assentar 420ms var(--mola);
+}
+
+.selo img,
+.detalhe-nivel svg,
+.detalhe-icone-redondo {
+  animation: pingar 620ms var(--mola) 160ms backwards;
+}
+
+/* O topo do detalhe se abre a partir do alto, como a luz subindo. */
+.detalhe-topo {
+  animation: clarear 620ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.detalhe-corpo > *,
+.detalhe > .atualizacao,
+.calor {
+  animation: brotar 560ms var(--mola) 220ms backwards;
+}
+
+@keyframes letra {
+  from { opacity: 0; transform: translateY(70%) rotate(8deg); }
+}
+
+@keyframes irradiar {
+  0% { opacity: 0.9; transform: scale(1); }
+  80%, 100% { opacity: 0; transform: scale(1.55); }
+}
+
+@keyframes pingar {
+  from { opacity: 0; scale: 0.2; }
+}
+
+@keyframes pulsar-voce {
+  50% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--app-cor-sol) 0%, transparent); }
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--app-cor-sol) 60%, transparent); }
+}
+
+@keyframes assentar {
+  from { transform: scale(0.82); }
+}
+
+@keyframes clarear {
+  from { clip-path: inset(0 0 100% 0 round 36px); }
+  to { clip-path: inset(0 0 0 0 round 0 0 36px 36px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .abertura,
+  .localizacao-icone::before,
+  .localizacao-icone::after {
+    display: none;
+  }
+}
+
+/* O foco vai ao título só para o leitor de tela anunciar a tela nova: sem o contorno. */
+.localizacao-texto h1:focus {
+  outline: none;
+}
+
+/* Em WebView mais antigo o botão não estica os filhos sozinho, e a barra do nível sumia. */
+.linha {
+  align-items: stretch;
+}
+
+/* ---------- Resposta ao toque e troca de tela ---------- */
+:where(button, a.botao-principal) {
+  transition: transform 180ms var(--mola), background-color 200ms, color 200ms, border-color 200ms;
+}
+
+.linha:active,
+.opcao-compartilhar:active,
+.faixa-instalar:active {
+  transform: scale(0.98);
+}
+
+.contexto-botao:active,
+.aba:active,
+.detalhe-voltar:active,
+.link:active,
+.opcao-instalar:active {
+  transform: scale(0.95);
+}
+
+.bairro:active {
+  background: var(--app-cor-floresta-suave);
+}
+
+.conteudo {
+  animation: entrar 360ms var(--mola) backwards;
+}
+
+/*
+ * ---------- Tema escuro ----------
+ * Começa no tema do celular e o botão do cabeçalho troca, com as cores noturnas do dashboard. Só troca os valores dos tokens e acerta o que não vem deles:
+ * os ícones são arquivos escuros e o mapa só existe claro. Só a palavra do tema escolhido fica guardada. Contraste em `contraste.test.ts`.
+ */
+:root[data-tema="escuro"] {
+  color-scheme: dark;
+  --app-cor-papel: #0f1a14;
+  --app-cor-superficie: #17261d;
+  --app-cor-linha: #30483a;
+  --app-cor-tinta: #e8f1ea;
+  --app-cor-tinta-suave: #b3c6b9;
+  --app-cor-floresta: #8fd3a8;
+  --app-cor-folha: #7ddba6;
+  --app-cor-sol: #f2b540;
+  --app-cor-sol-claro: #ffc857;
+  --app-cor-sol-texto: #f7cf7a;
+  --app-cor-sobre-floresta: #0c1a12;
+  --app-cor-floresta-suave: #213528;
+  --app-cor-conf: #5cc489;
+  --app-cor-sobre-conf: #08180f;
+  --app-cor-conf-suave: #1c3a28;
+  --app-cor-atencao: #f2b540;
+  --app-cor-sobre-atencao: #14181c;
+  --app-cor-atencao-suave: #3b2f12;
+  --app-cor-grave: #ff8266;
+  --app-cor-sobre-grave: #1c0804;
+  --app-cor-grave-suave: #421e16;
+  --app-cor-sem-nivel: #aab6ae;
+  --app-cor-sobre-sem-nivel: #0f1a14;
+  --app-cor-sem-nivel-suave: #28342d;
+  --app-cor-mapa-base: #17261d;
+  --app-cor-foco: #f2b540;
+  --sombra-1: 0 1px 2px rgb(0 0 0 / 45%), 0 8px 22px rgb(0 0 0 / 30%);
+  --sombra-2: 0 6px 14px rgb(0 0 0 / 45%), 0 16px 36px rgb(0 0 0 / 45%);
+  --logo-copa-1: #62cf92;
+  --logo-copa-2: #2f9a63;
+  --logo-folha: #45b377;
+  --logo-colina: #7ddba6;
+}
+
+:root[data-tema="escuro"] .tela img:not(.leaflet-tile) {
+  filter: brightness(0) invert(0.85);
+}
+
+:root[data-tema="escuro"] .tela .selo img,
+:root[data-tema="escuro"] .tela .opcao-instalar img,
+:root[data-tema="escuro"] .tela .botao-principal img,
+:root[data-tema="escuro"] .tela .localizacao-icone img {
+  filter: brightness(0);
+}
+
+:root[data-tema="escuro"] .navegacao-inferior {
+  background: #2b573f;
+  color: #f1f6ed;
+}
+
+:root[data-tema="escuro"] .navegacao-inferior .aba {
+  color: #f1f6ed;
+}
+
+:root[data-tema="escuro"] .tela .navegacao-inferior .aba img {
+  filter: brightness(0) invert(1);
+}
+
+:root[data-tema="escuro"] .navegacao-inferior .aba-ativa {
+  background: #f1f6ed;
+  color: #17402b;
+}
+
+:root[data-tema="escuro"] .tela .navegacao-inferior .aba-ativa img {
+  filter: brightness(0) invert(0.2) sepia(1) saturate(3) hue-rotate(90deg);
+}
+
+/* Sem nível, o topo cinza claro ofusca à noite: fica no tom suave. Os níveis seguem com a cor cheia. */
+:root[data-tema="escuro"] .detalhe-sem-nivel {
+  background: var(--app-cor-sem-nivel-suave);
+  color: var(--app-cor-tinta);
+}
+
+:root[data-tema="escuro"] .detalhe-sem-nivel .detalhe-icone-redondo {
+  background: color-mix(in srgb, var(--app-cor-tinta) 14%, transparent);
+}
+
+:root[data-tema="escuro"] .detalhe-topo.detalhe-sem-nivel :focus-visible {
+  outline-color: var(--app-cor-foco);
+}
+
+/* O véu usa a cor da tinta, que no escuro é clara. */
+:root[data-tema="escuro"] .janela-bairro::backdrop {
+  background: rgb(0 0 0 / 65%);
+}
+
+/* As imagens do OpenStreetMap só existem claras: o filtro escurece só elas, não os pinos nem o calor. */
+:root[data-tema="escuro"] .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.9);
+}
+
+:root[data-tema="escuro"] .mapa .leaflet-bar a {
+  border-color: var(--app-cor-linha);
+}
+
+.cabecalho {
+  gap: var(--app-esp-2);
+}
+
+.cabecalho .marca {
+  margin-right: auto;
+}
+
+.tema-botao {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--app-alvo-minimo);
+  height: var(--app-alvo-minimo);
+  border-radius: 50%;
+  color: var(--app-cor-floresta);
+}
+
+.tema-botao svg {
+  animation: pingar 420ms var(--mola);
+}
+
+.tema-botao:active {
+  transform: scale(0.9);
+}
+
+/* Com o botão de tema ao lado, nome de bairro longo precisa caber em menos linhas. */
+.cabecalho .contexto-botao {
+  padding-inline: var(--app-esp-3);
+  border-radius: 20px;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
