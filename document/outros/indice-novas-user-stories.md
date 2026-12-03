@@ -29,20 +29,20 @@ A US-14 tem duas personas, como a N3, porque a Dona Cida e o Willy dependem da m
 
 ## Requisitos associados
 
-A Tabela 2 mostra os requisitos que cada nova US cita. Quando nenhum RF atual atende a necessidade, a tabela registra o RF mais próximo e indica que o requisito ainda precisa ser criado na Seção 3.3.1.
+A Tabela 2 mostra os requisitos que cada nova US cita. O RF034, da US-16, o RF035, da US-12, e o RF036, da US-13, foram criados na Seção 3.3.1 para funções que entraram no protótipo na Sprint 4, e a RN34 registra quando o aviso de manutenção da US-12 é enviado.
 
 <p align="center">Tabela 2 – Requisitos associados a cada nova User Story</p>
 
 | US | RF | RN | RNF |
 |---|---|---|---|
-| US-12 | Nenhum RF atual cobre o aviso no celular. RF a criar, próximo do RF018 e do RF019 | RN06, RN11, RN12 e RN17 | RNF05 |
-| US-13 | Nenhum RF atual cobre a exportação. RF a criar, próximo do RF016 e do RF017 | RN08, RN10, RN12 e RN18 | RNF05 e RNF06 |
+| US-12 | RF035, com o RF018 e o RF019 | RN06, RN11, RN12, RN17 e RN34 | RNF05 |
+| US-13 | RF036, com o RF016 e o RF017 | RN08, RN10, RN12 e RN18 | RNF05 e RNF06 |
 | US-14 | RF020 a RF025, todos planejados | RN13, RN14, RN22 e RN23 | RNF04 |
 | US-15 | RF008, RF011 e RF012 | RN07 e RN29 | RNF08 |
-| US-16 | RF003, RF008 e RF018 | RN09, RN17 e RN20 | RNF04 |
+| US-16 | RF003, RF008, RF018 e RF034 | RN09, RN17 e RN20 | RNF04 |
 | US-17 | Nenhum. A necessidade é atendida pela Seção 6 do Manual de Instruções, e a criação de um RF fica para a revisão da Seção 3.3.1 | Nenhuma | Nenhum |
 
-A US-12, a US-13 e a US-17 são as que ainda não têm RF próprio. Elas indicam o que a revisão dos RF da Seção 3.3.1 precisa decidir, e só depois dessa revisão a Matriz de Rastreabilidade da Seção 3.3.4 deve ligar cada uma a um requisito.
+A US-17 é a única sem RF, porque o descarte é atendido pelo Manual de Instruções e não é uma função da solução. As outras cinco têm RF na Seção 3.3.1, e a Matriz de Rastreabilidade da Seção 3.3.4 liga cada uma aos seus requisitos.
 
 ## Referências
 
