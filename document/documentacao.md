@@ -673,7 +673,7 @@ Os requisitos RF009 a RF013 tratam da transmissão dos dados e dos devices na pl
 | RF012 | Identificar o device por chave | A plataforma deve gerar um identificador e uma chave (token) para cada device cadastrado. O dispositivo envia os dois ao se conectar ao broker, nos campos de usuário e senha da conexão MQTT, e a plataforma usa esses dados para associar as leituras daquela conexão ao refúgio do device e recusar conexões com identificador ou chave inválidos. A chave não vai no conteúdo das mensagens. | Alta | Implementado no servidor local; CT23 passou com credencial válida, e o CT31 passou para a recusa de chave inválida, com a conferência visual das telas pendente |
 | RF013 | Informar o estado operacional do device | O dispositivo deve enviar, junto com as leituras, o seu estado operacional ("em operação" ou "falha de sensor"). | Média | Implementado no firmware; CT24 passou para operação normal, e o CT32 passou para a falha de sensor |
 
-Os requisitos RF014 a RF019 tratam do dashboard em nuvem.
+Os requisitos RF014 a RF019, o RF035 e o RF036 tratam do dashboard em nuvem e da plataforma. O RF035 e o RF036 entraram na Sprint 4.
 
 | ID    | Requisito | Descrição | Prioridade | Status |
 |-------|-----------|-----------|------------|--------|
@@ -683,6 +683,8 @@ Os requisitos RF014 a RF019 tratam do dashboard em nuvem.
 | RF017 | Armazenar o histórico de leituras | A plataforma deve armazenar cada leitura recebida, associada ao device e à data e hora da coleta, e mantê-la disponível para consulta durante o período de retenção configurado. Uma leitura dentro desse período deve aparecer no histórico do refúgio no dashboard. | Alta | Implementado no servidor/banco; CT24 confirma registros no servidor e CT28 de consulta direta ao banco pendente |
 | RF018 | Indicar o status de cada device | O dashboard deve exibir o status de cada device, que pode ser online, sem comunicação ou com falha de sensor. O critério de cada status segue a Seção 3.3.2. | Média | Implementado (protótipo web) |
 | RF019 | Sinalizar a necessidade de manutenção | O dashboard deve destacar os devices com falha de sensor ou sem comunicação, para que a equipe de manutenção saiba quais pontos verificar. | Média | Implementado (protótipo web) |
+| RF035 | Avisar a manutenção fora do painel | A plataforma deve abrir um chamado de manutenção e avisar a equipe por e-mail e por notificação no celular quando um dispositivo ativo passar a sem comunicação ou a com falha de sensor, com o refúgio, o motivo e o horário. O critério de cada aviso segue a Seção 3.3.2. | Média | Implementado no servidor; o teste de 02/12 com o protótipo físico passou para a falta de comunicação, a falha de sensor e o encerramento do chamado |
+| RF036 | Exportar o histórico de leituras | O dashboard deve permitir baixar em um arquivo CSV o histórico de leituras de um refúgio no período escolhido, com a data, a hora, a temperatura, a umidade e o estado do sensor de cada leitura. | Baixa | Implementado (protótipo web), com teste automático da montagem do arquivo; nenhum caso de teste executado com leituras do protótipo físico |
 
 Os requisitos RF020 a RF025 tratam do ponto de hidratação, uma funcionalidade complementar.
 
