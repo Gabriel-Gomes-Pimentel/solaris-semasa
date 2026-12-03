@@ -1,0 +1,36 @@
+# Linhas do servidor durante o teste do alerta (02/12/2026)
+# Horário em UTC: some 3 h para Brasília. Só as linhas "alerta", as conexões e as leituras do RC-90; sem endereço de rede, chave, e-mail nem tópico.
+# Às 15:34 o computador tinha acabado de acordar da suspensão (ver o registro do teste); o tempo de 2 min vale o disparo das 15:46.
+
+2026-12-02T13:20:42.272Z alerta ligado: e-mail (Resend) e push (ntfy)
+2026-12-02T13:20:42.840Z alerta conferência inicial: 15 dispositivos
+2026-12-02T13:20:47.118Z mqtt RC-90 conectou
+2026-12-02T13:24:32.918Z mqtt RC-90 conectou
+2026-12-02T15:34:23.862Z alerta não foi possível conferir os dispositivos
+2026-12-02T15:34:40.331Z alerta RC-90: chamado aberto (Módulo Wi-Fi)
+2026-12-02T15:34:41.143Z alerta RC-90: sem comunicação; e-mail (Resend) 200 aceito, push (ntfy) 200 aceito
+2026-12-02T15:42:25.011Z mqtt RC-90 conectou
+2026-12-02T15:42:53.832Z mqtt RC-90: leitura registrada
+2026-12-02T15:42:55.572Z alerta RC-90: chamado 16 encerrado
+2026-12-02T15:43:24.227Z mqtt RC-90: leitura registrada
+2026-12-02T15:43:54.598Z mqtt RC-90: leitura registrada
+2026-12-02T15:44:24.324Z mqtt RC-90: leitura registrada
+2026-12-02T15:44:54.146Z mqtt RC-90: leitura registrada
+2026-12-02T15:46:55.706Z alerta RC-90: chamado aberto (Módulo Wi-Fi)
+2026-12-02T15:46:56.694Z alerta RC-90: sem comunicação; e-mail (Resend) 200 aceito, push (ntfy) 200 aceito
+2026-12-02T15:52:15.345Z mqtt RC-90 conectou
+2026-12-02T15:52:43.777Z mqtt RC-90: leitura registrada
+2026-12-02T15:52:55.233Z alerta RC-90: chamado 17 encerrado
+2026-12-02T15:53:13.955Z mqtt RC-90: leitura registrada
+2026-12-02T15:53:44.083Z mqtt RC-90: leitura registrada
+2026-12-02T15:53:55.860Z alerta RC-90: chamado aberto (Sensor de temperatura e umidade)
+2026-12-02T15:53:56.539Z alerta RC-90: com falha de sensor; e-mail (Resend) 200 aceito, push (ntfy) 200 aceito
+2026-12-02T15:54:13.984Z mqtt RC-90: leitura registrada
+2026-12-02T15:54:43.779Z mqtt RC-90: leitura registrada
+2026-12-02T15:55:13.887Z mqtt RC-90: leitura registrada
+2026-12-02T15:55:44.079Z mqtt RC-90: leitura registrada
+2026-12-02T15:56:13.994Z mqtt RC-90: leitura registrada
+2026-12-02T15:56:47.256Z mqtt RC-90 conectou
+2026-12-02T15:57:15.558Z mqtt RC-90: leitura registrada
+2026-12-02T15:57:25.740Z alerta RC-90: chamado 18 encerrado
+2026-12-02T15:57:45.430Z mqtt RC-90: leitura registrada

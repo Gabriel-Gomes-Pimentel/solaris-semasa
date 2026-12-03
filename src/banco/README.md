@@ -10,12 +10,12 @@ Scripts do banco do MVP: **PostgreSQL no Supabase** (decisão e regras de acesso
 | `visoes.sql` | `agora()`, nível, última leitura, status do dispositivo e a visão pública do app (e um `perfil_atual()` padrão, que devolve ninguém) | Não |
 | `consultas.sql` | Uma visão por tela do dashboard (refúgios, histórico, dispositivos, manutenção), só para quem tem cadastro ativo | Não |
 | `acesso.sql` | Permissões por papel, RLS, o `perfil_atual()` de verdade, funções da chave do dispositivo e o gatilho do usuário | **Sim** (papéis `anon` e `authenticated`, `auth.uid()`) |
-| `operacoes.sql` | `cadastrar_refugio` (refúgio e dispositivo em uma operação só) | **Sim** (papel `authenticated`) |
+| `operacoes.sql` | `cadastrar_refugio` (refúgio e dispositivo em uma operação só) e `excluir_refugio` (só o que nunca teve leitura nem chamado) | **Sim** (papel `authenticated`) |
 | `ingestao.sql` | `chave_do_dispositivo_vale` e `registrar_leitura`: o que o servidor de ingestão (`src/servidor`) chama para conferir a chave do dispositivo e gravar a leitura. Só o `service_role` executa | **Sim** (papel `service_role`) |
 | `remover.sql` | Apaga tudo o que os três criaram, **dados inclusos** | Não |
 | `executar.mjs` | `npm run criar` e `npm run remover`: roda os arquivos acima no banco do `.env` | — |
 | `criar-usuario.mjs` | `npm run criar-usuario -- <e-mail>`: cria o login de um usuário que já está em `usuario` (o primeiro administrador), pela API administrativa do Supabase. Pede a senha sem mostrá-la | — |
-| `migracoes/` | Para o banco que **já existe** (o `criar` não roda em cima de tabelas): `npm run migrar` aplica `001-operacoes-e-funcoes-seguras.sql` e `002-ingestao.sql` | — |
+| `migracoes/` | Para o banco que **já existe** (o `criar` não roda em cima de tabelas): `npm run migrar` aplica `001-operacoes-e-funcoes-seguras.sql`, `002-ingestao.sql`, `003-protege-administradores.sql` (em conta de administração, quem está logado só muda o nome) e `004-bairros-ibge.sql` (acrescenta os bairros do IBGE) e `005-excluir-refugio.sql` (a administração exclui refúgio sem histórico) e `007-alertas-lidos.sql` (quem leu cada alerta do sino), `006-administrador-geral.sql` (administração geral; a conta é escolhida com `node --env-file=.env administrador-geral.mjs <e-mail>`) | — |
 | `carregar.mjs` | `npm run carregar`: a carga inicial, a partir dos dados simulados dos protótipos | — |
 | `conexao.mjs` | A conexão (com o certificado verificado), usada pelos scripts | — |
 | `testes/` | Os casos de teste do banco: `npm run testar` e `npm run testar:carga` (seção "Testes") | — |
@@ -42,7 +42,7 @@ O `.env` nunca vai para o Git, e o script não imprime nenhum valor dele (os err
 
 ## Carga inicial
 
-`npm run carregar` converte os **mesmos dados simulados dos protótipos** (`src/web/compartilhado`: os JSON e a lista de bairros) em linhas: 16 bairros, 14 refúgios, 14 dispositivos com a credencial, 1.898 leituras, 5 chamados e 2 usuários de demonstração. Tudo em uma transação: se algo falha, nada é gravado. Só roda em banco **vazio** (para recarregar: `npm run remover`, `npm run criar` e `npm run carregar`).
+`npm run carregar` converte os **mesmos dados simulados dos protótipos** (`src/web/compartilhado`: os JSON e a lista de bairros) em linhas: 105 bairros, 14 refúgios, 14 dispositivos com a credencial, 1.898 leituras, 5 chamados e 2 usuários de demonstração. Tudo em uma transação: se algo falha, nada é gravado. Só roda em banco **vazio** (para recarregar: `npm run remover`, `npm run criar` e `npm run carregar`).
 
 - **Credenciais dos dispositivos.** Os dados simulados não têm a chave de nenhum dispositivo. Cada um recebe um hash de um valor aleatório descartado, então **nenhuma chave funciona** até a administração gerar uma (`gerar_chave_dispositivo`). O banco guarda **só o hash**: o `chave_final` (que a tela mostra como `•••• 4F2A`) é uma coluna **gerada pelo banco a partir dos 4 primeiros caracteres do hash**, e não um pedaço da chave.
 - **Usuários de demonstração** (Alice, administração, e Willy, consulta; e-mails em `exemplo.invalid`): entram **sem senha e sem login ligado**. Para entrar pelo dashboard, crie os dois no Supabase (**Authentication → Users**, com uma senha de vocês, nunca a `solaris-demo`) e ligue cada um: `update usuario set auth_id = '<id do usuário no Authentication>' where email = 'alice.nunes@exemplo.invalid';`.
@@ -60,7 +60,7 @@ O login dos servidores do SEMASA fica com o **Supabase Auth** (decisão do #156)
 1. **Desligue o cadastro aberto** no painel do Supabase (**Authentication → Sign In / Providers → desative "Allow new users to sign up"**; o nome do botão pode variar). Só a administração cria usuários (RN12). Com o cadastro aberto, qualquer pessoa com a chave pública criaria uma conta.
 2. **Estar logado não basta.** Quem lê o painel precisa ter uma linha **ativa** em `usuario`: as políticas das tabelas e as visões do dashboard exigem `perfil_atual() is not null`. Uma conta sem cadastro, ou de usuário inativo, lê zero linhas, não escreve nada e só vê a visão pública (que é dado público, como no app).
 3. **O primeiro administrador:** `npm run criar-usuario -- alice.nunes@exemplo.invalid` (ou o e-mail de quem for). O script pede a senha no terminal, sem mostrá-la, cria o login e liga à linha de `usuario`. Troque o e-mail de demonstração pelo real antes, se for o caso (`update usuario set email = '...' where ...`).
-4. **Os demais usuários:** a administração cadastra pelo dashboard, na tela **Usuários** (nome, e-mail, perfil e senha inicial). Quem cria o login é o **servidor** (`src/servidor`, rota `POST /api/usuarios`), com a chave secreta e a API administrativa do Supabase: ele confere que quem pede é administração ativa, cria o login e a linha em `usuario`, e apaga o login se a linha falhar. A pessoa troca a senha em **Configurações do perfil** (a troca pede a senha atual).
+4. **Os demais usuários:** a administração cadastra pelo dashboard, na tela **Usuários** (nome, e-mail, perfil e senha inicial), onde também edita e exclui contas. Conta de administração não pode ser excluída e nela só o nome muda; para rebaixar ou remover uma, só direto no banco, por quem tem a conexão. Quem cria o login é o **servidor** (`src/servidor`, rota `POST /api/usuarios`), com a chave secreta e a API administrativa do Supabase: ele confere que quem pede é administração ativa, cria o login e a linha em `usuario`, e apaga o login se a linha falhar. A pessoa troca a senha em **Configurações do perfil** (a troca pede a senha atual). A **administração geral** é a exceção: edita e exclui as outras contas de administração (a dela é protegida de todos).
 
 O servidor precisa estar no ar para cadastrar usuários pelo dashboard (`npm run iniciar` em `src/servidor`, README de lá). Sem ele, o primeiro administrador sai pelo `criar-usuario` acima.
 
@@ -116,7 +116,7 @@ Dois comandos, os dois contra o banco do `.env` (mesmo `.env` e certificado da c
 
 | Comando | O que testa | Casos |
 |---|---|---:|
-| `npm run testar` | Restrições do esquema (cada uma violada e respeitada), valores calculados (nível, status, desatualizada), a visão pública do app, as consultas do dashboard por tela, as permissões por perfil (app, consulta, administração, conta sem cadastro, usuário inativo e servidor) e a chave do dispositivo | 318 |
+| `npm run testar` | Restrições do esquema (cada uma violada e respeitada), valores calculados (nível, status, desatualizada), a visão pública do app, as consultas do dashboard por tela, as permissões por perfil (app, consulta, administração, conta sem cadastro, usuário inativo e servidor) e a chave do dispositivo | 321 |
 | `npm run testar:carga` | A carga inicial: quantidades, credenciais e usuários, cobertura do seed (3 níveis, 3 status e leituras desatualizadas) e a **comparação com a lógica TypeScript dos protótipos**, refúgio por refúgio. Precisa da carga feita (`npm run carregar`) | 88 |
 
 - **Não deixam nada no banco.** Tudo roda dentro de uma transação que é **desfeita** no fim (o `npm run testar` monta o próprio cenário depois de um `TRUNCATE` também desfeito). Se o banco tem a carga, os dados e as sequências voltam como estavam: o último caso de cada relatório confere isso.

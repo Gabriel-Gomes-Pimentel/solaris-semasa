@@ -1,0 +1,116 @@
+/*
+ * A logo se formando: a copa desce girando como uma folha levada pelo vento, a folha de baixo sobe ao encontro dela, a
+ * colina cresce e o sol nasce por último. Com menos movimento, as peças só aparecem, uma depois da outra.
+ */
+.logo {
+  display: block;
+  overflow: visible;
+}
+
+.logo > path,
+.logo > circle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.logo-formar > .logo-copa {
+  animation: copa 1100ms cubic-bezier(0.2, 1.25, 0.3, 1) 80ms backwards;
+}
+
+.logo-formar > .logo-folha {
+  animation: folha 1100ms cubic-bezier(0.2, 1.25, 0.3, 1) 300ms backwards;
+}
+
+.logo-formar > .logo-colina {
+  transform-origin: 20% 100%;
+  animation: colina 800ms cubic-bezier(0.25, 1.5, 0.4, 1) 720ms backwards;
+}
+
+.logo-formar > .logo-sol {
+  animation: nascer 1100ms cubic-bezier(0.2, 1.4, 0.35, 1) 1000ms backwards;
+}
+
+@keyframes copa {
+  from {
+    opacity: 0;
+    transform: translate(-34%, 22%) rotate(-70deg) scale(0.55);
+  }
+}
+
+@keyframes folha {
+  from {
+    opacity: 0;
+    transform: translate(36%, 34%) rotate(64deg) scale(0.55);
+  }
+}
+
+@keyframes colina {
+  from {
+    opacity: 0;
+    transform: scale(0.05);
+  }
+}
+
+@keyframes nascer {
+  from {
+    opacity: 0;
+    transform: translate(-45%, 130%) scale(0.35);
+  }
+}
+
+/* Carregando: as peças se afastam e voltam, e o sol sobe e desce. */
+.logo-repetir > .logo-copa {
+  animation: respirar-copa 2600ms ease-in-out infinite;
+}
+
+.logo-repetir > .logo-folha {
+  animation: respirar-folha 2600ms ease-in-out infinite;
+}
+
+.logo-repetir > .logo-colina {
+  transform-origin: 20% 100%;
+  animation: respirar-colina 2600ms ease-in-out infinite;
+}
+
+.logo-repetir > .logo-sol {
+  animation: respirar-sol 2600ms ease-in-out infinite;
+}
+
+@keyframes respirar-copa {
+  0%, 100% { transform: translate(-12%, 6%) rotate(-24deg); opacity: 0.35; }
+  45%, 70% { transform: none; opacity: 1; }
+}
+
+@keyframes respirar-folha {
+  0%, 100% { transform: translate(12%, 10%) rotate(22deg); opacity: 0.35; }
+  45%, 70% { transform: none; opacity: 1; }
+}
+
+@keyframes respirar-colina {
+  0%, 100% { transform: scale(0.5); opacity: 0.35; }
+  50%, 72% { transform: none; opacity: 1; }
+}
+
+@keyframes respirar-sol {
+  0%, 100% { transform: translate(-20%, 60%) scale(0.6); opacity: 0.3; }
+  55%, 75% { transform: none; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-animacoes="ligadas"]) .logo-formar > * {
+    animation-name: logo-surgir !important;
+  }
+
+  :root:not([data-animacoes="ligadas"]) .logo-repetir > * {
+    animation-name: logo-piscar !important;
+  }
+}
+
+@keyframes logo-surgir {
+  from { opacity: 0; }
+}
+
+@keyframes logo-piscar {
+  0%, 100% { opacity: 0.4; }
+  55%, 75% { opacity: 1; }
+}

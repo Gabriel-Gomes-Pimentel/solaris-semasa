@@ -482,6 +482,17 @@ img {
   color: var(--app-cor-floresta);
 }
 
+.bairros-busca {
+  width: 100%;
+  min-height: var(--app-alvo-minimo);
+  padding: var(--app-esp-2) var(--app-esp-3);
+  border: 1px solid var(--app-cor-linha);
+  border-radius: var(--app-raio-medio);
+  background: var(--app-cor-superficie);
+  color: var(--app-cor-tinta);
+  font-family: inherit;
+}
+
 .bairros {
   margin: 0;
   padding: 0;

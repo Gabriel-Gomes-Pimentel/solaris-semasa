@@ -69,6 +69,44 @@ export function chamadoDe(r: Linha): Chamado {
   };
 }
 
+/**
+ * Os 14 dispositivos da carga inicial (RC-01 a RC-14) são simulados: com o banco ligado o painel não os mostra, só o que é real.
+ * shortcut: a origem sai do código do dispositivo; com mais placas reais, marcar a origem no banco.
+ */
+export const CODIGOS_SIMULADOS: readonly string[] = Array.from({ length: 14 }, (_, i) => `RC-${String(i + 1).padStart(2, "0")}`);
+export const ehSimulado = (codigo: unknown): boolean => CODIGOS_SIMULADOS.includes(String(codigo));
+
+const MARGEM_MINIMA_MS = 5 * 60_000;
+
+/**
+ * A partir de quando reler o histórico: um pouco antes da leitura mais nova já carregada, para pegar a que chegou atrasada.
+ * O "agora" do banco limita o ponto de partida, para um relógio adiantado não esconder as outras leituras. `null` = ler tudo.
+ * shortcut: leitura gravada com data anterior à margem, ou apagada, só muda ao recarregar a aba; se isso passar a acontecer, filtrar pela chegada (`recebida_em`) na visão.
+ */
+export function inicioDaReleitura(h: Historico, agora: string, maiorIntervaloS: number): string | null {
+  let maisNova = -Infinity;
+  for (const lista of Object.values(h)) {
+    const ultima = lista.at(-1);
+    if (ultima) maisNova = Math.max(maisNova, Date.parse(ultima.coletada_em));
+  }
+  if (maisNova === -Infinity) return null;
+  const margem = Math.max(MARGEM_MINIMA_MS, 2 * maiorIntervaloS * 1000);
+  return new Date(Math.min(maisNova, Date.parse(agora)) - margem).toISOString();
+}
+
+/**
+ * Junta ao histórico as leituras relidas, sem repetir (um refúgio tem um dispositivo só, então o instante identifica a leitura).
+ * Só o refúgio com novidade ganha uma lista nova, em ordem cronológica.
+ */
+export function juntarHistorico(h: Historico, relidas: Historico): void {
+  for (const [refugio, lista] of Object.entries(relidas)) {
+    const atual = h[refugio] ?? [];
+    const vistas = new Set(atual.map((l) => l.coletada_em));
+    const novas = lista.filter((l) => !vistas.has(l.coletada_em) && vistas.add(l.coletada_em));
+    if (novas.length) h[refugio] = [...atual, ...novas].sort((a, b) => Date.parse(a.coletada_em) - Date.parse(b.coletada_em));
+  }
+}
+
 /** Linhas de `historico_refugio`, em ordem cronológica, agrupadas por refúgio. */
 export function historicoDe(linhas: Linha[]): Historico {
   const h: Historico = {};

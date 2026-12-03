@@ -156,7 +156,9 @@ create table usuario (
   ativo           boolean     not null default true,
   cadastrado_por  text references usuario (id),   -- RN12: quem autorizou o cadastro
   criado_em       timestamptz not null default now(),
+  geral           boolean     not null default false,   -- a administração geral: mexe nas outras contas de administração
 
+  constraint usuario_geral_e_administracao check (not geral or perfil = 'administracao'),
   constraint usuario_id_formato   check (id ~ '^usuario-[0-9]{3,}$'),
   constraint usuario_nome_tamanho check (char_length(btrim(nome)) between 2 and 80),
   constraint usuario_email_forma  check (email ~ '^[^@[:space:]]+@[^@[:space:]]+$'),
@@ -164,6 +166,17 @@ create table usuario (
 );
 alter sequence usuario_seq owned by usuario.id;
 create unique index usuario_email_unico on usuario (lower(email));
+create unique index usuario_um_so_geral on usuario ((true)) where geral;
+
+-- ---------------------------------------------------------------------------
+-- alerta_lido: quem já leu cada alerta no sino do painel (#256)
+-- ---------------------------------------------------------------------------
+create table alerta_lido (
+  chamado_id  integer     not null references chamado (id) on delete cascade,
+  usuario_id  text        not null references usuario (id) on delete cascade,
+  lido_em     timestamptz not null default now(),
+  primary key (usuario_id, chamado_id)
+);
 
 -- ---------------------------------------------------------------------------
 -- registro_acesso: auditoria do painel; retenção de 6 meses (política de privacidade, 3.1.6.7)

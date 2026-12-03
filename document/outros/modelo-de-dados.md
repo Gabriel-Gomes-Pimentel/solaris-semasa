@@ -45,7 +45,7 @@ Convenções: **obrigatório** = `NOT NULL`; datas e horas em `timestamptz` (o b
 | `latitude_centro` | `numeric(9,6)` | sim | Centro aproximado do bairro | RN26 (distância a partir do bairro) |
 | `longitude_centro` | `numeric(9,6)` | sim | Idem | RN26 |
 
-O app continua com a lista embutida (ela precisa funcionar sem internet e sem enviar nada, RN26). A tabela serve ao dashboard e à integridade de `refugio.bairro_id`. O carregamento inicial usa os 16 bairros de `bairros.ts`.
+O app continua com a lista embutida (ela precisa funcionar sem internet e sem enviar nada, RN26). A tabela serve ao dashboard e à integridade de `refugio.bairro_id`. O carregamento inicial usa os bairros de `bairros.ts` (105: os 16 dos protótipos e os do IBGE dentro dos limites da RN29).
 
 ### 2.2 `refugio`
 

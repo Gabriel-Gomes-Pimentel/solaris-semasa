@@ -3,7 +3,7 @@
  * `@solaris/compartilhado/calor-leaflet`: fica fora do `index.ts` para quem não usa mapa não carregar o Leaflet.
  */
 import L from "leaflet";
-import { ALCANCE_M, AMOSTRAS, OPACIDADE_MAXIMA, corDe, metros, type Cor, type PontoCalor } from "./calor.ts";
+import { AMOSTRAS, amostraDeCalor, type Cor, type PontoCalor } from "./calor.ts";
 
 /** Nomes das variáveis de CSS com as três cores da rampa (confortável, atenção e grave) de cada protótipo. */
 export type VariaveisDeCor = [confortavel: string, atencao: string, grave: string];
@@ -37,21 +37,7 @@ export function camadaDeCalor(pontos: PontoCalor[], mapa: L.Map, variaveis: Vari
       for (let j = 0; j < AMOSTRAS; j++) {
         for (let i = 0; i < AMOSTRAS; i++) {
           const ponto = L.point(coords.x * 256 + (i + 0.5) * passo, coords.y * 256 + (j + 0.5) * passo);
-          const alvo = mapa.unproject(ponto, coords.z);
-          let soma = 0;
-          let pesos = 0;
-          let menor = Infinity;
-          for (const p of pontos) {
-            const d = Math.max(metros(alvo, p), 1);
-            if (d < menor) menor = d;
-            const w = 1 / (d * d);
-            soma += w * p.t;
-            pesos += w;
-          }
-          const [r, g, b] = corDe(soma / pesos, cores);
-          const alfa = Math.max(0, 1 - menor / ALCANCE_M) ** 0.8 * OPACIDADE_MAXIMA;
-          const k = (j * AMOSTRAS + i) * 4;
-          imagem.data.set([r, g, b, Math.round(alfa * 255)], k);
+          imagem.data.set(amostraDeCalor(mapa.unproject(ponto, coords.z), pontos, cores), (j * AMOSTRAS + i) * 4);
         }
       }
       contexto.putImageData(imagem, 0, 0);

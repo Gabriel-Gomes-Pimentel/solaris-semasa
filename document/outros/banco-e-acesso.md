@@ -60,7 +60,7 @@ Quatro papéis acessam o banco. Os três primeiros são pessoas ou o app; o quar
 | `credencial_dispositivo` | — | — | L só de `chave_final`, `criada_em` e `revogada_em`; gerar, rotacionar e revogar só por função | L de `chave_hash` (para conferir a chave) |
 | `leitura` | — | L | L | L, E (inserir) |
 | `chamado` | — | L | L, E (inclui encerrar) | E (abrir automático) |
-| `usuario` | — | L e E só da **própria linha** (o nome) | L, E (cadastrar e desativar, RN12) | L |
+| `usuario` | — | L e E só da **própria linha** (o nome) | L, E (cadastrar e desativar; em conta de administração, só o nome, RN12) | L, E, A (a tela Usuários: cadastrar, editar e excluir conta de consulta) |
 | `registro_acesso` | — | — | L | E (inserir), A (limpeza de 6 meses) |
 
 Ninguém atualiza nem apaga uma `leitura` no MVP: o histórico não é reescrito (RN10 e RN16). A limpeza por retenção, quando o prazo for definido, é uma rotina própria.

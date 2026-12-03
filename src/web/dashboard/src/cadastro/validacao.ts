@@ -3,6 +3,7 @@
  * Cada dispositivo tem um identificador único e se vincula a um único refúgio (RN07). No protótipo, o cadastro grava só
  * nos dados simulados da sessão (ver `../dados/armazem.ts`). A chave do dispositivo nunca existe inteira: só o final mascarado (RN21).
  */
+import { BAIRROS } from "@solaris/compartilhado";
 import type { Dispositivo, Funcionamento, Refugio, SituacaoDispositivo, TipoRefugio } from "@solaris/compartilhado";
 
 /** Limites do mapa do protótipo: Santo André. Fora disso a coordenada é recusada (erro de digitação ou de sinal). */
@@ -12,7 +13,11 @@ export interface FormCadastro {
   nome: string;
   tipo: TipoRefugio | "";
   bairro: string;
+  /** A rua ou praça; o número, o complemento e o CEP entram no endereço gravado (ver `enderecoCompleto`). */
   endereco: string;
+  numero: string;
+  complemento: string;
+  cep: string;
   latitude: string;
   longitude: string;
   funcionamento: "24h" | "horario";
@@ -29,6 +34,9 @@ export const FORM_VAZIO: FormCadastro = {
   tipo: "",
   bairro: "",
   endereco: "",
+  numero: "",
+  complemento: "",
+  cep: "",
   latitude: "",
   longitude: "",
   funcionamento: "24h",
@@ -52,6 +60,26 @@ export function lerNumero(texto: string): number | null {
 
 const simples = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").trim().toLowerCase();
 
+/** Como o IBGE e os Correios escrevem um bairro que está na lista com outra grafia. */
+const OUTRA_GRAFIA: Record<string, string> = { "santa terezinha": "santa teresinha" };
+
+/** O nome do bairro como está no banco, achado sem diferenciar acentos; "" se não estiver na lista. */
+export const bairroDaLista = (nome: string): string => {
+  const procurado = OUTRA_GRAFIA[simples(nome)] ?? simples(nome);
+  return BAIRROS.find((b) => simples(b.nome) === procurado)?.nome ?? "";
+};
+
+/** CEP com 8 dígitos, com ou sem hífen. */
+export const ehCep = (texto: string): boolean => /^\s*\d{5}-?\d{3}\s*$/.test(texto);
+
+export const formatarCep = (texto: string): string => texto.replace(/\D/g, "").replace(/^(\d{5})(\d{3})$/, "$1-$2");
+
+/** O endereço como é gravado: "Rua, número, complemento, bairro, CEP 00000-000". */
+export function enderecoCompleto(f: FormCadastro): string {
+  const partes = [f.endereco, f.numero, f.complemento, f.bairro, f.cep.trim() && `CEP ${formatarCep(f.cep)}`];
+  return partes.map((p) => p.trim()).filter(Boolean).join(", ");
+}
+
 /** Valida o formulário. Devolve um objeto vazio quando está tudo certo. */
 export function validarCadastro(f: FormCadastro, refugiosExistentes: Refugio[], dispositivosExistentes: Dispositivo[]): Erros {
   const erros: Erros = {};
@@ -61,8 +89,10 @@ export function validarCadastro(f: FormCadastro, refugiosExistentes: Refugio[], 
   else if (refugiosExistentes.some((r) => simples(r.nome) === simples(nome))) erros.nome = "Já existe um refúgio com esse nome.";
 
   if (f.tipo === "") erros.tipo = "Escolha o tipo do refúgio.";
-  if (f.bairro.trim() === "") erros.bairro = "Informe o bairro.";
-  if (f.endereco.trim() === "") erros.endereco = "Informe o endereço.";
+  if (!bairroDaLista(f.bairro)) erros.bairro = "Escolha o bairro na lista.";
+  if (f.endereco.trim() === "") erros.endereco = "Informe a rua ou praça.";
+  if (f.numero.trim() === "") erros.numero = "Informe o número, ou s/n.";
+  if (f.cep.trim() !== "" && !ehCep(f.cep)) erros.cep = "O CEP tem 8 dígitos.";
 
   const lat = lerNumero(f.latitude);
   const lon = lerNumero(f.longitude);
@@ -106,7 +136,7 @@ export function criarRegistros(f: FormCadastro, refugiosExistentes: Refugio[], s
     latitude: lerNumero(f.latitude)!,
     longitude: lerNumero(f.longitude)!,
     funcionamento,
-    endereco: f.endereco.trim(),
+    endereco: enderecoCompleto(f),
     responsavel: "Equipe de gestão ambiental",
     comodidades: [],
     leitura: null,
