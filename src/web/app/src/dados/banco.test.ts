@@ -3,7 +3,7 @@ import { refugios } from "@solaris/compartilhado";
 import { carregarDoBanco, refugioPublicoDe, statusDoBanco } from "./banco.ts";
 
 const linha = {
-  id: "refugio-001", nome: "Praça", tipo: "aberto", bairro: "Centro", latitude: "-23.65662", longitude: -46.52866,
+  id: "refugio-021", nome: "Praça", tipo: "aberto", bairro: "Centro", latitude: "-23.65662", longitude: -46.52866,
   funcionamento_24h: true, dias_funcionamento: null, abre: null, fecha: null,
   status: "online", ultima_coleta_em: "2026-10-29T17:33:00+00:00", temperatura_c: 32.4, umidade_pct: 38, nivel: "grave",
 };
@@ -25,6 +25,13 @@ const banco = (url: string) => (url.includes("rpc/agora") ? "2026-10-29T17:35:00
 afterEach(() => vi.unstubAllGlobals());
 
 describe("leitura dos refúgios no banco (app)", () => {
+  it("não mostra os refúgios simulados da carga inicial", async () => {
+    ambiente((url) => (url.includes("rpc/agora") ? "2026-10-29T17:35:00+00:00" : [{ ...linha, id: "refugio-001" }, { ...linha, id: "refugio-014" }, linha, { ...linha, id: "refugio-015" }]));
+    await carregarDoBanco();
+    expect(refugios.map((r) => r.id)).toEqual(["refugio-021", "refugio-015"]);
+    expect([...statusDoBanco.keys()]).toEqual(["refugio-021", "refugio-015"]);
+  });
+
   it("converte a linha pública: hora em Brasília; sem temperatura quando não está online", () => {
     const r = refugioPublicoDe(linha);
     expect(r.leitura).toMatchObject({ coletada_em: "2026-10-29T14:33:00-03:00", temperatura_c: 32.4, estado_operacional: "em_operacao" });
@@ -42,8 +49,8 @@ describe("leitura dos refúgios no banco (app)", () => {
       expect(c.init?.body).toBeUndefined();
       expect(c.url).not.toMatch(/lat|lon|geo|posic/i);
     }
-    expect(refugios.map((r) => r.id)).toEqual(["refugio-001"]);
-    expect(statusDoBanco.get("refugio-001")).toBe("online");
+    expect(refugios.map((r) => r.id)).toEqual(["refugio-021"]);
+    expect(statusDoBanco.get("refugio-021")).toBe("online");
   });
 
   it("sem resposta do banco usa o último dado guardado (não confirmado); sem nada guardado, lista vazia (CR03)", async () => {

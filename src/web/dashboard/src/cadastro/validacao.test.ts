@@ -1,14 +1,15 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { dispositivos, refugios } from "@solaris/compartilhado";
 import { chaveRevogada, registrarCadastro, restaurar, revogarChave, rotacionarChave } from "../dados/armazem.ts";
-import { FORM_VAZIO, criarRegistros, lerNumero, novaChaveMascarada, proximoIdDeRefugio, validarCadastro, type FormCadastro } from "./validacao.ts";
+import { FORM_VAZIO, criarRegistros, enderecoCompleto, lerNumero, novaChaveMascarada, proximoIdDeRefugio, validarCadastro, type FormCadastro } from "./validacao.ts";
 
 const valido: FormCadastro = {
   ...FORM_VAZIO,
   nome: "Praça da Matriz",
   tipo: "aberto",
   bairro: "Centro",
-  endereco: "R. Cel. Oliveira Lima, s/n",
+  endereco: "R. Cel. Oliveira Lima",
+  numero: "s/n",
   latitude: "-23,6600",
   longitude: "-46,5300",
   codigo: "RC-15",
@@ -23,7 +24,7 @@ describe("validação do cadastro", () => {
 
   it("recusa campos obrigatórios vazios", () => {
     const e = validarCadastro(FORM_VAZIO, refugios, dispositivos);
-    for (const campo of ["nome", "tipo", "bairro", "endereco", "latitude", "longitude", "codigo", "descricaoLocal"]) expect(e).toHaveProperty(campo);
+    for (const campo of ["nome", "tipo", "bairro", "endereco", "numero", "latitude", "longitude", "codigo", "descricaoLocal"]) expect(e).toHaveProperty(campo);
   });
 
   it("CR02: não deixa repetir o identificador, e diz a quem ele já está vinculado (RN07)", () => {
@@ -46,6 +47,20 @@ describe("validação do cadastro", () => {
     expect(erros({ latitude: "-23.66", longitude: "-46.53" })).toEqual({});
     expect(lerNumero("-23,6600")).toBe(-23.66);
     expect(lerNumero("")).toBeNull();
+  });
+
+  it("só aceita bairro da lista (o banco recusa os outros) e CEP de 8 dígitos", () => {
+    expect(erros({ bairro: "vila bastos" })).toEqual({});
+    expect(erros({ bairro: "Vila Guiomar" })).toEqual({}); // bairro do IBGE
+    expect(erros({ bairro: "Santa Terezinha" })).toEqual({}); // a outra grafia de Santa Teresinha
+    expect(erros({ bairro: "Paranapiacaba" }).bairro).toMatch(/lista/); // fora dos limites aceitos (RN29)
+    expect(erros({ cep: "0904" }).cep).toBeDefined();
+    expect(erros({ cep: "09040040" })).toEqual({});
+  });
+
+  it("monta o endereço gravado com o que foi preenchido", () => {
+    expect(enderecoCompleto(valido)).toBe("R. Cel. Oliveira Lima, s/n, Centro");
+    expect(enderecoCompleto({ ...valido, numero: " 120 ", complemento: "Sala 2", cep: "09010000" })).toBe("R. Cel. Oliveira Lima, 120, Sala 2, Centro, CEP 09010-000");
   });
 
   it("confere o horário e o intervalo de envio", () => {

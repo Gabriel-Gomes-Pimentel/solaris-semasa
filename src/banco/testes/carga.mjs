@@ -86,8 +86,8 @@ try {
       const r = Number((await q(`select count(*) n from ${tabela}`))[0].n);
       return { ok: r === n, obs: String(r) };
     });
-  await s.caso({ grupo: G1, rn: "RF028", descricao: "Bairros: os mesmos da lista BAIRROS do app", esperado: "16" }, async () => {
-    const lista = [...readFileSync(join(web, "compartilhado/src/bairros.ts"), "utf8").matchAll(/nome:\s*"([^"]+)"/g)].map((m) => m[1]);
+  const lista = [...readFileSync(join(web, "compartilhado/src/bairros.ts"), "utf8").matchAll(/nome:\s*"([^"]+)"/g)].map((m) => m[1]);
+  await s.caso({ grupo: G1, rn: "RF028", descricao: "Bairros: os mesmos da lista BAIRROS do app", esperado: String(lista.length) }, async () => {
     const r = (await q("select nome from bairro order by nome")).map((x) => x.nome);
     return { ok: r.length === lista.length && lista.every((n) => r.includes(n)), obs: `${r.length} bairros` };
   });

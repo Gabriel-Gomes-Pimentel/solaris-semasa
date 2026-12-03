@@ -45,18 +45,21 @@ export function GraficoHistorico({ leituras, medida, janela, nome }: Props) {
   const y = (v: number) => MT + ((e.max - Math.min(Math.max(v, e.min), e.max)) / (e.max - e.min)) * (A - MT - MB);
   const tempo = (l: Leitura) => Date.parse(l.coletada_em);
 
-  /** Traçado em trechos: cada leitura sem valor encerra o trecho e a seguinte abre outro. */
+  /** Traçado em trechos: cada leitura sem valor encerra o trecho e a seguinte abre outro, e mais de 3 h sem leitura (placa desligada) também. */
   function tracado(valor: (l: Leitura) => number | null | undefined): string {
     let d = "";
     let ligado = false;
+    let anterior = 0;
     for (const l of leituras) {
       const v = valor(l);
       if (v == null) {
         ligado = false;
         continue;
       }
+      if (tempo(l) - anterior > 3 * HORA) ligado = false;
       d += `${ligado ? "L" : "M"}${x(tempo(l)).toFixed(1)} ${y(v).toFixed(1)}`;
       ligado = true;
+      anterior = tempo(l);
     }
     return d;
   }

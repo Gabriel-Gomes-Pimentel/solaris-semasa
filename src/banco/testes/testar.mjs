@@ -508,6 +508,49 @@ try {
   await s.aceita(G9, "RF011", "A administração atualiza refúgio", "update refugio set responsavel = 'Setor X' where id = 'refugio-001'", "authenticated", A);
   await s.aceita(G9, "RN12", "A administração cadastra usuário (quem cadastrou: ela mesma)", usuario({ cadastrado_por: "'usuario-001'" }), "authenticated", A);
   await s.aceita(G9, "RN12", "A administração muda o perfil de outro usuário", `update usuario set perfil = 'administracao' where auth_id = '${C}'`, "authenticated", A);
+  await s.aceita(G9, "RN12", "A administração corrige o nome de outra administração", `update usuario set nome = 'Nome certo' where auth_id = '${I}'`, "authenticated", A);
+  await s.recusa(G9, "RN12", "A administração NÃO rebaixa outra administração", `update usuario set perfil = 'consulta' where auth_id = '${I}'`, "42501", "authenticated", A);
+  await s.recusa(G9, "RN12", "A administração NÃO muda o e-mail de outra administração", `update usuario set email = 'outro@exemplo.invalid' where auth_id = '${I}'`, "42501", "authenticated", A);
+  await s.recusa(G9, "RN12", "Conta de consulta não pode ser a geral", usuario({ geral: "true" }), "23514");
+  await s.caso({ grupo: G9, rn: "RN12", descricao: "Só existe uma administração geral", esperado: "recusa a segunda" }, async () => {
+    await client.query("update usuario set geral = false where geral");
+    await client.query(`update usuario set geral = true where auth_id = '${A}'`);
+    const e = await s.tentar(`update usuario set geral = true where auth_id = '${I}'`);
+    if (e?.constraint) s.violadas.add(e.constraint);
+    return { ok: e?.code === "23505", obs: e ? `recusou [${e.constraint}]` : "aceitou (devia recusar)" };
+  });
+  const LIDO = (u, c = "(select min(id) from chamado)") => `insert into alerta_lido (usuario_id, chamado_id) values ('${u}', ${c})`;
+  await s.recusa(G9, "RF019", "Alerta lido de chamado que não existe", LIDO("usuario-002", "999999"), "23503");
+  await s.recusa(G9, "RF019", "Alerta lido de usuário que não existe", LIDO("usuario-999"), "23503");
+  await s.caso({ grupo: G9, rn: "RF019", descricao: "O mesmo alerta não é marcado duas vezes pela mesma pessoa", esperado: "recusa a segunda" }, async () => {
+    await client.query(LIDO("usuario-001"));
+    const e = await s.tentar(LIDO("usuario-001"));
+    if (e?.constraint) s.violadas.add(e.constraint);
+    return { ok: e?.code === "23505", obs: e ? `recusou [${e.constraint}]` : "aceitou (devia recusar)" };
+  });
+  await s.aceita(G9, "RN12", "A consulta marca o próprio alerta como lido", LIDO("usuario-002"), "authenticated", C);
+  await s.recusa(G9, "RN12", "Ninguém marca alerta em nome de outra pessoa", LIDO("usuario-001"), "42501", "authenticated", C);
+  await s.recusa(G9, "RN12", "O usuário INATIVO não marca alerta", LIDO("usuario-003"), "42501", "authenticated", I);
+  await s.recusa(G9, "RN12", "O app (anon) não lê as marcações", "select * from alerta_lido", "42501", "anon");
+  await s.caso({ grupo: G9, rn: "RN12", descricao: "Cada pessoa só vê as próprias marcações", esperado: "só a dela" }, async () => {
+    await client.query(LIDO("usuario-001"));
+    await client.query(LIDO("usuario-002"));
+    const r = await s.como("authenticated", C, () => s.linhas("select usuario_id from alerta_lido"));
+    return { ok: r.length === 1 && r[0].usuario_id === "usuario-002", obs: `${r.length} linha(s)` };
+  });
+  const MARCAR = (id) => `update usuario set geral = true where auth_id = '${id}'`;
+  await s.recusa(G9, "RN12", "A administração NÃO se torna geral", MARCAR(A), "42501", "authenticated", A);
+  await s.recusa(G9, "RN12", "A consulta NÃO se torna geral", MARCAR(C), "42501", "authenticated", C);
+  await s.recusa(G9, "RN12", "A administração NÃO cadastra conta já geral", usuario({ perfil: "'administracao'", geral: "true" }), "42501", "authenticated", A);
+  await s.caso({ grupo: G9, rn: "RN12", descricao: "A administração geral rebaixa outra, mas não a própria conta", esperado: "rebaixa a outra; recusa a própria" }, async () => {
+    await client.query("update usuario set geral = false where geral");
+    await client.query(MARCAR(A));
+    const r = await s.como("authenticated", A, async () => ({
+      outra: await s.tentar(`update usuario set perfil = 'consulta' where auth_id = '${I}'`),
+      propria: await s.tentar(`update usuario set email = 'novo@exemplo.invalid' where auth_id = '${A}'`),
+    }));
+    return { ok: !r.outra && r.propria?.code === "42501", obs: `outra: ${r.outra ? nomeDoCodigo(r.outra.code) : "aceitou"}; própria: ${r.propria ? nomeDoCodigo(r.propria.code) : "aceitou"}` };
+  });
   await s.conta(G9, "RN12", "A administração lê todos os usuários", "select * from usuario", 3, "authenticated", A);
   await s.conta(G9, "RNF05", "A administração lê o registro de acessos", "select * from registro_acesso", 0, "authenticated", A);
   await s.conta(G9, "RN21", "A administração lê a credencial SEM o hash (chave_final, datas)", "select dispositivo_id, chave_final, criada_em, revogada_em from credencial_dispositivo", 1, "authenticated", A);
@@ -645,6 +688,22 @@ try {
   });
 
   // =========================================================================================================
+  const EXCLUIR = (id) => `select excluir_refugio('${id}')`;
+  await s.caso({ grupo: G14, rn: "RN12", descricao: "A administração exclui o refúgio que nunca teve leitura nem chamado, com o dispositivo", esperado: "refúgios e dispositivos como antes do cadastro" }, async () => {
+    const antes = { r: await contar("refugio"), d: await contar("dispositivo") };
+    const e = await s.como("authenticated", A, async () => {
+      const id = (await client.query(CAD())).rows[0].cadastrar_refugio;
+      return s.tentar(EXCLUIR(id));
+    });
+    const r = await contar("refugio"), d = await contar("dispositivo");
+    return { ok: !e && r === antes.r && d === antes.d, obs: `${e ? nomeDoCodigo(e.code) : "excluiu"}; refúgios ${antes.r}→${r}, dispositivos ${antes.d}→${d}` };
+  });
+  await s.recusa(G14, "RF017", "Refúgio com histórico não é excluído", EXCLUIR("refugio-001"), "23503", "authenticated", A);
+  await s.recusa(G14, "RN12", "A consulta não exclui refúgio", EXCLUIR("refugio-001"), "42501", "authenticated", C);
+  await s.recusa(G14, "RN12", "O administrador INATIVO não exclui refúgio", EXCLUIR("refugio-001"), "42501", "authenticated", I);
+  await s.recusa(G14, "RN12", "O app (anon) não executa excluir_refugio", EXCLUIR("refugio-001"), "42501", "anon");
+  await s.recusa(G14, "RN12", "Refúgio que não existe", EXCLUIR("refugio-999"), "P0002", "authenticated", A);
+
   const G15 = "Ingestão do dispositivo (registrar_leitura, chamada só pelo servidor)";
   const chamar = (sql, params, papel = "service_role", sub = null) =>
     s.como(papel, sub, async () => {

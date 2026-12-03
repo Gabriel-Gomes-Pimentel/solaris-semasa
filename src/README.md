@@ -133,13 +133,15 @@ Personas: Alice Nunes, gestora ambiental, e Willy Moussa, técnico de manutenç�
 | Tela | O que faz | Regras |
 |---|---|---|
 | **Acesso** | Login, erro de credencial, sessão expirada e acesso negado | RF014, RN12 |
-| **Visão geral** | Lista de refúgios com nível, status do dispositivo e a marca "Desatualizada" | RF015, RF018, RN05, RN11 |
-| **Refúgios** (`#/refugios`) | Lista, mapa (pontos de longe, cartões de perto) e mapa de calor; busca e filtros de nível, bairro e status; detalhe com leitura agora, gráfico do dia, dispositivo e chamado | RF015, RN02, RN05, RN11, RN17 |
-| **Histórico** (`#/historico`) | Temperatura ou umidade por refúgio, com período de 24 h, 7 dias, 30 dias ou datas; a falha de sensor aparece como lacuna, fora das médias; ocorrências | RF016, RF017, RN08, RN09, RN10, RN16 |
+| **Visão geral** | **Maquete 3D** da cidade em tela cheia: cada refúgio como a **logo do Solaris deitada no chão**, com o sol dela subindo em coluna pela temperatura, Santo André contornado, céu e cores conforme a hora, ou as **zonas de calor** pintadas no chão, sombras estimadas, a lista do mais quente ao mais fresco e a régua para rever as horas do dia. A ficha, a lista, a régua e a legenda se recolhem uma a uma ou todas de uma vez, e a **tela cheia** deixa só o mapa, sem o menu (sai pelo botão ou pelo Esc). Onde o computador não aguenta, abre a **versão leve** em 2D. No automático, o painel confere WebGL 2, uso da placa de vídeo, um teste de desenho, memória, processador e o pedido de menos movimento; a escolha à mão fica em Configurações | RF015, RF018, RN05, RN06, RN11, RN17 |
+| **Refúgios** (`#/refugios`) | Lista, mapa e mapa de calor, com Santo André contornado e em destaque (limite montado dos bairros do IBGE) e uma bolinha por refúgio, com o desenho do nível e o nome ao apontar; busca e filtros de nível, bairro e status; detalhe com leitura agora, gráfico do dia, dispositivo e chamado | RF015, RN02, RN05, RN11, RN17 |
+| **Histórico** (`#/historico`) | Temperatura ou umidade por refúgio, com período de 24 h, 7 dias, 30 dias ou datas; a falha de sensor aparece como lacuna, fora das médias; ocorrências; exportação do período em CSV | RF016, RF017, RN08, RN09, RN10, RN16 |
 | **Dispositivos** (`#/dispositivos`) | Status, bateria e sinal, com os que têm problema em destaque; detalhe com sensores e credencial (rotacionar e revogar a chave, só administração; a chave nunca aparece inteira) | RF012, RF018, RF019, RN11, RN21 |
 | **Manutenção** (`#/manutencao`) | Chamados por prioridade (calculada: alta se sem comunicação ou falha de sensor, média com bateria abaixo de 20%) e exportação em CSV, sem a chave | RF019, RN17 |
-| **Cadastro** (`#/cadastro`, só administração) | Cadastra refúgio e dispositivo, com a localização escolhida no mapa; valida o código `RC-00` único, as coordenadas dentro de Santo André e o vínculo de um dispositivo por refúgio. **Grava só na sessão do navegador** (`sessionStorage`): some ao fechar a aba e não altera o app | RF011, RF012, RN07, RN12 |
-| **Perfil** (`#/configuracoes`) | Nome, e-mail institucional (só leitura) e troca de senha simulada, só com os dados da LGPD | RF014, RN12 |
+| **Relatório** (`#/relatorio`) | Um dia, uma semana ou um mês, comparado com o período anterior: temperatura, umidade, horas fora do conforto e diferença para a rua, no conjunto e por refúgio; o que funciona, onde melhorar e os bairros sem refúgio por perto (Censo 2022, com arborização); exporta em CSV e em PDF pela impressão. Não faz previsão. Fontes e limites em [`levantamento-dados-investimento.md`](../document/outros/levantamento-dados-investimento.md) | RN02, RN06, RN08 |
+| **Cadastro** (`#/cadastro`, só administração) | Cadastra refúgio e dispositivo: o **CEP ou o endereço** preenchem rua, bairro e coordenadas (ViaCEP e Photon), a pessoa completa número e complemento e pode ajustar o pino; o bairro precisa ser um dos que estão no banco; valida o código `RC-00` único, as coordenadas dentro de Santo André e o vínculo de um dispositivo por refúgio. Com o banco ligado, grava no banco; sem ele, **só na sessão do navegador** (`sessionStorage`) | RF011, RF012, RN07, RN12 |
+| **Usuários** (`#/usuarios`, só administração, só com o banco) | Lista com busca, e páginas para cadastrar (`/novo`) e editar (`/<id>`) nome, e-mail e perfil; exclui contas de consulta, com confirmação. **Conta de administração não pode ser excluída** e nela só o nome muda | RF014, RN12 |
+| **Perfil** (`#/configuracoes`) | Aparência (tema claro, escuro ou o do sistema, que é o padrão) e tela inicial e desempenho, guardados só no navegador; nome, e-mail institucional (só leitura) e troca de senha simulada, só com os dados da LGPD | RF014, RN12 |
 
 Regras que valem em todas as telas: **só há nível com leitura atual**; leitura com mais de 2× o intervalo de envio é "desatualizada" e some a temperatura atual; **falha de sensor** é o estado atual, sem nível e sem temperatura; "em manutenção" é a situação do cadastro, não um status.
 
@@ -218,7 +220,8 @@ Em `src/web/compartilhado/src/regras.ts`. Todas recebem o instante atual como pa
 
 - **Fonte única:** `src/web/compartilhado/src/tokens.ts`, com os nomes do Figma. O `tokens.css` (uma variável por token e uma classe por estilo de texto) é **gerado** por `npm run tokens`: não o edite à mão (o teste falha se estiver diferente).
 - **Nomes:** `--painel-cor-grave`, `--painel-espaco-4` (dashboard); `--app-cor-conf`, `--app-esp-4`, `--app-alvo-toque` (app). Classes de texto: `.painel-texto-corpo`, `.app-texto-titulo`.
-- **As fontes do código diferem das do Figma:** o dashboard usa Manrope e Playfair Display, e o app usa Atkinson Hyperlegible Next (feita para leitura difícil, como ao sol). O Figma tem DM Sans, Fraunces e Bricolage Grotesque. Tamanhos, alturas de linha, cores e medidas são os do Figma.
+- **As fontes do código diferem das do Figma:** o app usa Atkinson Hyperlegible Next (feita para leitura difícil, como ao sol). O Figma tem DM Sans, Fraunces e Bricolage Grotesque. No app, tamanhos, alturas de linha, cores e medidas são os do Figma.
+- **O dashboard tem visual próprio, feito direto no código** (card #276), sem passar pelo Figma: mantém as cores dos tokens `--painel-*` e, em `dashboard/src/tema.css`, muda formas (cantos tirados da folha da logo), fontes (Fraunces nos títulos e no nome, Bricolage Grotesque no resto) e movimento. A logo em vetor, que se forma na abertura e nas telas, está em `dashboard/src/marca/`. As animações seguem o "reduzir movimento" do sistema; nesse caso o menu oferece um botão para ligá-las naquele navegador. O tema escuro fica em `dashboard/src/escuro.css` e a impressão sai sempre clara. Um teste confere o contraste dos dois temas. Capturas de antes e depois em [`redesenho/`](../document/outros/evidencias/prototipo-web/redesenho/).
 - O app e o dashboard têm estilos visuais próprios: os nomes dos níveis e dos status são iguais, os valores de cor não.
 
 ### 4.4 Banco de dados
@@ -229,7 +232,7 @@ Em `src/web/compartilhado/src/regras.ts`. Todas recebem o instante atual como pa
 
 | Tabela | O que guarda | Dado pessoal? |
 |---|---|:---:|
-| `bairro` | Os 16 bairros e o centro de cada um | Não |
+| `bairro` | Os 105 bairros (os 16 dos protótipos e os do IBGE) e o centro de cada um | Não |
 | `refugio` | Nome, tipo, bairro, endereço, coordenadas e funcionamento | Não |
 | `dispositivo` | Um por refúgio: situação, intervalo de envio, firmware | Não |
 | `credencial_dispositivo` | **Só o hash** da chave do dispositivo (e o final, gerado do hash) | Não |
@@ -259,7 +262,7 @@ Depois, desligue o "Allow new users to sign up" no painel do Supabase e **ligue 
 
 | | Situação |
 |---|---|
-| Dashboard (visão geral, refúgios, histórico, dispositivos, manutenção, cadastro, usuários) | Ligado ao banco (#160) |
+| Dashboard (visão geral, refúgios, histórico, relatório, dispositivos, manutenção, cadastro, usuários) | Ligado ao banco (#160) |
 | App (lista, mapa e detalhe) | Ligado ao banco, só leitura, sem a posição na requisição (#161) |
 | Recebimento das leituras por MQTT | Feito no servidor `src/servidor` (broker que confere a chave de cada dispositivo no banco), **ainda não hospedado** e não testado com um ESP32 de verdade |
 | Entrega da chave do dispositivo | O dashboard a mostra **uma única vez**, ao gerar, com botão de copiar |
@@ -270,7 +273,7 @@ Depois, desligue o "Allow new users to sign up" no painel do Supabase e **ligue 
 
 ### 5.1 Como rodar
 
-**Requisitos:** [Node.js](https://nodejs.org) 20.19 ou mais novo e o npm. Os protótipos não precisam de backend nem de internet, a menos que sejam ligados ao banco (seção 4.4); só as fontes e as imagens do mapa vêm da internet; sem ela, o mapa fica na cor de fundo e a lista funciona igual).
+**Requisitos:** [Node.js](https://nodejs.org) 20.19 ou mais novo e o npm. Os protótipos não precisam de backend nem de internet, a menos que sejam ligados ao banco (seção 4.4); só as fontes e os mapas vêm da internet; sem ela, o mapa fica na cor de fundo, a maquete dá lugar à versão leve e a lista funciona igual).
 
 ```bash
 cd src/web
@@ -301,6 +304,8 @@ Para abrir o app no celular, com os dois na mesma rede: `npm run app -- --host` 
 | Capacitor 7 | Embrulha o app como instalador Android (seção 2.4) |
 | `qrcode-generator` | QR code do link do site, desenhado em SVG |
 | framer-motion | Animações do dashboard (menu, botões e erro de login) |
+| MapLibre GL JS 6 e [OpenFreeMap](https://openfreemap.org) | Maquete 3D do dashboard, baixada só quando aparece; dados do OpenStreetMap, sem chave (termos do serviço ainda não conferidos) |
+| [ViaCEP](https://viacep.com.br) e [Photon](https://photon.komoot.io) | Busca de endereço no cadastro: CEP, sugestões e coordenadas (OpenStreetMap), sem chave. Só o texto buscado sai do navegador. Serviços públicos sem garantia, com limite de uso (termos do ViaCEP não conferidos) |
 | Vitest e `tsx` | Testes e scripts em TypeScript (tokens e dados) |
 
 ### 5.3 Estrutura
