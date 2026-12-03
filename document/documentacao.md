@@ -1629,21 +1629,21 @@ sequenceDiagram
 
 #### Registros visuais dos testes
 
-&emsp;A Figura 27 registra as saídas locais da placa durante a integração com o dashboard. As Figuras 28 e 29 mostram, respectivamente, os dados físicos atuais no painel e o estado após a interrupção da placa. A Figura 30 complementa o CT38 com o histórico de leituras.
+&emsp;A Figura 23 registra as saídas locais da placa durante a integração com o dashboard. As Figuras 24 e 25 mostram, respectivamente, os dados físicos atuais no painel e o estado após a interrupção da placa. A Figura 26 complementa o CT38 com o histórico de leituras.
 
-<p align="center"><sub>Figura 27 – LCD, OLED e LED verde do protótipo durante o registro de uma leitura física.</sub></p>
+<p align="center"><sub>Figura 23 – LCD, OLED e LED verde do protótipo durante o registro de uma leitura física.</sub></p>
 <p align="center"><img src="outros/evidencias/prototipo-fisico/dashboard-257-lcd-da-placa.jpg" width="80%" alt="Placa física com leitura do AHT10 no LCD, emoji de conforto no OLED e LED verde aceso"></p>
 <p align="center"><sub>Fonte: Registro do teste do card #257 (2026).</sub></p>
 
-<p align="center"><sub>Figura 28 – Dashboard com os dados atuais do refúgio RC-90 recebidos do protótipo físico.</sub></p>
+<p align="center"><sub>Figura 24 – Dashboard com os dados atuais do refúgio RC-90 recebidos do protótipo físico.</sub></p>
 <p align="center"><img src="outros/evidencias/prototipo-fisico/dashboard-257-detalhe-do-refugio.jpg" width="80%" alt="Detalhe do refúgio RC-90 no dashboard com nível, temperatura, umidade e horário da última leitura"></p>
 <p align="center"><sub>Fonte: Registro do teste do card #257 (2026).</sub></p>
 
-<p align="center"><sub>Figura 29 – Dashboard indicando ausência de comunicação e leitura desatualizada com o protótipo desligado.</sub></p>
+<p align="center"><sub>Figura 25 – Dashboard indicando ausência de comunicação e leitura desatualizada com o protótipo desligado.</sub></p>
 <p align="center"><img src="outros/evidencias/prototipo-fisico/dashboard-257-dispositivo-sem-comunicacao.jpg" width="80%" alt="Ficha do RC-90 no dashboard com status sem comunicação e última leitura desatualizada"></p>
 <p align="center"><sub>Fonte: Registro do teste do card #257 (2026).</sub></p>
 
-<p align="center"><sub>Figura 30 – Histórico de leituras físicas do RC-90 no dashboard, com lacunas nos períodos sem publicação.</sub></p>
+<p align="center"><sub>Figura 26 – Histórico de leituras físicas do RC-90 no dashboard, com lacunas nos períodos sem publicação.</sub></p>
 <p align="center"><img src="outros/evidencias/prototipo-fisico/dashboard-257-historico-grafico.jpg" width="80%" alt="Gráfico de histórico do RC-90 no dashboard com leituras reais e intervalos sem dados"></p>
 <p align="center"><sub>Fonte: Registro do teste do card #257 (2026).</sub></p>
 
@@ -1679,13 +1679,13 @@ O dashboard tem oito telas, todas desenhadas no Figma (Seção "Telas do dashboa
 7. **Manutenção**: relatório dos componentes com defeito, com prioridade e exportação em CSV (RF019 e RN17).
 8. **Perfil e configurações**: nome, e-mail institucional e troca de senha, só com os dados previstos na LGPD (RF014 e RN12).
 
-A Figura 23 mostra o acesso ao painel (login, erro, sessão expirada e acesso negado) e a visão geral. A Figura 24 mostra a tela inicial do app, e a Figura 25, o detalhe do refúgio no app. A Figura 26 mostra o detalhe do refúgio no painel, o histórico, os dispositivos e o cadastro.
+A Figura 27 mostra o acesso ao painel (login, erro, sessão expirada e acesso negado) e a visão geral. A Figura 28 mostra a tela inicial do app, e a Figura 29, o detalhe do refúgio no app. A Figura 30 mostra o detalhe do refúgio no painel, o histórico, os dispositivos e o cadastro.
 
 #### Telas do app
 
-O app é um site pensado primeiro para o celular, que também pode ser instalado (Seção "Decisões" de `src/README.md`). Ele tem a tela inicial de refúgios, com mapa e lista ordenada pela distância, filtros "Funcionando agora" e de tipo, e a escolha de bairro para quem não compartilha a localização. Ao abrir, o app pergunta se pode usar a localização do aparelho; quem nega escolhe o bairro. A Figura 24 mostra essa tela.
+O app é um site pensado primeiro para o celular, que também pode ser instalado (Seção "Decisões" de `src/README.md`). Ele tem a tela inicial de refúgios, com mapa e lista ordenada pela distância, filtros "Funcionando agora" e de tipo, e a escolha de bairro para quem não compartilha a localização. Ao abrir, o app pergunta se pode usar a localização do aparelho; quem nega escolhe o bairro. A Figura 28 mostra essa tela.
 
-A tela de detalhe do refúgio mostra o nome, o tipo, o bairro e a distância; o nível de conforto, sempre com cor, palavra e ícone, com a temperatura, a umidade e a hora da leitura; a orientação curta do nível (RN04); o aviso "Não é alerta oficial. Alertas: Defesa Civil." (RN06); e o funcionamento. Nos casos em que não há leitura atual (sem comunicação, leitura com mais de 3 horas (limite adotado no protótipo, ainda a confirmar com o SEMASA), falha de sensor ou sem internet), a tela não mostra nível nem temperatura e explica o motivo (RN05, RN11, RN17 e RN20). A Figura 25 mostra esses estados.
+A tela de detalhe do refúgio mostra o nome, o tipo, o bairro e a distância; o nível de conforto, sempre com cor, palavra e ícone, com a temperatura, a umidade e a hora da leitura; a orientação curta do nível (RN04); o aviso "Não é alerta oficial. Alertas: Defesa Civil." (RN06); e o funcionamento. Nos casos em que não há leitura atual (sem comunicação, leitura com mais de 3 horas (limite adotado no protótipo, ainda a confirmar com o SEMASA), falha de sensor ou sem internet), a tela não mostra nível nem temperatura e explica o motivo (RN05, RN11, RN17 e RN20). A Figura 29 mostra esses estados.
 
 #### Fluxos e links dos protótipos navegáveis
 
@@ -1716,25 +1716,25 @@ Ficaram pendentes ou fora do escopo, conforme a seção "Fora dos protótipos" d
 O código dos protótipos e os casos de teste foram escritos com apoio do assistente de IA Claude (Anthropic). O resultado foi conferido pelo grupo: as regras foram checadas contra os requisitos e os testes foram executados, com os logs registrados.
 
 <div align="center">
-  <sub>Figura 23 – Dashboard: acesso (login, erro de credencial, sessão expirada e acesso negado) e visão geral dos refúgios.</sub><br>
+  <sub>Figura 27 – Dashboard: acesso (login, erro de credencial, sessão expirada e acesso negado) e visão geral dos refúgios.</sub><br>
   <img src="../assets/design/dashboard-acesso-visao-geral.png" width="100%" alt="Telas de acesso do dashboard (login, erro, sessão expirada e acesso negado) e a visão geral dos refúgios"><br>
   <sup>Fonte: Autoria própria (2026).</sup>
 </div>
 
 <div align="center">
-  <sub>Figura 24 – App: mapa e lista de refúgios próximos, ordenados pela distância, com os filtros.</sub><br>
+  <sub>Figura 28 – App: mapa e lista de refúgios próximos, ordenados pela distância, com os filtros.</sub><br>
   <img src="../assets/design/app-mapa-lista.png" width="100%" alt="Tela do app com mapa e lista de refúgios próximos, com o nível de conforto e os filtros"><br>
   <sup>Fonte: Autoria própria (2026).</sup>
 </div>
 
 <div align="center">
-  <sub>Figura 25 – App: detalhe do refúgio nos níveis confortável, atenção e grave, e nos estados sem dado atual.</sub><br>
+  <sub>Figura 29 – App: detalhe do refúgio nos níveis confortável, atenção e grave, e nos estados sem dado atual.</sub><br>
   <img src="../assets/design/app-detalhe-estados.png" width="100%" alt="Telas de detalhe do refúgio do app nos três níveis e nos estados sem dado atual, sem nível"><br>
   <sup>Fonte: Autoria própria (2026).</sup>
 </div>
 
 <div align="center">
-  <sub>Figura 26 – Dashboard: detalhe do refúgio, histórico em gráficos, dispositivos e cadastro de refúgio e dispositivo.</sub><br>
+  <sub>Figura 30 – Dashboard: detalhe do refúgio, histórico em gráficos, dispositivos e cadastro de refúgio e dispositivo.</sub><br>
   <img src="../assets/design/dashboard-detalhe-historico-cadastro.png" width="100%" alt="Telas do dashboard com o detalhe do refúgio, o histórico em gráficos, os dispositivos e o cadastro"><br>
   <sup>Fonte: Autoria própria (2026).</sup>
 </div>
