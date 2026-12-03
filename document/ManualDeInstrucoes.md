@@ -277,7 +277,7 @@ Esta parte grava o programa na placa ESP32 e confere, pelo computador, se ele co
 
 #### Passo 1 – Baixar o firmware do repositório
 
-O firmware fica no repositório do projeto, no GitLab do Inteli: `https://git.inteli.edu.br/graduacao/2026-2b/t28/g03`. [CONFIRMAR: como a equipe da SEMASA recebe acesso ao repositório e de qual branch deve baixar (main ou dev).]
+O firmware fica no repositório do projeto, no GitLab do Inteli: `https://git.inteli.edu.br/graduacao/2026-2b/t28/g03`. A SEMASA recebe o repositório completo, com todas as versões do firmware. Use a pasta `src/firmware/versoes/sprint-03_esp32_v03/`, que é a versão descrita neste manual.
 
 1. Abra o endereço do repositório no navegador e entre com o seu usuário.
 2. Clique no botão **Code** e, em **Download source code**, escolha **zip**.
@@ -307,7 +307,7 @@ O programa lê o nome e a senha do Wi-Fi, o endereço do servidor e a chave do d
 2. No Arduino IDE, abra **Arquivo > Abrir** e escolha o arquivo `sprint-03_esp32_v03.ino`. O Arduino IDE abre o programa, com uma aba para cada arquivo da pasta. Se a aba `mqtt_config.h` não aparecer, feche o projeto e abra de novo.
 3. Em **Ferramentas > Placa > esp32**, escolha **ESP32 Dev Module**.
 4. Em **Ferramentas > Porta**, escolha a porta **COM** anotada na Seção 3.1 (Passo 3).
-5. Deixe as outras opções do menu **Ferramentas** como vieram. [CONFIRMAR: se o grupo mudou alguma opção do menu Ferramentas, como a velocidade de gravação, no teste de 17/11/2026.]
+5. Deixe as outras opções do menu **Ferramentas** como vieram.
 
 #### Passo 4 – Gravar
 
