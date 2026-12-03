@@ -8,7 +8,7 @@ import { usuarios, type Usuario } from "@solaris/compartilhado";
 import type { Sessao } from "../acesso/autenticacao.ts";
 import { MODO_BANCO, alterarUsuarioNoBanco, cadastrarUsuarioNoBanco, excluirUsuarioNoBanco } from "../dados/banco.ts";
 import { TAMANHO_MINIMO_SENHA } from "../perfil/logica.ts";
-import { ROTULO_PERFIL, filtrarUsuarios, motivoParaNaoExcluir, soONomeMuda, validarUsuario, type ErrosDeUsuario, type FormUsuario } from "./logica.ts";
+import { ROTULO_PERFIL, ehGeral, filtrarUsuarios, rotuloDe, motivoParaNaoExcluir, soONomeMuda, validarUsuario, type ErrosDeUsuario, type FormUsuario } from "./logica.ts";
 
 interface Props {
   /** `null` = a lista; "novo" = cadastro; senão, o id da conta em edição. */
@@ -108,12 +108,12 @@ function Lista({ sessao }: { sessao: Sessao }) {
             </thead>
             <tbody>
               {visiveis.map((u) => {
-                const motivo = motivoParaNaoExcluir(u, sessao.usuarioId);
+                const motivo = motivoParaNaoExcluir(u, sessao.usuarioId, ehGeral(usuarios, sessao.usuarioId));
                 return (
                   <tr key={u.id}>
                     <td className="painel-texto-tabela-forte">{u.nome}</td>
                     <td>{u.email}</td>
-                    <td><span className={`selo ${u.perfil === "administracao" ? "selo-confortavel" : "selo-sem-nivel"}`}>{ROTULO_PERFIL[u.perfil]}</span></td>
+                    <td><span className={`selo ${u.perfil === "administracao" ? "selo-confortavel" : "selo-sem-nivel"}`}>{rotuloDe(u)}</span></td>
                     <td>
                       <span className="usuarios-acoes">
                         <a className="link-linha" href={`#/usuarios/${u.id}`} aria-label={`Editar ${u.nome}`}>Editar</a>
@@ -142,7 +142,8 @@ function Formulario({ alvo, sessao, aoMudarNome }: { alvo: Usuario | null; sessa
   const [erro, setErro] = useState("");
   const [gravando, setGravando] = useState(false);
   const formulario = useRef<HTMLFormElement>(null);
-  const protegida = alvo !== null && soONomeMuda(alvo);
+  const souGeral = ehGeral(usuarios, sessao.usuarioId);
+  const protegida = alvo !== null && soONomeMuda(alvo, souGeral);
 
   const muda = <K extends keyof FormUsuario>(campo: K, valor: FormUsuario[K]) => {
     setF((atual) => ({ ...atual, [campo]: valor }));
@@ -207,8 +208,8 @@ function Formulario({ alvo, sessao, aoMudarNome }: { alvo: Usuario | null; sessa
         </fieldset>
         {protegida ? (
           <p className="painel-texto-tabela apoio">Conta de administração é protegida: só o nome pode ser alterado, e ela não pode ser excluída.</p>
-        ) : f.perfil === "administracao" ? (
-          <p className="confirmacao painel-texto-tabela" role="status">Atenção: depois de salvar como administração, a conta não poderá ser excluída nem voltar para consulta pelo painel.</p>
+        ) : f.perfil === "administracao" && !souGeral ? (
+          <p className="confirmacao painel-texto-tabela" role="status">Atenção: depois de salvar como administração, só a administração geral poderá excluir a conta ou voltá-la para consulta.</p>
         ) : null}
 
         {alvo ? null : (

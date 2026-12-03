@@ -10,12 +10,12 @@ Scripts do banco do MVP: **PostgreSQL no Supabase** (decisão e regras de acesso
 | `visoes.sql` | `agora()`, nível, última leitura, status do dispositivo e a visão pública do app (e um `perfil_atual()` padrão, que devolve ninguém) | Não |
 | `consultas.sql` | Uma visão por tela do dashboard (refúgios, histórico, dispositivos, manutenção), só para quem tem cadastro ativo | Não |
 | `acesso.sql` | Permissões por papel, RLS, o `perfil_atual()` de verdade, funções da chave do dispositivo e o gatilho do usuário | **Sim** (papéis `anon` e `authenticated`, `auth.uid()`) |
-| `operacoes.sql` | `cadastrar_refugio` (refúgio e dispositivo em uma operação só) | **Sim** (papel `authenticated`) |
+| `operacoes.sql` | `cadastrar_refugio` (refúgio e dispositivo em uma operação só) e `excluir_refugio` (só o que nunca teve leitura nem chamado) | **Sim** (papel `authenticated`) |
 | `ingestao.sql` | `chave_do_dispositivo_vale` e `registrar_leitura`: o que o servidor de ingestão (`src/servidor`) chama para conferir a chave do dispositivo e gravar a leitura. Só o `service_role` executa | **Sim** (papel `service_role`) |
 | `remover.sql` | Apaga tudo o que os três criaram, **dados inclusos** | Não |
 | `executar.mjs` | `npm run criar` e `npm run remover`: roda os arquivos acima no banco do `.env` | — |
 | `criar-usuario.mjs` | `npm run criar-usuario -- <e-mail>`: cria o login de um usuário que já está em `usuario` (o primeiro administrador), pela API administrativa do Supabase. Pede a senha sem mostrá-la | — |
-| `migracoes/` | Para o banco que **já existe** (o `criar` não roda em cima de tabelas): `npm run migrar` aplica `001-operacoes-e-funcoes-seguras.sql`, `002-ingestao.sql`, `003-protege-administradores.sql` (em conta de administração, quem está logado só muda o nome) e `004-bairros-ibge.sql` (acrescenta os bairros do IBGE) | — |
+| `migracoes/` | Para o banco que **já existe** (o `criar` não roda em cima de tabelas): `npm run migrar` aplica `001-operacoes-e-funcoes-seguras.sql`, `002-ingestao.sql`, `003-protege-administradores.sql` (em conta de administração, quem está logado só muda o nome) e `004-bairros-ibge.sql` (acrescenta os bairros do IBGE) e `005-excluir-refugio.sql` (a administração exclui refúgio sem histórico) e `006-administrador-geral.sql` (administração geral; a conta é escolhida com `node --env-file=.env administrador-geral.mjs <e-mail>`) | — |
 | `carregar.mjs` | `npm run carregar`: a carga inicial, a partir dos dados simulados dos protótipos | — |
 | `conexao.mjs` | A conexão (com o certificado verificado), usada pelos scripts | — |
 | `testes/` | Os casos de teste do banco: `npm run testar` e `npm run testar:carga` (seção "Testes") | — |

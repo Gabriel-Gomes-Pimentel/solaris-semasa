@@ -180,7 +180,7 @@ export function App() {
   function conteudoDe(r: RotaAtual): ReactNode {
     if (r.tela === "visao-geral") return <VisaoGeral />;
     if (r.tela === "refugios") {
-      return r.itemId ? <DetalheRefugio id={r.itemId} /> : <Refugios vista={vista} aoMudarVista={setVista} filtros={filtros} aoMudarFiltros={setFiltros} />;
+      return r.itemId ? <DetalheRefugio id={r.itemId} perfil={sessao!.perfil} /> : <Refugios vista={vista} aoMudarVista={setVista} filtros={filtros} aoMudarFiltros={setFiltros} />;
     }
     if (r.tela === "historico") return <Historico refugioInicial={r.itemId} />;
     if (r.tela === "dispositivos") return r.itemId ? <DetalheDispositivo id={r.itemId} perfil={sessao!.perfil} /> : <Dispositivos />;

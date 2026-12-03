@@ -98,7 +98,7 @@ export async function carregarDoBanco({ soLeiturasNovas = false } = {}): Promise
     lerTudo("manutencao_painel", ["chamado_id"], null, CODIGOS_SIMULADOS),
     lerTudo("historico_refugio", ["coletada_em", "dispositivo_id"], desde, CODIGOS_SIMULADOS),
     b.from("credencial_dispositivo").select("dispositivo_id, chave_final, revogada_em"), // só a administração lê
-    b.from("usuario").select("id, nome, email, perfil").order("id"), // a administração lê todos; a consulta, só a própria
+    b.from("usuario").select("id, nome, email, perfil, geral").order("id"), // a administração lê todos; a consulta, só a própria
   ]);
   if (agora.error || typeof agora.data !== "string") throw new Error("Não foi possível ler o horário do banco.");
   for (const k of Object.keys(finais)) delete finais[k];
@@ -153,6 +153,14 @@ export async function cadastrarNoBanco(f: FormCadastro): Promise<{ id: string } 
   if (error) return { erro: mensagemDe(error) };
   await carregarDoBanco();
   return { id: data as string };
+}
+
+/** Exclui um refúgio que nunca teve leitura nem chamado; o banco confere o perfil e o histórico. Devolve a mensagem se ele recusar. */
+export async function excluirNoBanco(id: string): Promise<string | null> {
+  const { error } = await (await banco()).rpc("excluir_refugio", { p_refugio: id });
+  if (error) return error.code === "23503" ? "Este refúgio já tem leituras ou chamados e não pode ser excluído: marque o dispositivo como inativo." : error.code === "42501" ? MENSAGENS["42501"]! : "Não foi possível excluir. Tente de novo.";
+  await carregarDoBanco();
+  return null;
 }
 
 /**

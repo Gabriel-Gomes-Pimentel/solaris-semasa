@@ -31,7 +31,7 @@ export function criarBanco({ url, chaveSecreta }) {
     },
     /** Linha ATIVA de `usuario` do login, ou nulo. */
     async usuarioAtivo(authId) {
-      const { data } = await sb.from("usuario").select("id, perfil").eq("auth_id", authId).eq("ativo", true).maybeSingle();
+      const { data } = await sb.from("usuario").select("id, perfil, geral").eq("auth_id", authId).eq("ativo", true).maybeSingle();
       return data ?? null;
     },
     async criarLogin(email, senha) {
@@ -49,9 +49,9 @@ export function criarBanco({ url, chaveSecreta }) {
     },
     /** A linha de `usuario` pelo id, ou nulo. */
     async buscarUsuario(id) {
-      const { data, error } = await sb.from("usuario").select("id, auth_id, nome, email, perfil").eq("id", id).maybeSingle();
+      const { data, error } = await sb.from("usuario").select("id, auth_id, nome, email, perfil, geral").eq("id", id).maybeSingle();
       if (error) throw new Error("banco indisponível");
-      return data ? { id: data.id, authId: data.auth_id, nome: data.nome, email: data.email, perfil: data.perfil } : null;
+      return data ? { id: data.id, authId: data.auth_id, nome: data.nome, email: data.email, perfil: data.perfil, geral: data.geral } : null;
     },
     /** Só grava se o perfil ainda for o que se leu: a conta pode ter sido promovida no meio do caminho. */
     async atualizarUsuario(id, { nome, email, perfil }, perfilLido) {
@@ -59,9 +59,9 @@ export function criarBanco({ url, chaveSecreta }) {
       if (error) return { erro: error.code === "23505" ? "repetido" : "falha" };
       return data.length ? {} : { erro: "falha" };
     },
-    /** Apaga só conta de consulta. 23503 = ela consta como quem cadastrou outra (RN12). */
-    async apagarUsuario(id) {
-      const { data, error } = await sb.from("usuario").delete().eq("id", id).eq("perfil", "consulta").select("id");
+    /** Só apaga se o perfil ainda for o que se leu, e nunca a administração geral. 23503 = ela consta como quem cadastrou outra (RN12). */
+    async apagarUsuario(id, perfilLido) {
+      const { data, error } = await sb.from("usuario").delete().eq("id", id).eq("perfil", perfilLido).eq("geral", false).select("id");
       if (error) return { erro: error.code === "23503" ? "vinculado" : "falha" };
       return data.length ? {} : { erro: "falha" };
     },

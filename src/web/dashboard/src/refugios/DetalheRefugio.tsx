@@ -3,19 +3,22 @@
  * Sem leitura atual (sem comunicação ou falha de sensor), o estado aparece no lugar do valor e a última leitura válida
  * vem com a data original e a marca de desatualizada, nunca como se fosse atual (RN05, RN11 e RN17).
  */
-import type { CSSProperties } from "react";
-import { AGORA, abertoAgora, chamadosDoDispositivo, formatarNumero, horaDe, refugios, textoFuncionamento } from "@solaris/compartilhado";
+import { useState, type CSSProperties } from "react";
+import { AGORA, abertoAgora, chamadosDoDispositivo, formatarNumero, horaDe, refugios, textoFuncionamento, type Perfil } from "@solaris/compartilhado";
 import { Grafico } from "./Grafico.tsx";
 import { AvisoOficial, SeloNivel, SeloStatus } from "./Selos.tsx";
 import { dataHoraDe, haQuanto, leiturasDeHoje, montarLinha, ultimaLeituraValida } from "./logica.ts";
-import { ORIGEM_DOS_DADOS } from "../dados/banco.ts";
+import { MODO_BANCO, ORIGEM_DOS_DADOS, excluirNoBanco } from "../dados/banco.ts";
 import { dataBr } from "../dispositivos/Dispositivos.tsx";
 
 const SITUACAO = { ativo: "Ativo", inativo: "Inativo", em_manutencao: "Em manutenção" } as const;
 const grau = (n: number | null | undefined) => (n == null ? "—" : `${formatarNumero(n)} °C`);
 const indice = (n: number): CSSProperties => ({ "--i": n }) as CSSProperties;
 
-export function DetalheRefugio({ id }: { id: string }) {
+export function DetalheRefugio({ id, perfil }: { id: string; perfil: Perfil }) {
+  const [confirmando, setConfirmando] = useState(false);
+  const [gravando, setGravando] = useState(false);
+  const [erro, setErro] = useState("");
   const refugio = refugios.find((r) => r.id === id);
   if (!refugio) {
     return (
@@ -36,6 +39,16 @@ export function DetalheRefugio({ id }: { id: string }) {
   const chamado = chamadosDoDispositivo(dispositivo.id)[0];
   const aberto = abertoAgora(refugio.funcionamento, AGORA);
 
+  async function excluir() {
+    setGravando(true);
+    setErro("");
+    const msg = await excluirNoBanco(id).catch(() => "Não foi possível falar com o banco. Confira a conexão e tente de novo.");
+    setGravando(false);
+    setConfirmando(false);
+    if (msg) return setErro(msg);
+    window.location.hash = "#/refugios";
+  }
+
   return (
     <>
       <nav className="migalhas painel-texto-tabela revela" aria-label="Você está em">
@@ -49,8 +62,28 @@ export function DetalheRefugio({ id }: { id: string }) {
             {refugio.tipo === "aberto" ? "Ao ar livre" : "Local fechado"} · {refugio.bairro} · Dispositivo {dispositivo.id} · Atualizado às {horaDe(AGORA)}. {ORIGEM_DOS_DADOS}.
           </p>
         </div>
-        <a className="botao botao-secundario painel-texto-corpo-forte" href="#/refugios">Voltar à lista</a>
+        <div className="acoes">
+          <a className="botao botao-secundario painel-texto-corpo-forte" href="#/refugios">Voltar à lista</a>
+          {/* Só cadastro errado ou de teste: quem já enviou leitura ou tem chamado guarda o histórico (o banco confere de novo). */}
+          {MODO_BANCO && perfil === "administracao" && !l && !chamado ? (
+            <button className="botao botao-secundario painel-texto-corpo-forte" type="button" onClick={() => { setConfirmando(true); setErro(""); }}>Excluir refúgio</button>
+          ) : null}
+        </div>
       </header>
+
+      {erro ? <p className="aviso aviso-grave painel-texto-tabela" role="alert">{erro}</p> : null}
+      {confirmando ? (
+        <div className="confirmacao" role="alertdialog" aria-label="Confirmar a exclusão" onKeyDown={(e) => e.key === "Escape" && setConfirmando(false)}>
+          <p className="painel-texto-tabela">
+            Excluir <strong>{refugio.nome}</strong> e o dispositivo {dispositivo.id}? Ele sai do painel e do app, e isso não pode ser desfeito.
+          </p>
+          <div className="acoes">
+            <button className="botao botao-primario painel-texto-corpo-forte" type="button" disabled={gravando} onClick={excluir}>{gravando ? "Excluindo…" : "Excluir refúgio"}</button>
+            {/* O foco começa em Cancelar: um Enter distraído não apaga nada. */}
+            <button className="botao botao-secundario painel-texto-corpo-forte" type="button" autoFocus disabled={gravando} onClick={() => setConfirmando(false)}>Cancelar</button>
+          </div>
+        </div>
+      ) : null}
 
       {!atual ? (
         <p className="aviso aviso-grave painel-texto-tabela revela" role="alert" style={indice(2)}>

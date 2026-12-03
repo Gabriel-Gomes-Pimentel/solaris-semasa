@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Usuario } from "@solaris/compartilhado";
-import { filtrarUsuarios, motivoParaNaoExcluir, soONomeMuda, validarUsuario } from "./logica.ts";
+import { ehGeral, filtrarUsuarios, motivoParaNaoExcluir, soONomeMuda, validarUsuario } from "./logica.ts";
 
 const admin: Usuario = { id: "usuario-001", nome: "Alice", email: "alice@exemplo.invalid", perfil: "administracao" };
 const outroAdmin: Usuario = { id: "usuario-002", nome: "Bruno", email: "bruno@exemplo.invalid", perfil: "administracao" };
@@ -9,10 +9,18 @@ const lista = [outroAdmin, consulta, admin];
 
 describe("gestão de usuários (RN12)", () => {
   it("só conta de consulta que não é a própria pode ser excluída", () => {
-    expect(motivoParaNaoExcluir(consulta, admin.id)).toBeNull();
-    expect(motivoParaNaoExcluir(outroAdmin, admin.id)).not.toBeNull();
-    expect(motivoParaNaoExcluir(admin, admin.id)).toBe("Sua conta");
-    expect([soONomeMuda(outroAdmin), soONomeMuda(consulta)]).toEqual([true, false]);
+    expect(motivoParaNaoExcluir(consulta, admin.id, false)).toBeNull();
+    expect(motivoParaNaoExcluir(outroAdmin, admin.id, false)).not.toBeNull();
+    expect(motivoParaNaoExcluir(admin, admin.id, false)).toBe("Sua conta");
+    expect([soONomeMuda(outroAdmin, false), soONomeMuda(consulta, false)]).toEqual([true, false]);
+  });
+
+  it("a administração geral mexe nas outras administrações, e a conta geral é protegida de todos", () => {
+    expect(motivoParaNaoExcluir(outroAdmin, admin.id, true)).toBeNull();
+    expect(soONomeMuda(outroAdmin, true)).toBe(false);
+    expect(soONomeMuda({ ...outroAdmin, geral: true }, true)).toBe(true);
+    expect(ehGeral([{ ...admin, geral: true }], admin.id)).toBe(true);
+    expect(ehGeral(lista, admin.id)).toBe(false);
   });
 
   it("valida nome, e-mail repetido e a senha só no cadastro", () => {

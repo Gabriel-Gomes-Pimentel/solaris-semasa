@@ -154,6 +154,23 @@ test("exclusão: quem cadastrou outras dá 409 e mantém o login; login que não
   assert.equal((await mexer("DELETE", "qualquer")).status, 404);
 });
 
+test("a administração geral edita e exclui outras administrações, mas não a si mesma; ninguém mexe na conta geral", async () => {
+  PERFIS["auth-admin"].geral = true;
+  contas["usuario-001"].geral = true;
+  try {
+    assert.equal((await mexer("PATCH", "usuario-003", dados(3, { email: "outro@exemplo.invalid", perfil: "consulta" }))).status, 200);
+    contas["usuario-003"].perfil = "administracao";
+    assert.equal((await mexer("DELETE", "usuario-003")).status, 200);
+    assert.equal((await mexer("DELETE", "usuario-001")).status, 403);
+    assert.equal((await mexer("PATCH", "usuario-001", dados(1, { perfil: "consulta" }))).status, 403);
+    delete PERFIS["auth-admin"].geral; // agora quem chama é uma administração comum, e o alvo é a geral
+    contas["usuario-003"] = { id: "usuario-003", authId: "auth-3", nome: "Pessoa 3", email: "p3@exemplo.invalid", perfil: "administracao", geral: true };
+    assert.equal((await mexer("DELETE", "usuario-003")).status, 403);
+  } finally {
+    delete PERFIS["auth-admin"].geral;
+  }
+});
+
 test("edita conta de consulta: nome, e-mail (no login também) e promoção", async () => {
   const r = await mexer("PATCH", "usuario-002", dados(2, { nome: "Nome Novo", email: "Novo@Exemplo.invalid", perfil: "administracao" }));
   assert.equal(r.status, 200);

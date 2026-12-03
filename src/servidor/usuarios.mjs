@@ -7,6 +7,7 @@
  * Se a linha de `usuario` falhar depois de criar o login, o login é apagado: não sobra conta sem cadastro.
  *
  * Contas de administração são protegidas: ninguém as exclui, e nelas só o nome muda (senão bastaria rebaixar para depois excluir).
+ * A exceção é a administração geral, que edita e exclui as outras; a conta geral é protegida de todos.
  */
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 const LIMITE_CORPO = 2048;
@@ -60,12 +61,14 @@ async function cadastrar(banco, quem, corpo, res, cors) {
   return responder(res, 201, { ok: true }, cors);
 }
 
-async function editar(banco, alvo, corpo, res, cors) {
+const protegida = (quem, alvo) => alvo.perfil === "administracao" && (alvo.geral || !quem.geral);
+
+async function editar(banco, quem, alvo, corpo, res, cors) {
   const { dados, erro } = lerDados(corpo);
   if (erro) return responder(res, 400, { erro }, cors);
   const antes = { nome: alvo.nome, email: alvo.email, perfil: alvo.perfil };
   const mudouEmail = dados.email !== antes.email.toLowerCase();
-  if (antes.perfil === "administracao" && (mudouEmail || dados.perfil !== "administracao")) {
+  if (protegida(quem, alvo) && (mudouEmail || dados.perfil !== "administracao")) {
     return responder(res, 403, { erro: "em conta de administração só o nome pode ser alterado" }, cors);
   }
   // A linha primeiro: se o login recusar o e-mail novo, ela volta como estava.
@@ -83,8 +86,8 @@ async function editar(banco, alvo, corpo, res, cors) {
 
 async function excluir(banco, quem, alvo, res, cors) {
   if (alvo.id === quem.id) return responder(res, 403, { erro: "você não pode excluir a própria conta" }, cors);
-  if (alvo.perfil === "administracao") return responder(res, 403, { erro: "conta de administração não pode ser excluída" }, cors);
-  const linha = await banco.apagarUsuario(alvo.id).catch(() => ({ erro: "falha" }));
+  if (protegida(quem, alvo)) return responder(res, 403, { erro: "conta de administração não pode ser excluída" }, cors);
+  const linha = await banco.apagarUsuario(alvo.id, alvo.perfil).catch(() => ({ erro: "falha" }));
   if (linha.erro === "vinculado") return responder(res, 409, { erro: "essa conta cadastrou outras e precisa continuar no histórico" }, cors);
   if (linha.erro) return responder(res, 502, { erro: "não foi possível excluir o usuário" }, cors);
   if (alvo.authId) {
@@ -123,6 +126,6 @@ export function criarRotas({ banco, origens }) {
     if (alvo === undefined) return responder(res, 502, { erro: "banco indisponível" }, cors);
     if (!alvo) return responder(res, 404, { erro: "usuário não encontrado" }, cors);
     if (req.method === "DELETE") return excluir(banco, quem, alvo, res, cors);
-    return editar(banco, alvo, await lerCorpo(req), res, cors);
+    return editar(banco, quem, alvo, await lerCorpo(req), res, cors);
   };
 }

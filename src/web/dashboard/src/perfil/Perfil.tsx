@@ -4,6 +4,7 @@
  * do perfil. É uma SIMULAÇÃO: o nome novo vale
  * só nesta sessão e a senha nova não é guardada em lugar nenhum (a senha de demonstração continua valendo).
  */
+import { ehGeral } from "../usuarios/logica.ts";
 import { useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { usuarios } from "@solaris/compartilhado";
 import { MODO_BANCO, salvarNomeNoBanco, trocarSenhaNoBanco } from "../dados/banco.ts";
@@ -95,7 +96,7 @@ export function Perfil({ sessao, aoMudarNome }: Props) {
           <p id="ajuda-email" className="painel-texto-tabela apoio">O e-mail é o do acesso e não pode ser trocado aqui.</p>
 
           <p className="painel-texto-tabela-forte">Perfil de acesso</p>
-          <p className="painel-texto-tabela apoio">{sessao.perfil === "administracao" ? "Administração: vê e altera cadastros e credenciais." : "Consulta: só vê as informações."}</p>
+          <p className="painel-texto-tabela apoio">{ehGeral(usuarios, sessao.usuarioId) ? "Administração geral: além do que a administração faz, edita e exclui as outras administrações." : sessao.perfil === "administracao" ? "Administração: vê e altera cadastros e credenciais." : "Consulta: só vê as informações."}</p>
 
           <button className="botao botao-primario painel-texto-corpo-forte" type="submit">Salvar nome</button>
           <p className="painel-texto-tabela apoio" role="status">{nomeSalvo ? (MODO_BANCO ? "Nome salvo." : "Nome salvo (vale só nesta sessão, no menu lateral).") : ""}</p>

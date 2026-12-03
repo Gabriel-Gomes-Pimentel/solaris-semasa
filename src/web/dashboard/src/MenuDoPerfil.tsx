@@ -3,7 +3,9 @@
  * Não há foto: o banco não guarda nenhuma. Fecha no Esc, no clique fora e ao escolher um item.
  */
 import { useEffect, useRef, useState } from "react";
+import { usuarios } from "@solaris/compartilhado";
 import type { Sessao } from "./acesso/autenticacao.ts";
+import { ROTULO_PERFIL, ehGeral } from "./usuarios/logica.ts";
 
 function Icone({ d, tamanho = 18 }: { d: string; tamanho?: number }) {
   return (
@@ -40,7 +42,7 @@ export function MenuDoPerfil({ sessao, naTelaDeConfiguracoes, aoSair }: { sessao
     };
   }, [aberto]);
 
-  const perfil = sessao.perfil === "administracao" ? "Administração" : "Consulta";
+  const perfil = ehGeral(usuarios, sessao.usuarioId) ? "Administração geral" : ROTULO_PERFIL[sessao.perfil];
   return (
     <div className="perfil-menu" ref={caixa}>
       <button ref={botao} type="button" className="perfil-botao" aria-expanded={aberto} aria-controls="perfil-opcoes" aria-label={`${sessao.nome}, ${perfil}. Opções da conta`} onClick={() => setAberto(!aberto)}>

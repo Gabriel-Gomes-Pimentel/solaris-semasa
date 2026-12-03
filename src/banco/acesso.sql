@@ -60,6 +60,10 @@ begin
 end
 $$;
 
+create function eh_administracao_geral() returns boolean
+language sql stable security definer set search_path = '' as $$
+  select exists (select 1 from public.usuario where auth_id = auth.uid() and ativo and geral)
+$$;
 -- RN12: o perfil de consulta só muda o PRÓPRIO nome. Perfil, e-mail, situação e quem cadastrou são da administração.
 create function usuario_protege_campos() returns trigger
 language plpgsql as $$
@@ -70,9 +74,13 @@ begin
          (old.id, old.auth_id, old.email, old.perfil, old.ativo, old.cadastrado_por) then
     raise exception 'Só a administração altera esses campos do usuário.' using errcode = '42501';
   end if;
-  -- Conta de administração é protegida de quem está logado (inclusive outra administração): só o nome muda. Sem isto, bastaria
-  -- rebaixar a conta para depois excluí-la pelo servidor. O servidor e os scripts (sem auth.uid()) continuam podendo.
-  if auth.uid() is not null and old.perfil = 'administracao'
+  -- Ninguém logado marca nem desmarca a administração geral: só os scripts (sem auth.uid()).
+  if auth.uid() is not null and new.geral is distinct from old.geral then
+    raise exception 'A administração geral não é definida pelo painel.' using errcode = '42501';
+  end if;
+  -- Conta de administração é protegida de quem está logado: só o nome muda. Sem isto, bastaria rebaixar a conta para depois
+  -- excluí-la pelo servidor. A exceção é a administração geral, que mexe nas outras; a conta dela é protegida de todos.
+  if auth.uid() is not null and old.perfil = 'administracao' and (old.geral or not eh_administracao_geral())
      and (new.id, new.auth_id, new.email, new.perfil, new.ativo, new.cadastrado_por)
          is distinct from
          (old.id, old.auth_id, old.email, old.perfil, old.ativo, old.cadastrado_por) then
@@ -125,7 +133,7 @@ create policy bairro_publico on bairro for select to anon using (true);
 -- 5. Servidores logados (authenticated). O perfil decide a escrita (RN12).
 -- ---------------------------------------------------------------------------
 grant usage on schema public to authenticated;
-grant execute on function perfil_atual() to authenticated;
+grant execute on function perfil_atual(), eh_administracao_geral() to authenticated;
 grant execute on function gerar_chave_dispositivo(text), revogar_chave_dispositivo(text) to authenticated;
 grant usage on sequence refugio_seq, usuario_seq to authenticated;
 
@@ -158,7 +166,7 @@ create policy credencial_ler on credencial_dispositivo for select to authenticat
 -- Usuário: cada um lê e atualiza a própria linha (o gatilho limita a atualização ao nome); a administração, todas.
 grant select, insert, update on usuario to authenticated;
 create policy usuario_ler       on usuario for select to authenticated using (perfil_atual() = 'administracao' or (perfil_atual() is not null and auth_id = auth.uid()));
-create policy usuario_inserir   on usuario for insert to authenticated with check (perfil_atual() = 'administracao');
+create policy usuario_inserir   on usuario for insert to authenticated with check (perfil_atual() = 'administracao' and not geral);
 create policy usuario_atualizar on usuario for update to authenticated
   using (perfil_atual() = 'administracao' or (perfil_atual() is not null and auth_id = auth.uid()))
   with check (perfil_atual() = 'administracao' or (perfil_atual() is not null and auth_id = auth.uid()));

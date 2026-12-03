@@ -7,14 +7,19 @@ import { TAMANHO_MINIMO_SENHA, validarNome } from "../perfil/logica.ts";
 
 export const ROTULO_PERFIL: Record<Perfil, string> = { consulta: "Consulta", administracao: "Administração" };
 
-/** Por que a conta não pode ser excluída; `null` = pode. */
-export function motivoParaNaoExcluir(alvo: Usuario, meuId: string): string | null {
-  if (alvo.id === meuId) return "Sua conta";
-  return alvo.perfil === "administracao" ? "Não pode ser excluída" : null;
-}
+/** Quem está logado é a administração geral? (no modo simulado não há) */
+export const ehGeral = (lista: Usuario[], id: string): boolean => lista.some((u) => u.id === id && u.geral === true);
 
-/** Em conta de administração só o nome muda. */
-export const soONomeMuda = (alvo: Usuario): boolean => alvo.perfil === "administracao";
+export const rotuloDe = (u: Usuario): string => (u.geral ? "Administração geral" : ROTULO_PERFIL[u.perfil]);
+
+/** Em conta de administração só o nome muda; a administração geral mexe nas outras, e a conta dela ninguém muda. */
+export const soONomeMuda = (alvo: Usuario, souGeral: boolean): boolean => alvo.perfil === "administracao" && (alvo.geral === true || !souGeral);
+
+/** Por que a conta não pode ser excluída; `null` = pode. */
+export function motivoParaNaoExcluir(alvo: Usuario, meuId: string, souGeral: boolean): string | null {
+  if (alvo.id === meuId) return "Sua conta";
+  return soONomeMuda(alvo, souGeral) ? "Não pode ser excluída" : null;
+}
 
 export interface FormUsuario {
   nome: string;
