@@ -31,6 +31,7 @@
 | 01/12/2026 | 0.17 | Arthur Augusto Proença Gonçalves | Dois botões do programa v04 (envio no GPIO 27 e reinício no GPIO 14, ligados ao 3V3) na Tabela 1, na Tabela 4, no passo a passo e na verificação da Seção 2, com o teste inicial ajustado ao v04 |
 | 01/12/2026 | 0.18 | Arthur Augusto Proença Gonçalves | Como ligar e desligar o dispositivo, significado das luzes (Tabela 5) e ações em caso de erro na Seção 5; as tabelas seguintes foram renumeradas (as antigas Tabelas 5, 6 e 7 passam a ser 6, 7 e 8) |
 | 02/12/2026 | 0.19 | Arthur Augusto Proença Gonçalves | Uso dos botões de envio e de reinício (Tabela 6) e o que cada tela mostra (Tabela 7 e Figuras 3 e 4) na Seção 5; as tabelas seguintes foram renumeradas (as antigas Tabelas 6, 7 e 8 passam a ser 8, 9 e 10) |
+| 03/12/2026 | 0.20 | Arthur Augusto Proença Gonçalves | Leitura do dashboard (Tabela 8 e Figuras 5 e 6) e alertas do sistema com o que fazer (Tabela 9 e Figura 7) na Seção 5; as tabelas seguintes foram renumeradas (as antigas Tabelas 8, 9 e 10 passam a ser 10, 11 e 12) |
 
 ---
 
@@ -435,7 +436,7 @@ Descreva passo a passo como configurar os dispositivos IoT utilizando os equipam
 
 ## 5. Guia de Operação
 
-> **Estado:** ligar, desligar, interpretar as luzes, usar os botões e ler as telas foram escritos na Sprint 4, a partir do programa **sprint-04_esp32_v04**. Nos testes dessa versão, o LED amarelo piscando e as duas telas na falha do sensor foram observados em 30/11/2026. As cores de cada nível e o funcionamento dos botões ainda precisam ser conferidos na bancada com essa versão, e as fotos das luzes serão incluídas depois. A leitura do painel e dos alertas está em preenchimento.
+> **Estado:** ligar, desligar, interpretar as luzes, usar os botões e ler as telas foram escritos na Sprint 4, a partir do programa **sprint-04_esp32_v04**. Nos testes dessa versão, o LED amarelo piscando e as duas telas na falha do sensor foram observados em 30/11/2026. As cores de cada nível e o funcionamento dos botões ainda precisam ser conferidos na bancada com essa versão, e as fotos das luzes serão incluídas depois. A leitura do dashboard e dos alertas (Seções 5.6 e 5.7) foi escrita a partir do código do dashboard e do registro do alerta de manutenção (card #251). O envio automático do alerta por e-mail e por push ainda não existe (card #256), e as imagens do dashboard são do projeto de telas, com dados simulados.
 
 > 📌 **Cronograma de Preenchimento:**
 > * **Entrega Oficial e Consolidada:** Sprint 4.
@@ -576,6 +577,66 @@ Na versão v04, a tela OLED mostra **somente o rosto**, e as telas não mostram 
 ![Figura 4 - Montagem energizada com o LCD mostrando T:26.0C U:56% e CONFORTAVEL, o OLED com rosto sorrindo e o LED verde aceso](assets/prototipo-fisico/fotos/prototipo-fisico-on.jpeg)
 *Fonte: Registro dos autores (2026).*
 
+### 5.6. Como ler o dashboard
+
+O dashboard é a página onde a equipe da SEMASA acompanha todos os refúgios. Para entrar, use o **e-mail e a senha fornecidos pela prefeitura**. A sessão termina sozinha depois de **30 minutos sem uso**, e a tela de entrada avisa que a sessão expirou. Há dois perfis: **Consulta**, que vê tudo, menos o cadastro e os usuários, e **Administração**, que vê tudo. Cada tela escreve no topo de onde vêm os dados (por exemplo, "Dados simulados") e a hora da última atualização. O dashboard relê o banco sozinho a cada 10 segundos, e o dispositivo envia uma leitura a cada 30 segundos, então um valor novo pode levar até cerca de 40 segundos para aparecer.
+
+O menu lateral tem as telas da **Tabela 8**.
+
+**Tabela 8 – Telas do dashboard e como ler cada uma**
+
+| Tela | O que mostra | Como ler |
+| :--- | :--- | :--- |
+| **Visão geral** | Uma linha por refúgio, com nível, status do dispositivo, temperatura no refúgio e na rua e hora da última leitura. | Comece por aqui: procure os selos **Grave**, **Atenção**, **Falha de sensor** e **Sem comunicação**. |
+| **Refúgios** | A mesma informação em lista, em mapa ou em mapa de calor, com busca por nome, bairro ou endereço e filtros de nível, bairro e status do dispositivo. | Use os filtros para ver só os refúgios que precisam de atenção. Clique no nome para abrir o detalhe. |
+| **Detalhe do refúgio** | Temperatura no refúgio, na rua, umidade, última leitura válida, gráfico de temperatura do dia, cadastro e dados do dispositivo. | O gráfico mostra uma **lacuna** quando não há leitura, em vez de ligar os pontos. |
+| **Histórico** | Gráfico de temperatura ou de umidade de um refúgio por período (24 horas, 7 dias, 30 dias ou datas escolhidas), com médias e a lista de ocorrências de Atenção, Grave e falha de sensor. | O período mostrado fica escrito na tela. Compare a linha do refúgio com a da rua. |
+| **Dispositivos** | Todos os dispositivos, com status, última leitura, bateria, sinal Wi-Fi e próxima manutenção, com os problemas primeiro. | Confira a bateria e o sinal quando um dispositivo ficar sem comunicação. |
+| **Manutenção** | Os chamados abertos, com prioridade, componente, o que foi informado, prazo e equipe, e o botão **Exportar CSV**. | A lista vem da prioridade mais alta para a mais baixa (Seção 5.7). |
+
+*Fonte: Autoria própria (2026), com base no código do dashboard.*
+
+Os valores seguem estas regras.
+
+* **No refúgio e Na rua** são as temperaturas do ar em graus Celsius. A **Diferença** é a temperatura do refúgio menos a da rua: um valor negativo (por exemplo, −2,0 °C) quer dizer que o refúgio está **mais fresco** que a rua, e um positivo, mais quente.
+* **Umidade** é a umidade relativa do ar, em porcentagem.
+* **Nível** é calculado por temperatura e umidade e aparece sempre com **cor, palavra e ícone**, para não depender só da cor: **Grave** quando a temperatura é de 32 °C ou mais, ou a umidade é menor que 30%; **Atenção** quando a temperatura é de 29 °C ou mais, ou a umidade é menor que 40%; **Confortável** nos demais casos. Esses limites são provisórios e ainda precisam ser validados pela SEMASA.
+* **Sem nível** e o traço **—** no lugar dos números quer dizer que **não há leitura atual válida**: o dashboard nunca inventa um nível nem mostra um valor antigo como se fosse o de agora.
+* A marca **Desatualizada** aparece quando o dispositivo passa de **duas vezes o intervalo de envio** sem mandar leitura nova. A leitura antiga continua no histórico, mas não conta como a condição atual.
+
+*Figura 5: Tela Refúgios, em lista, com o nível, as temperaturas no refúgio e na rua, a diferença e o status do dispositivo de cada refúgio. Imagem do projeto de telas, com dados simulados.*
+![Figura 5 - Lista de refúgios com selos de nível, temperaturas, diferença e status do dispositivo](assets/dashboard/dashboard-lista-de-refugios.jpg)
+*Fonte: Registro dos autores (2026).*
+
+*Figura 6: Tela Histórico, com o gráfico de temperatura por hora do refúgio e da rua, as médias do período e as ocorrências de Atenção e Grave. Imagem do projeto de telas, com dados simulados.*
+![Figura 6 - Histórico de um refúgio com gráfico por hora, resumo do período e lista de ocorrências](assets/dashboard/dashboard-historico.jpg)
+*Fonte: Registro dos autores (2026).*
+
+O dashboard **não é alerta oficial**: toda tela com nível de calor traz o aviso "Não é alerta oficial. Alertas: Defesa Civil."
+
+### 5.7. Alertas do sistema e o que fazer
+
+O sistema avisa de duas formas: **no próprio dashboard**, com selos, faixas vermelhas e a tela Manutenção, e, quando o envio automático estiver pronto, por **e-mail e por notificação no celular** da equipe de manutenção. A **Tabela 9** descreve cada situação, o que ela significa e o que a pessoa deve fazer.
+
+**Tabela 9 – Alertas do sistema, significado e ação**
+
+| Situação | Onde aparece | Quando acontece | O que fazer |
+| :--- | :--- | :--- | :--- |
+| **Falha de sensor** | Selo **Falha de sensor** na Visão geral, em Refúgios e em Dispositivos; faixa vermelha no detalhe do refúgio; chamado de prioridade **Alta** em Manutenção; aviso por e-mail e push. | O dispositivo manda uma mensagem recente avisando que o sensor falhou. O nível **não é calculado** e a última leitura não é mostrada como atual. | Não use esse refúgio para saber a condição do local. Confira o dispositivo: a luz amarela piscando (Seção 5.2) confirma a falha. Aperte o botão de reinício (Seção 5.4) e, se a luz continuar piscando, siga a Seção 5.3 e acione a manutenção. |
+| **Sem comunicação** | Selo **Sem comunicação**; faixa vermelha no detalhe, com a data da última mensagem; chamado de prioridade **Alta** em Manutenção; aviso por e-mail e push. | Passou de **duas vezes o intervalo de envio** sem mensagem do dispositivo. Com envio a cada 30 segundos, são mais de 60 segundos. | Confira se o dispositivo está ligado pelo cabo USB (Seção 5.1), se há Wi-Fi e se o servidor está no ar. Reinicie o dispositivo. Se não voltar, acione a manutenção. |
+| **Leitura desatualizada** | Marca **Desatualizada** ao lado da hora da última leitura. | A última leitura é mais antiga que duas vezes o intervalo de envio. | Não trate como a condição de agora. Espere a próxima leitura; se a marca continuar, trate como **sem comunicação**. |
+| **Bateria baixa** | Chamado de prioridade **Média** em Manutenção; coluna Bateria em Dispositivos. | A bateria do dispositivo está abaixo de **20%**. | Troque ou recarregue a bateria na próxima visita de manutenção. |
+| **Nível Atenção ou Grave** | Selos **Atenção** e **Grave** nas telas de refúgios, no mapa e no histórico. | Os limites da Seção 5.6 foram atingidos. É a **leitura do refúgio**, não um alerta oficial. | **Atenção:** acompanhe o refúgio e a orientação do nível (beber água e ficar na sombra). **Grave:** a orientação é ficar em local fresco e, se alguém passar mal, ligar para o 192. Alerta oficial à população continua sendo da **Defesa Civil**. |
+| **Sessão expirada** | Tela de entrada, com o aviso "Sua sessão expirou". | Passaram 30 minutos sem uso. | Entre de novo com e-mail e senha. |
+
+*Fonte: Autoria própria (2026), com base no código do dashboard e no registro do alerta de manutenção (card #251).*
+
+*Figura 7: Detalhe de um refúgio com dispositivo em falha de sensor: faixa vermelha com o motivo e o horário, chamado de manutenção aberto e o que a população vê no portal. Imagem do projeto de telas, com dados simulados; o dashboard desenvolvido mostra a faixa vermelha, as leituras e o chamado, mas não a tabela de componentes.*
+![Figura 7 - Detalhe de refúgio com faixa vermelha de falha de sensor, chamado de manutenção e dados do dispositivo](assets/dashboard/dashboard-detalhe-falha-de-sensor.jpg)
+*Fonte: Registro dos autores (2026).*
+
+**Aviso por e-mail e por notificação no celular.** O alerta de manutenção foi definido para sair pelos **dois canais ao mesmo tempo**, para o caso de um falhar: e-mail e notificação push no navegador do celular, sem aplicativo novo. Ele dispara **uma vez a cada mudança de status**, para **sem comunicação** ou **falha de sensor**, e não se repete enquanto o status continuar o mesmo. O texto diz o refúgio, o motivo e o horário, sem dado pessoal, chave ou informação de rede. Se um canal falhar, o outro segue e a leitura continua sendo gravada. Em 27/11/2026, um e-mail e uma notificação de teste, enviados à mão, chegaram ao celular. **O envio automático ainda não foi feito (card #256)**, e até lá a equipe precisa abrir o dashboard para ver as situações da Tabela 9. Ao receber o aviso, confirme o status no dashboard antes de agir.
+
 ---
 
 ## 6. Como Descartar Este Dispositivo
@@ -591,11 +652,11 @@ O dispositivo combina componentes eletrônicos, duas baterias, cabos e, quando e
 
 Antes de iniciar a desmontagem, desligue a chave ON-OFF, desconecte o cabo da tomada e retire o cabo USB. Não toque nos componentes nem remova conexões enquanto houver alimentação pela rede elétrica ou pelo USB. Depois de desconectar essas duas fontes, retire as duas baterias e mantenha os terminais delas afastados de objetos metálicos. As baterias também alimentam o circuito e, por isso, o aparelho não está seguro para desmontagem apenas por ter sido retirado da tomada e do USB.
 
-Com todas as fontes de energia desconectadas, separe os componentes sem quebrar placas, perfurar as baterias, esmagar peças ou puxar cabos pelos fios. A Tabela 8 apresenta o encaminhamento de cada grupo de materiais do dispositivo. Caso uma peça esteja deformada, aquecida, vazando ou com sinais de dano, interrompa o manuseio e mantenha-a isolada até receber orientação do ponto de coleta responsável.
+Com todas as fontes de energia desconectadas, separe os componentes sem quebrar placas, perfurar as baterias, esmagar peças ou puxar cabos pelos fios. A Tabela 10 apresenta o encaminhamento de cada grupo de materiais do dispositivo. Caso uma peça esteja deformada, aquecida, vazando ou com sinais de dano, interrompa o manuseio e mantenha-a isolada até receber orientação do ponto de coleta responsável.
 
-A Tabela 8 reúne os materiais da montagem atual do Solaris, com os mesmos números de item da Tabela 1 da Seção 1.1, e os separa em quatro grupos que pedem cuidados diferentes no descarte. Para cada material, a tabela indica do que ele é feito, a vida útil estimada, o método de descarte e o risco de descartá-lo de forma incorreta.
+A Tabela 10 reúne os materiais da montagem atual do Solaris, com os mesmos números de item da Tabela 1 da Seção 1.1, e os separa em quatro grupos que pedem cuidados diferentes no descarte. Para cada material, a tabela indica do que ele é feito, a vida útil estimada, o método de descarte e o risco de descartá-lo de forma incorreta.
 
-<p align="center">Tabela 8 – Materiais do dispositivo, vida útil e método de descarte</p>
+<p align="center">Tabela 10 – Materiais do dispositivo, vida útil e método de descarte</p>
 
 | Grupo | Material (item da Tabela 1) | Vida útil estimada | Método de descarte | Risco do descarte incorreto |
 | :--- | :--- | :--- | :--- | :--- |
@@ -623,9 +684,9 @@ A Tabela 8 reúne os materiais da montagem atual do Solaris, com os mesmos núme
 
 <p align="center">Fonte: Autoria própria (2026), com base na Tabela 1 da Seção 1.1 deste manual e nas fontes citadas.</p>
 
-A Tabela 9 resume os riscos que exigem mais atenção durante a retirada e o descarte dos materiais. Ela complementa a Tabela 8 ao relacionar cada situação de descarte incorreto com uma consequência compreensível, sem substituir as orientações específicas de acondicionamento e entrega.
+A Tabela 11 resume os riscos que exigem mais atenção durante a retirada e o descarte dos materiais. Ela complementa a Tabela 10 ao relacionar cada situação de descarte incorreto com uma consequência compreensível, sem substituir as orientações específicas de acondicionamento e entrega.
 
-<p align="center">Tabela 9 – Riscos do descarte incorreto dos materiais do dispositivo</p>
+<p align="center">Tabela 11 – Riscos do descarte incorreto dos materiais do dispositivo</p>
 
 | Nível de atenção | Materiais relacionados | Situação de descarte incorreto | Possível consequência |
 | :--- | :--- | :--- | :--- |
@@ -638,7 +699,7 @@ A Tabela 9 resume os riscos que exigem mais atenção durante a retirada e o des
 
 <p align="center">Fonte: Autoria própria (2026), com base em Samsung SDI ([s.d.]b), United States Environmental Protection Agency (2026), World Health Organization (2024) e Mean Well ([s.d.]).</p>
 
-Em Santo André, o destino de cada parte depende do grupo de material da Tabela 8. Os resíduos eletroeletrônicos reúnem os grupos Placa e módulos eletrônicos, Alimentação pela tomada e pelo USB e Sinalização, montagem e botão, além do regulador T8L05 e do diodo zener. Eles podem ser entregues nas Estações de Coleta do SEMASA ou no ecoponto exclusivo para resíduos eletrônicos do Atrium Shopping, na Rua Giovanni Battista Pirelli, 155, Vila Homero Thon (SEMASA, [s.d.]a).
+Em Santo André, o destino de cada parte depende do grupo de material da Tabela 10. Os resíduos eletroeletrônicos reúnem os grupos Placa e módulos eletrônicos, Alimentação pela tomada e pelo USB e Sinalização, montagem e botão, além do regulador T8L05 e do diodo zener. Eles podem ser entregues nas Estações de Coleta do SEMASA ou no ecoponto exclusivo para resíduos eletrônicos do Atrium Shopping, na Rua Giovanni Battista Pirelli, 155, Vila Homero Thon (SEMASA, [s.d.]a).
 
 As baterias seguem outro caminho. Desde 1º de outubro de 2018, as Estações de Coleta do SEMASA não recebem pilhas e baterias, que devem ser levadas aos postos da Green Eletron, entidade dos fabricantes que recebe esse material gratuitamente na cidade (SEMASA, [s.d.]b). Os dois tipos de resíduo também podem ser devolvidos ao comerciante ou ao distribuidor, que, com os fabricantes e os importadores, deve manter a logística reversa de pilhas, baterias e produtos eletroeletrônicos (BRASIL, 2010). Como os pontos de recebimento podem mudar, confira os endereços e os horários nas páginas do SEMASA e da Green Eletron antes de sair com o material.
 
@@ -656,7 +717,7 @@ Com este plano, a equipe do SEMASA consegue retirar um dispositivo de operação
 
 Liste as situações de falha mais comuns da sua solução (tais como falta de conectividade, falta de bateria, componente inoperante etc.) e indique ações para solução desses problemas.
 
-<p align="center">Tabela 10 – Problemas comuns e soluções</p>
+<p align="center">Tabela 12 – Problemas comuns e soluções</p>
 
 | # | Problema | Possível Solução |
 | :---: | :--- | :--- |
