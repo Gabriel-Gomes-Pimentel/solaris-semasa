@@ -1550,12 +1550,35 @@ A temperatura dos dois displays e a umidade do OLED são compatíveis com a mens
 
 **Resultado do CT24.** Na execução limpa, o Serial publicou oito vezes em `solaris/dispositivos/RC-90/leituras`, entre 20:21:39 e 20:25:09 (horário local), com `estado_operacional` igual a `em_operacao`. O servidor registrou oito leituras do RC-90, entre 20:21:40 e 20:25:09. **Passou.** Evidências: vídeo `CT-24.mp4`, Serial (`ct24-serial.txt`) e log do servidor (`ct23-ct24-servidor.txt`). Ressalva: na publicação das 20:23:09, o Monitor Serial não exibe a chave de abertura `{`; o servidor recebeu e registrou a leitura normalmente.
 
-### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)	
+### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)
 
-_Aqui você deve registrar diversas situações de uso de seu sistema como um todo, indicando exemplos de ação do usuário e resposta do sistema, apontando como o ambiente deverá estar configurado para receber a ação e produzir a resposta. Estes registros serão utilizados para testar seu sistema, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de falha nos comportamentos do sistema. <br>
-**Desta vez, utilize diagramas de sequência UML para descrever os fluxos de teste do sistema.** <br>
-Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo._
+&emsp;Esta seção registra a integração do protótipo físico com o servidor e o dashboard usando leituras reais do dispositivo RC-90. Os casos de teste continuam a numeração da Seção 3.4.3: CT36 a CT38. Os três foram executados em 02/12/2026 e têm registros e capturas na pasta de evidências. O CT36 compara a leitura física com o banco e o dashboard; como o Monitor Serial não estava disponível durante essa execução, a comparação local foi feita pelo LCD. Os CT37 e CT38 verificam, respectivamente, a indicação de leitura desatualizada após desligar o dispositivo e a atualização automática do painel quando a leitura ambiental muda.
 
+#### Configuração do ambiente
+
+&emsp;A Tabela 29 reúne as condições usadas nos testes. A senha da rede, as credenciais do broker e os segredos do banco não são registrados neste documento nem nas capturas.
+
+<div align="center"><sub>Tabela 29 – Configuração base dos casos de teste do protótipo físico online</sub></div>
+
+| Item | Configuração necessária | Observação |
+|---|---|---|
+| Protótipo e firmware | ESP32 com o firmware `sprint-04_esp32_v04`, AHT10, LCD, OLED e LEDs; dispositivo cadastrado como `RC-90`. | A montagem física está documentada na Seção 3.4.2. |
+| Rede e servidor | ESP32 e servidor do Solaris conectados à rede de teste; servidor e broker MQTT disponíveis. | Na execução registrada, a placa usou o hotspot de um celular. |
+| Banco e dashboard | Dashboard aberto no modo de dados do banco, com dados simulados desativados e sessão de administração válida. | As capturas não expõem credenciais, endereço de rede ou chave do dispositivo. |
+| Sensor | AHT10 conectado e respondendo, exceto quando a ação do CT indicar que o dispositivo foi desligado. | O ciclo de leitura do firmware é de 2 s e a publicação periódica é de 30 s. |
+| Evidências | Registros em `outros/evidencias/prototipo-fisico/dashboard-257-leituras-reais.md` e capturas associadas. | Os horários indicados são locais, no fuso de Brasília. |
+
+#### Casos de uso e de teste
+
+&emsp;A Tabela 30 descreve os passos e resultados. Os resultados observados estão separados das respostas esperadas para que a documentação não trate um comportamento apenas previsto como se já tivesse sido comprovado.
+
+<div align="center"><sub>Tabela 30 – Casos de teste do protótipo físico integrado ao dashboard</sub></div>
+
+| CT | Configuração do ambiente | Ação do usuário | Resposta esperada do sistema | RF e RN | Resultado observado e evidência |
+|---|---|---|---|---|---|
+| CT36 | Configuração da Tabela 29, com o ESP32 conectado ao broker e o dashboard no modo banco. | Manter o protótipo publicando e consultar no dashboard a leitura mais recente do RC-90; comparar o horário com o banco e os valores com o LCD. | A leitura física deve ser gravada e exibida no dashboard com seu horário, estado atual e valores compatíveis com o LCD após arredondamento. O histórico deve incluir a leitura. | RF001, RF002, RF009, RF010, RF015 e RF017; RN01, RN05 e RN24. | **Passou com limitação:** às 10:27, a leitura 24,3 °C e 59,9% foi gravada no banco e exibida como atual no dashboard. O LCD mostrava 24,3 °C e 60% UR, compatíveis após arredondamento. O Monitor Serial não estava disponível, então não foi usado na comparação. Evidência: [registro do teste](outros/evidencias/prototipo-fisico/dashboard-257-leituras-reais.md), [LCD da placa](outros/evidencias/prototipo-fisico/dashboard-257-lcd-da-placa.jpg) e [detalhe do refúgio](outros/evidencias/prototipo-fisico/dashboard-257-detalhe-do-refugio.jpg). |
+| CT37 | Configuração da Tabela 29, com o RC-90 online e uma leitura recente registrada. | Desligar a placa após a última publicação, aguardar cerca de 2 min e consultar o status do dispositivo e a última leitura no dashboard; depois religar a placa. | Sem novas mensagens, o dashboard deve indicar ausência de comunicação e marcar a última leitura como desatualizada, sem apresentá-la como atual. Depois de uma nova publicação, o estado deve voltar a online e a leitura deve voltar a ser atual. | RF015, RF018 e RF019; RN05, RN11 e RN24. | **Passou:** com a placa desligada às 13:00, a ficha do RC-90 indicava “Sem comunicação” e leitura desatualizada às 13:02. Ao religar a placa, o dispositivo voltou a aparecer online e atual. Evidência: [registro do teste](outros/evidencias/prototipo-fisico/dashboard-257-leituras-reais.md) e [captura do dispositivo sem comunicação](outros/evidencias/prototipo-fisico/dashboard-257-dispositivo-sem-comunicacao.jpg). |
+| CT38 | Configuração da Tabela 29, com o AHT10 enviando leituras periódicas e o dashboard aberto na ficha ou no histórico do RC-90. | Aproximar a mão do sensor para alterar a condição ao redor e acompanhar o painel por 10 min, sem recarregar manualmente a página. | As novas leituras devem chegar ao banco e atualizar automaticamente os valores e o horário no dashboard; o histórico deve refletir as novas amostras sem unir intervalos longos sem dados como se houvesse medição contínua. | RF001, RF002, RF015 e RF016; RN01, RN03 e RN24. | **Passou:** em 10 min, o painel atualizou a temperatura de 24,3 °C para 24,7 °C e a umidade de 59,9% para 66,3%, e o indicador de atualização avançou sem recarga manual. Evidência: [registro do teste](outros/evidencias/prototipo-fisico/dashboard-257-leituras-reais.md), [gráfico do histórico](outros/evidencias/prototipo-fisico/dashboard-257-historico-grafico.jpg) e [gráfico de hoje](outros/evidencias/prototipo-fisico/dashboard-257-grafico-de-hoje.jpg). |
 ### 3.4.5. Protótipo Final do Projeto (sprint 5)	
 
 _Registre as situações de uso do sistema revisadas utilizando a modelagem UML para descrever os fluxos de teste. <br>
