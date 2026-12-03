@@ -44,11 +44,27 @@ export function refugioPublicoDe(r: Linha): Refugio {
   };
 }
 
+/** Passado este tempo a leitura é dada como perdida: o "Atualizando…" nunca fica para sempre. */
+const ESPERA_MAXIMA_MS = 8000;
+
 async function pegar(caminho: string): Promise<unknown> {
-  const r = await fetch(`${URL}/rest/v1/${caminho}`, { method: "GET", headers: { apikey: CHAVE_PUBLICA!, Range: "0-999" } });
-  if (!r.ok) throw new Error(`falha ${r.status}`);
-  return r.json();
+  // AbortController e não AbortSignal.timeout: o WebView de celulares antigos não tem o segundo.
+  const controle = new AbortController();
+  const prazo = setTimeout(() => controle.abort(), ESPERA_MAXIMA_MS);
+  try {
+    const r = await fetch(`${URL}/rest/v1/${caminho}`, { method: "GET", headers: { apikey: CHAVE_PUBLICA!, Range: "0-999" }, signal: controle.signal });
+    if (!r.ok) throw new Error(`falha ${r.status}`);
+    return await r.json();
+  } finally {
+    clearTimeout(prazo);
+  }
 }
+
+/**
+ * Os 14 refúgios da carga inicial são simulados: com o banco ligado o app mostra só os reais, como o dashboard.
+ * shortcut: a visão pública não traz o dispositivo, então a origem sai do id do refúgio; com mais refúgios reais, marcar a origem no banco.
+ */
+const SIMULADO = /^refugio-0(0[1-9]|1[0-4])$/;
 
 interface Guardado {
   linhas: Linha[];
@@ -56,9 +72,10 @@ interface Guardado {
 }
 
 function aplicar(g: Guardado): void {
-  refugios.splice(0, refugios.length, ...g.linhas.map(refugioPublicoDe));
+  const reais = g.linhas.filter((l) => !SIMULADO.test(String(l.id)));
+  refugios.splice(0, refugios.length, ...reais.map(refugioPublicoDe));
   statusDoBanco.clear();
-  for (const l of g.linhas) statusDoBanco.set(String(l.id), l.status as StatusDispositivo);
+  for (const l of reais) statusDoBanco.set(String(l.id), l.status as StatusDispositivo);
   definirAgora(g.agora);
 }
 

@@ -37,12 +37,15 @@ export function Dispositivos() {
   const nomes = (lista: LinhaDispositivo[]) => lista.map((l) => l.refugio.nome).join(" e ") || "Nenhum";
   const falha = todas.find((l) => l.status === "falha_sensor" && !l.emManutencao);
   const baixa = todas.find((l) => l.bateriaBaixa);
+  // O firmware pode não informar bateria nem sinal: sem nenhum dispositivo que informe, a coluna e o contador não aparecem.
+  const comBateria = todas.some((l) => l.dispositivo.bateria_pct !== null);
+  const comSinal = todas.some((l) => l.dispositivo.sinal_wifi_dbm !== null);
 
   return (
     <>
       <header className="cabecalho cabecalho-com-acoes revela">
         <div>
-          <p className="painel-texto-sobrelinha sobrelinha">Hoje, 29/10/2026</p>
+          <p className="painel-texto-sobrelinha sobrelinha">Hoje, {dataBr(AGORA.slice(0, 10))}</p>
           <h1 className="painel-texto-titulo">Dispositivos</h1>
           <p className="painel-texto-tabela apoio">Atualizado às {horaDe(AGORA)}. {ORIGEM_DOS_DADOS}. Um dispositivo fica sem comunicação após 2 intervalos de envio (2 min) sem mandar dado.</p>
         </div>
@@ -59,7 +62,7 @@ export function Dispositivos() {
         <div className="cartao"><p className="painel-texto-rotulo-medio rotulo">Online</p><p className="painel-texto-indicador">{c.online} de {c.total}</p><p className="painel-texto-tabela apoio">Enviaram dados nos últimos 2 min</p></div>
         <div className="cartao"><p className="painel-texto-rotulo-medio rotulo">Falha de sensor</p><p className={`painel-texto-indicador${c.falhaSensor ? " texto-grave" : ""}`}>{c.falhaSensor}</p><p className="painel-texto-tabela apoio">{falha ? `${falha.refugio.nome}, desde ${falhaDesde(falha.refugio.id) ? horaDe(falhaDesde(falha.refugio.id)!) : "—"}` : "Nenhum"}</p></div>
         <div className="cartao"><p className="painel-texto-rotulo-medio rotulo">Sem comunicação</p><p className={`painel-texto-indicador${c.semComunicacao ? " texto-grave" : ""}`}>{c.semComunicacao}</p><p className="painel-texto-tabela apoio">{nomes(todas.filter((l) => l.status === "sem_comunicacao" && !l.emManutencao))}</p></div>
-        <div className="cartao"><p className="painel-texto-rotulo-medio rotulo">Bateria baixa</p><p className={`painel-texto-indicador${c.bateriaBaixa ? " texto-atencao" : ""}`}>{c.bateriaBaixa}</p><p className="painel-texto-tabela apoio">{baixa ? `${baixa.refugio.nome} com ${baixa.dispositivo.bateria_pct}%. Trocar até ${dataBr(baixa.dispositivo.proxima_manutencao)}.` : "Nenhum"}</p></div>
+        {comBateria ? <div className="cartao"><p className="painel-texto-rotulo-medio rotulo">Bateria baixa</p><p className={`painel-texto-indicador${c.bateriaBaixa ? " texto-atencao" : ""}`}>{c.bateriaBaixa}</p><p className="painel-texto-tabela apoio">{baixa ? `${baixa.refugio.nome} com ${baixa.dispositivo.bateria_pct}%. Trocar até ${dataBr(baixa.dispositivo.proxima_manutencao)}.` : "Nenhum"}</p></div> : null}
       </section>
 
       <form className="filtros revela" style={indice(2)} role="search" aria-label="Buscar dispositivo" onSubmit={(e) => e.preventDefault()}>
@@ -78,11 +81,11 @@ export function Dispositivos() {
           <p className="painel-texto-tabela apoio">Tente outro código ou limpe os filtros.</p>
         </section>
       ) : (
-        <div className="tabela-rolavel revela" style={indice(3)}>
+        <div className="tabela-rolavel tabela-dispositivos revela" style={indice(3)}>
           <table className="tabela painel-texto-tabela">
             <caption className="so-leitor">Dispositivos, com os que têm problema primeiro</caption>
             <thead>
-              <tr><th>Refúgio</th><th>Código</th><th>Status</th><th>Última leitura</th><th>Bateria</th><th>Sinal Wi-Fi</th><th>Próxima manutenção</th><th><span className="so-leitor">Detalhes</span></th></tr>
+              <tr><th>Refúgio</th><th>Código</th><th>Status</th><th>Última leitura</th>{comBateria ? <th>Bateria</th> : null}{comSinal ? <th>Sinal Wi-Fi</th> : null}<th>Próxima manutenção</th><th><span className="so-leitor">Detalhes</span></th></tr>
             </thead>
             <tbody>
               {linhas.map((l, i) => (
@@ -94,8 +97,8 @@ export function Dispositivos() {
                     {l.leitura ? horaDe(l.leitura.coletada_em) : "Sem leitura"}
                     <span className="sublinha">{l.leitura ? `${haQuanto(l.leitura.coletada_em)}${l.desatualizada ? " · desatualizada" : ""}` : "Aguardando a primeira"}</span>
                   </td>
-                  <td><Bateria pct={l.dispositivo.bateria_pct} /></td>
-                  <td>{l.sinal}{l.dispositivo.sinal_wifi_dbm !== null ? <span className="sublinha">{l.dispositivo.sinal_wifi_dbm} dBm</span> : null}</td>
+                  {comBateria ? <td><Bateria pct={l.dispositivo.bateria_pct} /></td> : null}
+                  {comSinal ? <td>{l.sinal}{l.dispositivo.sinal_wifi_dbm !== null ? <span className="sublinha">{l.dispositivo.sinal_wifi_dbm} dBm</span> : null}</td> : null}
                   <td>{dataBr(l.dispositivo.proxima_manutencao)}</td>
                   <td><a className="link-linha painel-texto-tabela-forte" href={`#/dispositivos/${l.dispositivo.id}`}>Ver detalhes ›</a></td>
                 </tr>

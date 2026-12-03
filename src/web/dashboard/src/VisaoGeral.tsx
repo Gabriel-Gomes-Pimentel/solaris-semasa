@@ -1,91 +1,43 @@
 /**
- * Visão geral da BASE do dashboard: lista de refúgios com nível, status do dispositivo e a marca de leitura
- * desatualizada, calculados pelas regras compartilhadas a partir dos dados simulados. A tela completa do Figma
- * (gráfico, cartões e filtros) entra no card seguinte.
+ * Tela inicial: a maquete do calor em 3D ou a versão leve, em 2D. Quem decide é o que o computador aguenta (ver
+ * `maquete/preferencia.ts`) ou a escolha feita em Configurações. A maquete só é baixada quando vai aparecer, e se ela
+ * falhar a leve toma o lugar com o motivo.
  */
-import {
-  AGORA,
-  calcularNivel,
-  calcularStatus,
-  dispositivoDoRefugio,
-  formatarNumero,
-  horaDe,
-  leituraDesatualizada,
-  refugios,
-  type Refugio,
-} from "@solaris/compartilhado";
-import type { CSSProperties } from "react";
-import { AvisoOficial, SeloNivel, SeloStatus } from "./refugios/Selos.tsx";
-import { ORIGEM_DOS_DADOS } from "./dados/banco.ts";
+import { lazy, useState } from "react";
+import { MapaSobDemanda } from "./MapaSobDemanda.tsx";
+import { lerAparelho, lerEscolha, modoInicial, motivoDaLeve } from "./maquete/preferencia.ts";
+import { VisaoLeve } from "./VisaoLeve.tsx";
 
-/** Uma linha da tabela, com os valores já calculados. */
-interface LinhaRefugio {
-  refugio: Refugio;
-  codigo: string;
-  nivel: ReturnType<typeof calcularNivel>;
-  status: ReturnType<typeof calcularStatus>;
-  desatualizada: boolean;
-}
-
-/** Calcula nível, status e desatualizada de cada refúgio. Com falha de sensor ou sem comunicação não há nível atual (RN17). */
-function montarLinhas(): LinhaRefugio[] {
-  return refugios.map((refugio) => {
-    const dispositivo = dispositivoDoRefugio(refugio.id)!;
-    const status = calcularStatus(refugio.leitura, dispositivo, AGORA);
-    const desatualizada = leituraDesatualizada(refugio.leitura, dispositivo.intervalo_envio_s, AGORA);
-    const nivel = status === "online" ? calcularNivel(refugio.leitura) : null;
-    return { refugio, codigo: dispositivo.id, nivel, status, desatualizada };
-  });
-}
+const Maquete = lazy(() => import("./maquete/Maquete.tsx").then((m) => ({ default: m.Maquete })));
 
 export function VisaoGeral() {
-  const linhas = montarLinhas();
+  const [inicio] = useState(() => {
+    const aparelho = lerAparelho();
+    const escolha = lerEscolha();
+    const modo = modoInicial(aparelho, escolha);
+    const motivo = motivoDaLeve(aparelho);
+    // Só explica quando foi o painel que decidiu; quem escolheu a leve não precisa de aviso.
+    return { modo, aviso: modo === "leve" && motivo && escolha !== "leve" ? `Versão leve: ${motivo}.` : null };
+  });
+  const [falha, setFalha] = useState<string | null>(null);
+  const modo = falha ? "leve" : inicio.modo;
+  const aviso = falha ?? inicio.aviso;
+
   return (
     <>
-      <header className="cabecalho revela">
-        <p className="painel-texto-sobrelinha sobrelinha">Hoje, 29/10/2026</p>
-        <h1 className="painel-texto-titulo">Visão geral dos refúgios</h1>
-        <p className="painel-texto-tabela apoio">Base do protótipo · {ORIGEM_DOS_DADOS.toLowerCase()} · atualizado às {horaDe(AGORA)}</p>
-      </header>
-
-      <div className="tabela-rolavel revela" style={{ "--i": 1 } as CSSProperties}>
-        <table className="tabela painel-texto-tabela">
-          <thead>
-            <tr>
-              <th>Refúgio</th>
-              <th>Código</th>
-              <th>Nível</th>
-              <th>Status do dispositivo</th>
-              <th className="numero">No refúgio</th>
-              <th className="numero">Na rua</th>
-              <th>Última leitura</th>
-            </tr>
-          </thead>
-          <tbody>
-            {linhas.map(({ refugio, codigo, nivel, status, desatualizada }, i) => (
-              <tr key={refugio.id} className="revela-linha" style={{ "--i": i } as CSSProperties}>
-                <td><a className="link-linha painel-texto-tabela-forte" href={`#/refugios/${refugio.id}`}>{refugio.nome}</a></td>
-                <td>{codigo}</td>
-                <td>
-                  <SeloNivel nivel={nivel} />
-                </td>
-                <td>
-                  <SeloStatus status={status} />
-                  {desatualizada && status !== "sem_comunicacao" ? <span className="marca"> Desatualizada</span> : null}
-                </td>
-                <td className="numero">
-                  {status === "online" && refugio.leitura?.temperatura_c != null ? `${formatarNumero(refugio.leitura.temperatura_c)} °C` : "—"}
-                </td>
-                <td className="numero">
-                  {status === "online" && refugio.leitura?.temperatura_rua_c != null ? `${formatarNumero(refugio.leitura.temperatura_rua_c)} °C` : "—"}
-                </td>
-                <td>{refugio.leitura ? `${horaDe(refugio.leitura.coletada_em)}${desatualizada ? " (desatualizada)" : ""}` : "—"}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <AvisoOficial />
+      <h1 className={modo === "3d" ? "so-leitor" : "painel-texto-titulo visao-titulo"}>{modo === "3d" ? "O calor na cidade" : "O calor agora"}</h1>
+      {aviso ? (
+        <p className="aviso aviso-atencao painel-texto-tabela visao-aviso" role="status">
+          {aviso} <a href="#/configuracoes">Mudar em Configurações</a>
+        </p>
+      ) : null}
+      {modo === "3d" ? (
+        <MapaSobDemanda className="cartao" oque="a maquete">
+          <Maquete aoFalhar={(motivo) => setFalha(`Abrimos a versão leve porque ${motivo}.`)} />
+        </MapaSobDemanda>
+      ) : (
+        <VisaoLeve />
+      )}
     </>
   );
 }

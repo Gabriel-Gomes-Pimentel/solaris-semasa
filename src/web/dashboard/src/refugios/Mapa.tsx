@@ -1,25 +1,25 @@
 /**
- * Mapa dos refúgios: mapa de verdade (Leaflet com os mapas do OpenStreetMap, sem chave de acesso) e, por cima,
- * um marcador para cada refúgio, posicionado pela latitude e longitude dos dados simulados. Trocar os dados muda os pontos.
- * Cada marcador é focável pelo teclado (Tab e Enter) e a cor nunca é a única pista do nível.
+ * Mapa dos refúgios (Leaflet com o OpenStreetMap, sem chave de acesso): Santo André contornado e em destaque, o resto
+ * apagado, e uma bolinha por refúgio. A bolinha tem a cor e o desenho do nível; o nome e a temperatura aparecem ao
+ * passar o mouse, com o foco do teclado ou no escolhido. No modo calor, a média das temperaturas é pintada por baixo.
+ * O contorno vem dos bairros do Censo 2022 do IBGE (ver `scripts/gerar-bairros-ibge.py`).
  */
 import L from "leaflet";
-import "leaflet/dist/leaflet.css";
 import { useEffect, useRef, useState } from "react";
-import { LEGENDA_CALOR, POSICAO_PADRAO, formatarNumero, horaDe, pontosDeCalor, ROTULO_NIVEL, ROTULO_STATUS } from "@solaris/compartilhado";
+import { LEGENDA_CALOR, formatarNumero, horaDe, pontosDeCalor, ROTULO_NIVEL, ROTULO_STATUS } from "@solaris/compartilhado";
 import { camadaDeCalor } from "@solaris/compartilhado/calor-leaflet";
 import { precisamDeAtencao, type LinhaRefugio } from "./logica.ts";
-import { SeloNivel, SeloStatus } from "./Selos.tsx";
+import { DESENHO_DO_NIVEL, SeloNivel, SeloStatus } from "./Selos.tsx";
+import { PARTE_URBANA, criarMapaDeSantoAndre } from "./santoAndre.ts";
+import { useTemaEscuro } from "../tema.ts";
 
-/** Texto do marcador: a temperatura só com leitura atual (RN17); senão a palavra do estado. */
-function textoDoMarcador(l: LinhaRefugio): string {
-  if (l.status === "online" && l.refugio.leitura?.temperatura_c != null) return `${formatarNumero(l.refugio.leitura.temperatura_c)} °C`;
-  return l.status === "falha_sensor" ? "falha" : "sem comunic.";
-}
+const temperaturaAtual = (l: LinhaRefugio) => (l.status === "online" ? (l.refugio.leitura?.temperatura_c ?? null) : null);
 
-function descricaoDoMarcador(l: LinhaRefugio): string {
+/** O que a etiqueta da bolinha diz além do nome: a temperatura só com leitura atual (RN17); senão o estado. */
+function resumoDe(l: LinhaRefugio): string {
+  const t = temperaturaAtual(l);
   const estado = l.nivel ? ROTULO_NIVEL[l.nivel] : ROTULO_STATUS[l.status];
-  return `${l.refugio.nome}, ${l.refugio.bairro}: ${estado}. ${textoDoMarcador(l)}`;
+  return t === null ? estado : `${formatarNumero(t)} °C · ${estado}`;
 }
 
 function motivoDeAtencao(l: LinhaRefugio): string {
@@ -27,27 +27,28 @@ function motivoDeAtencao(l: LinhaRefugio): string {
   if (l.status === "sem_comunicacao") return `Sem comunicação desde ${hora}`;
   if (l.status === "falha_sensor") return `Falha de sensor informada às ${hora}`;
   const u = l.refugio.leitura?.umidade_pct;
-  return `${l.nivel ? ROTULO_NIVEL[l.nivel] : ""} · ${formatarNumero(l.refugio.leitura!.temperatura_c!)} °C · umidade ${u}%`;
+  return `${l.nivel ? ROTULO_NIVEL[l.nivel] : ""} · ${formatarNumero(l.refugio.leitura!.temperatura_c!)} °C · umidade ${u == null ? "—" : formatarNumero(u)}%`;
 }
 
 const ESCAPE: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" };
 const escapar = (texto: string) => texto.replace(/[&<>"]/g, (c) => ESCAPE[c]!);
 
-/** O desenho do marcador: um cartão colorido com a temperatura e o nome, centrado no ponto. */
-function iconeDoMarcador(l: LinhaRefugio): L.DivIcon {
+/** O desenho da bolinha, centrado no ponto, com a etiqueta que só aparece quando é preciso. */
+export function iconeDoMarcador(l: LinhaRefugio, ordem: number): L.DivIcon {
+  const nivel = l.status === "online" && l.nivel ? l.nivel : "sem-nivel";
   return L.divIcon({
     className: "marcador-leaflet",
     iconSize: [0, 0],
-    html: `<span class="marcador marcador-${l.nivel ?? "sem-nivel"}"><span class="marcador-temp painel-texto-tabela-forte">${escapar(textoDoMarcador(l))}</span><span class="marcador-nome painel-texto-rotulo-pequeno">${escapar(l.refugio.nome)}</span></span>`,
+    html:
+      `<span class="ponto ponto-${nivel}" style="--i:${ordem}">` +
+      `<span class="ponto-bola"><svg viewBox="0 0 16 16" aria-hidden="true">${DESENHO_DO_NIVEL[nivel === "sem-nivel" ? "sem" : nivel]}</svg></span>` +
+      `<span class="ponto-etiqueta"><strong>${escapar(l.refugio.nome)}</strong><span>${escapar(resumoDe(l))}</span></span></span>`,
   });
 }
 
-/** Abaixo deste zoom os marcadores viram pontos só com a cor; de perto, mostram a temperatura e o nome. */
-const ZOOM_DOS_CARTOES = 14;
-
 interface Props {
   linhas: LinhaRefugio[];
-  /** `pontos`: um marcador por refúgio. `calor`: a média das temperaturas pintada no mapa, com pontos discretos por cima. */
+  /** `pontos`: um marcador por refúgio. `calor`: a média das temperaturas pintada no mapa, com as bolinhas menores. */
   modo: "pontos" | "calor";
 }
 
@@ -55,29 +56,26 @@ export function Mapa({ linhas, modo }: Props) {
   const [escolhido, setEscolhido] = useState<string | null>(null);
   const selecionada = linhas.find((l) => l.refugio.id === escolhido) ?? linhas[0]!;
   const l = selecionada.refugio.leitura;
-  const atual = selecionada.status === "online";
+  const t = temperaturaAtual(selecionada);
+  const atencao = precisamDeAtencao(linhas);
+  const escuro = useTemaEscuro();
 
   const caixa = useRef<HTMLDivElement>(null);
   const mapa = useRef<L.Map | null>(null);
   const camada = useRef<L.LayerGroup | null>(null);
   const marcadores = useRef(new Map<string, L.Marker>());
-  const aoEscolher = useRef(setEscolhido);
   // As linhas são recalculadas a cada desenho; o mapa só se refaz quando os refúgios mostrados mudam de fato.
   const chave = linhas.map((x) => x.refugio.id).join(",");
+  // O que muda a bolinha (nível, estado ou temperatura), para ela acompanhar a releitura sem piscar à toa.
+  const estados = linhas.map((x) => `${x.refugio.id}:${x.status}:${x.nivel}:${temperaturaAtual(x)}`).join("|");
+
+  const verACidade = () => mapa.current?.flyToBounds(L.latLngBounds(PARTE_URBANA), { padding: [16, 16], duration: 0.9 });
 
   // Cria o mapa uma vez e o desfaz ao sair da tela.
   useEffect(() => {
-    const m = L.map(caixa.current!, { zoomControl: true, attributionControl: true }).setView([POSICAO_PADRAO.latitude, POSICAO_PADRAO.longitude], 13);
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a>',
-    }).addTo(m);
+    const m = criarMapaDeSantoAndre(caixa.current!);
     camada.current = L.layerGroup().addTo(m);
     mapa.current = m;
-    // Zoom baixo: só pontos coloridos; zoom alto: cartões com temperatura e nome.
-    const ajustarZoom = () => caixa.current?.classList.toggle("mapa-afastado", m.getZoom() < ZOOM_DOS_CARTOES);
-    m.on("zoomend", ajustarZoom);
-    ajustarZoom();
     const mapaMarcadores = marcadores.current;
     return () => {
       m.remove();
@@ -87,32 +85,30 @@ export function Mapa({ linhas, modo }: Props) {
     };
   }, []);
 
-  // Um marcador por refúgio (de novo quando os filtros mudam), nas coordenadas dos dados; o mapa enquadra todos.
+  // Uma bolinha por refúgio (de novo quando os filtros ou os estados mudam), nas coordenadas dos dados.
   useEffect(() => {
     const m = mapa.current;
     const grupo = camada.current;
     if (!m || !grupo) return;
     grupo.clearLayers();
     marcadores.current.clear();
-    for (const x of linhas) {
-      const marcador = L.marker([x.refugio.latitude, x.refugio.longitude], {
-        icon: iconeDoMarcador(x),
-        keyboard: true,
-        alt: descricaoDoMarcador(x),
-        title: descricaoDoMarcador(x),
+    linhas.forEach((x, ordem) => {
+      const rotulo = `${x.refugio.nome}, ${x.refugio.bairro}: ${resumoDe(x)}`;
+      const marcador = L.marker([x.refugio.latitude, x.refugio.longitude], { icon: iconeDoMarcador(x, ordem), keyboard: true, riseOnHover: true });
+      marcador.on("click", () => {
+        setEscolhido(x.refugio.id);
+        m.flyTo(marcador.getLatLng(), Math.max(m.getZoom(), 14.5), { duration: 0.9 });
       });
-      marcador.on("click", () => aoEscolher.current(x.refugio.id));
       marcador.addTo(grupo);
       const el = marcador.getElement();
       el?.setAttribute("role", "button");
-      el?.setAttribute("aria-label", descricaoDoMarcador(x));
+      el?.setAttribute("aria-label", rotulo);
       marcadores.current.set(x.refugio.id, marcador);
-    }
+    });
     m.invalidateSize(); // a caixa pode ter acabado de aparecer; sem isso o enquadramento usa um tamanho errado
-    m.fitBounds(L.latLngBounds(linhas.map((x) => [x.refugio.latitude, x.refugio.longitude] as [number, number])), { padding: [40, 40], maxZoom: 15 });
-  }, [chave]);
+  }, [estados]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // No modo calor, uma camada com a média das temperaturas fica sob os marcadores.
+  // No modo calor, uma camada com a média das temperaturas fica sob o limite e as bolinhas.
   useEffect(() => {
     const m = mapa.current;
     if (!m || modo !== "calor") return;
@@ -120,22 +116,26 @@ export function Mapa({ linhas, modo }: Props) {
     return () => {
       calor.remove();
     };
-  }, [chave, modo]); // eslint-disable-line react-hooks/exhaustive-deps // eslint-disable-line react-hooks/exhaustive-deps
+  }, [estados, modo, escuro]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // O marcador escolhido ganha destaque (só a classe muda, para o foco do teclado não se perder).
+  // A escolhida ganha destaque (só a classe muda, para o foco do teclado não se perder).
   useEffect(() => {
     for (const [id, marcador] of marcadores.current) {
       const el = marcador.getElement();
-      el?.querySelector(".marcador")?.classList.toggle("marcador-escolhido", id === selecionada.refugio.id);
-      el?.setAttribute("aria-pressed", String(id === selecionada.refugio.id));
-      el?.style.setProperty("z-index", id === selecionada.refugio.id ? "1000" : "");
+      const ativo = id === escolhido;
+      el?.querySelector(".ponto")?.classList.toggle("ponto-escolhido", ativo);
+      el?.setAttribute("aria-pressed", String(ativo));
+      marcador.setZIndexOffset(ativo ? 1000 : 0);
     }
-  }, [selecionada.refugio.id, chave]);
+  }, [escolhido, estados, chave]);
 
   return (
     <div className="mapa-layout">
       <div>
-        <div className={modo === "calor" ? "mapa mapa-calor" : "mapa"} ref={caixa} role="region" aria-label={modo === "calor" ? "Mapa de calor dos refúgios" : "Mapa dos refúgios"} />
+        <div className="mapa-moldura">
+          <div className="mapa" data-modo={modo} ref={caixa} role="region" aria-label={modo === "calor" ? "Mapa de calor de Santo André" : "Mapa dos refúgios em Santo André"} />
+          <button type="button" className="mapa-cidade painel-texto-tabela-forte" onClick={() => { setEscolhido(null); verACidade(); }}>Ver a cidade</button>
+        </div>
         {modo === "calor" ? (
           <div className="legenda-calor painel-texto-tabela">
             <span className="legenda-calor-barra" aria-hidden="true" />
@@ -144,50 +144,63 @@ export function Mapa({ linhas, modo }: Props) {
             <span>{LEGENDA_CALOR.grave}</span>
             <p className="apoio">{LEGENDA_CALOR.nota}</p>
           </div>
-        ) : null}
-        <ul className="legenda painel-texto-tabela" aria-label="Legenda do mapa">
-          <li><span className="legenda-ponto legenda-confortavel" />Confortável</li>
-          <li><span className="legenda-ponto legenda-atencao" />Atenção (≥ 29 °C ou umidade &lt; 40%)</li>
-          <li><span className="legenda-ponto legenda-grave" />Grave (≥ 32 °C ou umidade &lt; 30%)</li>
-          <li><span className="legenda-ponto legenda-sem-nivel" />Sem comunicação ou falha de sensor</li>
-        </ul>
+        ) : (
+          <ul className="legenda painel-texto-tabela" aria-label="Legenda do mapa">
+            {(["confortavel", "atencao", "grave", "sem"] as const).map((n) => (
+              <li key={n}>
+                <span className={`ponto ponto-legenda ponto-${n === "sem" ? "sem-nivel" : n}`} aria-hidden="true">
+                  <span className="ponto-bola"><svg viewBox="0 0 16 16" dangerouslySetInnerHTML={{ __html: DESENHO_DO_NIVEL[n] }} /></span>
+                </span>
+                {n === "sem" ? "Sem leitura atual" : ROTULO_NIVEL[n]}
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
 
       <aside className="mapa-lado">
-        <section className="cartao" aria-label="Refúgio selecionado no mapa">
+        <section className="cartao mapa-ficha" aria-label="Refúgio selecionado no mapa" aria-live="polite" key={selecionada.refugio.id}>
           <div className="cartao-topo">
-            <p className="painel-texto-sobrelinha sobrelinha">Selecionado no mapa</p>
+            <p className="painel-texto-tabela apoio">{selecionada.refugio.bairro}</p>
             <SeloNivel nivel={selecionada.nivel} />
           </div>
           <h2 className="painel-texto-secao">{selecionada.refugio.nome}</h2>
-          <p className="painel-texto-tabela apoio">{selecionada.refugio.bairro}</p>
-          <dl className="medidas painel-texto-tabela">
-            <div><dt>No refúgio</dt><dd className="painel-texto-corpo-forte">{atual && l?.temperatura_c != null ? `${formatarNumero(l.temperatura_c)} °C` : "—"}</dd></div>
-            <div><dt>Na rua</dt><dd className="painel-texto-corpo-forte">{atual && l?.temperatura_rua_c != null ? `${formatarNumero(l.temperatura_rua_c)} °C` : "—"}</dd></div>
-            <div><dt>Umidade</dt><dd className="painel-texto-corpo-forte">{atual && l?.umidade_pct != null ? `${l.umidade_pct}%` : "—"}</dd></div>
-          </dl>
-          <p className="painel-texto-tabela apoio">
-            <SeloStatus status={selecionada.status} /> {selecionada.dispositivo.id} · última leitura {l ? horaDe(l.coletada_em) : "—"}
-            {selecionada.desatualizada ? " (desatualizada)" : ""}
-          </p>
+          <p className="painel-texto-indicador">{t === null ? "—" : `${formatarNumero(t)} °C`}</p>
+          {t === null ? (
+            <p className="painel-texto-tabela"><SeloStatus status={selecionada.status} /></p>
+          ) : (
+            <p className="painel-texto-tabela apoio">
+              {l?.temperatura_rua_c != null ? `Na rua ${formatarNumero(l.temperatura_rua_c)} °C · ` : ""}
+              {l?.umidade_pct != null ? `umidade ${formatarNumero(l.umidade_pct, 0)}%` : ""}
+            </p>
+          )}
+          <p className="painel-texto-tabela apoio">Última leitura {l ? horaDe(l.coletada_em) : "—"}{selecionada.desatualizada ? " (desatualizada)" : ""}</p>
           <a className="botao botao-primario painel-texto-corpo-forte" href={`#/refugios/${selecionada.refugio.id}`}>
             Ver detalhes do refúgio
           </a>
         </section>
 
-        <section className="cartao" aria-labelledby="titulo-atencao">
-          <h2 id="titulo-atencao" className="painel-texto-corpo-forte">Precisam de atenção agora</h2>
-          <ul className="lista-atencao">
-            {precisamDeAtencao(linhas).map((x) => (
-              <li key={x.refugio.id}>
-                <button type="button" className="lista-atencao-item" onClick={() => setEscolhido(x.refugio.id)}>
-                  <span className="painel-texto-tabela-forte">{x.refugio.nome}</span>
-                  <span className="painel-texto-tabela apoio">{motivoDeAtencao(x)}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </section>
+        {atencao.length ? (
+          <details className="cartao mapa-atencao">
+            <summary className="painel-texto-corpo-forte">Precisam de atenção agora ({atencao.length})</summary>
+            <ul className="lista-atencao">
+              {atencao.map((x) => (
+                <li key={x.refugio.id}>
+                  <button
+                    type="button" className="lista-atencao-item"
+                    onClick={() => {
+                      setEscolhido(x.refugio.id);
+                      mapa.current?.flyTo([x.refugio.latitude, x.refugio.longitude], 14.5, { duration: 0.9 });
+                    }}
+                  >
+                    <span className="painel-texto-tabela-forte">{x.refugio.nome}</span>
+                    <span className="painel-texto-tabela apoio">{motivoDeAtencao(x)}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </details>
+        ) : null}
       </aside>
     </div>
   );

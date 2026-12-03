@@ -50,7 +50,7 @@
 }
 
 .cabecalho-com-acoes h1 .selo {
-  font: 600 14px/20px Manrope, system-ui, sans-serif;
+  font: 600 14px/20px var(--fonte);
   letter-spacing: 0;
 }
 
@@ -187,82 +187,6 @@
   border: 1px solid var(--painel-cor-borda);
   border-radius: var(--painel-raio-medio);
 }
-
-/* O Leaflet posiciona o ícone; o cartão colorido fica centrado no ponto, dentro dele. */
-.marcador-leaflet {
-  background: transparent;
-  border: 0;
-}
-
-.marcador {
-  position: absolute;
-  display: grid;
-  justify-items: center;
-  gap: 2px;
-  width: max-content;
-  min-width: 64px;
-  max-width: 120px;
-  padding: 6px var(--painel-espaco-2);
-  border: 2px solid var(--painel-cor-superficie);
-  border-radius: var(--painel-raio-grande);
-  box-shadow: var(--sombra-2);
-  cursor: pointer;
-  transform: translate(-50%, -50%);
-  transition: transform var(--transicao);
-}
-
-.marcador-leaflet:hover .marcador,
-.marcador-escolhido {
-  transform: translate(-50%, -50%) scale(1.08);
-}
-
-.marcador-escolhido,
-.marcador-leaflet:focus-visible .marcador {
-  outline: 3px solid var(--painel-cor-foco);
-  outline-offset: 3px;
-}
-
-.marcador-leaflet:focus-visible {
-  outline: none;
-}
-
-.marcador-nome {
-  max-width: 110px;
-  font-size: 11px;
-  line-height: 13px;
-  text-align: center;
-}
-
-.marcador-confortavel { background: var(--painel-cor-confortavel); color: var(--painel-cor-sobre-confortavel); }
-.marcador-atencao { background: var(--painel-cor-atencao); color: var(--painel-cor-sobre-atencao); }
-.marcador-grave { background: var(--painel-cor-grave); color: var(--painel-cor-sobre-grave); }
-.marcador-sem-nivel { background: var(--painel-cor-sem-nivel); color: var(--painel-cor-sobre-sem-nivel); }
-
-.legenda {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--painel-espaco-2) var(--painel-espaco-4);
-  margin: var(--painel-espaco-3) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.legenda li {
-  display: flex;
-  align-items: center;
-  gap: var(--painel-espaco-2);
-}
-
-.legenda-ponto {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-}
-
-.legenda-confortavel { background: var(--painel-cor-confortavel); }
-.legenda-atencao { background: var(--painel-cor-atencao); }
-.legenda-grave { background: var(--painel-cor-grave); }
-.legenda-sem-nivel { background: var(--painel-cor-sem-nivel); }
 
 .mapa-lado {
   display: grid;
@@ -452,29 +376,6 @@
   .campo-filtro {
     flex: 1 1 160px;
   }
-}
-
-/* Zoom baixo (e modo calor): o marcador vira um ponto só com a cor; o texto continua no rótulo para leitor de tela. */
-.mapa-afastado .marcador,
-.mapa-calor .marcador {
-  gap: 0;
-  width: 20px;
-  min-width: 0;
-  height: 20px;
-  padding: 0;
-  border-radius: 50%;
-}
-
-.mapa-afastado .marcador-temp,
-.mapa-afastado .marcador-nome,
-.mapa-calor .marcador-temp,
-.mapa-calor .marcador-nome {
-  display: none;
-}
-
-.mapa-afastado .marcador-escolhido,
-.mapa-calor .marcador-escolhido {
-  transform: translate(-50%, -50%) scale(1.3);
 }
 
 /* Legenda do mapa de calor: a rampa de cores e o que ela quer dizer. */

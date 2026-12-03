@@ -107,6 +107,8 @@ export interface Usuario {
   /** Endereço fictício em domínio de exemplo, como `consulta@exemplo.invalid`. */
   email: string;
   perfil: Perfil;
+  /** A administração geral: edita e exclui as outras administrações. */
+  geral?: boolean;
 }
 
 /** Histórico de leituras por refúgio, em ordem cronológica (RN10). */

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { AGORA, historico } from "@solaris/compartilhado";
-import { dataCompleta, duracao, duracaoDeHoras, falhasNoPeriodo, janelaDe, leiturasNoPeriodo, ocorrencias, primeiroDia, resumir, ultimoDia, valorDe } from "./logica.ts";
+import { csvDoHistorico, dataCompleta, duracao, duracaoDeHoras, falhasNoPeriodo, janelaDe, leiturasNoPeriodo, ocorrencias, primeiroDia, resumir, ultimoDia, valorDe } from "./logica.ts";
 
 const semana = janelaDe("7d", "", "")!;
 
@@ -112,5 +112,16 @@ describe("formatação", () => {
     expect(duracao(120)).toBe("2 h");
     expect(duracao(0)).toBe("0 h");
     expect(duracaoDeHoras(1.5)).toBe("1 h 30 min");
+  });
+});
+
+describe("exportar o histórico", () => {
+  it("usa o horário de Brasília e deixa vazio o que não foi medido", () => {
+    const linhas = csvDoHistorico("Praça", [
+      { coletada_em: "2026-10-30T01:05:00Z", temperatura_c: 25.4, umidade_pct: 60, temperatura_rua_c: -0.5, estado_operacional: "em_operacao" },
+      { coletada_em: "2026-10-30T02:05:00Z", temperatura_c: null, umidade_pct: null, estado_operacional: "falha_sensor" },
+    ]).split("\r\n");
+    expect(linhas[1]).toBe('"29/10/2026";"22:05";"Praça";"25,4";"60";"-0,5";"Em operação"');
+    expect(linhas[2]).toBe('"29/10/2026";"23:05";"Praça";"";"";"";"Falha de sensor"');
   });
 });

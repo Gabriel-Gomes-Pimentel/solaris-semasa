@@ -1,11 +1,12 @@
 /**
- * Ponto de entrada do servidor do Solaris (README.md desta pasta): o broker MQTT dos dispositivos (porta MQTT_PORTA, 8883 com TLS) e a
- * API do painel (HTTP_PORTA). Precisa de SUPABASE_URL e SUPABASE_SECRET_KEY no .env. Nenhum valor do .env é impresso.
+ * Ponto de entrada do servidor do Solaris (README.md desta pasta): o broker MQTT dos dispositivos (porta MQTT_PORTA, 8883 com TLS), a
+ * API do painel (HTTP_PORTA) e o alerta de manutenção (`alerta.mjs`). Precisa de SUPABASE_URL e SUPABASE_SECRET_KEY no .env. Nenhum valor do .env é impresso.
  */
 import { readFileSync } from "node:fs";
 import { createServer as http } from "node:http";
 import { createServer as tcp } from "node:net";
 import { createServer as tls } from "node:tls";
+import { criarCanais, criarVigia } from "./alerta.mjs";
 import { criarBanco } from "./banco.mjs";
 import { criarBroker } from "./mqtt.mjs";
 import { criarRotas } from "./usuarios.mjs";
@@ -33,6 +34,16 @@ const broker = await criarBroker({
 const portaMqtt = Number(env.MQTT_PORTA || (comTls ? 8883 : 1883));
 const mqtt = comTls ? tls({ cert: readFileSync(env.TLS_CERT), key: readFileSync(env.TLS_KEY) }, broker.handle) : tcp(broker.handle);
 mqtt.listen(portaMqtt, () => console.log(`${hora()} MQTT${comTls ? "S" : ""} na porta ${portaMqtt}`));
+
+// Alerta de manutenção: só liga com algum canal configurado, para um servidor sem essa configuração não abrir chamados no banco.
+const canais = criarCanais(env).filter((c) => c.configurado);
+const logDoAlerta = (t) => console.log(`${hora()} alerta ${t}`);
+if (canais.length) {
+  const vigia = criarVigia({ banco, canais, log: logDoAlerta });
+  logDoAlerta(`ligado: ${canais.map((c) => c.nome).join(" e ")}`);
+  vigia.conferir();
+  setInterval(() => vigia.conferir(), 15_000);
+} else logDoAlerta("desligado: nenhum canal configurado no .env");
 
 const origens = (env.ORIGENS_PERMITIDAS || "http://localhost:5173").split(",").map((o) => o.trim()).filter(Boolean);
 const rotear = criarRotas({ banco, origens });

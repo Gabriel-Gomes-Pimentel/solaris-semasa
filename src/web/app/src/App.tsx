@@ -16,7 +16,7 @@
  * As abas da barra inferior navegam (card #77): Refúgios, Sobre e Instalar (no app instalado, Compartilhar).
  * A aba aberta é só um estado desta tela, sem mexer no endereço da página (RN18).
  */
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   AGORA,
   POSICAO_PADRAO,
@@ -28,6 +28,9 @@ import {
   type Posicao,
 } from "@solaris/compartilhado";
 import iconeInstalar from "./assets/icone-instalar-faixa.svg";
+import { foto, quaisMudaram } from "./atualizacao.ts";
+import { Atualizacao, type EstadoAtualizacao } from "./componentes/Atualizacao.tsx";
+import { Abertura } from "./componentes/Abertura.tsx";
 import { DetalheRefugio } from "./componentes/DetalheRefugio.tsx";
 import { EscolherBairro } from "./componentes/EscolherBairro.tsx";
 import { Carregando, ListaVazia } from "./componentes/Estados.tsx";
@@ -37,7 +40,7 @@ import { ListaRefugios } from "./componentes/ListaRefugios.tsx";
 import { Mapa } from "./componentes/Mapa.tsx";
 import { Compartilhar, Instalar, Sobre } from "./componentes/Instalacao.tsx";
 import { AvisoOficial, BarraInferior, Cabecalho, ProvedorNavegacao, useNavegacao, type Aba } from "./componentes/Moldura.tsx";
-import { MODO_BANCO, carregarDoBanco } from "./dados/banco.ts";
+import { MODO_BANCO, carregarDoBanco, statusDoBanco } from "./dados/banco.ts";
 import { estaInstalado } from "./instalacao.ts";
 import { montarItens } from "./itens.ts";
 import { useSemConexao } from "./useConexao.ts";
@@ -66,6 +69,9 @@ const SEM_FILTROS: FiltrosRefugio = { abertos: false, tipo: null };
  */
 const ESPERA_CARREGAMENTO_MS = 600;
 
+/** Quanto tempo a linha que mudou fica destacada. */
+const DESTAQUE_MS = 4000;
+
 /**
  * Etapas da posição (card #72): a pergunta do primeiro acesso, a leitura em andamento, a escolha do bairro
  * (recusou ou falhou) e a lista.
@@ -78,6 +84,7 @@ export function App() {
   const navegacao = useMemo(() => ({ aba, instalado, irPara: setAba }), [aba, instalado]);
   return (
     <ProvedorNavegacao value={navegacao}>
+      <Abertura />
       <Principal />
     </ProvedorNavegacao>
   );
@@ -104,26 +111,54 @@ function Principal() {
   const [dadoGuardado, setDadoGuardado] = useState(false);
   // Releitura a cada 10 s (o dispositivo envia a cada 30 s): a tela acompanha o banco sem fechar nem recarregar o app.
   const [, setRelida] = useState(0);
+  /** Refúgios que mudaram na última releitura: ficam destacados por um instante. */
+  const [mudaram, setMudaram] = useState<ReadonlySet<string>>(new Set());
+  const [atualizando, setAtualizando] = useState(false);
+  const [falhou, setFalhou] = useState(false);
+  const jaLeu = useRef(false);
+  // A releitura automática e o botão usam o mesmo pedido: nunca há dois ao mesmo tempo.
+  const emCurso = useRef<Promise<boolean> | null>(null);
+  const fimDoDestaque = useRef<number>();
+  const ler = useCallback((): Promise<boolean> => {
+    emCurso.current ??= (async () => {
+      const antes = foto(refugios, statusDoBanco);
+      const origem = await carregarDoBanco();
+      const novas = jaLeu.current ? quaisMudaram(antes, foto(refugios, statusDoBanco)) : new Set<string>();
+      jaLeu.current = true;
+      if (novas.size) {
+        setMudaram(novas);
+        window.clearTimeout(fimDoDestaque.current);
+        fimDoDestaque.current = window.setTimeout(() => setMudaram(new Set()), DESTAQUE_MS);
+      }
+      setDadoGuardado(origem !== "banco");
+      if (origem === "banco") setFalhou(false);
+      setDadosProntos(true);
+      setRelida((n) => n + 1);
+      return origem === "banco";
+    })().finally(() => {
+      emCurso.current = null;
+    });
+    return emCurso.current;
+  }, []);
   useEffect(() => {
     if (!MODO_BANCO) return;
-    let ativo = true;
-    const ler = () =>
-      carregarDoBanco().then((origem) => {
-        if (!ativo) return;
-        setDadoGuardado(origem !== "banco");
-        setDadosProntos(true);
-        setRelida((n) => n + 1);
-      });
     void ler();
     const id = window.setInterval(() => {
       if (!document.hidden) void ler();
     }, 10_000);
-    return () => {
-      ativo = false;
-      window.clearInterval(id);
-    };
-  }, []);
+    return () => window.clearInterval(id);
+  }, [ler]);
+  async function atualizarAgora() {
+    setAtualizando(true);
+    setFalhou(false);
+    const deuCerto = await ler();
+    setAtualizando(false);
+    setFalhou(!deuCerto);
+  }
   const semConexao = useSemConexao() || dadoGuardado;
+  const atualizacao: EstadoAtualizacao = {
+    hora: horaDe(AGORA), confirmado: !semConexao, atualizando, falhou, aoAtualizar: MODO_BANCO ? atualizarAgora : undefined,
+  };
   /** Refúgio selecionado no mapa ou na lista. */
   const [selecionado, setSelecionado] = useState<string | null>(null);
   const posicao = bairro ?? posicaoAparelho ?? POSICAO_PADRAO;
@@ -228,7 +263,7 @@ function Principal() {
   // Detalhe do refúgio (Figma A3 e A4, card #74): ocupa a tela toda; "Voltar" devolve à lista.
   const itemAberto = aberto ? itens.find((i) => i.refugio.id === aberto) : undefined;
   if (itemAberto) {
-    return <DetalheRefugio item={itemAberto} todos={montarItens(refugios, SEM_FILTROS, posicao, AGORA)} agora={AGORA} semConexao={semConexao} aoVoltar={() => setAberto(null)} />;
+    return <DetalheRefugio item={itemAberto} todos={montarItens(refugios, SEM_FILTROS, posicao, AGORA)} agora={AGORA} semConexao={semConexao} atualizacao={atualizacao} mudou={mudaram.has(itemAberto.refugio.id)} aoVoltar={() => setAberto(null)} />;
   }
 
   // Lista vazia (Figma 93:524): sem o contexto do cabeçalho, a faixa de instalação e o "Escolher bairro".
@@ -236,7 +271,7 @@ function Principal() {
 
   return (
     <div className="tela">
-      <Cabecalho contexto={vazia ? undefined : bairro ? `Perto de ${bairro.nome}` : "Perto de você"} />
+      <Cabecalho contexto={vazia ? undefined : bairro ? `Perto de ${bairro.nome}` : "Perto de você"} aoTrocarBairro={() => setEscolhendoBairro(true)} />
       <main className="conteudo">
         {semConexao && (
           <p className="faixa-sem-internet app-texto-apoio-forte" role="status">
@@ -246,19 +281,7 @@ function Principal() {
         {!vazia && !instalado && <FaixaInstalar />}
         <div className="titulo">
           <h1 className="app-texto-titulo">Refúgios perto de você</h1>
-          <div className="titulo-linha">
-            <span className="apoio app-texto-apoio">Atualizado {horaDe(AGORA)}</span>
-            {!vazia && (
-              <button
-                type="button"
-                className="link app-texto-apoio-forte"
-                aria-haspopup="dialog"
-                onClick={() => setEscolhendoBairro(true)}
-              >
-                {bairro ? "Trocar bairro" : "Escolher bairro"}
-              </button>
-            )}
-          </div>
+          <Atualizacao {...atualizacao} />
         </div>
         <Mapa itens={itens} posicao={posicao} selecionado={selecionadoVisivel} aoSelecionar={setSelecionado} calor={calor && !semConexao} />
         <Filtros filtros={filtros} aoMudar={setFiltros} calor={calor && !semConexao} aoMudarCalor={semConexao ? undefined : setCalor} />
@@ -266,7 +289,7 @@ function Principal() {
           <>
             <div className="lista-titulo app-texto-rotulo">
               <span>Mais perto primeiro</span>
-              <span>{itens.length} refúgios</span>
+              <span>{itens.length === 1 ? "1 refúgio" : `${itens.length} refúgios`}</span>
             </div>
             <ListaRefugios
               // Trocar o bairro recomeça a lista do topo (do mais perto).
@@ -277,6 +300,7 @@ function Principal() {
               aoSelecionar={setSelecionado}
               aoAbrir={abrir}
               semConexao={semConexao}
+              mudaram={mudaram}
             />
           </>
         ) : (
