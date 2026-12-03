@@ -3,7 +3,7 @@
 Um processo Node que guarda a **chave secreta do Supabase** (que não pode ir para o navegador nem para o dispositivo) e faz dois trabalhos:
 
 1. **Recebe as mensagens MQTT dos dispositivos (ESP32)** e grava as leituras no banco, só se o dispositivo for um dos nossos (RF009, RF010, RF012, RF013).
-2. **Gerencia os usuários do painel**, pela API administrativa do Supabase, quando quem pede é administração ativa (RN12): cadastra (`POST /api/usuarios`), edita nome, e-mail e perfil (`PATCH /api/usuarios/<id>`) e exclui (`DELETE /api/usuarios/<id>`). Conta de administração não pode ser excluída e nela só o nome muda; a regra também está no banco (`acesso.sql`, migração `003`).
+2. **Gerencia os usuários do painel**, pela API administrativa do Supabase, quando quem pede é administração ativa (RN12): cadastra (`POST /api/usuarios`), edita nome, e-mail e perfil (`PATCH /api/usuarios/<id>`) e exclui (`DELETE /api/usuarios/<id>`). Conta de administração não pode ser excluída e nela só o nome muda; a regra também está no banco (`acesso.sql`, migração `003`). A **administração geral** é a exceção: edita e exclui as outras contas de administração (a dela é protegida de todos).
 
 O dashboard continua sendo um site estático. Ele **não** recebe nem grava as leituras: elas chegam aqui e entram no banco, e o dashboard as lê do banco como lê o resto.
 

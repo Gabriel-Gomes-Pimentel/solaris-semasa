@@ -1,6 +1,6 @@
 /**
  * Gestão de usuários (só administração, RN12): a lista de quem tem acesso (`#/usuarios`), o cadastro (`#/usuarios/novo`) e a edição
- * (`#/usuarios/<id>`). Conta de administração não pode ser excluída e nela só o nome muda. A pessoa troca a própria senha em
+ * (`#/usuarios/<id>`). Em conta de administração só o nome muda e ela não é excluída, salvo pela administração geral. A pessoa troca a própria senha em
  * Configurações. Só funciona com o banco ligado (o login simulado não tem cadastro).
  */
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
@@ -207,7 +207,7 @@ function Formulario({ alvo, sessao, aoMudarNome }: { alvo: Usuario | null; sessa
           ))}
         </fieldset>
         {protegida ? (
-          <p className="painel-texto-tabela apoio">Conta de administração é protegida: só o nome pode ser alterado, e ela não pode ser excluída.</p>
+          <p className="painel-texto-tabela apoio">Conta protegida: só o nome pode ser alterado, e ela não pode ser excluída.</p>
         ) : f.perfil === "administracao" && !souGeral ? (
           <p className="confirmacao painel-texto-tabela" role="status">Atenção: depois de salvar como administração, só a administração geral poderá excluir a conta ou voltá-la para consulta.</p>
         ) : null}
