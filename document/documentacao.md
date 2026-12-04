@@ -17,6 +17,12 @@
 
 <img src="../assets/inteli.png">
 
+## Histórico de revisões
+
+| Data | Referência | Alteração |
+|---|---|---|
+| 04/12/2026 | #274, #109 | Visão de tecnologia da v04 e síntese dos ensaios da Sprint 4. |
+
 ## Sumário
 
 [1. Introdução](#c1)
@@ -1003,41 +1009,43 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 &emsp;A Seção 3.3.5 mostra o que cada bloco faz e como a medição chega à gestão e à população, sem depender do modelo de cada peça. Esta seção usa os mesmos blocos e acrescenta o que só a visão de tecnologia informa, que é o modelo de cada componente, a versão de cada programa, os pinos, os endereços e os protocolos das ligações e os tempos definidos no firmware. Assim, quem precisar trocar uma peça ou repetir um teste encontra aqui o produto exato e o valor que deve conferir.
 
-&emsp;O vídeo de explicação da arquitetura do protótipo, com 8 minutos, percorre a Figura 13 e os componentes da Tabela 14, a função do microcontrolador, dos sensores, dos displays e dos LEDs, o broker MQTT, o dashboard e o app, as ligações com fio e sem fio com o protocolo de cada uma, as mensagens MQTT enviadas e recebidas pelo ESP32 e uma interação completa, do botão até a tela. Ele está disponível no Google Drive, com acesso por link: [vídeo da arquitetura do protótipo](https://drive.google.com/file/d/1nAD09d_67X2kKQVIpenQqaBI4ADiDa6b/view?usp=sharing).
+&emsp;O [vídeo da arquitetura do protótipo](https://drive.google.com/file/d/1nAD09d_67X2kKQVIpenQqaBI4ADiDa6b/view?usp=sharing) complementa esta seção. A Figura 13 representa a v04.
 
 #### Diagrama de blocos na visão de tecnologia
 
-&emsp;A Figura 13 mostra a arquitetura do protótipo na visão de tecnologia. Cada bloco traz o nome usado na Tabela 14, o modelo ou a tecnologia e a função no sistema, e cada ligação indica o meio, o protocolo e, quando existe, o pino ou o endereço. As linhas cheias são ligações com fio, e as tracejadas, ligações sem fio ou pela rede. O bloco de contorno tracejado reúne a alimentação pela tomada e pela bateria, que está no esquema elétrico, mas ainda não foi testada.
+&emsp;A Figura 13 mostra a arquitetura do protótipo na visão de tecnologia. Cada bloco traz o nome usado na Tabela 14, o modelo ou a tecnologia e a função no sistema, e cada ligação indica o meio, o protocolo e, quando existe, o pino ou o endereço. As linhas cheias indicam ligação física ou fluxo interno do servidor. As tracejadas indicam comunicação sem fio ou pela rede. O bloco de contorno tracejado reúne a alimentação pela tomada e pela bateria, que está no esquema elétrico, mas ainda não foi testada.
 
-&emsp;A Figura 13 é uma versão do diagrama de blocos da Figura 12, da Seção 3.3.5, com quatro mudanças. Cada bloco passou a trazer o modelo ou a tecnologia, como a biblioteca Aedes no broker e o React no dashboard. O bloco Plataforma foi dividido em Broker MQTT do Solaris e Banco de dados Supabase, porque são tecnologias diferentes, ligadas por HTTPS. Entraram os componentes que a Figura 12 não mostrava, que são o botão, o cabo micro-USB, a alimentação prevista, a protoboard com os fios, a antena, a rede Wi-Fi e as bibliotecas do firmware. Por fim, cada ligação passou a indicar o protocolo, e as ligações com o ESP32 também indicam o pino e o endereço. A solução não tem atuador, e por isso o diagrama não tem bloco desse tipo.
+&emsp;A Figura 13 detalha a Figura 12 com os componentes e protocolos da v04. A API HTTP e o broker MQTT rodam no mesmo servidor. A figura separa os fluxos de telemetria, consulta ao banco, administração e alertas.
 
 <p align="center">Figura 13 – Diagrama de blocos da arquitetura do protótipo na visão de tecnologia</p>
-<p align="center"><img src="assets/arquitetura/diagrama-blocos-tecnologia.png" alt="Diagrama de blocos com o ESP32 DevKit no centro, ligado por fio ao AHT10 por I2C, ao GPS NEO-6M por UART, marcado como experimento, ao botão, ao cabo micro-USB, ao LCD 16x2 e ao OLED SSD1306 por I2C e aos LEDs por saídas digitais; a alimentação pela tomada e pela bateria aparece tracejada, como não testada; pela antena e pela rede Wi-Fi, o ESP32 troca mensagens MQTT com o broker Aedes, que grava as leituras no Supabase por HTTPS, e o Supabase atende o dashboard e o app" width="70%"></p>
-<p align="center">Fonte: Autoria própria, com base no firmware sprint-03_esp32_v03, no código de src/servidor e de src/web e na Tabela 14.</p>
+<p align="center"><img src="assets/arquitetura/diagrama-blocos-tecnologia.png" alt="Arquitetura v04: ESP32 com AHT10, HC-SR04, GPS experimental, dois botões, LCD, OLED e LEDs. O servidor reúne broker MQTT, API HTTP e alertas por e-mail e push. O dashboard e o app consultam o Supabase." width="100%"></p>
+<p align="center">Fonte: Autoria própria, com base no firmware sprint-04_esp32_v04, no código de src/servidor e de src/web e na Tabela 14.</p>
 
 #### Componentes do protótipo
 
-&emsp;Cada componente do protótipo tem uma função no sistema e especificações que limitam o que ele pode medir, processar ou comunicar. As especificações de catálogo vêm da documentação dos fabricantes ou dos fornecedores. Os tempos e o comportamento vêm do firmware sprint-03_esp32_v03, que é o programa gravado no protótipo. O I2C e a UART, citados adiante, são formas de comunicação serial com fio. No I2C, cada componente responde por um endereço no mesmo par de fios, e na UART dois equipamentos trocam dados diretamente. A Tabela 14 reúne o microcontrolador, os sensores, as saídas, a alimentação, a rede e os programas que recebem, guardam e mostram as leituras.
+&emsp;A Tabela 14 reúne os componentes da Figura 13. Os dados de catálogo descrevem as peças. Os pinos, os tempos e as regras de operação descrevem a v04.
 
 <p align="center">Tabela 14 – Componentes do protótipo</p>
 
 | Componente | Descrição | Tipo |
 |---|---|---|
-| ESP32 DevKit, com o módulo ESP-32U | Executa o firmware e reúne as funções de medir, decidir, mostrar e comunicar. A cada 2 s, lê o AHT10, verifica se a leitura é válida, classifica o nível de conforto pelas faixas da RN02 e atualiza o LCD e o OLED. Os LEDs acompanham o nível a cada passagem do laço principal, e os dados do GPS são lidos de forma contínua. A cada 30 s, com a rede e o horário disponíveis, publica a última leitura por Wi-Fi e MQTT. O chip tem processador Xtensa LX6 de 32 bits, com frequência de até 240 MHz, 448 KB de ROM, 520 KB de SRAM, Wi-Fi 802.11 b/g/n na faixa de 2,4 GHz, duas interfaces I2C e três interfaces UART (ESPRESSIF SYSTEMS, 2026). As duas interfaces I2C estão em uso, uma com o AHT10 e o LCD e outra com o OLED. | Microcontrolador |
+| ESP32 DevKit, com módulo ESP-32U | Executa a v04. Lê o AHT10 a cada 2 s, classifica o conforto pela RN02, comanda as saídas, recebe os botões e mede a distância com o HC-SR04. Mantém a UART do GPS e publica a última leitura por MQTT, normalmente a cada 30 s. Chip Xtensa LX6 de 32 bits, até 240 MHz, com Wi-Fi de 2,4 GHz (ESPRESSIF SYSTEMS, 2026). | Microcontrolador |
 | AHT10 | Mede a temperatura e a umidade relativa do ar, que são a entrada da classificação de conforto da RN02. O ESP32 lê as duas grandezas a cada 2 s. O sensor mede de −40 °C a +85 °C, com precisão típica de ±0,3 °C e resolução de 0,01 °C, e de 0% a 100% de umidade relativa, com precisão típica de ±2% e resolução de 0,024% (ASAIR, [s.d.]). A alimentação aceita vai de 1,8 V a 3,6 V (ASAIR, [s.d.]), e o protótipo usa 3,3 V. A comunicação é por I2C, no endereço fixo 0x38 (LINUX KERNEL ORGANIZATION, [s.d.]). Quando a leitura falha, o firmware indica a falha nas saídas e tenta reiniciar o sensor a cada 5 s. | Sensor |
 | GPS GY-GPS6MV2, com chip NEO-6M e antena | Recebe o sinal dos satélites e informa a latitude e a longitude do dispositivo ao ESP32. O chip tem receptor de 50 canais na frequência L1, atualiza a posição em até 5 Hz, tem precisão horizontal de 2,5 m e leva cerca de 32 s para obter a primeira posição em condições favoráveis (U-BLOX, 2010). A comunicação é por UART a 9600 baud, com mensagens de texto no padrão NMEA. O firmware aceita a posição quando ela é válida e tem menos de 5 s, e a mostra no Monitor Serial a cada 2 s. A posição não é publicada por MQTT, e a localização de cada refúgio vem do cadastro na plataforma (RF011). | Sensor em experimento |
 | LCD 16×2 com módulo I2C | Mostra a medição em texto para quem está no refúgio. A primeira linha traz a temperatura, com uma casa decimal, e a umidade, sem casa decimal, no formato T:28.6C U:52%. A segunda linha traz o nível por extenso, que pode ser CONFORTAVEL, ATENCAO, GRAVE ou FALHA SENSOR. Quando a leitura do AHT10 falha, a primeira linha mostra traços no lugar dos números. A tela tem 16 colunas e 2 linhas e é atualizada a cada 2 s. Ela divide com o AHT10 o barramento I2C dos pinos GPIO 22 e 23 e responde no endereço 0x27 ou 0x3F, conforme o módulo. | Display |
-| OLED de 0,96 pol. com controlador SSD1306 | Mostra a medição de forma resumida, com um rosto que muda conforme o nível (sorriso, neutro ou triste) e o nome do nível. A última linha informa a situação do botão, com ENTRADA:ON ou ENTRADA:OFF, e a confirmação do servidor, com SRV:OK por 60 s depois de cada confirmação recebida ou SRV:-- sem ela. O controlador SSD1306 comanda uma matriz de 128 × 64 pontos e aceita comunicação por I2C (SOLOMON SYSTECH, 2008). O OLED usa o segundo barramento I2C do ESP32, nos pinos GPIO 16 e 17, responde no endereço 0x3C ou 0x3D e também é atualizado a cada 2 s. | Display |
+| OLED de 0,96 pol. com controlador SSD1306 | Exibe só o rosto correspondente ao nível ou os olhos em X quando há falha do AHT10. Matriz de 128 × 64 pontos. Segundo I2C nos GPIO 16 e 17, endereço 0x3C ou 0x3D (SOLOMON SYSTECH, 2008). | Display |
 | LEDs de 5 mm verde, amarelo e vermelho | Repetem o nível em cores. O verde acende no nível confortável, o amarelo no de atenção e o vermelho no grave. Quando a leitura do AHT10 falha, o amarelo pisca a cada 400 ms. Cada LED é ligado a uma saída digital do ESP32, nos pinos GPIO 4 (verde), 2 (amarelo) e 15 (vermelho). | Sinalização visual |
 | Resistores de 220 Ω | Limitam a corrente de cada LED, com um resistor em série por LED, para proteger o LED e a saída do ESP32. | Componente passivo |
-| Botão momentâneo | Pede o envio imediato da leitura por MQTT, sem esperar o envio periódico de 30 s. O envio respeita o intervalo mínimo de 3 s entre publicações, que protege o limite de 20 mensagens por minuto do servidor. O botão fica entre o pino GPIO 27 e o GND, com o resistor de pull-up interno do ESP32, e o firmware só aceita a mudança depois de 50 ms de leitura estável. Na versão sprint-04_esp32_v04, o botão fica entre o GPIO 27 e o 3V3, com o resistor de pull-down interno, e um segundo botão, no GPIO 14, reinicia o ESP32. | Entrada digital |
+| Botões de envio e reinício | Entradas digitais, acionadas com 3,3 V, com pull-down interno e filtro de 50 ms. O GPIO 27 solicita publicação antecipada, com mínimo de 3 s entre envios. O GPIO 14 reinicia o ESP32. | Entradas digitais |
+| HC-SR04 | Mede distância pelo tempo do eco para controlar a interface local (RF033 e RN32). TRIG no GPIO 25. A entrada prevista para o eco é o GPIO 26. A proteção do sinal de 5 V precisa de confirmação em bancada. | Sensor digital |
 | Cabo micro-USB | Alimenta a placa com 5 V a partir do computador, grava o firmware e leva as mensagens do Monitor Serial, a 115200 baud. É a alimentação usada nos testes registrados. | Alimentação e comunicação serial |
-| Alimentação pela tomada e pela bateria | Faz parte do esquema elétrico v3, e a operação pela tomada, pela bateria e a troca entre elas ainda não foram testadas. O conector DC, o módulo comutador X801, o regulador T8L05 e o diodo zener aparecem na montagem fotografada. A fonte de 5 V S-360-60, o receptáculo de entrada da rede, as duas células 18650 e a chave ON-OFF aparecem só no esquema. Pela tomada, o receptáculo recebe a rede elétrica, e a fonte alimenta o circuito pelo conector DC. Pela bateria, duas células de lítio Samsung ICR18650-22P, de 3,7 V cada, formam cerca de 8 V, que o T8L05 reduz para 5 V. O X801 escolhe entre a tomada e a bateria, e a chave ON-OFF liga e desliga o dispositivo. O modelo e a função do zener não estão registrados, e a tensão do receptáculo precisa ser confirmada antes da ligação à rede. | Alimentação não testada |
+| Alimentação pela tomada e pela bateria | Arranjo previsto com fonte de 5 V, conector DC, duas células 18650, regulador de 5 V, diodo, X801 e chave ON-OFF. A comutação e a identificação da fonte e do diodo precisam de conferência. Os ensaios documentados usam USB. | Alimentação prevista |
 | Protoboard e fios jumper | Sustentam e ligam os componentes sem solda. São cerca de 20 fios, dos tipos macho-macho e macho-fêmea. | Montagem |
 | Antena externa de 2,4 GHz | Recebe e transmite o sinal de Wi-Fi do módulo ESP-32U, usado para publicar as leituras e acertar o relógio. Tem conector SMA. | Comunicação sem fio |
 | Rede Wi-Fi de 2,4 GHz | Liga o ESP32 ao broker MQTT e aos servidores de horário pool.ntp.org e time.google.com, que fornecem a data e a hora de cada leitura. O ESP32 usa o padrão 802.11 b/g/n e não se conecta a redes de 5 GHz. Sem rede, a medição e as telas continuam, e o firmware tenta reconectar a cada 10 s, mas as leituras desse período não são guardadas para envio posterior. | Rede |
 | Bibliotecas do firmware | A Adafruit_AHTX0 lê o AHT10, a LiquidCrystal_I2C escreve no LCD, a Adafruit_SSD1306 e a Adafruit_GFX desenham no OLED, a TinyGPSPlus interpreta as mensagens do GPS e a PubSubClient faz a comunicação MQTT. A PubSubClient usa o MQTT 3.1.1 e só publica com QoS 0, ou seja, sem confirmação de entrega pelo próprio protocolo (O’LEARY, [s.d.]). Por isso, a confirmação de registro chega em uma mensagem própria do servidor. As versões das bibliotecas não estão registradas no repositório. | Software embarcado |
-| Broker MQTT do Solaris | Programa em Node.js, a partir da versão 20.19, construído com a biblioteca Aedes 1.2.0, compatível com MQTT 3.1 e 3.1.1 (MOSCAJS, [s.d.]). Recebe a conexão de cada dispositivo, confere a chave dele, valida cada mensagem, grava a leitura no banco e devolve a confirmação no tópico do dispositivo. Nos testes, roda em um computador da rede local, na porta 1883 e sem TLS, modo que existe só para teste. | Servidor |
+| Broker MQTT e API HTTP do Solaris | Servidor Node.js com Aedes. Autentica o ESP32, valida a telemetria e confirma a gravação. A API atende operações administrativas do painel, como emitir ou revogar chaves. A conexão MQTT usada nos ensaios foi TCP local na porta 1883. | Servidor |
+| Alerta de manutenção, Resend e ntfy | O servidor consulta o estado no Supabase, abre ou encerra chamados e envia avisos por e-mail via Resend e por push via ntfy. | Notificações |
 | Banco de dados Supabase | Guarda as leituras, os cadastros de refúgios e de dispositivos e as contas de acesso. Cada projeto do Supabase tem um banco PostgreSQL completo (SUPABASE, [s.d.]b). O servidor grava as leituras validadas por HTTPS, com a biblioteca supabase-js 2.119.0. | Banco de dados em nuvem |
 | Dashboard | Interface web de quem trabalha na prefeitura, para acompanhar os refúgios, o histórico, os dispositivos e a manutenção, com login pelo Supabase. Usa React 18.3.1, Vite 7.3.7, TypeScript 5.9.3 e o mapa Leaflet 1.9.4. | Interface web |
 | App da população | Interface de quem procura um refúgio, com o refúgio mais próximo e o nível de conforto, só com consulta aos dados. Usa React 18.3.1, Vite 7.3.7 e React Leaflet 4.2.1, e é empacotado com o Capacitor 7.6.10 para instalação no Android. | Interface móvel |
@@ -1056,27 +1064,28 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 | Sensor | Grandeza | Unidade | Faixa | Precisão de catálogo | Coleta pelo ESP32 | Destino do dado |
 |---|---|---|---|---|---|---|
-| AHT10 | Temperatura do ar | °C | −40 a +85 no sensor; −40 a +80 aceita pelo firmware | ±0,3 (típica) | A cada 2 s | LCD, OLED, classificação do nível e mensagem MQTT |
-| AHT10 | Umidade relativa do ar | % | 0 a 100 | ±2 (típica) | A cada 2 s | LCD, OLED, classificação do nível e mensagem MQTT |
+| AHT10 | Temperatura do ar | °C | −40 a +85 no sensor; −40 a +80 aceita pelo firmware | ±0,3 (típica) | A cada 2 s | LCD, classificação usada no OLED e nos LEDs, e MQTT |
+| AHT10 | Umidade relativa do ar | % | 0 a 100 | ±2 (típica) | A cada 2 s | LCD, classificação usada no OLED e nos LEDs, e MQTT |
+| HC-SR04 | Distância pelo eco | cm | 2 a 400 no sensor. A v04 espera o eco por até 7 ms, cerca de 120 cm | Até 3 mm, de catálogo (ELECFREAKS, [s.d.]) | A cada 100 ms | Controle local de presença. Sem envio por MQTT |
 | GPS NEO-6M | Latitude e longitude | Graus decimais no Monitor Serial | Não se aplica | 2,5 m na horizontal | Leitura contínua da UART; situação informada a cada 2 s | Monitor Serial |
 
-<p align="center">Fonte: Autoria própria, com base em ASAIR ([s.d.]), U-BLOX (2010) e no firmware sprint-03_esp32_v03.</p>
+<p align="center">Fonte: Autoria própria, com base em ASAIR ([s.d.]), U-BLOX (2010) e no firmware sprint-04_esp32_v04.</p>
 
 &emsp;A temperatura e a umidade chegam às telas e ao broker, e só elas definem o nível de conforto. O GPS não participa da classificação, e por isso uma falha de posição não interrompe a informação mostrada a quem está no refúgio.
 
-&emsp;As duas telas mostram a mesma medição, e o OLED acrescenta a situação do botão e a confirmação do servidor. O firmware verifica a presença das telas a cada 5 s e continua a medir e a publicar quando uma delas falta. No CT20, com o LCD desconectado, o OLED e os LEDs continuaram funcionando (Seção 3.4.2).
+&emsp;O LCD mostra os valores e o nível em texto. O OLED exibe apenas o rosto. O firmware verifica a presença das telas no barramento I2C e continua a medir e publicar quando uma delas falta.
 
-&emsp;O botão consta da lista de componentes do Manual de Instruções, mas não aparece na fotografia da montagem, e o CT27, que testa o envio pelo botão, foi executado em 30/11 com a versão sprint-04_esp32_v04 (Seção 3.4.3).
+&emsp;A Figura 4 do Manual de Instruções mostra o botão de envio. Os CT39 e CT40 registram o reinício e o envio pelos botões na v04.
 
 &emsp;A solução não tem atuador. Um atuador age sobre o ambiente, como um ventilador ou uma válvula, e nenhum componente do protótipo altera a temperatura ou a umidade do refúgio. Os LEDs, o LCD e o OLED são saídas do ESP32, mas apenas apresentam informação às pessoas. Por isso, os LEDs estão classificados como sinalização visual, e as telas, como displays. O buzzer, que dava o aviso sonoro, existiu só na simulação da Sprint 1 (Seção 3.4.1) e saiu da solução na Sprint 2, junto com o RF007.
 
 &emsp;A Tabela 14 segue a montagem registrada no Manual de Instruções, e não a BOM da Seção 3.1.7, porque as duas descrevem configurações diferentes. O LCD 16×2, a protoboard, os fios jumper, o cabo USB e a antena não constam da BOM. Já a fonte de 12 V (SEM-201), o conversor LM2596 (SEM-109), o módulo carregador JL-1P (SEM-211) e a placa de circuito impresso (SEM-101) estão na BOM, mas não fazem parte da montagem. O módulo LoRa SX1276 (SEM-114) também fica fora da tabela, porque não tem montagem nem código.
 
-&emsp;O dashboard e o app só consultam o banco quando o endereço e a chave pública do Supabase estão configurados. Sem esses dados, mostram dados simulados. Ainda não há registro de uma leitura do protótipo físico exibida nessas telas (Seção 3.3.5).
+&emsp;O dashboard e o app consultam o banco quando o endereço e a chave pública do Supabase estão configurados. Sem essa configuração, usam dados simulados. Os CT36 a CT38 registram leituras físicas e mudanças de estado no dashboard. A exibição de leitura física no app ainda não foi demonstrada.
 
 #### Função do microcontrolador
 
-&emsp;O ESP32 executa o firmware sprint-03_esp32_v03 em duas fases. Ao ser ligado, ele inicia os LEDs, o botão, o GPS, o barramento I2C do AHT10 e do LCD, o LCD, o AHT10, o segundo barramento I2C e o OLED, nessa ordem, e registra no Monitor Serial o resultado de cada partida. Depois, repete sem parar um laço que lê os dados do GPS, confere o botão, mantém as conexões Wi-Fi e MQTT, publica a leitura quando chega a hora, confere a presença das telas, executa o ciclo de leitura e atualiza os LEDs. Cada tarefa do laço só age quando passa o seu intervalo, medido pelo relógio interno da placa, e por isso uma tarefa não precisa esperar a outra terminar. A Tabela 16 reúne esses intervalos e o caso de teste que verifica cada um.
+&emsp;O ESP32 inicia os barramentos, os sensores, os botões e as saídas da v04. Depois lê sensores, monitora presença, mantém as conexões e publica por MQTT quando há rede e horário sincronizado. A Tabela 16 resume os intervalos e os testes associados.
 
 <p align="center">Tabela 16 – Intervalos definidos no firmware do ESP32</p>
 
@@ -1091,20 +1100,20 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 | Filtro do botão | 50 ms | Aceita a mudança do botão só depois de uma leitura estável | CT27, executado com a v04 |
 | Reconexão ao Wi-Fi | 10 s | Tenta de novo a rede configurada | CT29, pendente |
 | Reconexão ao broker | 5 s | Tenta de novo a conexão MQTT | CT30, executado |
-| Validade da confirmação do servidor | 60 s | O OLED mostra SRV:OK durante esse tempo depois de cada confirmação | Recepção registrada no Serial com a v04; o `SRV:OK`, da v03, não foi observado na placa |
+| Presença | 100 ms por medição | Três leituras até 100 cm ativam a interface. Sem leitura até 120 cm por 5 s, as saídas de conforto se apagam. O LED amarelo de falha tem prioridade | RF033 e CT-RN32, sem execução registrada |
 | Idade máxima da posição do GPS | 5 s | Uma posição mais antiga deixa de ser aceita | CT22, pendente |
 
-<p align="center">Fonte: Autoria própria, com base nas constantes do firmware sprint-03_esp32_v03 e nos casos de teste das Seções 3.4.2 e 3.4.3.</p>
+<p align="center">Fonte: Autoria própria, com base nas constantes do firmware sprint-04_esp32_v04 e nos casos de teste das Seções 3.4.2 e 3.4.3.</p>
 
-&emsp;Os intervalos atendem aos dois usos do dispositivo. O ciclo de 2 s mantém as telas e os LEDs atualizados para quem está no refúgio. A publicação a cada 30 s gera duas leituras por minuto, e o botão pode antecipar no máximo uma publicação a cada 3 s, o que soma no máximo 20 mensagens por minuto, o limite do servidor. A medição e a exibição não dependem da rede. Sem Wi-Fi ou sem broker, o laço continua a ler o sensor e a atualizar as saídas, comportamento que o CT30 registrou com o servidor desligado (Seção 3.4.3). Na repetição com a versão sprint-04_esp32_v04, em 30/11, cada tentativa de conexão a um servidor sem resposta parava o laço por cerca de 3 s, e a medição passou a uma a cada 5 s. A v04 passou a limitar essa espera a 1 s, e as medições ficaram a cada 2 a 3 s.
+&emsp;Os intervalos atendem aos dois usos do dispositivo. O ciclo de 2 s mantém as telas e os LEDs atualizados para quem está no refúgio. A publicação a cada 30 s gera duas leituras por minuto, e o botão pode antecipar no máximo uma publicação a cada 3 s, o que soma no máximo 20 mensagens por minuto, o limite do servidor. A medição e a exibição não dependem da rede. Sem Wi-Fi ou sem broker, o laço continua a ler o sensor e a atualizar as saídas conforme o estado de presença, comportamento que o CT30 registrou com o servidor desligado (Seção 3.4.3). Na repetição com a versão sprint-04_esp32_v04, em 30/11, cada tentativa de conexão a um servidor sem resposta parava o laço por cerca de 3 s, e a medição passou a uma a cada 5 s. A v04 passou a limitar essa espera a 1 s, e as medições ficaram a cada 2 a 3 s.
 
 #### Função dos sensores
 
-&emsp;O AHT10 é a única fonte do nível de conforto. A cada ciclo, o firmware pede ao sensor a temperatura e a umidade e só aceita a leitura quando os dois valores são números válidos, a temperatura está entre −40 °C e +80 °C e a umidade, entre 0% e 100%. Se o sensor não responde ou devolve um valor fora dessas faixas, a leitura passa a ser inválida e o nível passa a ser falha do sensor. Nesse estado, o LCD mostra traços no lugar dos números, o OLED mostra Falha AHT10, o LED amarelo pisca e o firmware tenta reiniciar o sensor a cada 5 s. O CT17 registrou a falha e a volta das leituras depois da reconexão do sensor (Seção 3.4.2).
+&emsp;O AHT10 é a fonte do nível de conforto. Na falha, o firmware tenta reiniciar o sensor a cada 5 s. O LED amarelo pisca mesmo sem presença. Com as telas ativas, o LCD mostra FALHA SENSOR e o OLED mostra um rosto com olhos em X (CT32).
 
 &emsp;A publicação continua durante a falha do AHT10. A mensagem MQTT segue com a temperatura e a umidade nulas e com o estado operacional *falha_sensor*, para que a plataforma saiba que o dispositivo está ligado, mas sem medição. O CT32, executado em 30/11 com a versão sprint-04_esp32_v04, registrou esse envio e a leitura nula no banco (Seção 3.4.3).
 
-&emsp;O GPS é lido de outra forma. O NEO-6M envia mensagens de texto no padrão NMEA pela UART, e o firmware passa cada caractere recebido à biblioteca TinyGPSPlus a cada volta do laço, sem esperar o ciclo de 2 s. No ciclo de leitura, o Monitor Serial informa uma de três situações. Com uma posição válida recebida há menos de 5 s, mostra a latitude e a longitude com seis casas decimais. Com mais de 20 caracteres recebidos, mas sem posição válida, informa que o GPS recebe dados e aguarda a posição. Abaixo disso, informa que não há dados na UART e quantos caracteres chegaram. A posição não é usada em nenhuma outra parte do firmware e não aparece nas telas nem na mensagem MQTT.
+&emsp;O NEO-6M fornece mensagens NMEA pela UART. A v04 indica no Monitor Serial se há dados recentes e posição válida. Uma posição com mais de 5 s deixa de ser aceita. O GPS não entra na classificação nem na telemetria.
 
 &emsp;O CT19 registrou a terceira situação, com o monitoramento do clima mantido, e as duas primeiras dependem do CT18 e do CT22, que ainda não foram executados (Seção 3.4.2). Por isso, o protótipo ainda não demonstrou uma posição válida, e a localização de cada refúgio continua vindo do cadastro na plataforma (RF011).
 
@@ -1112,28 +1121,28 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 &emsp;Nessa versão, o firmware mede a distância a cada 100 ms para saber se há uma pessoa diante do dispositivo. Depois de três medições seguidas até 1 m, liga o LCD, o OLED e os LEDs. Quando passam 5 s sem nenhuma medição até 1,2 m, desliga as telas e apaga os LEDs. A leitura do AHT10, o GPS e a publicação MQTT continuam com as telas desligadas. A espera pelo eco é limitada a 7 ms, que corresponde a cerca de 1,2 m, e por isso o firmware usa só uma parte do alcance do sensor. O pino de eco do HC-SR04 trabalha em 5 V, e o próprio código indica o uso de um divisor de tensão, porque a entrada do ESP32 trabalha em 3,3 V.
 
-&emsp;A versão sprint-04_esp32_v04 teve os casos CT30, CT31 e CT32 executados em 30/11 (Seção 3.4.3), mas a montagem documentada não inclui o HC-SR04. Por isso, a Tabela 14, a Figura 13 e a descrição desta seção seguem a versão sprint-03_esp32_v03, que é a versão da montagem documentada.
+&emsp;O HC-SR04 aparece na Figura 23. A foto mostra a montagem, mas não verifica a detecção de presença nem a proteção elétrica da entrada de eco.
 
 #### Displays e LEDs
 
-&emsp;O LCD e o OLED são os apresentadores de informação do dispositivo, e os três LEDs fazem a sinalização visual do nível. O LCD 16×2 mostra texto em 16 colunas e 2 linhas, e o firmware escreve nele pela biblioteca LiquidCrystal_I2C, que envia os caracteres pelo módulo I2C da tela. O OLED tem uma matriz de 128 × 64 pontos de uma só cor, comandada pelo controlador SSD1306 (SOLOMON SYSTECH, 2008), e o firmware o desenha pelas bibliotecas Adafruit_SSD1306 e Adafruit_GFX, que escrevem texto e traçam círculos e linhas. A cada ciclo de 2 s, o firmware reescreve as duas linhas do LCD e redesenha o OLED inteiro, e por isso as telas mostram sempre a última leitura. A Tabela 17 resume o que cada saída mostra em cada nível e na falha do sensor, com o caso de teste que registrou cada comportamento.
+&emsp;O LCD 16×2 exibe texto por LiquidCrystal_I2C. O OLED SSD1306 desenha um rosto com Adafruit_SSD1306 e Adafruit_GFX. A Tabela 17 separa o comportamento da v04 das evidências registradas, inclusive as de versões anteriores.
 
 <p align="center">Tabela 17 – Conteúdo do LCD, do OLED e dos LEDs em cada nível e na falha do sensor</p>
 
 | Situação | LCD, primeira linha | LCD, segunda linha | OLED | LEDs | Caso de teste |
 |---|---|---|---|---|---|
-| Confortável | Temperatura e umidade, como T:23.1C U:52% | CONFORTAVEL | Medição no alto, rosto sorrindo e CONFORTAVEL | Verde aceso | CT11, executado |
-| Atenção | Temperatura e umidade | ATENCAO | Medição no alto, rosto de boca reta e ATENCAO | Amarelo aceso, sem piscar | CT12, executado para o OLED e o LED amarelo, sem registro do LCD |
-| Grave | Temperatura e umidade | GRAVE | Medição no alto, rosto triste e GRAVE | Vermelho aceso | CT14 e CT15, pendentes |
-| Falha do sensor | T:--.-C U:--% | FALHA SENSOR | Falha AHT10, rosto com olhos em X e FALHA SENSOR | Amarelo piscando a cada 400 ms | CT17, executado para o OLED e o LED amarelo, sem registro do LCD |
+| Confortável | Temperatura e umidade | CONFORTAVEL | Rosto sorrindo | Verde aceso com presença | Figura 23, CT36 na v04 |
+| Atenção | Temperatura e umidade | ATENCAO | Rosto de boca reta | Amarelo aceso com presença | CT12, versão anterior, OLED e LED |
+| Grave | Temperatura e umidade | GRAVE | Rosto triste | Vermelho aceso com presença | CT14 e CT15 pendentes |
+| Falha do sensor | T:--.-C U:--% | FALHA SENSOR | Rosto com olhos em X | Amarelo pisca a cada 400 ms | CT32 na v04 |
 
-<p align="center">Fonte: Autoria própria, com base nas funções atualizarTelaLCD, atualizarTelaOLED e atualizarLEDs do firmware sprint-03_esp32_v03 e nos registros da Seção 3.4.2.</p>
+<p align="center">Fonte: Autoria própria, com base no firmware v04 e nas Seções 3.4.2 a 3.4.4.</p>
 
-&emsp;A última linha do OLED traz duas informações que o LCD não mostra. ENTRADA:ON ou ENTRADA:OFF indica se o botão está pressionado. SRV:OK aparece por 60 s depois de cada confirmação do servidor, que chega pelo tópico de confirmação do dispositivo, e, sem confirmação recente, a linha mostra SRV:--. A recepção da confirmação na placa foi registrada no Monitor Serial com a versão sprint-04_esp32_v04, mas o `SRV:OK` não foi observado na placa, e o CT27, executado em 30/11 com a v04, conferiu o botão pelo Monitor Serial, sem verificar o ENTRADA:ON ou ENTRADA:OFF da v03 (Seção 3.4.3).
+&emsp;O Monitor Serial registra os botões e a confirmação do broker. Na v04, o OLED é reservado ao rosto de conforto ou falha.
 
 &emsp;As telas e os LEDs funcionam de forma independente. O firmware procura cada tela no barramento I2C a cada 5 s e continua a medir, a acender os LEDs e a publicar quando uma delas falta, como registrou o CT20 com o LCD desconectado (Seção 3.4.2). Já a falha de um LED não é percebida pelo firmware, que só comanda a saída e não mede a corrente do LED. O CT21, que abre o circuito de cada LED para conferir as outras saídas, ainda não foi executado.
 
-&emsp;Na versão sprint-04_esp32_v04 do firmware, as saídas passam a depender da presença medida pelo HC-SR04, descrita na função dos sensores. Sem uma pessoa a até 1 m, o LCD e o OLED ficam desligados e os LEDs ficam apagados. Com presença, o LCD mostra o mesmo conteúdo da Tabela 17, e o OLED mostra só o rosto do nível, ampliado no centro da tela, sem a medição, sem o nome do nível e sem a última linha. O CT32, executado em 30/11, registrou nessa versão o LCD com `FALHA SENSOR`, o rosto de falha no OLED e o LED amarelo piscando. A Tabela 17 descreve a versão sprint-03_esp32_v03.
+&emsp;Na v04, displays e LEDs de conforto dependem da presença. O LED amarelo de falha continua piscando sem presença. O CT32 registrou as saídas de falha com o circuito em funcionamento. A detecção de presença precisa de teste próprio.
 
 &emsp;Hoje, a interface local informa a condição, mas não diz o que a pessoa deve fazer com ela. O LCD mostra o nome do nível, o OLED mostra o rosto e os LEDs mostram a cor, e quem não conhece a escala precisa decidir sozinho se fica, se procura água ou se pede ajuda. A RN04 pede que, nos níveis de atenção e grave, a interface local apresente orientações sobre sombra, hidratação e redução da exposição ao calor, e o RF006, que trata disso no display, continua planejado. O app já mostra uma orientação curta por nível, guardada no pacote compartilhado de src/web, com os textos "Pode ficar aqui.", "Beba água. Fique na sombra." e "Fique em local fresco. Passou mal? Ligue 192." (RN30).
 
@@ -1172,7 +1181,7 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 #### Ligações e protocolos
 
-&emsp;A Tabela 13, da Seção 3.3.5, lista as ligações da visão de solução. A Figura 13 tem 14 ligações, e a Tabela 19 descreve cada uma pela visão de tecnologia, com a origem e o destino, o meio, o protocolo com os parâmetros definidos no firmware ou no servidor, o pino ou o endereço e o que trafega. As nove primeiras são ligações com fio no próprio dispositivo, e as cinco últimas passam pelo ar ou pela rede. A protoboard e os fios jumper não aparecem como uma ligação própria, porque são o suporte físico das ligações com fio.
+&emsp;A Tabela 19 detalha as ligações da Figura 13, do circuito às interfaces web. A protoboard e os jumpers servem de suporte às ligações físicas.
 
 <p align="center">Tabela 19 – Ligações da arquitetura do protótipo na visão de tecnologia</p>
 
@@ -1180,26 +1189,29 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 |---|---|---|---|---|
 | AHT10 e ESP32 | Com fio | I2C a 100 kHz, com o ESP32 no comando da troca | GPIO 22 (SDA) e GPIO 23 (SCL), endereço 0x38 | O pedido de medição, do ESP32 para o sensor, e a temperatura e a umidade, do sensor para o ESP32, a cada 2 s |
 | GPS NEO-6M para o ESP32 | Com fio | UART a 9600 baud, com 8 bits de dados, sem paridade e com 1 bit de parada | Saída do módulo no GPIO 19, que recebe no ESP32, e entrada do módulo no GPIO 18, que transmite no ESP32 | Mensagens de texto NMEA com a posição e a situação do receptor, lidas de forma contínua |
-| Botão para o ESP32 | Com fio | Entrada digital, com o resistor de pull-up interno do ESP32 | GPIO 27 e GND | Nível alto com o botão solto e nível baixo com o botão pressionado, aceito depois de 50 ms estável |
+| Botões de envio e reinício para o ESP32 | Com fio | Entrada digital com pull-down interno | GPIO 27 e 14. Botões acionados com 3,3 V | Nível alto quando pressionado, estável por 50 ms |
+| HC-SR04 e ESP32 | Com fio | Pulso digital de disparo e retorno do eco | TRIG no GPIO 25. Entrada prevista para o eco no GPIO 26, com proteção a confirmar | O firmware mede a duração do eco e estima a distância |
 | Cabo micro-USB e ESP32 | Com fio | USB, com a comunicação serial do Monitor Serial a 115200 baud | Conector micro-USB da placa | 5 V do computador, a gravação do firmware e as mensagens do Monitor Serial |
 | ESP32 para o LCD 16×2 | Com fio | I2C a 100 kHz, no mesmo barramento do AHT10 | GPIO 22 e GPIO 23, endereço 0x27 ou 0x3F | Os caracteres das duas linhas da tela, a cada 2 s |
 | ESP32 para o OLED SSD1306 | Com fio | I2C a 100 kHz, no segundo barramento do ESP32 | GPIO 16 (SDA) e GPIO 17 (SCL), endereço 0x3C ou 0x3D | A imagem inteira da tela, a cada 2 s |
 | ESP32 para os LEDs | Com fio | Saída digital, com um resistor de 220 Ω em série em cada LED | GPIO 4 (verde), GPIO 2 (amarelo) e GPIO 15 (vermelho) | Nível alto para acender e nível baixo para apagar |
-| Alimentação pela tomada e pela bateria para o ESP32 | Com fio, não testada | 5 V em corrente contínua | Conector DC, comutador X801 e regulador T8L05 do esquema elétrico v3 | Só energia, sem dados |
+| Alimentação pela tomada e pela bateria para o ESP32 | Com fio, não testada | 5 V em corrente contínua | Conector DC, comutador X801 e regulador regulador do esquema elétrico | Só energia, sem dados |
 | ESP32 e antena externa | Com fio | Sinal de rádio de 2,4 GHz pelo cabo da antena | Conector SMA | O sinal de Wi-Fi, nos dois sentidos |
 | Antena e rede Wi-Fi | Sem fio | Wi-Fi 802.11 b/g/n em 2,4 GHz, com o ESP32 como cliente da rede | Nome e senha da rede no arquivo de configuração do firmware | As mensagens MQTT e as consultas de horário aos servidores NTP |
 | ESP32 e broker MQTT | Sem fio até a rede local | MQTT 3.1.1 sobre TCP, porta 1883, sem TLS, QoS 0 e keep alive de 30 s | Endereço do broker no arquivo de configuração e tópicos solaris/dispositivos/RC-NN/leituras e solaris/dispositivos/RC-NN/confirmacao | O identificador e a chave na conexão, a leitura em JSON, do ESP32 para o broker, e a confirmação em JSON, do broker para o ESP32 |
 | Broker MQTT para o Supabase | Pela internet | HTTPS, pela biblioteca supabase-js 2.119.0 | Endereço do projeto e chave secreta nas variáveis de ambiente do servidor | A conferência da chave do dispositivo e a gravação de cada leitura validada |
 | Supabase para o dashboard | Pela internet | HTTPS, pela API do Supabase, com login | Endereço do projeto e chave pública nas variáveis de ambiente do dashboard | A última leitura, o histórico, os dispositivos e os cadastros |
-| Supabase para o app | Pela internet | HTTPS, pela API do Supabase, sem login | Endereço do projeto e chave pública nas variáveis de ambiente do app | O nível de conforto, a temperatura, a umidade e o horário da leitura de cada refúgio |
+| Supabase para o app | Pela internet | HTTPS com a API do Supabase, sem login | URL e chave pública nas variáveis de ambiente do app | Consulta aos refúgios e às leituras disponíveis |
+| Dashboard e API do servidor | Pela rede | HTTP pelo proxy do Vite no ambiente local. HTTPS por proxy na implantação | Rota /api e porta HTTP do servidor | Operações administrativas, como emissão e revogação de chaves |
+| Alerta para Resend e ntfy | Pela internet | Requisições HTTPS aos serviços configurados | Resend para e-mail e ntfy para push | Aviso de manutenção com o dispositivo e o motivo |
 
-<p align="center">Fonte: Autoria própria, com base na Figura 13, no firmware sprint-03_esp32_v03 e no código de src/servidor e de src/web.</p>
+<p align="center">Fonte: Autoria própria, com base na Figura 13, no firmware sprint-04_esp32_v04 e no código de src/servidor e de src/web.</p>
 
 &emsp;As ligações com fio usam três formas de comunicação. O I2C usa dois fios, um de dados, chamado SDA, e um de relógio, chamado SCL, que marca o ritmo da troca. O ESP32 comanda a conversa e chama cada componente por um endereço de 7 bits, e só o componente chamado responde. Por isso, o AHT10, no endereço 0x38, e o LCD, no 0x27 ou no 0x3F, dividem o mesmo par de fios. O ESP32 tem duas interfaces I2C, que trabalham no modo padrão, de 100 kbit/s, ou no modo rápido, de 400 kbit/s (ESPRESSIF SYSTEMS, 2026). O firmware usa as duas no modo padrão, uma para o AHT10 e o LCD e outra para o OLED, e procura cada tela nos dois endereços possíveis, porque o endereço muda conforme o módulo.
 
 &emsp;A UART liga dois equipamentos por dois fios, um para cada sentido, sem fio de relógio, e por isso os dois lados precisam combinar a mesma velocidade e o mesmo formato. O ESP32 tem três interfaces UART (ESPRESSIF SYSTEMS, 2026). O firmware usa a UART2 para o GPS, a 9600 baud, com 8 bits de dados, sem bit de paridade e com 1 bit de parada, e a UART0 para o Monitor Serial, a 115200 baud, pelo cabo USB. No GPS, o fio de saída do módulo vai ao pino de entrada do ESP32, e o contrário. Só o sentido do GPS para o ESP32 carrega dados, porque o firmware não envia comandos ao módulo.
 
-&emsp;O botão e os LEDs usam pinos digitais, que só têm dois níveis, alto, de 3,3 V, e baixo, de 0 V. O pino do botão fica em nível alto pelo resistor de pull-up interno e vai para o nível baixo quando o botão o liga ao GND. Os pinos dos LEDs são saídas, e o firmware os coloca em nível alto para acender cada LED e em nível baixo para apagá-lo. Na versão sprint-04_esp32_v04, entra mais uma ligação digital, com o HC-SR04. O ESP32 envia um pulso de 10 µs pelo GPIO 25 e mede pelo GPIO 26 a duração do pulso de eco, que é proporcional à distância. Essa ligação não aparece na Figura 13, que segue a versão testada. Os botões também mudam na v04: o de envio fica entre o GPIO 27 e o 3V3, com o resistor de pull-down interno, e o pino vai para o nível alto quando o botão é pressionado, e um segundo botão, ligado do mesmo modo ao GPIO 14, reinicia o ESP32.
+&emsp;Os dois botões são lidos em nível alto quando pressionados. Os LEDs também são acionados em nível alto. O firmware envia um pulso de 10 µs no TRIG e mede o tempo do eco. A ligação física do ECHO depende de confirmação da proteção de nível.
 
 &emsp;Na parte sem fio, o ESP32 entra na rede Wi-Fi como cliente de um ponto de acesso e não cria uma rede própria. Depois de conectado, pede a data e a hora aos servidores pool.ntp.org e time.google.com, com o fuso de Brasília, e só publica depois que o relógio está acertado, porque cada leitura leva a data e a hora da coleta. Em seguida, abre uma conexão TCP com o broker e usa o MQTT 3.1.1. Nesse protocolo, quem envia publica a mensagem em um tópico, que é um nome de canal, e o broker a entrega a quem assinou esse tópico (OASIS, 2014). O ESP32 publica no tópico de leituras e assina o tópico de confirmação, e os dois levam o identificador do próprio dispositivo. A Tabela 20 mostra uma mensagem de cada sentido.
 
@@ -1215,7 +1227,7 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 | Retenção no broker | Desligada | Desligada |
 | Origem do exemplo | Primeira publicação do CT24, copiada do Monitor Serial | Resposta produzida pelo broker e recebida no Monitor Serial da placa em 30/11 |
 
-<p align="center">Fonte: Autoria própria, com base no registro do CT24 (Seção 3.4.3), no firmware sprint-03_esp32_v03 e no arquivo src/servidor/mqtt.mjs.</p>
+<p align="center">Fonte: Autoria própria, com base no registro do CT24 (Seção 3.4.3), no firmware sprint-04_esp32_v04 e no arquivo src/servidor/mqtt.mjs.</p>
 
 &emsp;A mensagem enviada é um JSON com cinco campos, que são o identificador do dispositivo, a temperatura em graus Celsius e a umidade relativa em porcentagem, com duas casas decimais, a data e a hora da coleta com o fuso e o estado operacional. O exemplo tem 133 bytes, abaixo do espaço de 256 bytes que o firmware reserva para a mensagem e do limite de 512 bytes do broker. Na falha do AHT10, a mensagem tem o mesmo formato, com a temperatura e a umidade nulas e o estado *falha_sensor*, como em {"id":"RC-90","temperatura_c":null,"umidade_pct":null,"coletada_em":"2026-11-18T20:21:39-03:00","estado_operacional":"falha_sensor"}. O CT32, em 30/11, registrou no Monitor Serial uma mensagem real nesse formato, com os dois valores nulos (Seção 3.4.3).
 
@@ -1225,27 +1237,21 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 &emsp;A segurança da ligação MQTT no protótipo depende do identificador e da chave enviados na conexão e das regras de tópico descritas na parte Broker MQTT. O firmware abre a conexão com a classe WiFiClient, que não cifra os dados, e por isso não consegue se ligar à porta 8883, que exige TLS, e usa a porta 1883. Nesse modo, a chave do dispositivo e as leituras passam sem proteção pela rede Wi-Fi, e outro equipamento da mesma rede pode lê-las. O broker já aceita TLS na porta 8883 quando tem os certificados, mas o firmware ainda não tem uma versão com cifra, e o uso com TLS ainda não foi testado. A chave e a senha da rede ficam em um arquivo de configuração que o repositório não guarda. Já as ligações do broker com o Supabase e do Supabase com o dashboard e o app usam HTTPS, que cifra a comunicação pela internet.
 
-#### Interação completa, do botão à tela
+#### Interação completa, do botão ao dashboard
 
-&emsp;As partes anteriores descrevem cada bloco e cada ligação. Esta parte segue uma única interação do começo ao fim, para mostrar como os blocos trabalham juntos. Ela começa quando alguém aperta o botão do dispositivo para pedir o envio imediato da leitura e termina quando a confirmação do servidor aparece no OLED e a leitura pode ser vista no dashboard. A Tabela 21 mostra cada passo, quem age, o que acontece e onde o passo pode ser observado, com a situação do teste de cada um. A descrição segue o firmware sprint-03_esp32_v03 e o arquivo src/servidor/mqtt.mjs.
+&emsp;A Tabela 21 reúne evidências de execuções diferentes. O CT27 registrou o acionamento e a publicação antecipada. Os CT36 a CT38 registraram leitura e atualização no dashboard.
 
-<p align="center">Tabela 21 – Interação completa, do aperto do botão à confirmação na tela</p>
+<p align="center">Tabela 21 – Interação do botão de envio ao dashboard</p>
 
-| Passo | Quem age | O que acontece | Onde se observa | Situação do teste |
+| Passo | Quem age | O que acontece | Onde se observa | Evidência |
 |---|---|---|---|---|
-| 1 | Pessoa no refúgio | Aperta o botão. O GPIO 27 passa do nível alto para o baixo, e o firmware só aceita a mudança depois de 50 ms de leitura estável | Última linha do OLED muda para ENTRADA:ON, e o Monitor Serial registra "Entrada booleana estabilizada: true (pressionada)" | CT27, executado com a v04 em 30/11 (Seção 3.4.3) |
-| 2 | ESP32 | Guarda o pedido de envio imediato. Se já passaram 3 s desde a última publicação, com o broker conectado e o relógio acertado, publica na volta seguinte do laço. Se não, o pedido fica guardado até essas condições valerem | Monitor Serial | CT27, executado com a v04 em 30/11 (Seção 3.4.3) |
-| 3 | ESP32 para o broker | Monta a mensagem JSON com os cinco campos da Tabela 20 e a publica no tópico solaris/dispositivos/RC-NN/leituras, com QoS 0 | Monitor Serial registra "MQTT publicado em" seguido do tópico e da mensagem | CT24, executado com a publicação periódica |
-| 4 | Broker MQTT | Confere o tópico, o limite de mensagens, o tamanho e os campos, e grava a leitura no Supabase por HTTPS. Uma mensagem fora das regras é recusada, e a conexão é fechada | Terminal do servidor | CT24, executado |
-| 5 | Broker para o ESP32 | Publica no tópico solaris/dispositivos/RC-NN/confirmacao a situação da leitura, registrada ou duplicada, com a data e a hora da coleta | Monitor Serial registra "MQTT recebido em" seguido do tópico e da confirmação | Recepção registrada com a versão sprint-04_esp32_v04, em 30/11 |
-| 6 | ESP32 | Reconhece a palavra registrada ou duplicada e redesenha o OLED | Última linha do OLED mostra SRV:OK durante 60 s e depois volta a SRV:-- | Não observado na placa |
-| 7 | Gestora no dashboard | Depois do login, vê a leitura como a última leitura do refúgio, com a data e a hora da coleta | Tela do dashboard com a marca Dados do banco | CT36 (Seção 3.4.4); a comparação usou o LCD e o banco, sem Monitor Serial |
+| 1 | Pessoa no refúgio | Pressiona o botão de envio. O firmware confirma nível alto no GPIO 27 após 50 ms estáveis | Monitor Serial | CT27 e CT40 |
+| 2 | ESP32 | Solicita publicação antecipada e respeita o intervalo mínimo de 3 s | Monitor Serial | CT27 e CT40 |
+| 3 | ESP32 e broker | O ESP32 publica o JSON no tópico de leituras. O servidor valida e grava no Supabase | Serial, servidor e banco | CT27 e CT41 |
+| 4 | Broker e ESP32 | A confirmação volta pelo tópico do dispositivo | Monitor Serial | CT27 e CT41 |
+| 5 | Dashboard | Consulta o Supabase e atualiza a ficha e o histórico | Painel no modo banco | CT36 a CT38 |
 
-<p align="center">Fonte: Autoria própria, com base no firmware sprint-03_esp32_v03, no arquivo src/servidor/mqtt.mjs e nos casos de teste das Seções 3.4.2 e 3.4.3.</p>
-
-&emsp;O botão só antecipa o envio e não muda o que a pessoa vê no LCD e nos LEDs, que continuam a mostrar a medição a cada 2 s. Para quem está no refúgio, o retorno visível do aperto é a última linha do OLED, que mostra ENTRADA:ON enquanto o botão está apertado e SRV:OK quando o servidor confirma o registro. A confirmação também diz se a leitura já existia, e nesse caso o servidor responde duplicada e não grava a leitura de novo. Se a rede ou o broker estão fora do ar, os passos 3 a 6 não acontecem, a linha continua em SRV:-- e a medição local segue normalmente, como na Seção 3.3.6, parte Ligações e protocolos.
-
-&emsp;A versão sprint-04_esp32_v04, publicada no repositório em 30/11, muda três pontos dessa interação. O botão de envio passa a ser lido com o resistor de pull-down interno, e por isso o nível alto indica o botão apertado. Entra um segundo botão, no GPIO 14, que reinicia o ESP32. E o OLED passa a mostrar só o rosto do nível, sem a última linha, e por isso o SRV:OK deixa de aparecer, embora o firmware continue a registrar a confirmação no Monitor Serial. A Tabela 21 segue a versão sprint-03_esp32_v03, que é a versão da montagem documentada.
+<p align="center">Fonte: Autoria própria, com base nas Seções 3.4.3 e 3.4.4.</p>
 
 #### Responsável por cada função
 
@@ -1257,16 +1263,18 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 |---|---|---|---|
 | Medir a temperatura e a umidade | AHT10 | ESP32, que pede a leitura a cada 2 s | Demonstrada no CT11 |
 | Validar a leitura e classificar o nível | ESP32 | AHT10 e faixas da RN02 | Confortável demonstrado no CT11 e atenção no CT12; grave pendente no CT14 e no CT15 |
-| Mostrar a medição e o nível | LCD e OLED | ESP32 | Demonstrada no CT11 e, na falha do sensor, no CT17 |
+| Mostrar valores no LCD e o nível no LCD e no OLED | LCD e OLED | ESP32 | Demonstrada no CT11 e, na falha do sensor, no CT17 |
 | Sinalizar o nível pela cor | LEDs | ESP32 | Verde no CT11, amarelo no CT12 e pisca da falha no CT17 |
 | Orientar a pessoa | LCD, pela proposta da Tabela 18 | ESP32 e validação dos textos com o SEMASA | Proposta, fora do firmware |
-| Pedir o envio imediato | Botão | ESP32 | Implementada, com o CT27 pendente |
+| Pedir o envio imediato | Botão de envio | ESP32 e broker | Demonstrado no CT27 e no CT40 |
+| Reiniciar no local | Botão de reinício | ESP32, Wi-Fi e broker | Demonstrado no CT39 |
+| Ativar interface por presença | HC-SR04 e ESP32 | Proteção do ECHO a confirmar | Implementado. RF033 sem teste registrado |
 | Informar a posição | GPS NEO-6M, como experimento | ESP32 | Sem posição válida, com o CT19 registrando a falta de dados e o CT18 e o CT22 pendentes |
 | Dar a data e a hora da leitura | ESP32 | Rede Wi-Fi e servidores NTP | Demonstrada no CT24 |
 | Publicar a leitura | ESP32 | Rede Wi-Fi e broker | Demonstrada no CT24 |
 | Identificar o dispositivo e recusar chave inválida | Broker MQTT | Supabase | Demonstrada no CT23 e no CT31 |
-| Validar e gravar a leitura | Broker MQTT | Supabase | Demonstrada no CT24; consulta direta ao banco pendente no CT28 |
-| Confirmar o registro ao dispositivo | Broker MQTT | ESP32, que assina o tópico de confirmação | Recepção registrada no Monitor Serial com a v04; SRV:OK não observado |
+| Validar e gravar a leitura | Broker MQTT | Supabase | Demonstrada na v04 no CT41. CT28 segue pendente no formato originalmente previsto |
+| Confirmar o registro ao dispositivo | Broker MQTT | ESP32, que assina o tópico de confirmação | Recepção registrada no Monitor Serial com a v04 (CT41) |
 | Mostrar a última leitura e o histórico à gestão | Dashboard | Supabase e login | Demonstrada nos CT-D06 e CT-D08 do protótipo web e nos CT36 e CT38 com dados físicos (Seção 3.4.4) |
 | Mostrar o status do dispositivo e a manutenção | Dashboard | Supabase e intervalo de envio cadastrado | Demonstrada nos CT-D06 e CT-D07 do protótipo web e no CT37 com o RC-90 físico (Seção 3.4.4) |
 | Mostrar à população o refúgio mais próximo e a condição | App | Supabase | Demonstrada nos casos CT-A04 a CT-A09 do protótipo web, sem leitura do protótipo físico |

@@ -8,7 +8,7 @@ para que o diagrama possa ser editado aqui ou em um editor de SVG. O PNG da docu
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-LARGURA, ALTURA = 1810, 1120
+LARGURA, ALTURA = 2240, 1200
 FONTE = "DejaVu Sans, Verdana, Arial, sans-serif"
 TINTA = "#1a1a1a"
 CORES = {  # preenchimento e contorno de cada grupo de blocos
@@ -56,80 +56,73 @@ def ligacao(pontos, rotulo=None, pos=None, sem_fio=False, duas_pontas=False, anc
             texto(pos[0], pos[1] + i * 16, t, 12.5, ancora=ancora)
 
 
-# Títulos das áreas
-texto(540, 40, "DISPOSITIVO", 17, True, "#4d4d4d")
-texto(1455, 40, "REDE, SERVIDOR E INTERFACES", 17, True, "#4d4d4d")
+texto(560, 45, "DISPOSITIVO · SPRINT 4", 19, True)
+texto(1695, 45, "REDE, SERVIDOR E INTERFACES", 19, True)
 
-# Coluna da esquerda: entradas e alimentação usada nos testes
-bloco(30, 70, 330, 120, "sensor", ["AHT10"], ["Sensor", "Temperatura e umidade relativa", "do ar, lidas a cada 2 s"])
-bloco(30, 210, 330, 140, "sensor", ["GPS GY-GPS6MV2, com", "chip NEO-6M e antena"], ["Sensor em experimento, fora da", "configuração principal; posição", "só no Monitor Serial, não testada"])
-bloco(30, 370, 330, 120, "sensor", ["Botão momentâneo"], ["Entrada digital", "Pede o envio imediato da leitura"])
-bloco(30, 510, 330, 130, "energia", ["Cabo micro-USB"], ["Alimentação e comunicação serial", "5 V usados nos testes, gravação", "do firmware e Monitor Serial"])
+# Sensores, botões e alimentação de bancada
+bloco(35, 95, 350, 105, "sensor", ["AHT10"], ["Temperatura e umidade do ar", "Leitura a cada 2 s"])
+bloco(35, 230, 350, 112, "sensor", ["HC-SR04"], ["Distância para detecção de presença", "Proteção do eco a confirmar em bancada"])
+bloco(35, 370, 350, 112, "sensor", ["GPS GY-GPS6MV2 / NEO-6M"], ["Experimental, com antena própria", "Posição só no Serial, sem fix demonstrado"])
+bloco(35, 510, 350, 140, "sensor", ["Botões de envio e reinício"], ["GPIO 27: solicitar envio MQTT", "GPIO 14: reiniciar o ESP32", "Acionamento a 3,3 V e filtro de 50 ms"])
+bloco(35, 680, 350, 105, "energia", ["Cabo micro-USB"], ["Alimentação usada nos testes: 5 V", "Gravação e Monitor Serial a 115200 baud"])
 
-# Microcontrolador
-bloco(470, 70, 580, 570, "micro", ["ESP32 DevKit, com o módulo ESP-32U"],
-      ["Microcontrolador", "Xtensa LX6 de 32 bits, até 240 MHz, Wi-Fi 2,4 GHz",
-       "Firmware sprint-03_esp32_v03", "",
-       "Lê o AHT10 e atualiza as telas a cada 2 s",
-       "Classifica o nível pelas faixas da RN02",
-       "Acende o LED do nível e lê o GPS de forma contínua",
-       "Publica a leitura a cada 30 s ou pelo botão"])
-partes.append(f'<rect x="510" y="400" width="500" height="200" rx="10" fill="#ffffff" stroke="#5b3fa0" stroke-width="1.5"/>')
-texto(760, 428, "Bibliotecas do firmware", 15, True)
-for i, t in enumerate(["Adafruit_AHTX0: leitura do AHT10", "LiquidCrystal_I2C: escrita no LCD",
-                       "Adafruit_SSD1306 e Adafruit_GFX: desenho no OLED",
-                       "TinyGPSPlus: mensagens NMEA do GPS",
-                       "PubSubClient: cliente MQTT 3.1.1, publica em QoS 0"]):
-    texto(760, 456 + i * 28, t, 13)
+# Processamento e interface local
+bloco(550, 95, 540, 690, "micro", ["ESP32 DevKit, módulo ESP-32U"],
+      ["Firmware sprint-04_esp32_v04", "Classifica conforto pela RN02",
+       "Detecta presença para ativar a interface local", "Mantém o aviso amarelo quando falha o AHT10",
+       "Publica a cada 30 s ou quando solicitado", "Registra confirmação e GPS no Monitor Serial"])
+bloco(605, 390, 430, 190, "micro", ["Bibliotecas do firmware"],
+      ["Adafruit AHTX0 · sensor", "LiquidCrystal I2C · LCD", "Adafruit SSD1306 e GFX · OLED",
+       "TinyGPSPlus · NMEA", "PubSubClient · MQTT"])
+bloco(35, 865, 325, 110, "saida", ["LCD 16×2 I2C"], ["Temperatura e umidade na 1ª linha", "Nível ou falha na 2ª linha"])
+bloco(400, 865, 325, 110, "saida", ["OLED SSD1306"], ["128 × 64 pontos, segundo I2C", "Apenas o rosto de conforto ou falha"])
+bloco(765, 865, 325, 110, "led", ["Três LEDs de 5 mm"], ["Verde, amarelo, vermelho e resistores de 220 Ω", "Amarelo piscante indica falha do sensor"])
+bloco(35, 1035, 640, 130, "energia", ["Alimentação pela tomada e pela bateria"],
+      ["Configuração prevista, sem teste registrado", "Fonte de 5 V, receptáculo, conector DC, X801 e chave ON-OFF",
+       "Duas células 18650, regulador de 5 V e diodo"], tracejado=True)
+bloco(715, 1035, 375, 130, "energia", ["Protoboard e fios jumper"], ["Suporte físico às ligações do circuito"])
 
-# Saídas
-bloco(30, 720, 330, 150, "saida", ["LCD 16×2 com módulo I2C"], ["Display", "Temperatura e umidade na 1ª linha", "e nível por extenso na 2ª"])
-bloco(390, 720, 330, 150, "saida", ["OLED de 0,96 pol. com", "controlador SSD1306"], ["Display, 128 × 64 pontos", "Medição, rosto do nível, botão", "e confirmação do servidor"])
-bloco(750, 720, 300, 150, "led", ["LEDs de 5 mm verde,", "amarelo e vermelho"], ["Sinalização visual, com os", "Resistores de 220 Ω em série", "Amarelo pisca na falha do sensor"])
+# Rede, dados, administração e alertas
+bloco(1190, 95, 260, 110, "rede", ["Antena externa Wi-Fi"], ["2,4 GHz, conector SMA"])
+bloco(1560, 95, 340, 125, "rede", ["Rede Wi-Fi de 2,4 GHz"], ["802.11 b/g/n", "Acesso ao broker e aos servidores NTP", "pool.ntp.org e time.google.com"])
+bloco(1540, 315, 380, 160, "rede", ["Servidor do Solaris"], ["Node.js · Broker MQTT Aedes",
+      "Valida e grava a leitura, depois confirma", "API HTTP · operações do painel", "Exemplo: emitir ou revogar chave"])
+bloco(1980, 315, 230, 145, "rede", ["Alerta de manutenção"], ["Consulta o banco", "Abre ou encerra chamado", "Dispara avisos"])
+bloco(1980, 560, 230, 115, "rede", ["Resend e ntfy"], ["E-mail e push à manutenção"])
+bloco(1540, 590, 380, 125, "rede", ["Supabase / PostgreSQL"], ["Leituras, dispositivos e chamados", "Cadastro, autenticação e consulta"])
+bloco(1170, 850, 350, 135, "rede", ["Dashboard da gestão"], ["React, Vite, TypeScript e Leaflet", "Leituras, histórico e manutenção", "Acesso autenticado"])
+bloco(1570, 850, 350, 135, "rede", ["App da população"], ["React, Vite, React Leaflet e Capacitor", "Consulta a refúgios e leituras"])
 
-# Alimentação prevista e montagem
-bloco(30, 940, 640, 150, "energia", ["Alimentação pela tomada e pela bateria"],
-      ["Prevista no esquema elétrico v3 e não testada",
-       "Receptáculo da rede, fonte de 5 V S-360-60, conector DC,",
-       "2 células 18650, regulador T8L05, diodo zener,",
-       "módulo comutador X801 e chave ON-OFF"], tracejado=True)
-bloco(700, 940, 350, 150, "energia", ["Protoboard e fios jumper"], ["Montagem", "Base sem solda onde os", "componentes do dispositivo", "são encaixados e ligados"])
+# Ligações do dispositivo
+ligacao([(385, 150), (550, 150)], ["I2C 0x38", "GPIO 22/23"], (465, 123), duas_pontas=True)
+ligacao([(385, 285), (550, 285)], ["Disparo e eco", "GPIO 25/26"], (465, 258), duas_pontas=True)
+ligacao([(385, 425), (550, 425)], ["UART a 9600 baud", "GPIO 19/18"], (465, 398), duas_pontas=True)
+ligacao([(385, 578), (550, 578)], ["Entradas digitais", "GPIO 27/14"], (465, 551))
+ligacao([(385, 729), (550, 729)], ["USB, 5 V e serial"], (465, 716), duas_pontas=True)
+ligacao([(600, 785), (600, 816), (195, 816), (195, 865)], ["I2C 22/23 · 0x27 ou 0x3F"], (348, 809))
+ligacao([(660, 785), (660, 865)], ["I2C 16/17", "0x3C ou 0x3D"], (671, 815), ancora="start")
+ligacao([(910, 785), (910, 865)], ["GPIO 4, 2 e 15"], (922, 825), ancora="start")
+ligacao([(655, 1035), (655, 1018), (745, 1018), (745, 844), (785, 844), (785, 785)])
+texto(650, 1006, "5 V · alimentação prevista", 12.5, ancora="end")
 
-# Rede, servidor e interfaces
-bloco(1130, 70, 270, 110, "rede", ["Antena externa", "de 2,4 GHz"], ["Comunicação sem fio", "Conector SMA"])
-bloco(1130, 300, 270, 170, "rede", ["Rede Wi-Fi de 2,4 GHz"], ["Rede, 802.11 b/g/n", "Leva as mensagens ao broker", "e a hora dos servidores NTP", "pool.ntp.org e", "time.google.com"])
-bloco(1520, 270, 260, 200, "rede", ["Broker MQTT", "do Solaris"], ["Servidor", "Aedes 1.2.0 em Node.js", "Confere a chave, valida", "a mensagem, grava a", "leitura e confirma"])
-bloco(1520, 520, 260, 160, "rede", ["Banco de dados", "Supabase"], ["Banco de dados em nuvem", "PostgreSQL com leituras,", "cadastros e contas"])
-bloco(1130, 760, 300, 150, "rede", ["Dashboard"], ["Interface web da gestão", "React, Vite, TypeScript", "e Leaflet, com login"])
-bloco(1480, 760, 300, 150, "rede", ["App da população"], ["Interface móvel", "React, Vite, React Leaflet", "e Capacitor (Android)"])
-
-# Ligações com fio no dispositivo
-ligacao([(360, 150), (470, 150)], ["I2C, 0x38", "GPIO 22/23"], (415, 122))
-ligacao([(360, 300), (470, 300)], ["UART 9600", "GPIO 19/18"], (415, 272))
-ligacao([(360, 450), (470, 450)], ["Digital", "GPIO 27"], (415, 422))
-ligacao([(360, 600), (470, 600)], ["USB, 5 V", "e serial"], (415, 572))
-ligacao([(500, 640), (500, 690), (195, 690), (195, 720)], ["I2C, barramento do AHT10, 0x27 ou 0x3F"], (345, 708))
-ligacao([(600, 640), (600, 720)], ["2º I2C", "GPIO 16/17", "0x3C ou 0x3D"], (610, 657), ancora="start")
-ligacao([(960, 640), (960, 720)], ["Saída digital", "GPIO 4, 2 e 15"], (970, 668), ancora="start")
-ligacao([(640, 940), (640, 905), (735, 905), (735, 640)])
-texto(745, 918, "5 V, não testada", 12.5, ancora="start")
-
-# Antena e rede
-ligacao([(1050, 125), (1130, 125)], ["Conector", "SMA"], (1090, 105))
-ligacao([(1265, 180), (1265, 300)], ["Wi-Fi 802.11 b/g/n", "2,4 GHz"], (1275, 232), sem_fio=True, duas_pontas=True, ancora="start")
-ligacao([(1400, 385), (1520, 385)], ["MQTT 3.1.1", "sobre TCP", "QoS 0, porta", "1883 sem TLS", "JSON nos dois", "sentidos"], (1460, 290), sem_fio=True, duas_pontas=True)
-ligacao([(1650, 470), (1650, 520)], ["HTTPS, supabase-js", "2.119.0"], (1660, 490), sem_fio=True, ancora="start")
-ligacao([(1630, 680), (1630, 760)], None, sem_fio=True)
-ligacao([(1630, 720), (1280, 720), (1280, 760)], None, sem_fio=True)
-texto(1455, 712, "HTTPS, API do Supabase", 12.5)
+# Tráfego por rede
+ligacao([(1090, 150), (1190, 150)], ["SMA"], (1140, 139), duas_pontas=True)
+ligacao([(1450, 150), (1560, 150)], ["Wi-Fi"], (1505, 140), sem_fio=True, duas_pontas=True)
+ligacao([(1730, 220), (1730, 315)], ["MQTT 3.1.1/TCP 1883, sem TLS no teste", "QoS 0 · leitura e confirmação JSON"], (1744, 254), sem_fio=True, duas_pontas=True, ancora="start")
+ligacao([(1730, 475), (1730, 590)], ["HTTPS · Supabase"], (1743, 519), sem_fio=True, duas_pontas=True, ancora="start")
+ligacao([(1920, 385), (1980, 385)])
+ligacao([(2095, 460), (2095, 560)], ["HTTPS"], (2110, 510), sem_fio=True, ancora="start")
+ligacao([(1540, 420), (1340, 420), (1340, 850)], ["HTTP local /api"], (1352, 477), sem_fio=True, duas_pontas=True, ancora="start")
+ligacao([(1590, 715), (1590, 785), (1460, 785), (1460, 850)], ["HTTPS"], (1512, 776), sem_fio=True, duas_pontas=True)
+ligacao([(1740, 715), (1740, 850)], ["HTTPS"], (1753, 783), sem_fio=True, duas_pontas=True, ancora="start")
 
 # Legenda
-partes.append(f'<path d="M 1130 975 L 1230 975" stroke="{TINTA}" stroke-width="2.4"/>')
-texto(1245, 980, "Ligação com fio", 14, ancora="start")
-partes.append(f'<path d="M 1130 1015 L 1230 1015" stroke="{TINTA}" stroke-width="2.4" stroke-dasharray="9 6"/>')
-texto(1245, 1020, "Ligação sem fio ou pela rede", 14, ancora="start")
-partes.append('<rect x="1130" y="1042" width="100" height="34" rx="8" fill="#f3f3f3" stroke="#6b6b6b" stroke-width="2" stroke-dasharray="10 6"/>')
-texto(1245, 1065, "Previsto no esquema, ainda não testado", 14, ancora="start")
+partes.append(f'<path d="M 1170 1050 L 1280 1050" stroke="{TINTA}" stroke-width="2.4"/>')
+texto(1300, 1055, "Ligação física ou fluxo interno do servidor", 14, ancora="start")
+partes.append(f'<path d="M 1170 1090 L 1280 1090" stroke="{TINTA}" stroke-width="2.4" stroke-dasharray="9 6"/>')
+texto(1300, 1095, "Comunicação sem fio ou pela rede", 14, ancora="start")
+partes.append('<rect x="1170" y="1115" width="110" height="30" rx="8" fill="#f3f3f3" stroke="#6b6b6b" stroke-width="2" stroke-dasharray="10 6"/>')
+texto(1300, 1135, "Configuração prevista, ainda sem teste", 14, ancora="start")
 
 svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{LARGURA}" height="{ALTURA}" '
        f'viewBox="0 0 {LARGURA} {ALTURA}">\n'
