@@ -495,7 +495,7 @@ Com isso, o dispositivo está conectado. A conferência no painel está na Seç�
 * **Aparece `Falha MQTT, codigo: 4` ou `Falha MQTT, codigo: 5`.** O servidor recusou o dispositivo: código ou chave errados, ou a chave foi trocada no painel. Gere uma chave nova (Passo 2) e grave de novo. Depois de 10 recusas em 5 minutos, o servidor bloqueia o endereço do dispositivo: desligue o dispositivo, corrija a chave e espere alguns minutos ou peça à equipe técnica para reiniciar o servidor.
 * **Aparece `Publicacao MQTT aguardando sincronizacao do horario.`** O dispositivo ainda não acertou o relógio pela internet e só envia leituras com data e hora. Confira se a rede tem acesso à internet (Seção 1.2).
 * **A janela do servidor não mostra nenhuma linha quando o dispositivo liga.** O dispositivo não está chegando ao computador. Confira a rede, o endereço do broker e o firewall (Passo 1).
-* **A janela do servidor mostra `leitura descartada`.** A data da leitura está fora do aceito, porque o relógio do dispositivo não acertou. Confira o acesso à internet.
+* **A janela do servidor mostra `leitura descartada`.** O banco recusou a leitura: a data está fora do aceito ou algum valor foi recusado pelo banco. A causa mais provável é o relógio do dispositivo, que não acertou a hora. Confira o acesso à internet.
 
 ---
 
