@@ -34,6 +34,7 @@
 | 03/12/2026 | 0.20 | Arthur Augusto Proença Gonçalves | Leitura do dashboard (Tabela 8 e Figuras 5 e 6) e alertas do sistema com o que fazer (Tabela 9 e Figura 7) na Seção 5; as tabelas seguintes foram renumeradas (as antigas Tabelas 8, 9 e 10 passam a ser 10, 11 e 12) |
 | 03/12/2026 | 0.21 | Kaylan Alexandre de Paula Sathler | Especificações técnicas (tensão, interface e faixa de medição) e fotos dos componentes externos na Seção 1.1, com a Figura 8 do sensor ultrassônico |
 | 03/12/2026 | 0.22 | Kaylan Alexandre de Paula Sathler | Seção 3.1: preparação do computador (Arduino IDE, pacote esp32, driver USB e bibliotecas do firmware) |
+| 03/12/2026 | 0.23 | Kaylan Alexandre de Paula Sathler | Seção 3.2: download do firmware v04, arquivo de configuração, gravação no ESP32, conferência no Monitor Serial e erros comuns de gravação |
 
 ---
 
@@ -498,6 +499,111 @@ A placa tem um pequeno chip que faz a ponte entre o USB e a ESP32. O chip fica n
 As bibliotecas `WiFi`, `Wire` e `time`, também usadas pelo firmware, **já vêm com o pacote esp32** do Passo 2 e não precisam ser instaladas.
 
 Com isso, o computador está pronto. A gravação do programa na placa está na Seção 3.2.
+
+### 3.2. Gravação do firmware e verificação
+
+Esta parte grava o programa na placa ESP32 e confere, pelo computador, se ele começou a funcionar. Antes, faça a Seção 3.1 e monte o circuito como na Seção 2, ligado **só pelo cabo USB**.
+
+#### Passo 1 – Baixar o firmware do repositório
+
+O firmware fica no repositório do projeto, no GitLab do Inteli: `https://git.inteli.edu.br/graduacao/2026-2b/t28/g03`. A SEMASA recebe o repositório completo, com todas as versões do firmware. Use a pasta `src/firmware/versoes/sprint-04_esp32_v04/`, que é a versão descrita neste manual.
+
+1. Abra o endereço do repositório no navegador. Se o GitLab pedir usuário e senha, peça o arquivo `.zip` do repositório à equipe e siga do item 3.
+2. Clique no botão **Code** e, em **Download source code**, escolha **zip**.
+3. Abra a pasta de downloads e extraia o arquivo `.zip` (botão direito > **Extrair tudo**).
+4. Dentro da pasta extraída, abra `src/firmware/versoes/sprint-04_esp32_v04/`. Ela tem dois arquivos:
+   * `sprint-04_esp32_v04.ino`: o programa;
+   * `mqtt_config.example.h`: o modelo do arquivo de configuração da rede e do servidor.
+
+Não mude o nome da pasta nem o do arquivo `.ino`: o Arduino IDE só abre o programa se os dois tiverem o mesmo nome.
+
+A v04 foi testada na placa em 30/11/2026, nos casos CT27, CT30, CT31 e CT32 (Seção 3.4.3 da documentação). A pasta `sprint-03_esp32_v03` tem a versão anterior, sem o sensor de distância (item 21 da Tabela 1) e com o botão ligado ao GND. Não use essa pasta com este manual.
+
+#### Passo 2 – Criar o arquivo de configuração
+
+O programa lê o nome e a senha do Wi-Fi, o endereço do servidor e a chave do dispositivo de um arquivo chamado `mqtt_config.h`. Esse arquivo **não vem no repositório**, de propósito: ele guarda senhas e não pode ser publicado.
+
+1. Na pasta `sprint-04_esp32_v04`, faça uma cópia do arquivo `mqtt_config.example.h`.
+2. Renomeie a cópia para **`mqtt_config.h`**, exatamente assim. Se o Windows esconder o final `.h` dos nomes, ative em **Exibir > Extensões de nomes de arquivos** no Explorador de Arquivos.
+3. Deixe o `mqtt_config.h` **na mesma pasta** do arquivo `.ino`.
+4. Preencha os valores seguindo a **Seção 4.1**. Sem eles, o programa funciona no próprio dispositivo (telas e luzes), mas não envia as leituras.
+
+> ⚠️ **Cuidado com as senhas.** Escreva a senha do Wi-Fi e a chave do dispositivo **só** no `mqtt_config.h`, nunca no arquivo `.ino`. Não envie o `mqtt_config.h` por mensagem nem o coloque no repositório.
+
+#### Passo 3 – Abrir o projeto e escolher a placa e a porta
+
+1. Ligue a placa ao computador com o cabo USB.
+2. No Arduino IDE, abra **Arquivo > Abrir** e escolha o arquivo `sprint-04_esp32_v04.ino`. O Arduino IDE abre o programa, com uma aba para cada arquivo da pasta. Se a aba `mqtt_config.h` não aparecer, feche o projeto e abra de novo.
+3. Em **Ferramentas > Placa > esp32**, escolha **ESP32 Dev Module**.
+4. Em **Ferramentas > Porta**, escolha a porta **COM** anotada na Seção 3.1 (Passo 3).
+5. Deixe as outras opções do menu **Ferramentas** como vieram.
+
+#### Passo 4 – Gravar
+
+1. Clique no botão **Verificar** (o sinal de "certo", no alto à esquerda). O Arduino IDE prepara o programa e mostra o andamento na área de mensagens, na parte de baixo. Espere terminar sem mensagens de erro.
+2. Clique no botão **Carregar** (a seta para a direita, ao lado do Verificar). O Arduino IDE prepara o programa de novo e começa a gravar na placa.
+3. Quando aparecer a mensagem `Connecting...`, a gravação está esperando a placa. Se ela ficar parada nessa mensagem, **segure o botão BOOT** da placa até a gravação começar e a porcentagem subir.
+4. Espere a gravação chegar a 100 %. A placa reinicia sozinha e começa a rodar o programa.
+
+#### Passo 5 – Conferir no Monitor Serial
+
+O **Monitor Serial** mostra, no computador, as mensagens que o programa escreve enquanto funciona.
+
+1. Com a placa ainda ligada no USB, abra **Ferramentas > Monitor Serial**.
+2. No canto do Monitor Serial, escolha a velocidade **115200 baud**.
+3. Para ver as mensagens desde o começo, aperte uma vez o botão **EN** da placa (ou tire e ponha o cabo USB). O programa reinicia.
+4. Confira as mensagens de partida. Cada peça encontrada escreve uma linha, e depois o programa mostra os pinos do sensor de distância e dos dois botões:
+
+```
+LCD 16x2 encontrado em 0x27
+AHT10 inicializado em 0x38.
+OLED encontrado em 0x3C
+Monitor climatico iniciado.
+GPS configurado para 9600 baud.
+Sensor ultrassonico: TRIG GPIO 25, ECHO GPIO 26
+Entrada booleana no GPIO 27
+Botao de reset no GPIO 14
+```
+
+O LCD também pode aparecer em `0x3F`, e o OLED em `0x3D`: o programa procura nos dois endereços.
+
+5. Depois da partida, a cada 2 segundos aparece a leitura do sensor e a situação do GPS, por exemplo:
+
+```
+Temperatura: 23.40 C | Umidade: 58.40 % | Estado: CONFORTAVEL
+GPS recebe dados, aguardando posicao valida.
+```
+
+O estado pode ser `CONFORTAVEL`, `ATENCAO` ou `GRAVE`, os mesmos níveis das telas e das luzes. Não é alerta oficial. Alertas: Defesa Civil. Como diz a Tabela 1, o GPS ainda não demonstrou uma posição válida, então a linha do GPS pode continuar como "aguardando posicao valida" ou "sem dados UART".
+
+6. A cada 1,5 segundo aparece também o bloco do sensor de distância, por exemplo:
+
+```
+--------- ULTRASSOM ---------
+Distancia: 85.3 cm
+Faixa: ate 1 metro
+Displays: LIGADOS
+-----------------------------
+```
+
+As telas e as luzes começam apagadas e só ligam quando alguém fica a até 1 m do sensor. Nessa hora aparece `Presenca detectada a ate 1 m: displays ligados.`. Sem ninguém perto por cerca de 5 segundos, elas apagam e aparece `Nenhuma pessoa a ate 1 m: displays desligados.`. A exceção é a falha do sensor de temperatura: a luz amarela pisca mesmo sem ninguém perto. Com nada a menos de cerca de 1,2 m, o bloco mostra `Distancia: Sem eco detectado`, o que é normal. Se essa linha continuar com a mão parada a um palmo do sensor, confira as ligações do sensor de distância (item 21 da Tabela 1).
+
+7. Se o `mqtt_config.h` ainda não foi preenchido, aparece também esta linha, e o dispositivo não envia as leituras:
+
+```
+MQTT desativado: crie o mqtt_config.h (copie o mqtt_config.example.h).
+```
+
+Com o arquivo preenchido, as linhas de conexão com o Wi-Fi e com o servidor estão explicadas na Seção 4.1.
+
+#### Erros comuns na gravação
+
+* **A gravação fica parada em `Connecting...` e depois dá erro.** Segure o botão **BOOT** da placa enquanto a gravação tenta se conectar, como no Passo 4.
+* **O menu Ferramentas > Porta está vazio ou cinza.** O computador não reconheceu a placa. Troque o cabo por um cabo de dados e confira o driver (Seção 3.1, Passo 3).
+* **O Verificar para com uma mensagem de erro que cita um arquivo terminado em `.h`** (por exemplo, `PubSubClient.h: No such file or directory`). Falta a biblioteca desse arquivo. Instale-a pela Seção 3.1, Passo 4, e clique em Verificar de novo.
+* **O Monitor Serial mostra letras e símbolos sem sentido.** A velocidade está errada. Escolha **115200 baud**.
+* **Aparece `MQTT desativado: crie o mqtt_config.h`, mesmo com o arquivo criado.** O arquivo está com outro nome (por exemplo, `mqtt_config.h.txt` ou `mqtt_config.example - Copia.h`), está em outra pasta ou ficou sem o SSID, o endereço do servidor ou o código do dispositivo. Confira o Passo 2 e a Seção 4.1 e grave de novo.
+* **Aparece `Falha ao inicializar o AHT10.`, `LCD nao encontrado em 0x27 ou 0x3F.` ou `OLED nao encontrado em 0x3C ou 0x3D.`** A gravação deu certo, mas o programa não encontrou essa peça. Tire o cabo USB e confira as ligações da peça (Seção 2). O programa tenta encontrar a peça de novo sozinho, a cada 5 segundos.
 
 ---
 
