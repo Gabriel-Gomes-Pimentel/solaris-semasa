@@ -279,7 +279,7 @@ Esta parte grava o programa na placa ESP32 e confere, pelo computador, se ele co
 
 O firmware fica no repositório do projeto, no GitLab do Inteli: `https://git.inteli.edu.br/graduacao/2026-2b/t28/g03`. A SEMASA recebe o repositório completo, com todas as versões do firmware. Use a pasta `src/firmware/versoes/sprint-03_esp32_v03/`, que é a versão descrita neste manual.
 
-1. Abra o endereço do repositório no navegador e entre com o seu usuário.
+1. Abra o endereço do repositório no navegador. Se o GitLab pedir usuário e senha, peça o arquivo `.zip` do repositório à equipe e siga do item 3.
 2. Clique no botão **Code** e, em **Download source code**, escolha **zip**.
 3. Abra a pasta de downloads e extraia o arquivo `.zip` (botão direito > **Extrair tudo**).
 4. Dentro da pasta extraída, abra `src/firmware/versoes/sprint-03_esp32_v03/`. Ela tem dois arquivos:
