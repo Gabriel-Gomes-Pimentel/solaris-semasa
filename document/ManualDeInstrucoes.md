@@ -473,9 +473,9 @@ As luzes de nível e as telas dependem do **sensor de presença HC-SR04** (item 
 **Para desligar**
 
 1. Retire o cabo USB da porta do computador.
-2. Confira se as telas e as luzes do dispositivo ficaram apagadas.
+2. Se a placa tiver um **LED de energia**, confira se ele apagou. **Telas e luzes apagadas não confirmam o desligamento**, porque o programa já as apaga quando não há ninguém a até 1 metro. Sem o LED de energia, não é possível confirmar o desligamento pelas luzes nem pelas telas.
 
-Não é preciso fazer mais nada antes de retirar o cabo. O botão de reinício **não desliga** o dispositivo: ele apenas o liga de novo desde o começo. Enquanto o dispositivo está desligado, nenhuma leitura é feita.
+Esse passo vale para a montagem alimentada **somente pelo cabo USB**. Se a montagem tiver a linha de bateria, retirar o cabo USB **não desliga** o dispositivo: siga o item 1 da Seção 2.3 (tirar o cabo da tomada, desligar a chave ON-OFF e retirar as baterias). O botão de reinício **não desliga** o dispositivo: ele apenas o liga de novo desde o começo. Enquanto o dispositivo está desligado, nenhuma leitura é feita.
 
 ### 5.2. O que cada luz significa
 
