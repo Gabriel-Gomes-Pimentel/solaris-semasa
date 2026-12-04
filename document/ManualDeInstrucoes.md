@@ -57,8 +57,6 @@ A coluna "Especificações" traz, quando se aplicam, três informações de cada
 * **Interface:** o jeito como a peça se liga à placa e troca informação com ela. **I²C** e **UART** são tipos de ligação por poucos fios; **GPIO** é um pino de entrada ou saída da placa, indicado pelo número.
 * **Faixa de medição:** os valores mínimo e máximo que um sensor consegue medir.
 
-O texto entre colchetes com "CONFIRMAR" marca um dado que o grupo ainda vai conferir na bancada ou no fabricante.
-
 **Tabela 1 – Componentes do protótipo físico e itens previstos no esquema elétrico**
 
 | Item | Componente | Qtd. | Para que serve | Especificações | Na lista de materiais |
@@ -75,7 +73,7 @@ O texto entre colchetes com "CONFIRMAR" marca um dado que o grupo ainda vai conf
 | **10** | Cabo USB (micro-USB) | 1 | Alimenta a placa com 5 V e permite gravar o programa e ver as mensagens no computador. | **Tensão:** 5 V, vindos do computador. **Interface:** USB, com ponta micro-USB na placa; as mensagens do dispositivo chegam ao computador a 115200 baud. | Não consta |
 | **11** | Conector DC fêmea (jack) | 1 | É a entrada da energia que vem da fonte ligada na tomada. | Com borne de parafuso. **Tensão:** recebe 5 V da fonte (item 16), conforme o esquema. O encaixe é de tamanho padrão. | Não consta |
 | **12** | Módulo comutador X801 | 1 | Está representado no esquema elétrico para selecionar entre a fonte da rede e a bateria. A comutação automática não foi testada na montagem. | Módulo azul com relé e bornes de parafuso. **Tensão:** no esquema, recebe 5 V da fonte (item 16) e 5 V do regulador ligado às baterias (item 14), e entrega 5 V à placa pela chave ON-OFF (item 19). Valores impressos na etiqueta: 10 A 250 VAC e 10 A 30 VDC; 10 A 125 VAC e 10 A 28 VDC. | Não consta; a BOM prevê chave seletora e módulo carregador JL-1P |
-| **13** | Diodo retificador | 1 | Deixa a corrente passar em um sentido só. Está representado na linha da bateria no esquema elétrico. | No esquema, fica entre a saída do regulador (item 14) e a entrada de bateria do módulo X801 (item 12). Modelo 1N5819. Marcação impressa no corpo: "1N58 70iy". | Não consta |
+| **13** | Diodo retificador | 1 | Deixa a corrente passar em um sentido só. Está representado na linha da bateria no esquema elétrico. | No esquema, fica entre a saída do regulador (item 14) e a entrada de bateria do módulo X801 (item 12). Modelo: a confirmar. Marcação impressa no corpo: "1N58 70iy", que não mostra o número completo do modelo. | Não consta |
 | **14** | Regulador T8L05, saída de 5 V | 1 | Está representado no esquema para reduzir a tensão da bateria de cerca de 8 V para 5 V. O funcionamento com bateria não foi testado na montagem. | Peça de três terminais (entrada, GND e saída), conforme o esquema. **Tensão:** entrada de cerca de 8 V das baterias e saída de 5 V. Na peça lê-se **WS 78L05** (o esquema escreve T8L05): regulador de 5 V com corrente máxima de saída de 100 mA. | Não consta |
 | **15** | Antena Wi-Fi de 2,4 GHz | 1 | Melhora o sinal de Wi-Fi para o dispositivo enviar os dados. | Haste preta com conector SMA, ligada ao conector de antena da placa por um cabo fino. Funciona em 2,4 GHz, a mesma faixa do Wi-Fi da placa. Não tem tensão própria. | Não consta |
 | **16** | Fonte de 5 V | 1 | Está representada no esquema como alimentação pela rede. A operação dessa fonte na montagem não foi testada. | Fonte AC/DC; a referência S-360-60 do esquema não é essa peça. **Tensão:** entrada AC 100 V a 240 V, 50/60 Hz; saída DC 5 V, 2 A. | SEM-201, mas a BOM atual prevê fonte de 12 V e conversor |
