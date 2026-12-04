@@ -253,7 +253,7 @@ A placa tem um pequeno chip que faz a ponte entre o USB e a ESP32. O chip fica n
 
 #### Passo 4 – Instalar as bibliotecas
 
-**Bibliotecas** são partes de programa prontas que o firmware usa para falar com cada peça. A lista abaixo saiu das linhas `#include` do firmware (`src/firmware/versoes/sprint-03_esp32_v03/sprint-03_esp32_v03.ino`).
+**Bibliotecas** são partes de programa prontas que o firmware usa para falar com cada peça. A lista abaixo saiu das linhas `#include` do firmware (`src/firmware/versoes/sprint-04_esp32_v04/sprint-04_esp32_v04.ino`).
 
 1. No Arduino IDE, abra **Ferramentas > Gerenciar Bibliotecas**.
 2. Para cada biblioteca da lista, digite o nome na busca, confira o autor e clique em **Instalar**.
@@ -278,24 +278,24 @@ Esta parte grava o programa na placa ESP32 e confere, pelo computador, se ele co
 
 #### Passo 1 – Baixar o firmware do repositório
 
-O firmware fica no repositório do projeto, no GitLab do Inteli: `https://git.inteli.edu.br/graduacao/2026-2b/t28/g03`. A SEMASA recebe o repositório completo, com todas as versões do firmware. Use a pasta `src/firmware/versoes/sprint-03_esp32_v03/`, que é a versão descrita neste manual.
+O firmware fica no repositório do projeto, no GitLab do Inteli: `https://git.inteli.edu.br/graduacao/2026-2b/t28/g03`. A SEMASA recebe o repositório completo, com todas as versões do firmware. Use a pasta `src/firmware/versoes/sprint-04_esp32_v04/`, que é a versão descrita neste manual.
 
-1. Abra o endereço do repositório no navegador e entre com o seu usuário.
+1. Abra o endereço do repositório no navegador. Se o GitLab pedir usuário e senha, peça o arquivo `.zip` do repositório à equipe e siga do item 3.
 2. Clique no botão **Code** e, em **Download source code**, escolha **zip**.
 3. Abra a pasta de downloads e extraia o arquivo `.zip` (botão direito > **Extrair tudo**).
-4. Dentro da pasta extraída, abra `src/firmware/versoes/sprint-03_esp32_v03/`. Ela tem dois arquivos:
-   * `sprint-03_esp32_v03.ino`: o programa;
+4. Dentro da pasta extraída, abra `src/firmware/versoes/sprint-04_esp32_v04/`. Ela tem dois arquivos:
+   * `sprint-04_esp32_v04.ino`: o programa;
    * `mqtt_config.example.h`: o modelo do arquivo de configuração da rede e do servidor.
 
 Não mude o nome da pasta nem o do arquivo `.ino`: o Arduino IDE só abre o programa se os dois tiverem o mesmo nome.
 
-A pasta `sprint-04_esp32_v04` tem a versão v04, com o sensor de distância (item 21 da Tabela 1). Ela ainda não tem teste registrado, e este guia usa a v03.
+A v04 foi testada na placa em 30/11/2026, nos casos CT27, CT30, CT31 e CT32 (Seção 3.4.3 da documentação). A pasta `sprint-03_esp32_v03` tem a versão anterior, sem o sensor de distância (item 21 da Tabela 1) e com o botão ligado ao GND. Não use essa pasta com este manual.
 
 #### Passo 2 – Criar o arquivo de configuração
 
 O programa lê o nome e a senha do Wi-Fi, o endereço do servidor e a chave do dispositivo de um arquivo chamado `mqtt_config.h`. Esse arquivo **não vem no repositório**, de propósito: ele guarda senhas e não pode ser publicado.
 
-1. Na pasta `sprint-03_esp32_v03`, faça uma cópia do arquivo `mqtt_config.example.h`.
+1. Na pasta `sprint-04_esp32_v04`, faça uma cópia do arquivo `mqtt_config.example.h`.
 2. Renomeie a cópia para **`mqtt_config.h`**, exatamente assim. Se o Windows esconder o final `.h` dos nomes, ative em **Exibir > Extensões de nomes de arquivos** no Explorador de Arquivos.
 3. Deixe o `mqtt_config.h` **na mesma pasta** do arquivo `.ino`.
 4. Preencha os valores seguindo a **Seção 4.1**. Sem eles, o programa funciona no próprio dispositivo (telas e luzes), mas não envia as leituras.
@@ -305,7 +305,7 @@ O programa lê o nome e a senha do Wi-Fi, o endereço do servidor e a chave do d
 #### Passo 3 – Abrir o projeto e escolher a placa e a porta
 
 1. Ligue a placa ao computador com o cabo USB.
-2. No Arduino IDE, abra **Arquivo > Abrir** e escolha o arquivo `sprint-03_esp32_v03.ino`. O Arduino IDE abre o programa, com uma aba para cada arquivo da pasta. Se a aba `mqtt_config.h` não aparecer, feche o projeto e abra de novo.
+2. No Arduino IDE, abra **Arquivo > Abrir** e escolha o arquivo `sprint-04_esp32_v04.ino`. O Arduino IDE abre o programa, com uma aba para cada arquivo da pasta. Se a aba `mqtt_config.h` não aparecer, feche o projeto e abra de novo.
 3. Em **Ferramentas > Placa > esp32**, escolha **ESP32 Dev Module**.
 4. Em **Ferramentas > Porta**, escolha a porta **COM** anotada na Seção 3.1 (Passo 3).
 5. Deixe as outras opções do menu **Ferramentas** como vieram.
@@ -324,7 +324,7 @@ O **Monitor Serial** mostra, no computador, as mensagens que o programa escreve 
 1. Com a placa ainda ligada no USB, abra **Ferramentas > Monitor Serial**.
 2. No canto do Monitor Serial, escolha a velocidade **115200 baud**.
 3. Para ver as mensagens desde o começo, aperte uma vez o botão **EN** da placa (ou tire e ponha o cabo USB). O programa reinicia.
-4. Confira as mensagens de partida. Cada peça encontrada escreve uma linha:
+4. Confira as mensagens de partida. Cada peça encontrada escreve uma linha, e depois o programa mostra os pinos do sensor de distância e dos dois botões:
 
 ```
 LCD 16x2 encontrado em 0x27
@@ -332,7 +332,9 @@ AHT10 inicializado em 0x38.
 OLED encontrado em 0x3C
 Monitor climatico iniciado.
 GPS configurado para 9600 baud.
+Sensor ultrassonico: TRIG GPIO 25, ECHO GPIO 26
 Entrada booleana no GPIO 27
+Botao de reset no GPIO 14
 ```
 
 O LCD também pode aparecer em `0x3F`, e o OLED em `0x3D`: o programa procura nos dois endereços.
@@ -346,7 +348,19 @@ GPS recebe dados, aguardando posicao valida.
 
 O estado pode ser `CONFORTAVEL`, `ATENCAO` ou `GRAVE`, os mesmos níveis das telas e das luzes. Não é alerta oficial. Alertas: Defesa Civil. Como diz a Tabela 1, o GPS ainda não demonstrou uma posição válida, então a linha do GPS pode continuar como "aguardando posicao valida" ou "sem dados UART".
 
-6. Se o `mqtt_config.h` ainda não foi preenchido, aparece também esta linha, e o dispositivo não envia as leituras:
+6. A cada 1,5 segundo aparece também o bloco do sensor de distância, por exemplo:
+
+```
+--------- ULTRASSOM ---------
+Distancia: 85.3 cm
+Faixa: ate 1 metro
+Displays: LIGADOS
+-----------------------------
+```
+
+As telas e as luzes começam apagadas e só ligam quando alguém fica a até 1 m do sensor. Nessa hora aparece `Presenca detectada a ate 1 m: displays ligados.`. Sem ninguém perto por cerca de 5 segundos, elas apagam e aparece `Nenhuma pessoa a ate 1 m: displays desligados.`. A exceção é a falha do sensor de temperatura: a luz amarela pisca mesmo sem ninguém perto. Com nada a menos de cerca de 1,2 m, o bloco mostra `Distancia: Sem eco detectado`, o que é normal. Se essa linha continuar com a mão parada a um palmo do sensor, confira as ligações do sensor de distância (item 21 da Tabela 1).
+
+7. Se o `mqtt_config.h` ainda não foi preenchido, aparece também esta linha, e o dispositivo não envia as leituras:
 
 ```
 MQTT desativado: crie o mqtt_config.h (copie o mqtt_config.example.h).
