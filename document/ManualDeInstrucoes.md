@@ -37,6 +37,7 @@
 | 03/12/2026 | 0.23 | Kaylan Alexandre de Paula Sathler | Seção 3.2: download do firmware v04, arquivo de configuração, gravação no ESP32, conferência no Monitor Serial e erros comuns de gravação |
 | 03/12/2026 | 0.24 | Kaylan Alexandre de Paula Sathler | Seção 4.1: servidor do Solaris como broker, chave do dispositivo, preenchimento do `mqtt_config.h` (Wi-Fi, endereço, porta e tópicos) e confirmação da conexão |
 | 04/12/2026 | 0.25 | Arthur Augusto Proença Gonçalves | Problemas comuns na operação, com causa provável e solução (Tabela 10), e quando chamar a equipe na Seção 5; as tabelas seguintes foram renumeradas (as antigas Tabelas 10, 11 e 12 passam a ser 11, 12 e 13); as figuras foram renumeradas em sequência depois da inclusão das Figuras 3 e 4 na Seção 1.1 (as da Seção 5 passam a ser 5 a 9) |
+| 04/12/2026 | 0.26 | Arthur Augusto Proença Gonçalves | Revisão de figuras, tabelas e referências: citação no texto das Figuras 7, 8 e 9 e remoção do nome de usuário das imagens do dashboard |
 
 ---
 
@@ -911,6 +912,8 @@ Os valores seguem estas regras.
 * **Sem nível** e o traço **—** no lugar dos números quer dizer que **não há leitura atual válida**: o dashboard nunca inventa um nível nem mostra um valor antigo como se fosse o de agora.
 * A marca **Desatualizada** aparece quando o dispositivo passa de **duas vezes o intervalo de envio** sem mandar leitura nova. A leitura antiga continua no histórico, mas não conta como a condição atual.
 
+A **Figura 7** mostra a tela Refúgios em lista, e a **Figura 8**, a tela Histórico.
+
 *Figura 7: Tela Refúgios, em lista, com o nível, as temperaturas no refúgio e na rua, a diferença e o status do dispositivo de cada refúgio. Imagem do projeto de telas, com dados simulados.*
 ![Figura 7 - Lista de refúgios com selos de nível, temperaturas, diferença e status do dispositivo](assets/dashboard/dashboard-lista-de-refugios.jpg)
 *Fonte: Registro dos autores (2026).*
@@ -937,6 +940,8 @@ O sistema avisa de duas formas: **no próprio dashboard**, com selos, faixas ver
 | **Sessão expirada** | Tela de entrada, com o aviso "Sua sessão expirou". | Passaram 30 minutos sem uso. | Entre de novo com e-mail e senha. |
 
 *Fonte: Autoria própria (2026), com base no código do dashboard e no registro do alerta de manutenção (card #251).*
+
+A **Figura 9** mostra o detalhe de um refúgio com o dispositivo em falha de sensor: a faixa vermelha com o motivo e o horário, e o chamado de manutenção.
 
 *Figura 9: Detalhe de um refúgio com dispositivo em falha de sensor: faixa vermelha com o motivo e o horário, chamado de manutenção aberto e o que a população vê no portal. Imagem do projeto de telas, com dados simulados; o dashboard desenvolvido mostra a faixa vermelha, as leituras e o chamado, mas não a tabela de componentes.*
 ![Figura 9 - Detalhe de refúgio com faixa vermelha de falha de sensor, chamado de manutenção e dados do dispositivo](assets/dashboard/dashboard-detalhe-falha-de-sensor.jpg)
