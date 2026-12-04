@@ -35,7 +35,7 @@
 
 // GPS: TX do módulo vai ao RX do ESP32 (GPIO 19);
 // RX do módulo vai ao TX do ESP32 (GPIO 18).
-#define PIN_GPS_RX_ESP 21
+#define PIN_GPS_RX_ESP 19
 #define PIN_GPS_TX_ESP 18
 #define BAUD_RATE_GPS 9600
 #define INTERVALO_DADOS_GPS_RECENTES_MS 3000
@@ -1239,4 +1239,4 @@ void loop() {
   executarCicloDeLeitura();
 
   atualizarLEDs();
-}confi
+}
