@@ -482,9 +482,7 @@ MQTT recebido em solaris/dispositivos/RC-90/confirmacao: {"situacao":"registrada
 
    Para não esperar os 30 segundos, aperte o botão do dispositivo (item 20 da Tabela 1): ele pede o envio na hora.
 
-5. Confira os outros dois sinais de que a leitura chegou:
-   * na janela do servidor (Passo 1), aparecem `RC-90 conectou` e `RC-90: leitura registrada`;
-   * na última linha da tela OLED do dispositivo, aparece `SRV:OK`. Ele continua assim por 1 minuto depois de cada confirmação; sem confirmação, aparece `SRV:--`.
+5. Confira também a janela do servidor (Passo 1): devem aparecer `RC-90 conectou` e `RC-90: leitura registrada`. A tela OLED do dispositivo mostra só o rosto do nível de conforto e não indica a conexão.
 
 Com isso, o dispositivo está conectado. A conferência no painel está na Seção 4.2 (será escrita no card #216).
 
