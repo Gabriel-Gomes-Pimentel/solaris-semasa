@@ -29,6 +29,7 @@
 | 30/11/2026 | 0.15 | Arthur Augusto Proença Gonçalves | Passo a passo numerado da montagem do circuito na Seção 2.4, com as fotos das etapas ainda pendentes |
 | 30/11/2026 | 0.16 | Arthur Augusto Proença Gonçalves | Conferência da montagem, teste inicial e orientações em caso de falha na Seção 2.5, com o resultado esperado a confirmar na bancada |
 | 01/12/2026 | 0.17 | Arthur Augusto Proença Gonçalves | Dois botões do programa v04 (envio no GPIO 27 e reinício no GPIO 14, ligados ao 3V3) na Tabela 1, na Tabela 4, no passo a passo e na verificação da Seção 2, com o teste inicial ajustado ao v04 |
+| 01/12/2026 | 0.18 | Arthur Augusto Proença Gonçalves | Como ligar e desligar o dispositivo, significado das luzes (Tabela 5) e ações em caso de erro na Seção 5; as tabelas seguintes foram renumeradas (as antigas Tabelas 5, 6 e 7 passam a ser 6, 7 e 8) |
 
 ---
 
@@ -440,18 +441,91 @@ Descreva passo a passo como configurar os dispositivos IoT utilizando os equipam
 
 ## 5. Guia de Operação
 
-> **Estado:** orientação do template, para quem escreve; será substituída na Sprint 4.
+> **Estado:** ligar, desligar e interpretar as luzes foram escritos na Sprint 4, a partir do programa **sprint-04_esp32_v04**. Nos testes dessa versão, o LED amarelo piscando na falha do sensor foi observado em 30/11/2026. As cores de cada nível ainda precisam ser conferidas na bancada com essa versão, e as fotos serão incluídas depois. O uso dos botões e das telas e a leitura do painel e dos alertas estão em preenchimento.
 
 > 📌 **Cronograma de Preenchimento:**
 > * **Entrega Oficial e Consolidada:** Sprint 4.
 > * **Refinamento Final:** Sprint 5.
 
-Descreva os fluxos de operação entre interface e dispositivos IoT. Utilize fotografias, prints de tela e/ou desenhos técnicos para ilustrar os processos.
+No dia a dia, o Solaris funciona sozinho: depois de ligado, ele mede o ar a cada 2 segundos e mostra o resultado quando alguém chega perto.
 
-* **Leitura de Sensores:** Indique o funcionamento das telas e como fazer a leitura dos dados coletados pelos sensores em tempo real.
-* **Acionamento de Atuadores:** o Solaris não tem atuadores; esta parte não se aplica.
-* **Reconhecimento de Estados do Sistema:** Explique os sinalizadores do sistema (no Solaris, os LEDs verde, amarelo e vermelho indicam o nível de conforto, e o amarelo piscando indica falha do sensor).
-* **Tratamento de Imprecisões e Erros:** Indique informações relacionadas à imprecisão de leituras/localizações e como o usuário deve contornar tais situações.
+### 5.1. Como ligar e desligar o dispositivo
+
+> ⚠️ **Ligue o dispositivo somente pelo cabo USB.** A alimentação pela tomada de 220 V e por baterias, que aparece no esquema elétrico, ainda não foi testada e não deve ser usada.
+
+**Antes de ligar**, confira se:
+
+* a montagem passou pela conferência da Seção 2.5.1;
+* o programa **v04** está gravado na placa (a gravação é assunto da Seção 3);
+* o dispositivo está em um lugar seco, sem fios soltos e sem objetos de metal sobre o circuito.
+
+As luzes de nível e as telas dependem do **sensor de presença HC-SR04** (item 21), que ainda não faz parte dos passos da Seção 2. Sem esse sensor, elas ficam apagadas, e só o aviso de falha aparece.
+
+**Para ligar**
+
+1. Encaixe a ponta menor do cabo micro-USB na placa.
+2. Encaixe a outra ponta em uma porta USB de um computador.
+3. Fique na frente do sensor de presença, a até **1 metro** dele.
+4. Em instantes, as telas ligam e uma luz acende. Veja o significado dela na Seção 5.2.
+
+**Luzes apagadas não significam que o ambiente está confortável.** Para ligar as telas e as luzes de nível, é preciso ter alguém a até 1 metro. Elas desligam cerca de 5 segundos depois que o sensor deixa de perceber alguém a até 1,2 metro. Mesmo apagado, o dispositivo continua medindo. A única luz que aparece sem ninguém por perto é a amarela piscando, que avisa de uma falha.
+
+**Para desligar**
+
+1. Retire o cabo USB da porta do computador.
+2. Se a placa tiver um **LED de energia**, confira se ele apagou. **Telas e luzes apagadas não confirmam o desligamento**, porque o programa já as apaga quando não há ninguém a até 1 metro. Sem o LED de energia, não é possível confirmar o desligamento pelas luzes nem pelas telas.
+
+Esse passo vale para a montagem alimentada **somente pelo cabo USB**. Se a montagem tiver a linha de bateria, retirar o cabo USB **não desliga** o dispositivo: siga o item 1 da Seção 2.3 (tirar o cabo da tomada, desligar a chave ON-OFF e retirar as baterias). O botão de reinício **não desliga** o dispositivo: ele apenas o liga de novo desde o começo. Enquanto o dispositivo está desligado, nenhuma leitura é feita.
+
+### 5.2. O que cada luz significa
+
+O dispositivo tem três luzes (LEDs): **verde**, **amarela** e **vermelha**. O programa acende **no máximo uma de cada vez**. Quando as telas estão ligadas, o visor LCD também escreve o nome da situação, para que a cor não seja o único aviso. A **Tabela 5** mostra o que cada luz significa e o que fazer.
+
+**Tabela 5 – Luzes do dispositivo, significado e ação de quem está no local**
+
+| Luz | O que significa | O que fazer |
+| :--- | :--- | :--- |
+| 🟢 **Verde acesa** (LCD: `CONFORTAVEL`) | Ambiente confortável: temperatura abaixo de 29 °C e umidade a partir de 40%. | Pode ficar aqui. |
+| 🟡 **Amarela acesa, sem piscar** (LCD: `ATENCAO`) | Atenção: temperatura a partir de 29 °C ou umidade abaixo de 40%, sem condição grave. | Beba água. Fique na sombra. |
+| 🔴 **Vermelha acesa** (LCD: `GRAVE`) | Condição grave: temperatura a partir de 32 °C ou umidade abaixo de 30%. | Fique em local fresco. Passou mal? Ligue 192. |
+| 🟡 **Amarela piscando** (LCD: `FALHA SENSOR`) | **Erro:** o dispositivo não está conseguindo medir o ambiente. | Não use o dispositivo para saber a condição do local e siga a Seção 5.3. |
+| ⚪ **Todas apagadas** | Não há alguém perto o bastante, ou há um **erro** de energia ou no sensor de presença. | Fique a até 1 metro do sensor. Se nada acender, siga a Seção 5.3. |
+| **Duas ou mais acesas ao mesmo tempo** | **Erro:** o programa não faz isso, então o problema está no circuito. | Desligue o cabo USB e avise a equipe responsável. |
+
+*Fonte: Autoria própria (2026), com base no firmware sprint-04_esp32_v04 e nas orientações por nível usadas no aplicativo (RN30).*
+
+As orientações para os três níveis são as mesmas do aplicativo. Elas ainda precisam ser validadas com o SEMASA e com a Secretaria de Saúde antes do uso em ambiente real e **não são um alerta oficial**. Quem passar mal deve procurar ajuda, qualquer que seja a cor da luz.
+
+> 📷 *Foto pendente: dispositivo ligado com cada uma das luzes.*
+
+**Nenhuma luz mostra a conexão.** O programa v04 não tem luz de "conectando" nem de erro de rede, e as telas também não mostram a conexão. As luzes indicam apenas o nível do ambiente e a falha do sensor, e continuam funcionando sem Wi-Fi ou sem servidor. Por isso, uma luz verde não garante que as leituras estão chegando ao painel. A equipe responsável pode conferir a conexão pelo painel ou pelo Monitor Serial (a Seção 1.2 traz os requisitos de rede). As leituras feitas enquanto não há conexão **não são enviadas depois**.
+
+### 5.3. O que fazer em caso de erro
+
+**Se alguma peça aquecer, soltar cheiro ou fumaça, retire o cabo USB na hora** e não ligue de novo. Avise a equipe responsável. **Não mexa em nenhum fio com o dispositivo ligado.**
+
+**Luz amarela piscando**
+
+1. Não considere o que o dispositivo mostrava antes como a condição atual do local.
+2. Espere cerca de 15 segundos. O dispositivo tenta voltar a usar o sensor sozinho.
+3. Se continuar piscando, aperte uma vez o **botão de reinício**.
+4. Se ainda continuar, retire o cabo USB e avise a equipe responsável. A equipe deve conferir o sensor AHT10 (passos 8 a 11 da Seção 2.4).
+
+**Todas as luzes apagadas**
+
+1. Fique parado na frente do sensor de presença, a menos de 1 metro. Se as telas ligarem sem nenhuma luz, veja o item seguinte.
+2. Se nada acender, confira se o cabo USB está bem encaixado nas duas pontas e teste outra porta USB.
+3. Se continuar, retire o cabo e avise a equipe responsável. A equipe deve conferir se o sensor de presença está instalado e consultar a Seção 2.5.3.
+
+**A tela mostra um nível, mas a luz dele não acende**
+
+O dispositivo não percebe quando uma luz está com defeito. Use o nome escrito no visor LCD, retire o cabo USB e avise a equipe responsável. A equipe deve conferir a ligação da luz (passos 21 a 26 da Seção 2.4).
+
+**Duas ou mais luzes acesas**
+
+Retire o cabo USB e avise a equipe responsável, que deve fazer a conferência da Seção 2.5.1 antes de ligar de novo.
+
+Ao avisar a equipe, diga qual luz estava acesa ou piscando, o que o visor mostrava e o que você já tentou. Para outros problemas, consulte a Seção 7.
 
 ---
 
@@ -468,11 +542,11 @@ O dispositivo combina componentes eletrônicos, duas baterias, cabos e, quando e
 
 Antes de iniciar a desmontagem, desligue a chave ON-OFF, desconecte o cabo da tomada e retire o cabo USB. Não toque nos componentes nem remova conexões enquanto houver alimentação pela rede elétrica ou pelo USB. Depois de desconectar essas duas fontes, retire as duas baterias e mantenha os terminais delas afastados de objetos metálicos. As baterias também alimentam o circuito e, por isso, o aparelho não está seguro para desmontagem apenas por ter sido retirado da tomada e do USB.
 
-Com todas as fontes de energia desconectadas, separe os componentes sem quebrar placas, perfurar as baterias, esmagar peças ou puxar cabos pelos fios. A Tabela 5 apresenta o encaminhamento de cada grupo de materiais do dispositivo. Caso uma peça esteja deformada, aquecida, vazando ou com sinais de dano, interrompa o manuseio e mantenha-a isolada até receber orientação do ponto de coleta responsável.
+Com todas as fontes de energia desconectadas, separe os componentes sem quebrar placas, perfurar as baterias, esmagar peças ou puxar cabos pelos fios. A Tabela 6 apresenta o encaminhamento de cada grupo de materiais do dispositivo. Caso uma peça esteja deformada, aquecida, vazando ou com sinais de dano, interrompa o manuseio e mantenha-a isolada até receber orientação do ponto de coleta responsável.
 
-A Tabela 5 reúne os materiais da montagem atual do Solaris, com os mesmos números de item da Tabela 1 da Seção 1.1, e os separa em quatro grupos que pedem cuidados diferentes no descarte. Para cada material, a tabela indica do que ele é feito, a vida útil estimada, o método de descarte e o risco de descartá-lo de forma incorreta.
+A Tabela 6 reúne os materiais da montagem atual do Solaris, com os mesmos números de item da Tabela 1 da Seção 1.1, e os separa em quatro grupos que pedem cuidados diferentes no descarte. Para cada material, a tabela indica do que ele é feito, a vida útil estimada, o método de descarte e o risco de descartá-lo de forma incorreta.
 
-<p align="center">Tabela 5 – Materiais do dispositivo, vida útil e método de descarte</p>
+<p align="center">Tabela 6 – Materiais do dispositivo, vida útil e método de descarte</p>
 
 | Grupo | Material (item da Tabela 1) | Vida útil estimada | Método de descarte | Risco do descarte incorreto |
 | :--- | :--- | :--- | :--- | :--- |
@@ -500,9 +574,9 @@ A Tabela 5 reúne os materiais da montagem atual do Solaris, com os mesmos núme
 
 <p align="center">Fonte: Autoria própria (2026), com base na Tabela 1 da Seção 1.1 deste manual e nas fontes citadas.</p>
 
-A Tabela 6 resume os riscos que exigem mais atenção durante a retirada e o descarte dos materiais. Ela complementa a Tabela 5 ao relacionar cada situação de descarte incorreto com uma consequência compreensível, sem substituir as orientações específicas de acondicionamento e entrega.
+A Tabela 7 resume os riscos que exigem mais atenção durante a retirada e o descarte dos materiais. Ela complementa a Tabela 6 ao relacionar cada situação de descarte incorreto com uma consequência compreensível, sem substituir as orientações específicas de acondicionamento e entrega.
 
-<p align="center">Tabela 6 – Riscos do descarte incorreto dos materiais do dispositivo</p>
+<p align="center">Tabela 7 – Riscos do descarte incorreto dos materiais do dispositivo</p>
 
 | Nível de atenção | Materiais relacionados | Situação de descarte incorreto | Possível consequência |
 | :--- | :--- | :--- | :--- |
@@ -515,7 +589,7 @@ A Tabela 6 resume os riscos que exigem mais atenção durante a retirada e o des
 
 <p align="center">Fonte: Autoria própria (2026), com base em Samsung SDI ([s.d.]b), United States Environmental Protection Agency (2026), World Health Organization (2024) e Mean Well ([s.d.]).</p>
 
-Em Santo André, o destino de cada parte depende do grupo de material da Tabela 5. Os resíduos eletroeletrônicos reúnem os grupos Placa e módulos eletrônicos, Alimentação pela tomada e pelo USB e Sinalização, montagem e botão, além do regulador T8L05 e do diodo zener. Eles podem ser entregues nas Estações de Coleta do SEMASA ou no ecoponto exclusivo para resíduos eletrônicos do Atrium Shopping, na Rua Giovanni Battista Pirelli, 155, Vila Homero Thon (SEMASA, [s.d.]a).
+Em Santo André, o destino de cada parte depende do grupo de material da Tabela 6. Os resíduos eletroeletrônicos reúnem os grupos Placa e módulos eletrônicos, Alimentação pela tomada e pelo USB e Sinalização, montagem e botão, além do regulador T8L05 e do diodo zener. Eles podem ser entregues nas Estações de Coleta do SEMASA ou no ecoponto exclusivo para resíduos eletrônicos do Atrium Shopping, na Rua Giovanni Battista Pirelli, 155, Vila Homero Thon (SEMASA, [s.d.]a).
 
 As baterias seguem outro caminho. Desde 1º de outubro de 2018, as Estações de Coleta do SEMASA não recebem pilhas e baterias, que devem ser levadas aos postos da Green Eletron, entidade dos fabricantes que recebe esse material gratuitamente na cidade (SEMASA, [s.d.]b). Os dois tipos de resíduo também podem ser devolvidos ao comerciante ou ao distribuidor, que, com os fabricantes e os importadores, deve manter a logística reversa de pilhas, baterias e produtos eletroeletrônicos (BRASIL, 2010). Como os pontos de recebimento podem mudar, confira os endereços e os horários nas páginas do SEMASA e da Green Eletron antes de sair com o material.
 
@@ -533,7 +607,7 @@ Com este plano, a equipe do SEMASA consegue retirar um dispositivo de operação
 
 Liste as situações de falha mais comuns da sua solução (tais como falta de conectividade, falta de bateria, componente inoperante etc.) e indique ações para solução desses problemas.
 
-<p align="center">Tabela 7 – Problemas comuns e soluções</p>
+<p align="center">Tabela 8 – Problemas comuns e soluções</p>
 
 | # | Problema | Possível Solução |
 | :---: | :--- | :--- |
