@@ -747,7 +747,7 @@ Com isso, o dispositivo está conectado. A conferência no painel está na Seç�
 
 ## 5. Guia de Operação
 
-> **Estado:** ligar, desligar, interpretar as luzes, usar os botões e ler as telas foram escritos na Sprint 4, a partir do programa **sprint-04_esp32_v04**. Nos testes dessa versão, o LED amarelo piscando e as duas telas na falha do sensor foram observados em 30/11/2026. As cores de cada nível e o funcionamento dos botões ainda precisam ser conferidos na bancada com essa versão, e as fotos das luzes serão incluídas depois. A leitura do dashboard e dos alertas (Seções 5.6 e 5.7) foi escrita a partir do código do dashboard e do registro do alerta de manutenção (card #251). Os problemas comuns (Seção 5.8) vêm dos testes do protótipo de 30/11/2026 e do código do programa v04. O envio automático do alerta por e-mail e por push ainda não existe (card #256), e as imagens do dashboard são do projeto de telas, com dados simulados.
+> *Estado:* as orientações sobre a operação local consideram o programa sprint-04_esp32_v04. Nos testes de 30/11/2026, foram observados os dois botões, o LED amarelo piscando e as duas telas durante a falha do sensor. A validação completa das cores dos níveis e do controle das telas por presença com essa versão ainda não está demonstrada. A Figura 5 registra a falha na v04; a Figura 6 mostra o LED verde com uma versão anterior e não comprova o comportamento da v04. As Seções 5.6 e 5.7 descrevem o dashboard e os alertas a partir do código e do registro do alerta de manutenção. As imagens do dashboard usam dados simulados, e o envio automático de alertas por e-mail e notificação no celular ainda não foi implementado. A Seção 5.8 reúne orientações baseadas nos testes de 30/11/2026 e no programa v04.
 
 > 📌 **Cronograma de Preenchimento:**
 > * **Entrega Oficial e Consolidada:** Sprint 4.
@@ -765,7 +765,7 @@ No dia a dia, o Solaris funciona sozinho: depois de ligado, ele mede o ar a cada
 * o programa **v04** está gravado na placa (a gravação é assunto da Seção 3);
 * o dispositivo está em um lugar seco, sem fios soltos e sem objetos de metal sobre o circuito.
 
-As luzes de nível e as telas dependem do **sensor de presença HC-SR04** (item 21), que ainda não faz parte dos passos da Seção 2. Sem esse sensor, elas ficam apagadas, e só o aviso de falha aparece.
+O programa v04 foi configurado para controlar as luzes de nível e as telas pelo *sensor de presença HC-SR04* (item 21), que ainda não faz parte dos passos da Seção 2. Esse comportamento não foi conferido em bancada com o HC-SR04 instalado. Os passos a seguir descrevem o funcionamento esperado para a montagem completa, não um resultado já demonstrado.
 
 **Para ligar**
 
@@ -802,7 +802,7 @@ O dispositivo tem três luzes (LEDs): **verde**, **amarela** e **vermelha**. O p
 
 As orientações para os três níveis são as mesmas do aplicativo. Elas ainda precisam ser validadas com o SEMASA e com a Secretaria de Saúde antes do uso em ambiente real e **não são um alerta oficial**. Quem passar mal deve procurar ajuda, qualquer que seja a cor da luz.
 
-> 📷 *Foto pendente: dispositivo ligado com cada uma das luzes.*
+As Figuras 5 e 6 mostram, respectivamente, o LED amarelo durante a falha do sensor na v04 e o LED verde com uma versão anterior. Essas imagens não demonstram todas as cores dos níveis em funcionamento com a v04.
 
 **Nenhuma luz mostra a conexão.** O programa v04 não tem luz de "conectando" nem de erro de rede, e as telas também não mostram a conexão. As luzes indicam apenas o nível do ambiente e a falha do sensor, e continuam funcionando sem Wi-Fi ou sem servidor. Por isso, uma luz verde não garante que as leituras estão chegando ao painel. A equipe responsável pode conferir a conexão pelo painel ou pelo Monitor Serial (a Seção 1.2 traz os requisitos de rede). As leituras feitas enquanto não há conexão **não são enviadas depois**.
 
@@ -954,13 +954,13 @@ A **Figura 9** mostra o detalhe de um refúgio com o dispositivo em falha de sen
 
 ### 5.8. Problemas comuns e o que fazer
 
-Antes de tudo, **desligue o cabo USB** se for mexer em algum fio. A **Tabela 10** reúne os problemas que apareceram nos testes do protótipo, com a causa mais provável e o que a pessoa pode conferir sozinha. As situações do dashboard estão na Seção 5.7.
+Antes de tudo, **desligue o cabo USB** se for mexer em algum fio. A **Tabela 10** reúne problemas observados nos testes e situações que podem ocorrer durante o uso, com possíveis causas e o que a pessoa pode conferir. As situações do dashboard estão na Seção 5.7.
 
 **Tabela 10 – Problemas comuns, causa provável e solução**
 
 | Problema | Causa provável | O que fazer |
 | :--- | :--- | :--- |
-| **Telas e luzes apagadas** | Não há ninguém a até 1 metro do sensor de presença. As telas ligam só com presença e apagam cerca de 5 segundos depois que a pessoa se afasta (Seção 5.1). Também pode faltar energia ou o HC-SR04 não estar ligado. | Fique a até 1 metro do sensor. Confira se o cabo USB está firme e se a placa tem LED de energia e ele está aceso. Se as telas continuarem apagadas com alguém por perto, abra o Monitor Serial (Seção 2.5.2): se as linhas de `Temperatura` e `Umidade` aparecem a cada 2 segundos, o dispositivo está medindo e o problema é só a presença. |
+| **Telas e luzes apagadas** | Pode não haver ninguém a até 1 metro do sensor de presença. As telas só devem ligar quando há presença e devem apagar cerca de 5 segundos depois que a pessoa se afasta (Seção 5.1). Também pode faltar energia ou haver problema na ligação do HC-SR04 ou das telas. | Fique a até 1 metro do sensor. Confira se o cabo USB está firme e se o LED de energia da placa, quando houver, está aceso. Se as telas continuarem apagadas, abra o Monitor Serial (Seção 2.5.2). As linhas de Temperatura e Umidade a cada 2 segundos indicam que a placa está medindo, mas não identificam a causa das telas apagadas. Se o problema persistir, desligue o USB e peça à equipe responsável para conferir as ligações do HC-SR04 e das telas. |
 | **Luz amarela piscando e LCD com `FALHA SENSOR`** | O sensor de temperatura e umidade (AHT10) não respondeu: fio solto no SDA (GPIO 22) ou no SCL (GPIO 23), ou sensor mal encaixado. | Desligue o USB, confira os passos 8 a 11 da Seção 2.4 e religue. O Monitor Serial mostra `Falha na leitura do AHT10.` a cada 2 segundos enquanto a falha durar. Com o sensor firme no lugar, as leituras voltam e a luz amarela para de piscar. |
 | **LCD parado, com valores antigos, ou `LCD nao encontrado`** | Fio solto no SDA ou no SCL. O LCD e o sensor usam os mesmos fios, e soltar um deles pode desligar os dois. | Desligue o USB, confira os passos 10, 11, 14 e 15 da Seção 2.4 e religue. |
 | **O refúgio aparece como Sem comunicação no dashboard** | O dispositivo não está chegando ao servidor: servidor desligado, computador do servidor em outra rede, Wi-Fi errado ou porta 1883 bloqueada. No Monitor Serial, aparece `Falha MQTT, codigo: -2` a cada poucos segundos. | Confira se a janela do servidor está aberta, se o computador do servidor e o dispositivo estão na mesma rede de 2,4 GHz e se o endereço do servidor no `mqtt_config.h` é o do computador (Seção 4.1). Quando o servidor volta, o dispositivo reconecta **sem reiniciar**. |
