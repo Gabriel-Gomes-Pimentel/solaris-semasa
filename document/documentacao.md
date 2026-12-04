@@ -1569,6 +1569,86 @@ _Aqui você deve registrar diversas situações de uso de seu sistema como um to
 **Desta vez, utilize diagramas de sequência UML para descrever os fluxos de teste do sistema.** <br>
 Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo._
 
+#### Casos de teste dos botões de envio e de reinício
+
+&emsp;Os dois botões da placa são as entradas booleanas do protótipo. O botão do GPIO 27 pede o envio imediato da leitura, e o botão do GPIO 14 reinicia o ESP32, para que a manutenção recupere o dispositivo no local sem desligar a alimentação. O CT27 da Seção 3.4.3 cobre um aperto simples do botão de envio. Os casos CT39 e CT40 continuam a numeração dos casos de teste e tratam do reinício pelo botão e de situações que uma pessoa provoca sem querer, como apertar o botão de envio várias vezes seguidas ou segurar um dos botões.
+
+&emsp;Os dois casos partem da configuração base da Seção 3.4.3 (Tabela 27), com três mudanças. O firmware é o sprint-04_esp32_v04, os dois botões ficam ligados entre o pino e o 3V3 (o de envio no GPIO 27 e o de reinício no GPIO 14), e o dispositivo é o RC-90, publicando no servidor do grupo em uma rede local de teste. Os dois foram executados em 30/11/2026, junto com o CT27, e o Monitor Serial e o terminal do servidor foram gravados no [registro do teste dos botões](outros/evidencias/prototipo-fisico/ct27-v04.md). Os horários citados são os do Monitor Serial, no horário de Brasília.
+
+##### CT39, reinício pelo botão
+
+&emsp;O CT39 verifica o reinício pelo botão (RF034 e RN33). A ação é pressionar o botão do GPIO 14 uma vez e, depois, segurá-lo por 5 s. A resposta esperada é um único reinício em cada caso, com a linha *Botao de reset pressionado; reiniciando o ESP32.* no Monitor Serial, a nova conexão ao Wi-Fi e ao broker e a volta das publicações, sem nenhuma ação na plataforma. O botão segurado é o fluxo de falha. Ao religar, o firmware lê o botão já pressionado como estado inicial e não o trata como um novo aperto, e por isso a placa não entra em uma sequência de reinícios.
+
+&emsp;O diagrama a seguir mostra o fluxo do CT39, com o botão segurado como fluxo alternativo.
+
+```mermaid
+sequenceDiagram
+    actor Tecnico as Técnico de manutenção
+    participant Botao as Botão de reinício (GPIO 14)
+    participant ESP32
+    participant Broker as Broker MQTT
+    participant Servidor as Servidor Solaris
+    participant Banco as Banco de dados
+    Tecnico->>Botao: Pressiona o botão
+    Botao->>ESP32: Nível alto no GPIO 14
+    ESP32->>ESP32: Confirma o aperto depois de 50 ms estáveis
+    ESP32->>ESP32: Registra o reinício no Monitor Serial e reinicia por software
+    opt Botão ainda pressionado quando a placa liga
+        ESP32->>ESP32: Lê o botão pressionado como estado inicial e não reinicia de novo
+    end
+    ESP32->>ESP32: Conecta ao Wi-Fi
+    ESP32->>Broker: Conecta com o id e a chave do RC-90
+    Broker-->>ESP32: Conexão aceita
+    ESP32->>Broker: Assina o tópico de confirmação
+    Note over ESP32: A primeira publicação sai ao completar 30 s desde que a placa ligou
+    ESP32->>Broker: Publica a leitura
+    Broker->>Servidor: Entrega a leitura
+    Servidor->>Banco: Grava a leitura
+    Servidor->>Broker: Publica a situação registrada
+    Broker-->>ESP32: Confirmação da leitura
+```
+
+&emsp;O caso passou. No aperto das 15:35:26, o ESP32 reiniciou uma vez, reconectou ao broker às 15:35:29 e teve a primeira leitura depois do reinício confirmada pelo servidor às 15:35:58. Com o botão segurado a partir das 15:36:19, houve um único reinício, a reconexão às 15:36:23 e a confirmação às 15:36:54. Nas duas execuções, a placa voltou a publicar entre 32 s e 35 s depois do aperto, porque a primeira publicação espera o intervalo periódico de 30 s.
+
+##### CT40, uso repetido do botão de envio
+
+&emsp;O CT40 verifica o botão de envio quando a pessoa aperta duas vezes em menos de 1 s ou segura o botão por 5 s (RF010, RN24 e RN33). A resposta esperada é que cada aperto confirmado depois de 50 ms estáveis gere um pedido de envio, que duas publicações fiquem separadas por pelo menos 3 s e que o botão segurado gere uma só publicação. Esse intervalo protege o servidor, que aceita até 20 mensagens por minuto de cada dispositivo. O segundo aperto antes dos 3 s é o fluxo de falha. Nesse caso, o pedido fica guardado, e a publicação sai assim que o intervalo termina, sem perder o pedido e sem passar do limite.
+
+&emsp;O diagrama a seguir mostra o fluxo do CT40, com o aperto antes dos 3 s e o botão segurado como fluxos alternativos.
+
+```mermaid
+sequenceDiagram
+    actor Pessoa as Pessoa no refúgio
+    participant Botao as Botão de envio (GPIO 27)
+    participant ESP32
+    participant Broker as Broker MQTT
+    participant Servidor as Servidor Solaris
+    participant Banco as Banco de dados
+    Pessoa->>Botao: Aperta o botão
+    Botao->>ESP32: Nível alto no GPIO 27
+    ESP32->>ESP32: Confirma o aperto depois de 50 ms estáveis e guarda o pedido de envio
+    alt Já passaram 3 s desde a publicação anterior
+        ESP32->>Broker: Publica a leitura na hora
+    else Aperto antes de completar 3 s
+        ESP32->>ESP32: Mantém o pedido guardado até completar 3 s
+        ESP32->>Broker: Publica a leitura ao fim do intervalo
+    end
+    Broker->>Servidor: Entrega a leitura
+    Servidor->>Banco: Grava a leitura
+    Servidor->>Broker: Publica a situação registrada
+    Broker-->>ESP32: Confirmação da leitura
+    opt Botão segurado por 5 s
+        Pessoa->>Botao: Mantém o botão pressionado
+        ESP32->>ESP32: Não gera outro pedido até o botão ser solto e apertado de novo
+    end
+```
+
+&emsp;O caso passou. Os apertos das 15:34:43 e das 15:34:44 geraram duas mudanças de cada tipo e duas publicações, com coleta às 15:34:43 e às 15:34:46, ambas confirmadas pelo servidor. Com o botão segurado das 15:35:06 às 15:35:12, saiu uma única publicação, também confirmada. As leituras publicadas foram conferidas no banco.
+
+##### Conclusões preliminares dos botões
+
+&emsp;Os dois botões responderam uma única vez a cada aperto, também quando a pessoa apertou seguidas vezes ou segurou o botão. O botão de envio não passou do limite de mensagens do servidor, e o botão de reinício recuperou o dispositivo no local, que voltou a publicar entre 32 s e 35 s depois, com a mesma configuração. Dois casos ainda não foram verificados: o aperto do botão de reinício enquanto a placa liga e o aperto do botão de envio durante a pausa de uma tentativa de conexão sem resposta do broker.
+
 ### 3.4.5. Protótipo Final do Projeto (sprint 5)	
 
 _Registre as situações de uso do sistema revisadas utilizando a modelagem UML para descrever os fluxos de teste. <br>
