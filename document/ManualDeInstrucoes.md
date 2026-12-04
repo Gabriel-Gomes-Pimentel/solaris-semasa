@@ -33,6 +33,7 @@
 | 02/12/2026 | 0.19 | Arthur Augusto Proença Gonçalves | Uso dos botões de envio e de reinício (Tabela 6) e o que cada tela mostra (Tabela 7 e Figuras 3 e 4) na Seção 5; as tabelas seguintes foram renumeradas (as antigas Tabelas 6, 7 e 8 passam a ser 8, 9 e 10) |
 | 03/12/2026 | 0.20 | Arthur Augusto Proença Gonçalves | Leitura do dashboard (Tabela 8 e Figuras 5 e 6) e alertas do sistema com o que fazer (Tabela 9 e Figura 7) na Seção 5; as tabelas seguintes foram renumeradas (as antigas Tabelas 8, 9 e 10 passam a ser 10, 11 e 12) |
 | 03/12/2026 | 0.21 | Kaylan Alexandre de Paula Sathler | Especificações técnicas (tensão, interface e faixa de medição) e fotos dos componentes externos na Seção 1.1, com a Figura 8 do sensor ultrassônico |
+| 03/12/2026 | 0.22 | Kaylan Alexandre de Paula Sathler | Seção 3.1: preparação do computador (Arduino IDE, pacote esp32, driver USB e bibliotecas do firmware) |
 
 ---
 
@@ -429,17 +430,74 @@ A montagem passa neste teste quando todos os itens da conferência estão marcad
 
 ## 3. Guia de Instalação
 
-> **Estado:** orientação do template, para quem escreve; será substituída na Sprint 4.
+Esta seção explica como preparar um computador para gravar o programa do dispositivo (o **firmware**) na placa ESP32 (item 1 da Tabela 1). Os passos valem para um computador que nunca foi usado com o Solaris. A configuração da rede Wi-Fi e do servidor fica na Seção 4.
 
-> 📌 **Cronograma de Preenchimento:**
-> * **Entrega Oficial e Consolidada:** Sprint 4.
-> * **Refinamento Final:** Sprint 5.
+A instalação física no refúgio (posição, altura e proteção contra água e poeira) ainda não está descrita, porque o dispositivo ainda não tem gabinete (Tabela 2).
 
-Descreva passo a passo como instalar os dispositivos IoT no espaço físico adequado, conectando-os à rede, de acordo com o que foi levantado com seu parceiro de projeto.
+### 3.1. Preparação do computador e das bibliotecas
 
-* **Posicionamento e Alcance:** Especifique propriedades, limites e alcance do dispositivo em relação ao espaço destinado (ex.: distância máxima do roteador, altura de fixação).
-* **Grau de Proteção e Ambiente:** Especificações de proteção elétrica/invólucro (ex.: grau IP contra água e poeira em ambiente externo).
-* **Instalação do Firmware/Software:** Especifique como gravar ou atualizar os softwares no microcontrolador/dispositivo.
+Faça esta parte **uma vez** em cada computador que for gravar o programa.
+
+#### O que você precisa
+
+* Um **computador com Windows** e acesso à internet. A gravação do programa foi testada só no Windows.
+* O **cabo USB** do kit (item 10 da Tabela 1). Ele precisa ser um cabo **de dados**: alguns cabos só carregam o celular e não deixam o computador "enxergar" a placa.
+* A **placa ESP32** do dispositivo (item 1).
+
+#### Passo 1 – Instalar o Arduino IDE
+
+O **Arduino IDE** é o programa em que o firmware é aberto e gravado na placa. O Solaris usa o **Arduino IDE 2**.
+
+1. No navegador, abra a página oficial de downloads do Arduino: `https://www.arduino.cc/en/software`.
+2. Baixe o **Arduino IDE 2** para Windows.
+3. Abra o arquivo baixado e siga o instalador, aceitando as opções que já vêm marcadas.
+4. Se o Windows perguntar se deseja instalar **drivers** (programas que fazem o computador reconhecer placas ligadas no USB), clique em **Instalar**.
+5. Abra o Arduino IDE.
+
+#### Passo 2 – Instalar o suporte à placa ESP32
+
+O Arduino IDE não vem pronto para a placa ESP32. É preciso instalar o **pacote de placas esp32**, da fabricante Espressif.
+
+1. No Arduino IDE, abra **Arquivo > Preferências**.
+2. No campo **URLs adicionais do Gerenciador de Placas**, cole o endereço abaixo, publicado pela Espressif, e clique em **OK**:
+   `https://espressif.github.io/arduino-esp32/package_esp32_index.json`
+3. Abra **Ferramentas > Placa > Gerenciador de Placas**.
+4. Na busca, digite **esp32**.
+5. Escolha o pacote **esp32**, de **Espressif Systems**, e clique em **Instalar**. Não confunda com o pacote "Arduino ESP32 Boards", que é de outra placa.
+6. Espere a instalação terminar. Ela pode demorar alguns minutos.
+7. Confira: em **Ferramentas > Placa > esp32**, deve aparecer a opção **ESP32 Dev Module**, que é a usada pelo Solaris.
+
+#### Passo 3 – Conferir o driver USB da placa
+
+A placa tem um pequeno chip que faz a ponte entre o USB e a ESP32. O chip fica na placa DevKit, ao lado da entrada micro-USB. O Windows precisa de um **driver** para esse chip.
+
+1. Ligue a placa ao computador com o cabo USB.
+2. Abra o **Gerenciador de Dispositivos** do Windows (clique com o botão direito no botão Iniciar e escolha **Gerenciador de Dispositivos**).
+3. Abra o grupo **Portas (COM e LPT)**. A placa deve aparecer como uma porta **COM** com um número, por exemplo **COM3**. Anote esse número: ele será usado na gravação (Seção 3.2).
+4. Se nenhuma porta nova aparecer, ou se aparecer um aparelho com um triângulo amarelo:
+   1. Troque o cabo por outro cabo **de dados** e tente de novo.
+   2. Se continuar, instale o driver do chip **CP210x**, da Silicon Labs, baixado do site da fabricante, e reinicie o computador.
+
+#### Passo 4 – Instalar as bibliotecas
+
+**Bibliotecas** são partes de programa prontas que o firmware usa para falar com cada peça. A lista abaixo saiu das linhas `#include` do firmware (`src/firmware/versoes/sprint-04_esp32_v04/sprint-04_esp32_v04.ino`).
+
+1. No Arduino IDE, abra **Ferramentas > Gerenciar Bibliotecas**.
+2. Para cada biblioteca da lista, digite o nome na busca, confira o autor e clique em **Instalar**.
+3. Se o Arduino IDE perguntar se deseja instalar também as **dependências** (outras bibliotecas de que ela precisa), clique em **Instalar tudo**.
+
+| Nome para buscar | Autor | Para que serve no Solaris |
+| :--- | :--- | :--- |
+| Adafruit AHTX0 | Adafruit | Ler o sensor de temperatura e umidade AHT10 (item 2). Instala junto a Adafruit BusIO e a Adafruit Unified Sensor. |
+| Adafruit SSD1306 | Adafruit | Desenhar na tela OLED (item 5). |
+| Adafruit GFX Library | Adafruit | Desenhar letras e formas na tela OLED, junto com a anterior. |
+| LiquidCrystal I2C | Frank de Brabander | Escrever na tela LCD 16×2 (item 4). |
+| TinyGPSPlus | Mikal Hart | Ler as mensagens do módulo GPS (item 3). |
+| PubSubClient | Nick O'Leary | Enviar as leituras ao servidor do Solaris por MQTT, o "idioma" de mensagens entre o dispositivo e o servidor. |
+
+As bibliotecas `WiFi`, `Wire` e `time`, também usadas pelo firmware, **já vêm com o pacote esp32** do Passo 2 e não precisam ser instaladas.
+
+Com isso, o computador está pronto. A gravação do programa na placa está na Seção 3.2.
 
 ---
 
