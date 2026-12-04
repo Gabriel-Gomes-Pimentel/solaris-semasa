@@ -1,6 +1,10 @@
 # Estrutura da apresentação do projeto
 
-Este documento organiza uma estrutura inicial para a apresentação do Solaris e divide a condução entre Mariana e William. O planejamento usa dez minutos como referência provisória, pois a duração oficial ainda precisa ser confirmada pelo grupo ou pelo professor. Quando esse tempo for informado, a ordem dos assuntos deve ser preservada e os tempos de cada parte devem ser ajustados na mesma proporção.
+Este documento organiza a estrutura da apresentação do Solaris e divide a condução entre Mariana e William. O planejamento usa dez minutos como referência e preserva uma sequência única entre o contexto, a explicação técnica, as evidências e o encerramento.
+
+## Versão integrada
+
+A versão consolidada da apresentação está disponível no [Figma Slides](https://www.figma.com/slides/JomViJtmkTnuEJGDqL9Qwe/Apresenta%C3%A7%C3%A3o-Solaris-Sprint-4). O arquivo reúne as partes de Mariana e William na sequência descrita a seguir e serve como versão de apresentação para a Sprint 4.
 
 ## Sequência e divisão
 
@@ -22,6 +26,6 @@ O tempo de referência total é de dez minutos. Mariana conduz aproximadamente q
 
 A preparação deve usar como base a [documentação do projeto](../documentacao.md), o [manual de instruções](../ManualDeInstrucoes.md) e os registros do protótipo existentes no repositório. O diagrama e as afirmações técnicas devem ser conferidos com as Seções 3.3.6 e 3.4 da documentação. As telas digitais devem ser apresentadas de acordo com o estágio descrito no material do código, sem sugerir integração em tempo real quando a evidência disponível ainda usar dados simulados.
 
-## Alinhamentos antes da versão final
+## Conferência antes da apresentação
 
-Mariana e William ainda devem confirmar a duração e o formato oficiais, definir se a demonstração será ao vivo ou gravada e conferir quais testes estarão concluídos no dia da apresentação. Também devem verificar se todos os arquivos, vídeos e links abrem no computador usado para apresentar, se as imagens estão legíveis e se nenhuma tela expõe credenciais ou informações internas. Depois desse alinhamento, cada pessoa prepara apenas os slides de sua parte e revisa as transições em conjunto.
+Antes da apresentação, Mariana e William devem executar os slides na ordem completa, cronometrar as falas e conferir as duas transições entre suas partes. Também devem verificar se os arquivos, vídeos e links abrem no computador usado para apresentar, se as imagens permanecem legíveis quando projetadas e se nenhuma tela expõe credenciais ou informações internas. Caso a demonstração principal falhe, os registros visuais já incluídos nos slides devem sustentar a explicação sem alterar a sequência da narrativa.
