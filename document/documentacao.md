@@ -1632,6 +1632,10 @@ sequenceDiagram
 
 &emsp;O caso passou. Os apertos das 15:34:43 e das 15:34:44 geraram duas mudanças de cada tipo e duas publicações, com coleta às 15:34:43 e às 15:34:46, ambas confirmadas pelo servidor. Com o botão segurado das 15:35:06 às 15:35:12, saiu uma única publicação, também confirmada. As leituras publicadas foram conferidas no banco.
 
+##### Conclusões preliminares dos botões
+
+&emsp;Os dois botões responderam uma única vez a cada aperto, também quando a pessoa apertou seguidas vezes ou segurou o botão. O botão de envio não passou do limite de mensagens do servidor, e o botão de reinício recuperou o dispositivo no local, que voltou a publicar entre 32 s e 35 s depois, com a mesma configuração. Dois casos ainda não foram verificados: o aperto do botão de reinício enquanto a placa liga e o aperto do botão de envio durante a pausa de uma tentativa de conexão sem resposta do broker.
+
 ### 3.4.5. Protótipo Final do Projeto (sprint 5)	
 
 _Registre as situações de uso do sistema revisadas utilizando a modelagem UML para descrever os fluxos de teste. <br>
