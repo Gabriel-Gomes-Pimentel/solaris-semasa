@@ -239,6 +239,8 @@ Siga os passos na ordem. Cada passo tem uma única ação. Os pinos são os usad
 14. Ligue o **SDA** da tela LCD ao **GPIO 22**, o mesmo do sensor. Use um furo da mesma fileira do fio do passo 10.
 15. Ligue o **SCL** da tela LCD ao **GPIO 23**, o mesmo do sensor. Use um furo da mesma fileira do fio do passo 11.
 
+> ⚠️ **Atenção com a tensão do LCD:** a tela LCD é alimentada pelo **5V** (passo 12), mas divide o SDA e o SCL (GPIO 22 e 23) com o sensor AHT10 e com a placa, que aceitam no máximo 3,3 V. Se o módulo do LCD tiver resistores de pull-up ligados ao seu VCC, o SDA e o SCL podem chegar a 5 V e danificar a placa. **Ainda não foi confirmado na bancada** se o módulo usado tem essa ligação. Até a confirmação, não ligue o cabo USB sem antes pedir à equipe que verifique o módulo.
+
 > 📷 *Foto pendente: tela LCD ligada.*
 
 **Tela OLED (item 5)**
