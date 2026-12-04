@@ -1562,6 +1562,41 @@ Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esq
 
 &emsp;Os dois casos partem da configuração base da Seção 3.4.3 (Tabela 27), com três mudanças. O firmware é o sprint-04_esp32_v04, os dois botões ficam ligados entre o pino e o 3V3 (o de envio no GPIO 27 e o de reinício no GPIO 14), e o dispositivo é o RC-90, publicando no servidor do grupo em uma rede local de teste. Os dois foram executados em 30/11/2026, junto com o CT27, e o Monitor Serial e o terminal do servidor foram gravados no [registro do teste dos botões](outros/evidencias/prototipo-fisico/ct27-v04.md). Os horários citados são os do Monitor Serial, no horário de Brasília.
 
+##### CT39, reinício pelo botão
+
+&emsp;O CT39 verifica o reinício pelo botão (RF034 e RN33). A ação é pressionar o botão do GPIO 14 uma vez e, depois, segurá-lo por 5 s. A resposta esperada é um único reinício em cada caso, com a linha *Botao de reset pressionado; reiniciando o ESP32.* no Monitor Serial, a nova conexão ao Wi-Fi e ao broker e a volta das publicações, sem nenhuma ação na plataforma. O botão segurado é o fluxo de falha. Ao religar, o firmware lê o botão já pressionado como estado inicial e não o trata como um novo aperto, e por isso a placa não entra em uma sequência de reinícios.
+
+&emsp;O diagrama a seguir mostra o fluxo do CT39, com o botão segurado como fluxo alternativo.
+
+```mermaid
+sequenceDiagram
+    actor Tecnico as Técnico de manutenção
+    participant Botao as Botão de reinício (GPIO 14)
+    participant ESP32
+    participant Broker as Broker MQTT
+    participant Servidor as Servidor Solaris
+    participant Banco as Banco de dados
+    Tecnico->>Botao: Pressiona o botão
+    Botao->>ESP32: Nível alto no GPIO 14
+    ESP32->>ESP32: Confirma o aperto depois de 50 ms estáveis
+    ESP32->>ESP32: Registra o reinício no Monitor Serial e reinicia por software
+    opt Botão ainda pressionado quando a placa liga
+        ESP32->>ESP32: Lê o botão pressionado como estado inicial e não reinicia de novo
+    end
+    ESP32->>ESP32: Conecta ao Wi-Fi
+    ESP32->>Broker: Conecta com o id e a chave do RC-90
+    Broker-->>ESP32: Conexão aceita
+    ESP32->>Broker: Assina o tópico de confirmação
+    Note over ESP32: A primeira publicação sai ao completar 30 s desde que a placa ligou
+    ESP32->>Broker: Publica a leitura
+    Broker->>Servidor: Entrega a leitura
+    Servidor->>Banco: Grava a leitura
+    Servidor->>Broker: Publica a situação registrada
+    Broker-->>ESP32: Confirmação da leitura
+```
+
+&emsp;O caso passou. No aperto das 15:35:26, o ESP32 reiniciou uma vez, reconectou ao broker às 15:35:29 e teve a primeira leitura depois do reinício confirmada pelo servidor às 15:35:58. Com o botão segurado a partir das 15:36:19, houve um único reinício, a reconexão às 15:36:23 e a confirmação às 15:36:54. Nas duas execuções, a placa voltou a publicar entre 32 s e 35 s depois do aperto, porque a primeira publicação espera o intervalo periódico de 30 s.
+
 ### 3.4.5. Protótipo Final do Projeto (sprint 5)	
 
 _Registre as situações de uso do sistema revisadas utilizando a modelagem UML para descrever os fluxos de teste. <br>
