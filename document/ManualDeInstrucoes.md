@@ -55,7 +55,7 @@ O Solaris mede a temperatura e a umidade do ar em um refúgio climático, diz se
 ![Figura 1 - Componentes do kit do dispositivo, numerados de 1 a 15](assets/prototipo-fisico/fotos/figura-1-componentes-do-kit.jpeg)
 *Fonte: Autoria própria (2026), com fotografia do protótipo físico e marcações numéricas.*
 
-Os números de 1 a 15 da Tabela 1 são os mesmos da Figura 1. Os itens 16 a 19 aparecem no esquema elétrico, mas não na fotografia; a **Figura 2** mostra ilustrações genéricas desses componentes. Na **Figura 3**, aparece o sensor ultrassônico (item 21) encaixado na protoboard. O botão momentâneo (item 20) ainda não tem foto. A coluna "Na lista de materiais" indica como cada item aparece na configuração planejada da Seção 3.1.7.
+Os números de 1 a 15 da Tabela 1 são os mesmos da Figura 1. Os itens 16 a 19 aparecem no esquema elétrico, mas não na fotografia; a **Figura 2** mostra ilustrações genéricas desses componentes. Na **Figura 8**, aparece o sensor ultrassônico (item 21) encaixado na protoboard. O botão momentâneo (item 20) ainda não tem foto. A coluna "Na lista de materiais" indica como cada item aparece na configuração planejada da Seção 3.1.7.
 
 A coluna "Especificações" traz, quando se aplicam, três informações de cada peça:
 
