@@ -1935,7 +1935,11 @@ O código dos protótipos e os casos de teste foram escritos com apoio do assist
 
 ## <a name="c4"></a>4. Conclusões e Recomendações
 
-_Escreva, de forma resumida, sobre os principais resultados do seu projeto e faça recomendações formais ao seu parceiro de projeto em relação ao uso dessa solução. Você pode aproveitar este espaço para comentar sobre possíveis materiais extras._
+&emsp;Os ensaios de bancada com o RC-90 registraram a leitura do AHT10 no Supabase e no dashboard por MQTT. O CT36 comparou os valores do LCD com o banco e o painel, sem Monitor Serial. Os CT37 e CT38 registraram a ausência de comunicação, a retomada e a atualização automática. Os CT39 e CT40 registraram o reinício e o envio pelos botões. O CT41 registrou a confirmação de gravação na placa, e o CT42 registrou a abertura e o encerramento do chamado e o aviso à manutenção (Seção 3.4.4).
+
+&emsp;O servidor rodou em rede local de teste. A conexão MQTT com TLS não foi demonstrada com a placa. O CT30 registrou perda de leituras enquanto o servidor estava indisponível, pois o firmware não mantém fila. O GPS segue sem posição válida demonstrada. O teste de presença do RF033 continua pendente. A alimentação pela tomada e pela bateria e a instalação no refúgio também não foram validadas.
+
+&emsp;Para um piloto, recomenda-se ao SEMASA verificar a montagem e a alimentação no local e acompanhar, no ambiente de operação, a detecção de presença, a comunicação segura e o recebimento dos alertas.
 
 ## <a name="c5"></a>5. Referências
 
