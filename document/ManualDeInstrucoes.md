@@ -26,6 +26,7 @@
 | 26/11/2026 | 0.12 | Kaylan Alexandre de Paula Sathler | Requisitos de rede Wi-Fi e de acesso ao broker MQTT na Seção 1.2, no lugar do rascunho da Sprint 3; porta, TLS e tópicos ficam para o card #208 |
 | 30/11/2026 | 0.13 | Arthur Augusto Proença Gonçalves | Materiais, ferramentas e cuidados antes da montagem na Seção 2; as tabelas seguintes foram renumeradas (as antigas Tabelas 4, 5 e 6 passam a ser 5, 6 e 7) |
 | 30/11/2026 | 0.14 | Kaylan Alexandre de Paula Sathler | Inclusão do sensor ultrassônico HC-SR04 (item 21) na Tabela 1 e nos textos da Seção 1.1 |
+| 30/11/2026 | 0.15 | Arthur Augusto Proença Gonçalves | Passo a passo numerado da montagem do circuito na Seção 2.4, com as fotos das etapas ainda pendentes |
 
 ---
 
@@ -136,7 +137,7 @@ Para enviar as leituras, o dispositivo precisa de uma rede Wi-Fi e de acesso a u
 
 ## 2. Guia de Montagem
 
-> **Estado:** materiais, ferramentas e cuidados escritos na Sprint 4; o esquema de ligação, o passo a passo e a verificação da montagem estão em preenchimento.
+> **Estado:** materiais, ferramentas e cuidados escritos na Sprint 4; o passo a passo foi escrito e as fotos, o esquema de ligação e a verificação da montagem estão em preenchimento.
 
 > 📌 **Cronograma de Preenchimento:**
 > * **Entrega Oficial e Consolidada:** Sprint 4 — O protótipo físico estará montado e integrado.
@@ -192,9 +193,101 @@ O encaixe na protoboard não exige solda. Separe:
 7. **Mantenha os terminais das baterias longe de objetos de metal** e não use uma bateria amassada, furada, estufada ou vazando.
 8. **Confira as ligações antes de ligar a energia.** Se algo aquecer, soltar cheiro ou fumaça, desligue a energia e não volte a ligar até a causa ser encontrada.
 
-### Passo a Passo para Montagem Física:
+### 2.4. Passo a passo da montagem física
 
-O passo a passo será escrito na Sprint 4.
+> **Estado:** montagem do circuito alimentado pelo cabo USB. O protótipo ainda está em construção, e as fotos de cada etapa serão incluídas depois. A montagem da alimentação por tomada e bateria não faz parte deste passo a passo.
+
+Siga os passos na ordem. Cada passo tem uma única ação. Os pinos são os usados pelo programa do dispositivo e estão escritos na placa com o número do **GPIO** (os pinos de entrada e saída da placa). Em cada ligação, use o fio jumper com as pontas que se encaixam na peça: **macho-macho** entre furos da protoboard e **macho-fêmea** quando um dos lados é um pino solto. As peças são as da **Tabela 4**, com o número do item entre parênteses.
+
+**Antes de começar**
+
+1. Leia os cuidados da Seção 2.3.
+2. Confira se todas as peças da parte do circuito da **Tabela 4** estão na mesa.
+3. Confirme que o cabo USB está desconectado e que não há nenhuma outra fonte de energia ligada ao circuito.
+
+**Placa e antena**
+
+4. Encaixe a placa ESP32 (item 1) na protoboard (item 8), deixando livres furos ao lado das duas fileiras de pinos.
+
+> 📷 *Foto pendente: placa encaixada na protoboard.*
+
+5. Rosqueie a antena Wi-Fi (item 15) no conector de antena da placa, sem forçar.
+
+> 📷 *Foto pendente: antena ligada à placa.*
+
+**Energia comum**
+
+6. Ligue um pino **GND** da placa à linha de terra da protoboard (a linha marcada com o sinal de menos). Todos os GND das próximas peças vão para essa linha.
+
+> 📷 *Foto pendente: GND da placa ligado à linha de terra.*
+
+**Sensor de temperatura e umidade (item 2)**
+
+7. Encaixe o sensor AHT10 na protoboard.
+8. Ligue o **VCC** do sensor ao pino **3V3** da placa.
+9. Ligue o **GND** do sensor à linha de terra.
+10. Ligue o **SDA** do sensor ao **GPIO 22**.
+11. Ligue o **SCL** do sensor ao **GPIO 23**.
+
+> 📷 *Foto pendente: sensor AHT10 ligado.*
+
+**Tela LCD (item 4)**
+
+12. Ligue o **VCC** da tela LCD ao pino **5V** da placa.
+13. Ligue o **GND** da tela LCD à linha de terra.
+14. Ligue o **SDA** da tela LCD ao **GPIO 22**, o mesmo do sensor. Use um furo da mesma fileira do fio do passo 10.
+15. Ligue o **SCL** da tela LCD ao **GPIO 23**, o mesmo do sensor. Use um furo da mesma fileira do fio do passo 11.
+
+> ⚠️ **Atenção com a tensão do LCD:** a tela LCD é alimentada pelo **5V** (passo 12), mas divide o SDA e o SCL (GPIO 22 e 23) com o sensor AHT10 e com a placa, que aceitam no máximo 3,3 V. Se o módulo do LCD tiver resistores de pull-up ligados ao seu VCC, o SDA e o SCL podem chegar a 5 V e danificar a placa. **Ainda não foi confirmado na bancada** se o módulo usado tem essa ligação. Até a confirmação, não ligue o cabo USB sem antes pedir à equipe que verifique o módulo.
+
+> 📷 *Foto pendente: tela LCD ligada.*
+
+**Tela OLED (item 5)**
+
+16. Ligue o **VDD** (ou VCC) da tela OLED ao pino **3V3** da placa.
+17. Ligue o **GND** da tela OLED à linha de terra.
+18. Ligue o **SDA** da tela OLED ao **GPIO 16**.
+19. Ligue o **SCK** (ou SCL) da tela OLED ao **GPIO 17**.
+
+> 📷 *Foto pendente: tela OLED ligada.*
+
+**Luzes de aviso (itens 6 e 7)**
+
+Cada LED tem duas pernas: a **mais longa** é a positiva e a mais curta vai para a terra.
+
+20. Encaixe os três LEDs na protoboard, cada um com as duas pernas em fileiras diferentes.
+21. Ligue um resistor de 220 Ω entre o **GPIO 4** e a perna mais longa do LED **verde**.
+22. Ligue a perna mais curta do LED verde à linha de terra.
+23. Ligue um resistor de 220 Ω entre o **GPIO 2** e a perna mais longa do LED **amarelo**.
+24. Ligue a perna mais curta do LED amarelo à linha de terra.
+25. Ligue um resistor de 220 Ω entre o **GPIO 15** e a perna mais longa do LED **vermelho**.
+26. Ligue a perna mais curta do LED vermelho à linha de terra.
+
+> 📷 *Foto pendente: LEDs e resistores ligados.*
+
+**Botão (item 20)**
+
+27. Encaixe o botão na protoboard.
+28. Ligue um lado do botão ao **GPIO 27**.
+29. Ligue o outro lado do botão à linha de terra.
+
+> 📷 *Foto pendente: botão ligado.*
+
+**Módulo GPS (item 3)**
+
+30. Ligue o **VCC** do módulo GPS ao pino **3V3** da placa.
+31. Ligue o **GND** do módulo GPS à linha de terra.
+32. Ligue o **TX** do módulo GPS ao **GPIO 19**.
+33. Ligue o **RX** do módulo GPS ao **GPIO 18**.
+34. Confira se a antena de cerâmica está presa ao módulo GPS.
+
+> 📷 *Foto pendente: módulo GPS ligado.*
+
+**Fim da montagem**
+
+35. Compare cada ligação com os passos acima, uma por uma, antes de ligar o cabo USB (item 10). A conferência completa e o primeiro teste serão descritos nesta seção.
+
+> 📷 *Foto pendente: montagem completa.*
 
 ---
 
