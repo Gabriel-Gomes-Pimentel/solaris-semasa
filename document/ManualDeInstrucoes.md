@@ -347,7 +347,7 @@ Faça a conferência com o **cabo USB desconectado**. Marque cada item depois de
 
 #### 2.5.2. Teste inicial
 
-O programa **v03** precisa estar gravado na placa antes do teste (a gravação do programa é assunto da Seção 3). Para este teste não é preciso ter Wi-Fi nem o servidor do Solaris.
+O programa **v03** precisa estar gravado na placa antes do teste. A gravação do programa ainda não está descrita neste manual (a Seção 3 está em preenchimento), então peça a gravação à equipe responsável. Para este teste não é preciso ter Wi-Fi nem o servidor do Solaris.
 
 **Como ligar**
 
@@ -357,7 +357,7 @@ O programa **v03** precisa estar gravado na placa antes do teste (a gravação d
 
 **Resultado esperado**
 
-* **Monitor Serial, ao ligar:** aparecem `Monitor climatico iniciado.`, `GPS configurado para 9600 baud.`, `AHT10 inicializado em 0x38.`, a mensagem de que o LCD foi encontrado (em `0x27` ou `0x3F`) e a de que o OLED foi encontrado (em `0x3C` ou `0x3D`). Se a placa foi gravada sem os dados de rede, também aparece `MQTT desativado`, o que é normal neste teste. Se as mensagens do início passarem antes de o Monitor Serial abrir, aperte o botão de reiniciar da placa.
+* **Monitor Serial, ao ligar:** aparecem, nesta ordem, a mensagem de que o LCD foi encontrado (em `0x27` ou `0x3F`), `AHT10 inicializado em 0x38.`, a de que o OLED foi encontrado (em `0x3C` ou `0x3D`), `Monitor climatico iniciado.`, `GPS configurado para 9600 baud.` e `Entrada booleana no GPIO`, seguida do número do pino do botão. Se a placa foi gravada sem os dados de rede, também aparece `MQTT desativado`, o que é normal neste teste. Se as mensagens do início passarem antes de o Monitor Serial abrir, aperte o botão de reiniciar da placa.
 * **Monitor Serial, durante o uso:** a cada 2 segundos aparece uma linha com `Temperatura`, `Umidade` e `Estado`.
 * **Tela LCD:** a primeira linha mostra a temperatura e a umidade, no formato `T:25.0C U:50%`, e a segunda mostra o estado.
 * **Tela OLED:** mostra a temperatura e a umidade, um rosto, o nome do estado e, na última linha, `ENTRADA:OFF SRV:--`. O `SRV:--` indica que não há confirmação do servidor, o que é normal neste teste.
@@ -371,8 +371,8 @@ No teste inicial, acende apenas a cor do ambiente em que o dispositivo está. N�
 
 **Teste do botão**
 
-1. Segure o botão apertado por cerca de 3 segundos e observe a tela OLED. **Esperado:** a última linha passa a mostrar `ENTRADA:ON`.
-2. Solte o botão. **Esperado:** em alguns segundos, a linha volta a mostrar `ENTRADA:OFF`.
+1. Aperte e segure o botão e observe a tela OLED. **Esperado:** a última linha passa a mostrar `ENTRADA:ON`.
+2. Solte o botão. **Esperado:** ao soltar, a linha volta logo a mostrar `ENTRADA:OFF`.
 
 **Teste de falha do sensor**
 
