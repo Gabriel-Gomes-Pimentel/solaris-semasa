@@ -27,6 +27,7 @@
 | 30/11/2026 | 0.13 | Arthur Augusto Proença Gonçalves | Materiais, ferramentas e cuidados antes da montagem na Seção 2; as tabelas seguintes foram renumeradas (as antigas Tabelas 4, 5 e 6 passam a ser 5, 6 e 7) |
 | 30/11/2026 | 0.14 | Kaylan Alexandre de Paula Sathler | Inclusão do sensor ultrassônico HC-SR04 (item 21) na Tabela 1 e nos textos da Seção 1.1 |
 | 30/11/2026 | 0.15 | Arthur Augusto Proença Gonçalves | Passo a passo numerado da montagem do circuito na Seção 2.4, com as fotos das etapas ainda pendentes |
+| 30/11/2026 | 0.16 | Arthur Augusto Proença Gonçalves | Conferência da montagem, teste inicial e orientações em caso de falha na Seção 2.5, com o resultado esperado a confirmar na bancada |
 
 ---
 
@@ -137,7 +138,7 @@ Para enviar as leituras, o dispositivo precisa de uma rede Wi-Fi e de acesso a u
 
 ## 2. Guia de Montagem
 
-> **Estado:** materiais, ferramentas e cuidados escritos na Sprint 4; o passo a passo foi escrito e as fotos, o esquema de ligação e a verificação da montagem estão em preenchimento.
+> **Estado:** materiais, ferramentas e cuidados escritos na Sprint 4; o passo a passo, a verificação e o teste inicial foram escritos, e as fotos e o esquema de ligação estão em preenchimento.
 
 > 📌 **Cronograma de Preenchimento:**
 > * **Entrega Oficial e Consolidada:** Sprint 4 — O protótipo físico estará montado e integrado.
@@ -285,9 +286,117 @@ Cada LED tem duas pernas: a **mais longa** é a positiva e a mais curta vai para
 
 **Fim da montagem**
 
-35. Compare cada ligação com os passos acima, uma por uma, antes de ligar o cabo USB (item 10). A conferência completa e o primeiro teste serão descritos nesta seção.
+35. Compare cada ligação com os passos acima, uma por uma, antes de ligar o cabo USB (item 10). A conferência completa e o primeiro teste estão na Seção 2.5.
 
 > 📷 *Foto pendente: montagem completa.*
+
+### 2.5. Verificação da montagem e teste inicial
+
+> **Estado:** o resultado esperado abaixo foi escrito a partir do programa **sprint-03_esp32_v03** e ainda precisa ser confirmado nesta montagem. A versão **v04** do programa não serve para este teste, porque só liga as telas e as luzes de nível com um sensor de presença que não faz parte dos materiais desta seção.
+
+#### 2.5.1. Conferência da montagem
+
+Faça a conferência com o **cabo USB desconectado**. Marque cada item depois de seguir o fio de uma ponta à outra. O número entre parênteses é o do passo na Seção 2.4.
+
+**Placa, antena e terra**
+
+- [ ] A placa está bem encaixada na protoboard, sem pinos tortos (passo 4).
+- [ ] A antena Wi-Fi está firme no conector da placa (passo 5).
+- [ ] Um pino **GND** da placa chega à linha de terra da protoboard (passo 6).
+
+**Sensor AHT10**
+
+- [ ] **VCC** no pino **3V3** (passo 8).
+- [ ] **GND** na linha de terra (passo 9).
+- [ ] **SDA** no **GPIO 22** (passo 10).
+- [ ] **SCL** no **GPIO 23** (passo 11).
+
+**Tela LCD**
+
+- [ ] **VCC** no pino **5V** (passo 12).
+- [ ] **GND** na linha de terra (passo 13).
+- [ ] **SDA** no **GPIO 22** (passo 14).
+- [ ] **SCL** no **GPIO 23** (passo 15).
+
+**Tela OLED**
+
+- [ ] **VDD** (ou VCC) no pino **3V3** (passo 16).
+- [ ] **GND** na linha de terra (passo 17).
+- [ ] **SDA** no **GPIO 16** (passo 18).
+- [ ] **SCK** (ou SCL) no **GPIO 17** (passo 19).
+
+**LEDs**
+
+- [ ] LED **verde**: resistor de 220 Ω entre o **GPIO 4** e a perna mais longa, e a perna mais curta na linha de terra (passos 21 e 22).
+- [ ] LED **amarelo**: resistor de 220 Ω entre o **GPIO 2** e a perna mais longa, e a perna mais curta na linha de terra (passos 23 e 24).
+- [ ] LED **vermelho**: resistor de 220 Ω entre o **GPIO 15** e a perna mais longa, e a perna mais curta na linha de terra (passos 25 e 26).
+
+**Botão e GPS**
+
+- [ ] Um lado do botão no **GPIO 27** e o outro na linha de terra (passos 28 e 29).
+- [ ] **VCC** do GPS no pino **3V3** (passo 30).
+- [ ] **GND** do GPS na linha de terra (passo 31).
+- [ ] **TX** do GPS no **GPIO 19** (passo 32).
+- [ ] **RX** do GPS no **GPIO 18** (passo 33).
+- [ ] A antena de cerâmica está presa ao módulo GPS (passo 34).
+
+**Geral**
+
+- [ ] Não há fio solto, nem duas pontas de metal encostando uma na outra.
+- [ ] Não há nenhuma fonte de energia ligada ao circuito, nem o cabo USB.
+
+#### 2.5.2. Teste inicial
+
+O programa **v03** precisa estar gravado na placa antes do teste. A gravação do programa ainda não está descrita neste manual (a Seção 3 está em preenchimento), então peça a gravação à equipe responsável. Para este teste não é preciso ter Wi-Fi nem o servidor do Solaris.
+
+**Como ligar**
+
+1. Ligue o cabo USB na placa e no computador.
+2. No computador, abra o **Monitor Serial** (a janela do programa de gravação que mostra as mensagens da placa) na velocidade de **115200 baud**.
+3. Espere cerca de 10 segundos e compare o que aparece com o resultado esperado.
+
+**Resultado esperado**
+
+* **Monitor Serial, ao ligar:** aparecem, nesta ordem, a mensagem de que o LCD foi encontrado (em `0x27` ou `0x3F`), `AHT10 inicializado em 0x38.`, a de que o OLED foi encontrado (em `0x3C` ou `0x3D`), `Monitor climatico iniciado.`, `GPS configurado para 9600 baud.` e `Entrada booleana no GPIO`, seguida do número do pino do botão. Se a placa foi gravada sem os dados de rede, também aparece `MQTT desativado`, o que é normal neste teste. Se as mensagens do início passarem antes de o Monitor Serial abrir, aperte o botão de reiniciar da placa.
+* **Monitor Serial, durante o uso:** a cada 2 segundos aparece uma linha com `Temperatura`, `Umidade` e `Estado`.
+* **Tela LCD:** a primeira linha mostra a temperatura e a umidade, no formato `T:25.0C U:50%`, e a segunda mostra o estado.
+* **Tela OLED:** mostra a temperatura e a umidade, um rosto, o nome do estado e, na última linha, `ENTRADA:OFF SRV:--`. O `SRV:--` indica que não há confirmação do servidor, o que é normal neste teste.
+* **LEDs:** apenas um fica aceso, de acordo com o estado mostrado nas telas:
+    * **CONFORTAVEL** (LED verde e rosto sorrindo): temperatura abaixo de 29 °C e umidade a partir de 40%.
+    * **ATENCAO** (LED amarelo e boca reta): temperatura a partir de 29 °C ou umidade abaixo de 40%, sem condição grave.
+    * **GRAVE** (LED vermelho e boca triste): temperatura a partir de 32 °C ou umidade abaixo de 30%.
+* **GPS:** em ambiente fechado, o Monitor Serial pode mostrar `GPS recebe dados, aguardando posicao valida.` Isso não impede o restante do teste. Uma posição válida ainda não foi demonstrada nos testes do protótipo.
+
+No teste inicial, acende apenas a cor do ambiente em que o dispositivo está. Não aqueça nem molhe o sensor para forçar os outros estados.
+
+**Teste do botão**
+
+1. Aperte e segure o botão e observe a tela OLED. **Esperado:** a última linha passa a mostrar `ENTRADA:ON`.
+2. Solte o botão. **Esperado:** ao soltar, a linha volta logo a mostrar `ENTRADA:OFF`.
+
+**Teste de falha do sensor**
+
+1. Desligue o cabo USB.
+2. Retire somente o sensor AHT10 da protoboard, sem tirar os fios que a tela LCD também usa.
+3. Ligue o cabo USB de novo. **Esperado:** o LCD mostra `T:--.-C U:--%` e `FALHA SENSOR`, o OLED mostra `Falha AHT10` e um rosto com os olhos em X, o LED amarelo pisca e os outros ficam apagados.
+4. Desligue o cabo USB, encaixe o sensor no mesmo lugar e ligue de novo. **Esperado:** a temperatura e a umidade voltam a aparecer.
+
+A montagem está aprovada quando todos os itens da conferência estão marcados e o teste inicial, o do botão e o de falha mostram o resultado esperado.
+
+#### 2.5.3. Se algo falhar
+
+**Desligue o cabo USB antes de mexer em qualquer fio.** Se uma peça aquecer, soltar cheiro ou fumaça, desligue o cabo e não volte a ligar até a causa ser encontrada.
+
+* **Nada acende:** confira se o cabo USB está bem encaixado nas duas pontas, teste outra porta USB e confira o GND do passo 6.
+* **LCD aceso sem texto:** gire devagar o pequeno parafuso de contraste, se houver, no módulo atrás da tela. Se continuar, confira os passos 12 a 15.
+* **Mensagem `LCD nao encontrado`:** confira os fios de SDA e SCL (passos 14 e 15) e a energia da tela (passos 12 e 13).
+* **Mensagem `OLED nao encontrado` ou tela OLED apagada:** confira os passos 16 a 19 e veja se SDA e SCK não estão trocados.
+* **`FALHA SENSOR` com o sensor encaixado:** confira os passos 8 a 11 e se o sensor está bem encaixado.
+* **Um LED não acende no estado dele:** confira se a perna mais longa está do lado do resistor, se o GPIO é o certo e se a outra perna chega à linha de terra.
+* **O botão não muda a linha do OLED:** confira os passos 27 a 29 e se os dois fios estão em lados do botão que ficam separados quando ele está solto.
+* **Mensagem `GPS sem dados UART`:** confira os passos 30 a 33, principalmente se o TX do módulo está no GPIO 19 e o RX no GPIO 18.
+* **Letras estranhas no Monitor Serial:** confira se a velocidade está em 115200 baud.
+* **O problema continua:** consulte a Seção 7 e peça ajuda à equipe responsável, informando o passo em que o problema apareceu e a mensagem do Monitor Serial.
 
 ---
 
