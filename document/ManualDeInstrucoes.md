@@ -252,7 +252,7 @@ A placa tem um pequeno chip que faz a ponte entre o USB e a ESP32. O chip fica n
 
 #### Passo 4 – Instalar as bibliotecas
 
-**Bibliotecas** são partes de programa prontas que o firmware usa para falar com cada peça. A lista abaixo saiu das linhas `#include` do firmware (`src/firmware/versoes/sprint-03_esp32_v03/sprint-03_esp32_v03.ino`).
+**Bibliotecas** são partes de programa prontas que o firmware usa para falar com cada peça. A lista abaixo saiu das linhas `#include` do firmware (`src/firmware/versoes/sprint-04_esp32_v04/sprint-04_esp32_v04.ino`).
 
 1. No Arduino IDE, abra **Ferramentas > Gerenciar Bibliotecas**.
 2. Para cada biblioteca da lista, digite o nome na busca, confira o autor e clique em **Instalar**.
