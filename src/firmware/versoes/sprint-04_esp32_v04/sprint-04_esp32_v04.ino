@@ -38,7 +38,7 @@
 #define PIN_GPS_RX_ESP 19
 #define PIN_GPS_TX_ESP 18
 #define BAUD_RATE_GPS 9600
-#define MINIMO_CARACTERES_GPS_RECEBIDOS 20
+#define INTERVALO_DADOS_GPS_RECENTES_MS 3000
 #define IDADE_MAXIMA_POSICAO_GPS_MS 5000
 
 // OLED: SDA no GPIO 16; SCL/SCK no GPIO 17.
@@ -115,6 +115,8 @@ LiquidCrystal_I2C* lcdEmUso = nullptr;
 
 Adafruit_AHTX0 sensorAHT10;
 TinyGPSPlus receptorGPS;
+unsigned long gpsBytesUARTRecebidos = 0;
+unsigned long instanteUltimoByteGPSMs = 0;
 WiFiClient clienteWiFi;
 PubSubClient clienteMQTT(clienteWiFi);
 
@@ -261,9 +263,10 @@ const char* obterNomeDoEstado() {
 }
 
 // Indica se o módulo GPS está enviando dados pela UART (mesmo sem posição).
-// Retorno: true se já chegaram caracteres suficientes; false caso contrário.
+// Retorno: true se chegaram bytes pela UART nos últimos 3 s; false caso contrário.
 bool gpsEstaRecebendoDados() {
-  return receptorGPS.charsProcessed() > MINIMO_CARACTERES_GPS_RECEBIDOS;
+  return gpsBytesUARTRecebidos > 0 &&
+         millis() - instanteUltimoByteGPSMs <= INTERVALO_DADOS_GPS_RECENTES_MS;
 }
 
 // Indica se o GPS tem uma posição válida e recente.
@@ -279,7 +282,14 @@ bool gpsTemPosicaoAtual() {
 // Sem parâmetros e sem retorno; atualiza o receptorGPS.
 void lerDadosDoGPS() {
   while (Serial2.available() > 0) {
-    receptorGPS.encode(Serial2.read());
+    int byteRecebido = Serial2.read();
+    if (byteRecebido < 0) {
+      break;
+    }
+
+    gpsBytesUARTRecebidos++;
+    instanteUltimoByteGPSMs = millis();
+    receptorGPS.encode(static_cast<char>(byteRecebido));
   }
 }
 
@@ -1030,17 +1040,70 @@ void imprimirLeituraDoSensorNaSerial() {
 // Imprime no monitor serial a posição do GPS, ou o motivo de ainda não haver posição.
 // Sem parâmetros e sem retorno.
 void imprimirSituacaoDoGPSNaSerial() {
-  if (gpsTemPosicaoAtual()) {
-    Serial.print("GPS: ");
-    Serial.print(receptorGPS.location.lat(), 6);
-    Serial.print(", ");
-    Serial.println(receptorGPS.location.lng(), 6);
-  } else if (gpsEstaRecebendoDados()) {
-    Serial.println("GPS recebe dados, aguardando posicao valida.");
+  unsigned long agoraMs = millis();
+
+  Serial.println("========== GPS ==========");
+  Serial.print("UART2: ESP32 RX GPIO ");
+  Serial.print(PIN_GPS_RX_ESP);
+  Serial.print(" <- TX GPS | ESP32 TX GPIO ");
+  Serial.print(PIN_GPS_TX_ESP);
+  Serial.print(" -> RX GPS | ");
+  Serial.print(BAUD_RATE_GPS);
+  Serial.println(" baud, 8N1");
+
+  if (gpsBytesUARTRecebidos == 0) {
+    Serial.println("UART: nenhum byte recebido desde a inicializacao.");
   } else {
-    Serial.print("GPS sem dados UART. Caracteres recebidos: ");
-    Serial.println(receptorGPS.charsProcessed());
+    Serial.print("UART: ");
+    if (gpsEstaRecebendoDados()) {
+      Serial.print("recebendo dados; ultimo byte ha ");
+    } else {
+      Serial.print("sem dados recentes; ultimo byte ha ");
+    }
+    Serial.print(agoraMs - instanteUltimoByteGPSMs);
+    Serial.println(" ms.");
   }
+
+  Serial.print("Bytes recebidos: ");
+  Serial.print(gpsBytesUARTRecebidos);
+  Serial.print(" | caracteres processados: ");
+  Serial.print(receptorGPS.charsProcessed());
+  Serial.print(" | checksum valido: ");
+  Serial.print(receptorGPS.passedChecksum());
+  Serial.print(" | checksum com erro: ");
+  Serial.println(receptorGPS.failedChecksum());
+
+  Serial.print("Satelites: ");
+  if (receptorGPS.satellites.isValid()) {
+    Serial.println(receptorGPS.satellites.value());
+  } else {
+    Serial.println("aguardando sentenca GPS valida.");
+  }
+
+  Serial.print("HDOP (valor da biblioteca): ");
+  if (receptorGPS.hdop.isValid()) {
+    Serial.println(receptorGPS.hdop.value());
+  } else {
+    Serial.println("indisponivel.");
+  }
+
+  if (gpsTemPosicaoAtual()) {
+    Serial.print("Fix GPS valido | latitude: ");
+    Serial.print(receptorGPS.location.lat(), 6);
+    Serial.print(" | longitude: ");
+    Serial.print(receptorGPS.location.lng(), 6);
+    Serial.print(" | idade: ");
+    Serial.print(receptorGPS.location.age());
+    Serial.println(" ms.");
+  } else if (gpsEstaRecebendoDados()) {
+    Serial.println("Fix GPS: ainda sem posicao valida; aguarde visao aberta do ceu.");
+  } else if (gpsBytesUARTRecebidos > 0) {
+    Serial.println("Fix GPS: indisponivel porque a UART parou de receber dados.");
+  } else {
+    Serial.println("Fix GPS: indisponivel porque ainda nao ha dados UART.");
+  }
+
+  Serial.println("=========================");
 }
 
 // Ciclo de leitura, executado a cada INTERVALO_LEITURA_MS: lê o sensor, classifica
@@ -1106,7 +1169,13 @@ void iniciarBarramentoI2C() {
 // Sem parâmetros e sem retorno.
 void imprimirMensagensDePartida() {
   Serial.println("Monitor climatico iniciado.");
-  Serial.println("GPS configurado para 9600 baud.");
+  Serial.print("GPS UART2 configurada: RX GPIO ");
+  Serial.print(PIN_GPS_RX_ESP);
+  Serial.print(" <- TX do modulo; TX GPIO ");
+  Serial.print(PIN_GPS_TX_ESP);
+  Serial.print(" -> RX do modulo; ");
+  Serial.print(BAUD_RATE_GPS);
+  Serial.println(" baud, 8N1.");
   Serial.print("Sensor ultrassonico: TRIG GPIO ");
   Serial.print(PIN_ULTRASSOM_TRIG);
   Serial.print(", ECHO GPIO ");
