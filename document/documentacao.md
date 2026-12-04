@@ -835,6 +835,10 @@ A matriz relaciona as personas da Seção 3.2.1 aos requisitos funcionais, às r
 | Dona Cida e a população em geral | RF030 | RN02, RN21 e RN28 | CT-RN28 e CT-RF030 | Protótipo web: CT-A06 a CT-A09 ([casos de teste](outros/evidencias/prototipo-web/casos-de-teste.md)). O texto do detalhe em cada situação está em [detalhe.test.ts](../src/web/app/src/detalhe.test.ts). |
 | Dona Cida e a população em geral | RF031 | RN04, RN06 e RN30 | CT-RN30 | Protótipo web: orientação de cada nível em [detalhe.test.ts](../src/web/app/src/detalhe.test.ts). O texto ainda precisa ser validado com o SEMASA. |
 | Dona Cida e a população em geral | RF032 | RN05, RN11, RN17, RN20 e RN28 | CT-RN28 | Protótipo web: CT-A07 e CT-A08 ([casos de teste](outros/evidencias/prototipo-web/casos-de-teste.md)). Sem internet e dado antigo em [detalhe.test.ts](../src/web/app/src/detalhe.test.ts). |
+| Dona Cida | RF033 | RN03, RN19 e RN32 | CT-RN32 | Implementado no firmware sprint-04_esp32_v04, com o sensor HC-SR04. Sem execução registrada. |
+| Willy Moussa | RF034 | RN33 | CT-RN33 e CT27 | Teste dos botões de 30/11 com a versão sprint-04_esp32_v04: um único reinício a cada acionamento, também com o botão segurado, e volta das publicações sem outra ação ([registro](outros/evidencias/prototipo-fisico/ct27-v04.md)). |
+| Willy Moussa e Alice Nunes | RF035 | RN06, RN11, RN17, RN18 e RN34 | CT-RN34 | Teste de 02/12 com o RC-90: chamado e aviso por e-mail e push na falta de comunicação e na falha do sensor, um único aviso por problema e chamado encerrado na volta ([registro](outros/evidencias/alerta/teste-alerta-automatico-2026-12-02.md)). |
+| Alice Nunes | RF036 | RN10, RN12 e RN18 | Sem caso no planejamento de testes | Protótipo web: a montagem do arquivo CSV tem teste automático em [logica.test.ts](../src/web/dashboard/src/historico/logica.test.ts). Sem execução com leituras do protótipo físico. |
 
 | Persona | RNF | RF e RN relacionados | Caso de Teste | Evidência ou status da evidência |
 |---------|-----|----------------------|---------------|---------------------------------|
