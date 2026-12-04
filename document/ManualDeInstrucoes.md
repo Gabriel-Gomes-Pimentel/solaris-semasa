@@ -28,6 +28,7 @@
 | 30/11/2026 | 0.14 | Kaylan Alexandre de Paula Sathler | Inclusão do sensor ultrassônico HC-SR04 (item 21) na Tabela 1 e nos textos da Seção 1.1 |
 | 30/11/2026 | 0.15 | Arthur Augusto Proença Gonçalves | Passo a passo numerado da montagem do circuito na Seção 2.4, com as fotos das etapas ainda pendentes |
 | 30/11/2026 | 0.16 | Arthur Augusto Proença Gonçalves | Conferência da montagem, teste inicial e orientações em caso de falha na Seção 2.5, com o resultado esperado a confirmar na bancada |
+| 01/12/2026 | 0.17 | Arthur Augusto Proença Gonçalves | Dois botões do programa v04 (envio no GPIO 27 e reinício no GPIO 14, ligados ao 3V3) na Tabela 1, na Tabela 4, no passo a passo e na verificação da Seção 2, com o teste inicial ajustado ao v04 |
 
 ---
 
@@ -75,7 +76,7 @@ Os números de 1 a 15 da Tabela 1 são os mesmos da Figura 1. Os itens 16 a 19 a
 | **17** | Receptáculo de entrada da rede | 1 | Recebe o cabo de alimentação da tomada, conforme o esquema. A ligação à rede ainda não foi testada. | O esquema mostra 220 V~, mas a representação do receptáculo está marcada como 120 V; tensão e modelo precisam ser confirmados antes de energizar. | SEM-204 (entrada C14) |
 | **18** | Baterias de lítio 18650 | 2 | Fonte alternativa representada no esquema elétrico; o funcionamento do dispositivo alimentado por bateria ainda não foi testado. | Samsung ICR18650-22P, 3,7 V cada (cerca de 8 V no conjunto). | A BOM prevê uma célula 18650 no módulo carregador JL-1P |
 | **19** | Chave ON-OFF de alavanca | 1 | Liga e desliga o dispositivo. | Chave de alavanca de 2 posições. | SEM-207 (chave geral ON-OFF) |
-| **20** | Botão momentâneo | 1 | Ao ser pressionado, pede o envio imediato da leitura por MQTT, sem esperar os 30 s do envio periódico. O envio respeita o intervalo mínimo de 3 s entre publicações. | Ligado entre GPIO 27 e GND; pull-up interno; debounce por software, com 50 ms estáveis. | Não consta na lista de materiais |
+| **20** | Botões momentâneos: envio e reinício | 2 | O botão de **envio** pede o envio imediato da leitura por MQTT, sem esperar os 30 s do envio periódico, respeitando o intervalo mínimo de 3 s entre publicações. O botão de **reinício** reinicia a placa. | Envio no GPIO 27 e reinício no GPIO 14, cada um ligado ao **3V3**; resistor de pull-down interno (pressionado = nível alto); debounce por software, com 50 ms estáveis. Programa sprint-04_esp32_v04. | Não consta na lista de materiais |
 | **21** | Sensor ultrassônico HC-SR04 | 1 | Mede a distância até o primeiro obstáculo à frente do dispositivo. O programa v04 usa a medida só para saber se alguém está perto: com alguém a até 1 m, liga as telas e as luzes; sem ninguém por perto por cerca de 5 s, desliga. Não conta nem identifica pessoas, e a medida não é enviada ao painel. Esse programa ainda não tem teste registrado, e o sensor não aparece na montagem fotografada. | Mede de 2 cm a 4 m (o programa usa até cerca de 1,2 m); 5 V; disparo no GPIO 25 e eco no GPIO 26. O eco sai em 5 V e a entrada da placa aceita 3,3 V: o programa indica usar um divisor de tensão, mas essa ligação não está documentada. | Não consta |
 
 *Fonte: Autoria própria (2026), com base no protótipo físico, no esquema elétrico atualizado, no firmware v04 e na lista de materiais da Seção 3.1.7 da documentação.*
@@ -165,7 +166,7 @@ A **Tabela 4** lista os materiais usados para montar o dispositivo, com a quanti
 | Circuito | Fios jumper macho-macho e macho-fêmea (item 9) | cerca de 20 | Ligam as peças entre si e à protoboard. |
 | Circuito | Cabo USB com ponta micro-USB (item 10) | 1 | Alimenta a placa com 5 V e permite gravar o programa. |
 | Circuito | Antena Wi-Fi de 2,4 GHz (item 15) | 1 | É ligada ao conector de antena da placa para melhorar o sinal de Wi-Fi. |
-| Circuito | Botão momentâneo (item 20) | 1 | Pede o envio imediato de uma leitura. |
+| Circuito | Botões momentâneos (item 20) | 2 | Um pede o envio imediato de uma leitura, e o outro reinicia a placa. |
 | Alimentação por tomada e bateria | Conector DC fêmea (item 11), módulo comutador X801 (item 12), diodo zener (item 13) e regulador T8L05 (item 14) | 1 de cada | No esquema elétrico, o conector recebe a energia da fonte, o módulo X801 escolhe entre tomada e bateria e o regulador reduz a tensão da bateria. A função do diodo zener não está documentada. |
 | Alimentação por tomada e bateria | Fonte de 5 V (item 16), receptáculo de entrada da rede (item 17) e chave ON-OFF (item 19) | 1 de cada | Fazem, no esquema elétrico, a alimentação pela tomada e servem para ligar e desligar o dispositivo. |
 | Alimentação por tomada e bateria | Baterias de lítio 18650 (item 18) | 2 | São a fonte alternativa representada no esquema elétrico. |
@@ -196,7 +197,7 @@ O encaixe na protoboard não exige solda. Separe:
 
 ### 2.4. Passo a passo da montagem física
 
-> **Estado:** montagem do circuito alimentado pelo cabo USB. O protótipo ainda está em construção, e as fotos de cada etapa serão incluídas depois. A montagem da alimentação por tomada e bateria não faz parte deste passo a passo.
+> **Estado:** montagem do circuito alimentado pelo cabo USB, com os dois botões do programa sprint-04_esp32_v04. O sensor de presença HC-SR04 (item 21) ainda não faz parte destes passos. O protótipo ainda está em construção, e as fotos de cada etapa serão incluídas depois. A montagem da alimentação por tomada e bateria não faz parte deste passo a passo.
 
 Siga os passos na ordem. Cada passo tem uma única ação. Os pinos são os usados pelo programa do dispositivo e estão escritos na placa com o número do **GPIO** (os pinos de entrada e saída da placa). Em cada ligação, use o fio jumper com as pontas que se encaixam na peça: **macho-macho** entre furos da protoboard e **macho-fêmea** quando um dos lados é um pino solto. As peças são as da **Tabela 4**, com o número do item entre parênteses.
 
@@ -220,12 +221,14 @@ Siga os passos na ordem. Cada passo tem uma única ação. Os pinos são os usad
 
 6. Ligue um pino **GND** da placa à linha de terra da protoboard (a linha marcada com o sinal de menos). Todos os GND das próximas peças vão para essa linha.
 
+**Passo 6A.** Ligue o pino **3V3** da placa a outra linha da protoboard (a marcada com o sinal de mais). Será a **linha de 3V3**: cinco fios vão para ela (sensor AHT10, tela OLED, os dois botões e o módulo GPS), e a fileira do próprio pino não comporta tantos. **Nunca ligue essa linha ao pino 5V nem à linha de terra.**
+
 > 📷 *Foto pendente: GND da placa ligado à linha de terra.*
 
 **Sensor de temperatura e umidade (item 2)**
 
 7. Encaixe o sensor AHT10 na protoboard.
-8. Ligue o **VCC** do sensor ao pino **3V3** da placa.
+8. Ligue o **VCC** do sensor à **linha de 3V3** (passo 6A).
 9. Ligue o **GND** do sensor à linha de terra.
 10. Ligue o **SDA** do sensor ao **GPIO 22**.
 11. Ligue o **SCL** do sensor ao **GPIO 23**.
@@ -245,7 +248,7 @@ Siga os passos na ordem. Cada passo tem uma única ação. Os pinos são os usad
 
 **Tela OLED (item 5)**
 
-16. Ligue o **VDD** (ou VCC) da tela OLED ao pino **3V3** da placa.
+16. Ligue o **VDD** (ou VCC) da tela OLED à **linha de 3V3** (passo 6A).
 17. Ligue o **GND** da tela OLED à linha de terra.
 18. Ligue o **SDA** da tela OLED ao **GPIO 16**.
 19. Ligue o **SCK** (ou SCL) da tela OLED ao **GPIO 17**.
@@ -266,33 +269,37 @@ Cada LED tem duas pernas: a **mais longa** é a positiva e a mais curta vai para
 
 > 📷 *Foto pendente: LEDs e resistores ligados.*
 
-**Botão (item 20)**
+**Botões (item 20)**
 
-27. Encaixe o botão na protoboard.
-28. Ligue um lado do botão ao **GPIO 27**.
-29. Ligue o outro lado do botão à linha de terra.
+Os botões são ligados à **linha de 3V3** (passo 6A). **Nunca ligue um botão ao pino 5V:** os pinos de entrada da placa aceitam no máximo 3,3 V, e 5 V podem danificá-la.
 
-> 📷 *Foto pendente: botão ligado.*
+27. Encaixe os dois botões na protoboard, separados um do outro. Um será o de **envio** e o outro, o de **reinício**.
+28. Ligue um lado do botão de **envio** à **linha de 3V3** (passo 6A).
+29. Ligue o outro lado do botão de **envio** ao **GPIO 27**.
+30. Ligue um lado do botão de **reinício** à **linha de 3V3** (passo 6A).
+31. Ligue o outro lado do botão de **reinício** ao **GPIO 14**.
+
+> 📷 *Foto pendente: botões de envio e de reinício ligados.*
 
 **Módulo GPS (item 3)**
 
-30. Ligue o **VCC** do módulo GPS ao pino **3V3** da placa.
-31. Ligue o **GND** do módulo GPS à linha de terra.
-32. Ligue o **TX** do módulo GPS ao **GPIO 19**.
-33. Ligue o **RX** do módulo GPS ao **GPIO 18**.
-34. Confira se a antena de cerâmica está presa ao módulo GPS.
+32. Ligue o **VCC** do módulo GPS à **linha de 3V3** (passo 6A).
+33. Ligue o **GND** do módulo GPS à linha de terra.
+34. Ligue o **TX** do módulo GPS ao **GPIO 19**.
+35. Ligue o **RX** do módulo GPS ao **GPIO 18**.
+36. Confira se a antena de cerâmica está presa ao módulo GPS.
 
 > 📷 *Foto pendente: módulo GPS ligado.*
 
 **Fim da montagem**
 
-35. Compare cada ligação com os passos acima, uma por uma, antes de ligar o cabo USB (item 10). A conferência completa e o primeiro teste estão na Seção 2.5.
+37. Compare cada ligação com os passos acima, uma por uma, antes de ligar o cabo USB (item 10). A conferência completa e o primeiro teste estão na Seção 2.5.
 
 > 📷 *Foto pendente: montagem completa.*
 
 ### 2.5. Verificação da montagem e teste inicial
 
-> **Estado:** o resultado esperado abaixo foi escrito a partir do programa **sprint-03_esp32_v03** e ainda precisa ser confirmado nesta montagem. A versão **v04** do programa não serve para este teste, porque só liga as telas e as luzes de nível com um sensor de presença que não faz parte dos materiais desta seção.
+> **Estado:** o resultado esperado abaixo foi escrito a partir do programa **sprint-04_esp32_v04** e ainda precisa ser confirmado nesta montagem. Nessa versão, as telas e as luzes de nível só ligam quando o sensor de presença HC-SR04 (item 21) detecta alguém. Como esse sensor ainda não está nos passos desta seção, o teste abaixo usa o Monitor Serial e o aviso de falha, e a conferência das telas e das luzes de nível fica para quando o sensor for incluído.
 
 #### 2.5.1. Conferência da montagem
 
@@ -303,10 +310,11 @@ Faça a conferência com o **cabo USB desconectado**. Marque cada item depois de
 - [ ] A placa está bem encaixada na protoboard, sem pinos tortos (passo 4).
 - [ ] A antena Wi-Fi está firme no conector da placa (passo 5).
 - [ ] Um pino **GND** da placa chega à linha de terra da protoboard (passo 6).
+- [ ] O pino **3V3** da placa chega à linha de 3V3 da protoboard, sem encostar na linha de terra (passo 6A).
 
 **Sensor AHT10**
 
-- [ ] **VCC** no pino **3V3** (passo 8).
+- [ ] **VCC** na **linha de 3V3** (passo 8).
 - [ ] **GND** na linha de terra (passo 9).
 - [ ] **SDA** no **GPIO 22** (passo 10).
 - [ ] **SCL** no **GPIO 23** (passo 11).
@@ -320,7 +328,7 @@ Faça a conferência com o **cabo USB desconectado**. Marque cada item depois de
 
 **Tela OLED**
 
-- [ ] **VDD** (ou VCC) no pino **3V3** (passo 16).
+- [ ] **VDD** (ou VCC) na **linha de 3V3** (passo 16).
 - [ ] **GND** na linha de terra (passo 17).
 - [ ] **SDA** no **GPIO 16** (passo 18).
 - [ ] **SCK** (ou SCL) no **GPIO 17** (passo 19).
@@ -331,70 +339,71 @@ Faça a conferência com o **cabo USB desconectado**. Marque cada item depois de
 - [ ] LED **amarelo**: resistor de 220 Ω entre o **GPIO 2** e a perna mais longa, e a perna mais curta na linha de terra (passos 23 e 24).
 - [ ] LED **vermelho**: resistor de 220 Ω entre o **GPIO 15** e a perna mais longa, e a perna mais curta na linha de terra (passos 25 e 26).
 
-**Botão e GPS**
+**Botões e GPS**
 
-- [ ] Um lado do botão no **GPIO 27** e o outro na linha de terra (passos 28 e 29).
-- [ ] **VCC** do GPS no pino **3V3** (passo 30).
-- [ ] **GND** do GPS na linha de terra (passo 31).
-- [ ] **TX** do GPS no **GPIO 19** (passo 32).
-- [ ] **RX** do GPS no **GPIO 18** (passo 33).
-- [ ] A antena de cerâmica está presa ao módulo GPS (passo 34).
+- [ ] Botão de **envio**: um lado na **linha de 3V3** e o outro no **GPIO 27** (passos 28 e 29).
+- [ ] Botão de **reinício**: um lado na **linha de 3V3** e o outro no **GPIO 14** (passos 30 e 31).
+- [ ] **Nenhum botão** está ligado ao pino **5V**.
+- [ ] **VCC** do GPS na **linha de 3V3** (passo 32).
+- [ ] **GND** do GPS na linha de terra (passo 33).
+- [ ] **TX** do GPS no **GPIO 19** (passo 34).
+- [ ] **RX** do GPS no **GPIO 18** (passo 35).
+- [ ] A antena de cerâmica está presa ao módulo GPS (passo 36).
 
 **Geral**
 
 - [ ] Não há fio solto, nem duas pontas de metal encostando uma na outra.
 - [ ] Não há nenhuma fonte de energia ligada ao circuito, nem o cabo USB.
+- [ ] Sem o HC-SR04, o **GPIO 26** (ECHO) fica ligado à linha de terra durante o teste (passo 1 da Seção 2.5.2).
 
 #### 2.5.2. Teste inicial
 
-O programa **v03** precisa estar gravado na placa antes do teste. A gravação do programa ainda não está descrita neste manual (a Seção 3 está em preenchimento), então peça a gravação à equipe responsável. Para este teste não é preciso ter Wi-Fi nem o servidor do Solaris.
+O programa **v04** precisa estar gravado na placa antes do teste. A gravação do programa ainda não está descrita neste manual (a Seção 3 está em preenchimento), então peça a gravação à equipe responsável. Para este teste não é preciso ter Wi-Fi nem o servidor do Solaris.
 
 **Como ligar**
 
-1. Ligue o cabo USB na placa e no computador.
-2. No computador, abra o **Monitor Serial** (a janela do programa de gravação que mostra as mensagens da placa) na velocidade de **115200 baud**.
-3. Espere cerca de 10 segundos e compare o que aparece com o resultado esperado.
+1. Sem o HC-SR04, ligue o **GPIO 26** (o pino ECHO do sensor, que fica solto) à linha de terra com um fio, ainda com o cabo USB desconectado. Sem isso, o pino pode captar ruído e ligar as telas sem ninguém por perto. Retire esse fio quando o HC-SR04 for ligado.
+2. Ligue o cabo USB na placa e no computador.
+3. No computador, abra o **Monitor Serial** (a janela do programa de gravação que mostra as mensagens da placa) na velocidade de **115200 baud**.
+4. Espere cerca de 10 segundos e compare o que aparece com o resultado esperado.
 
 **Resultado esperado**
 
-* **Monitor Serial, ao ligar:** aparecem, nesta ordem, a mensagem de que o LCD foi encontrado (em `0x27` ou `0x3F`), `AHT10 inicializado em 0x38.`, a de que o OLED foi encontrado (em `0x3C` ou `0x3D`), `Monitor climatico iniciado.`, `GPS configurado para 9600 baud.` e `Entrada booleana no GPIO`, seguida do número do pino do botão. Se a placa foi gravada sem os dados de rede, também aparece `MQTT desativado`, o que é normal neste teste. Se as mensagens do início passarem antes de o Monitor Serial abrir, aperte o botão de reiniciar da placa.
-* **Monitor Serial, durante o uso:** a cada 2 segundos aparece uma linha com `Temperatura`, `Umidade` e `Estado`.
-* **Tela LCD:** a primeira linha mostra a temperatura e a umidade, no formato `T:25.0C U:50%`, e a segunda mostra o estado.
-* **Tela OLED:** mostra a temperatura e a umidade, um rosto, o nome do estado e, na última linha, `ENTRADA:OFF SRV:--`. O `SRV:--` indica que não há confirmação do servidor, o que é normal neste teste.
-* **LEDs:** apenas um fica aceso, de acordo com o estado mostrado nas telas:
-    * **CONFORTAVEL** (LED verde e rosto sorrindo): temperatura abaixo de 29 °C e umidade a partir de 40%.
-    * **ATENCAO** (LED amarelo e boca reta): temperatura a partir de 29 °C ou umidade abaixo de 40%, sem condição grave.
-    * **GRAVE** (LED vermelho e boca triste): temperatura a partir de 32 °C ou umidade abaixo de 30%.
+* **Monitor Serial, ao ligar:** aparecem, nesta ordem, a mensagem de que o LCD foi encontrado (em `0x27` ou `0x3F`), `AHT10 inicializado em 0x38.`, a de que o OLED foi encontrado (em `0x3C` ou `0x3D`), `Monitor climatico iniciado.`, `GPS configurado para 9600 baud.`, `Sensor ultrassonico: TRIG GPIO 25, ECHO GPIO 26`, `Entrada booleana no GPIO 27` e `Botao de reset no GPIO 14`. Se a placa foi gravada sem os dados de rede, também aparece `MQTT desativado`, o que é normal neste teste. Se as mensagens do início passarem antes de o Monitor Serial abrir, aperte o botão de reinício.
+* **Monitor Serial, durante o uso:** a cada 2 segundos aparece uma linha com `Temperatura`, `Umidade` e `Estado`. O estado é `CONFORTAVEL` com temperatura abaixo de 29 °C e umidade a partir de 40%, `ATENCAO` com temperatura a partir de 29 °C ou umidade abaixo de 40%, sem condição grave, e `GRAVE` com temperatura a partir de 32 °C ou umidade abaixo de 30%.
+* **Sensor de presença:** sem o HC-SR04 ligado, aparecem blocos `ULTRASSOM` com `Sem eco detectado`. Isso é esperado.
+* **Telas e luzes:** sem o HC-SR04, o LCD e o OLED ficam apagados e os LEDs de nível não acendem. Isso é esperado e não indica erro na montagem.
 * **GPS:** em ambiente fechado, o Monitor Serial pode mostrar `GPS recebe dados, aguardando posicao valida.` Isso não impede o restante do teste. Uma posição válida ainda não foi demonstrada nos testes do protótipo.
 
-No teste inicial, acende apenas a cor do ambiente em que o dispositivo está. Não aqueça nem molhe o sensor para forçar os outros estados.
+Não aqueça nem molhe o sensor para forçar os outros estados.
 
-**Teste do botão**
+**Teste dos botões**
 
-1. Aperte e segure o botão e observe a tela OLED. **Esperado:** a última linha passa a mostrar `ENTRADA:ON`.
-2. Solte o botão. **Esperado:** ao soltar, a linha volta logo a mostrar `ENTRADA:OFF`.
+1. Aperte o botão de **envio**, segure por cerca de 1 segundo e solte. **Esperado:** o Monitor Serial mostra `Entrada booleana estabilizada: true (pressionada)` e `Botao pressionado: envio imediato da leitura solicitado.` e, ao soltar, `Entrada booleana estabilizada: false (solta)`.
+2. Aperte o botão de **reinício** uma vez. **Esperado:** aparece `Botao de reset pressionado; reiniciando o ESP32.` e, em seguida, as mensagens de quando a placa é ligada.
 
 **Teste de falha do sensor**
 
 1. Desligue o cabo USB.
 2. Retire somente o sensor AHT10 da protoboard, sem tirar os fios que a tela LCD também usa.
-3. Ligue o cabo USB de novo. **Esperado:** o LCD mostra `T:--.-C U:--%` e `FALHA SENSOR`, o OLED mostra `Falha AHT10` e um rosto com os olhos em X, o LED amarelo pisca e os outros ficam apagados.
-4. Desligue o cabo USB, encaixe o sensor no mesmo lugar e ligue de novo. **Esperado:** a temperatura e a umidade voltam a aparecer.
+3. Ligue o cabo USB de novo. **Esperado:** o Monitor Serial mostra `Falha na leitura do AHT10.` a cada 2 segundos, e o LED amarelo pisca, mesmo sem o sensor de presença. Os outros LEDs ficam apagados.
+4. Desligue o cabo USB, encaixe o sensor no mesmo lugar e ligue de novo. **Esperado:** as linhas com `Temperatura` e `Umidade` voltam a aparecer, e o LED amarelo para de piscar.
 
-A montagem está aprovada quando todos os itens da conferência estão marcados e o teste inicial, o do botão e o de falha mostram o resultado esperado.
+A montagem passa neste teste quando todos os itens da conferência estão marcados e o teste inicial, o dos botões e o de falha mostram o resultado esperado. As telas e os LEDs verde e vermelho ainda não são verificados por este teste.
 
 #### 2.5.3. Se algo falhar
 
 **Desligue o cabo USB antes de mexer em qualquer fio.** Se uma peça aquecer, soltar cheiro ou fumaça, desligue o cabo e não volte a ligar até a causa ser encontrada.
 
-* **Nada acende:** confira se o cabo USB está bem encaixado nas duas pontas, teste outra porta USB e confira o GND do passo 6.
-* **LCD aceso sem texto:** gire devagar o pequeno parafuso de contraste, se houver, no módulo atrás da tela. Se continuar, confira os passos 12 a 15.
+* **Nenhuma mensagem no Monitor Serial:** confira se o cabo USB está bem encaixado nas duas pontas, teste outra porta USB e confira a porta escolhida no computador.
+* **Telas apagadas:** é o esperado sem o sensor de presença. A ligação das telas é conferida pelas mensagens de que o LCD e o OLED foram encontrados.
 * **Mensagem `LCD nao encontrado`:** confira os fios de SDA e SCL (passos 14 e 15) e a energia da tela (passos 12 e 13).
-* **Mensagem `OLED nao encontrado` ou tela OLED apagada:** confira os passos 16 a 19 e veja se SDA e SCK não estão trocados.
-* **`FALHA SENSOR` com o sensor encaixado:** confira os passos 8 a 11 e se o sensor está bem encaixado.
-* **Um LED não acende no estado dele:** confira se a perna mais longa está do lado do resistor, se o GPIO é o certo e se a outra perna chega à linha de terra.
-* **O botão não muda a linha do OLED:** confira os passos 27 a 29 e se os dois fios estão em lados do botão que ficam separados quando ele está solto.
-* **Mensagem `GPS sem dados UART`:** confira os passos 30 a 33, principalmente se o TX do módulo está no GPIO 19 e o RX no GPIO 18.
+* **Mensagem `OLED nao encontrado`:** confira os passos 16 a 19 e veja se SDA e SCK não estão trocados.
+* **`Falha na leitura do AHT10.` com o sensor encaixado:** confira os passos 8 a 11 e se o sensor está bem encaixado.
+* **O LED amarelo não pisca no teste de falha:** confira se a perna mais longa está do lado do resistor, se o GPIO é o 2 e se a outra perna chega à linha de terra (passos 23 e 24).
+* **Um botão não gera mensagem:** confira os passos 27 a 31 e se os dois fios estão em lados do botão que ficam separados quando ele está solto.
+* **A placa reinicia sozinha ou não para de reiniciar:** desligue o cabo USB e confira o botão de reinício (passos 30 e 31). As causas mais prováveis são um **fio solto** ou encostando no **GPIO 14**, e um **curto entre a linha de 3V3 e a linha de terra**. Um botão que já está apertado ou com os dois lados unidos ao ligar a placa não reinicia sozinho, porque o programa lê o estado inicial.
+* **Mensagem `GPS sem dados UART`:** confira os passos 32 a 35, principalmente se o TX do módulo está no GPIO 19 e o RX no GPIO 18.
 * **Letras estranhas no Monitor Serial:** confira se a velocidade está em 115200 baud.
 * **O problema continua:** consulte a Seção 7 e peça ajuda à equipe responsável, informando o passo em que o problema apareceu e a mensagem do Monitor Serial.
 
@@ -486,7 +495,7 @@ A Tabela 5 reúne os materiais da montagem atual do Solaris, com os mesmos núme
 | Sinalização, montagem e botão | Resistores de 220 Ω (item 7): componentes eletrônicos com terminais metálicos | O fabricante não informa um prazo. Enquanto permanecerem próximos do valor nominal e não apresentarem trincas, corrosão ou sinais de queimadura, podem ser reaproveitados. Substituir o resistor quando estiver danificado, apresentar circuito aberto ou tiver um valor muito diferente dos 220 Ω indicados na Tabela 1. | Guardar os resistores em bom estado como peças de reposição. Quando estiverem danificados, proteger os terminais e entregar com os demais resíduos eletroeletrônicos em uma Estação de Coleta do SEMASA. Não colocar no lixo comum nem na coleta de recicláveis (SEMASA, [s.d.]a). | Os terminais podem perfurar embalagens e machucar. O descarte no lixo comum também mistura metal e outros materiais eletrônicos aos resíduos que não recebem tratamento próprio (WORLD HEALTH ORGANIZATION, 2024). |
 | Sinalização, montagem e botão | Protoboard (item 8): base plástica com contatos metálicos internos | O fabricante não informa um prazo. Reutilizar enquanto a base estiver inteira e os contatos prenderem os componentes com firmeza. Substituir quando houver rachadura, deformação, marca de aquecimento, oxidação ou contato frouxo que cause falhas na montagem. | Retirar todos os componentes e fios sem forçar os contatos. Se a protoboard ainda estiver firme, guardá-la para outras montagens. Quando não puder ser reutilizada, entregá-la inteira como resíduo eletroeletrônico em uma Estação de Coleta do SEMASA; não separar os contatos metálicos nem colocar a peça no lixo comum ou na coleta de recicláveis (SEMASA, [s.d.]a). | Uma protoboard danificada pode causar mau contato durante o uso. Se for quebrada no descarte, libera peças plásticas e contatos metálicos pequenos, que podem se perder no ambiente ou provocar cortes. |
 | Sinalização, montagem e botão | Fios jumper (item 9): fios de cobre com capa plástica e pontas metálicas | O fabricante não informa um prazo. Reutilizar enquanto a capa estiver inteira, as pontas permanecerem firmes e houver continuidade elétrica. Substituir o fio quando a capa estiver cortada, o condutor estiver exposto, a ponta estiver solta ou não houver continuidade. | Separar os jumpers que ainda funcionam para reaproveitamento. Juntar e prender os fios sem cortar nem retirar a capa. Quando não puderem ser reutilizados, entregar como resíduos eletroeletrônicos em uma Estação de Coleta do SEMASA. Não colocar no lixo comum nem na coleta de recicláveis (SEMASA, [s.d.]a). | Pontas soltas podem perfurar embalagens e a capa rompida deixa o condutor exposto. A queima ou a desmontagem inadequada dos fios pode liberar substâncias prejudiciais e impede o reaproveitamento do cobre (WORLD HEALTH ORGANIZATION, 2024). |
-| Sinalização, montagem e botão | Botão momentâneo (item 20): corpo plástico e contatos metálicos | O fabricante não informa um prazo. Reutilizar enquanto o botão voltar à posição normal e produzir uma mudança estável de estado. Substituir quando travar, quebrar ou continuar falhando depois de conferir a ligação ao GPIO 27 e o funcionamento do firmware. | Guardar o botão funcional como peça de reposição. Quando estiver danificado, proteger seus terminais e entregar com os demais resíduos eletroeletrônicos em uma Estação de Coleta do SEMASA. Não abrir o corpo do botão nem colocá-lo no lixo comum ou na coleta de recicláveis (SEMASA, [s.d.]a). | Os terminais podem perfurar embalagens. Quando quebrado, o botão solta pequenas partes de plástico e metal, e o descarte comum impede que esses materiais sigam o tratamento destinado aos resíduos eletrônicos. |
+| Sinalização, montagem e botão | Botão momentâneo (item 20): corpo plástico e contatos metálicos | O fabricante não informa um prazo. Reutilizar enquanto o botão voltar à posição normal e produzir uma mudança estável de estado. Substituir quando travar, quebrar ou continuar falhando depois de conferir a ligação ao GPIO 27 (envio) ou ao GPIO 14 (reinício) e o funcionamento do firmware. | Guardar o botão funcional como peça de reposição. Quando estiver danificado, proteger seus terminais e entregar com os demais resíduos eletroeletrônicos em uma Estação de Coleta do SEMASA. Não abrir o corpo do botão nem colocá-lo no lixo comum ou na coleta de recicláveis (SEMASA, [s.d.]a). | Os terminais podem perfurar embalagens. Quando quebrado, o botão solta pequenas partes de plástico e metal, e o descarte comum impede que esses materiais sigam o tratamento destinado aos resíduos eletrônicos. |
 | Sinalização, montagem e botão | Gabinete (caixa): ainda não existe, conforme a Tabela 2; o material entra aqui quando for definido | Não se aplica nesta versão, pois o protótipo ainda não possui gabinete. A vida útil só poderá ser definida depois da escolha do material e da fabricação da peça. | Não há gabinete para descartar nesta versão. Quando ele for produzido, o grupo deverá identificar o material antes de escolher entre reaproveitamento, reciclagem ou outra destinação adequada. | O gabinete ausente não gera risco de descarte nesta versão. Presumir um material antes da fabricação pode levar a uma orientação de descarte incorreta. |
 
 <p align="center">Fonte: Autoria própria (2026), com base na Tabela 1 da Seção 1.1 deste manual e nas fontes citadas.</p>
