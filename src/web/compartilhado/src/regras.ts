@@ -111,7 +111,7 @@ export function filtrarRefugios(refugios: readonly Refugio[], filtros: FiltrosRe
 }
 
 /** Nome sem acento, sem diferença de maiúscula e sem espaços sobrando, para comparar nomes de bairro. */
-function normalizarNome(nome: string): string {
+export function normalizarNome(nome: string): string {
   return nome.normalize("NFD").replace(/\p{M}/gu, "").trim().replace(/\s+/g, " ").toLowerCase();
 }
 

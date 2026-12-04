@@ -127,6 +127,7 @@ export function sensoresDe(l: LinhaDispositivo): { nome: string; defeito: boolea
   return [
     { nome: "Sensor de temperatura", defeito: falha, detalhe: falha ? "Sem resposta (erro E02)" : semSinal ? "Sem leitura recente" : "Respondendo" },
     { nome: "Sensor de umidade", defeito: falha, detalhe: falha ? "Sem resposta (erro E02)" : semSinal ? "Sem leitura recente" : "Respondendo" },
-    { nome: "Comunicação Wi-Fi", defeito: semSinal || l.dispositivo.sinal_wifi_dbm === null, detalhe: l.dispositivo.sinal_wifi_dbm === null ? "Sem sinal" : `${l.dispositivo.sinal_wifi_dbm} dBm · ${l.sinal.toLowerCase()}` },
+    // Um dispositivo que envia leituras está se comunicando, mesmo que o firmware não informe a intensidade do sinal (a v04 não informa).
+    { nome: "Comunicação Wi-Fi", defeito: semSinal, detalhe: l.dispositivo.sinal_wifi_dbm === null ? (semSinal ? "Sem sinal" : "Intensidade não informada") : `${l.dispositivo.sinal_wifi_dbm} dBm · ${l.sinal.toLowerCase()}` },
   ];
 }

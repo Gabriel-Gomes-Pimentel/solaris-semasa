@@ -62,7 +62,7 @@ texto(1455, 40, "REDE, SERVIDOR E INTERFACES", 17, True, "#4d4d4d")
 
 # Coluna da esquerda: entradas e alimentação usada nos testes
 bloco(30, 70, 330, 120, "sensor", ["AHT10"], ["Sensor", "Temperatura e umidade relativa", "do ar, lidas a cada 2 s"])
-bloco(30, 210, 330, 140, "sensor", ["GPS GY-GPS6MV2, com", "chip NEO-6M e antena"], ["Sensor", "Latitude e longitude no Monitor", "Serial; posição válida não testada"])
+bloco(30, 210, 330, 140, "sensor", ["GPS GY-GPS6MV2, com", "chip NEO-6M e antena"], ["Sensor em experimento, fora da", "configuração principal; posição", "só no Monitor Serial, não testada"])
 bloco(30, 370, 330, 120, "sensor", ["Botão momentâneo"], ["Entrada digital", "Pede o envio imediato da leitura"])
 bloco(30, 510, 330, 130, "energia", ["Cabo micro-USB"], ["Alimentação e comunicação serial", "5 V usados nos testes, gravação", "do firmware e Monitor Serial"])
 

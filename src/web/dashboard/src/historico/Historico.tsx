@@ -8,7 +8,9 @@ import { AGORA, LIMITES, formatarNumero, refugios } from "@solaris/compartilhado
 import { AvisoOficial, SeloNivel } from "../refugios/Selos.tsx";
 import { GraficoHistorico } from "./GraficoHistorico.tsx";
 import { ORIGEM_DOS_DADOS } from "../dados/banco.ts";
+import { baixarCsv } from "../dados/csv.ts";
 import {
+  csvDoHistorico,
   dataCompleta,
   duracao,
   duracaoDeHoras,
@@ -32,14 +34,23 @@ const PERIODOS: { valor: Periodo; rotulo: string }[] = [
 ];
 
 const indice = (n: number): CSSProperties => ({ "--i": n }) as CSSProperties;
-const OPCOES = [...refugios].sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
 
 export function Historico({ refugioInicial }: { refugioInicial: string | null }) {
-  const [refugioId, setRefugioId] = useState(OPCOES.some((r) => r.id === refugioInicial) ? refugioInicial! : "refugio-001");
+  // Sem nenhum refúgio não há o que desenhar.
+  if (!refugios.length) return <p className="painel-texto-tabela apoio">Nenhum refúgio cadastrado.</p>;
+  return <HistoricoDosRefugios refugioInicial={refugioInicial} />;
+}
+
+function HistoricoDosRefugios({ refugioInicial }: { refugioInicial: string | null }) {
+  // Montada a cada desenho: com o banco, a lista só existe depois da leitura e muda quando um refúgio é cadastrado.
+  const opcoes = [...refugios].sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+  const [refugioId, setRefugioId] = useState(opcoes.some((r) => r.id === refugioInicial) ? refugioInicial! : opcoes[0]!.id); // nunca um id fixo: com o banco os simulados não existem
   const [periodo, setPeriodo] = useState<Periodo>("7d");
   const [medida, setMedida] = useState<Medida>("temperatura");
   const [inicio, setInicio] = useState(primeiroDia());
   const [fim, setFim] = useState(ultimoDia());
+  // O aviso de "nada para exportar" vale só para o recorte em que foi pedido.
+  const [semDados, setSemDados] = useState<string | null>(null);
 
   const refugio = refugios.find((r) => r.id === refugioId)!;
   const janela = janelaDe(periodo, inicio, fim);
@@ -50,6 +61,13 @@ export function Historico({ refugioInicial }: { refugioInicial: string | null })
   const unidade = medida === "temperatura" ? "°C" : "%";
   const casas = medida === "umidade" ? 0 : 1;
   const numero = (v: number | null) => (v === null ? "—" : `${formatarNumero(v, casas)} ${unidade}`);
+
+  const recorte = `${refugioId}/${periodo}/${inicio}/${fim}`;
+  function exportar() {
+    if (!leituras.length) return setSemDados(recorte);
+    setSemDados(null);
+    baixarCsv(`historico-solaris-${refugioId}-${leituras[0]!.coletada_em.slice(0, 10)}.csv`, csvDoHistorico(refugio.nome, leituras));
+  }
 
   const primeira = leituras[0];
   const ultima = leituras[leituras.length - 1];
@@ -64,7 +82,9 @@ export function Historico({ refugioInicial }: { refugioInicial: string | null })
             Compare {medida === "temperatura" ? "a temperatura dentro do refúgio com a da rua" : "a umidade dentro do refúgio com os limites"} e veja quando ele entrou em Atenção ou Grave. {ORIGEM_DOS_DADOS}.
           </p>
         </div>
+        <button className="botao botao-secundario painel-texto-corpo-forte" type="button" onClick={exportar}>Exportar CSV</button>
       </header>
+      {semDados === recorte ? <p className="aviso aviso-atencao painel-texto-tabela" role="alert">Não há leituras neste período para exportar.</p> : null}
 
       <section className="filtros revela" style={indice(1)} aria-label="Período, refúgio e medida">
         <div className="campo-filtro painel-texto-tabela" role="group" aria-label="Período">
@@ -92,7 +112,7 @@ export function Historico({ refugioInicial }: { refugioInicial: string | null })
         <label className="campo-filtro painel-texto-tabela">
           <span>Refúgio</span>
           <select className="campo" value={refugioId} onChange={(e) => setRefugioId(e.target.value)}>
-            {OPCOES.map((r) => <option key={r.id} value={r.id}>{r.nome}</option>)}
+            {opcoes.map((r) => <option key={r.id} value={r.id}>{r.nome}</option>)}
           </select>
         </label>
         <div className="campo-filtro painel-texto-tabela" role="group" aria-label="Medida">

@@ -56,9 +56,9 @@ describe("dados simulados: contrato", () => {
     expect(new Set(nomes).size).toBe(nomes.length);
     for (const r of refugios) expect(nomes).toContain(r.bairro);
   });
-  it("os bairros ficam em volta de Santo André", () => {
+  it("os bairros ficam dentro dos limites aceitos para um refúgio em Santo André (RN29)", () => {
     for (const b of BAIRROS) {
-      expect(distanciaKm(POSICAO_PADRAO, b)).toBeLessThan(8);
+      expect(b.latitude >= -23.8 && b.latitude <= -23.6 && b.longitude >= -46.62 && b.longitude <= -46.43, b.nome).toBe(true);
     }
   });
   it("cada refúgio tem um único dispositivo e cada dispositivo um único refúgio (RN07)", () => {

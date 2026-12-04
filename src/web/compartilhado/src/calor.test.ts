@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { AGORA } from "./agora.ts";
-import { corDe, metros, pontosDeCalor, type Cor } from "./calor.ts";
+import { corDe, metros, pontosDeCalor, type Cor, amostraDeCalor } from "./calor.ts";
 import { refugios, dispositivos } from "./dados/index.ts";
 import { calcularStatus } from "./regras.ts";
 
@@ -44,5 +44,17 @@ describe("metros", () => {
   it("zero para o mesmo ponto e cerca de 111 km por grau de latitude", () => {
     expect(metros({ lat: -23.66, lng: -46.53 }, { lat: -23.66, lng: -46.53 })).toBe(0);
     expect(Math.round(metros({ lat: 0, lng: 0 }, { lat: 1, lng: 0 }) / 1000)).toBe(111);
+  });
+});
+
+describe("amostraDeCalor", () => {
+  const cores: Cor[] = [[0, 100, 0], [200, 200, 0], [200, 0, 0]];
+  it("no sensor tem a cor da temperatura dele; longe de todos fica transparente", () => {
+    const ponto = { lat: -23.66, lng: -46.53, t: 33 };
+    const perto = amostraDeCalor(ponto, [ponto], cores);
+    expect(perto.slice(0, 3)).toEqual([200, 0, 0]);
+    expect(perto[3]).toBeGreaterThan(150);
+    expect(amostraDeCalor({ lat: -23.7, lng: -46.53 }, [ponto], cores)[3]).toBe(0);
+    expect(amostraDeCalor(ponto, [], cores)).toEqual([0, 0, 0, 0]);
   });
 });

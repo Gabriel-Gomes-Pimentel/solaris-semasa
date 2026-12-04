@@ -1,0 +1,96 @@
+/*
+ * Tema escuro: a mesma identidade à noite. Só troca os valores das cores (os tokens do app não mudam) e acerta o que não
+ * vem de token. Vale só na tela: a impressão do relatório sai sempre clara. O contraste é conferido em `contraste.test.ts`.
+ */
+@media screen {
+  :root[data-tema="escuro"] {
+    color-scheme: dark;
+    --painel-cor-fundo: #0f1a14;
+    --painel-cor-superficie: #17261d;
+    --painel-cor-superficie-suave: #213528;
+    --painel-cor-texto: #e8f1ea;
+    --painel-cor-texto-apoio: #b3c6b9;
+    --painel-cor-borda: #30483a;
+    --painel-cor-borda-controle: #7f9b8a;
+    --painel-cor-acao: #8fd3a8;
+    --painel-cor-acao-pressionada: #b8e6c8;
+    --painel-cor-sobre-acao: #0c1a12;
+    --painel-cor-foco: #f2b540;
+    --painel-cor-destaque: #f2b540;
+    --painel-cor-painel-menu: #2b573f;
+    --painel-cor-texto-sobre-menu: #f1f6ed;
+    --painel-cor-confortavel: #5cc489;
+    --painel-cor-sobre-confortavel: #08180f;
+    --painel-cor-confortavel-suave: #1c3a28;
+    --painel-cor-confortavel-texto: #a5e3bd;
+    --painel-cor-atencao: #f2b540;
+    --painel-cor-sobre-atencao: #14181c;
+    --painel-cor-atencao-suave: #3b2f12;
+    --painel-cor-atencao-texto: #f7cf7a;
+    --painel-cor-grave: #ff8266;
+    --painel-cor-sobre-grave: #1c0804;
+    --painel-cor-grave-suave: #421e16;
+    --painel-cor-grave-texto: #ffb4a3;
+    --painel-cor-sem-nivel: #aab6ae;
+    --painel-cor-sobre-sem-nivel: #0f1a14;
+    --painel-cor-sem-nivel-suave: #28342d;
+    --painel-cor-sem-nivel-texto: #c3cec7;
+    --painel-cor-temp-refugio: #8fd3a8;
+    --painel-cor-temp-cidade: #e0a77f;
+    --painel-cor-grafico-umidade: #7cc4e0;
+    --painel-cor-grafico-grade: #2a3f33;
+    --tinta-forte: #cdebd8;
+    --sombra-1: 0 1px 2px rgb(0 0 0 / 45%), 0 10px 28px rgb(0 0 0 / 30%);
+    --sombra-2: 0 6px 14px rgb(0 0 0 / 45%), 0 18px 44px rgb(0 0 0 / 45%);
+    /* A logo clareia para não sumir no fundo escuro. */
+    --logo-copa-1: #62cf92;
+    --logo-copa-2: #2f9a63;
+    --logo-folha: #45b377;
+    --logo-colina: #7ddba6;
+  }
+
+  :root[data-tema="escuro"] .entrada-lado {
+    background: radial-gradient(120% 90% at 85% 8%, #1f4a33, #13261b 62%);
+  }
+
+  /* Sem isto os campos ficam no cinza padrão do navegador. */
+  :root[data-tema="escuro"] .campo {
+    background: var(--painel-cor-fundo);
+    color: var(--painel-cor-texto);
+  }
+
+  :root[data-tema="escuro"] .entrada-logo {
+    background: transparent;
+  }
+
+  :root[data-tema="escuro"] .maquete {
+    --ceu: #0f1a14;
+  }
+
+  :root[data-tema="escuro"] .maquete-manha {
+    --ceu: #1a1b13;
+  }
+
+  :root[data-tema="escuro"] .maquete-noite {
+    --ceu: #0a121c;
+  }
+
+  /* As imagens do OpenStreetMap só existem claras: o filtro escurece só elas, não o calor, o limite nem as bolinhas. */
+  :root[data-tema="escuro"] .leaflet-tile-pane {
+    filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.9);
+  }
+
+  :root[data-tema="escuro"] .leaflet-container {
+    background: #17261d;
+  }
+
+  :root[data-tema="escuro"] :is(.leaflet-bar a, .leaflet-control-attribution, .maplibregl-ctrl-attrib) {
+    background: rgb(23 38 29 / 92%);
+    color: var(--painel-cor-texto);
+    border-color: var(--painel-cor-borda);
+  }
+
+  :root[data-tema="escuro"] :is(.leaflet-control-attribution a, .maplibregl-ctrl-attrib a) {
+    color: var(--painel-cor-acao);
+  }
+}

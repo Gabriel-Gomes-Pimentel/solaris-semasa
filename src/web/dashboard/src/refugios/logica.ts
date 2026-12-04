@@ -5,6 +5,7 @@
  */
 import {
   AGORA,
+  LIMITES,
   calcularNivel,
   calcularStatus,
   dispositivoDoRefugio,
@@ -66,6 +67,48 @@ export function ordenar(linhas: LinhaRefugio[]): LinhaRefugio[] {
 
 export function todasAsLinhas(agora = AGORA): LinhaRefugio[] {
   return ordenar(refugios.map((r) => montarLinha(r, agora)));
+}
+
+export interface ResumoAgora {
+  online: number;
+  /** Online em Atenção ou Grave. */
+  acimaDoConforto: number;
+  semComunicacao: number;
+  comFalha: number;
+  /** Média da temperatura da rua dos refúgios online que a informam; cada um tem a sua. */
+  ruaMedia: number | null;
+  /** O refúgio online com a maior diferença abaixo da rua. */
+  maisFresco: LinhaRefugio | null;
+}
+
+/** Os números do topo da visão geral. Quem não está online não entra em nenhuma conta de temperatura (RN17). */
+export function resumirAgora(linhas: LinhaRefugio[]): ResumoAgora {
+  const online = linhas.filter((l) => l.status === "online");
+  const rua = online.flatMap((l) => l.refugio.leitura?.temperatura_rua_c ?? []);
+  const frescos = online.filter((l) => l.diferenca !== null && l.diferenca < 0).sort((a, b) => a.diferenca! - b.diferenca!);
+  return {
+    online: online.length,
+    acimaDoConforto: online.filter((l) => l.nivel === "grave" || l.nivel === "atencao").length,
+    semComunicacao: linhas.filter((l) => l.status === "sem_comunicacao").length,
+    comFalha: linhas.filter((l) => l.status === "falha_sensor").length,
+    ruaMedia: rua.length ? rua.reduce((a, b) => a + b, 0) / rua.length : null,
+    maisFresco: frescos[0] ?? null,
+  };
+}
+
+/** A umidade que explica o nível, quando a temperatura sozinha não o alcança (RN02); senão `null`. */
+export function umidadeQueExplica({ nivel, refugio }: LinhaRefugio): number | null {
+  const { temperatura_c: t = null, umidade_pct: u = null } = refugio.leitura ?? {};
+  if (t === null || u === null || (nivel !== "grave" && nivel !== "atencao")) return null;
+  return t < (nivel === "grave" ? LIMITES.graveTemperaturaC : LIMITES.atencaoTemperaturaC) ? u : null;
+}
+
+/** A escala de temperatura da visão geral. */
+export const ESCALA = { de: 24, ate: 36 };
+
+/** Onde a temperatura cai na escala, de 0 a 100; fora da escala, fica na ponta (o número continua o real). */
+export function posicaoNaEscala(temperatura: number): number {
+  return Math.min(100, Math.max(0, ((temperatura - ESCALA.de) / (ESCALA.ate - ESCALA.de)) * 100));
 }
 
 /** Tira acento e caixa, para "praca" achar "Praça". */

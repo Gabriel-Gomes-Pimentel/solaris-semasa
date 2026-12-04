@@ -60,6 +60,10 @@ begin
 end
 $$;
 
+create function eh_administracao_geral() returns boolean
+language sql stable security definer set search_path = '' as $$
+  select exists (select 1 from public.usuario where auth_id = auth.uid() and ativo and geral)
+$$;
 -- RN12: o perfil de consulta só muda o PRÓPRIO nome. Perfil, e-mail, situação e quem cadastrou são da administração.
 create function usuario_protege_campos() returns trigger
 language plpgsql as $$
@@ -69,6 +73,18 @@ begin
          is distinct from
          (old.id, old.auth_id, old.email, old.perfil, old.ativo, old.cadastrado_por) then
     raise exception 'Só a administração altera esses campos do usuário.' using errcode = '42501';
+  end if;
+  -- Ninguém logado marca nem desmarca a administração geral: só os scripts (sem auth.uid()).
+  if auth.uid() is not null and new.geral is distinct from old.geral then
+    raise exception 'A administração geral não é definida pelo painel.' using errcode = '42501';
+  end if;
+  -- Conta de administração é protegida de quem está logado: só o nome muda. Sem isto, bastaria rebaixar a conta para depois
+  -- excluí-la pelo servidor. A exceção é a administração geral, que mexe nas outras; a conta dela é protegida de todos.
+  if auth.uid() is not null and old.perfil = 'administracao' and (old.geral or not eh_administracao_geral())
+     and (new.id, new.auth_id, new.email, new.perfil, new.ativo, new.cadastrado_por)
+         is distinct from
+         (old.id, old.auth_id, old.email, old.perfil, old.ativo, old.cadastrado_por) then
+    raise exception 'Em conta de administração só o nome pode ser alterado.' using errcode = '42501';
   end if;
   return new;
 end
@@ -105,6 +121,7 @@ alter table leitura                enable row level security;
 alter table chamado                enable row level security;
 alter table usuario                enable row level security;
 alter table registro_acesso        enable row level security;
+alter table alerta_lido            enable row level security;
 alter table configuracao           enable row level security;   -- sem política: ninguém lê nem escreve pela API
 
 -- ---------------------------------------------------------------------------
@@ -117,7 +134,7 @@ create policy bairro_publico on bairro for select to anon using (true);
 -- 5. Servidores logados (authenticated). O perfil decide a escrita (RN12).
 -- ---------------------------------------------------------------------------
 grant usage on schema public to authenticated;
-grant execute on function perfil_atual() to authenticated;
+grant execute on function perfil_atual(), eh_administracao_geral() to authenticated;
 grant execute on function gerar_chave_dispositivo(text), revogar_chave_dispositivo(text) to authenticated;
 grant usage on sequence refugio_seq, usuario_seq to authenticated;
 
@@ -150,7 +167,7 @@ create policy credencial_ler on credencial_dispositivo for select to authenticat
 -- Usuário: cada um lê e atualiza a própria linha (o gatilho limita a atualização ao nome); a administração, todas.
 grant select, insert, update on usuario to authenticated;
 create policy usuario_ler       on usuario for select to authenticated using (perfil_atual() = 'administracao' or (perfil_atual() is not null and auth_id = auth.uid()));
-create policy usuario_inserir   on usuario for insert to authenticated with check (perfil_atual() = 'administracao');
+create policy usuario_inserir   on usuario for insert to authenticated with check (perfil_atual() = 'administracao' and not geral);
 create policy usuario_atualizar on usuario for update to authenticated
   using (perfil_atual() = 'administracao' or (perfil_atual() is not null and auth_id = auth.uid()))
   with check (perfil_atual() = 'administracao' or (perfil_atual() is not null and auth_id = auth.uid()));
@@ -158,5 +175,13 @@ create policy usuario_atualizar on usuario for update to authenticated
 -- Registro de acessos: só a administração lê; quem grava é o servidor.
 grant select on registro_acesso to authenticated;
 create policy registro_acesso_ler on registro_acesso for select to authenticated using (perfil_atual() = 'administracao');
+
+grant select, insert on alerta_lido to authenticated;
+-- Cada pessoa ativa vê e grava só as PRÓPRIAS marcações; ninguém altera nem apaga.
+create policy alerta_lido_ler on alerta_lido for select to authenticated
+  using (exists (select 1 from usuario u where u.id = usuario_id and u.auth_id = auth.uid() and u.ativo));
+create policy alerta_lido_inserir on alerta_lido for insert to authenticated
+  with check (exists (select 1 from usuario u where u.id = usuario_id and u.auth_id = auth.uid() and u.ativo));
+
 
 commit;
