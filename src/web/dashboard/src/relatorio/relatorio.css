@@ -1,0 +1,122 @@
+/* ---------- Relatório (card #281) ---------- */
+.relatorio-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--painel-espaco-3);
+}
+
+.relatorio-secao {
+  margin-top: var(--painel-espaco-6);
+}
+
+.relatorio-secao h2 {
+  margin: 0 0 var(--painel-espaco-2);
+}
+
+.relatorio-secao h3 {
+  margin: var(--painel-espaco-5) 0 0;
+}
+
+.relatorio-secao .tabela-rolavel {
+  margin-top: var(--painel-espaco-3);
+}
+
+.relatorio-secao .tabela th[scope="row"] {
+  background: transparent;
+  color: var(--painel-cor-texto);
+  font-weight: 600;
+}
+
+.relatorio-valor {
+  white-space: nowrap;
+}
+
+.relatorio-regra {
+  max-width: 36ch;
+  color: var(--painel-cor-texto-apoio);
+}
+
+.relatorio-detalhe {
+  display: block;
+  color: var(--painel-cor-texto-apoio);
+  font-weight: 400;
+}
+
+.relatorio-antes {
+  color: var(--painel-cor-texto-apoio);
+}
+
+.relatorio-lista {
+  display: grid;
+  gap: var(--painel-espaco-2);
+  max-width: 80ch;
+  margin: var(--painel-espaco-3) 0;
+  padding-left: var(--painel-espaco-5);
+}
+
+.relatorio-mais {
+  margin-top: var(--painel-espaco-3);
+}
+
+/* PDF pela impressão do navegador: sem menu nem controles, com as tabelas inteiras na largura da folha. */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 12mm;
+  }
+
+  .menu,
+  .pular,
+  .sem-impressao {
+    display: none !important;
+  }
+
+  .painel {
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
+
+  .conteudo {
+    overflow: visible;
+  }
+
+  .conteudo-interno {
+    max-width: none;
+    padding: 0;
+  }
+
+  .revela,
+  .revela-linha {
+    animation: none !important;
+  }
+
+  .tabela-rolavel {
+    overflow: visible;
+    box-shadow: none;
+  }
+
+  .tabela {
+    min-width: 0;
+    font-size: 11px;
+  }
+
+  .tabela th,
+  .tabela td {
+    padding: 4px 6px;
+  }
+
+  .relatorio-valor {
+    white-space: normal;
+  }
+
+  tr,
+  li {
+    break-inside: avoid;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+}

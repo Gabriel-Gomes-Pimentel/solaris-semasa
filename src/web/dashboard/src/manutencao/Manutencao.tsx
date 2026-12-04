@@ -3,11 +3,12 @@
  * (RF019 e RN17). A prioridade é calculada pela regra escrita na tela; a chave do dispositivo não aparece nem sai no CSV (RN21).
  */
 import type { CSSProperties } from "react";
-import { AGORA, horaDe } from "@solaris/compartilhado";
+import { AGORA, dispositivos, horaDe } from "@solaris/compartilhado";
 import { SeloDoDispositivo, dataBr } from "../dispositivos/Dispositivos.tsx";
 import { dataHoraDe } from "../refugios/logica.ts";
 import { ROTULO_PRIORIDADE, exportarCsv, linhasDeManutencao, resumirManutencao } from "./logica.ts";
 import { ORIGEM_DOS_DADOS } from "../dados/banco.ts";
+import { baixarCsv } from "../dados/csv.ts";
 
 const indice = (n: number): CSSProperties => ({ "--i": n }) as CSSProperties;
 
@@ -15,22 +16,13 @@ export function Manutencao() {
   const linhas = linhasDeManutencao();
   const r = resumirManutencao(linhas);
 
-  function exportar() {
-    // BOM no começo para o Excel abrir os acentos certos; o arquivo só existe no aparelho de quem exportou.
-    const blob = new Blob(["﻿" + exportarCsv(linhas)], { type: "text/csv;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "manutencao-solaris.csv";
-    a.click();
-    URL.revokeObjectURL(url);
-  }
+  const exportar = () => baixarCsv("manutencao-solaris.csv", exportarCsv(linhas));
 
   return (
     <>
       <header className="cabecalho cabecalho-com-acoes revela">
         <div>
-          <p className="painel-texto-sobrelinha sobrelinha">Hoje, 29/10/2026</p>
+          <p className="painel-texto-sobrelinha sobrelinha">Hoje, {dataBr(AGORA.slice(0, 10))}</p>
           <h1 className="painel-texto-titulo">Manutenção</h1>
           <p className="painel-texto-tabela apoio">Chamados dos dispositivos com problema, em manutenção ou abertos pela gestão. Atualizado às {horaDe(AGORA)}. {ORIGEM_DOS_DADOS}.</p>
         </div>
@@ -69,7 +61,7 @@ export function Manutencao() {
         </table>
       </div>
       <p className="painel-texto-tabela apoio revela" style={indice(3)}>
-        Prioridade: <strong>alta</strong> quando o dispositivo está sem comunicação ou com falha de sensor; <strong>média</strong> com bateria abaixo de 20%; <strong>baixa</strong> nos demais casos (manutenção programada, chamado aberto pela gestão). Última atualização: {dataHoraDe(AGORA)}.
+        Prioridade: <strong>alta</strong> quando o dispositivo está sem comunicação ou com falha de sensor; {dispositivos.some((d) => d.bateria_pct !== null) ? <><strong>média</strong> com bateria abaixo de 20%; </> : null}<strong>baixa</strong> nos demais casos (manutenção programada, chamado aberto pela gestão). Última atualização: {dataHoraDe(AGORA)}.
       </p>
     </>
   );

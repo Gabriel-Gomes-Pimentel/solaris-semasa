@@ -1,0 +1,924 @@
+/*
+ * Maquete do calor (card #276): a cidade ocupa a tela inteira. Por cima, a ficha do refúgio sobre um véu da cor do céu,
+ * a lista do mais quente ao mais fresco e, embaixo, a régua do dia com o sol andando no arco.
+ */
+.maquete {
+  --ceu: #f1f6ed;
+  position: relative;
+  height: 100%;
+  min-height: 560px;
+  overflow: hidden;
+  background: var(--ceu);
+}
+
+.maquete-manha {
+  --ceu: #f6eee0;
+}
+
+.maquete-noite {
+  --ceu: #d6dce6;
+}
+
+.maquete p,
+.maquete h2 {
+  margin: 0;
+}
+
+.maquete-mapa,
+.maquete-tela,
+.maquete-veu,
+.maquete-carregando {
+  position: absolute !important;
+  inset: 0;
+}
+
+.maquete-mapa {
+  z-index: 0; /* os pinos do mapa não passam por cima dos painéis */
+}
+
+.maquete-veu {
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--ceu) 0, color-mix(in srgb, var(--ceu) 82%, transparent) 20%, transparent 44%),
+    linear-gradient(180deg, color-mix(in srgb, var(--ceu) 85%, transparent) 0, transparent 20%);
+  transition: background 600ms ease;
+}
+
+.maquete-carregando {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--painel-espaco-4);
+  background: var(--ceu);
+  font-weight: 600;
+}
+
+/* A ficha: o nome e o número grandes, direto sobre o véu. */
+.maquete-ficha {
+  position: absolute;
+  top: 150px;
+  left: 28px;
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  width: min(360px, 32vw);
+  pointer-events: none;
+}
+
+.maquete-ficha > * {
+  pointer-events: auto;
+  animation: chegar 800ms cubic-bezier(0.2, 1.1, 0.3, 1) backwards;
+}
+
+.maquete-ficha > :nth-child(2) { animation-delay: 60ms; }
+.maquete-ficha > :nth-child(3) { animation-delay: 120ms; }
+.maquete-ficha > :nth-child(4) { animation-delay: 180ms; }
+.maquete-ficha > :nth-child(n + 5) { animation-delay: 240ms; }
+
+@keyframes chegar {
+  from {
+    opacity: 0;
+    transform: translateX(-44px);
+  }
+}
+
+.maquete-bairro,
+.maquete-apoio {
+  color: var(--painel-cor-texto-apoio);
+  font-size: 14px;
+}
+
+.maquete .maquete-nome {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(30px, 3.2vw, 46px);
+  font-weight: 600;
+  line-height: 1.02;
+  color: var(--tinta-forte);
+}
+
+.maquete .maquete-numero {
+  font-size: clamp(96px, 12vw, 176px);
+  font-stretch: 75%;
+  font-weight: 400;
+  line-height: 0.86;
+  font-variant-numeric: tabular-nums;
+}
+
+.maquete-numero span {
+  margin-left: 6px;
+  font-size: 0.2em;
+  font-weight: 700;
+  vertical-align: top;
+}
+
+.maquete .maquete-situacao {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.maquete-frase {
+  max-width: 30ch;
+  font-size: 16px;
+}
+
+.maquete-abrir {
+  margin-top: 6px;
+  text-decoration: none;
+}
+
+.maquete-fila {
+  position: absolute;
+  top: 140px;
+  right: 18px;
+  bottom: 100px;
+  display: flex;
+  flex-direction: column;
+  width: 262px;
+  padding: 0 4px 8px 8px;
+  overflow: hidden;
+  border-radius: 26px 8px 26px 26px;
+  background: color-mix(in srgb, var(--painel-cor-superficie) 92%, transparent);
+  box-shadow: var(--sombra-2);
+}
+
+/* O cabeçalho não rola: é nele que fica o botão de recolher. */
+.maquete .maquete-fila-topo {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: 52px;
+  padding: 0 52px 0 14px;
+  border-bottom: 1px solid var(--painel-cor-superficie-suave);
+  color: var(--tinta-forte);
+  font: 600 17px var(--fonte-titulo);
+}
+
+.maquete-fila ol {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 6px 4px 0 0;
+  overflow-y: auto;
+  list-style: none;
+  scrollbar-width: thin;
+}
+
+.maquete-fila li {
+  animation: entrar-da-direita 700ms cubic-bezier(0.2, 1.1, 0.3, 1) backwards;
+  animation-delay: calc(var(--i) * 70ms + 300ms);
+}
+
+.maquete-fila ol.assentada li {
+  animation: none;
+}
+
+@keyframes entrar-da-direita {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+}
+
+.maquete-fila button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 10px;
+  width: 100%;
+  min-height: 52px;
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--painel-cor-texto);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 220ms ease, color 220ms ease, transform 220ms ease;
+}
+
+.maquete-fila button:hover {
+  background: var(--painel-cor-superficie-suave);
+  transform: translateX(-4px);
+}
+
+.maquete-fila button[aria-pressed="true"] {
+  background: var(--painel-cor-painel-menu);
+  color: var(--painel-cor-texto-sobre-menu);
+}
+
+.maquete-fila-nome {
+  font-weight: 700;
+}
+
+.maquete-fila b {
+  grid-row: span 2;
+  align-self: center;
+  font-size: 24px;
+  font-stretch: 75%;
+  font-variant-numeric: tabular-nums;
+}
+
+.maquete-fila small {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.maquete-fila i {
+  width: calc(var(--v) * 70px);
+  height: 5px;
+  border-radius: 99px;
+  background: var(--cor-nivel, var(--painel-cor-sem-nivel));
+  transition: width 800ms cubic-bezier(0.2, 1.2, 0.3, 1);
+}
+
+/* A cor do nível reforça a palavra, que está sempre escrita. */
+.maquete .nivel-confortavel { --sobre-nivel: var(--painel-cor-sobre-confortavel); --cor-nivel: var(--painel-cor-confortavel); --texto-nivel: var(--painel-cor-confortavel-texto); }
+.maquete .nivel-atencao { --sobre-nivel: var(--painel-cor-sobre-atencao); --cor-nivel: var(--painel-cor-atencao); --texto-nivel: var(--painel-cor-atencao-texto); }
+.maquete .nivel-grave { --sobre-nivel: var(--painel-cor-sobre-grave); --cor-nivel: var(--painel-cor-grave); --texto-nivel: var(--painel-cor-grave-texto); }
+.maquete .nivel-sem,
+.maquete .nivel-problema { --sobre-nivel: var(--painel-cor-sobre-sem-nivel); --cor-nivel: var(--painel-cor-sem-nivel); --texto-nivel: var(--painel-cor-sem-nivel-texto); }
+
+.maquete-ficha .maquete-numero,
+.maquete-ficha .maquete-situacao {
+  color: var(--texto-nivel);
+}
+
+/* Pinos: gotas com a temperatura, que brotam uma depois da outra; a grave pulsa. */
+.maquete .pino {
+  display: grid;
+  justify-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.maquete .pino span {
+  padding: 3px 10px;
+  border-radius: 14px 3px 14px 14px;
+  background: var(--cor-nivel);
+  color: var(--sobre-nivel);
+  font-size: 14px;
+  font-weight: 700;
+  font-stretch: 80%;
+  white-space: nowrap;
+  animation: brotar 700ms cubic-bezier(0.2, 1.7, 0.4, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 110ms + 2200ms);
+}
+
+
+@keyframes brotar {
+  from {
+    opacity: 0;
+    transform: translateY(-30px) scale(0.2);
+  }
+}
+
+.maquete .pino::after {
+  content: "";
+  width: 2px;
+  height: 14px;
+  background: var(--cor-nivel);
+}
+
+.maquete .pino-ativo {
+  z-index: 3;
+}
+
+.maquete .pino-ativo span {
+  padding: 6px 14px;
+  background: var(--painel-cor-painel-menu);
+  color: var(--painel-cor-texto-sobre-menu);
+  font-size: 17px;
+  box-shadow: var(--sombra-2);
+}
+
+.maquete .pino.nivel-grave span {
+  animation: brotar 700ms cubic-bezier(0.2, 1.7, 0.4, 1) 2200ms backwards, pulsar 1900ms ease-out 3200ms infinite;
+}
+
+@keyframes pulsar {
+  from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--painel-cor-grave) 60%, transparent); }
+  to { box-shadow: 0 0 0 18px transparent; }
+}
+
+.maquete button:focus-visible,
+.maquete input:focus-visible {
+  outline: 3px solid var(--painel-cor-destaque);
+  outline-offset: 2px;
+}
+
+/* A base: uma nota pequena e a régua do dia em uma cápsula discreta, no meio. */
+.maquete-base {
+  position: absolute;
+  right: 0;
+  bottom: 12px;
+  left: 0;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 0 14px;
+  pointer-events: none;
+  animation: subir-base 900ms cubic-bezier(0.2, 1.15, 0.3, 1) 500ms backwards;
+}
+
+.maquete-base > * {
+  pointer-events: auto;
+}
+
+@keyframes subir-base {
+  from {
+    opacity: 0;
+    transform: translateY(120%);
+  }
+}
+
+.maquete-base .maquete-legenda {
+  max-width: 100%;
+  padding: 2px 10px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--painel-cor-superficie) 76%, transparent);
+  color: var(--painel-cor-texto-apoio);
+  font-size: 11px;
+  text-align: center;
+}
+
+.maquete-regua {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: min(620px, 100%);
+  padding: 6px 18px 6px 6px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--painel-cor-superficie) 90%, transparent);
+  box-shadow: var(--sombra-1);
+  color: var(--tinta-forte);
+  transition: background-color 280ms ease, box-shadow 280ms ease;
+}
+
+.maquete-regua:hover,
+.maquete-regua:focus-within {
+  background: var(--painel-cor-superficie);
+  box-shadow: var(--sombra-2);
+}
+
+.maquete-tocar {
+  display: grid;
+  place-items: center;
+  width: var(--painel-alvo-toque-painel);
+  height: var(--painel-alvo-toque-painel);
+  border: 0;
+  border-radius: 50%;
+  background: var(--painel-cor-painel-menu);
+  color: var(--painel-cor-texto-sobre-menu);
+  cursor: pointer;
+  transition: transform 260ms cubic-bezier(0.2, 1.7, 0.4, 1);
+}
+
+.maquete-tocar svg {
+  fill: currentcolor;
+}
+
+.maquete-tocar:hover {
+  transform: scale(1.08);
+}
+
+.maquete-tocar:active {
+  transform: scale(0.94);
+}
+
+.maquete-ponta {
+  color: var(--painel-cor-texto-apoio);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* O cursor da régua é o sol (de noite, a lua). */
+.maquete-regua input {
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  appearance: none;
+  background: linear-gradient(90deg, var(--painel-cor-confortavel) calc(var(--parte) * 100%), var(--painel-cor-borda) 0) center / 100% 3px no-repeat;
+  cursor: ew-resize;
+}
+
+.maquete-regua input::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+  appearance: none;
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(#f79b26, #ffc957);
+  box-shadow: 0 0 0 4px rgb(247 175 50 / 28%);
+}
+
+.maquete-regua input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(#f79b26, #ffc957);
+  box-shadow: 0 0 0 4px rgb(247 175 50 / 28%);
+}
+
+.maquete-noite .maquete-regua input::-webkit-slider-thumb {
+  background: #aab8d6;
+  box-shadow: 0 0 0 4px rgb(150 170 215 / 30%);
+}
+
+.maquete-noite .maquete-regua input::-moz-range-thumb {
+  background: #aab8d6;
+  box-shadow: 0 0 0 4px rgb(150 170 215 / 30%);
+}
+
+.maquete-relogio {
+  display: grid;
+  justify-items: end;
+  min-width: 52px;
+  line-height: 1.1;
+}
+
+.maquete-relogio strong {
+  font-size: 19px;
+  font-stretch: 80%;
+  font-variant-numeric: tabular-nums;
+}
+
+.maquete-relogio span {
+  color: var(--painel-cor-texto-apoio);
+  font-size: 11px;
+}
+
+/* Colunas ou zonas de calor. */
+.maquete-vistas {
+  position: absolute;
+  top: 88px;
+  right: 18px;
+  z-index: 1;
+  display: grid;
+  justify-items: end;
+  gap: 8px;
+}
+
+.maquete-escala {
+  display: grid;
+  gap: 4px;
+  width: 262px;
+  padding: 10px 14px;
+  border-radius: 18px 6px 18px 18px;
+  background: color-mix(in srgb, var(--painel-cor-superficie) 94%, transparent);
+  box-shadow: var(--sombra-1);
+  color: var(--painel-cor-texto-apoio);
+  font-size: 11px;
+  animation: chegar 600ms cubic-bezier(0.2, 1.1, 0.3, 1) backwards;
+}
+
+.maquete-escala .legenda-calor-barra {
+  width: 100%;
+}
+
+.maquete-escala-pontas {
+  display: flex;
+  justify-content: space-between;
+  color: var(--painel-cor-texto);
+  font-weight: 700;
+}
+
+.maquete:has(.maquete-escala) .maquete-fila {
+  top: 262px;
+}
+
+.maquete .maplibregl-ctrl-bottom-left {
+  bottom: 4px;
+  left: 8px;
+  max-width: 22%;
+}
+
+.maquete .maplibregl-ctrl-attrib {
+  border-radius: 99px;
+  font-size: 11px;
+}
+
+/* No celular a tela rola: mapa, régua, ficha e lista, um embaixo do outro. */
+@media (max-width: 900px) {
+  .maquete {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    overflow: visible;
+  }
+
+  .maquete-mapa {
+    position: relative !important;
+    order: 1;
+    flex: none;
+    height: 56vh;
+    min-height: 340px;
+  }
+
+  .maquete-veu {
+    display: none;
+  }
+
+  .maquete-ficha,
+  .maquete-fila {
+    position: static;
+    width: auto;
+  }
+
+  .maquete-base {
+    position: relative;
+    inset: auto;
+    z-index: 2;
+    order: 2;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: stretch;
+    margin: -26px 0 0;
+    padding: 0 10px;
+  }
+
+  .maquete-base .maquete-legenda {
+    border-radius: 14px;
+  }
+
+  .maquete-regua {
+    width: 100%;
+  }
+
+  .maquete-ponta {
+    display: none;
+  }
+
+  .maquete-regua {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .maquete-vistas {
+    position: static;
+    order: 0;
+    justify-items: center;
+    padding: 0 10px 8px;
+  }
+
+  .maquete:has(.maquete-escala) .maquete-fila {
+    top: auto;
+  }
+
+  .maquete-ficha {
+    order: 3;
+    padding: 20px 18px 8px;
+  }
+
+  .maquete .maquete-numero {
+    font-size: 96px;
+  }
+
+  .maquete-fila {
+    order: 4;
+    max-height: 340px;
+    margin: 12px 10px 24px;
+  }
+
+  .maquete .maplibregl-ctrl-bottom-left {
+    bottom: 34px;
+    left: 0;
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-animacoes="ligadas"]) .maquete * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------- Painéis que se recolhem e tela cheia ---------- */
+.maquete-controles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.maquete-botao,
+.maquete-aba {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--painel-alvo-toque-painel);
+  border: 0;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--painel-cor-superficie) 94%, transparent);
+  box-shadow: var(--sombra-1);
+  color: var(--tinta-forte);
+  font: 600 13px var(--fonte);
+  cursor: pointer;
+}
+
+.maquete-botao {
+  padding: 0 14px;
+  transition: transform 260ms var(--mola), background-color 220ms ease;
+}
+
+.maquete-botao:hover {
+  background: var(--painel-cor-superficie);
+  transform: translateY(-2px);
+}
+
+.maquete svg:is(.maquete-botao svg, .maquete-aba svg) {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* A alça fica na beira do painel; o texto só aparece quando ele está recolhido. */
+.maquete-aba {
+  position: absolute;
+  z-index: 3;
+  min-width: 26px;
+  padding: 0 4px;
+  transition: right 600ms cubic-bezier(0.3, 1.1, 0.3, 1), left 600ms cubic-bezier(0.3, 1.1, 0.3, 1), padding 300ms ease;
+}
+
+.maquete-aba span {
+  display: none;
+}
+
+.maquete-aba svg {
+  transition: transform 500ms var(--mola);
+}
+
+.maquete-aba-ficha {
+  top: 150px;
+  left: 0;
+  border-radius: 0 16px 16px 0;
+}
+
+.maquete-aba-lista {
+  top: 140px;
+  right: 280px;
+  border-radius: 16px 0 0 16px;
+}
+
+.maquete-aba-lista svg {
+  transform: rotate(180deg);
+}
+
+.maquete-aba-horas {
+  bottom: 18px;
+  left: calc(50% + min(318px, 50% - 44px));
+}
+
+.maquete-aba-horas svg {
+  transform: rotate(-90deg);
+}
+
+.sem-ficha .maquete-aba-ficha,
+.sem-lista .maquete-aba-lista,
+.sem-horas .maquete-aba-horas {
+  padding: 0 14px 0 10px;
+}
+
+.sem-ficha .maquete-aba-ficha span,
+.sem-lista .maquete-aba-lista span,
+.sem-horas .maquete-aba-horas span {
+  display: inline;
+}
+
+.sem-ficha .maquete-aba-ficha svg {
+  transform: rotate(180deg);
+}
+
+.sem-lista .maquete-aba-lista {
+  right: 0;
+}
+
+.sem-lista .maquete-aba-lista svg {
+  transform: none;
+}
+
+.sem-horas .maquete-aba-horas {
+  bottom: 10px;
+  left: calc(50% - 48px);
+  border-radius: 99px;
+}
+
+.sem-horas .maquete-aba-horas svg {
+  transform: rotate(90deg);
+}
+
+.maquete-ficha,
+.maquete-fila {
+  transition: transform 600ms cubic-bezier(0.3, 1.1, 0.3, 1), opacity 350ms ease, visibility 0s;
+}
+
+.maquete-regua {
+  transition: transform 600ms cubic-bezier(0.3, 1.1, 0.3, 1), opacity 350ms ease, visibility 0s, background-color 280ms ease, box-shadow 280ms ease;
+}
+
+.maquete-legenda {
+  transition: transform 600ms cubic-bezier(0.3, 1.1, 0.3, 1);
+}
+
+.sem-ficha .maquete-ficha {
+  transform: translateX(calc(-100% - 60px));
+}
+
+.sem-lista .maquete-fila {
+  transform: translateX(calc(100% + 40px));
+}
+
+.sem-horas .maquete-regua {
+  transform: translateY(160%);
+}
+
+/* Recolhido some também para o teclado e o leitor de tela, depois que termina de sair. */
+.sem-ficha .maquete-ficha,
+.sem-lista .maquete-fila,
+.sem-horas .maquete-regua {
+  opacity: 0;
+  visibility: hidden;
+  transition-delay: 0s, 0s, 600ms;
+}
+
+.sem-ficha .maquete-ficha > * {
+  pointer-events: none;
+}
+
+/* O aviso de origem e de alerta continua à vista, rente à base. */
+.sem-horas .maquete-legenda {
+  transform: translateY(14px);
+}
+
+.sem-ficha .maquete-veu {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ceu) 85%, transparent) 0, transparent 20%);
+}
+
+/* Tela cheia: o mapa toma a janela, o menu some e os painéis sobem. */
+.maquete-cheia {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  width: 100%;
+  height: 100dvh;
+  min-height: 0;
+}
+
+.painel:has(.maquete-cheia) .topo {
+  display: none;
+}
+
+.painel .maquete-cheia .maquete-vistas {
+  top: 16px;
+}
+
+.painel .maquete-cheia .maquete-ficha,
+.painel .maquete-cheia .maquete-aba-ficha {
+  top: 40px;
+}
+
+.painel .maquete-cheia .maquete-fila,
+.painel .maquete-cheia .maquete-aba-lista {
+  top: 72px;
+}
+
+.painel:has(.maquete) .maquete-cheia:has(.maquete-escala) :is(.maquete-fila, .maquete-aba-lista) {
+  top: 250px;
+}
+
+.maquete-cheia.sem-ficha .maquete-veu {
+  background: none;
+}
+
+/* A legenda das zonas empurra a lista para baixo (a regra de largura média está no tema). */
+.maquete:has(.maquete-escala) .maquete-fila,
+.maquete:has(.maquete-escala) .maquete-aba-lista {
+  top: 296px;
+}
+
+@media (max-width: 900px) {
+  .maquete-cheia {
+    overflow-y: auto;
+  }
+
+  .maquete-cheia .maquete-mapa {
+    height: calc(100dvh - 120px);
+  }
+
+  /* No celular as alças viram botões entre o mapa e cada painel. */
+  .maquete-aba,
+  .sem-ficha .maquete-aba-ficha,
+  .sem-lista .maquete-aba-lista,
+  .sem-horas .maquete-aba-horas {
+    position: static;
+    align-self: center;
+    padding: 0 16px 0 12px;
+    border-radius: 99px;
+  }
+
+  .maquete-aba span {
+    display: inline;
+  }
+
+  /* Seta para cima recolhe; para baixo, mostra. */
+  .maquete .maquete-aba svg {
+    transform: rotate(90deg);
+  }
+
+  .maquete.sem-ficha .maquete-aba-ficha svg,
+  .maquete.sem-lista .maquete-aba-lista svg,
+  .maquete.sem-horas .maquete-aba-horas svg {
+    transform: rotate(-90deg);
+  }
+
+  .maquete-aba-horas {
+    order: 2;
+    z-index: 3;
+    margin: 8px 0 34px;
+  }
+
+  .maquete-aba-ficha {
+    order: 3;
+    margin-top: 10px;
+  }
+
+  .maquete-aba-lista {
+    order: 4;
+    margin: 10px 0;
+  }
+
+  .sem-ficha .maquete-ficha,
+  .sem-lista .maquete-fila,
+  .sem-horas .maquete-regua {
+    display: none;
+  }
+
+  .sem-horas .maquete-legenda {
+    transform: none;
+  }
+
+  .maquete-controles {
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-animacoes="ligadas"]) .maquete-aba,
+  :root:not([data-animacoes="ligadas"]) .maquete-botao {
+    transition: none;
+  }
+}
+
+/* Com a lista aberta, o botão de recolher é um círculo dentro do cabeçalho dela (recolhida, volta a ser a alça na beira). */
+@media (min-width: 901px) {
+  .maquete:not(.sem-lista) .maquete-aba-lista {
+    right: 26px;
+    width: var(--painel-alvo-toque-painel);
+    margin-top: 6px;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--painel-cor-superficie-suave);
+    box-shadow: none;
+  }
+
+  .maquete:not(.sem-lista) .maquete-aba-lista:hover {
+    background: var(--painel-cor-painel-menu);
+    color: var(--painel-cor-texto-sobre-menu);
+  }
+}
+
+/* A temperatura da ficha na largura normal da fonte, com folga, como os números dos indicadores (card #277). */
+.maquete .maquete-numero {
+  margin: 14px 0 10px;
+  font-size: clamp(72px, 7.5vw, 112px);
+  font-stretch: 100%;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.maquete .maquete-numero span {
+  position: relative;
+  top: 0.5em; /* o grau na altura do topo dos algarismos, não acima */
+  margin-left: 14px;
+  font-size: 0.28em;
+}
+
+@media (max-width: 720px) {
+  .maquete .maquete-numero {
+    font-size: 72px;
+  }
+}

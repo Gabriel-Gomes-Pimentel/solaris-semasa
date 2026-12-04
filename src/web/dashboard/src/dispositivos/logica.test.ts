@@ -50,6 +50,19 @@ describe("sinal e sensores", () => {
   });
 });
 
+describe("Wi-Fi sem intensidade informada", () => {
+  const rc01 = linhas.find((l) => l.dispositivo.id === "RC-01")!;
+  const semDbm = (l: typeof rc01) => ({ ...l, dispositivo: { ...l.dispositivo, sinal_wifi_dbm: null } });
+  it("dispositivo que envia leituras não tem o Wi-Fi marcado com defeito só porque o firmware não informa o sinal", () => {
+    const wifi = sensoresDe(semDbm(rc01))[2]!;
+    expect([wifi.defeito, wifi.detalhe]).toEqual([false, "Intensidade não informada"]);
+  });
+  it("sem comunicação continua com o Wi-Fi com defeito", () => {
+    const rc05 = linhas.find((l) => l.dispositivo.id === "RC-05")!;
+    expect(sensoresDe(semDbm(rc05))[2]).toMatchObject({ defeito: true, detalhe: "Sem sinal" });
+  });
+});
+
 describe("falha de sensor atual", () => {
   it("diz desde quando a falha dura (primeira leitura sem valor da sequência) e é nulo sem falha", () => {
     expect(falhaDesde("refugio-010")).toBe("2026-10-29T13:52:00-03:00");

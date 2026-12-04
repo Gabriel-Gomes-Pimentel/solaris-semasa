@@ -1,22 +1,30 @@
 /**
- * Mapa pequeno do cadastro: mostra o ponto da latitude e longitude digitadas e deixa clicar no mapa (ou arrastar o pino)
- * para ajustar o ponto. Os campos de latitude e longitude continuam valendo e podem ser preenchidos à mão.
+ * Mapa do cadastro, no mesmo padrão dos outros: Santo André contornado, os refúgios que já existem como bolinhas e o ponto do
+ * novo em destaque. O ponto vem da busca de endereço; clicar no mapa ou arrastar o ponto ajusta. Ninguém digita coordenadas.
  */
 import L from "leaflet";
-import "leaflet/dist/leaflet.css";
 import { useEffect, useRef } from "react";
-import { POSICAO_PADRAO } from "@solaris/compartilhado";
+import { refugios } from "@solaris/compartilhado";
+import { iconeDoMarcador } from "../refugios/Mapa.tsx";
+import { montarLinha } from "../refugios/logica.ts";
+import { criarMapaDeSantoAndre } from "../refugios/santoAndre.ts";
 import { lerNumero } from "./validacao.ts";
 
 interface Props {
   latitude: string;
   longitude: string;
+  /** Muda quando a busca de endereço acha um ponto: o mapa voa até ele. */
+  foco: number;
   aoEscolher: (latitude: number, longitude: number) => void;
 }
 
-const ICONE = L.divIcon({ className: "pino-cadastro", html: '<span class="pino-cadastro-ponto"></span>', iconSize: [0, 0] });
+const ICONE = L.divIcon({
+  className: "marcador-leaflet marcador-novo",
+  iconSize: [0, 0],
+  html: '<span class="ponto ponto-escolhido"><span class="ponto-bola"></span><span class="ponto-etiqueta"><strong>Novo refúgio</strong></span></span>',
+});
 
-export function MapaDeLocalizacao({ latitude, longitude, aoEscolher }: Props) {
+export function MapaDeLocalizacao({ latitude, longitude, foco, aoEscolher }: Props) {
   const caixa = useRef<HTMLDivElement>(null);
   const mapa = useRef<L.Map | null>(null);
   const pino = useRef<L.Marker | null>(null);
@@ -24,11 +32,11 @@ export function MapaDeLocalizacao({ latitude, longitude, aoEscolher }: Props) {
   escolher.current = aoEscolher;
 
   useEffect(() => {
-    const m = L.map(caixa.current!, { zoomControl: true }).setView([POSICAO_PADRAO.latitude, POSICAO_PADRAO.longitude], 13);
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a>',
-    }).addTo(m);
+    const m = criarMapaDeSantoAndre(caixa.current!);
+    refugios.forEach((r, ordem) => {
+      // Só referência: não recebem clique nem foco, para o clique no mapa continuar marcando o ponto.
+      L.marker([r.latitude, r.longitude], { icon: iconeDoMarcador(montarLinha(r), ordem), interactive: false, keyboard: false }).addTo(m);
+    });
     m.on("click", (e: L.LeafletMouseEvent) => escolher.current(e.latlng.lat, e.latlng.lng));
     mapa.current = m;
     return () => {
@@ -38,7 +46,7 @@ export function MapaDeLocalizacao({ latitude, longitude, aoEscolher }: Props) {
     };
   }, []);
 
-  // O pino acompanha os campos: só aparece quando os dois são números.
+  // O ponto acompanha as coordenadas guardadas no formulário.
   useEffect(() => {
     const m = mapa.current;
     if (!m) return;
@@ -50,7 +58,7 @@ export function MapaDeLocalizacao({ latitude, longitude, aoEscolher }: Props) {
       return;
     }
     if (!pino.current) {
-      pino.current = L.marker([lat, lon], { icon: ICONE, draggable: true, keyboard: false }).addTo(m);
+      pino.current = L.marker([lat, lon], { icon: ICONE, draggable: true, keyboard: false, zIndexOffset: 1000 }).addTo(m);
       pino.current.on("dragend", () => {
         const p = pino.current!.getLatLng();
         escolher.current(p.lat, p.lng);
@@ -59,5 +67,20 @@ export function MapaDeLocalizacao({ latitude, longitude, aoEscolher }: Props) {
     if (!m.getBounds().contains([lat, lon])) m.panTo([lat, lon]);
   }, [latitude, longitude]);
 
-  return <div className="mapa mapa-pequeno" ref={caixa} role="region" aria-label="Mapa para escolher a localização do refúgio (opcional: os campos de latitude e longitude fazem o mesmo)" />;
+  // Depois do efeito do ponto, para ele já estar no lugar novo.
+  useEffect(() => {
+    if (foco && pino.current) mapa.current?.flyTo(pino.current.getLatLng(), 17, { duration: 1.1 });
+  }, [foco]);
+
+  return (
+    <>
+      <div className="mapa-moldura">
+        <div className="mapa mapa-cadastro" ref={caixa} role="region" aria-label="Mapa para conferir o local do refúgio" />
+      </div>
+      {/* Para quem usa só o teclado: o mapa anda com as setas e este botão marca o centro. */}
+      <button type="button" className="botao botao-secundario painel-texto-tabela-forte" onClick={() => { const c = mapa.current?.getCenter(); if (c) escolher.current(c.lat, c.lng); }}>
+        Marcar no centro do mapa
+      </button>
+    </>
+  );
 }

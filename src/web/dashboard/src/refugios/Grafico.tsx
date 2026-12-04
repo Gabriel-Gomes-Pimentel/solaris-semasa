@@ -14,17 +14,23 @@ const minutos = (iso: string) => {
 const x = (min: number) => MARGEM_E + (min / 1440) * (L - MARGEM_E - 8);
 const y = (t: number) => 8 + ((T_MAX - Math.min(Math.max(t, T_MIN), T_MAX)) / (T_MAX - T_MIN)) * (A - MARGEM_B - 8);
 
+/** Mais de 3 h sem leitura (placa desligada) também abre lacuna: ligar os dois lados inventaria uma curva que não foi medida. */
+const LACUNA_MIN = 180;
+
 /** Monta o traçado, começando um trecho novo (`M`) depois de cada lacuna. */
 function tracado(pontos: { min: number; t: number | null | undefined }[]): string {
   let d = "";
   let anterior = false;
+  let minAnterior = 0;
   for (const p of pontos) {
     if (p.t == null) {
       anterior = false;
       continue;
     }
+    if (p.min - minAnterior > LACUNA_MIN) anterior = false;
     d += `${anterior ? "L" : "M"}${x(p.min).toFixed(1)} ${y(p.t).toFixed(1)}`;
     anterior = true;
+    minAnterior = p.min;
   }
   return d;
 }

@@ -11,7 +11,7 @@ Casos de teste do banco de dados do Solaris (PostgreSQL no Supabase): as restri�
 - **O "agora" dos casos de status é o `now()` da transação**, que não muda durante o teste. Por isso os limites de 2 x o intervalo (120 s) são exatos.
 - **Cada restrição tem um caso que a viola e um que a respeita** (critério CR01): nos grupos de restrições, o par aparece com o mesmo assunto (por exemplo, latitude -23,81 recusada e -23,80 aceita). O caso do grupo "Cobertura" confere, no próprio banco, que **toda** restrição do esquema (chave primária, `UNIQUE`, chave estrangeira e `CHECK`) foi violada por pelo menos um caso.
 
-Última execução: **17/11/2026, 11:02** (horário de Brasília), commit 025b9f9 (com alterações ainda não commitadas em src/banco). **318 de 318 casos passaram.**
+Última execução: **02/12/2026, 21:36** (horário de Brasília), commit f1d50e3 (com alterações ainda não commitadas em src/banco). **341 de 341 casos passaram.**
 
 ## Resumo
 
@@ -25,16 +25,16 @@ Casos de teste do banco de dados do Solaris (PostgreSQL no Supabase): as restri�
 | Visão pública do app (refugio_publico) | 11 | 11 | 0 |
 | Consultas do dashboard, por tela | 23 | 23 | 0 |
 | Permissões: o app (anon) | 26 | 26 | 0 |
-| Permissões: consulta (Willy) e administração (Alice) | 40 | 40 | 0 |
+| Permissões: consulta (Willy) e administração (Alice) | 57 | 57 | 0 |
 | Permissões: conta sem cadastro e usuário inativo | 38 | 38 | 0 |
 | Chave do dispositivo | 9 | 9 | 0 |
 | Servidor (service_role, a rotina do MQTT) | 5 | 5 | 0 |
-| Cadastro atômico do refúgio com o dispositivo (cadastrar_refugio) | 8 | 8 | 0 |
+| Cadastro atômico do refúgio com o dispositivo (cadastrar_refugio) | 14 | 14 | 0 |
 | Ingestão do dispositivo (registrar_leitura, chamada só pelo servidor) | 17 | 17 | 0 |
 | Funções com privilégio de dono (SECURITY DEFINER) | 2 | 2 | 0 |
 | Cobertura: cada restrição do esquema foi violada por um caso | 1 | 1 | 0 |
 | O teste não deixa nada no banco | 1 | 1 | 0 |
-| **Total** | **318** | **318** | **0** |
+| **Total** | **341** | **341** | **0** |
 
 ## Casos
 
@@ -114,7 +114,7 @@ Casos de teste do banco de dados do Solaris (PostgreSQL no Supabase): as restri�
 | ID | RF / RN | Caso | Resultado esperado | Resultado observado | |
 |---|---|---|---|---|:---:|
 | 062 | RF009, RN08 | Leitura válida em operação | aceita | aceitou | Passou |
-| 063 | RN20 | A leitura recebe recebida_em sozinha (a hora da recepção) | recebida_em preenchido | Tue Nov 17 2026 10:58:04 GMT-0300 (Horário Padrão de Brasília) | Passou |
+| 063 | RN20 | A leitura recebe recebida_em sozinha (a hora da recepção) | recebida_em preenchido | Wed Dec 02 2026 21:31:37 GMT-0300 (Horário Padrão de Brasília) | Passou |
 | 064 | RF013, RN08 | Estado operacional inválido | recusa com 23514 (CHECK) | recusou com 23514 (CHECK) [leitura_estado] | Passou |
 | 065 | RN01 | Temperatura de 80 °C (limite) | aceita | aceitou | Passou |
 | 066 | RN01 | Temperatura de 81 °C | recusa com 23514 (CHECK) | recusou com 23514 (CHECK) [leitura_estado_valores] | Passou |
@@ -212,7 +212,7 @@ Casos de teste do banco de dados do Solaris (PostgreSQL no Supabase): as restri�
 | 143 | RN02, RN28 | refugio-004: falha de sensor: sem nível (RN28) | falha_sensor, nível nulo, temperatura nula | falha_sensor, nível nulo, temperatura nula | Passou |
 | 144 | RN02, RN28 | refugio-005: online, 29 °C e 40%, com o dispositivo em manutenção | online, nível atencao, temperatura 29 | online, nível atencao, temperatura 29 | Passou |
 | 145 | RN02, RN28 | refugio-006: refúgio sem dispositivo | sem_comunicacao, nível nulo, temperatura nula | sem_comunicacao, nível nulo, temperatura nula | Passou |
-| 146 | RN28 | Sem leitura atual, a hora do último dado continua disponível (o app mostra 'Dado das …') | ultima_coleta_em preenchida em refugio-003 | Tue Nov 17 2026 10:56:03 GMT-0300 (Horário Padrão de Brasília) | Passou |
+| 146 | RN28 | Sem leitura atual, a hora do último dado continua disponível (o app mostra 'Dado das …') | ultima_coleta_em preenchida em refugio-003 | Wed Dec 02 2026 21:29:36 GMT-0300 (Horário Padrão de Brasília) | Passou |
 | 147 | RN31 | A visão traz o funcionamento (24 h, ou dias e horário) | refugio-002 com dias e horário | seg,ter,qua,qui,sex, 08:00:00 às 18:00:00 | Passou |
 | 148 | RN21 | A visão NÃO tem endereço, responsável, comodidades, bateria, firmware nem chave | nenhuma dessas colunas | 15 colunas, nenhuma interna | Passou |
 
@@ -231,7 +231,7 @@ Casos de teste do banco de dados do Solaris (PostgreSQL no Supabase): as restri�
 | 157 | RN10 | Histórico: o filtro por refúgio não mistura as leituras de outro | só leituras do RC-01 em refugio-001 | RC-01 | Passou |
 | 158 | RF018 | Dispositivos: dispositivo_painel devolve os 5 dispositivos | 5 linha(s) | 5 linha(s) | Passou |
 | 159 | RF018, RF019 | Dispositivos: sinal, problema, manutenção e bateria baixa de cada um | RC-01 Bom; RC-02 Regular e bateria baixa; RC-03 Fraco e problema; RC-04 Sem sinal e problema; RC-05 em manutenção sem problema | RC-01:Bom RC-02:Regular+bateria RC-03:Fraco+problema RC-04:Sem sinal+problema RC-05:Sem sinal+manutenção | Passou |
-| 160 | RN08 | Dispositivos: a falha atual de RC-04 começou na primeira leitura da sequência (200 s atrás) | falha_desde = 200 s atrás | Tue Nov 17 2026 10:54:44 GMT-0300 (Horário Padrão de Brasília) | Passou |
+| 160 | RN08 | Dispositivos: a falha atual de RC-04 começou na primeira leitura da sequência (200 s atrás) | falha_desde = 200 s atrás | Wed Dec 02 2026 21:28:17 GMT-0300 (Horário Padrão de Brasília) | Passou |
 | 161 | RF019 | Dispositivos: falha_desde só existe quando o status é falha de sensor | nulo em RC-01 e RC-03 | nulo nos dois | Passou |
 | 162 | RF019 | Dispositivos: o chamado aberto aparece (RC-02 → #1) e o encerrado não (RC-01) | RC-02 = 1; RC-01 nulo | RC-02=1, RC-01=null | Passou |
 | 163 | RF019 | Manutenção: manutencao_painel devolve só os 4 chamados abertos (o encerrado não) | 4 linha(s) | 4 linha(s) | Passou |
@@ -308,138 +308,161 @@ Casos de teste do banco de dados do Solaris (PostgreSQL no Supabase): as restri�
 | 224 | RF011 | A administração atualiza refúgio | aceita | aceitou | Passou |
 | 225 | RN12 | A administração cadastra usuário (quem cadastrou: ela mesma) | aceita | aceitou | Passou |
 | 226 | RN12 | A administração muda o perfil de outro usuário | aceita | aceitou | Passou |
-| 227 | RN12 | A administração lê todos os usuários | 3 linha(s) | 3 linha(s) | Passou |
-| 228 | RNF05 | A administração lê o registro de acessos | 0 linha(s) | 0 linha(s) | Passou |
-| 229 | RN21 | A administração lê a credencial SEM o hash (chave_final, datas) | 1 linha(s) | 1 linha(s) | Passou |
-| 230 | RN21 | A administração NÃO lê o chave_hash | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
-| 231 | RN21 | A administração NÃO grava credencial direto (só pela função) | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
-| 232 | RN10, RN16 | A administração NÃO altera uma leitura (o histórico não é reescrito) | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
-| 233 | RN10, RN16 | A administração NÃO apaga uma leitura | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
-| 234 | RN12 | A administração NÃO apaga refúgio | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
-| 235 | RN07 | A administração NÃO cria um segundo dispositivo no mesmo refúgio (as restrições valem para ela também) | recusa com 23505 (UNIQUE) | recusou com 23505 (UNIQUE) [dispositivo_refugio_id_key] | Passou |
-| 236 | RN29 | A administração NÃO cadastra refúgio fora de Santo André | recusa com 23514 (CHECK) | recusou com 23514 (CHECK) [refugio_latitude] | Passou |
-| 237 | RN12 | A administração NÃO lê a configuração | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
+| 227 | RN12 | A administração corrige o nome de outra administração | aceita | aceitou | Passou |
+| 228 | RN12 | A administração NÃO rebaixa outra administração | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
+| 229 | RN12 | A administração NÃO muda o e-mail de outra administração | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
+| 230 | RN12 | Conta de consulta não pode ser a geral | recusa com 23514 (CHECK) | recusou com 23514 (CHECK) [usuario_geral_e_administracao] | Passou |
+| 231 | RN12 | Só existe uma administração geral | recusa a segunda | recusou [usuario_um_so_geral] | Passou |
+| 232 | RF019 | Alerta lido de chamado que não existe | recusa com 23503 (chave estrangeira) | recusou com 23503 (chave estrangeira) [alerta_lido_chamado_id_fkey] | Passou |
+| 233 | RF019 | Alerta lido de usuário que não existe | recusa com 23503 (chave estrangeira) | recusou com 23503 (chave estrangeira) [alerta_lido_usuario_id_fkey] | Passou |
+| 234 | RF019 | O mesmo alerta não é marcado duas vezes pela mesma pessoa | recusa a segunda | recusou [alerta_lido_pkey] | Passou |
+| 235 | RN12 | A consulta marca o próprio alerta como lido | aceita | aceitou | Passou |
+| 236 | RN12 | Ninguém marca alerta em nome de outra pessoa | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
+| 237 | RN12 | O usuário INATIVO não marca alerta | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
+| 238 | RN12 | O app (anon) não lê as marcações | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
+| 239 | RN12 | Cada pessoa só vê as próprias marcações | só a dela | 1 linha(s) | Passou |
+| 240 | RN12 | A administração NÃO se torna geral | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
+| 241 | RN12 | A consulta NÃO se torna geral | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
+| 242 | RN12 | A administração NÃO cadastra conta já geral | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
+| 243 | RN12 | A administração geral rebaixa outra, mas não a própria conta | rebaixa a outra; recusa a própria | outra: aceitou; própria: 42501 (permissão negada) | Passou |
+| 244 | RN12 | A administração lê todos os usuários | 3 linha(s) | 3 linha(s) | Passou |
+| 245 | RNF05 | A administração lê o registro de acessos | 0 linha(s) | 0 linha(s) | Passou |
+| 246 | RN21 | A administração lê a credencial SEM o hash (chave_final, datas) | 1 linha(s) | 1 linha(s) | Passou |
+| 247 | RN21 | A administração NÃO lê o chave_hash | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
+| 248 | RN21 | A administração NÃO grava credencial direto (só pela função) | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
+| 249 | RN10, RN16 | A administração NÃO altera uma leitura (o histórico não é reescrito) | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
+| 250 | RN10, RN16 | A administração NÃO apaga uma leitura | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
+| 251 | RN12 | A administração NÃO apaga refúgio | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
+| 252 | RN07 | A administração NÃO cria um segundo dispositivo no mesmo refúgio (as restrições valem para ela também) | recusa com 23505 (UNIQUE) | recusou com 23505 (UNIQUE) [dispositivo_refugio_id_key] | Passou |
+| 253 | RN29 | A administração NÃO cadastra refúgio fora de Santo André | recusa com 23514 (CHECK) | recusou com 23514 (CHECK) [refugio_latitude] | Passou |
+| 254 | RN12 | A administração NÃO lê a configuração | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
 
 ### Permissões: conta sem cadastro e usuário inativo
 
 | ID | RF / RN | Caso | Resultado esperado | Resultado observado | |
 |---|---|---|---|---|:---:|
-| 238 | RN12 | Conta SEM cadastro (login criado, sem linha em usuario): lê 0 linhas de refugio | 0 linha(s) | 0 linha(s) | Passou |
-| 239 | RN12 | Conta SEM cadastro (login criado, sem linha em usuario): lê 0 linhas de dispositivo | 0 linha(s) | 0 linha(s) | Passou |
-| 240 | RN12 | Conta SEM cadastro (login criado, sem linha em usuario): lê 0 linhas de leitura | 0 linha(s) | 0 linha(s) | Passou |
-| 241 | RN12 | Conta SEM cadastro (login criado, sem linha em usuario): lê 0 linhas de chamado | 0 linha(s) | 0 linha(s) | Passou |
-| 242 | RN12 | Conta SEM cadastro (login criado, sem linha em usuario): lê 0 linhas de usuario | 0 linha(s) | 0 linha(s) | Passou |
-| 243 | RN12 | Conta SEM cadastro (login criado, sem linha em usuario): lê 0 linhas de registro_acesso | 0 linha(s) | 0 linha(s) | Passou |
-| 244 | RN21 | Conta SEM cadastro (login criado, sem linha em usuario): lê 0 linhas da credencial | 0 linha(s) | 0 linha(s) | Passou |
-| 245 | RN12 | Conta SEM cadastro (login criado, sem linha em usuario): lê 0 linhas da visão refugio_painel | 0 linha(s) | 0 linha(s) | Passou |
-| 246 | RN12 | Conta SEM cadastro (login criado, sem linha em usuario): lê 0 linhas da visão historico_refugio | 0 linha(s) | 0 linha(s) | Passou |
-| 247 | RN12 | Conta SEM cadastro (login criado, sem linha em usuario): lê 0 linhas da visão dispositivo_painel | 0 linha(s) | 0 linha(s) | Passou |
-| 248 | RN12 | Conta SEM cadastro (login criado, sem linha em usuario): lê 0 linhas da visão manutencao_painel | 0 linha(s) | 0 linha(s) | Passou |
-| 249 | RN12 | Conta SEM cadastro (login criado, sem linha em usuario): NÃO lê a visão de apoio ultima_leitura | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
-| 250 | RN12 | Conta SEM cadastro (login criado, sem linha em usuario): NÃO lê a visão de apoio ultima_leitura_valida | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
-| 251 | RN12 | Conta SEM cadastro (login criado, sem linha em usuario): NÃO lê a visão de apoio dispositivo_status | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
-| 252 | RN18 | Conta SEM cadastro (login criado, sem linha em usuario): lê só a visão pública (dado público) | 6 linha(s) | 6 linha(s) | Passou |
-| 253 | RN12 | Conta SEM cadastro (login criado, sem linha em usuario): NÃO insere refúgio | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
-| 254 | RN12 | Conta SEM cadastro (login criado, sem linha em usuario): NÃO insere chamado | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
-| 255 | RN12 | Conta SEM cadastro (login criado, sem linha em usuario): NÃO cadastra usuário | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
-| 256 | RN21 | Conta SEM cadastro (login criado, sem linha em usuario): NÃO gera chave de dispositivo | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
-| 257 | RN12 | Usuário INATIVO (mesmo sendo administrador): lê 0 linhas de refugio | 0 linha(s) | 0 linha(s) | Passou |
-| 258 | RN12 | Usuário INATIVO (mesmo sendo administrador): lê 0 linhas de dispositivo | 0 linha(s) | 0 linha(s) | Passou |
-| 259 | RN12 | Usuário INATIVO (mesmo sendo administrador): lê 0 linhas de leitura | 0 linha(s) | 0 linha(s) | Passou |
-| 260 | RN12 | Usuário INATIVO (mesmo sendo administrador): lê 0 linhas de chamado | 0 linha(s) | 0 linha(s) | Passou |
-| 261 | RN12 | Usuário INATIVO (mesmo sendo administrador): lê 0 linhas de usuario | 0 linha(s) | 0 linha(s) | Passou |
-| 262 | RN12 | Usuário INATIVO (mesmo sendo administrador): lê 0 linhas de registro_acesso | 0 linha(s) | 0 linha(s) | Passou |
-| 263 | RN21 | Usuário INATIVO (mesmo sendo administrador): lê 0 linhas da credencial | 0 linha(s) | 0 linha(s) | Passou |
-| 264 | RN12 | Usuário INATIVO (mesmo sendo administrador): lê 0 linhas da visão refugio_painel | 0 linha(s) | 0 linha(s) | Passou |
-| 265 | RN12 | Usuário INATIVO (mesmo sendo administrador): lê 0 linhas da visão historico_refugio | 0 linha(s) | 0 linha(s) | Passou |
-| 266 | RN12 | Usuário INATIVO (mesmo sendo administrador): lê 0 linhas da visão dispositivo_painel | 0 linha(s) | 0 linha(s) | Passou |
-| 267 | RN12 | Usuário INATIVO (mesmo sendo administrador): lê 0 linhas da visão manutencao_painel | 0 linha(s) | 0 linha(s) | Passou |
-| 268 | RN12 | Usuário INATIVO (mesmo sendo administrador): NÃO lê a visão de apoio ultima_leitura | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
-| 269 | RN12 | Usuário INATIVO (mesmo sendo administrador): NÃO lê a visão de apoio ultima_leitura_valida | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
-| 270 | RN12 | Usuário INATIVO (mesmo sendo administrador): NÃO lê a visão de apoio dispositivo_status | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
-| 271 | RN18 | Usuário INATIVO (mesmo sendo administrador): lê só a visão pública (dado público) | 6 linha(s) | 6 linha(s) | Passou |
-| 272 | RN12 | Usuário INATIVO (mesmo sendo administrador): NÃO insere refúgio | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
-| 273 | RN12 | Usuário INATIVO (mesmo sendo administrador): NÃO insere chamado | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
-| 274 | RN12 | Usuário INATIVO (mesmo sendo administrador): NÃO cadastra usuário | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
-| 275 | RN21 | Usuário INATIVO (mesmo sendo administrador): NÃO gera chave de dispositivo | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
+| 255 | RN12 | Conta SEM cadastro (login criado, sem linha em usuario): lê 0 linhas de refugio | 0 linha(s) | 0 linha(s) | Passou |
+| 256 | RN12 | Conta SEM cadastro (login criado, sem linha em usuario): lê 0 linhas de dispositivo | 0 linha(s) | 0 linha(s) | Passou |
+| 257 | RN12 | Conta SEM cadastro (login criado, sem linha em usuario): lê 0 linhas de leitura | 0 linha(s) | 0 linha(s) | Passou |
+| 258 | RN12 | Conta SEM cadastro (login criado, sem linha em usuario): lê 0 linhas de chamado | 0 linha(s) | 0 linha(s) | Passou |
+| 259 | RN12 | Conta SEM cadastro (login criado, sem linha em usuario): lê 0 linhas de usuario | 0 linha(s) | 0 linha(s) | Passou |
+| 260 | RN12 | Conta SEM cadastro (login criado, sem linha em usuario): lê 0 linhas de registro_acesso | 0 linha(s) | 0 linha(s) | Passou |
+| 261 | RN21 | Conta SEM cadastro (login criado, sem linha em usuario): lê 0 linhas da credencial | 0 linha(s) | 0 linha(s) | Passou |
+| 262 | RN12 | Conta SEM cadastro (login criado, sem linha em usuario): lê 0 linhas da visão refugio_painel | 0 linha(s) | 0 linha(s) | Passou |
+| 263 | RN12 | Conta SEM cadastro (login criado, sem linha em usuario): lê 0 linhas da visão historico_refugio | 0 linha(s) | 0 linha(s) | Passou |
+| 264 | RN12 | Conta SEM cadastro (login criado, sem linha em usuario): lê 0 linhas da visão dispositivo_painel | 0 linha(s) | 0 linha(s) | Passou |
+| 265 | RN12 | Conta SEM cadastro (login criado, sem linha em usuario): lê 0 linhas da visão manutencao_painel | 0 linha(s) | 0 linha(s) | Passou |
+| 266 | RN12 | Conta SEM cadastro (login criado, sem linha em usuario): NÃO lê a visão de apoio ultima_leitura | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
+| 267 | RN12 | Conta SEM cadastro (login criado, sem linha em usuario): NÃO lê a visão de apoio ultima_leitura_valida | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
+| 268 | RN12 | Conta SEM cadastro (login criado, sem linha em usuario): NÃO lê a visão de apoio dispositivo_status | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
+| 269 | RN18 | Conta SEM cadastro (login criado, sem linha em usuario): lê só a visão pública (dado público) | 6 linha(s) | 6 linha(s) | Passou |
+| 270 | RN12 | Conta SEM cadastro (login criado, sem linha em usuario): NÃO insere refúgio | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
+| 271 | RN12 | Conta SEM cadastro (login criado, sem linha em usuario): NÃO insere chamado | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
+| 272 | RN12 | Conta SEM cadastro (login criado, sem linha em usuario): NÃO cadastra usuário | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
+| 273 | RN21 | Conta SEM cadastro (login criado, sem linha em usuario): NÃO gera chave de dispositivo | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
+| 274 | RN12 | Usuário INATIVO (mesmo sendo administrador): lê 0 linhas de refugio | 0 linha(s) | 0 linha(s) | Passou |
+| 275 | RN12 | Usuário INATIVO (mesmo sendo administrador): lê 0 linhas de dispositivo | 0 linha(s) | 0 linha(s) | Passou |
+| 276 | RN12 | Usuário INATIVO (mesmo sendo administrador): lê 0 linhas de leitura | 0 linha(s) | 0 linha(s) | Passou |
+| 277 | RN12 | Usuário INATIVO (mesmo sendo administrador): lê 0 linhas de chamado | 0 linha(s) | 0 linha(s) | Passou |
+| 278 | RN12 | Usuário INATIVO (mesmo sendo administrador): lê 0 linhas de usuario | 0 linha(s) | 0 linha(s) | Passou |
+| 279 | RN12 | Usuário INATIVO (mesmo sendo administrador): lê 0 linhas de registro_acesso | 0 linha(s) | 0 linha(s) | Passou |
+| 280 | RN21 | Usuário INATIVO (mesmo sendo administrador): lê 0 linhas da credencial | 0 linha(s) | 0 linha(s) | Passou |
+| 281 | RN12 | Usuário INATIVO (mesmo sendo administrador): lê 0 linhas da visão refugio_painel | 0 linha(s) | 0 linha(s) | Passou |
+| 282 | RN12 | Usuário INATIVO (mesmo sendo administrador): lê 0 linhas da visão historico_refugio | 0 linha(s) | 0 linha(s) | Passou |
+| 283 | RN12 | Usuário INATIVO (mesmo sendo administrador): lê 0 linhas da visão dispositivo_painel | 0 linha(s) | 0 linha(s) | Passou |
+| 284 | RN12 | Usuário INATIVO (mesmo sendo administrador): lê 0 linhas da visão manutencao_painel | 0 linha(s) | 0 linha(s) | Passou |
+| 285 | RN12 | Usuário INATIVO (mesmo sendo administrador): NÃO lê a visão de apoio ultima_leitura | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
+| 286 | RN12 | Usuário INATIVO (mesmo sendo administrador): NÃO lê a visão de apoio ultima_leitura_valida | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
+| 287 | RN12 | Usuário INATIVO (mesmo sendo administrador): NÃO lê a visão de apoio dispositivo_status | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
+| 288 | RN18 | Usuário INATIVO (mesmo sendo administrador): lê só a visão pública (dado público) | 6 linha(s) | 6 linha(s) | Passou |
+| 289 | RN12 | Usuário INATIVO (mesmo sendo administrador): NÃO insere refúgio | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
+| 290 | RN12 | Usuário INATIVO (mesmo sendo administrador): NÃO insere chamado | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
+| 291 | RN12 | Usuário INATIVO (mesmo sendo administrador): NÃO cadastra usuário | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
+| 292 | RN21 | Usuário INATIVO (mesmo sendo administrador): NÃO gera chave de dispositivo | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
 
 ### Chave do dispositivo
 
 | ID | RF / RN | Caso | Resultado esperado | Resultado observado | |
 |---|---|---|---|---|:---:|
-| 276 | RF012 | gerar_chave_dispositivo devolve a chave: 64 caracteres hexadecimais | 64 hex | 64 caracteres | Passou |
-| 277 | RN21, RNF05 | No banco fica SÓ o hash: o hash (64 hex) confere com o SHA-256 da chave, e a chave não está em nenhuma coluna | hash = sha256(chave); chave ausente | hash confere=true; chave na linha=false | Passou |
-| 278 | RN21 | O chave_final vem do HASH (4 primeiros caracteres), não da chave | chave_final = início do hash em maiúsculas | 56D1 de 56d19f56… | Passou |
-| 279 | RN21 | O chave_final é coluna gerada pelo banco, calculada só do chave_hash | ALWAYS, expressão com chave_hash | ALWAYS: upper("left"(chave_hash, 4)) | Passou |
-| 280 | RF012 | Rotacionar gera outra chave e troca o hash (a antiga deixa de valer) | chave e hash diferentes | chave diferente=true; hash diferente=true | Passou |
-| 281 | RF012 | Revogar preenche revogada_em | revogada_em preenchido | Tue Nov 17 2026 10:58:04 GMT-0300 (Horário Padrão de Brasília) | Passou |
-| 282 | RF012 | Gerar de novo depois de revogar limpa a revogação | revogada_em nulo | null | Passou |
-| 283 | RF012 | Gerar chave de um dispositivo que não existe | recusa com P0002 (registro não existe) | recusou com P0002 (registro não existe) | Passou |
-| 284 | RF011, RF012 | Cadastro completo pela administração: refúgio, dispositivo e chave, na ordem | credencial criada para o novo dispositivo | chave de 64 caracteres; credencial criada | Passou |
+| 293 | RF012 | gerar_chave_dispositivo devolve a chave: 64 caracteres hexadecimais | 64 hex | 64 caracteres | Passou |
+| 294 | RN21, RNF05 | No banco fica SÓ o hash: o hash (64 hex) confere com o SHA-256 da chave, e a chave não está em nenhuma coluna | hash = sha256(chave); chave ausente | hash confere=true; chave na linha=false | Passou |
+| 295 | RN21 | O chave_final vem do HASH (4 primeiros caracteres), não da chave | chave_final = início do hash em maiúsculas | CFA6 de cfa6366e… | Passou |
+| 296 | RN21 | O chave_final é coluna gerada pelo banco, calculada só do chave_hash | ALWAYS, expressão com chave_hash | ALWAYS: upper("left"(chave_hash, 4)) | Passou |
+| 297 | RF012 | Rotacionar gera outra chave e troca o hash (a antiga deixa de valer) | chave e hash diferentes | chave diferente=true; hash diferente=true | Passou |
+| 298 | RF012 | Revogar preenche revogada_em | revogada_em preenchido | Wed Dec 02 2026 21:31:37 GMT-0300 (Horário Padrão de Brasília) | Passou |
+| 299 | RF012 | Gerar de novo depois de revogar limpa a revogação | revogada_em nulo | null | Passou |
+| 300 | RF012 | Gerar chave de um dispositivo que não existe | recusa com P0002 (registro não existe) | recusou com P0002 (registro não existe) | Passou |
+| 301 | RF011, RF012 | Cadastro completo pela administração: refúgio, dispositivo e chave, na ordem | credencial criada para o novo dispositivo | chave de 64 caracteres; credencial criada | Passou |
 
 ### Servidor (service_role, a rotina do MQTT)
 
 | ID | RF / RN | Caso | Resultado esperado | Resultado observado | |
 |---|---|---|---|---|:---:|
-| 285 | RF009, RF017 | O servidor insere uma leitura | aceita | aceitou | Passou |
-| 286 | RF019 | O servidor abre um chamado automático | aceita | aceitou | Passou |
-| 287 | RNF05 | O servidor registra um acesso | aceita | aceitou | Passou |
-| 288 | RN21 | O servidor lê o hash para conferir a chave do dispositivo | 1 linha(s) | 1 linha(s) | Passou |
-| 289 | RN18 | As restrições valem para o servidor também (leitura fora da faixa) | recusa com 23514 (CHECK) | recusou com 23514 (CHECK) [leitura_estado_valores] | Passou |
+| 302 | RF009, RF017 | O servidor insere uma leitura | aceita | aceitou | Passou |
+| 303 | RF019 | O servidor abre um chamado automático | aceita | aceitou | Passou |
+| 304 | RNF05 | O servidor registra um acesso | aceita | aceitou | Passou |
+| 305 | RN21 | O servidor lê o hash para conferir a chave do dispositivo | 1 linha(s) | 1 linha(s) | Passou |
+| 306 | RN18 | As restrições valem para o servidor também (leitura fora da faixa) | recusa com 23514 (CHECK) | recusou com 23514 (CHECK) [leitura_estado_valores] | Passou |
 
 ### Cadastro atômico do refúgio com o dispositivo (cadastrar_refugio)
 
 | ID | RF / RN | Caso | Resultado esperado | Resultado observado | |
 |---|---|---|---|---|:---:|
-| 290 | RF011, RF012 | A administração cadastra o refúgio e o dispositivo juntos, e a função devolve o id do refúgio | +1 refúgio e +1 dispositivo | refugio-039; refúgios 6→7, dispositivos 5→6 | Passou |
-| 291 | RN07 | Código de dispositivo repetido: o banco recusa e NENHUM refúgio órfão fica (review do !119) | 23505 e refúgios e dispositivos como antes | 23505 (UNIQUE); refúgios 6→6, dispositivos 5→5 | Passou |
-| 292 | RN29 | Latitude fora de Santo André: recusa e não grava nada | 23514 e nada gravado | 23514 (CHECK); refúgios 6→6 | Passou |
-| 293 | RN24 | Intervalo de envio abaixo de 30 s no dispositivo: o refúgio já inserido é desfeito junto | 23514 e nenhum refúgio novo | 23514 (CHECK); refúgios 6→6 | Passou |
-| 294 | RF011 | Bairro que não existe: recusa e não grava nada | P0002 e nada gravado | P0002 (registro não existe) | Passou |
-| 295 | RN12 | A consulta NÃO cadastra (a RLS vale, a função é SECURITY INVOKER) | 42501 e nada gravado | 42501 (permissão negada) | Passou |
-| 296 | RN12 | O app (anon) não executa cadastrar_refugio | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
-| 297 | RN12 | O administrador INATIVO não cadastra | 42501 e nada gravado | 42501 (permissão negada) | Passou |
+| 307 | RF011, RF012 | A administração cadastra o refúgio e o dispositivo juntos, e a função devolve o id do refúgio | +1 refúgio e +1 dispositivo | refugio-039; refúgios 6→7, dispositivos 5→6 | Passou |
+| 308 | RN07 | Código de dispositivo repetido: o banco recusa e NENHUM refúgio órfão fica (review do !119) | 23505 e refúgios e dispositivos como antes | 23505 (UNIQUE); refúgios 6→6, dispositivos 5→5 | Passou |
+| 309 | RN29 | Latitude fora de Santo André: recusa e não grava nada | 23514 e nada gravado | 23514 (CHECK); refúgios 6→6 | Passou |
+| 310 | RN24 | Intervalo de envio abaixo de 30 s no dispositivo: o refúgio já inserido é desfeito junto | 23514 e nenhum refúgio novo | 23514 (CHECK); refúgios 6→6 | Passou |
+| 311 | RF011 | Bairro que não existe: recusa e não grava nada | P0002 e nada gravado | P0002 (registro não existe) | Passou |
+| 312 | RN12 | A consulta NÃO cadastra (a RLS vale, a função é SECURITY INVOKER) | 42501 e nada gravado | 42501 (permissão negada) | Passou |
+| 313 | RN12 | O app (anon) não executa cadastrar_refugio | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
+| 314 | RN12 | O administrador INATIVO não cadastra | 42501 e nada gravado | 42501 (permissão negada) | Passou |
+| 315 | RN12 | A administração exclui o refúgio que nunca teve leitura nem chamado, com o dispositivo | refúgios e dispositivos como antes do cadastro | excluiu; refúgios 6→6, dispositivos 5→5 | Passou |
+| 316 | RF017 | Refúgio com histórico não é excluído | recusa com 23503 (chave estrangeira) | recusou com 23503 (chave estrangeira) | Passou |
+| 317 | RN12 | A consulta não exclui refúgio | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
+| 318 | RN12 | O administrador INATIVO não exclui refúgio | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
+| 319 | RN12 | O app (anon) não executa excluir_refugio | recusa com 42501 (permissão negada) | recusou com 42501 (permissão negada) | Passou |
+| 320 | RN12 | Refúgio que não existe | recusa com P0002 (registro não existe) | recusou com P0002 (registro não existe) | Passou |
 
 ### Ingestão do dispositivo (registrar_leitura, chamada só pelo servidor)
 
 | ID | RF / RN | Caso | Resultado esperado | Resultado observado | |
 |---|---|---|---|---|:---:|
-| 298 | RF009, RF012, RF013 | Chave certa: a leitura é gravada e a função responde 'registrada' | registrada; +1 leitura | registrada; leituras 8→9 | Passou |
-| 299 | RN10, RN20 | O MESMO reenvio (mesmo dispositivo e mesma coleta) não duplica: 'duplicada' | registrada, depois duplicada; +1 leitura só | registrada, duplicada; leituras 8→9 | Passou |
-| 300 | RF012, RNF05 | Chave errada, dispositivo inexistente e chave vazia dão o MESMO erro (28000), sem revelar o que existe | 28000 e mesma mensagem nos três | 28000, 28000, 28000; mensagens iguais=true | Passou |
-| 301 | RF012 | Chave de OUTRO dispositivo não grava no dispositivo pedido (o dispositivo gravado é o autenticado) | 28000; nenhuma leitura | 28000; leituras 8→8 | Passou |
-| 302 | RF012 | Chave REVOGADA para de valer na hora | 28000 | 28000 | Passou |
-| 303 | RF012 | Chave ROTACIONADA: a antiga deixa de valer e a nova vale | antiga 28000; nova registrada | antiga 28000; nova registrada | Passou |
-| 304 | RF012 | Dispositivo INATIVO não grava, mesmo com a chave certa | 28000 | 28000 | Passou |
-| 305 | RN19 | Dispositivo em manutenção ainda grava (continua enviando) | registrada | registrada | Passou |
-| 306 | RN20 | Coleta no futuro (mais de 5 minutos) é recusada; 4 minutos ainda passa (relógio levemente adiantado) | 22008 com +10 min; registrada com +4 min | +10 min 22008; +4 min registrada | Passou |
-| 307 | RN20 | Coleta com mais de 7 dias é recusada (relógio errado); 6 dias passa (reenvio depois de uma queda longa) | 22008 com 8 dias; registrada com 6 dias | 8 dias 22008; 6 dias registrada | Passou |
-| 308 | RN08, RN09 | Falha de sensor com valores nulos é aceita (nunca vira medição) | registrada | registrada | Passou |
-| 309 | RN01, RN16 | As restrições da leitura valem: temperatura 99 °C, e em operação sem valor, são recusadas | 23514 nos dois | 23514 (CHECK); 23514 (CHECK) | Passou |
-| 310 | RF013 | Estado operacional inválido é recusado | 23514 | 23514 (CHECK) | Passou |
-| 311 | RN21, RNF05 | O app (anon) NÃO executa registrar_leitura nem chave_do_dispositivo_vale | 42501 nas duas | 42501 (permissão negada); 42501 (permissão negada) | Passou |
-| 312 | RN21, RNF05 | A administração logada NÃO executa registrar_leitura nem chave_do_dispositivo_vale | 42501 nas duas | 42501 (permissão negada); 42501 (permissão negada) | Passou |
-| 313 | RN21, RNF05 | A consulta logada NÃO executa registrar_leitura nem chave_do_dispositivo_vale | 42501 nas duas | 42501 (permissão negada); 42501 (permissão negada) | Passou |
-| 314 | RN21 | chave_do_dispositivo_vale responde verdadeiro só para a chave certa | true com a chave; false com outra | certa=true; errada=false | Passou |
+| 321 | RF009, RF012, RF013 | Chave certa: a leitura é gravada e a função responde 'registrada' | registrada; +1 leitura | registrada; leituras 8→9 | Passou |
+| 322 | RN10, RN20 | O MESMO reenvio (mesmo dispositivo e mesma coleta) não duplica: 'duplicada' | registrada, depois duplicada; +1 leitura só | registrada, duplicada; leituras 8→9 | Passou |
+| 323 | RF012, RNF05 | Chave errada, dispositivo inexistente e chave vazia dão o MESMO erro (28000), sem revelar o que existe | 28000 e mesma mensagem nos três | 28000, 28000, 28000; mensagens iguais=true | Passou |
+| 324 | RF012 | Chave de OUTRO dispositivo não grava no dispositivo pedido (o dispositivo gravado é o autenticado) | 28000; nenhuma leitura | 28000; leituras 8→8 | Passou |
+| 325 | RF012 | Chave REVOGADA para de valer na hora | 28000 | 28000 | Passou |
+| 326 | RF012 | Chave ROTACIONADA: a antiga deixa de valer e a nova vale | antiga 28000; nova registrada | antiga 28000; nova registrada | Passou |
+| 327 | RF012 | Dispositivo INATIVO não grava, mesmo com a chave certa | 28000 | 28000 | Passou |
+| 328 | RN19 | Dispositivo em manutenção ainda grava (continua enviando) | registrada | registrada | Passou |
+| 329 | RN20 | Coleta no futuro (mais de 5 minutos) é recusada; 4 minutos ainda passa (relógio levemente adiantado) | 22008 com +10 min; registrada com +4 min | +10 min 22008; +4 min registrada | Passou |
+| 330 | RN20 | Coleta com mais de 7 dias é recusada (relógio errado); 6 dias passa (reenvio depois de uma queda longa) | 22008 com 8 dias; registrada com 6 dias | 8 dias 22008; 6 dias registrada | Passou |
+| 331 | RN08, RN09 | Falha de sensor com valores nulos é aceita (nunca vira medição) | registrada | registrada | Passou |
+| 332 | RN01, RN16 | As restrições da leitura valem: temperatura 99 °C, e em operação sem valor, são recusadas | 23514 nos dois | 23514 (CHECK); 23514 (CHECK) | Passou |
+| 333 | RF013 | Estado operacional inválido é recusado | 23514 | 23514 (CHECK) | Passou |
+| 334 | RN21, RNF05 | O app (anon) NÃO executa registrar_leitura nem chave_do_dispositivo_vale | 42501 nas duas | 42501 (permissão negada); 42501 (permissão negada) | Passou |
+| 335 | RN21, RNF05 | A administração logada NÃO executa registrar_leitura nem chave_do_dispositivo_vale | 42501 nas duas | 42501 (permissão negada); 42501 (permissão negada) | Passou |
+| 336 | RN21, RNF05 | A consulta logada NÃO executa registrar_leitura nem chave_do_dispositivo_vale | 42501 nas duas | 42501 (permissão negada); 42501 (permissão negada) | Passou |
+| 337 | RN21 | chave_do_dispositivo_vale responde verdadeiro só para a chave certa | true com a chave; false com outra | certa=true; errada=false | Passou |
 
 ### Funções com privilégio de dono (SECURITY DEFINER)
 
 | ID | RF / RN | Caso | Resultado esperado | Resultado observado | |
 |---|---|---|---|---|:---:|
-| 315 | RNF05 | TODA função SECURITY DEFINER do schema public tem search_path vazio (review do !119) | nenhuma sem search_path vazio | 7 funções, todas com search_path vazio | Passou |
-| 316 | RNF05 | A criação de usuário por dentro do schema auth foi removida (criar_usuario e criar_login_interno não existem) | 0 funções | 0 funções | Passou |
+| 338 | RNF05 | TODA função SECURITY DEFINER do schema public tem search_path vazio (review do !119) | nenhuma sem search_path vazio | 9 funções, todas com search_path vazio | Passou |
+| 339 | RNF05 | A criação de usuário por dentro do schema auth foi removida (criar_usuario e criar_login_interno não existem) | 0 funções | 0 funções | Passou |
 
 ### Cobertura: cada restrição do esquema foi violada por um caso
 
 | ID | RF / RN | Caso | Resultado esperado | Resultado observado | |
 |---|---|---|---|---|:---:|
-| 317 | CR01 | Toda restrição (chave primária, UNIQUE, chave estrangeira e CHECK) do esquema aparece em um caso que a viola | nenhuma restrição sem caso de violação | 41 restrições, 38 violadas por casos (as 3 chaves de identidade automática ficam de fora) | Passou |
+| 340 | CR01 | Toda restrição (chave primária, UNIQUE, chave estrangeira e CHECK) do esquema aparece em um caso que a viola | nenhuma restrição sem caso de violação | 46 restrições, 43 violadas por casos (as 3 chaves de identidade automática ficam de fora) | Passou |
 
 ### O teste não deixa nada no banco
 
 | ID | RF / RN | Caso | Resultado esperado | Resultado observado | |
 |---|---|---|---|---|:---:|
-| 318 | — | Linhas de todas as tabelas, sequências e o agora simulado voltam exatamente ao que eram antes do teste | foto antes = foto depois | iguais (14 refúgios, 1898 leituras, agora simulado 2026-10-29 17:35:00+00) | Passou |
+| 341 | — | Linhas de todas as tabelas, sequências e o agora simulado voltam exatamente ao que eram antes do teste | foto antes = foto depois | iguais (15 refúgios, 2936 leituras, agora simulado desligado) | Passou |
 
 ## Falhas encontradas e o que foi feito
 
