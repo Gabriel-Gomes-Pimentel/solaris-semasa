@@ -409,7 +409,7 @@ Quando o servidor deixar de ser usado nesse computador, remova a regra com `Remo
 
 #### Passo 2 – Gerar a chave do dispositivo no painel
 
-Cada dispositivo tem uma **chave** própria, que funciona como a senha dele no servidor. Só a administração gera a chave. O acesso ao painel está na Seção 4.2.
+Cada dispositivo tem uma **chave** própria, que funciona como a senha dele no servidor. Só a administração gera a chave. O acesso ao painel está na Seção 4.2 (será escrita no card #216).
 
 1. No painel, confira se o dispositivo está cadastrado em **Dispositivos**. Se não estiver, cadastre o refúgio e o dispositivo em **Cadastro**, com o código do dispositivo e um intervalo de envio de **30 segundos ou mais**.
 2. Abra **Dispositivos** e clique no código do dispositivo (por exemplo, `RC-90`).
@@ -486,7 +486,7 @@ MQTT recebido em solaris/dispositivos/RC-90/confirmacao: {"situacao":"registrada
    * na janela do servidor (Passo 1), aparecem `RC-90 conectou` e `RC-90: leitura registrada`;
    * na última linha da tela OLED do dispositivo, aparece `SRV:OK`. Ele continua assim por 1 minuto depois de cada confirmação; sem confirmação, aparece `SRV:--`.
 
-Com isso, o dispositivo está conectado. A conferência no painel está na Seção 4.2.
+Com isso, o dispositivo está conectado. A conferência no painel está na Seção 4.2 (será escrita no card #216).
 
 #### Se a conexão não acontecer
 
