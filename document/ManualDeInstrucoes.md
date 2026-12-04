@@ -39,6 +39,7 @@
 | 04/12/2026 | 0.25 | Arthur Augusto Proença Gonçalves | Problemas comuns na operação, com causa provável e solução (Tabela 10), e quando chamar a equipe na Seção 5; as tabelas seguintes foram renumeradas (as antigas Tabelas 10, 11 e 12 passam a ser 11, 12 e 13); as figuras foram renumeradas em sequência depois da inclusão das Figuras 3 e 4 na Seção 1.1 (as da Seção 5 passam a ser 5 a 9) |
 | 04/12/2026 | 0.26 | Arthur Augusto Proença Gonçalves | Revisão de figuras, tabelas e referências: citação no texto das Figuras 7, 8 e 9 e remoção do nome de usuário das imagens do dashboard |
 | 04/12/2026 | 0.27 | Mariana Pires de Carvalho Moussa | Separação da montagem demonstrada por USB das alimentações ainda não testadas e correção da quantidade de protoboards |
+| 04/12/2026 | 0.28 | Equipe Solaris | Card #274, US #109. Revisão da montagem, da instalação, das telas e do inventário de descarte para a v04. |
 
 ---
 
@@ -79,7 +80,7 @@ A coluna "Especificações" traz, quando se aplicam, três informações de cada
 | **2** | Sensor AHT10 | 1 | Mede a temperatura e a umidade do ar. | **Tensão:** 3,3 V (o sensor aceita de 1,8 V a 3,6 V). **Interface:** I²C, no endereço 0x38, pelos GPIO 22 e 23. **Faixa de medição:** de −40 °C a +85 °C (erro de ±0,3 °C) e de 0 % a 100 % de umidade (erro de ±2 %). | SEM-115 |
 | **3** | Módulo GPS GY-GPS6MV2, com antena | 1 | Pode fornecer a localização do dispositivo. O firmware lê os dados pela UART, mas os testes registrados ainda não demonstraram uma posição válida. | Chip NEO-6M; antena de cerâmica quadrada ligada ao módulo. **Tensão:** 3,3 V (o chip aceita de 2,7 V a 3,6 V). **Interface:** UART a 9600 baud (a velocidade da ligação), pelos GPIO 19 (a placa recebe) e 18 (a placa envia). | OPC-102 (opcional na lista) |
 | **4** | Tela LCD 16×2 | 1 | Escreve a temperatura, a umidade e o nível em texto (por exemplo, "CONFORTAVEL"). | 16 colunas e 2 linhas, fundo azul. **Tensão:** 5 V, ligada ao pino 5V da placa (o esquema elétrico v4 desenha 3,3 V, mas a montagem usa 5 V). **Interface:** I²C, por um pequeno módulo de 4 fios, no endereço 0x27 ou 0x3F, pelos GPIO 22 e 23 (os mesmos do sensor AHT10). | Não consta |
-| **5** | Tela OLED 0,96″ | 1 | Mostra a temperatura, a umidade, o nível e um rosto (sorriso, neutro ou triste). | 128 × 64 pontos; módulo de 4 pinos. **Tensão:** 3,3 V, ligada ao pino 3V3 da placa, como no esquema elétrico v4. **Interface:** I²C, no endereço 0x3C ou 0x3D, pelos GPIO 16 e 17. | SEM-116 |
+| **5** | Tela OLED 0,96″ | 1 | Mostra somente o rosto associado ao nível. Em falha do AHT10, os olhos ficam em X. O LCD é a tela que mostra as leituras e o nome do nível. | 128 × 64 pontos; módulo de 4 pinos. **Tensão:** 3,3 V, ligada ao pino 3V3 da placa, como no esquema elétrico v4. **Interface:** I²C, no endereço 0x3C ou 0x3D, pelos GPIO 16 e 17. | SEM-116 |
 | **6** | LEDs de 5 mm: verde, amarelo e vermelho | 3 (1 de cada) | São as luzes de aviso: **verde** = confortável, **amarelo** = atenção (pisca quando o sensor falha) e **vermelho** = grave. | 5 mm. **Tensão:** acesos pela placa com 3,3 V, cada um com um resistor (item 7) no caminho. **Interface:** um pino de saída para cada cor: verde no GPIO 4, amarelo no GPIO 2 e vermelho no GPIO 15. | SEM-111 |
 | **7** | Resistores de 220 Ω | 3 | Protegem os LEDs: cada resistor limita a corrente de um LED para ele não queimar. | 220 ohms (Ω), ¼ W (o quanto de calor o resistor aguenta). Não tem interface: só fica no caminho da corrente de cada LED. | SEM-103 |
 | **8** | Protoboards | 2 | Placas cheias de furos onde as peças são encaixadas e ligadas sem solda. | Duas unidades de tamanho completo, com 63 colunas numeradas, unidas na montagem fotografada. Não têm tensão própria: apenas levam energia e sinais entre as peças. | Não constam (a lista prevê uma placa de circuito impresso) |
@@ -95,7 +96,7 @@ A coluna "Especificações" traz, quando se aplicam, três informações de cada
 | **18** | Baterias de lítio 18650 | 2 | Fonte alternativa representada no esquema elétrico; o funcionamento do dispositivo alimentado por bateria ainda não foi testado. | Samsung ICR18650-22P. **Tensão:** cerca de 3,6 V cada (4,2 V quando carregada); as duas juntas dão de 7,2 V a 8,4 V, os "8 V" do esquema. **Capacidade:** cerca de 2150 mAh cada. As duas estão ligadas em série, como indica o esquema de 8 V. | A BOM prevê uma célula 18650 no módulo carregador JL-1P |
 | **19** | Chave ON-OFF de alavanca | 1 | Liga e desliga o dispositivo. | Chave de alavanca de 2 posições. No esquema, fica entre a saída de 5 V do módulo X801 (item 12) e a placa. **Valores máximos:** 6 A e 125 V, impressos na chave. | SEM-207 (chave geral ON-OFF) |
 | **20** | Botões momentâneos: envio e reinício | 2 | O botão de **envio** pede o envio imediato da leitura por MQTT, sem esperar os 30 s do envio periódico, respeitando o intervalo mínimo de 3 s entre publicações. O botão de **reinício** reinicia a placa. | **Interface:** entradas digitais no GPIO 27 (envio) e no GPIO 14 (reinício), que aceitam até 3,3 V. No firmware v04, cada botão fica entre o seu GPIO e o 3,3 V (3V3), com o resistor interno de pull-down: apertado, ele leva 3,3 V ao pino. Toques de menos de 50 ms são ignorados (debounce por software). Programa sprint-04_esp32_v04. A Figura 4 mostra o botão de envio montado na protoboard. | Não consta na lista de materiais |
-| **21** | Sensor ultrassônico HC-SR04 | 1 | Mede a distância até o primeiro obstáculo à frente do dispositivo. O programa v04 usa a medida só para saber se alguém está perto: com alguém a até 1 m, liga as telas e as luzes; sem ninguém por perto por cerca de 5 s, desliga. Não conta nem identifica pessoas, e a medida não é enviada ao painel. O sensor aparece encaixado na Figura 3, mas sua função de detecção de presença ainda não tem teste registrado. | **Tensão:** 5 V (consome cerca de 15 mA). **Interface:** dois pinos digitais: disparo (TRIG) no GPIO 25 e eco (ECHO) no GPIO 26. **Faixa de medição:** de 2 cm a 4 m, com som de 40 kHz, que o ouvido não escuta, e ângulo de cerca de 15° (o programa usa até cerca de 1,2 m). O eco sai em 5 V, e o GPIO 26 aceita no máximo 3,3 V. Na montagem, o eco está ligado direto ao GPIO 26, sem divisor de tensão. Isso é um risco: a tensão acima do limite pode danificar a placa com o tempo, mesmo que a leitura funcione. Recomenda-se ligar o eco ao GPIO 26 por um divisor de tensão, como indica o próprio programa v04. | Não consta |
+| **21** | Sensor ultrassônico HC-SR04 | 1 | Mede a distância até o primeiro obstáculo à frente do dispositivo. O programa v04 usa a medida só para saber se alguém está perto: com alguém a até 1 m, liga as telas e as luzes; sem ninguém por perto por cerca de 5 s, desliga. Não conta nem identifica pessoas, e a medida não é enviada ao painel. O sensor aparece encaixado na Figura 3, mas sua função de detecção de presença ainda não tem teste registrado. | **Tensão:** 5 V (consome cerca de 15 mA). **Interface:** dois pinos digitais: disparo (TRIG) no GPIO 25 e eco (ECHO) no GPIO 26. **Faixa de medição:** de 2 cm a 4 m, com som de 40 kHz, que o ouvido não escuta, e ângulo de cerca de 15° (a v04 usa 1 m para detectar presença e 1,2 m como limite para mantê-la). O eco sai em 5 V, e o GPIO 26 aceita no máximo 3,3 V. O esquema v4 desenha uma ligação direta. A proteção de nível na montagem precisa ser confirmada. Mantenha o ECHO desconectado e siga a orientação da Seção 2.4. | Não consta |
 
 *Fonte: Autoria própria (2026), com base no protótipo físico, no esquema elétrico atualizado, no firmware v04 e na lista de materiais da Seção 3.1.7 da documentação. Tensões e faixas de medição conferidas nas folhas de dados (datasheets) dos fabricantes: ESP32-WROOM-32U (ESPRESSIF, disponível em https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32d_esp32-wroom-32u_datasheet_en.pdf), AHT10 (ASAIR, 2019), módulo GPS NEO6MV2 (disponível em https://microcontroller-course.web.cern.ch/Project_Material/resources/NEO6MV2_GPS_Module_Datasheet.pdf), HC-SR04 (ELECFREAKS, disponível em https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf), WS78L05 (Wing Shing, disponível em https://www.qdatasheet.com/pdf-view/WS78L05-WingShing?vm=html) e ICR18650-22P (SAMSUNG SDI, [s. d.]a); acesso em: 3 dez. 2026.*
 
@@ -130,7 +131,7 @@ A coluna "Especificações" traz, quando se aplicam, três informações de cada
 
 | Item | Para que serve | Observação |
 | :--- | :--- | :--- |
-| **Programa do dispositivo** (firmware) | Faz o dispositivo ler o sensor, mostrar o nível e enviar as leituras. É gravado na placa (item 1). | Versão da Sprint 3. Em desenvolvimento. |
+| **Programa do dispositivo** (firmware) | Faz o dispositivo ler o sensor, mostrar o nível e enviar as leituras. É gravado na placa (item 1). | Versão sprint-04_esp32_v04. |
 | **Servidor do Solaris** | Recebe as mensagens do dispositivo e grava as leituras no banco de dados. Só aceita dispositivos cadastrados, com a chave própria de cada um. | Hoje roda **de forma local**, em um computador da mesma rede do dispositivo (Seção 1.2). |
 | **Banco de dados e login (Supabase)** | Guarda as leituras e os cadastros e controla quem entra no painel. | Serviço na internet; plano gratuito de teste. |
 | **Painel de acompanhamento** (dashboard) | Quem trabalha na prefeitura vê os refúgios, o histórico, os dispositivos e a manutenção. | Abre no navegador do computador, com e-mail e senha dados pela administração. |
@@ -317,15 +318,20 @@ Os botões são ligados à **linha de 3V3** (passo 6A). **Nunca ligue um botão 
 
 > 📷 *Foto pendente: módulo GPS ligado.*
 
+**Sensor de presença HC-SR04 (item 21)**
+
+37. Com o USB desconectado e o circuito sem alimentação, identifique no módulo os pinos VCC, GND, TRIG e ECHO. Na v04, a saída de disparo do ESP32 é o GPIO 25. O HC-SR04 usa 5 V e terra comum.
+38. Mantenha o ECHO desconectado. A saída do módulo é de 5 V e a entrada prevista no ESP32 é o GPIO 26, que usa lógica de 3,3 V. A montagem e o teste de presença só prosseguem depois que a equipe confirmar a proteção de nível. Enquanto isso, deixe o HC-SR04 fora do teste inicial e use o procedimento da Seção 2.5.
+
 **Fim da montagem**
 
-37. Compare cada ligação com os passos acima, uma por uma, antes de ligar o cabo USB (item 10). A conferência completa e o primeiro teste estão na Seção 2.5.
+39. Compare cada ligação com os passos acima, uma por uma, antes de ligar o cabo USB (item 10). A conferência completa e o primeiro teste estão na Seção 2.5.
 
 > 📷 *Foto pendente: montagem completa.*
 
 ### 2.5. Verificação da montagem e teste inicial
 
-> **Estado:** o resultado esperado abaixo foi escrito a partir do programa **sprint-04_esp32_v04** e ainda precisa ser confirmado nesta montagem. Nessa versão, as telas e as luzes de nível só ligam quando o sensor de presença HC-SR04 (item 21) detecta alguém. Como esse sensor ainda não está nos passos desta seção, o teste abaixo usa o Monitor Serial e o aviso de falha, e a conferência das telas e das luzes de nível fica para quando o sensor for incluído.
+O teste inicial abaixo usa o Monitor Serial e o aviso de falha, com o HC-SR04 fora do circuito. As telas e os LEDs de nível dependem da presença. Confira essas saídas depois que a equipe validar a proteção de nível do sensor (Seção 2.4).
 
 #### 2.5.1. Conferência da montagem
 
@@ -384,7 +390,7 @@ Faça a conferência com o **cabo USB desconectado**. Marque cada item depois de
 
 #### 2.5.2. Teste inicial
 
-O programa **v04** precisa estar gravado na placa antes do teste. A gravação do programa ainda não está descrita neste manual (a Seção 3 está em preenchimento), então peça a gravação à equipe responsável. Para este teste não é preciso ter Wi-Fi nem o servidor do Solaris.
+O programa **v04** precisa estar gravado na placa antes do teste. Para gravar o programa, siga a Seção 3.2. Para este teste não é preciso ter Wi-Fi nem o servidor do Solaris.
 
 **Como ligar**
 
@@ -504,7 +510,9 @@ A placa tem um pequeno chip que faz a ponte entre o USB e a ESP32. O chip fica n
 
 As bibliotecas `WiFi`, `Wire` e `time`, também usadas pelo firmware, **já vêm com o pacote esp32** do Passo 2 e não precisam ser instaladas.
 
-Com isso, o computador está pronto. A gravação do programa na placa está na Seção 3.2.
+O ensaio do CT32 registra Adafruit AHTX0 **2.0.6**. O roteiro de bancada indica **Arduino IDE 2**, o pacote **esp32** da Espressif e a placa **ESP32 Dev Module**. O patch do IDE, a versão do pacote esp32 e as versões das outras bibliotecas instaladas na gravação original não constam do registro. Ao gravar novamente, anote as versões exibidas nos gerenciadores de placas e bibliotecas junto ao resultado da compilação. Consulte o [registro da v04](outros/evidencias/prototipo-fisico/ponta-a-ponta-v04.md) e o [roteiro de bancada](../src/servidor/TESTE-COM-ESP32.md).
+
+A gravação do programa na placa está na Seção 3.2.
 
 ### 3.2. Gravação do firmware e verificação
 
@@ -515,7 +523,7 @@ Esta parte grava o programa na placa ESP32 e confere, pelo computador, se ele co
 O firmware fica no repositório do projeto, no GitLab do Inteli: `https://git.inteli.edu.br/graduacao/2026-2b/t28/g03`. A SEMASA recebe o repositório completo, com todas as versões do firmware. Use a pasta `src/firmware/versoes/sprint-04_esp32_v04/`, que é a versão descrita neste manual.
 
 1. Abra o endereço do repositório no navegador. Se o GitLab pedir usuário e senha, peça o arquivo `.zip` do repositório à equipe e siga do item 3.
-2. Clique no botão **Code** e, em **Download source code**, escolha **zip**.
+2. No seletor de branches, escolha **dev**, onde está a v04. Nessa branch, clique em **Code > Download source code > zip**. Se recebeu um ZIP da equipe, confira se ele contém a pasta indicada no passo 4.
 3. Abra a pasta de downloads e extraia o arquivo `.zip` (botão direito > **Extrair tudo**).
 4. Dentro da pasta extraída, abra `src/firmware/versoes/sprint-04_esp32_v04/`. Ela tem dois arquivos:
    * `sprint-04_esp32_v04.ino`: o programa;
