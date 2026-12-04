@@ -277,24 +277,24 @@ Esta parte grava o programa na placa ESP32 e confere, pelo computador, se ele co
 
 #### Passo 1 – Baixar o firmware do repositório
 
-O firmware fica no repositório do projeto, no GitLab do Inteli: `https://git.inteli.edu.br/graduacao/2026-2b/t28/g03`. A SEMASA recebe o repositório completo, com todas as versões do firmware. Use a pasta `src/firmware/versoes/sprint-03_esp32_v03/`, que é a versão descrita neste manual.
+O firmware fica no repositório do projeto, no GitLab do Inteli: `https://git.inteli.edu.br/graduacao/2026-2b/t28/g03`. A SEMASA recebe o repositório completo, com todas as versões do firmware. Use a pasta `src/firmware/versoes/sprint-04_esp32_v04/`, que é a versão descrita neste manual.
 
 1. Abra o endereço do repositório no navegador. Se o GitLab pedir usuário e senha, peça o arquivo `.zip` do repositório à equipe e siga do item 3.
 2. Clique no botão **Code** e, em **Download source code**, escolha **zip**.
 3. Abra a pasta de downloads e extraia o arquivo `.zip` (botão direito > **Extrair tudo**).
-4. Dentro da pasta extraída, abra `src/firmware/versoes/sprint-03_esp32_v03/`. Ela tem dois arquivos:
-   * `sprint-03_esp32_v03.ino`: o programa;
+4. Dentro da pasta extraída, abra `src/firmware/versoes/sprint-04_esp32_v04/`. Ela tem dois arquivos:
+   * `sprint-04_esp32_v04.ino`: o programa;
    * `mqtt_config.example.h`: o modelo do arquivo de configuração da rede e do servidor.
 
 Não mude o nome da pasta nem o do arquivo `.ino`: o Arduino IDE só abre o programa se os dois tiverem o mesmo nome.
 
-A pasta `sprint-04_esp32_v04` tem a versão v04, com o sensor de distância (item 21 da Tabela 1). Ela ainda não tem teste registrado, e este guia usa a v03.
+A pasta `sprint-03_esp32_v03` tem a versão anterior, sem o sensor de distância (item 21 da Tabela 1) e com os botões ligados ao GND. Ela não serve para a montagem da Seção 2, em que os botões vão ao 3V3.
 
 #### Passo 2 – Criar o arquivo de configuração
 
 O programa lê o nome e a senha do Wi-Fi, o endereço do servidor e a chave do dispositivo de um arquivo chamado `mqtt_config.h`. Esse arquivo **não vem no repositório**, de propósito: ele guarda senhas e não pode ser publicado.
 
-1. Na pasta `sprint-03_esp32_v03`, faça uma cópia do arquivo `mqtt_config.example.h`.
+1. Na pasta `sprint-04_esp32_v04`, faça uma cópia do arquivo `mqtt_config.example.h`.
 2. Renomeie a cópia para **`mqtt_config.h`**, exatamente assim. Se o Windows esconder o final `.h` dos nomes, ative em **Exibir > Extensões de nomes de arquivos** no Explorador de Arquivos.
 3. Deixe o `mqtt_config.h` **na mesma pasta** do arquivo `.ino`.
 4. Preencha os valores seguindo a **Seção 4.1**. Sem eles, o programa funciona no próprio dispositivo (telas e luzes), mas não envia as leituras.
@@ -304,7 +304,7 @@ O programa lê o nome e a senha do Wi-Fi, o endereço do servidor e a chave do d
 #### Passo 3 – Abrir o projeto e escolher a placa e a porta
 
 1. Ligue a placa ao computador com o cabo USB.
-2. No Arduino IDE, abra **Arquivo > Abrir** e escolha o arquivo `sprint-03_esp32_v03.ino`. O Arduino IDE abre o programa, com uma aba para cada arquivo da pasta. Se a aba `mqtt_config.h` não aparecer, feche o projeto e abra de novo.
+2. No Arduino IDE, abra **Arquivo > Abrir** e escolha o arquivo `sprint-04_esp32_v04.ino`. O Arduino IDE abre o programa, com uma aba para cada arquivo da pasta. Se a aba `mqtt_config.h` não aparecer, feche o projeto e abra de novo.
 3. Em **Ferramentas > Placa > esp32**, escolha **ESP32 Dev Module**.
 4. Em **Ferramentas > Porta**, escolha a porta **COM** anotada na Seção 3.1 (Passo 3).
 5. Deixe as outras opções do menu **Ferramentas** como vieram.
