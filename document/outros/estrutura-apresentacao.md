@@ -1,6 +1,6 @@
 # Estrutura da apresentação do projeto
 
-Este documento organiza a estrutura da apresentação do Solaris e divide a condução entre Mariana e William. O planejamento usa dez minutos como referência e preserva uma sequência única entre o contexto, a explicação técnica, as evidências e o encerramento.
+Este documento organiza a estrutura da apresentação do Solaris e divide a condução entre Mariana e William. A distribuição inicial das falas tinha a meta de dez minutos e preserva uma sequência única entre o contexto, a explicação técnica, as evidências e o encerramento. No ensaio de 4 de dezembro de 2026, uma passagem completa durou 12 minutos; sem cortes ou novos ajustes, essa é a duração prevista para a apresentação.
 
 ## Versão integrada
 
@@ -8,7 +8,7 @@ A versão consolidada da apresentação está disponível no [Figma Slides](http
 
 ## Sequência e divisão
 
-| Ordem | Parte | Objetivo | Responsável | Tempo de referência | Evidência a mostrar |
+| Ordem | Parte | Objetivo | Responsável | Meta inicial de tempo | Evidência a mostrar |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Contexto e problema | Apresentar o SEMASA, os refúgios climáticos e a dificuldade de acompanhar as condições ambientais desses locais. | Mariana | 50 segundos | Síntese do contexto e do problema descritos nas Seções 1 e 3.1 da documentação. |
 | 2 | Usuários e necessidade | Explicar como a falta de informação afeta a pessoa que procura um refúgio e a equipe responsável pelo acompanhamento ambiental. | Mariana | 50 segundos | Persona principal e trecho da jornada do usuário que representa a busca pelo refúgio. |
@@ -20,7 +20,7 @@ A versão consolidada da apresentação está disponível no [Figma Slides](http
 | 8 | Uso seguro e descarte | Resumir os cuidados de uso e as orientações para o descarte dos principais componentes, com atenção especial às baterias e aos resíduos eletrônicos. | Mariana | 50 segundos | Trechos do manual de instruções e quadro de riscos do descarte incorreto. |
 | 9 | Síntese e encerramento | Retomar a contribuição do Solaris para o acompanhamento dos refúgios, reconhecer os limites atuais e concluir com o próximo avanço esperado. | Mariana | 1 minuto e 10 segundos | Síntese visual com contribuição, estado atual e próximo passo da solução. |
 
-O tempo de referência total é de dez minutos. Mariana conduz aproximadamente quatro minutos e quarenta segundos, enquanto William conduz aproximadamente cinco minutos e vinte segundos. A divisão concentra a narrativa do problema, do valor público, do uso seguro e do encerramento com Mariana, e a explicação técnica, a demonstração e as evidências de teste com William. As transições devem acontecer apenas depois da parte 3 e da parte 7, para evitar trocas frequentes e repetição de conteúdo.
+Os tempos por parte na tabela somam a meta inicial de dez minutos; eles não foram medidos separadamente no ensaio. A passagem completa registrada no [ensaio da Sprint 4](registro-ensaio-apresentacao-sprint4.md) durou 12 minutos e não gerou ajustes nos slides, nas falas ou nas transições. Por isso, 12 minutos é a duração prevista da versão atual, no limite superior da faixa de 10 a 12 minutos orientada para a Review. A divisão concentra a narrativa do problema, do valor público, do uso seguro e do encerramento com Mariana, e a explicação técnica, a demonstração e as evidências de teste com William. As transições devem acontecer apenas depois da parte 3 e da parte 7, para evitar trocas frequentes e repetição de conteúdo.
 
 ## Fontes de preparação
 
