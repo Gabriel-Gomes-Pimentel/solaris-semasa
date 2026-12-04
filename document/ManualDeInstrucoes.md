@@ -381,7 +381,7 @@ Não aqueça nem molhe o sensor para forçar os outros estados.
 
 **Teste dos botões**
 
-1. Aperte o botão de **envio**, segure por cerca de 1 segundo e solte. **Esperado:** o Monitor Serial mostra `Entrada booleana estabilizada: true (pressionada)` e `Botao pressionado: envio imediato da leitura solicitado.` e, ao soltar, `Entrada booleana estabilizada: false (solta)`.
+1. Aperte o botão de **envio** e solte. **Esperado:** o Monitor Serial mostra `Entrada booleana estabilizada: true (pressionada)` e `Botao pressionado: envio imediato da leitura solicitado.` e, ao soltar, `Entrada booleana estabilizada: false (solta)`.
 2. Aperte o botão de **reinício** uma vez. **Esperado:** aparece `Botao de reset pressionado; reiniciando o ESP32.` e, em seguida, as mensagens de quando a placa é ligada.
 
 **Teste de falha do sensor**
@@ -538,7 +538,7 @@ Se os botões não tiverem etiqueta, confirme com a equipe qual é o de **envio*
 
 | Botão | Como apertar | O que acontece | Quando usar |
 | :--- | :--- | :--- | :--- |
-| **Envio** | Uma vez, segurando por cerca de 1 segundo | O dispositivo envia a leitura atual na hora, sem esperar os 30 segundos do envio normal. | Para conferir se uma leitura nova chega ao painel, por exemplo logo depois de ligar o dispositivo. |
+| **Envio** | Uma vez: apertar e soltar | O dispositivo envia a leitura atual na hora, sem esperar os 30 segundos do envio normal. | Para conferir se uma leitura nova chega ao painel, por exemplo logo depois de ligar o dispositivo. |
 | **Envio** | Várias vezes seguidas | O dispositivo envia no máximo uma leitura a cada 3 segundos. Os apertos extras não se acumulam: sai uma leitura na hora e, se houve outro aperto, mais uma 3 segundos depois da primeira. | Não é preciso apertar de novo: um aperto basta. |
 | **Envio** | Segurado | Sai um único envio, por mais tempo que o botão fique apertado. | Não é preciso segurar. |
 | **Reinício** | Uma vez | O dispositivo reinicia: as telas e as luzes se apagam por um instante, ele volta a medir a cada 2 segundos e se conecta de novo ao Wi-Fi e ao servidor. | Quando a luz amarela continua piscando (Seção 5.3) ou quando o dispositivo parece travado. |
