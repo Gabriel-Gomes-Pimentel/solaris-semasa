@@ -223,12 +223,14 @@ Siga os passos na ordem. Cada passo tem uma única ação. Os pinos são os usad
 
 6. Ligue um pino **GND** da placa à linha de terra da protoboard (a linha marcada com o sinal de menos). Todos os GND das próximas peças vão para essa linha.
 
+**Passo 6A.** Ligue o pino **3V3** da placa a outra linha da protoboard (a marcada com o sinal de mais). Será a **linha de 3V3**: cinco fios vão para ela (sensor AHT10, tela OLED, os dois botões e o módulo GPS), e a fileira do próprio pino não comporta tantos. **Nunca ligue essa linha ao pino 5V nem à linha de terra.**
+
 > 📷 *Foto pendente: GND da placa ligado à linha de terra.*
 
 **Sensor de temperatura e umidade (item 2)**
 
 7. Encaixe o sensor AHT10 na protoboard.
-8. Ligue o **VCC** do sensor ao pino **3V3** da placa.
+8. Ligue o **VCC** do sensor à **linha de 3V3** (passo 6A).
 9. Ligue o **GND** do sensor à linha de terra.
 10. Ligue o **SDA** do sensor ao **GPIO 22**.
 11. Ligue o **SCL** do sensor ao **GPIO 23**.
@@ -242,11 +244,13 @@ Siga os passos na ordem. Cada passo tem uma única ação. Os pinos são os usad
 14. Ligue o **SDA** da tela LCD ao **GPIO 22**, o mesmo do sensor. Use um furo da mesma fileira do fio do passo 10.
 15. Ligue o **SCL** da tela LCD ao **GPIO 23**, o mesmo do sensor. Use um furo da mesma fileira do fio do passo 11.
 
+> ⚠️ **Atenção com a tensão do LCD:** a tela LCD é alimentada pelo **5V** (passo 12), mas divide o SDA e o SCL (GPIO 22 e 23) com o sensor AHT10 e com a placa, que aceitam no máximo 3,3 V. Se o módulo do LCD tiver resistores de pull-up ligados ao seu VCC, o SDA e o SCL podem chegar a 5 V e danificar a placa. **Ainda não foi confirmado na bancada** se o módulo usado tem essa ligação. Até a confirmação, não ligue o cabo USB sem antes pedir à equipe que verifique o módulo.
+
 > 📷 *Foto pendente: tela LCD ligada.*
 
 **Tela OLED (item 5)**
 
-16. Ligue o **VDD** (ou VCC) da tela OLED ao pino **3V3** da placa.
+16. Ligue o **VDD** (ou VCC) da tela OLED à **linha de 3V3** (passo 6A).
 17. Ligue o **GND** da tela OLED à linha de terra.
 18. Ligue o **SDA** da tela OLED ao **GPIO 16**.
 19. Ligue o **SCK** (ou SCL) da tela OLED ao **GPIO 17**.
@@ -269,19 +273,19 @@ Cada LED tem duas pernas: a **mais longa** é a positiva e a mais curta vai para
 
 **Botões (item 20)**
 
-Os botões são ligados ao pino **3V3**. **Nunca ligue um botão ao pino 5V:** os pinos de entrada da placa aceitam no máximo 3,3 V, e 5 V podem danificá-la. Para o 3V3, use furos da mesma fileira do pino **3V3** da placa.
+Os botões são ligados à **linha de 3V3** (passo 6A). **Nunca ligue um botão ao pino 5V:** os pinos de entrada da placa aceitam no máximo 3,3 V, e 5 V podem danificá-la.
 
 27. Encaixe os dois botões na protoboard, separados um do outro. Um será o de **envio** e o outro, o de **reinício**.
-28. Ligue um lado do botão de **envio** ao pino **3V3**.
+28. Ligue um lado do botão de **envio** à **linha de 3V3** (passo 6A).
 29. Ligue o outro lado do botão de **envio** ao **GPIO 27**.
-30. Ligue um lado do botão de **reinício** ao pino **3V3**.
+30. Ligue um lado do botão de **reinício** à **linha de 3V3** (passo 6A).
 31. Ligue o outro lado do botão de **reinício** ao **GPIO 14**.
 
 > 📷 *Foto pendente: botões de envio e de reinício ligados.*
 
 **Módulo GPS (item 3)**
 
-32. Ligue o **VCC** do módulo GPS ao pino **3V3** da placa.
+32. Ligue o **VCC** do módulo GPS à **linha de 3V3** (passo 6A).
 33. Ligue o **GND** do módulo GPS à linha de terra.
 34. Ligue o **TX** do módulo GPS ao **GPIO 19**.
 35. Ligue o **RX** do módulo GPS ao **GPIO 18**.
@@ -308,10 +312,11 @@ Faça a conferência com o **cabo USB desconectado**. Marque cada item depois de
 - [ ] A placa está bem encaixada na protoboard, sem pinos tortos (passo 4).
 - [ ] A antena Wi-Fi está firme no conector da placa (passo 5).
 - [ ] Um pino **GND** da placa chega à linha de terra da protoboard (passo 6).
+- [ ] O pino **3V3** da placa chega à linha de 3V3 da protoboard, sem encostar na linha de terra (passo 6A).
 
 **Sensor AHT10**
 
-- [ ] **VCC** no pino **3V3** (passo 8).
+- [ ] **VCC** na **linha de 3V3** (passo 8).
 - [ ] **GND** na linha de terra (passo 9).
 - [ ] **SDA** no **GPIO 22** (passo 10).
 - [ ] **SCL** no **GPIO 23** (passo 11).
@@ -325,7 +330,7 @@ Faça a conferência com o **cabo USB desconectado**. Marque cada item depois de
 
 **Tela OLED**
 
-- [ ] **VDD** (ou VCC) no pino **3V3** (passo 16).
+- [ ] **VDD** (ou VCC) na **linha de 3V3** (passo 16).
 - [ ] **GND** na linha de terra (passo 17).
 - [ ] **SDA** no **GPIO 16** (passo 18).
 - [ ] **SCK** (ou SCL) no **GPIO 17** (passo 19).
@@ -338,10 +343,10 @@ Faça a conferência com o **cabo USB desconectado**. Marque cada item depois de
 
 **Botões e GPS**
 
-- [ ] Botão de **envio**: um lado no pino **3V3** e o outro no **GPIO 27** (passos 28 e 29).
-- [ ] Botão de **reinício**: um lado no pino **3V3** e o outro no **GPIO 14** (passos 30 e 31).
+- [ ] Botão de **envio**: um lado na **linha de 3V3** e o outro no **GPIO 27** (passos 28 e 29).
+- [ ] Botão de **reinício**: um lado na **linha de 3V3** e o outro no **GPIO 14** (passos 30 e 31).
 - [ ] **Nenhum botão** está ligado ao pino **5V**.
-- [ ] **VCC** do GPS no pino **3V3** (passo 32).
+- [ ] **VCC** do GPS na **linha de 3V3** (passo 32).
 - [ ] **GND** do GPS na linha de terra (passo 33).
 - [ ] **TX** do GPS no **GPIO 19** (passo 34).
 - [ ] **RX** do GPS no **GPIO 18** (passo 35).
@@ -351,20 +356,22 @@ Faça a conferência com o **cabo USB desconectado**. Marque cada item depois de
 
 - [ ] Não há fio solto, nem duas pontas de metal encostando uma na outra.
 - [ ] Não há nenhuma fonte de energia ligada ao circuito, nem o cabo USB.
+- [ ] Sem o HC-SR04, o **GPIO 26** (ECHO) fica ligado à linha de terra durante o teste (passo 1 da Seção 2.5.2).
 
 #### 2.5.2. Teste inicial
 
-O programa **v04** precisa estar gravado na placa antes do teste (a gravação do programa é assunto da Seção 3). Para este teste não é preciso ter Wi-Fi nem o servidor do Solaris.
+O programa **v04** precisa estar gravado na placa antes do teste. A gravação do programa ainda não está descrita neste manual (a Seção 3 está em preenchimento), então peça a gravação à equipe responsável. Para este teste não é preciso ter Wi-Fi nem o servidor do Solaris.
 
 **Como ligar**
 
-1. Ligue o cabo USB na placa e no computador.
-2. No computador, abra o **Monitor Serial** (a janela do programa de gravação que mostra as mensagens da placa) na velocidade de **115200 baud**.
-3. Espere cerca de 10 segundos e compare o que aparece com o resultado esperado.
+1. Sem o HC-SR04, ligue o **GPIO 26** (o pino ECHO do sensor, que fica solto) à linha de terra com um fio, ainda com o cabo USB desconectado. Sem isso, o pino pode captar ruído e ligar as telas sem ninguém por perto. Retire esse fio quando o HC-SR04 for ligado.
+2. Ligue o cabo USB na placa e no computador.
+3. No computador, abra o **Monitor Serial** (a janela do programa de gravação que mostra as mensagens da placa) na velocidade de **115200 baud**.
+4. Espere cerca de 10 segundos e compare o que aparece com o resultado esperado.
 
 **Resultado esperado**
 
-* **Monitor Serial, ao ligar:** aparecem `Monitor climatico iniciado.`, `GPS configurado para 9600 baud.`, `Entrada booleana no GPIO 27`, `Botao de reset no GPIO 14`, `AHT10 inicializado em 0x38.`, a mensagem de que o LCD foi encontrado (em `0x27` ou `0x3F`) e a de que o OLED foi encontrado (em `0x3C` ou `0x3D`). Se a placa foi gravada sem os dados de rede, também aparece `MQTT desativado`, o que é normal neste teste. Se as mensagens do início passarem antes de o Monitor Serial abrir, aperte o botão de reinício.
+* **Monitor Serial, ao ligar:** aparecem, nesta ordem, a mensagem de que o LCD foi encontrado (em `0x27` ou `0x3F`), `AHT10 inicializado em 0x38.`, a de que o OLED foi encontrado (em `0x3C` ou `0x3D`), `Monitor climatico iniciado.`, `GPS configurado para 9600 baud.`, `Sensor ultrassonico: TRIG GPIO 25, ECHO GPIO 26`, `Entrada booleana no GPIO 27` e `Botao de reset no GPIO 14`. Se a placa foi gravada sem os dados de rede, também aparece `MQTT desativado`, o que é normal neste teste. Se as mensagens do início passarem antes de o Monitor Serial abrir, aperte o botão de reinício.
 * **Monitor Serial, durante o uso:** a cada 2 segundos aparece uma linha com `Temperatura`, `Umidade` e `Estado`. O estado é `CONFORTAVEL` com temperatura abaixo de 29 °C e umidade a partir de 40%, `ATENCAO` com temperatura a partir de 29 °C ou umidade abaixo de 40%, sem condição grave, e `GRAVE` com temperatura a partir de 32 °C ou umidade abaixo de 30%.
 * **Sensor de presença:** sem o HC-SR04 ligado, aparecem blocos `ULTRASSOM` com `Sem eco detectado`. Isso é esperado.
 * **Telas e luzes:** sem o HC-SR04, o LCD e o OLED ficam apagados e os LEDs de nível não acendem. Isso é esperado e não indica erro na montagem.
@@ -397,7 +404,7 @@ A montagem passa neste teste quando todos os itens da conferência estão marcad
 * **`Falha na leitura do AHT10.` com o sensor encaixado:** confira os passos 8 a 11 e se o sensor está bem encaixado.
 * **O LED amarelo não pisca no teste de falha:** confira se a perna mais longa está do lado do resistor, se o GPIO é o 2 e se a outra perna chega à linha de terra (passos 23 e 24).
 * **Um botão não gera mensagem:** confira os passos 27 a 31 e se os dois fios estão em lados do botão que ficam separados quando ele está solto.
-* **A placa reinicia sozinha ou não para de reiniciar:** desligue o cabo USB e confira o botão de reinício (passos 30 e 31). Os dois fios não podem estar em lados do botão que já ficam unidos quando ele está solto.
+* **A placa reinicia sozinha ou não para de reiniciar:** desligue o cabo USB e confira o botão de reinício (passos 30 e 31). As causas mais prováveis são um **fio solto** ou encostando no **GPIO 14**, e um **curto entre a linha de 3V3 e a linha de terra**. Um botão que já está apertado ou com os dois lados unidos ao ligar a placa não reinicia sozinho, porque o programa lê o estado inicial.
 * **Mensagem `GPS sem dados UART`:** confira os passos 32 a 35, principalmente se o TX do módulo está no GPIO 19 e o RX no GPIO 18.
 * **Letras estranhas no Monitor Serial:** confira se a velocidade está em 115200 baud.
 * **O problema continua:** consulte a Seção 7 e peça ajuda à equipe responsável, informando o passo em que o problema apareceu e a mensagem do Monitor Serial.
@@ -467,9 +474,9 @@ As luzes de nível e as telas dependem do **sensor de presença HC-SR04** (item 
 **Para desligar**
 
 1. Retire o cabo USB da porta do computador.
-2. Confira se as telas e as luzes do dispositivo ficaram apagadas.
+2. Se a placa tiver um **LED de energia**, confira se ele apagou. **Telas e luzes apagadas não confirmam o desligamento**, porque o programa já as apaga quando não há ninguém a até 1 metro. Sem o LED de energia, não é possível confirmar o desligamento pelas luzes nem pelas telas.
 
-Não é preciso fazer mais nada antes de retirar o cabo. O botão de reinício **não desliga** o dispositivo: ele apenas o liga de novo desde o começo (Seção 5.4). Enquanto o dispositivo está desligado, nenhuma leitura é feita.
+Esse passo vale para a montagem alimentada **somente pelo cabo USB**. Se a montagem tiver a linha de bateria, retirar o cabo USB **não desliga** o dispositivo: siga o item 1 da Seção 2.3 (tirar o cabo da tomada, desligar a chave ON-OFF e retirar as baterias). O botão de reinício **não desliga** o dispositivo: ele apenas o liga de novo desde o começo (Seção 5.4). Enquanto o dispositivo está desligado, nenhuma leitura é feita.
 
 ### 5.2. O que cada luz significa
 
