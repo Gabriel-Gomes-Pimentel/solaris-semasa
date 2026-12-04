@@ -32,6 +32,7 @@
 | 01/12/2026 | 0.18 | Arthur Augusto Proença Gonçalves | Como ligar e desligar o dispositivo, significado das luzes (Tabela 5) e ações em caso de erro na Seção 5; as tabelas seguintes foram renumeradas (as antigas Tabelas 5, 6 e 7 passam a ser 6, 7 e 8) |
 | 02/12/2026 | 0.19 | Arthur Augusto Proença Gonçalves | Uso dos botões de envio e de reinício (Tabela 6) e o que cada tela mostra (Tabela 7 e Figuras 3 e 4) na Seção 5; as tabelas seguintes foram renumeradas (as antigas Tabelas 6, 7 e 8 passam a ser 8, 9 e 10) |
 | 03/12/2026 | 0.20 | Arthur Augusto Proença Gonçalves | Leitura do dashboard (Tabela 8 e Figuras 5 e 6) e alertas do sistema com o que fazer (Tabela 9 e Figura 7) na Seção 5; as tabelas seguintes foram renumeradas (as antigas Tabelas 8, 9 e 10 passam a ser 10, 11 e 12) |
+| 04/12/2026 | 0.21 | Arthur Augusto Proença Gonçalves | Problemas comuns na operação, com causa provável e solução (Tabela 10), e quando chamar a equipe na Seção 5; as tabelas seguintes foram renumeradas (as antigas Tabelas 10, 11 e 12 passam a ser 11, 12 e 13) |
 
 ---
 
@@ -443,7 +444,7 @@ Descreva passo a passo como configurar os dispositivos IoT utilizando os equipam
 
 ## 5. Guia de Operação
 
-> **Estado:** ligar, desligar, interpretar as luzes, usar os botões e ler as telas foram escritos na Sprint 4, a partir do programa **sprint-04_esp32_v04**. Nos testes dessa versão, o LED amarelo piscando e as duas telas na falha do sensor foram observados em 30/11/2026. As cores de cada nível e o funcionamento dos botões ainda precisam ser conferidos na bancada com essa versão, e as fotos das luzes serão incluídas depois. A leitura do dashboard e dos alertas (Seções 5.6 e 5.7) foi escrita a partir do código do dashboard e do registro do alerta de manutenção (card #251). O envio automático do alerta por e-mail e por push ainda não existe (card #256), e as imagens do dashboard são do projeto de telas, com dados simulados.
+> **Estado:** ligar, desligar, interpretar as luzes, usar os botões e ler as telas foram escritos na Sprint 4, a partir do programa **sprint-04_esp32_v04**. Nos testes dessa versão, o LED amarelo piscando e as duas telas na falha do sensor foram observados em 30/11/2026. As cores de cada nível e o funcionamento dos botões ainda precisam ser conferidos na bancada com essa versão, e as fotos das luzes serão incluídas depois. A leitura do dashboard e dos alertas (Seções 5.6 e 5.7) foi escrita a partir do código do dashboard e do registro do alerta de manutenção (card #251). Os problemas comuns (Seção 5.8) vêm dos testes do protótipo de 30/11/2026 e do código do programa v04. O envio automático do alerta por e-mail e por push ainda não existe (card #256), e as imagens do dashboard são do projeto de telas, com dados simulados.
 
 > 📌 **Cronograma de Preenchimento:**
 > * **Entrega Oficial e Consolidada:** Sprint 4.
@@ -644,6 +645,30 @@ O sistema avisa de duas formas: **no próprio dashboard**, com selos, faixas ver
 
 **Aviso por e-mail e por notificação no celular.** O alerta de manutenção foi definido para sair pelos **dois canais ao mesmo tempo**, para o caso de um falhar: e-mail e notificação push no navegador do celular, sem aplicativo novo. Ele dispara **uma vez a cada mudança de status**, para **sem comunicação** ou **falha de sensor**, e não se repete enquanto o status continuar o mesmo. O texto diz o refúgio, o motivo e o horário, sem dado pessoal, chave ou informação de rede. Se um canal falhar, o outro segue e a leitura continua sendo gravada. Em 27/11/2026, um e-mail e uma notificação de teste, enviados à mão, chegaram ao celular. **O envio automático ainda não foi feito (card #256)**, e até lá a equipe precisa abrir o dashboard para ver as situações da Tabela 9. Ao receber o aviso, confirme o status no dashboard antes de agir.
 
+### 5.8. Problemas comuns e o que fazer
+
+Antes de tudo, **desligue o cabo USB** se for mexer em algum fio. A **Tabela 10** reúne os problemas que apareceram nos testes do protótipo, com a causa mais provável e o que a pessoa pode conferir sozinha. As situações do dashboard estão na Seção 5.7.
+
+**Tabela 10 – Problemas comuns, causa provável e solução**
+
+| Problema | Causa provável | O que fazer |
+| :--- | :--- | :--- |
+| **Telas e luzes apagadas** | Não há ninguém a até 1 metro do sensor de presença. As telas ligam só com presença e apagam cerca de 5 segundos depois que a pessoa se afasta (Seção 5.1). Também pode faltar energia ou o HC-SR04 não estar ligado. | Fique a até 1 metro do sensor. Confira se o cabo USB está firme e se a placa tem LED de energia e ele está aceso. Se as telas continuarem apagadas com alguém por perto, abra o Monitor Serial (Seção 2.5.2): se as linhas de `Temperatura` e `Umidade` aparecem a cada 2 segundos, o dispositivo está medindo e o problema é só a presença. |
+| **Luz amarela piscando e LCD com `FALHA SENSOR`** | O sensor de temperatura e umidade (AHT10) não respondeu: fio solto no SDA (GPIO 22) ou no SCL (GPIO 23), ou sensor mal encaixado. | Desligue o USB, confira os passos 8 a 11 da Seção 2.4 e religue. O Monitor Serial mostra `Falha na leitura do AHT10.` a cada 2 segundos enquanto a falha durar. Com o sensor firme no lugar, as leituras voltam e a luz amarela para de piscar. |
+| **LCD parado, com valores antigos, ou `LCD nao encontrado`** | Fio solto no SDA ou no SCL. O LCD e o sensor usam os mesmos fios, e soltar um deles pode desligar os dois. | Desligue o USB, confira os passos 10, 11, 14 e 15 da Seção 2.4 e religue. |
+| **O refúgio aparece como Sem comunicação no dashboard** | O dispositivo não está chegando ao servidor: servidor desligado, computador do servidor em outra rede, Wi-Fi errado ou porta 1883 bloqueada. No Monitor Serial, aparece `Falha MQTT, codigo: -2` a cada poucos segundos. | Confira se a janela do servidor está aberta, se o computador do servidor e o dispositivo estão na mesma rede de 2,4 GHz e se o endereço do servidor no `mqtt_config.h` é o do computador (Seção 4.1). Quando o servidor volta, o dispositivo reconecta **sem reiniciar**. |
+| **A leitura no dashboard está parada ou "Desatualizada"** | O dispositivo envia a cada 30 segundos, e o dashboard relê o banco a cada 10 segundos: uma leitura nova pode levar até cerca de 40 segundos. Se passar de 1 minuto, falta comunicação. | Espere 1 minuto. Aperte o botão de **envio** (Seção 5.4) e veja se a leitura aparece. No Monitor Serial, `MQTT publicado` seguido de `MQTT recebido` com `"situacao":"registrada"` mostra que a leitura chegou ao banco. |
+| **Leituras faltando no histórico** | O dispositivo não guarda leituras enquanto não consegue enviar. As leituras do período em que o servidor ficou desligado **se perdem** e não são reenviadas. | Não há como recuperá-las. Ligue o servidor de novo: o envio volta ao normal. |
+| **Fica em `Tentando conectar ao Wi-Fi...`** | Nome ou senha da rede errados, rede de 5 GHz ou dispositivo longe do roteador. O dispositivo não tem luz nem tela que mostre a falta de Wi-Fi. | Confira o `mqtt_config.h` e a Seção 1.2 e use uma rede de 2,4 GHz. Para ver essa mensagem, use o Monitor Serial. |
+| **`Falha MQTT, codigo: 4` ou `5`** | O servidor recusou o dispositivo: código ou chave errados, ou a chave foi trocada no painel. | Gere uma chave nova no painel, grave de novo (Seção 4.1) e espere alguns minutos se houve muitas recusas seguidas, porque o servidor bloqueia o endereço depois de 10 recusas em 5 minutos. |
+| **O botão de envio não parece funcionar** | O dispositivo não mostra nada nas telas ao apertar o botão. O envio só sai com Wi-Fi e servidor, e o aperto pode se perder se o dispositivo estiver tentando reconectar. | Veja no Monitor Serial a linha `Botao pressionado: envio imediato da leitura solicitado.` Se não aparecer, aperte de novo e confira os passos 27 a 29 da Seção 2.4. |
+| **A placa reinicia sozinha** | Fio solto ou encostando no GPIO 14, ou curto entre a linha de 3V3 e a de terra (Seção 2.5.3). | Desligue o USB e confira o botão de reinício e a linha de 3V3 (passos 6A, 30 e 31). |
+| **GPS sem posição (`aguardando posicao valida`)** | Em ambiente fechado, o GPS pode não achar satélites. | É esperado e não impede o resto do funcionamento. Uma posição válida ainda não foi demonstrada nos testes do protótipo. |
+
+*Fonte: Autoria própria (2026), com base nos testes do protótipo de 30/11/2026 (CT30, CT31 e CT32) e no programa sprint-04_esp32_v04.*
+
+**Quando chamar a equipe.** Peça ajuda à equipe responsável pelo Solaris quando o problema continuar depois de **reiniciar o dispositivo** e de conferir a linha da Tabela 10, ou quando houver aquecimento, cheiro de queimado ou fumaça (nesse caso, desligue o cabo USB antes). Informe o **código do dispositivo**, o **horário**, o que o dashboard mostra, a **mensagem do Monitor Serial** e o que já foi conferido. **Nunca envie a senha do Wi-Fi nem a chave do dispositivo** na mensagem. O canal de contato (e-mail ou telefone) ainda não está definido e deve ser preenchido na entrega do manual à SEMASA.
+
 ---
 
 ## 6. Como Descartar Este Dispositivo
@@ -659,11 +684,11 @@ O dispositivo combina componentes eletrônicos, duas baterias, cabos e, quando e
 
 Antes de iniciar a desmontagem, desligue a chave ON-OFF, desconecte o cabo da tomada e retire o cabo USB. Não toque nos componentes nem remova conexões enquanto houver alimentação pela rede elétrica ou pelo USB. Depois de desconectar essas duas fontes, retire as duas baterias e mantenha os terminais delas afastados de objetos metálicos. As baterias também alimentam o circuito e, por isso, o aparelho não está seguro para desmontagem apenas por ter sido retirado da tomada e do USB.
 
-Com todas as fontes de energia desconectadas, separe os componentes sem quebrar placas, perfurar as baterias, esmagar peças ou puxar cabos pelos fios. A Tabela 10 apresenta o encaminhamento de cada grupo de materiais do dispositivo. Caso uma peça esteja deformada, aquecida, vazando ou com sinais de dano, interrompa o manuseio e mantenha-a isolada até receber orientação do ponto de coleta responsável.
+Com todas as fontes de energia desconectadas, separe os componentes sem quebrar placas, perfurar as baterias, esmagar peças ou puxar cabos pelos fios. A Tabela 11 apresenta o encaminhamento de cada grupo de materiais do dispositivo. Caso uma peça esteja deformada, aquecida, vazando ou com sinais de dano, interrompa o manuseio e mantenha-a isolada até receber orientação do ponto de coleta responsável.
 
-A Tabela 10 reúne os materiais da montagem atual do Solaris, com os mesmos números de item da Tabela 1 da Seção 1.1, e os separa em quatro grupos que pedem cuidados diferentes no descarte. Para cada material, a tabela indica do que ele é feito, a vida útil estimada, o método de descarte e o risco de descartá-lo de forma incorreta.
+A Tabela 11 reúne os materiais da montagem atual do Solaris, com os mesmos números de item da Tabela 1 da Seção 1.1, e os separa em quatro grupos que pedem cuidados diferentes no descarte. Para cada material, a tabela indica do que ele é feito, a vida útil estimada, o método de descarte e o risco de descartá-lo de forma incorreta.
 
-<p align="center">Tabela 10 – Materiais do dispositivo, vida útil e método de descarte</p>
+<p align="center">Tabela 11 – Materiais do dispositivo, vida útil e método de descarte</p>
 
 | Grupo | Material (item da Tabela 1) | Vida útil estimada | Método de descarte | Risco do descarte incorreto |
 | :--- | :--- | :--- | :--- | :--- |
@@ -691,9 +716,9 @@ A Tabela 10 reúne os materiais da montagem atual do Solaris, com os mesmos núm
 
 <p align="center">Fonte: Autoria própria (2026), com base na Tabela 1 da Seção 1.1 deste manual e nas fontes citadas.</p>
 
-A Tabela 11 resume os riscos que exigem mais atenção durante a retirada e o descarte dos materiais. Ela complementa a Tabela 10 ao relacionar cada situação de descarte incorreto com uma consequência compreensível, sem substituir as orientações específicas de acondicionamento e entrega.
+A Tabela 12 resume os riscos que exigem mais atenção durante a retirada e o descarte dos materiais. Ela complementa a Tabela 11 ao relacionar cada situação de descarte incorreto com uma consequência compreensível, sem substituir as orientações específicas de acondicionamento e entrega.
 
-<p align="center">Tabela 11 – Riscos do descarte incorreto dos materiais do dispositivo</p>
+<p align="center">Tabela 12 – Riscos do descarte incorreto dos materiais do dispositivo</p>
 
 | Nível de atenção | Materiais relacionados | Situação de descarte incorreto | Possível consequência |
 | :--- | :--- | :--- | :--- |
@@ -706,7 +731,7 @@ A Tabela 11 resume os riscos que exigem mais atenção durante a retirada e o de
 
 <p align="center">Fonte: Autoria própria (2026), com base em Samsung SDI ([s.d.]b), United States Environmental Protection Agency (2026), World Health Organization (2024) e Mean Well ([s.d.]).</p>
 
-Em Santo André, o destino de cada parte depende do grupo de material da Tabela 10. Os resíduos eletroeletrônicos reúnem os grupos Placa e módulos eletrônicos, Alimentação pela tomada e pelo USB e Sinalização, montagem e botão, além do regulador T8L05 e do diodo zener. Eles podem ser entregues nas Estações de Coleta do SEMASA ou no ecoponto exclusivo para resíduos eletrônicos do Atrium Shopping, na Rua Giovanni Battista Pirelli, 155, Vila Homero Thon (SEMASA, [s.d.]a).
+Em Santo André, o destino de cada parte depende do grupo de material da Tabela 11. Os resíduos eletroeletrônicos reúnem os grupos Placa e módulos eletrônicos, Alimentação pela tomada e pelo USB e Sinalização, montagem e botão, além do regulador T8L05 e do diodo zener. Eles podem ser entregues nas Estações de Coleta do SEMASA ou no ecoponto exclusivo para resíduos eletrônicos do Atrium Shopping, na Rua Giovanni Battista Pirelli, 155, Vila Homero Thon (SEMASA, [s.d.]a).
 
 As baterias seguem outro caminho. Desde 1º de outubro de 2018, as Estações de Coleta do SEMASA não recebem pilhas e baterias, que devem ser levadas aos postos da Green Eletron, entidade dos fabricantes que recebe esse material gratuitamente na cidade (SEMASA, [s.d.]b). Os dois tipos de resíduo também podem ser devolvidos ao comerciante ou ao distribuidor, que, com os fabricantes e os importadores, deve manter a logística reversa de pilhas, baterias e produtos eletroeletrônicos (BRASIL, 2010). Como os pontos de recebimento podem mudar, confira os endereços e os horários nas páginas do SEMASA e da Green Eletron antes de sair com o material.
 
@@ -724,7 +749,7 @@ Com este plano, a equipe do SEMASA consegue retirar um dispositivo de operação
 
 Liste as situações de falha mais comuns da sua solução (tais como falta de conectividade, falta de bateria, componente inoperante etc.) e indique ações para solução desses problemas.
 
-<p align="center">Tabela 12 – Problemas comuns e soluções</p>
+<p align="center">Tabela 13 – Problemas comuns e soluções</p>
 
 | # | Problema | Possível Solução |
 | :---: | :--- | :--- |
