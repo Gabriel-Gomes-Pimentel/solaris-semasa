@@ -56,7 +56,7 @@ O código não registra o motivo da mudança, e por isso este levantamento não 
 
 ## Uso deste levantamento
 
-As seis necessidades da Tabela 1 servem de base para as novas User Stories, numeradas a partir da US-12. Cada nova US deve manter a persona, a necessidade e o benefício da tabela e citar os RF que a atendem. Onde a tabela diz que não há RF, o requisito precisa ser criado na Seção 3.3.1 ou a US precisa explicar por que fica sem ele. A N1, a N2 e a N3 continuam sujeitas às restrições do TAPI: nenhuma pode coletar dado pessoal, apresentar o aviso como alerta oficial ou acionar a reposição automática de água.
+As seis necessidades da Tabela 1 servem de base para as novas User Stories, numeradas a partir da US-12. As US criadas, da US-12 à US-17, estão listadas em indice-novas-user-stories.md, nesta mesma pasta. Cada nova US deve manter a persona, a necessidade e o benefício da tabela e citar os RF que a atendem. Onde a tabela diz que não há RF, o requisito precisa ser criado na Seção 3.3.1 ou a US precisa explicar por que fica sem ele. A N1, a N2 e a N3 continuam sujeitas às restrições do TAPI: nenhuma pode coletar dado pessoal, apresentar o aviso como alerta oficial ou acionar a reposição automática de água.
 
 ## Referências
 
