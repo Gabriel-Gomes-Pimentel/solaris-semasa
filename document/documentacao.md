@@ -988,11 +988,11 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 ### 3.3.6. Arquitetura do Protótipo(sprint 4)	
 
-_Vídeo de explicação sobre a arquitetura do protótipo físico: (coloque aqui o link do vídeo)_
-
 &emsp;Esta seção descreve o protótipo do Solaris pelo ponto de vista de tecnologia do RM-ODP, apresentado na metodologia. Esse ponto de vista trata da escolha das tecnologias que implementam o sistema (INTERNATIONAL TELECOMMUNICATION UNION, 1997, seção 6.2.2). Segundo a norma, a especificação de tecnologia descreve a implementação como uma configuração de objetos de tecnologia, que são os componentes de hardware e de software, lista os padrões usados e identifica os pontos do sistema real em que um teste pode observar o comportamento (INTERNATIONAL TELECOMMUNICATION UNION, 1997, seção 8.6). No protótipo, os objetos de tecnologia são a placa, os sensores, as telas, os LEDs, as bibliotecas do firmware, o broker, o banco e as interfaces. Os padrões são protocolos como I2C, UART, Wi-Fi e MQTT. Os pontos de observação são o Monitor Serial, as telas, os LEDs e o terminal do servidor, que os casos de teste da Seção 3.4 usam para registrar cada resultado.
 
 &emsp;A Seção 3.3.5 mostra o que cada bloco faz e como a medição chega à gestão e à população, sem depender do modelo de cada peça. Esta seção usa os mesmos blocos e acrescenta o que só a visão de tecnologia informa, que é o modelo de cada componente, a versão de cada programa, os pinos, os endereços e os protocolos das ligações e os tempos definidos no firmware. Assim, quem precisar trocar uma peça ou repetir um teste encontra aqui o produto exato e o valor que deve conferir.
+
+&emsp;O vídeo de explicação da arquitetura do protótipo, com 8 minutos, percorre a Figura 13 e os componentes da Tabela 14, a função do microcontrolador, dos sensores, dos displays e dos LEDs, o broker MQTT, o dashboard e o app, as ligações com fio e sem fio com o protocolo de cada uma, as mensagens MQTT enviadas e recebidas pelo ESP32 e uma interação completa, do botão até a tela. Ele está disponível no Google Drive, com acesso por link: [vídeo da arquitetura do protótipo](https://drive.google.com/file/d/1nAD09d_67X2kKQVIpenQqaBI4ADiDa6b/view?usp=sharing).
 
 #### Diagrama de blocos na visão de tecnologia
 
