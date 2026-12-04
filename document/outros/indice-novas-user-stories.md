@@ -40,9 +40,9 @@ A Tabela 2 mostra os requisitos que cada nova US cita. O RF034, da US-16, o RF03
 | US-14 | RF020 a RF025, todos planejados | RN13, RN14, RN22 e RN23 | RNF04 |
 | US-15 | RF008, RF011 e RF012 | RN07 e RN29 | RNF08 |
 | US-16 | RF003, RF008, RF018 e RF034 | RN09, RN17 e RN20 | RNF04 |
-| US-17 | Nenhum. A necessidade é atendida pela Seção 6 do Manual de Instruções, e a criação de um RF fica para a revisão da Seção 3.3.1 | Nenhuma | Nenhum |
+| US-17 | Nenhum. A necessidade é atendida pela Seção 6 do Manual de Instruções e não é uma função da solução, como registra a Seção 3.3.1 | Nenhuma | Nenhum |
 
-A US-17 é a única sem RF, porque o descarte é atendido pelo Manual de Instruções e não é uma função da solução. As outras cinco têm RF na Seção 3.3.1, e a Matriz de Rastreabilidade da Seção 3.3.4 liga cada uma aos seus requisitos.
+A US-17 é a única sem RF, porque o descarte é atendido pelo Manual de Instruções e não é uma função da solução. As outras cinco têm RF na Seção 3.3.1, e a Matriz de Rastreabilidade da Seção 3.3.4 liga esses RF às regras de negócio e aos casos de teste.
 
 ## Referências
 
