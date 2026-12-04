@@ -323,7 +323,7 @@ O **Monitor Serial** mostra, no computador, as mensagens que o programa escreve 
 1. Com a placa ainda ligada no USB, abra **Ferramentas > Monitor Serial**.
 2. No canto do Monitor Serial, escolha a velocidade **115200 baud**.
 3. Para ver as mensagens desde o começo, aperte uma vez o botão **EN** da placa (ou tire e ponha o cabo USB). O programa reinicia.
-4. Confira as mensagens de partida. Cada peça encontrada escreve uma linha:
+4. Confira as mensagens de partida. Cada peça encontrada escreve uma linha, e depois o programa mostra os pinos do sensor de distância e dos dois botões:
 
 ```
 LCD 16x2 encontrado em 0x27
@@ -331,7 +331,9 @@ AHT10 inicializado em 0x38.
 OLED encontrado em 0x3C
 Monitor climatico iniciado.
 GPS configurado para 9600 baud.
+Sensor ultrassonico: TRIG GPIO 25, ECHO GPIO 26
 Entrada booleana no GPIO 27
+Botao de reset no GPIO 14
 ```
 
 O LCD também pode aparecer em `0x3F`, e o OLED em `0x3D`: o programa procura nos dois endereços.
@@ -345,7 +347,19 @@ GPS recebe dados, aguardando posicao valida.
 
 O estado pode ser `CONFORTAVEL`, `ATENCAO` ou `GRAVE`, os mesmos níveis das telas e das luzes. Não é alerta oficial. Alertas: Defesa Civil. Como diz a Tabela 1, o GPS ainda não demonstrou uma posição válida, então a linha do GPS pode continuar como "aguardando posicao valida" ou "sem dados UART".
 
-6. Se o `mqtt_config.h` ainda não foi preenchido, aparece também esta linha, e o dispositivo não envia as leituras:
+6. A cada 1,5 segundo aparece também o bloco do sensor de distância, por exemplo:
+
+```
+--------- ULTRASSOM ---------
+Distancia: 85.3 cm
+Faixa: ate 1 metro
+Displays: LIGADOS
+-----------------------------
+```
+
+As telas e as luzes começam apagadas e só ligam quando alguém fica a até 1 m do sensor. Nessa hora aparece `Presenca detectada a ate 1 m: displays ligados.`. Sem ninguém perto por cerca de 5 segundos, elas apagam e aparece `Nenhuma pessoa a ate 1 m: displays desligados.`. A exceção é a falha do sensor de temperatura: a luz amarela pisca mesmo sem ninguém perto. Com nada a menos de cerca de 1,2 m, o bloco mostra `Distancia: Sem eco detectado`, o que é normal. Se essa linha continuar com a mão parada a um palmo do sensor, confira as ligações do sensor de distância (item 21 da Tabela 1).
+
+7. Se o `mqtt_config.h` ainda não foi preenchido, aparece também esta linha, e o dispositivo não envia as leituras:
 
 ```
 MQTT desativado: crie o mqtt_config.h (copie o mqtt_config.example.h).
