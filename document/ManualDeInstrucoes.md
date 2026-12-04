@@ -288,7 +288,7 @@ O firmware fica no repositório do projeto, no GitLab do Inteli: `https://git.in
 
 Não mude o nome da pasta nem o do arquivo `.ino`: o Arduino IDE só abre o programa se os dois tiverem o mesmo nome.
 
-A pasta `sprint-03_esp32_v03` tem a versão anterior, sem o sensor de distância (item 21 da Tabela 1) e com os botões ligados ao GND. Ela não serve para a montagem da Seção 2, em que os botões vão ao 3V3.
+A v04 foi testada na placa em 30/11/2026, nos casos CT27, CT30, CT31 e CT32 (Seção 3.4.3 da documentação). A pasta `sprint-03_esp32_v03` tem a versão anterior, sem o sensor de distância (item 21 da Tabela 1) e com o botão ligado ao GND. Não use essa pasta com este manual.
 
 #### Passo 2 – Criar o arquivo de configuração
 
