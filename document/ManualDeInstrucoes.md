@@ -35,6 +35,7 @@
 | 03/12/2026 | 0.21 | Kaylan Alexandre de Paula Sathler | Especificações técnicas (tensão, interface e faixa de medição) e fotos dos componentes externos na Seção 1.1, com a Figura 8 do sensor ultrassônico |
 | 03/12/2026 | 0.22 | Kaylan Alexandre de Paula Sathler | Seção 3.1: preparação do computador (Arduino IDE, pacote esp32, driver USB e bibliotecas do firmware) |
 | 03/12/2026 | 0.23 | Kaylan Alexandre de Paula Sathler | Seção 3.2: download do firmware v04, arquivo de configuração, gravação no ESP32, conferência no Monitor Serial e erros comuns de gravação |
+| 03/12/2026 | 0.24 | Kaylan Alexandre de Paula Sathler | Seção 4.1: servidor do Solaris como broker, chave do dispositivo, preenchimento do `mqtt_config.h` (Wi-Fi, endereço, porta e tópicos) e confirmação da conexão |
 
 ---
 
@@ -609,14 +610,133 @@ Com o arquivo preenchido, as linhas de conexão com o Wi-Fi e com o servidor est
 
 ## 4. Guia de Configuração
 
-> **Estado:** orientação do template, para quem escreve; será substituída na Sprint 4. Os passos de exemplo do template foram retirados, porque dizem que o dispositivo cria uma rede Wi-Fi própria para a configuração, e o do Solaris não cria: o Wi-Fi, o endereço do servidor e a chave são gravados no programa do dispositivo.
+O dispositivo do Solaris **não cria uma rede Wi-Fi própria** nem tem página de configuração. O nome e a senha do Wi-Fi, o endereço do servidor e a chave do dispositivo são escritos no arquivo `mqtt_config.h` e gravados junto com o programa, pelo computador (Seção 3.2). Para mudar qualquer um desses dados, é preciso editar o arquivo e gravar a placa de novo.
 
-> 📌 **Cronograma de Preenchimento:**
-> * **Entrega Oficial e Consolidada:** Sprint 4.
-> * **Refinamento Final:** Sprint 5.
+### 4.1. Rede Wi-Fi e servidor (broker MQTT)
 
-Descreva passo a passo como configurar os dispositivos IoT utilizando os equipamentos devidos (ex.: smartphone/computador acessando o servidor embarcado ou a página na nuvem). Utilize fotografias, prints de tela e/ou desenhos técnicos para ilustrar o processo de configuração.
+O **broker MQTT** é o servidor que recebe as mensagens do dispositivo. No Solaris, o broker é o próprio **servidor do Solaris** (Tabela 3). Antes de começar, confira os requisitos da rede e do broker na Seção 1.2: rede de **2,4 GHz**, com senha, sem página de login e com internet.
 
+Separe estas informações:
+
+* o **nome da rede Wi-Fi** (SSID) e a **senha**;
+* o **endereço do broker**, que o Passo 1 mostra como descobrir;
+* o **código do dispositivo**, no formato `RC-NN` (por exemplo, `RC-90`), igual ao cadastrado no painel;
+* a **chave do dispositivo**, gerada no painel (Passo 2).
+
+#### Passo 1 – Ligar o servidor do Solaris (equipe técnica)
+
+Nesta versão, o servidor roda em modo de teste, em um computador da mesma rede do dispositivo, sem conexão segura (Seção 1.2). Este passo é feito pela equipe técnica, no computador que vai ficar com o servidor.
+
+1. Instale o **Node.js 20.19 ou mais novo** e baixe o repositório como na Seção 3.2, Passo 1.
+2. Abra o **PowerShell** na pasta `src/servidor` e rode `npm install`.
+3. Copie o arquivo `.env.example` da pasta para um novo arquivo chamado `.env` e preencha:
+   * `SUPABASE_URL` e `SUPABASE_SECRET_KEY`: os dados de acesso ao banco. A equipe técnica passa esses valores por um meio privado, **nunca** pelo repositório nem por grupo de mensagens;
+   * `MQTT_PORTA=1883`, a porta do broker sem conexão segura;
+   * `HTTP_PORTA=3000`;
+   * `ACEITA_SEM_TLS=sim`, que liga o modo de teste sem conexão segura (TLS).
+4. Rode `npm run iniciar`. Devem aparecer as linhas `MQTT na porta 1883` e `API na porta 3000`. **Deixe essa janela aberta**: o servidor só funciona enquanto ela estiver aberta, e é nela que aparecem as conexões dos dispositivos.
+5. Descubra o endereço do computador na rede: em outra janela do PowerShell, rode `ipconfig` e anote o **Endereço IPv4** da rede Wi-Fi (por exemplo, `192.168.0.10`). Esse é o **endereço do broker**.
+6. Libere a porta 1883 no Firewall do Windows. Abra o PowerShell **como administrador** e rode:
+
+```powershell
+New-NetFirewallRule -DisplayName "Solaris MQTT (teste)" -Direction Inbound -Protocol TCP -LocalPort 1883 -Action Allow -Profile Private
+```
+
+Se o Windows tratar a rede como **Pública**, essa regra não vale. Nesse caso, use a regra abaixo, que libera só os aparelhos da mesma rede local:
+
+```powershell
+New-NetFirewallRule -DisplayName "Solaris MQTT (teste)" -Direction Inbound -Protocol TCP -LocalPort 1883 -Action Allow -Profile Any -RemoteAddress LocalSubnet
+```
+
+Quando o servidor deixar de ser usado nesse computador, remova a regra com `Remove-NetFirewallRule -DisplayName "Solaris MQTT (teste)"`.
+
+#### Passo 2 – Gerar a chave do dispositivo no painel
+
+Cada dispositivo tem uma **chave** própria, que funciona como a senha dele no servidor. Só a administração gera a chave. O acesso ao painel está na Seção 4.2 (será escrita no card #216).
+
+1. No painel, confira se o dispositivo está cadastrado em **Dispositivos**. Se não estiver, cadastre o refúgio e o dispositivo em **Cadastro**, com o código do dispositivo e um intervalo de envio de **30 segundos ou mais**.
+2. Abra **Dispositivos** e clique no código do dispositivo (por exemplo, `RC-90`).
+3. No quadro **Credencial**, clique em **Rotacionar chave** e depois em **Confirmar**.
+4. A chave aparece **uma única vez**. Clique em **Copiar chave** e cole a chave no `mqtt_config.h` (Passo 3).
+5. Só depois de colar, clique em **Já guardei, fechar**.
+
+Se a chave se perder, gere outra repetindo os passos acima. A chave anterior deixa de valer, e o dispositivo só volta a enviar depois de gravado com a chave nova.
+
+#### Passo 3 – Preencher o arquivo de configuração
+
+Abra o `mqtt_config.h` criado na Seção 3.2 (Passo 2). Ele aparece como uma aba no Arduino IDE. Troque os valores **entre aspas**, mantendo as aspas. O exemplo abaixo usa **valores fictícios**:
+
+```c
+#define WIFI_SSID "minha-rede-wifi"
+#define WIFI_PASSWORD "SENHA-DE-EXEMPLO"
+
+#define MQTT_BROKER_HOST "192.168.0.10"
+#define MQTT_BROKER_PORT 1883
+#define MQTT_DEVICE_ID "RC-90"
+#define MQTT_DEVICE_TOKEN "COLE-AQUI-A-CHAVE-DO-PAINEL"
+#define MQTT_TOPIC_PREFIX "solaris/dispositivos"
+
+#define FUSO_HORARIO "BRT3"
+```
+
+O que vai em cada linha:
+
+* `WIFI_SSID`: o nome da rede Wi-Fi, escrito exatamente como aparece no celular, com as mesmas letras maiúsculas e minúsculas.
+* `WIFI_PASSWORD`: a senha da rede Wi-Fi.
+* `MQTT_BROKER_HOST`: o endereço do broker, anotado no Passo 1 (item 5).
+* `MQTT_BROKER_PORT`: a porta do broker. Deixe **1883**, a mesma do `MQTT_PORTA` do servidor.
+* `MQTT_DEVICE_ID`: o código do dispositivo cadastrado no painel. Ele também é o "usuário" do dispositivo no servidor.
+* `MQTT_DEVICE_TOKEN`: a chave copiada no Passo 2, inteira.
+* `MQTT_TOPIC_PREFIX`: o começo do nome dos **tópicos**, os "endereços" das mensagens no broker. **Não mude.**
+* `FUSO_HORARIO`: o fuso de São Paulo (UTC−3). **Não mude.**
+
+O programa monta os tópicos sozinho, a partir do prefixo e do código do dispositivo:
+
+* publica as leituras em `solaris/dispositivos/<código>/leituras` (por exemplo, `solaris/dispositivos/RC-90/leituras`), a cada 30 segundos;
+* assina `solaris/dispositivos/<código>/confirmacao`, onde o servidor avisa que gravou a leitura.
+
+O servidor só aceita o dispositivo se o código e a chave baterem com o cadastro, e só aceita mensagens nesses dois tópicos, os do próprio dispositivo.
+
+Salve o arquivo (**Arquivo > Salvar**) e grave a placa de novo, como na Seção 3.2 (Passos 3 e 4).
+
+> **Broker definitivo.** Quando o servidor do Solaris for hospedado, a equipe de TI da SEMASA vai informar o novo endereço, que pode ser um nome (por exemplo, `broker.exemplo.invalid`) em vez de um número. A hospedagem ainda não foi decidida (Seção 1.2). A conexão segura (TLS, na porta 8883) também exige uma mudança no programa do dispositivo, que ainda não foi feita.
+
+#### Passo 4 – Confirmar a conexão
+
+1. Com a placa ligada no USB, abra o **Monitor Serial** a **115200 baud** (Seção 3.2, Passo 5) e aperte o botão **EN** da placa.
+2. Depois das mensagens de partida, devem aparecer estas linhas, nesta ordem (os números do exemplo são fictícios):
+
+```
+Tentando conectar ao Wi-Fi...
+Wi-Fi conectado. IP: 192.168.0.25
+Sincronizacao do relogio via NTP solicitada.
+Conectando ao broker MQTT 192.168.0.10:1883
+Conectado ao broker MQTT.
+Assinando solaris/dispositivos/RC-90/confirmacao
+```
+
+3. Confira se o endereço na linha `Conectando ao broker MQTT` é o do Passo 1. Se for outro, o programa gravado não é o que você preencheu.
+4. Cerca de 30 segundos depois, o dispositivo envia a primeira leitura e recebe a confirmação do servidor:
+
+```
+MQTT publicado em solaris/dispositivos/RC-90/leituras: {"id":"RC-90","temperatura_c":23.40,"umidade_pct":58.40,"coletada_em":"2026-12-03T10:15:00-03:00","estado_operacional":"em_operacao"}
+MQTT recebido em solaris/dispositivos/RC-90/confirmacao: {"situacao":"registrada","coletada_em":"2026-12-03T10:15:00-03:00"}
+```
+
+   Para não esperar os 30 segundos, aperte o botão do dispositivo (item 20 da Tabela 1): ele pede o envio na hora.
+
+5. Confira também a janela do servidor (Passo 1): devem aparecer `RC-90 conectou` e `RC-90: leitura registrada`. A tela OLED do dispositivo mostra só o rosto do nível de conforto e não indica a conexão.
+
+Com isso, o dispositivo está conectado. A conferência no painel está na Seção 4.2 (será escrita no card #216).
+
+#### Se a conexão não acontecer
+
+* **Depois de `Tentando conectar ao Wi-Fi...`, não aparece `Wi-Fi conectado`.** O nome ou a senha da rede estão errados, a rede é de 5 GHz ou o dispositivo está longe do roteador. Confira o `mqtt_config.h` e a Seção 1.2.
+* **Aparece `Falha MQTT, codigo: -2`.** O dispositivo não encontrou o broker: endereço errado, servidor desligado, porta bloqueada no firewall ou rede que isola os aparelhos entre si. Confira o Passo 1. Se tudo estiver certo, peça à equipe de TI outra rede ou use outra rede de 2,4 GHz (Seção 1.2).
+* **Aparece `Falha MQTT, codigo: 4` ou `Falha MQTT, codigo: 5`.** O servidor recusou o dispositivo: código ou chave errados, ou a chave foi trocada no painel. Gere uma chave nova (Passo 2) e grave de novo. Depois de 10 recusas em 5 minutos, o servidor bloqueia o endereço do dispositivo: desligue o dispositivo, corrija a chave e espere alguns minutos ou peça à equipe técnica para reiniciar o servidor.
+* **Aparece `Publicacao MQTT aguardando sincronizacao do horario.`** O dispositivo ainda não acertou o relógio pela internet e só envia leituras com data e hora. Confira se a rede tem acesso à internet (Seção 1.2).
+* **A janela do servidor não mostra nenhuma linha quando o dispositivo liga.** O dispositivo não está chegando ao computador. Confira a rede, o endereço do broker e o firewall (Passo 1).
+* **A janela do servidor mostra `leitura descartada`.** O banco recusou a leitura: a data está fora do aceito ou algum valor foi recusado pelo banco. A causa mais provável é o relógio do dispositivo, que não acertou a hora. Confira o acesso à internet.
 
 ---
 
