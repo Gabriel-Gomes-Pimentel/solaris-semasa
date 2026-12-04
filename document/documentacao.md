@@ -1597,6 +1597,41 @@ sequenceDiagram
 
 &emsp;O caso passou. No aperto das 15:35:26, o ESP32 reiniciou uma vez, reconectou ao broker às 15:35:29 e teve a primeira leitura depois do reinício confirmada pelo servidor às 15:35:58. Com o botão segurado a partir das 15:36:19, houve um único reinício, a reconexão às 15:36:23 e a confirmação às 15:36:54. Nas duas execuções, a placa voltou a publicar entre 32 s e 35 s depois do aperto, porque a primeira publicação espera o intervalo periódico de 30 s.
 
+##### CT40, uso repetido do botão de envio
+
+&emsp;O CT40 verifica o botão de envio quando a pessoa aperta duas vezes em menos de 1 s ou segura o botão por 5 s (RF010, RN24 e RN33). A resposta esperada é que cada aperto confirmado depois de 50 ms estáveis gere um pedido de envio, que duas publicações fiquem separadas por pelo menos 3 s e que o botão segurado gere uma só publicação. Esse intervalo protege o servidor, que aceita até 20 mensagens por minuto de cada dispositivo. O segundo aperto antes dos 3 s é o fluxo de falha. Nesse caso, o pedido fica guardado, e a publicação sai assim que o intervalo termina, sem perder o pedido e sem passar do limite.
+
+&emsp;O diagrama a seguir mostra o fluxo do CT40, com o aperto antes dos 3 s e o botão segurado como fluxos alternativos.
+
+```mermaid
+sequenceDiagram
+    actor Pessoa as Pessoa no refúgio
+    participant Botao as Botão de envio (GPIO 27)
+    participant ESP32
+    participant Broker as Broker MQTT
+    participant Servidor as Servidor Solaris
+    participant Banco as Banco de dados
+    Pessoa->>Botao: Aperta o botão
+    Botao->>ESP32: Nível alto no GPIO 27
+    ESP32->>ESP32: Confirma o aperto depois de 50 ms estáveis e guarda o pedido de envio
+    alt Já passaram 3 s desde a publicação anterior
+        ESP32->>Broker: Publica a leitura na hora
+    else Aperto antes de completar 3 s
+        ESP32->>ESP32: Mantém o pedido guardado até completar 3 s
+        ESP32->>Broker: Publica a leitura ao fim do intervalo
+    end
+    Broker->>Servidor: Entrega a leitura
+    Servidor->>Banco: Grava a leitura
+    Servidor->>Broker: Publica a situação registrada
+    Broker-->>ESP32: Confirmação da leitura
+    opt Botão segurado por 5 s
+        Pessoa->>Botao: Mantém o botão pressionado
+        ESP32->>ESP32: Não gera outro pedido até o botão ser solto e apertado de novo
+    end
+```
+
+&emsp;O caso passou. Os apertos das 15:34:43 e das 15:34:44 geraram duas mudanças de cada tipo e duas publicações, com coleta às 15:34:43 e às 15:34:46, ambas confirmadas pelo servidor. Com o botão segurado das 15:35:06 às 15:35:12, saiu uma única publicação, também confirmada. As leituras publicadas foram conferidas no banco.
+
 ### 3.4.5. Protótipo Final do Projeto (sprint 5)	
 
 _Registre as situações de uso do sistema revisadas utilizando a modelagem UML para descrever os fluxos de teste. <br>
