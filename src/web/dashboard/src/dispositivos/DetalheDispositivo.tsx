@@ -122,7 +122,7 @@ export function DetalheDispositivo({ id, perfil }: { id: string; perfil: Perfil 
             <h2 id="titulo-sensores" className="painel-texto-secao">Sensores</h2>
             <span className={comDefeito ? "marca texto-grave" : "apoio painel-texto-tabela"}>{comDefeito ? `${comDefeito} com defeito` : "Todos funcionando"}</span>
           </div>
-          <p className="painel-texto-tabela apoio">O dispositivo verifica cada componente a cada envio ({d.intervalo_envio_s} s) e informa qual falhou.</p>
+          <p className="painel-texto-tabela apoio">O dispositivo informa se o AHT10 está em operação ou em falha. Sem mensagens recentes, o painel indica falta de comunicação.</p>
           <div className="tabela-rolavel tabela-interna">
             <table className="tabela painel-texto-tabela">
               <thead><tr><th>Componente</th><th>Estado</th><th>O que foi informado</th></tr></thead>
