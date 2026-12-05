@@ -21,6 +21,7 @@
 
 | Data | Referência | Alteração |
 |---|---|---|
+| 04/12/2026 | #274, #109 | Conferência da Figura 13, da rastreabilidade e dos exemplos MQTT da v04 com os registros de teste. |
 | 04/12/2026 | #274, #109 | Visão de tecnologia da v04 e síntese dos ensaios da Sprint 4. |
 
 ## Sumário
@@ -860,7 +861,7 @@ A matriz relaciona as personas da Seção 3.2.1 aos requisitos funcionais, às r
 
 #### Rastreabilidade reversa dos casos físicos
 
-Cada CT físico pode ser rastreado de volta aos requisitos que ele verifica. CT11, CT12, CT17 e CT19 têm registros audiovisuais na Seção 3.4.2; CT36–CT38 verificam a integração com o dashboard e CT39–CT40 verificam os botões, com resultados e evidências na Seção 3.4.4. Os demais casos permanecem pendentes de execução. A coluna de evidência separa o que foi observado do comportamento ainda esperado.
+Cada CT físico pode ser rastreado de volta aos requisitos que ele verifica. CT11, CT12, CT17, CT19 e CT20 têm registros audiovisuais na Seção 3.4.2. A Seção 3.4.3 registra os ensaios de integração MQTT e a Seção 3.4.4 registra CT36 a CT38 no dashboard, CT39 e CT40 nos botões, e CT41 e CT42 na confirmação MQTT e nos alertas. A coluna de evidência informa o que foi observado e o que ainda precisa ser testado.
 
 | CT físico | RF verificado | RN aplicável | Evidência / resultado observado |
 |-----------|---------------|--------------|---------------------------------|
@@ -1938,7 +1939,7 @@ O código dos protótipos e os casos de teste foram escritos com apoio do assist
 
 &emsp;Os ensaios de bancada com o RC-90 registraram a leitura do AHT10 no Supabase e no dashboard por MQTT. O CT36 comparou os valores do LCD com o banco e o painel, sem Monitor Serial. Os CT37 e CT38 registraram a ausência de comunicação, a retomada e a atualização automática. Os CT39 e CT40 registraram o reinício e o envio pelos botões. O CT41 registrou a confirmação de gravação na placa, e o CT42 registrou a abertura e o encerramento do chamado e o aviso à manutenção (Seção 3.4.4).
 
-&emsp;O servidor rodou em rede local de teste. A conexão MQTT com TLS não foi demonstrada com a placa. O CT30 registrou perda de leituras enquanto o servidor estava indisponível, pois o firmware não mantém fila. O GPS segue sem posição válida demonstrada. O teste de presença do RF033 continua pendente. A alimentação pela tomada e pela bateria e a instalação no refúgio também não foram validadas.
+&emsp;O servidor rodou em rede local de teste. A conexão MQTT com TLS não foi demonstrada com a placa. O CT30 registrou perda de leituras enquanto o servidor estava indisponível, pois o firmware não mantém fila. O GPS segue sem posição válida demonstrada. O teste de presença do RF033 continua pendente. A v04 usa o AHT10 por I2C e o HC-SR04 por pulsos digitais. A implementação e o teste de um sensor analógico continuam pendentes. A alimentação pela tomada e pela bateria e a instalação no refúgio também não foram validadas.
 
 &emsp;Para um piloto, recomenda-se ao SEMASA verificar a montagem e a alimentação no local e acompanhar, no ambiente de operação, a detecção de presença, a comunicação segura e o recebimento dos alertas.
 
