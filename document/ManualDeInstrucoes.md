@@ -1,4 +1,6 @@
-# MANUAL DE INSTRUÇÕES — SOLARIS
+<a id="manual-de-instruções--solaris"></a>
+
+# MANUAL DE INSTRUÇÕES: SOLARIS
 <br><br>
 **Parceiro de Negócio:** Serviço Municipal de Saneamento Ambiental de Santo André (SEMASA)<br>
 **Grupo:** Ampareli <br>
@@ -43,15 +45,11 @@
 | 04/12/2026 | 0.29 | Equipe Solaris | Card #274, US #109. Atualização do download da v04, dos alertas, da operação por presença e das referências de solução de problemas. |
 | 04/12/2026 | 0.30 | Equipe Solaris | Card #274, US #109. Registro da compilação de conferência da v04 e das versões usadas. |
 | 04/12/2026 | 0.31 | William Junior dos Santos Maia | Identificação da Figura 9 como mockup simulado e orientação para localizar o diagnóstico atual na ficha do dispositivo. |
+| 05/12/2026 | 0.32 | Equipe Solaris | Card #274, US #109. Distinção entre o tempo de publicação e o intervalo cadastrado, atualização do estado dos alertas e registro das decisões pendentes de instalação. Remoção das notas internas de cronograma. |
 
 ---
 
 ## 1. Componentes e Recursos
-
-> 📌 **Cronograma de Preenchimento:**
-> * **Rascunho / Planejamento:** Sprint 3 — Definição dos componentes, sensores e arquitetura de rede.
-> * **Entrega Oficial e Consolidada:** Sprint 4.
-> * **Refinamento Final:** Sprint 5.
 
 ### 1.1. Componentes Externos
 
@@ -75,7 +73,7 @@ A coluna "Especificações" traz, quando se aplicam, três informações de cada
 * **Interface:** o jeito como a peça se liga à placa e troca informação com ela. **I²C** e **UART** são tipos de ligação por poucos fios; **GPIO** é um pino de entrada ou saída da placa, indicado pelo número.
 * **Faixa de medição:** os valores mínimo e máximo que um sensor consegue medir.
 
-**Tabela 1 – Componentes do protótipo físico e itens previstos no esquema elétrico**
+**Tabela 1: Componentes do protótipo físico e itens previstos no esquema elétrico**
 
 | Item | Componente | Qtd. | Para que serve | Especificações | Na lista de materiais |
 | :---: | :--- | :---: | :--- | :--- | :--- |
@@ -117,7 +115,7 @@ A coluna "Especificações" traz, quando se aplicam, três informações de cada
 
 *Diferenças entre a montagem, o esquema e a lista de materiais.* A Tabela 1 identifica os componentes da configuração demonstrada por USB e os itens que aparecem apenas no esquema ou no programa. A montagem fotografada na Figura 1 usa a placa ESP32 comum, o AHT10, os displays, os LEDs e duas protoboards; a alimentação demonstrada é USB. As Figuras 3 e 4 registram o sensor ultrassônico encaixado e o botão de envio na bancada. O CT32 documenta a falha do AHT10 com a versão v04, mas essa foto não comprova a função de detecção de presença do HC-SR04, que ainda não tem caso de teste executado. O módulo comutador X801, o regulador T8L05, o diodo retificador, a fonte da rede e as baterias aparecem no esquema ou na fotografia, mas a alimentação por rede e bateria não foi testada. A BOM descreve outra configuração planejada, com ESP32-S3, fonte de 12 V, conversor LM2596, célula 18650 e módulo carregador JL-1P. A tela LCD 16×2, as protoboards, os fios jumper, o cabo USB, a antena e o sensor ultrassônico HC-SR04 não constam na BOM. Portanto, a presença de um componente na foto, no esquema ou no programa não comprova, por si só, o funcionamento da função correspondente.
 
-**Tabela 2 – O que não vem no kit**
+**Tabela 2: O que não vem no kit**
 
 | Item | Para que serve | Observação |
 | :--- | :--- | :--- |
@@ -130,7 +128,7 @@ A coluna "Especificações" traz, quando se aplicam, três informações de cada
 
 *Fonte: Autoria própria (2026).*
 
-**Tabela 3 – Programas, serviços e equipamentos complementares**
+**Tabela 3: Programas, serviços e equipamentos complementares**
 
 | Item | Para que serve | Observação |
 | :--- | :--- | :--- |
@@ -171,17 +169,13 @@ Para enviar as leituras, o dispositivo precisa de uma rede Wi-Fi e de acesso a u
 
 > **Estado:** materiais, ferramentas e cuidados escritos na Sprint 4; o passo a passo, a verificação e o teste inicial foram escritos, e as fotos e o esquema de ligação estão em preenchimento.
 
-> 📌 **Cronograma de Preenchimento:**
-> * **Entrega Oficial e Consolidada:** Sprint 4 — O protótipo físico estará montado e integrado.
-> * **Refinamento Final:** Sprint 5.
-
 Antes de começar a montagem, separe os materiais e as ferramentas desta seção e leia os cuidados de segurança. A montagem demonstrada usa duas protoboards de tamanho completo unidas, placas cheias de furos em que as peças são encaixadas e ligadas sem solda.
 
 ### 2.1. Materiais
 
 A **Tabela 4** lista os materiais usados para montar o dispositivo, com a quantidade e a função de cada um na montagem. Os números são os mesmos da **Tabela 1** da Seção 1.1, em que estão as especificações de cada peça. Os itens 1 a 15 aparecem na **Figura 1**, e os itens 16 a 19, na **Figura 2**. Os itens foram separados em duas partes: a do circuito que lê, mostra e envia as informações, e a da alimentação por tomada e bateria, que aparece no esquema elétrico e ainda não foi testada.
 
-**Tabela 4 – Materiais para a montagem do dispositivo**
+**Tabela 4: Materiais para a montagem do dispositivo**
 
 | Parte | Material (item da Tabela 1) | Qtd. | Para que serve na montagem |
 | :--- | :--- | :---: | :--- |
@@ -428,7 +422,7 @@ A montagem passa neste teste quando todos os itens da conferência estão marcad
 
 Esta seção explica como preparar um computador para gravar o programa do dispositivo (o **firmware**) na placa ESP32 (item 1 da Tabela 1). Os passos valem para um computador que nunca foi usado com o Solaris. A configuração da rede Wi-Fi e do servidor fica na Seção 4.
 
-A instalação física no refúgio (posição, altura e proteção contra água e poeira) ainda não está descrita, porque o dispositivo ainda não tem gabinete (Tabela 2).
+A instalação física no refúgio continua pendente. A Tabela 2 registra que o protótipo de bancada ainda não tem gabinete. O RNF08 da [documentação do projeto](documentacao.md) prevê reutilizar o mesmo firmware em outro refúgio, com os dados da rede, o endereço do broker, a identificação e a chave do novo dispositivo. Para escolher o ponto, confira também a cobertura de Wi-Fi de 2,4 GHz segundo a Seção 1.2. A equipe precisa definir com o SEMASA o local e a altura de instalação, a forma de fixação, o gabinete, a proteção contra água e poeira e a alimentação disponível. Esses dados precisam ser validados no local antes de instalar.
 
 ### 3.1. Preparação do computador e das bibliotecas
 
@@ -440,7 +434,9 @@ Faça esta parte **uma vez** em cada computador que for gravar o programa.
 * O **cabo USB** do kit (item 10 da Tabela 1). Ele precisa ser um cabo **de dados**: alguns cabos só carregam o celular e não deixam o computador "enxergar" a placa.
 * A **placa ESP32** do dispositivo (item 1).
 
-#### Passo 1 – Instalar o Arduino IDE
+<a id="passo-1--instalar-o-arduino-ide"></a>
+
+#### Passo 1: Instalar o Arduino IDE
 
 O **Arduino IDE** é o programa em que o firmware é aberto e gravado na placa. O Solaris usa o **Arduino IDE 2**.
 
@@ -450,7 +446,9 @@ O **Arduino IDE** é o programa em que o firmware é aberto e gravado na placa. 
 4. Se o Windows perguntar se deseja instalar **drivers** (programas que fazem o computador reconhecer placas ligadas no USB), clique em **Instalar**.
 5. Abra o Arduino IDE.
 
-#### Passo 2 – Instalar o suporte à placa ESP32
+<a id="passo-2--instalar-o-suporte-à-placa-esp32"></a>
+
+#### Passo 2: Instalar o suporte à placa ESP32
 
 O Arduino IDE não vem pronto para a placa ESP32. É preciso instalar o **pacote de placas esp32**, da fabricante Espressif.
 
@@ -463,7 +461,9 @@ O Arduino IDE não vem pronto para a placa ESP32. É preciso instalar o **pacote
 6. Espere a instalação terminar. Ela pode demorar alguns minutos.
 7. Confira: em **Ferramentas > Placa > esp32**, deve aparecer a opção **ESP32 Dev Module**, que é a usada pelo Solaris.
 
-#### Passo 3 – Conferir o driver USB da placa
+<a id="passo-3--conferir-o-driver-usb-da-placa"></a>
+
+#### Passo 3: Conferir o driver USB da placa
 
 A placa tem um pequeno chip que faz a ponte entre o USB e a ESP32. O chip fica na placa DevKit, ao lado da entrada micro-USB. O Windows precisa de um **driver** para esse chip.
 
@@ -474,7 +474,9 @@ A placa tem um pequeno chip que faz a ponte entre o USB e a ESP32. O chip fica n
    1. Troque o cabo por outro cabo **de dados** e tente de novo.
    2. Se continuar, instale o driver do chip **CP210x**, da Silicon Labs, baixado do site da fabricante, e reinicie o computador.
 
-#### Passo 4 – Instalar as bibliotecas
+<a id="passo-4--instalar-as-bibliotecas"></a>
+
+#### Passo 4: Instalar as bibliotecas
 
 **Bibliotecas** são partes de programa prontas que o firmware usa para falar com cada peça. A lista abaixo saiu das linhas `#include` do firmware (`src/firmware/versoes/sprint-04_esp32_v04/sprint-04_esp32_v04.ino`).
 
@@ -503,7 +505,9 @@ A gravação do programa na placa está na Seção 3.2.
 
 Esta parte grava o programa na placa ESP32 e confere, pelo computador, se ele começou a funcionar. Antes, faça a Seção 3.1 e monte o circuito como na Seção 2, ligado **só pelo cabo USB**.
 
-#### Passo 1 – Baixar o firmware do repositório
+<a id="passo-1--baixar-o-firmware-do-repositório"></a>
+
+#### Passo 1: Baixar o firmware do repositório
 
 O firmware fica no repositório do projeto, no GitLab do Inteli: `https://git.inteli.edu.br/graduacao/2026-2b/t28/g03`. A SEMASA recebe o repositório completo, com todas as versões do firmware. Use a pasta `src/firmware/versoes/sprint-04_esp32_v04/`, que é a versão descrita neste manual.
 
@@ -518,7 +522,9 @@ Não mude o nome da pasta nem o do arquivo `.ino`: o Arduino IDE só abre o prog
 
 A v04 foi testada na placa em 30/11/2026, nos casos CT27, CT30, CT31 e CT32 (Seção 3.4.3 da documentação). A pasta `sprint-03_esp32_v03` tem a versão anterior, sem o sensor de distância (item 21 da Tabela 1) e com o botão ligado ao GND. Não use essa pasta com este manual.
 
-#### Passo 2 – Criar o arquivo de configuração
+<a id="passo-2--criar-o-arquivo-de-configuração"></a>
+
+#### Passo 2: Criar o arquivo de configuração
 
 O programa lê o nome e a senha do Wi-Fi, o endereço do servidor e a chave do dispositivo de um arquivo chamado `mqtt_config.h`. Esse arquivo **não vem no repositório**, de propósito: ele guarda senhas e não pode ser publicado.
 
@@ -529,7 +535,9 @@ O programa lê o nome e a senha do Wi-Fi, o endereço do servidor e a chave do d
 
 > ⚠️ **Cuidado com as senhas.** Escreva a senha do Wi-Fi e a chave do dispositivo **só** no `mqtt_config.h`, nunca no arquivo `.ino`. Não envie o `mqtt_config.h` por mensagem nem o coloque no repositório.
 
-#### Passo 3 – Abrir o projeto e escolher a placa e a porta
+<a id="passo-3--abrir-o-projeto-e-escolher-a-placa-e-a-porta"></a>
+
+#### Passo 3: Abrir o projeto e escolher a placa e a porta
 
 1. Ligue a placa ao computador com o cabo USB.
 2. No Arduino IDE, abra **Arquivo > Abrir** e escolha o arquivo `sprint-04_esp32_v04.ino`. O Arduino IDE abre o programa, com uma aba para cada arquivo da pasta. Se a aba `mqtt_config.h` não aparecer, feche o projeto e abra de novo.
@@ -537,14 +545,18 @@ O programa lê o nome e a senha do Wi-Fi, o endereço do servidor e a chave do d
 4. Em **Ferramentas > Porta**, escolha a porta **COM** anotada na Seção 3.1 (Passo 3).
 5. Deixe as outras opções do menu **Ferramentas** como vieram.
 
-#### Passo 4 – Gravar
+<a id="passo-4--gravar"></a>
+
+#### Passo 4: Gravar
 
 1. Clique no botão **Verificar** (o sinal de "certo", no alto à esquerda). O Arduino IDE prepara o programa e mostra o andamento na área de mensagens, na parte de baixo. Espere terminar sem mensagens de erro.
 2. Clique no botão **Carregar** (a seta para a direita, ao lado do Verificar). O Arduino IDE prepara o programa de novo e começa a gravar na placa.
 3. Quando aparecer a mensagem `Connecting...`, a gravação está esperando a placa. Se ela ficar parada nessa mensagem, **segure o botão BOOT** da placa até a gravação começar e a porcentagem subir.
 4. Espere a gravação chegar a 100 %. A placa reinicia sozinha e começa a rodar o programa.
 
-#### Passo 5 – Conferir no Monitor Serial
+<a id="passo-5--conferir-no-monitor-serial"></a>
+
+#### Passo 5: Conferir no Monitor Serial
 
 O **Monitor Serial** mostra, no computador, as mensagens que o programa escreve enquanto funciona.
 
@@ -621,7 +633,9 @@ Separe estas informações:
 * o **código do dispositivo**, no formato `RC-NN` (por exemplo, `RC-90`), igual ao cadastrado no painel;
 * a **chave do dispositivo**, gerada no painel (Passo 2).
 
-#### Passo 1 – Ligar o servidor do Solaris (equipe técnica)
+<a id="passo-1--ligar-o-servidor-do-solaris-equipe-técnica"></a>
+
+#### Passo 1: Ligar o servidor do Solaris (equipe técnica)
 
 Nesta versão, o servidor roda em modo de teste, em um computador da mesma rede do dispositivo, sem conexão segura (Seção 1.2). Este passo é feito pela equipe técnica, no computador que vai ficar com o servidor.
 
@@ -648,11 +662,13 @@ New-NetFirewallRule -DisplayName "Solaris MQTT (teste)" -Direction Inbound -Prot
 
 Quando o servidor deixar de ser usado nesse computador, remova a regra com `Remove-NetFirewallRule -DisplayName "Solaris MQTT (teste)"`.
 
-#### Passo 2 – Gerar a chave do dispositivo no painel
+<a id="passo-2--gerar-a-chave-do-dispositivo-no-painel"></a>
 
-Cada dispositivo tem uma **chave** própria, que funciona como a senha dele no servidor. Só a administração gera a chave. O acesso ao painel está na Seção 4.2 (será escrita no card #216).
+#### Passo 2: Gerar a chave do dispositivo no painel
 
-1. No painel, confira se o dispositivo está cadastrado em **Dispositivos**. Se não estiver, cadastre o refúgio e o dispositivo em **Cadastro**, com o código do dispositivo e um intervalo de envio de **30 segundos ou mais**.
+Cada dispositivo tem uma **chave** própria, que funciona como a senha dele no servidor. Só a administração gera a chave. Os passos para acessar o painel estão na Seção 5.6.
+
+1. No painel, confira se o dispositivo está cadastrado em **Dispositivos**. Se não estiver, cadastre o refúgio e o dispositivo em **Cadastro**, com o código do dispositivo e um **intervalo de envio cadastrado de pelo menos 30 segundos**. Esse campo define quando a leitura fica desatualizada e quando o dispositivo passa a **Sem comunicação**. A v04 publica a cada 30 segundos por configuração do firmware, independentemente do valor cadastrado. Na bancada, o RC-90 foi cadastrado com 60 segundos. Nesse caso, o estado Sem comunicação aparece depois de mais de 120 segundos sem leitura nova.
 2. Abra **Dispositivos** e clique no código do dispositivo (por exemplo, `RC-90`).
 3. No quadro **Credencial**, clique em **Rotacionar chave** e depois em **Confirmar**.
 4. A chave aparece **uma única vez**. Clique em **Copiar chave** e cole a chave no `mqtt_config.h` (Passo 3).
@@ -660,7 +676,9 @@ Cada dispositivo tem uma **chave** própria, que funciona como a senha dele no s
 
 Se a chave se perder, gere outra repetindo os passos acima. A chave anterior deixa de valer, e o dispositivo só volta a enviar depois de gravado com a chave nova.
 
-#### Passo 3 – Preencher o arquivo de configuração
+<a id="passo-3--preencher-o-arquivo-de-configuração"></a>
+
+#### Passo 3: Preencher o arquivo de configuração
 
 Abra o `mqtt_config.h` criado na Seção 3.2 (Passo 2). Ele aparece como uma aba no Arduino IDE. Troque os valores **entre aspas**, mantendo as aspas. O exemplo abaixo usa **valores fictícios**:
 
@@ -699,7 +717,9 @@ Salve o arquivo (**Arquivo > Salvar**) e grave a placa de novo, como na Seção 
 
 > **Broker definitivo.** Quando o servidor do Solaris for hospedado, a equipe de TI da SEMASA vai informar o novo endereço, que pode ser um nome (por exemplo, `broker.exemplo.invalid`) em vez de um número. A hospedagem ainda não foi decidida (Seção 1.2). A conexão segura (TLS, na porta 8883) também exige uma mudança no programa do dispositivo, que ainda não foi feita.
 
-#### Passo 4 – Confirmar a conexão
+<a id="passo-4--confirmar-a-conexão"></a>
+
+#### Passo 4: Confirmar a conexão
 
 1. Com a placa ligada no USB, abra o **Monitor Serial** a **115200 baud** (Seção 3.2, Passo 5) e aperte o botão **EN** da placa.
 2. Depois das mensagens de partida, devem aparecer estas linhas, nesta ordem (os números do exemplo são fictícios):
@@ -742,10 +762,6 @@ Com isso, o dispositivo está conectado. A conferência no painel está na Seç�
 
 > *Estado:* as orientações sobre a operação local consideram o programa sprint-04_esp32_v04. Nos testes de 30/11/2026, foram observados os dois botões, o LED amarelo piscando e as duas telas durante a falha do sensor. A validação completa das cores dos níveis e do controle das telas por presença com essa versão ainda não está demonstrada. A Figura 5 registra a falha na v04; a Figura 6 mostra o LED verde com uma versão anterior e não comprova o comportamento da v04. As Seções 5.6 e 5.7 descrevem o dashboard e os alertas a partir do código e do registro do alerta de manutenção. As imagens desta seção usam dados simulados. O registro do CT42, vinculado na Seção 5.7, descreve a execução do alerta automático por e-mail e push com um dispositivo físico. A Seção 5.8 reúne orientações baseadas nos testes de 30/11/2026 e no programa v04.
 
-> 📌 **Cronograma de Preenchimento:**
-> * **Entrega Oficial e Consolidada:** Sprint 4.
-> * **Refinamento Final:** Sprint 5.
-
 No dia a dia, o Solaris funciona sozinho: depois de ligado, ele mede o ar a cada 2 segundos e mostra o resultado quando alguém chega perto.
 
 ### 5.1. Como ligar e desligar o dispositivo
@@ -780,7 +796,7 @@ Esse passo vale para a montagem alimentada **somente pelo cabo USB**. Se a monta
 
 O dispositivo tem três luzes (LEDs): **verde**, **amarela** e **vermelha**. O programa acende **no máximo uma de cada vez**. Quando as telas estão ligadas, o visor LCD também escreve o nome da situação, para que a cor não seja o único aviso (Seção 5.5). A **Tabela 5** mostra o que cada luz significa e o que fazer.
 
-**Tabela 5 – Luzes do dispositivo, significado e ação de quem está no local**
+**Tabela 5: Luzes do dispositivo, significado e ação de quem está no local**
 
 | Luz | O que significa | O que fazer |
 | :--- | :--- | :--- |
@@ -832,7 +848,7 @@ O dispositivo tem **dois botões**, montados nos passos 27 a 31 da Seção 2.4. 
 
 Se os botões não tiverem etiqueta, confirme com a equipe qual é o de **envio** (ligado ao GPIO 27) e qual é o de **reinício** (ligado ao GPIO 14) antes de apertar. Não confunda com os dois botõezinhos da própria placa ESP32 (EN e BOOT), que não são usados na operação.
 
-**Tabela 6 – Botões do dispositivo, ação e resultado**
+**Tabela 6: Botões do dispositivo, ação e resultado**
 
 | Botão | Como apertar | O que acontece | Quando usar |
 | :--- | :--- | :--- | :--- |
@@ -858,7 +874,7 @@ O reinício **não apaga nada configurado** no dispositivo, porque o Wi-Fi, o en
 
 O dispositivo tem duas telas, que mostram a mesma situação de maneiras diferentes: o **visor LCD**, com texto em duas linhas, e a **tela OLED**, com um rosto. As duas ligam quando alguém chega a até 1 metro do sensor de presença e se apagam cerca de 5 segundos depois que a pessoa se afasta (Seção 5.1). Elas se atualizam a cada 2 segundos. A **Tabela 7** mostra o que cada tela exibe em cada situação, a **Figura 5** mostra as duas na falha do sensor, e a **Figura 6**, no nível confortável.
 
-**Tabela 7 – O que as telas mostram em cada situação**
+**Tabela 7: O que as telas mostram em cada situação**
 
 | Situação | LCD, linha 1 | LCD, linha 2 | Tela OLED |
 | :--- | :--- | :--- | :--- |
@@ -887,7 +903,7 @@ O dashboard é a página onde a equipe da SEMASA acompanha todos os refúgios. P
 
 O menu lateral tem as telas da **Tabela 8**.
 
-**Tabela 8 – Telas do dashboard e como ler cada uma**
+**Tabela 8: Telas do dashboard e como ler cada uma**
 
 | Tela | O que mostra | Como ler |
 | :--- | :--- | :--- |
@@ -905,8 +921,8 @@ Os valores seguem estas regras.
 * **No refúgio e Na rua** são as temperaturas do ar em graus Celsius. A **Diferença** é a temperatura do refúgio menos a da rua: um valor negativo (por exemplo, −2,0 °C) quer dizer que o refúgio está **mais fresco** que a rua, e um positivo, mais quente.
 * **Umidade** é a umidade relativa do ar, em porcentagem.
 * **Nível** é calculado por temperatura e umidade e aparece sempre com **cor, palavra e ícone**, para não depender só da cor: **Grave** quando a temperatura é de 32 °C ou mais, ou a umidade é menor que 30%; **Atenção** quando a temperatura é de 29 °C ou mais, ou a umidade é menor que 40%; **Confortável** nos demais casos. Esses limites são provisórios e ainda precisam ser validados pela SEMASA.
-* **Sem nível** e o traço **—** no lugar dos números quer dizer que **não há leitura atual válida**: o dashboard nunca inventa um nível nem mostra um valor antigo como se fosse o de agora.
-* A marca **Desatualizada** aparece quando o dispositivo passa de **duas vezes o intervalo de envio** sem mandar leitura nova. A leitura antiga continua no histórico, mas não conta como a condição atual.
+* **Sem nível** e a ausência dos números indicam que **não há leitura atual válida**: o dashboard nunca inventa um nível nem mostra um valor antigo como se fosse o de agora.
+* A marca **Desatualizada** aparece quando a última coleta tem mais de **duas vezes o intervalo cadastrado**. O painel usa a hora da coleta. A checagem do servidor para disparar alertas usa a hora do recebimento no banco e o mesmo critério de duas vezes o intervalo cadastrado. A leitura antiga continua no histórico. Consulte a [regra do painel](../src/web/compartilhado/src/regras.ts) e [visão de status do banco](../src/banco/visoes.sql).
 
 A **Figura 7** mostra a tela Refúgios em lista, e a **Figura 8**, a tela Histórico.
 
@@ -922,15 +938,15 @@ O dashboard **não é alerta oficial**: toda tela com nível de calor traz o avi
 
 ### 5.7. Alertas do sistema e o que fazer
 
-O sistema avisa de duas formas: **no próprio dashboard**, com selos, faixas vermelhas e a tela Manutenção, e, quando o envio automático estiver pronto, por **e-mail e por notificação no celular** da equipe de manutenção. A **Tabela 9** descreve cada situação, o que ela significa e o que a pessoa deve fazer.
+O sistema avisa de duas formas: **no próprio dashboard**, com selos, faixas vermelhas e a tela Manutenção, e, quando os canais automáticos estão configurados no servidor, por **e-mail e notificação no celular** da equipe de manutenção. No CT42, os serviços aceitaram os envios. O recebimento no celular foi relatado pelo executor e não tem captura da execução. A **Tabela 9** descreve cada situação, o que ela significa e o que a pessoa deve fazer.
 
-**Tabela 9 – Alertas do sistema, significado e ação**
+**Tabela 9: Alertas do sistema, significado e ação**
 
 | Situação | Onde aparece | Quando acontece | O que fazer |
 | :--- | :--- | :--- | :--- |
 | **Falha de sensor** | Selo **Falha de sensor** na Visão geral, em Refúgios e em Dispositivos; faixa vermelha no detalhe do refúgio; chamado de prioridade **Alta** em Manutenção; aviso por e-mail e push. | O dispositivo manda uma mensagem recente avisando que o sensor falhou. O nível **não é calculado** e a última leitura não é mostrada como atual. | Não use esse refúgio para saber a condição do local. Confira o dispositivo: a luz amarela piscando (Seção 5.2) confirma a falha. Aperte o botão de reinício (Seção 5.4) e, se a luz continuar piscando, siga a Seção 5.3 e acione a manutenção. |
-| **Sem comunicação** | Selo **Sem comunicação**; faixa vermelha no detalhe, com a data da última mensagem; chamado de prioridade **Alta** em Manutenção; aviso por e-mail e push. | Passou de **duas vezes o intervalo de envio** sem mensagem do dispositivo. Com envio a cada 30 segundos, são mais de 60 segundos. | Confira se o dispositivo está ligado pelo cabo USB (Seção 5.1), se há Wi-Fi e se o servidor está no ar. Reinicie o dispositivo. Se não voltar, acione a manutenção. |
-| **Leitura desatualizada** | Marca **Desatualizada** ao lado da hora da última leitura. | A última leitura é mais antiga que duas vezes o intervalo de envio. | Não trate como a condição de agora. Espere a próxima leitura; se a marca continuar, trate como **sem comunicação**. |
+| **Sem comunicação** | Selo **Sem comunicação**; faixa vermelha no detalhe, com a data da última mensagem; chamado de prioridade **Alta** em Manutenção; aviso por e-mail e push. | Passou de **duas vezes o intervalo cadastrado**. Com 60 segundos no cadastro, como no teste do RC-90, o estado é sinalizado depois de mais de 120 segundos sem leitura nova. A v04 continua configurada para publicar a cada 30 segundos. | Confira se o dispositivo está ligado pelo cabo USB (Seção 5.1), se há Wi-Fi e se o servidor está no ar. Reinicie o dispositivo. Se não voltar, acione a manutenção. |
+| **Leitura desatualizada** | Marca **Desatualizada** ao lado da hora da última leitura. | A última coleta é mais antiga que duas vezes o intervalo cadastrado. | Não trate como a condição de agora. Espere a próxima leitura; se a marca continuar, trate como **sem comunicação**. |
 | **Bateria baixa** | Chamado de prioridade **Média** em Manutenção; coluna Bateria em Dispositivos. | A bateria do dispositivo está abaixo de **20%**. | Troque ou recarregue a bateria na próxima visita de manutenção. |
 | **Nível Atenção ou Grave** | Selos **Atenção** e **Grave** nas telas de refúgios, no mapa e no histórico. | Os limites da Seção 5.6 foram atingidos. É a **leitura do refúgio**, não um alerta oficial. | **Atenção:** acompanhe o refúgio e a orientação do nível (beber água e ficar na sombra). **Grave:** a orientação é ficar em local fresco e, se alguém passar mal, ligar para o 192. Alerta oficial à população continua sendo da **Defesa Civil**. |
 | **Sessão expirada** | Tela de entrada, com o aviso "Sua sessão expirou". | Passaram 30 minutos sem uso. | Entre de novo com e-mail e senha. |
@@ -949,7 +965,7 @@ A **Figura 9** é um mockup com dados simulados. Ela ajuda a localizar o aviso e
 
 Antes de tudo, **desligue o cabo USB** se for mexer em algum fio. A **Tabela 10** reúne problemas observados nos testes e situações que podem ocorrer durante o uso, com possíveis causas e o que a pessoa pode conferir. As situações do dashboard estão na Seção 5.7.
 
-**Tabela 10 – Problemas comuns, causa provável e solução**
+**Tabela 10: Problemas comuns, causa provável e solução**
 
 | Problema | Causa provável | O que fazer |
 | :--- | :--- | :--- |
@@ -957,7 +973,7 @@ Antes de tudo, **desligue o cabo USB** se for mexer em algum fio. A **Tabela 10*
 | **Luz amarela piscando e LCD com `FALHA SENSOR`** | O sensor de temperatura e umidade (AHT10) não respondeu: fio solto no SDA (GPIO 22) ou no SCL (GPIO 23), ou sensor mal encaixado. | Desligue o USB, confira os passos 8 a 11 da Seção 2.4 e religue. O Monitor Serial mostra `Falha na leitura do AHT10.` a cada 2 segundos enquanto a falha durar. Com o sensor firme no lugar, as leituras voltam e a luz amarela para de piscar. |
 | **LCD parado, com valores antigos, ou `LCD nao encontrado`** | Fio solto no SDA ou no SCL. O LCD e o sensor usam os mesmos fios, e soltar um deles pode desligar os dois. | Desligue o USB, confira os passos 10, 11, 14 e 15 da Seção 2.4 e religue. |
 | **O refúgio aparece como Sem comunicação no dashboard** | O dispositivo não está chegando ao servidor: servidor desligado, computador do servidor em outra rede, Wi-Fi errado ou porta 1883 bloqueada. No Monitor Serial, aparece `Falha MQTT, codigo: -2` a cada poucos segundos. | Confira se a janela do servidor está aberta, se o computador do servidor e o dispositivo estão na mesma rede de 2,4 GHz e se o endereço do servidor no `mqtt_config.h` é o do computador (Seção 4.1). Quando o servidor volta, o dispositivo reconecta **sem reiniciar**. |
-| **A leitura no dashboard está parada ou "Desatualizada"** | O dispositivo envia a cada 30 segundos, e o dashboard relê o banco a cada 10 segundos: uma leitura nova pode levar até cerca de 40 segundos. Se passar de 1 minuto, falta comunicação. | Espere 1 minuto. Aperte o botão de **envio** (Seção 5.4) e veja se a leitura aparece. No Monitor Serial, `MQTT publicado` seguido de `MQTT recebido` com `"situacao":"registrada"` mostra que a leitura chegou ao banco. |
+| **A leitura no dashboard está parada ou "Desatualizada"** | O dispositivo envia a cada 30 segundos, e o dashboard relê o banco a cada 10 segundos: uma leitura nova pode levar até cerca de 40 segundos. O estado Sem comunicação usa duas vezes o intervalo cadastrado (veja a Seção 5.7). | Confira a hora da última leitura e o intervalo cadastrado na ficha do dispositivo. Aperte o botão de **envio** (Seção 5.4) e veja se a leitura aparece. No Monitor Serial, `MQTT publicado` seguido de `MQTT recebido` com `"situacao":"registrada"` mostra que a leitura chegou ao banco. |
 | **Leituras faltando no histórico** | O dispositivo não guarda leituras enquanto não consegue enviar. As leituras do período em que o servidor ficou desligado **se perdem** e não são reenviadas. | Não há como recuperá-las. Ligue o servidor de novo: o envio volta ao normal. |
 | **Fica em `Tentando conectar ao Wi-Fi...`** | Nome ou senha da rede errados, rede de 5 GHz ou dispositivo longe do roteador. O dispositivo não tem luz nem tela que mostre a falta de Wi-Fi. | Confira o `mqtt_config.h` e a Seção 1.2 e use uma rede de 2,4 GHz. Para ver essa mensagem, use o Monitor Serial. |
 | **`Falha MQTT, codigo: 4` ou `5`** | O servidor recusou o dispositivo: código ou chave errados, ou a chave foi trocada no painel. | Gere uma chave nova no painel, grave de novo (Seção 4.1) e espere alguns minutos se houve muitas recusas seguidas, porque o servidor bloqueia o endereço depois de 10 recusas em 5 minutos. |
@@ -975,11 +991,6 @@ Antes de tudo, **desligue o cabo USB** se for mexer em algum fio. A **Tabela 10*
 
 > **Estado:** inventário de descarte da Sprint 4. Os componentes previstos para alimentação e os itens da bancada estão identificados na Tabela 1.
 
-> 📌 **Cronograma de Preenchimento:**
-> * **Rascunho / Planejamento:** Sprint 3.
-> * **Entrega Oficial e Consolidada:** Sprint 4 — Alinhado com os conteúdos de sustentabilidade e impacto ambiental da tecnologia (Semana 7).
-> * **Refinamento Final:** Sprint 5.
-
 O dispositivo combina componentes eletrônicos, duas baterias e cabos. O gabinete fica fora deste inventário até haver registro de uma unidade incorporada ao MVP. Esses itens não devem ser colocados juntos no lixo comum, pois precisam de formas de descarte diferentes. Alguns também podem provocar acidentes ou liberar substâncias prejudiciais ao ambiente quando são danificados ou encaminhados ao local errado. As orientações desta seção ajudam a preparar o equipamento, separar seus materiais e escolher o encaminhamento adequado para cada parte.
 
 Antes de iniciar a desmontagem, desligue a chave ON-OFF, desconecte o cabo da tomada e retire o cabo USB. Não toque nos componentes nem remova conexões enquanto houver alimentação pela rede elétrica ou pelo USB. Depois de desconectar essas duas fontes, retire as duas baterias e mantenha os terminais delas afastados de objetos metálicos. As baterias também alimentam o circuito e, por isso, o aparelho não está seguro para desmontagem apenas por ter sido retirado da tomada e do USB.
@@ -988,7 +999,7 @@ Com todas as fontes de energia desconectadas, separe os componentes sem quebrar 
 
 A Tabela 11 usa os itens da Seção 1.1, incluindo componentes previstos no esquema de alimentação. Um prazo ou uma medida de envelhecimento só é informada quando há fonte. Onde o prazo é desconhecido, use os sinais de desgaste ou falha para decidir a substituição. Deriva de leitura e capacidade por ciclos descrevem o envelhecimento e dependem das condições de uso.
 
-<p align="center">Tabela 11 – Materiais do dispositivo, vida útil e método de descarte</p>
+<p align="center">Tabela 11: Materiais do dispositivo, vida útil e método de descarte</p>
 
 | Grupo | Material (item da Tabela 1) | Prazo documentado ou critério por condição | Método de descarte | Risco do descarte incorreto |
 | :--- | :--- | :--- | :--- | :--- |
@@ -1018,7 +1029,7 @@ A Tabela 11 usa os itens da Seção 1.1, incluindo componentes previstos no esqu
 
 A Tabela 12 resume os riscos que exigem mais atenção durante a retirada e o descarte dos materiais. Ela complementa a Tabela 11 ao relacionar cada situação de descarte incorreto com uma consequência compreensível, sem substituir as orientações específicas de acondicionamento e entrega.
 
-<p align="center">Tabela 12 – Riscos do descarte incorreto dos materiais do dispositivo</p>
+<p align="center">Tabela 12: Riscos do descarte incorreto dos materiais do dispositivo</p>
 
 | Nível de atenção | Materiais relacionados | Situação de descarte incorreto | Possível consequência |
 | :--- | :--- | :--- | :--- |
@@ -1042,7 +1053,7 @@ Com este plano, a equipe do SEMASA consegue retirar um dispositivo de operação
 
 Use a **Tabela 13** para localizar a primeira verificação. Consulte a Seção 5.8 para interpretar os sinais observados no dispositivo.
 
-<p align="center">Tabela 13 – Problemas comuns e soluções</p>
+<p align="center">Tabela 13: Problemas comuns e soluções</p>
 
 | # | Problema | Possível Solução |
 | :---: | :--- | :--- |
