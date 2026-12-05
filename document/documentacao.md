@@ -21,6 +21,7 @@
 
 | Data | Referência | Alteração |
 |---|---|---|
+| 05/12/2026 | #274, #109 | Registro das versões da compilação de conferência na visão de tecnologia, separado da gravação original da v04. |
 | 05/12/2026 | #274, #109 | Alinhamento dos CT36 a CT42 com a RTM e revisão das evidências de recuperação do RC-90 e do alerta de manutenção. |
 | 05/12/2026 | #274, #109 | Reavaliação dos CT36 a CT42 com a leitura do banco, o código do painel e os limites das evidências existentes. |
 | 04/12/2026 | #274, #109 | Identificação da versão do diagnóstico na Figura 25 e dos dados simulados da Figura 32. |
@@ -1049,7 +1050,7 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 | Protoboard e fios jumper | Sustentam e ligam os componentes sem solda. São cerca de 20 fios, dos tipos macho-macho e macho-fêmea. | Montagem |
 | Antena externa de 2,4 GHz | Recebe e transmite o sinal de Wi-Fi do módulo ESP-32U, usado para publicar as leituras e acertar o relógio. Tem conector SMA. | Comunicação sem fio |
 | Rede Wi-Fi de 2,4 GHz | Liga o ESP32 ao broker MQTT e aos servidores de horário pool.ntp.org e time.google.com, que fornecem a data e a hora de cada leitura. O ESP32 usa o padrão 802.11 b/g/n e não se conecta a redes de 5 GHz. Sem rede, a medição continua e a interface local segue a regra de presença. O firmware tenta reconectar a cada 10 s e não guarda as leituras desse período para envio posterior. | Rede |
-| Bibliotecas do firmware | A Adafruit_AHTX0 lê o AHT10, a LiquidCrystal_I2C escreve no LCD, a Adafruit_SSD1306 e a Adafruit_GFX desenham no OLED, a TinyGPSPlus interpreta as mensagens do GPS e a PubSubClient faz a comunicação MQTT. A PubSubClient usa o MQTT 3.1.1 e só publica com QoS 0, ou seja, sem confirmação de entrega pelo próprio protocolo (O’LEARY, [s.d.]). Por isso, a confirmação de registro chega em uma mensagem própria do servidor. As versões das bibliotecas não estão registradas no repositório. | Software embarcado |
+| Bibliotecas do firmware | A Adafruit_AHTX0 lê o AHT10, a LiquidCrystal_I2C escreve no LCD, a Adafruit_SSD1306 e a Adafruit_GFX desenham no OLED, a TinyGPSPlus interpreta as mensagens do GPS e a PubSubClient faz a comunicação MQTT. A PubSubClient usa o MQTT 3.1.1 e só publica com QoS 0, ou seja, sem confirmação de entrega pelo próprio protocolo (O’LEARY, [s.d.]). Por isso, a confirmação de registro chega em uma mensagem própria do servidor. Consulte as versões registradas para cada etapa abaixo. | Software embarcado |
 | Broker MQTT e API HTTP do Solaris | Servidor Node.js com Aedes. Autentica o ESP32, valida a telemetria e confirma a gravação. A API atende operações administrativas do painel, como emitir ou revogar chaves. A conexão MQTT usada nos ensaios foi TCP local na porta 1883. | Servidor |
 | Alerta de manutenção, Resend e ntfy | O servidor consulta o estado no Supabase, abre ou encerra chamados e envia avisos por e-mail via Resend e por push via ntfy. | Notificações |
 | Banco de dados Supabase | Guarda as leituras, os cadastros de refúgios e de dispositivos e as contas de acesso. Cada projeto do Supabase tem um banco PostgreSQL completo (SUPABASE, [s.d.]b). O servidor grava as leituras validadas por HTTPS, com a biblioteca supabase-js 2.119.0. | Banco de dados em nuvem |
@@ -1057,6 +1058,10 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 | App da população | Interface de quem procura um refúgio, com o refúgio mais próximo e o nível de conforto, só com consulta aos dados. Usa React 18.3.1, Vite 7.3.7 e React Leaflet 4.2.1, e é empacotado com o Capacitor 7.6.10 para instalação no Android. | Interface móvel |
 
 <p align="center">Fonte: Autoria própria, com base no firmware, no código de src/servidor e de src/web, na Seção 3.4.2, no Manual de Instruções e nas referências citadas.</p>
+
+&emsp;Na **gravação original** usada nos ensaios, o CT32 registra Adafruit AHTX0 2.0.6. O roteiro indica Arduino IDE 2, o pacote esp32 da Espressif e a placa ESP32 Dev Module. A versão completa do IDE, a versão do pacote esp32 e as versões das outras bibliotecas dessa gravação não foram registradas.
+
+&emsp;**Compilação de conferência.** Em 04/12/2026, a v04 compilou para ESP32 Dev Module (esp32:esp32:esp32) com Arduino CLI 1.4.1 e pacote esp32 3.3.11. A conferência usou Adafruit AHTX0 2.0.6, Adafruit BusIO 1.17.4, Adafruit Unified Sensor 1.1.15, Adafruit GFX Library 1.13.0, Adafruit SSD1306 2.5.17, LiquidCrystal I2C 1.1.2, TinyGPSPlus 1.0.3 e PubSubClient 2.8. A LiquidCrystal I2C declarou suporte a AVR e emitiu um aviso durante a compilação para ESP32. Esta conferência foi apenas de compilação. O passo de instalação das bibliotecas consta na Seção 3.1 do [Manual de Instruções](ManualDeInstrucoes.md).
 
 &emsp;A placa montada é uma ESP32 DevKit com o módulo ESP-32U, e o modelo comercial exato não foi registrado. Ela é diferente da ESP32-S3 DevKitC-1 prevista na BOM (SEM-102, Seção 3.1.7). Por isso, as especificações da Tabela 14 são as da família ESP32, e não as da ESP32-S3.
 
