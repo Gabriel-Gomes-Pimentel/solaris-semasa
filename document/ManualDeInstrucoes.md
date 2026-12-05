@@ -39,6 +39,7 @@
 | 04/12/2026 | 0.25 | Arthur Augusto Proença Gonçalves | Problemas comuns na operação, com causa provável e solução (Tabela 10), e quando chamar a equipe na Seção 5; as tabelas seguintes foram renumeradas (as antigas Tabelas 10, 11 e 12 passam a ser 11, 12 e 13); as figuras foram renumeradas em sequência depois da inclusão das Figuras 3 e 4 na Seção 1.1 (as da Seção 5 passam a ser 5 a 9) |
 | 04/12/2026 | 0.26 | Arthur Augusto Proença Gonçalves | Revisão de figuras, tabelas e referências: citação no texto das Figuras 7, 8 e 9 e remoção do nome de usuário das imagens do dashboard |
 | 04/12/2026 | 0.27 | Mariana Pires de Carvalho Moussa | Separação da montagem demonstrada por USB das alimentações ainda não testadas e correção da quantidade de protoboards |
+| 04/12/2026 | 0.29 | Equipe Solaris | Card #274, US #109. Atualização do download da v04, dos alertas, da operação por presença e das referências de solução de problemas. |
 | 04/12/2026 | 0.28 | Equipe Solaris | Card #274, US #109. Revisão da montagem, da instalação, das telas e do inventário de descarte para a v04. |
 
 ---
@@ -735,7 +736,7 @@ Com isso, o dispositivo está conectado. A conferência no painel está na Seç�
 
 ## 5. Guia de Operação
 
-> *Estado:* as orientações sobre a operação local consideram o programa sprint-04_esp32_v04. Nos testes de 30/11/2026, foram observados os dois botões, o LED amarelo piscando e as duas telas durante a falha do sensor. A validação completa das cores dos níveis e do controle das telas por presença com essa versão ainda não está demonstrada. A Figura 5 registra a falha na v04; a Figura 6 mostra o LED verde com uma versão anterior e não comprova o comportamento da v04. As Seções 5.6 e 5.7 descrevem o dashboard e os alertas a partir do código e do registro do alerta de manutenção. As imagens do dashboard usam dados simulados, e o envio automático de alertas por e-mail e notificação no celular ainda não foi implementado. A Seção 5.8 reúne orientações baseadas nos testes de 30/11/2026 e no programa v04.
+> *Estado:* as orientações sobre a operação local consideram o programa sprint-04_esp32_v04. Nos testes de 30/11/2026, foram observados os dois botões, o LED amarelo piscando e as duas telas durante a falha do sensor. A validação completa das cores dos níveis e do controle das telas por presença com essa versão ainda não está demonstrada. A Figura 5 registra a falha na v04; a Figura 6 mostra o LED verde com uma versão anterior e não comprova o comportamento da v04. As Seções 5.6 e 5.7 descrevem o dashboard e os alertas a partir do código e do registro do alerta de manutenção. As imagens desta seção usam dados simulados. O registro do CT42, vinculado na Seção 5.7, descreve a execução do alerta automático por e-mail e push com um dispositivo físico. A Seção 5.8 reúne orientações baseadas nos testes de 30/11/2026 e no programa v04.
 
 > 📌 **Cronograma de Preenchimento:**
 > * **Entrega Oficial e Consolidada:** Sprint 4.
@@ -753,14 +754,14 @@ No dia a dia, o Solaris funciona sozinho: depois de ligado, ele mede o ar a cada
 * o programa **v04** está gravado na placa (a gravação é assunto da Seção 3);
 * o dispositivo está em um lugar seco, sem fios soltos e sem objetos de metal sobre o circuito.
 
-O programa v04 foi configurado para controlar as luzes de nível e as telas pelo *sensor de presença HC-SR04* (item 21), que ainda não faz parte dos passos da Seção 2. Esse comportamento não foi conferido em bancada com o HC-SR04 instalado. Os passos a seguir descrevem o funcionamento esperado para a montagem completa, não um resultado já demonstrado.
+O programa v04 foi configurado para controlar as luzes de nível e as telas pelo *sensor de presença HC-SR04* (item 21). Siga os passos de presença somente após confirmar a proteção elétrica indicada na Seção 2.4. A ativação por presença ainda aguarda teste de bancada.
 
 **Para ligar**
 
 1. Encaixe a ponta menor do cabo micro-USB na placa.
 2. Encaixe a outra ponta em uma porta USB de um computador.
 3. Fique na frente do sensor de presença, a até **1 metro** dele.
-4. Em instantes, as telas ligam e uma luz acende. Veja o significado dela na Seção 5.2.
+4. Pelo comportamento programado, as telas ligam quando o sensor registra três medições seguidas a até 1 metro. A luz de nível indica o estado ambiental conforme a Seção 5.2.
 
 **Luzes apagadas não significam que o ambiente está confortável.** Para ligar as telas e as luzes de nível, é preciso ter alguém a até 1 metro. Elas desligam cerca de 5 segundos depois que o sensor deixa de perceber alguém a até 1,2 metro. Mesmo apagado, o dispositivo continua medindo. A única luz que aparece sem ninguém por perto é a amarela piscando, que avisa de uma falha.
 
@@ -938,7 +939,7 @@ A **Figura 9** mostra o detalhe de um refúgio com o dispositivo em falha de sen
 ![Figura 9 - Detalhe de refúgio com faixa vermelha de falha de sensor, chamado de manutenção e dados do dispositivo](assets/dashboard/dashboard-detalhe-falha-de-sensor.jpg)
 *Fonte: Registro dos autores (2026).*
 
-**Aviso por e-mail e por notificação no celular.** O alerta de manutenção foi definido para sair pelos **dois canais ao mesmo tempo**, para o caso de um falhar: e-mail e notificação push no navegador do celular, sem aplicativo novo. Ele dispara **uma vez a cada mudança de status**, para **sem comunicação** ou **falha de sensor**, e não se repete enquanto o status continuar o mesmo. O texto diz o refúgio, o motivo e o horário, sem dado pessoal, chave ou informação de rede. Se um canal falhar, o outro segue e a leitura continua sendo gravada. Em 27/11/2026, um e-mail e uma notificação de teste, enviados à mão, chegaram ao celular, e as duas capturas de tela do celular estão registradas no repositório, em `document/outros/decisao-broker-e-alerta.md`. **O envio automático ainda não foi feito (card #256)**, e até lá a equipe precisa abrir o dashboard para ver as situações da Tabela 9. Ao receber o aviso, confirme o status no dashboard antes de agir.
+**Aviso por e-mail e por notificação no celular.** Quando os canais estão configurados, o servidor envia um aviso de manutenção por e-mail e por push ao detectar a entrada nos estados **sem comunicação** ou **falha de sensor**. O aviso informa o refúgio, o motivo e o horário. O servidor evita avisos repetidos enquanto o estado continua igual. No [registro do CT42](outros/evidencias/alerta/teste-alerta-automatico-2026-12-02.md), o servidor abriu e encerrou chamados e os serviços aceitaram envios automáticos pelos dois canais. O registro aponta atraso em uma notificação no navegador. Ao receber um aviso, ou se suspeitar de falha, confira o chamado na tela **Manutenção** do dashboard.
 
 ### 5.8. Problemas comuns e o que fazer
 
@@ -1035,21 +1036,15 @@ Com este plano, a equipe do SEMASA consegue retirar um dispositivo de operação
 
 ## 7. Troubleshooting
 
-> **Estado:** orientação do template, para quem escreve; será substituída na Sprint 4.
-
-> 📌 **Cronograma de Preenchimento:**
-> * **Entrega Oficial e Consolidada:** Sprint 4.
-> * **Refinamento Final:** Sprint 5 — Atualização com base nos problemas encontrados durante os testes de guerrilha com usuários.
-
-Liste as situações de falha mais comuns da sua solução (tais como falta de conectividade, falta de bateria, componente inoperante etc.) e indique ações para solução desses problemas.
+Use a **Tabela 13** para localizar a primeira verificação. Consulte a Seção 5.8 para interpretar os sinais observados no dispositivo.
 
 <p align="center">Tabela 13 – Problemas comuns e soluções</p>
 
 | # | Problema | Possível Solução |
 | :---: | :--- | :--- |
 | **1** | Falta de conectividade com a rede Wi-Fi | Verificar se as credenciais cadastradas estão corretas e aproximar o dispositivo do roteador. |
-| **2** | Perda de comunicação com o Broker MQTT | Checar o endereço do servidor (Seção 1.2) e reiniciar o dispositivo. |
-| **3** | Sensor apresentando dados zerados ou inconsistentes | Verificar se há fios jumper soltos no circuito (Seção 2, quando escrita). |
+| **2** | Perda de comunicação com o Broker MQTT | Conferir o endereço e a porta do servidor (Seção 4.1) e consultar o Monitor Serial conforme a Seção 5.8. |
+| **3** | Sensor apresentando dados zerados ou inconsistentes | Desligar a alimentação e conferir os fios do AHT10 conforme a Seção 2.4. |
 | **4** | Dispositivo não liga / Ausência de energia | Verificar a integridade dos cabos de alimentação, tomada ou nível de carga da bateria. |
 
 ---
