@@ -1871,7 +1871,7 @@ O dashboard tem oito telas, todas desenhadas no Figma (Seção "Telas do dashboa
 4. **Histórico**: gráficos de temperatura e umidade por refúgio, com filtro de período. A falha de sensor aparece como lacuna, sem valor (RF016, RF017, RN08, RN09, RN10 e RN16).
 5. **Dispositivos**: lista com status, bateria e sinal, com os que têm falha ou estão sem comunicação em destaque (RF018, RF019 e RN11).
 6. **Cadastro**: cadastro de refúgio e de dispositivo, com a localização confirmada no mapa. Cada dispositivo fica vinculado a um único refúgio (RF011, RF012 e RN07).
-7. **Manutenção**: relatório dos componentes com defeito, com prioridade e exportação em CSV (RF019 e RN17).
+7. **Manutenção**: lista de chamados, incluindo falha do AHT10 informada pelo dispositivo e ausência de mensagens recentes, com prioridade e exportação em CSV (RF019 e RN17).
 8. **Perfil e configurações**: nome, e-mail institucional e troca de senha, só com os dados previstos na LGPD (RF014 e RN12).
 
 A Figura 29 mostra o acesso ao painel (login, erro, sessão expirada e acesso negado) e a visão geral. A Figura 30 mostra a tela inicial do app, e a Figura 31, o detalhe do refúgio no app. A Figura 32 mostra o detalhe do refúgio no painel, o histórico, os dispositivos e o cadastro.

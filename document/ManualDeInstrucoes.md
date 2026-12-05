@@ -891,7 +891,7 @@ O menu lateral tem as telas da **Tabela 8**.
 | **Refúgios** | A mesma informação em lista, em mapa ou em mapa de calor, com busca por nome, bairro ou endereço e filtros de nível, bairro e status do dispositivo. | Use os filtros para ver só os refúgios que precisam de atenção. Clique no nome para abrir o detalhe. |
 | **Detalhe do refúgio** | Temperatura no refúgio, na rua, umidade, última leitura válida, gráfico de temperatura do dia, cadastro e dados do dispositivo. | O gráfico mostra uma **lacuna** quando não há leitura, em vez de ligar os pontos. |
 | **Histórico** | Gráfico de temperatura ou de umidade de um refúgio por período (24 horas, 7 dias, 30 dias ou datas escolhidas), com médias e a lista de ocorrências de Atenção, Grave e falha de sensor. | O período mostrado fica escrito na tela. Compare a linha do refúgio com a da rua. |
-| **Dispositivos** | Todos os dispositivos, com status, última leitura, bateria, sinal Wi-Fi e próxima manutenção, com os problemas primeiro. | Confira a bateria e o sinal quando um dispositivo ficar sem comunicação. |
+| **Dispositivos** | Lista com status, última leitura e próxima manutenção. Bateria e intensidade do Wi-Fi aparecem quando há dados disponíveis. | Se o dispositivo ficar sem comunicação, confira o horário da última leitura e siga a Seção 5.8. O estado indica ausência de mensagens recentes. |
 | **Manutenção** | Os chamados abertos, com prioridade, componente, o que foi informado, prazo e equipe, e o botão **Exportar CSV**. | A lista vem da prioridade mais alta para a mais baixa (Seção 5.7). |
 
 *Fonte: Autoria própria (2026), com base no código do dashboard.*
