@@ -22,6 +22,8 @@
 
 ## Evidências
 
+A revisão de 05/12/2026 separou as duas medições de ausência de comunicação. O log abaixo cobre o chamado #17, com abertura, aceite HTTP 200 dos serviços e encerramento. Para o chamado #19, os instantes exatos e a resposta HTTP vêm do relato da execução. As capturas mostram o chamado aberto às 13:02 e a lista sem chamados às 13:04. A entrega das notificações ao celular foi relatada pelo executor e não tem captura desta execução.
+
 - Logs do servidor com as linhas `alerta` de cada caso (sem endereço de rede, chave, e-mail nem tópico): [`alerta-servidor-2026-12-02.txt`](alerta-servidor-2026-12-02.txt).
 - Teste dos canais antes do alerta automático (27/11): [`teste-email-resend-2026-11-27.jpg`](teste-email-resend-2026-11-27.jpg) e [`teste-push-ntfy-2026-11-27.jpg`](teste-push-ntfy-2026-11-27.jpg), que mostram o e-mail e o push de teste no celular, sem o tópico do ntfy nem o endereço de destino.
 - Tela Manutenção com o chamado ativo: [`dashboard-256-manutencao-alerta-ativo.jpg`](dashboard-256-manutencao-alerta-ativo.jpg) e [`dashboard-256-manutencao-alerta-ativo-colunas.jpg`](dashboard-256-manutencao-alerta-ativo-colunas.jpg) (as mesmas linhas, com a tabela rolada para os dois lados, porque o painel de pré-visualização estava estreito) e, depois do encerramento, [`dashboard-256-manutencao-sem-chamados.jpg`](dashboard-256-manutencao-sem-chamados.jpg).
