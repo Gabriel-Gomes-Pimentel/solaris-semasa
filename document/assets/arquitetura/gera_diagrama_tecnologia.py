@@ -95,7 +95,7 @@ bloco(1570, 850, 350, 135, "rede", ["App da população"], ["React, Vite, React 
 
 # Ligações do dispositivo
 ligacao([(385, 150), (550, 150)], ["I2C 0x38", "GPIO 22/23"], (465, 123), duas_pontas=True)
-ligacao([(385, 285), (550, 285)], ["Disparo e eco", "GPIO 25/26"], (465, 258), duas_pontas=True)
+ligacao([(385, 285), (550, 285)], ["TRIG: GPIO 25", "ECHO: GPIO 26"], (465, 258), duas_pontas=True)
 ligacao([(385, 425), (550, 425)], ["UART a 9600 baud", "GPIO 19/18"], (465, 398), duas_pontas=True)
 ligacao([(385, 578), (550, 578)], ["Entradas digitais", "GPIO 27/14"], (465, 551))
 ligacao([(385, 729), (550, 729)], ["USB, 5 V e serial"], (465, 716), duas_pontas=True)
