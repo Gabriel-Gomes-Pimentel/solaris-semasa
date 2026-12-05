@@ -38,6 +38,8 @@
 
 ## Capturas
 
+As capturas abaixo documentam a execução de 02/12/2026, anterior ao commit `a144e8b`. A ficha atual agrupa temperatura e umidade em um diagnóstico do AHT10 e separa a comunicação com o painel. Quando não há mensagens recentes, informa `Sem comunicação` e não apresenta intensidade Wi-Fi antiga como diagnóstico atual. A falta de valor de sinal com o dispositivo comunicando é indicada como intensidade não informada. As imagens e os resultados registrados neste relatório permanecem como evidência histórica daquela execução.
+
 | Arquivo | O que mostra |
 |---|---|
 | `dashboard-257-lcd-da-placa.jpg` | O LCD da placa com T:24.3C U:60% e CONFORTAVEL, o LED verde aceso e a carinha feliz no OLED |
