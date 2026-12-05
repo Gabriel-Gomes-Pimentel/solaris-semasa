@@ -224,7 +224,7 @@ O encaixe na protoboard não exige solda. Separe:
 
 ### 2.4. Passo a passo da montagem física
 
-> **Estado:** montagem do circuito alimentado pelo cabo USB, com os dois botões do programa sprint-04_esp32_v04. O sensor de presença HC-SR04 (item 21) ainda não faz parte destes passos. O protótipo ainda está em construção, e as fotos de cada etapa serão incluídas depois. A montagem da alimentação por tomada e bateria não faz parte deste passo a passo.
+> **Estado:** montagem do circuito alimentado pelo cabo USB, com os dois botões do programa sprint-04_esp32_v04. Deixe o HC-SR04 (item 21) desconectado no teste inicial. Veja a preparação do sensor na Seção 2.4 e o teste inicial na Seção 2.5. O registro fotográfico passo a passo está pendente. A montagem da alimentação por tomada e bateria não faz parte deste passo a passo.
 
 Siga os passos na ordem. Cada passo tem uma única ação. Os pinos são os usados pelo programa do dispositivo e estão escritos na placa com o número do **GPIO** (os pinos de entrada e saída da placa). Em cada ligação, use o fio jumper com as pontas que se encaixam na peça: **macho-macho** entre furos da protoboard e **macho-fêmea** quando um dos lados é um pino solto. As peças são as da **Tabela 4**, com o número do item entre parênteses.
 
@@ -238,19 +238,13 @@ Siga os passos na ordem. Cada passo tem uma única ação. Os pinos são os usad
 
 4. Encaixe a placa ESP32 (item 1) na protoboard (item 8), deixando livres furos ao lado das duas fileiras de pinos.
 
-> 📷 *Foto pendente: placa encaixada na protoboard.*
-
 5. Rosqueie a antena Wi-Fi (item 15) no conector de antena da placa, sem forçar.
-
-> 📷 *Foto pendente: antena ligada à placa.*
 
 **Energia comum**
 
 6. Ligue um pino **GND** da placa à linha de terra da protoboard (a linha marcada com o sinal de menos). Todos os GND das próximas peças vão para essa linha.
 
 **Passo 6A.** Ligue o pino **3V3** da placa a outra linha da protoboard (a marcada com o sinal de mais). Será a **linha de 3V3**: cinco fios vão para ela (sensor AHT10, tela OLED, os dois botões e o módulo GPS), e a fileira do próprio pino não comporta tantos. **Nunca ligue essa linha ao pino 5V nem à linha de terra.**
-
-> 📷 *Foto pendente: GND da placa ligado à linha de terra.*
 
 **Sensor de temperatura e umidade (item 2)**
 
@@ -259,8 +253,6 @@ Siga os passos na ordem. Cada passo tem uma única ação. Os pinos são os usad
 9. Ligue o **GND** do sensor à linha de terra.
 10. Ligue o **SDA** do sensor ao **GPIO 22**.
 11. Ligue o **SCL** do sensor ao **GPIO 23**.
-
-> 📷 *Foto pendente: sensor AHT10 ligado.*
 
 **Tela LCD (item 4)**
 
@@ -271,16 +263,12 @@ Siga os passos na ordem. Cada passo tem uma única ação. Os pinos são os usad
 
 > ⚠️ **Atenção com a tensão do LCD:** a tela LCD é alimentada pelo **5V** (passo 12), mas divide o SDA e o SCL (GPIO 22 e 23) com o sensor AHT10 e com a placa, que aceitam no máximo 3,3 V. Se o módulo do LCD tiver resistores de pull-up ligados ao seu VCC, o SDA e o SCL podem chegar a 5 V e danificar a placa. **Ainda não foi confirmado na bancada** se o módulo usado tem essa ligação. Até a confirmação, não ligue o cabo USB sem antes pedir à equipe que verifique o módulo.
 
-> 📷 *Foto pendente: tela LCD ligada.*
-
 **Tela OLED (item 5)**
 
 16. Ligue o **VDD** (ou VCC) da tela OLED à **linha de 3V3** (passo 6A).
 17. Ligue o **GND** da tela OLED à linha de terra.
 18. Ligue o **SDA** da tela OLED ao **GPIO 16**.
 19. Ligue o **SCK** (ou SCL) da tela OLED ao **GPIO 17**.
-
-> 📷 *Foto pendente: tela OLED ligada.*
 
 **Luzes de aviso (itens 6 e 7)**
 
@@ -294,8 +282,6 @@ Cada LED tem duas pernas: a **mais longa** é a positiva e a mais curta vai para
 25. Ligue um resistor de 220 Ω entre o **GPIO 15** e a perna mais longa do LED **vermelho**.
 26. Ligue a perna mais curta do LED vermelho à linha de terra.
 
-> 📷 *Foto pendente: LEDs e resistores ligados.*
-
 **Botões (item 20)**
 
 Os botões são ligados à **linha de 3V3** (passo 6A). **Nunca ligue um botão ao pino 5V:** os pinos de entrada da placa aceitam no máximo 3,3 V, e 5 V podem danificá-la.
@@ -306,8 +292,6 @@ Os botões são ligados à **linha de 3V3** (passo 6A). **Nunca ligue um botão 
 30. Ligue um lado do botão de **reinício** à **linha de 3V3** (passo 6A).
 31. Ligue o outro lado do botão de **reinício** ao **GPIO 14**.
 
-> 📷 *Foto pendente: botões de envio e de reinício ligados.*
-
 **Módulo GPS (item 3)**
 
 32. Ligue o **VCC** do módulo GPS à **linha de 3V3** (passo 6A).
@@ -315,8 +299,6 @@ Os botões são ligados à **linha de 3V3** (passo 6A). **Nunca ligue um botão 
 34. Ligue o **TX** do módulo GPS ao **GPIO 19**.
 35. Ligue o **RX** do módulo GPS ao **GPIO 18**.
 36. Confira se a antena de cerâmica está presa ao módulo GPS.
-
-> 📷 *Foto pendente: módulo GPS ligado.*
 
 **Sensor de presença HC-SR04 (item 21)**
 
@@ -326,8 +308,6 @@ Os botões são ligados à **linha de 3V3** (passo 6A). **Nunca ligue um botão 
 **Fim da montagem**
 
 39. Compare cada ligação com os passos acima, uma por uma, antes de ligar o cabo USB (item 10). A conferência completa e o primeiro teste estão na Seção 2.5.
-
-> 📷 *Foto pendente: montagem completa.*
 
 ### 2.5. Verificação da montagem e teste inicial
 
@@ -386,7 +366,7 @@ Faça a conferência com o **cabo USB desconectado**. Marque cada item depois de
 
 - [ ] Não há fio solto, nem duas pontas de metal encostando uma na outra.
 - [ ] Não há nenhuma fonte de energia ligada ao circuito, nem o cabo USB.
-- [ ] Sem o HC-SR04, o **GPIO 26** (ECHO) fica ligado à linha de terra durante o teste (passo 1 da Seção 2.5.2).
+- [ ] Com o módulo HC-SR04 desconectado, apenas o **GPIO 26 do ESP32** fica ligado temporariamente à linha de terra (passo 1 da Seção 2.5.2).
 
 #### 2.5.2. Teste inicial
 
@@ -394,7 +374,7 @@ O programa **v04** precisa estar gravado na placa antes do teste. Para gravar o 
 
 **Como ligar**
 
-1. Sem o HC-SR04, ligue o **GPIO 26** (o pino ECHO do sensor, que fica solto) à linha de terra com um fio, ainda com o cabo USB desconectado. Sem isso, o pino pode captar ruído e ligar as telas sem ninguém por perto. Retire esse fio quando o HC-SR04 for ligado.
+1. Com o USB desligado e o módulo HC-SR04 desconectado, ligue apenas o **GPIO 26 do ESP32** à linha de terra com um fio temporário. Isso evita que a entrada sem ligação capte ruído e ligue as telas. Remova o fio após o teste, com a alimentação desligada. Mantenha o módulo desconectado até a confirmação da proteção de nível.
 2. Ligue o cabo USB na placa e no computador.
 3. No computador, abra o **Monitor Serial** (a janela do programa de gravação que mostra as mensagens da placa) na velocidade de **115200 baud**.
 4. Espere cerca de 10 segundos e compare o que aparece com o resultado esperado.
@@ -523,7 +503,7 @@ Esta parte grava o programa na placa ESP32 e confere, pelo computador, se ele co
 O firmware fica no repositório do projeto, no GitLab do Inteli: `https://git.inteli.edu.br/graduacao/2026-2b/t28/g03`. A SEMASA recebe o repositório completo, com todas as versões do firmware. Use a pasta `src/firmware/versoes/sprint-04_esp32_v04/`, que é a versão descrita neste manual.
 
 1. Abra o endereço do repositório no navegador. Se o GitLab pedir usuário e senha, peça o arquivo `.zip` do repositório à equipe e siga do item 3.
-2. No seletor de branches, escolha **dev**, onde está a v04. Nessa branch, clique em **Code > Download source code > zip**. Se recebeu um ZIP da equipe, confira se ele contém a pasta indicada no passo 4.
+2. Para usar a versão entregue, selecione **main** e clique em **Code > Download source code > zip**. Se a v04 ainda estiver em integração e a pasta do passo 4 não aparecer, use um ZIP da v04 fornecido pela equipe ou baixe o ZIP de **dev** para testar. Em qualquer ZIP, confira a pasta indicada no passo 4.
 3. Abra a pasta de downloads e extraia o arquivo `.zip` (botão direito > **Extrair tudo**).
 4. Dentro da pasta extraída, abra `src/firmware/versoes/sprint-04_esp32_v04/`. Ela tem dois arquivos:
    * `sprint-04_esp32_v04.ino`: o programa;
