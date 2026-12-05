@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { contar, falhaDesde, filtrarDispositivos, sensoresDe, sinalDe, todasAsLinhasDeDispositivos } from "./logica.ts";
+import { contar, diagnosticosDe, falhaDesde, filtrarDispositivos, sinalDe, todasAsLinhasDeDispositivos } from "./logica.ts";
 
 const linhas = todasAsLinhasDeDispositivos();
 const codigos = (l: typeof linhas) => l.map((x) => x.dispositivo.id);
@@ -40,13 +40,27 @@ describe("sinal e sensores", () => {
     expect(sinalDe(null)).toBe("Sem sinal");
   });
 
-  it("com falha de sensor, os sensores aparecem com defeito e o Wi-Fi continua funcionando", () => {
+  it("mostra uma falha do AHT10 com a comunicação ativa", () => {
     const rc10 = linhas.find((l) => l.dispositivo.id === "RC-10")!;
-    const [temp, umid, wifi] = sensoresDe(rc10);
-    expect(temp!.defeito).toBe(true);
-    expect(umid!.defeito).toBe(true);
-    expect(wifi!.defeito).toBe(false);
-    expect(sensoresDe(linhas.find((l) => l.dispositivo.id === "RC-01")!).some((s) => s.defeito)).toBe(false);
+    const [aht10, comunicacao] = diagnosticosDe(rc10);
+    expect(aht10).toMatchObject({ nome: "Sensor de temperatura e umidade (AHT10)", tom: "falha_sensor" });
+    expect(comunicacao).toMatchObject({ tom: "online", estado: "Recebendo mensagens" });
+    expect(diagnosticosDe(linhas.find((l) => l.dispositivo.id === "RC-01")!).every((d) => d.tom === "online")).toBe(true);
+  });
+});
+
+describe("diagnóstico de comunicação", () => {
+  const rc01 = linhas.find((l) => l.dispositivo.id === "RC-01")!;
+  it("reconhece as mensagens quando a intensidade do Wi-Fi não foi informada", () => {
+    const dispositivo = { ...rc01.dispositivo, sinal_wifi_dbm: null };
+    const [, comunicacao] = diagnosticosDe({ ...rc01, dispositivo });
+    expect(comunicacao).toMatchObject({ tom: "online", detalhe: "Intensidade Wi-Fi não informada" });
+  });
+  it("mostra sensor indisponível quando deixa de receber mensagens", () => {
+    const rc05 = linhas.find((l) => l.dispositivo.id === "RC-05")!;
+    const [aht10, comunicacao] = diagnosticosDe(rc05);
+    expect(aht10).toMatchObject({ tom: "sem_comunicacao", detalhe: "Sem leitura recente" });
+    expect(comunicacao).toMatchObject({ tom: "sem_comunicacao", detalhe: "Sem mensagens recentes" });
   });
 });
 

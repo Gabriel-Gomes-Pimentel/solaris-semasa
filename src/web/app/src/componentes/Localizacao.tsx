@@ -7,6 +7,7 @@
  * Ao abrir, o foco vai para o título, para o leitor de tela anunciar a tela nova.
  */
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Logo } from "../../../dashboard/src/marca/Logo.tsx";
 import iconeCadeado from "../assets/icone-cadeado.svg";
 import iconeLocal from "../assets/icone-local.svg";
 import { AvisoOficial, Cabecalho } from "./Moldura.tsx";
@@ -38,6 +39,7 @@ function TelaLocalizacao({ titulo, apoio, children }: PropsTelaLocalizacao) {
     <div className="tela tela-localizacao">
       <Cabecalho />
       <main className="localizacao">
+        <Logo className="marca-dagua" formar />
         <span className="localizacao-icone">
           <img src={iconeLocal} alt="" width={40} height={40} />
         </span>

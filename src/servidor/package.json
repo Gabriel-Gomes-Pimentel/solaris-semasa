@@ -10,6 +10,7 @@
   "scripts": {
     "iniciar": "node --env-file=.env servidor.mjs",
     "test": "node --test",
+    "testar-avisos": "node --env-file=.env testar-avisos.mjs",
     "e2e": "node --env-file=../banco/.env --test servidor.e2e.mjs"
   },
   "dependencies": {

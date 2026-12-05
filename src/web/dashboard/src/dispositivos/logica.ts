@@ -120,13 +120,32 @@ export function contar(linhas: LinhaDispositivo[]): Contagens {
   };
 }
 
-/** Sensores do dispositivo, deduzidos da leitura: com falha de sensor, os dois sensores do módulo ficam sem resposta (RN08). */
-export function sensoresDe(l: LinhaDispositivo): { nome: string; defeito: boolean; detalhe: string }[] {
-  const falha = l.status === "falha_sensor";
-  const semSinal = l.status === "sem_comunicacao";
+type Diagnostico = {
+  nome: string;
+  estado: string;
+  tom: LinhaDispositivo["status"];
+  detalhe: string;
+};
+
+/** A leitura informa o estado do AHT10; a ausência de mensagens não identifica a causa. */
+export function diagnosticosDe(l: LinhaDispositivo): Diagnostico[] {
+  const semComunicacao = l.status === "sem_comunicacao";
+  const falhaSensor = l.status === "falha_sensor";
+  const sinalDbm = l.dispositivo.sinal_wifi_dbm;
+  const intensidade = sinalDbm === null ? "Intensidade Wi-Fi não informada" : `${sinalDbm} dBm · ${l.sinal.toLowerCase()}`;
+
   return [
-    { nome: "Sensor de temperatura", defeito: falha, detalhe: falha ? "Sem resposta (erro E02)" : semSinal ? "Sem leitura recente" : "Respondendo" },
-    { nome: "Sensor de umidade", defeito: falha, detalhe: falha ? "Sem resposta (erro E02)" : semSinal ? "Sem leitura recente" : "Respondendo" },
-    { nome: "Comunicação Wi-Fi", defeito: semSinal || l.dispositivo.sinal_wifi_dbm === null, detalhe: l.dispositivo.sinal_wifi_dbm === null ? "Sem sinal" : `${l.dispositivo.sinal_wifi_dbm} dBm · ${l.sinal.toLowerCase()}` },
+    {
+      nome: "Sensor de temperatura e umidade (AHT10)",
+      estado: semComunicacao ? "Indisponível" : falhaSensor ? "Falha informada" : "Em operação",
+      tom: l.status,
+      detalhe: semComunicacao ? "Sem leitura recente" : falhaSensor ? "Temperatura e umidade indisponíveis" : "Temperatura e umidade informadas",
+    },
+    {
+      nome: "Comunicação com o painel",
+      estado: semComunicacao ? "Sem comunicação" : "Recebendo mensagens",
+      tom: semComunicacao ? "sem_comunicacao" : "online",
+      detalhe: semComunicacao ? "Sem mensagens recentes" : intensidade,
+    },
   ];
 }

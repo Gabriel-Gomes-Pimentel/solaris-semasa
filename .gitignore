@@ -47,4 +47,7 @@
 !.env.example
 
 # Credenciais locais do MQTT do protótipo ESP32
-/src/firmware/versoes/sprint-03_esp32_v03/mqtt_config.h
+/src/firmware/versoes/*/mqtt_config.h
+
+# Firmware compilado: o binario leva a senha do Wi-Fi e a chave do dispositivo
+/src/firmware/versoes/*/build/

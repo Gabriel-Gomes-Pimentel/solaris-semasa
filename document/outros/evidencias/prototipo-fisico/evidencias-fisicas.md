@@ -1,6 +1,6 @@
 # Evidências complementares do protótipo físico (Seção 3.4.2)
 
-Este arquivo reúne duas fotos complementares da montagem e consolida o estado dos casos CT11 a CT22 com a documentação da Seção 3.4.2 na `dev`. Os registros audiovisuais dos CTs executados estão na pasta `assets/` do repositório. As figuras abaixo têm numeração local e não substituem as Figuras 19 e 20 da documentação principal.
+Este arquivo reúne duas fotos complementares da montagem e consolida o estado dos casos CT11 a CT22 com a documentação da Seção 3.4.2 na `dev`. Os registros audiovisuais dos CTs executados estão na pasta `assets/` do repositório. As figuras abaixo têm numeração local e não substituem as Figuras 20 e 21 da documentação principal.
 
 ## 1. Montagem
 
@@ -16,7 +16,7 @@ Este arquivo reúne duas fotos complementares da montagem e consolida o estado d
   <sup>Fonte: Registro dos autores (2026).</sup>
 </div>
 
-A Figura 1 é uma foto distinta da montagem energizada registrada em 06/11 na Figura 19 da documentação principal. A Figura 2 é um registro pontual: o LCD indica falha do sensor, mas o OLED ainda exibe conforto. Portanto, ela documenta uma divergência visual entre saídas e, isoladamente, não comprova o procedimento completo nem a recuperação do CT17.
+A Figura 1 é uma foto distinta da montagem energizada registrada em 06/11 na Figura 20 da documentação principal. A Figura 2 é um registro pontual: o LCD indica falha do sensor, mas o OLED ainda exibe conforto. Portanto, ela documenta uma divergência visual entre saídas e, isoladamente, não comprova o procedimento completo nem a recuperação do CT17.
 
 ### Convenção de cores dos fios
 
@@ -46,7 +46,7 @@ Os fios seguem uma convenção criada pelo grupo para facilitar a visualização
 | Sensor e receptor | AHT10 e GPS GY-GPS6MV2 (GY-NEO6MV2) | Os módulos são visíveis na montagem. A imagem não comprova o funcionamento do GPS. |
 | Saídas | LEDs verde, amarelo e vermelho | Os três LEDs e seus resistores estão presentes; a foto de operação confirma o verde aceso. |
 
-A pinagem documentada na Tabela 16 e no firmware é: AHT10 e LCD no I2C principal (SDA 22, SCL 23), OLED em barramento separado (SDA 16, SCL 17), GPS na UART (TX do módulo no GPIO 19 e RX no GPIO 18), LEDs verde no GPIO 4, amarelo no GPIO 2 e vermelho no GPIO 15. As fotos mostram os fios, mas não permitem rastrear com segurança cada ligação até o GPIO; por isso, a correspondência física da pinagem não é declarada como verificada aqui. A documentação principal também registra que as tensões individuais dos módulos não foram confirmadas.
+A pinagem documentada na Tabela 25 e no firmware é: AHT10 e LCD no I2C principal (SDA 22, SCL 23), OLED em barramento separado (SDA 16, SCL 17), GPS na UART (TX do módulo no GPIO 19 e RX no GPIO 18), LEDs verde no GPIO 4, amarelo no GPIO 2 e vermelho no GPIO 15. As fotos mostram os fios, mas não permitem rastrear com segurança cada ligação até o GPIO; por isso, a correspondência física da pinagem não é declarada como verificada aqui. A documentação principal também registra que as tensões individuais dos módulos não foram confirmadas.
 
 ## 2. Casos de teste físicos
 
@@ -69,4 +69,4 @@ Os estados abaixo acompanham a Seção 3.4.2 da `dev`: “Executado” significa
 
 ### Pendências de execução
 
-Executar e registrar os CT13–CT16, CT18 e CT21–CT22 conforme os procedimentos da Tabela 17 da Seção 3.4.2. Os resultados devem incluir somente valores e saídas efetivamente observados. Para CT18, registrar sentenças recebidas sem fix; para CT22, registrar coordenadas de fix válido. Não atribuir evidência de recuperação do sensor à foto estática da Figura 2: essa evidência está no vídeo do CT17.
+Executar e registrar os CT13–CT16, CT18 e CT21–CT22 conforme os procedimentos da Tabela 26 da Seção 3.4.2. Os resultados devem incluir somente valores e saídas efetivamente observados. Para CT18, registrar sentenças recebidas sem fix; para CT22, registrar coordenadas de fix válido. Não atribuir evidência de recuperação do sensor à foto estática da Figura 2: essa evidência está no vídeo do CT17.

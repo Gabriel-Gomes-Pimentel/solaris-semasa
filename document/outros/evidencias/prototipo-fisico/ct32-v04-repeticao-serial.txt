@@ -1,0 +1,133 @@
+11:19:55 Temperatura: 28.13 C | Umidade: 62.46 % | Estado: CONFORTAVEL
+11:19:56 Displays: LIGADOS
+11:19:57 Temperatura: 27.99 C | Umidade: 63.02 % | Estado: CONFORTAVEL
+11:19:57 Displays: LIGADOS
+11:19:58 MQTT publicado em solaris/dispositivos/RC-90/leituras: {"id":"RC-90","temperatura_c":27.99,"umidade_pct":63.02,"coletada_em":"2026-11-30T11:19:57-03:00","estado_operacional":"em_operacao"}
+11:19:59 Displays: LIGADOS
+11:19:59 Temperatura: 27.85 C | Umidade: 62.01 % | Estado: CONFORTAVEL
+11:19:59 MQTT recebido em solaris/dispositivos/RC-90/confirmacao: {"situacao":"registrada","coletada_em":"2026-11-30T11:19:57-03:00"}
+11:20:00 Displays: LIGADOS
+11:20:01 Temperatura: 27.75 C | Umidade: 61.43 % | Estado: CONFORTAVEL
+11:20:02 Displays: LIGADOS
+11:20:03 Temperatura: 27.64 C | Umidade: 60.91 % | Estado: CONFORTAVEL
+11:20:03 Displays: LIGADOS
+11:20:05 Displays: DESLIGADOS
+11:20:05 Temperatura: 27.57 C | Umidade: 61.08 % | Estado: CONFORTAVEL
+11:20:06 Displays: DESLIGADOS
+11:20:07 Temperatura: 27.47 C | Umidade: 60.82 % | Estado: CONFORTAVEL
+11:20:08 Displays: DESLIGADOS
+11:20:09 Temperatura: 27.39 C | Umidade: 60.74 % | Estado: CONFORTAVEL
+11:20:09 Displays: DESLIGADOS
+11:20:11 Displays: DESLIGADOS
+11:20:11 Temperatura: 27.33 C | Umidade: 60.72 % | Estado: CONFORTAVEL
+11:20:12 Displays: DESLIGADOS
+11:20:13 Temperatura: 27.27 C | Umidade: 60.89 % | Estado: CONFORTAVEL
+11:20:14 Displays: DESLIGADOS
+11:20:15 Temperatura: 27.18 C | Umidade: 60.67 % | Estado: CONFORTAVEL
+11:20:15 Displays: DESLIGADOS
+11:20:17 Temperatura: 27.13 C | Umidade: 60.56 % | Estado: CONFORTAVEL
+11:20:17 Displays: DESLIGADOS
+11:20:18 Displays: DESLIGADOS
+11:20:19 Temperatura: 27.30 C | Umidade: 68.50 % | Estado: CONFORTAVEL
+11:20:20 Displays: DESLIGADOS
+11:20:21 Temperatura: 27.70 C | Umidade: 74.33 % | Estado: CONFORTAVEL
+11:20:21 Displays: LIGADOS
+11:20:23 Temperatura: 28.01 C | Umidade: 73.72 % | Estado: CONFORTAVEL
+11:20:23 Displays: LIGADOS
+11:20:24 Displays: LIGADOS
+11:20:25 AHT10 detectado, mas a leitura falhou.
+11:20:25 Falha na leitura do AHT10.
+11:20:26 Displays: LIGADOS
+11:20:27 Falha ao inicializar o AHT10.
+11:20:27 Falha na leitura do AHT10.
+11:20:27 Displays: LIGADOS
+11:20:28 MQTT publicado em solaris/dispositivos/RC-90/leituras: {"id":"RC-90","temperatura_c":null,"umidade_pct":null,"coletada_em":"2026-11-30T11:20:27-03:00","estado_operacional":"falha_sensor"}
+11:20:29 Falha na leitura do AHT10.
+11:20:29 Displays: LIGADOS
+11:20:29 MQTT recebido em solaris/dispositivos/RC-90/confirmacao: {"situacao":"registrada","coletada_em":"2026-11-30T11:20:27-03:00"}
+11:20:30 Displays: DESLIGADOS
+11:20:31 Falha na leitura do AHT10.
+11:20:32 Displays: DESLIGADOS
+11:20:33 Falha ao inicializar o AHT10.
+11:20:33 Falha na leitura do AHT10.
+11:20:33 Displays: LIGADOS
+11:20:35 Falha na leitura do AHT10.
+11:20:35 Displays: LIGADOS
+11:20:36 Displays: LIGADOS
+11:20:37 Falha na leitura do AHT10.
+11:20:38 Displays: LIGADOS
+11:20:39 Falha ao inicializar o AHT10.
+11:20:39 Falha na leitura do AHT10.
+11:20:39 Displays: DESLIGADOS
+11:20:41 Falha na leitura do AHT10.
+11:20:41 Displays: DESLIGADOS
+11:20:43 Displays: DESLIGADOS
+11:20:43 Falha na leitura do AHT10.
+11:20:44 Displays: LIGADOS
+11:20:45 Falha ao inicializar o AHT10.
+11:20:45 Falha na leitura do AHT10.
+11:20:46 Displays: LIGADOS
+11:20:47 Falha na leitura do AHT10.
+11:20:47 Displays: LIGADOS
+11:20:49 Falha na leitura do AHT10.
+11:20:49 Displays: DESLIGADOS
+11:20:50 Displays: LIGADOS
+11:20:51 Falha ao inicializar o AHT10.
+11:20:51 Falha na leitura do AHT10.
+11:20:52 Displays: LIGADOS
+11:20:53 Falha na leitura do AHT10.
+11:20:54 Displays: LIGADOS
+11:20:55 Falha na leitura do AHT10.
+11:20:55 Displays: LIGADOS
+11:20:57 Displays: LIGADOS
+11:20:57 Falha ao inicializar o AHT10.
+11:20:57 Falha na leitura do AHT10.
+11:20:58 MQTT publicado em solaris/dispositivos/RC-90/leituras: {"id":"RC-90","temperatura_c":null,"umidade_pct":null,"coletada_em":"2026-11-30T11:20:57-03:00","estado_operacional":"falha_sensor"}
+11:20:58 Displays: LIGADOS
+11:20:59 Falha na leitura do AHT10.
+11:20:59 MQTT recebido em solaris/dispositivos/RC-90/confirmacao: {"situacao":"registrada","coletada_em":"2026-11-30T11:20:57-03:00"}
+11:21:00 Displays: LIGADOS
+11:21:01 Falha na leitura do AHT10.
+11:21:01 Displays: LIGADOS
+11:21:03 Displays: LIGADOS
+11:21:03 Falha ao inicializar o AHT10.
+11:21:03 Falha na leitura do AHT10.
+11:21:04 Displays: DESLIGADOS
+11:21:05 Falha na leitura do AHT10.
+11:21:06 Displays: DESLIGADOS
+11:21:07 Falha na leitura do AHT10.
+11:21:07 Displays: DESLIGADOS
+11:21:09 AHT10 inicializado em 0x38.
+11:21:09 Temperatura: 30.40 C | Umidade: 68.44 % | Estado: ATENCAO
+11:21:09 Displays: DESLIGADOS
+11:21:10 Displays: DESLIGADOS
+11:21:11 Temperatura: 30.71 C | Umidade: 66.23 % | Estado: ATENCAO
+11:21:12 Displays: DESLIGADOS
+11:21:13 Temperatura: 30.62 C | Umidade: 59.65 % | Estado: ATENCAO
+11:21:13 Displays: DESLIGADOS
+11:21:15 Temperatura: 30.45 C | Umidade: 56.98 % | Estado: ATENCAO
+11:21:15 Displays: DESLIGADOS
+11:21:17 Displays: DESLIGADOS
+11:21:17 Temperatura: 30.18 C | Umidade: 55.34 % | Estado: ATENCAO
+11:21:18 Displays: DESLIGADOS
+11:21:19 Temperatura: 29.98 C | Umidade: 55.18 % | Estado: ATENCAO
+11:21:20 Displays: LIGADOS
+11:21:21 Temperatura: 29.77 C | Umidade: 54.76 % | Estado: ATENCAO
+11:21:21 Displays: LIGADOS
+11:21:23 Displays: LIGADOS
+11:21:23 Temperatura: 29.58 C | Umidade: 54.41 % | Estado: ATENCAO
+11:21:24 Displays: LIGADOS
+11:21:25 Temperatura: 29.39 C | Umidade: 54.71 % | Estado: ATENCAO
+11:21:26 Displays: LIGADOS
+11:21:27 Temperatura: 29.23 C | Umidade: 54.80 % | Estado: ATENCAO
+11:21:27 Displays: LIGADOS
+11:21:28 MQTT publicado em solaris/dispositivos/RC-90/leituras: {"id":"RC-90","temperatura_c":29.23,"umidade_pct":54.80,"coletada_em":"2026-11-30T11:21:27-03:00","estado_operacional":"em_operacao"}
+11:21:29 Displays: LIGADOS
+11:21:29 Temperatura: 29.11 C | Umidade: 54.67 % | Estado: ATENCAO
+11:21:29 MQTT recebido em solaris/dispositivos/RC-90/confirmacao: {"situacao":"registrada","coletada_em":"2026-11-30T11:21:27-03:00"}
+11:21:30 Displays: LIGADOS
+11:21:31 Temperatura: 28.95 C | Umidade: 54.67 % | Estado: CONFORTAVEL
+11:21:32 Displays: LIGADOS
+11:21:33 Temperatura: 28.80 C | Umidade: 54.83 % | Estado: CONFORTAVEL
+11:21:33 Displays: LIGADOS
+11:21:35 Displays: LIGADOS

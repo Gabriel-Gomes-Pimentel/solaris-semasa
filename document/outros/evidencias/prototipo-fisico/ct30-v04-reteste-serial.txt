@@ -1,0 +1,314 @@
+12:46:30 Conectado ao broker MQTT.
+12:46:30 Assinando solaris/dispositivos/RC-90/confirmacao
+12:46:30 Displays: LIGADOS
+12:46:30 MQTT publicado em solaris/dispositivos/RC-90/leituras: {"id":"RC-90","temperatura_c":24.16,"umidade_pct":67.14,"coletada_em":"2026-11-30T12:46:29-03:00","estado_operacional":"em_operacao"}
+12:46:31 MQTT recebido em solaris/dispositivos/RC-90/confirmacao: {"situacao":"registrada","coletada_em":"2026-11-30T12:46:29-03:00"}
+12:46:31 Temperatura: 24.17 C | Umidade: 66.89 % | Estado: CONFORTAVEL
+12:46:32 Displays: LIGADOS
+12:46:33 Temperatura: 24.16 C | Umidade: 66.84 % | Estado: CONFORTAVEL
+12:46:33 Displays: LIGADOS
+12:46:35 Displays: LIGADOS
+12:46:35 Temperatura: 24.17 C | Umidade: 66.87 % | Estado: CONFORTAVEL
+12:46:36 Displays: LIGADOS
+12:46:37 Temperatura: 24.18 C | Umidade: 66.86 % | Estado: CONFORTAVEL
+12:46:38 Displays: DESLIGADOS
+12:46:39 Temperatura: 24.17 C | Umidade: 66.66 % | Estado: CONFORTAVEL
+12:46:39 Displays: DESLIGADOS
+12:46:41 Displays: DESLIGADOS
+12:46:41 Temperatura: 24.19 C | Umidade: 66.45 % | Estado: CONFORTAVEL
+12:46:42 Displays: DESLIGADOS
+12:46:43 Temperatura: 24.18 C | Umidade: 66.48 % | Estado: CONFORTAVEL
+12:46:44 Displays: DESLIGADOS
+12:46:45 Temperatura: 24.20 C | Umidade: 66.52 % | Estado: CONFORTAVEL
+12:46:45 Displays: DESLIGADOS
+12:46:47 Displays: DESLIGADOS
+12:46:47 Temperatura: 24.21 C | Umidade: 66.74 % | Estado: CONFORTAVEL
+12:46:48 Displays: DESLIGADOS
+12:46:49 Temperatura: 24.20 C | Umidade: 67.13 % | Estado: CONFORTAVEL
+12:46:50 Displays: DESLIGADOS
+12:46:51 Temperatura: 24.18 C | Umidade: 67.49 % | Estado: CONFORTAVEL
+12:46:51 Displays: DESLIGADOS
+12:46:53 Displays: DESLIGADOS
+12:46:53 Temperatura: 24.18 C | Umidade: 67.46 % | Estado: CONFORTAVEL
+12:46:54 Displays: DESLIGADOS
+12:46:55 Temperatura: 24.20 C | Umidade: 67.22 % | Estado: CONFORTAVEL
+12:46:56 Displays: DESLIGADOS
+12:46:57 Temperatura: 24.19 C | Umidade: 66.93 % | Estado: CONFORTAVEL
+12:46:57 Displays: DESLIGADOS
+12:46:59 Displays: DESLIGADOS
+12:46:59 Temperatura: 24.18 C | Umidade: 66.73 % | Estado: CONFORTAVEL
+12:47:00 MQTT publicado em solaris/dispositivos/RC-90/leituras: {"id":"RC-90","temperatura_c":24.18,"umidade_pct":66.73,"coletada_em":"2026-11-30T12:46:59-03:00","estado_operacional":"em_operacao"}
+12:47:00 Displays: DESLIGADOS
+12:47:01 Temperatura: 24.18 C | Umidade: 66.32 % | Estado: CONFORTAVEL
+12:47:01 MQTT recebido em solaris/dispositivos/RC-90/confirmacao: {"situacao":"registrada","coletada_em":"2026-11-30T12:46:59-03:00"}
+12:47:02 Displays: DESLIGADOS
+12:47:03 Temperatura: 24.18 C | Umidade: 66.02 % | Estado: CONFORTAVEL
+12:47:03 Displays: DESLIGADOS
+12:47:05 Displays: DESLIGADOS
+12:47:05 Temperatura: 24.20 C | Umidade: 65.91 % | Estado: CONFORTAVEL
+12:47:06 Displays: DESLIGADOS
+12:47:07 Temperatura: 24.18 C | Umidade: 65.88 % | Estado: CONFORTAVEL
+12:47:08 Displays: DESLIGADOS
+12:47:09 Temperatura: 24.20 C | Umidade: 65.88 % | Estado: CONFORTAVEL
+12:47:09 Displays: DESLIGADOS
+12:47:11 Displays: DESLIGADOS
+12:47:11 Temperatura: 24.22 C | Umidade: 65.95 % | Estado: CONFORTAVEL
+12:47:12 Displays: DESLIGADOS
+12:47:13 Temperatura: 24.19 C | Umidade: 65.97 % | Estado: CONFORTAVEL
+12:47:14 Displays: DESLIGADOS
+12:47:15 Temperatura: 24.20 C | Umidade: 65.91 % | Estado: CONFORTAVEL
+12:47:15 Displays: DESLIGADOS
+12:47:17 Displays: DESLIGADOS
+12:47:17 Temperatura: 24.20 C | Umidade: 65.90 % | Estado: CONFORTAVEL
+12:47:18 Displays: DESLIGADOS
+12:47:19 Temperatura: 24.19 C | Umidade: 65.81 % | Estado: CONFORTAVEL
+12:47:20 Displays: DESLIGADOS
+12:47:21 Temperatura: 24.20 C | Umidade: 65.72 % | Estado: CONFORTAVEL
+12:47:21 Displays: DESLIGADOS
+12:47:23 Displays: DESLIGADOS
+12:47:23 Temperatura: 24.21 C | Umidade: 65.66 % | Estado: CONFORTAVEL
+12:47:24 Displays: DESLIGADOS
+12:47:25 Temperatura: 24.19 C | Umidade: 65.70 % | Estado: CONFORTAVEL
+12:47:26 Displays: DESLIGADOS
+12:47:27 Temperatura: 24.21 C | Umidade: 65.78 % | Estado: CONFORTAVEL
+12:47:27 Displays: DESLIGADOS
+12:47:29 Displays: DESLIGADOS
+12:47:29 Temperatura: 24.22 C | Umidade: 65.69 % | Estado: CONFORTAVEL
+12:47:30 MQTT publicado em solaris/dispositivos/RC-90/leituras: {"id":"RC-90","temperatura_c":24.22,"umidade_pct":65.69,"coletada_em":"2026-11-30T12:47:29-03:00","estado_operacional":"em_operacao"}
+12:47:30 Displays: DESLIGADOS
+12:47:31 Temperatura: 24.23 C | Umidade: 65.66 % | Estado: CONFORTAVEL
+12:47:31 MQTT recebido em solaris/dispositivos/RC-90/confirmacao: {"situacao":"registrada","coletada_em":"2026-11-30T12:47:29-03:00"}
+12:47:32 Displays: DESLIGADOS
+12:47:33 Temperatura: 24.23 C | Umidade: 65.67 % | Estado: CONFORTAVEL
+12:47:33 Displays: DESLIGADOS
+12:47:35 Conectando ao broker MQTT <ip>:1883
+12:47:36 Falha MQTT, codigo: -2
+12:47:36 Displays: DESLIGADOS
+12:47:36 Temperatura: 24.22 C | Umidade: 65.74 % | Estado: CONFORTAVEL
+12:47:37 Displays: DESLIGADOS
+12:47:38 Temperatura: 24.23 C | Umidade: 65.86 % | Estado: CONFORTAVEL
+12:47:39 Displays: DESLIGADOS
+12:47:40 Conectando ao broker MQTT <ip>:1883
+12:47:41 Falha MQTT, codigo: -2
+12:47:41 Displays: DESLIGADOS
+12:47:41 Temperatura: 24.24 C | Umidade: 65.96 % | Estado: CONFORTAVEL
+12:47:42 Displays: DESLIGADOS
+12:47:43 Temperatura: 24.24 C | Umidade: 66.07 % | Estado: CONFORTAVEL
+12:47:44 Displays: DESLIGADOS
+12:47:45 Conectando ao broker MQTT <ip>:1883
+12:47:46 Falha MQTT, codigo: -2
+12:47:46 Displays: LIGADOS
+12:47:46 Temperatura: 24.23 C | Umidade: 66.02 % | Estado: CONFORTAVEL
+12:47:47 Displays: LIGADOS
+12:47:48 Temperatura: 24.26 C | Umidade: 66.12 % | Estado: CONFORTAVEL
+12:47:49 Displays: LIGADOS
+12:47:50 Conectando ao broker MQTT <ip>:1883
+12:47:51 Falha MQTT, codigo: -2
+12:47:51 Displays: DESLIGADOS
+12:47:51 Temperatura: 24.27 C | Umidade: 65.96 % | Estado: CONFORTAVEL
+12:47:52 Displays: DESLIGADOS
+12:47:53 Temperatura: 24.26 C | Umidade: 65.75 % | Estado: CONFORTAVEL
+12:47:54 Displays: DESLIGADOS
+12:47:55 Conectando ao broker MQTT <ip>:1883
+12:47:56 Falha MQTT, codigo: -2
+12:47:56 Displays: DESLIGADOS
+12:47:56 Temperatura: 24.27 C | Umidade: 65.77 % | Estado: CONFORTAVEL
+12:47:57 Displays: DESLIGADOS
+12:47:58 Temperatura: 24.26 C | Umidade: 65.62 % | Estado: CONFORTAVEL
+12:47:59 Displays: DESLIGADOS
+12:48:00 Conectando ao broker MQTT <ip>:1883
+12:48:01 Falha MQTT, codigo: -2
+12:48:01 Displays: DESLIGADOS
+12:48:01 Temperatura: 24.27 C | Umidade: 65.51 % | Estado: CONFORTAVEL
+12:48:02 Displays: DESLIGADOS
+12:48:03 Temperatura: 24.27 C | Umidade: 65.42 % | Estado: CONFORTAVEL
+12:48:04 Displays: DESLIGADOS
+12:48:05 Conectando ao broker MQTT <ip>:1883
+12:48:06 Falha MQTT, codigo: -2
+12:48:06 Displays: DESLIGADOS
+12:48:06 Temperatura: 24.27 C | Umidade: 65.32 % | Estado: CONFORTAVEL
+12:48:07 Displays: DESLIGADOS
+12:48:08 Temperatura: 24.26 C | Umidade: 65.28 % | Estado: CONFORTAVEL
+12:48:09 Displays: DESLIGADOS
+12:48:10 Conectando ao broker MQTT <ip>:1883
+12:48:11 Falha MQTT, codigo: -2
+12:48:11 Displays: DESLIGADOS
+12:48:11 Temperatura: 24.27 C | Umidade: 65.21 % | Estado: CONFORTAVEL
+12:48:12 Displays: DESLIGADOS
+12:48:13 Temperatura: 24.26 C | Umidade: 65.13 % | Estado: CONFORTAVEL
+12:48:14 Displays: DESLIGADOS
+12:48:15 Conectando ao broker MQTT <ip>:1883
+12:48:16 Falha MQTT, codigo: -2
+12:48:16 Displays: DESLIGADOS
+12:48:16 Temperatura: 24.26 C | Umidade: 65.09 % | Estado: CONFORTAVEL
+12:48:17 Displays: DESLIGADOS
+12:48:18 Temperatura: 24.26 C | Umidade: 65.05 % | Estado: CONFORTAVEL
+12:48:19 Displays: DESLIGADOS
+12:48:20 Conectando ao broker MQTT <ip>:1883
+12:48:21 Falha MQTT, codigo: -2
+12:48:21 Displays: DESLIGADOS
+12:48:21 Temperatura: 24.27 C | Umidade: 65.10 % | Estado: CONFORTAVEL
+12:48:22 Displays: DESLIGADOS
+12:48:23 Temperatura: 24.25 C | Umidade: 65.10 % | Estado: CONFORTAVEL
+12:48:24 Displays: DESLIGADOS
+12:48:25 Conectando ao broker MQTT <ip>:1883
+12:48:26 Falha MQTT, codigo: -2
+12:48:26 Displays: DESLIGADOS
+12:48:26 Temperatura: 24.27 C | Umidade: 65.02 % | Estado: CONFORTAVEL
+12:48:27 Displays: DESLIGADOS
+12:48:28 Temperatura: 24.26 C | Umidade: 65.00 % | Estado: CONFORTAVEL
+12:48:29 Displays: DESLIGADOS
+12:48:30 Conectando ao broker MQTT <ip>:1883
+12:48:31 Falha MQTT, codigo: -2
+12:48:31 Displays: DESLIGADOS
+12:48:31 Temperatura: 24.25 C | Umidade: 64.92 % | Estado: CONFORTAVEL
+12:48:32 Displays: DESLIGADOS
+12:48:33 Temperatura: 24.28 C | Umidade: 64.95 % | Estado: CONFORTAVEL
+12:48:34 Displays: DESLIGADOS
+12:48:35 Conectando ao broker MQTT <ip>:1883
+12:48:36 Falha MQTT, codigo: -2
+12:48:36 Displays: DESLIGADOS
+12:48:36 Temperatura: 24.26 C | Umidade: 64.91 % | Estado: CONFORTAVEL
+12:48:37 Displays: DESLIGADOS
+12:48:38 Temperatura: 24.28 C | Umidade: 64.87 % | Estado: CONFORTAVEL
+12:48:39 Displays: DESLIGADOS
+12:48:40 Conectando ao broker MQTT <ip>:1883
+12:48:41 Falha MQTT, codigo: -2
+12:48:41 Displays: DESLIGADOS
+12:48:41 Temperatura: 24.29 C | Umidade: 64.85 % | Estado: CONFORTAVEL
+12:48:42 Displays: DESLIGADOS
+12:48:43 Temperatura: 24.26 C | Umidade: 64.83 % | Estado: CONFORTAVEL
+12:48:44 Displays: DESLIGADOS
+12:48:45 Conectando ao broker MQTT <ip>:1883
+12:48:46 Falha MQTT, codigo: -2
+12:48:46 Displays: DESLIGADOS
+12:48:46 Temperatura: 24.25 C | Umidade: 64.81 % | Estado: CONFORTAVEL
+12:48:47 Displays: DESLIGADOS
+12:48:48 Temperatura: 24.28 C | Umidade: 64.82 % | Estado: CONFORTAVEL
+12:48:49 Displays: DESLIGADOS
+12:48:50 Conectando ao broker MQTT <ip>:1883
+12:48:51 Falha MQTT, codigo: -2
+12:48:51 Displays: DESLIGADOS
+12:48:51 Temperatura: 24.27 C | Umidade: 64.82 % | Estado: CONFORTAVEL
+12:48:52 Displays: DESLIGADOS
+12:48:53 Temperatura: 24.27 C | Umidade: 64.81 % | Estado: CONFORTAVEL
+12:48:54 Displays: DESLIGADOS
+12:48:55 Conectando ao broker MQTT <ip>:1883
+12:48:56 Falha MQTT, codigo: -2
+12:48:56 Displays: DESLIGADOS
+12:48:56 Temperatura: 24.28 C | Umidade: 64.84 % | Estado: CONFORTAVEL
+12:48:57 Displays: DESLIGADOS
+12:48:58 Temperatura: 24.29 C | Umidade: 64.83 % | Estado: CONFORTAVEL
+12:48:59 Displays: DESLIGADOS
+12:49:00 Conectando ao broker MQTT <ip>:1883
+12:49:01 Falha MQTT, codigo: -2
+12:49:01 Displays: DESLIGADOS
+12:49:01 Temperatura: 24.27 C | Umidade: 64.80 % | Estado: CONFORTAVEL
+12:49:02 Displays: DESLIGADOS
+12:49:03 Temperatura: 24.29 C | Umidade: 64.76 % | Estado: CONFORTAVEL
+12:49:04 Displays: DESLIGADOS
+12:49:05 Conectando ao broker MQTT <ip>:1883
+12:49:06 Falha MQTT, codigo: -2
+12:49:06 Displays: DESLIGADOS
+12:49:06 Temperatura: 24.28 C | Umidade: 64.79 % | Estado: CONFORTAVEL
+12:49:07 Displays: DESLIGADOS
+12:49:08 Temperatura: 24.29 C | Umidade: 64.79 % | Estado: CONFORTAVEL
+12:49:09 Displays: DESLIGADOS
+12:49:10 Conectando ao broker MQTT <ip>:1883
+12:49:11 Falha MQTT, codigo: -2
+12:49:11 Displays: DESLIGADOS
+12:49:11 Temperatura: 24.28 C | Umidade: 64.80 % | Estado: CONFORTAVEL
+12:49:12 Displays: DESLIGADOS
+12:49:13 Temperatura: 24.29 C | Umidade: 64.84 % | Estado: CONFORTAVEL
+12:49:14 Displays: DESLIGADOS
+12:49:15 Conectando ao broker MQTT <ip>:1883
+12:49:16 Falha MQTT, codigo: -2
+12:49:16 Displays: DESLIGADOS
+12:49:16 Temperatura: 24.30 C | Umidade: 64.97 % | Estado: CONFORTAVEL
+12:49:17 Displays: DESLIGADOS
+12:49:18 Temperatura: 24.32 C | Umidade: 64.99 % | Estado: CONFORTAVEL
+12:49:19 Displays: DESLIGADOS
+12:49:20 Conectando ao broker MQTT <ip>:1883
+12:49:22 Conectado ao broker MQTT.
+12:49:22 Assinando solaris/dispositivos/RC-90/confirmacao
+12:49:22 Displays: DESLIGADOS
+12:49:22 MQTT publicado em solaris/dispositivos/RC-90/leituras: {"id":"RC-90","temperatura_c":24.32,"umidade_pct":64.99,"coletada_em":"2026-11-30T12:49:21-03:00","estado_operacional":"em_operacao"}
+12:49:22 Temperatura: 24.29 C | Umidade: 64.91 % | Estado: CONFORTAVEL
+12:49:23 MQTT recebido em solaris/dispositivos/RC-90/confirmacao: {"situacao":"registrada","coletada_em":"2026-11-30T12:49:21-03:00"}
+12:49:24 Displays: DESLIGADOS
+12:49:24 Temperatura: 24.31 C | Umidade: 64.82 % | Estado: CONFORTAVEL
+12:49:25 Displays: DESLIGADOS
+12:49:26 Temperatura: 24.29 C | Umidade: 64.74 % | Estado: CONFORTAVEL
+12:49:27 Displays: DESLIGADOS
+12:49:28 Displays: DESLIGADOS
+12:49:28 Temperatura: 24.28 C | Umidade: 64.73 % | Estado: CONFORTAVEL
+12:49:30 Displays: DESLIGADOS
+12:49:30 Temperatura: 24.30 C | Umidade: 64.72 % | Estado: CONFORTAVEL
+12:49:31 Displays: DESLIGADOS
+12:49:32 Temperatura: 24.29 C | Umidade: 64.76 % | Estado: CONFORTAVEL
+12:49:33 Displays: DESLIGADOS
+12:49:34 Displays: DESLIGADOS
+12:49:34 Temperatura: 24.30 C | Umidade: 64.71 % | Estado: CONFORTAVEL
+12:49:36 Displays: DESLIGADOS
+12:49:36 Temperatura: 24.30 C | Umidade: 64.76 % | Estado: CONFORTAVEL
+12:49:37 Displays: DESLIGADOS
+12:49:38 Temperatura: 24.31 C | Umidade: 64.72 % | Estado: CONFORTAVEL
+12:49:39 Displays: DESLIGADOS
+12:49:40 Displays: DESLIGADOS
+12:49:40 Temperatura: 24.32 C | Umidade: 64.69 % | Estado: CONFORTAVEL
+12:49:42 Displays: DESLIGADOS
+12:49:42 Temperatura: 24.28 C | Umidade: 64.70 % | Estado: CONFORTAVEL
+12:49:43 Displays: DESLIGADOS
+12:49:44 Temperatura: 24.28 C | Umidade: 64.70 % | Estado: CONFORTAVEL
+12:49:45 Displays: DESLIGADOS
+12:49:46 Displays: DESLIGADOS
+12:49:46 Temperatura: 24.31 C | Umidade: 64.71 % | Estado: CONFORTAVEL
+12:49:48 Displays: DESLIGADOS
+12:49:48 Temperatura: 24.32 C | Umidade: 64.71 % | Estado: CONFORTAVEL
+12:49:49 Displays: DESLIGADOS
+12:49:50 Temperatura: 24.32 C | Umidade: 64.71 % | Estado: CONFORTAVEL
+12:49:51 Displays: DESLIGADOS
+12:49:52 Displays: DESLIGADOS
+12:49:52 MQTT publicado em solaris/dispositivos/RC-90/leituras: {"id":"RC-90","temperatura_c":24.32,"umidade_pct":64.71,"coletada_em":"2026-11-30T12:49:51-03:00","estado_operacional":"em_operacao"}
+12:49:52 Temperatura: 24.31 C | Umidade: 64.70 % | Estado: CONFORTAVEL
+12:49:53 MQTT recebido em solaris/dispositivos/RC-90/confirmacao: {"situacao":"registrada","coletada_em":"2026-11-30T12:49:51-03:00"}
+12:49:54 Displays: DESLIGADOS
+12:49:54 Temperatura: 24.31 C | Umidade: 64.70 % | Estado: CONFORTAVEL
+12:49:55 Displays: DESLIGADOS
+12:49:56 Temperatura: 24.32 C | Umidade: 64.68 % | Estado: CONFORTAVEL
+12:49:57 Displays: DESLIGADOS
+12:49:58 Displays: DESLIGADOS
+12:49:58 Temperatura: 24.32 C | Umidade: 64.69 % | Estado: CONFORTAVEL
+12:50:00 Displays: DESLIGADOS
+12:50:00 Temperatura: 24.32 C | Umidade: 64.68 % | Estado: CONFORTAVEL
+12:50:01 Displays: DESLIGADOS
+12:50:02 Temperatura: 24.34 C | Umidade: 64.66 % | Estado: CONFORTAVEL
+12:50:03 Displays: DESLIGADOS
+12:50:04 Displays: DESLIGADOS
+12:50:04 Temperatura: 24.31 C | Umidade: 64.65 % | Estado: CONFORTAVEL
+12:50:06 Displays: DESLIGADOS
+12:50:06 Temperatura: 24.32 C | Umidade: 64.65 % | Estado: CONFORTAVEL
+12:50:07 Displays: DESLIGADOS
+12:50:08 Temperatura: 24.32 C | Umidade: 64.63 % | Estado: CONFORTAVEL
+12:50:09 Displays: DESLIGADOS
+12:50:10 Displays: DESLIGADOS
+12:50:10 Temperatura: 24.32 C | Umidade: 64.69 % | Estado: CONFORTAVEL
+12:50:12 Displays: DESLIGADOS
+12:50:12 Temperatura: 24.32 C | Umidade: 65.75 % | Estado: CONFORTAVEL
+12:50:13 Displays: DESLIGADOS
+12:50:14 Temperatura: 24.35 C | Umidade: 66.69 % | Estado: CONFORTAVEL
+12:50:15 Displays: DESLIGADOS
+12:50:16 Temperatura: 24.36 C | Umidade: 66.62 % | Estado: CONFORTAVEL
+12:50:16 Displays: LIGADOS
+12:50:18 Displays: LIGADOS
+12:50:18 Temperatura: 24.36 C | Umidade: 66.49 % | Estado: CONFORTAVEL
+12:50:19 Displays: LIGADOS
+12:50:20 Temperatura: 24.36 C | Umidade: 66.71 % | Estado: CONFORTAVEL
+12:50:21 Displays: LIGADOS
+12:50:22 MQTT publicado em solaris/dispositivos/RC-90/leituras: {"id":"RC-90","temperatura_c":24.36,"umidade_pct":66.71,"coletada_em":"2026-11-30T12:50:21-03:00","estado_operacional":"em_operacao"}
+12:50:22 Temperatura: 24.38 C | Umidade: 66.81 % | Estado: CONFORTAVEL
+12:50:22 Displays: LIGADOS
+12:50:23 MQTT recebido em solaris/dispositivos/RC-90/confirmacao: {"situacao":"registrada","coletada_em":"2026-11-30T12:50:21-03:00"}
+12:50:24 Displays: DESLIGADOS
+12:50:24 Temperatura: 24.40 C | Umidade: 66.69 % | Estado: CONFORTAVEL
+12:50:25 Displays: DESLIGADOS

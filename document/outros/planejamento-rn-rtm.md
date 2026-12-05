@@ -34,6 +34,9 @@ Este mapa demonstra como cada regra de negócio da Seção 3.3.2 pode ser conver
 | RN29 | Cadastrar um refúgio com latitude e longitude dentro de Santo André e outro com latitude -10,0 ou campo vazio. | O primeiro é aceito; os outros são recusados com mensagem no campo. | CT-RN29 |
 | RN30 | Abrir o detalhe de refúgios nos níveis confortável, atenção e grave. | Atenção e grave mostram a orientação preventiva (no grave, com o 192); no confortável o texto só diz que pode ficar; todos trazem o aviso de que não é alerta oficial. | CT-RN30 |
 | RN31 | Ligar "Funcionando agora" no aplicativo em um horário dentro e em outro fora do funcionamento de um refúgio e, depois, filtrar por tipo. | O refúgio só aparece como aberto dentro do funcionamento cadastrado, o filtro de tipo mostra só o tipo escolhido e a lista e o mapa mostram os mesmos refúgios. | CT-RN31 |
+| RN32 | Aproximar-se a menos de 1 m do dispositivo com as telas apagadas, ficar diante dele e depois se afastar para mais de 1,2 m. | As telas e os LEDs de nível acendem depois de três medições a até 100 cm, continuam acesos até 120 cm e apagam 5 s depois de a pessoa sair. A medição e o envio continuam durante todo o caso, e, com o sensor retirado, o LED amarelo pisca mesmo com as telas apagadas. | CT-RN32 |
+| RN33 | Pressionar o botão de reinício uma vez e, depois, segurá-lo por 5 s. | Um único reinício em cada caso, e o dispositivo volta a medir e a publicar com a mesma configuração. | CT-RN33 |
+| RN34 | Com o servidor no ar, desligar um dispositivo ativo, religá-lo e depois retirar o sensor. | Um chamado e um único aviso por e-mail e push para cada problema, sem repetição, e o chamado encerrado quando o dispositivo volta a enviar leituras. | CT-RN34 |
 
 ## Casos funcionais complementares
 

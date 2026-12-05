@@ -9,12 +9,28 @@ let logins;
 let linhas;
 let apagados;
 let falhaNaLinha;
+let contas;
+let loginsAlterados;
+let falhaNoLogin;
+let falhaAoApagar;
 const banco = {
   donoDoToken: async (t) => TOKENS[t] ?? null,
   usuarioAtivo: async (id) => PERFIS[id] ?? null,
   criarLogin: async (email) => (logins.some((l) => l.email === email) ? { erro: "repetido" } : (logins.push({ email, id: `auth-${logins.length}` }), { id: `auth-${logins.length - 1}` })),
-  apagarLogin: async (id) => void apagados.push(id),
+  apagarLogin: async (id) => {
+    if (falhaAoApagar) throw new Error("fora do ar");
+    apagados.push(id);
+  },
   inserirUsuario: async (u) => (falhaNaLinha ? { erro: "falha" } : (linhas.push(u), {})),
+  buscarUsuario: async (id) => (contas[id] ? { ...contas[id] } : null),
+  atualizarUsuario: async (id, campos, perfilLido) => {
+    if (contas[id].perfil !== perfilLido) return { erro: "falha" };
+    if (Object.values(contas).some((c) => c.id !== id && c.email === campos.email)) return { erro: "repetido" };
+    Object.assign(contas[id], campos);
+    return {};
+  },
+  apagarUsuario: async (id) => (id === "usuario-004" ? { erro: "vinculado" } : (delete contas[id], {})), // a 004 cadastrou outras
+  trocarEmailDoLogin: async (id, email) => (falhaNoLogin ? { erro: falhaNoLogin } : (loginsAlterados.push([id, email]), {})),
 };
 let servidor;
 let base;
@@ -30,6 +46,11 @@ test.beforeEach(() => {
   linhas = [];
   apagados = [];
   falhaNaLinha = false;
+  loginsAlterados = [];
+  falhaNoLogin = null;
+  falhaAoApagar = false;
+  const conta = (n, perfil, authId = `auth-${n}`) => ({ id: `usuario-00${n}`, authId, nome: `Pessoa ${n}`, email: `p${n}@exemplo.invalid`, perfil });
+  contas = Object.fromEntries([conta(1, "administracao"), conta(2, "consulta"), conta(3, "administracao"), conta(4, "consulta"), conta(5, "consulta", null)].map((c) => [c.id, c]));
 });
 
 const OK = { nome: "Maria Souza", email: "Maria@Exemplo.invalid", perfil: "consulta", senha: "senha-forte-1" };
@@ -94,4 +115,91 @@ test("CORS: só a origem do painel é liberada; outra origem não recebe a permi
 test("a resposta não devolve senha nem dado do usuário", async () => {
   const r = await chamar(OK);
   assert.deepEqual(await r.json(), { ok: true });
+});
+
+const mexer = (metodo, id, corpo, token = "token-admin") =>
+  fetch(`${base}/api/usuarios/${id}`, { method: metodo, headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) }, body: corpo && JSON.stringify(corpo) });
+const dados = (n, mudanca = {}) => ({ nome: `Pessoa ${n}`, email: `p${n}@exemplo.invalid`, perfil: contas[`usuario-00${n}`].perfil, ...mudanca });
+
+test("só a administração edita e exclui", async () => {
+  for (const metodo of ["PATCH", "DELETE"]) {
+    assert.equal((await mexer(metodo, "usuario-002", undefined, null)).status, 401, metodo);
+    for (const t of ["token-consulta", "token-inativo", "token-sem-cadastro"]) assert.equal((await mexer(metodo, "usuario-002", undefined, t)).status, 403, `${metodo} ${t}`);
+  }
+  assert.equal(Object.keys(contas).length, 5);
+});
+
+test("exclui conta de consulta, com o login quando há um", async () => {
+  assert.equal((await mexer("DELETE", "usuario-002")).status, 200);
+  assert.equal((await mexer("DELETE", "usuario-005")).status, 200);
+  assert.deepEqual(apagados, ["auth-2"]);
+  assert.deepEqual(Object.keys(contas), ["usuario-001", "usuario-003", "usuario-004"]);
+});
+
+test("não exclui conta de administração nem a própria", async () => {
+  assert.equal((await mexer("DELETE", "usuario-003")).status, 403);
+  assert.equal((await mexer("DELETE", "usuario-001")).status, 403);
+  assert.equal(Object.keys(contas).length, 5);
+  assert.deepEqual(apagados, []);
+});
+
+test("exclusão: quem cadastrou outras dá 409 e mantém o login; login que não apaga é avisado; id desconhecido dá 404", async () => {
+  assert.equal((await mexer("DELETE", "usuario-004")).status, 409);
+  assert.deepEqual(apagados, []);
+  falhaAoApagar = true;
+  const r = await mexer("DELETE", "usuario-002");
+  assert.equal(r.status, 502);
+  assert.match((await r.json()).erro, /login ficou/);
+  assert.equal((await mexer("DELETE", "usuario-999")).status, 404);
+  assert.equal((await mexer("DELETE", "qualquer")).status, 404);
+});
+
+test("a administração geral edita e exclui outras administrações, mas não a si mesma; ninguém mexe na conta geral", async () => {
+  PERFIS["auth-admin"].geral = true;
+  contas["usuario-001"].geral = true;
+  try {
+    assert.equal((await mexer("PATCH", "usuario-003", dados(3, { email: "outro@exemplo.invalid", perfil: "consulta" }))).status, 200);
+    contas["usuario-003"].perfil = "administracao";
+    assert.equal((await mexer("DELETE", "usuario-003")).status, 200);
+    assert.equal((await mexer("DELETE", "usuario-001")).status, 403);
+    assert.equal((await mexer("PATCH", "usuario-001", dados(1, { perfil: "consulta" }))).status, 403);
+    delete PERFIS["auth-admin"].geral; // agora quem chama é uma administração comum, e o alvo é a geral
+    contas["usuario-003"] = { id: "usuario-003", authId: "auth-3", nome: "Pessoa 3", email: "p3@exemplo.invalid", perfil: "administracao", geral: true };
+    assert.equal((await mexer("DELETE", "usuario-003")).status, 403);
+  } finally {
+    delete PERFIS["auth-admin"].geral;
+  }
+});
+
+test("edita conta de consulta: nome, e-mail (no login também) e promoção", async () => {
+  const r = await mexer("PATCH", "usuario-002", dados(2, { nome: "Nome Novo", email: "Novo@Exemplo.invalid", perfil: "administracao" }));
+  assert.equal(r.status, 200);
+  assert.deepEqual([contas["usuario-002"].nome, contas["usuario-002"].email, contas["usuario-002"].perfil], ["Nome Novo", "novo@exemplo.invalid", "administracao"]);
+  assert.deepEqual(loginsAlterados, [["auth-2", "novo@exemplo.invalid"]]);
+});
+
+test("em conta de administração só o nome muda: sem rebaixar e sem trocar o e-mail", async () => {
+  assert.equal((await mexer("PATCH", "usuario-003", dados(3, { perfil: "consulta" }))).status, 403);
+  assert.equal((await mexer("PATCH", "usuario-003", dados(3, { email: "outro@exemplo.invalid" }))).status, 403);
+  assert.equal((await mexer("PATCH", "usuario-001", dados(1, { perfil: "consulta" }))).status, 403);
+  assert.equal((await mexer("PATCH", "usuario-003", dados(3, { nome: "Nome Certo" }))).status, 200);
+  assert.deepEqual([contas["usuario-003"].nome, contas["usuario-003"].perfil], ["Nome Certo", "administracao"]);
+  assert.deepEqual(loginsAlterados, []);
+});
+
+test("edição: e-mail repetido dá 409; se o login recusar, a linha volta como estava", async () => {
+  assert.equal((await mexer("PATCH", "usuario-002", dados(2, { email: "p4@exemplo.invalid" }))).status, 409);
+  for (const [falha, status] of [["repetido", 409], ["falha", 502]]) {
+    falhaNoLogin = falha;
+    assert.equal((await mexer("PATCH", "usuario-002", dados(2, { nome: "Outro", email: "x@exemplo.invalid", perfil: "administracao" }))).status, status);
+    assert.deepEqual(contas["usuario-002"], { id: "usuario-002", authId: "auth-2", nome: "Pessoa 2", email: "p2@exemplo.invalid", perfil: "consulta" });
+  }
+  assert.equal((await mexer("PATCH", "usuario-002", dados(2, { nome: "A" }))).status, 400);
+});
+
+test("CORS libera editar e excluir; método errado dá 405", async () => {
+  const r = await fetch(`${base}/api/usuarios/usuario-002`, { method: "OPTIONS", headers: { Origin: "http://localhost:5173" } });
+  assert.match(r.headers.get("access-control-allow-methods"), /PATCH, DELETE/);
+  assert.equal((await mexer("PUT", "usuario-002")).status, 405);
+  assert.equal((await fetch(`${base}/api/usuarios`, { method: "DELETE" })).status, 405);
 });

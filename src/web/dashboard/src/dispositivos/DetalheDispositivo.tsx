@@ -7,10 +7,10 @@ import { useState, type CSSProperties } from "react";
 import { AGORA, dispositivos, horaDe } from "@solaris/compartilhado";
 import type { Perfil } from "@solaris/compartilhado";
 import { chaveRevogada, revogarChave, rotacionarChave } from "../dados/armazem.ts";
-import { MODO_BANCO, chaveRevogadaNoBanco, trocarChaveNoBanco } from "../dados/banco.ts";
+import { MODO_BANCO, ORIGEM_DOS_DADOS, chaveRevogadaNoBanco, trocarChaveNoBanco } from "../dados/banco.ts";
 import { dataHoraDe, haQuanto } from "../refugios/logica.ts";
 import { SeloDoDispositivo, dataBr } from "./Dispositivos.tsx";
-import { montarLinhaDispositivo, sensoresDe } from "./logica.ts";
+import { diagnosticosDe, montarLinhaDispositivo } from "./logica.ts";
 
 const indice = (n: number): CSSProperties => ({ "--i": n }) as CSSProperties;
 
@@ -35,8 +35,7 @@ export function DetalheDispositivo({ id, perfil }: { id: string; perfil: Perfil 
   }
 
   const revogada = MODO_BANCO ? chaveRevogadaNoBanco(d.id) : chaveRevogada(d.id);
-  const sensores = sensoresDe(l);
-  const comDefeito = sensores.filter((s) => s.defeito).length;
+  const diagnosticos = diagnosticosDe(l);
 
   async function confirmar() {
     const acao = confirmando;
@@ -98,7 +97,7 @@ export function DetalheDispositivo({ id, perfil }: { id: string; perfil: Perfil 
         <div>
           <h1 className="painel-texto-titulo">Dispositivo {d.id} <SeloDoDispositivo l={l} /></h1>
           <p className="painel-texto-tabela apoio">
-            <a className="link-linha" href={`#/refugios/${l.refugio.id}`}>{l.refugio.nome}</a> · {d.localizacao_descritiva} · Atualizado às {horaDe(AGORA)}. Dados simulados.
+            <a className="link-linha" href={`#/refugios/${l.refugio.id}`}>{l.refugio.nome}</a> · {d.localizacao_descritiva} · Atualizado às {horaDe(AGORA)}. {ORIGEM_DOS_DADOS}.
           </p>
         </div>
         <a className="botao botao-secundario painel-texto-corpo-forte" href="#/dispositivos">Voltar à lista</a>
@@ -107,7 +106,7 @@ export function DetalheDispositivo({ id, perfil }: { id: string; perfil: Perfil 
       {l.comProblema ? (
         <p className="aviso aviso-grave painel-texto-tabela revela" role="alert" style={indice(2)}>
           {l.status === "falha_sensor"
-            ? `${comDefeito} sensores do dispositivo ${d.id} estão com defeito: sem leitura de temperatura e de umidade. O nível do refúgio não é calculado e a última leitura não aparece como atual.`
+            ? `O dispositivo ${d.id} informou falha no AHT10: temperatura e umidade indisponíveis. O nível do refúgio não é calculado e a última leitura não aparece como atual.`
             : `O dispositivo ${d.id} está sem comunicação${l.leitura ? ` desde ${dataHoraDe(l.leitura.coletada_em)}` : ""}. O nível do refúgio não é calculado e a última leitura não aparece como atual.`}
         </p>
       ) : l.emManutencao ? (
@@ -117,21 +116,20 @@ export function DetalheDispositivo({ id, perfil }: { id: string; perfil: Perfil 
       ) : null}
 
       <div className="detalhe-grade detalhe-grade-iguais revela" style={indice(3)}>
-        <section className="cartao" aria-labelledby="titulo-sensores">
+        <section className="cartao" aria-labelledby="titulo-diagnostico">
           <div className="cartao-topo">
-            <h2 id="titulo-sensores" className="painel-texto-secao">Sensores</h2>
-            <span className={comDefeito ? "marca texto-grave" : "apoio painel-texto-tabela"}>{comDefeito ? `${comDefeito} com defeito` : "Todos funcionando"}</span>
+            <h2 id="titulo-diagnostico" className="painel-texto-secao">Diagnóstico</h2>
           </div>
-          <p className="painel-texto-tabela apoio">O dispositivo verifica cada componente a cada envio ({d.intervalo_envio_s} s) e informa qual falhou.</p>
+          <p className="painel-texto-tabela apoio">O dispositivo informa se o AHT10 está em operação ou em falha. Sem mensagens recentes, o painel indica falta de comunicação.</p>
           <div className="tabela-rolavel tabela-interna">
             <table className="tabela painel-texto-tabela">
               <thead><tr><th>Componente</th><th>Estado</th><th>O que foi informado</th></tr></thead>
               <tbody>
-                {sensores.map((s) => (
-                  <tr key={s.nome} className={s.defeito ? "linha-problema" : ""}>
-                    <td>{s.nome}</td>
-                    <td><span className={s.defeito ? "selo selo-status-falha_sensor" : "selo selo-status-online"}>{s.defeito ? "Com defeito" : "Funcionando"}</span></td>
-                    <td>{s.detalhe}</td>
+                {diagnosticos.map((diagnostico) => (
+                  <tr key={diagnostico.nome} className={diagnostico.tom === "online" ? "" : "linha-problema"}>
+                    <td>{diagnostico.nome}</td>
+                    <td><span className={`selo selo-status-${diagnostico.tom}`}>{diagnostico.estado}</span></td>
+                    <td>{diagnostico.detalhe}</td>
                   </tr>
                 ))}
               </tbody>
@@ -144,8 +142,8 @@ export function DetalheDispositivo({ id, perfil }: { id: string; perfil: Perfil 
           <dl className="ficha painel-texto-tabela">
             <div><dt>Situação do cadastro</dt><dd>{{ ativo: "Ativo", inativo: "Inativo", em_manutencao: "Em manutenção" }[d.situacao]}</dd></div>
             <div><dt>Última leitura</dt><dd>{l.leitura ? `${horaDe(l.leitura.coletada_em)} (${haQuanto(l.leitura.coletada_em)})${l.desatualizada ? " · desatualizada" : ""}` : "Ainda sem leitura"}</dd></div>
-            <div><dt>Sinal Wi-Fi</dt><dd>{d.sinal_wifi_dbm !== null ? `${d.sinal_wifi_dbm} dBm · ${l.sinal.toLowerCase()}` : "Sem sinal"}</dd></div>
-            <div><dt>Bateria</dt><dd>{d.bateria_pct !== null ? `${d.bateria_pct}%${l.bateriaBaixa ? " · baixa" : ""}` : "Desligado ou sem leitura"}</dd></div>
+            {d.sinal_wifi_dbm !== null && l.status !== "sem_comunicacao" ? <div><dt>Sinal Wi-Fi</dt><dd>{`${d.sinal_wifi_dbm} dBm · ${l.sinal.toLowerCase()}`}</dd></div> : null}
+            {d.bateria_pct !== null ? <div><dt>Bateria</dt><dd>{`${d.bateria_pct}%${l.bateriaBaixa ? " · baixa" : ""}`}</dd></div> : null}
             <div><dt>Firmware</dt><dd>{d.firmware}</dd></div>
             <div><dt>Próxima manutenção</dt><dd>{dataBr(d.proxima_manutencao)}</dd></div>
           </dl>

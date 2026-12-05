@@ -45,7 +45,7 @@ Convenções: **obrigatório** = `NOT NULL`; datas e horas em `timestamptz` (o b
 | `latitude_centro` | `numeric(9,6)` | sim | Centro aproximado do bairro | RN26 (distância a partir do bairro) |
 | `longitude_centro` | `numeric(9,6)` | sim | Idem | RN26 |
 
-O app continua com a lista embutida (ela precisa funcionar sem internet e sem enviar nada, RN26). A tabela serve ao dashboard e à integridade de `refugio.bairro_id`. O carregamento inicial usa os 16 bairros de `bairros.ts`.
+O app continua com a lista embutida (ela precisa funcionar sem internet e sem enviar nada, RN26). A tabela serve ao dashboard e à integridade de `refugio.bairro_id`. O carregamento inicial usa os bairros de `bairros.ts` (105: os 16 dos protótipos e os do IBGE dentro dos limites da RN29).
 
 ### 2.2 `refugio`
 
@@ -80,7 +80,7 @@ Restrições: o funcionamento é "24 h" **ou** "dias + abre + fecha" (nunca os d
 | `firmware` | `text` | não | Versão instalada, preenchida à mão no cadastro (não vem na mensagem MQTT) | Dispositivos (seção 8, item 1) |
 | `proxima_manutencao` | `date` | não | Data da próxima manutenção | Dispositivos |
 | `bateria_pct` | `smallint` | não | De 0 a 100; **sem origem no MVP: fica nulo** | Dispositivos (seção 8, item 1) |
-| `sinal_wifi_dbm` | `smallint` | não | Nulo sem sinal; **sem origem no MVP: fica nulo** | Dispositivos (seção 8, item 1) |
+| `sinal_wifi_dbm` | `smallint` | não | Intensidade não informada quando nulo; **sem origem no MVP: fica nulo**. Nulo, por si só, não comprova perda de comunicação. | Dispositivos (seção 8, item 1) |
 | `criado_em` | `timestamptz` | sim | Padrão `now()` | — |
 
 "Em manutenção" é a **situação do cadastro**, não um status (RN11). O formato `RC-NN` limita a 99 dispositivos; se a rede passar disso, o padrão passa a três dígitos (a regra de formato é uma só, no cadastro).
@@ -256,7 +256,7 @@ Cada tela só usa campos do modelo (critério CR01).
 | Visão geral | `refugio`; `ultima_leitura`; `status` e `desatualizada` calculados | RF015, RF018, RN05, RN11 |
 | Refúgios | `refugio` (inclui `endereco`, `responsavel`, `comodidades`, coordenadas); `ultima_leitura` com `temperatura_rua_c`; `dispositivo`; `chamado` | RF015, RN02, RN05, RN11, RN17 |
 | Histórico | `leitura` por refúgio e período; falha de sensor como lacuna; ocorrências calculadas | RF016, RF017, RN08, RN09, RN10, RN16 |
-| Dispositivos | `dispositivo` (`situacao`, `bateria_pct`, `sinal_wifi_dbm`, `firmware`, `proxima_manutencao`); `credencial_dispositivo.chave_final`; sensores deduzidos do status; bateria e sinal aparecem como "—" quando nulos | RF012, RF018, RF019, RN11, RN21 |
+| Dispositivos | `dispositivo` (`situacao`, `bateria_pct`, `sinal_wifi_dbm`, `firmware`, `proxima_manutencao`); `credencial_dispositivo.chave_final`; diagnóstico do AHT10 derivado do estado da leitura e comunicação derivada da chegada das mensagens. Bateria e coluna de sinal ficam ocultas sem dados; na ficha, a intensidade Wi-Fi nula é identificada como não informada enquanto houver comunicação. | RF012, RF018, RF019, RN11, RN21 |
 | Manutenção | `chamado` abertos (`encerrado_em` nulo) + `dispositivo`; prioridade calculada; exportação em CSV sem a chave | RF019, RN17 |
 | Cadastro | `refugio`, `dispositivo` e `credencial_dispositivo`; validações de RN07, RN24 e RN29 | RF011, RF012, RN07, RN12, RN24, RN29 |
 | Perfil | `usuario` (`nome` e `email`, só leitura); a troca de senha é do Supabase Auth | RF014, RN12 |
@@ -298,7 +298,7 @@ Pontos que o levantamento encontrou e que não têm resposta nos requisitos atua
 
 | # | Ponto | Proposta | Quem decide |
 |---|---|---|---|
-| 1 | **Bateria, sinal Wi-Fi e firmware.** As telas de Dispositivos os mostram, mas a mensagem MQTT (RNF06) tem só cinco campos e nenhum RF os pede. A BOM não tem nada que meça a bateria. | Não estender a mensagem agora. `bateria_pct` e `sinal_wifi_dbm` ficam opcionais e nulos (o dashboard mostra "—"); o `firmware` é preenchido no cadastro. Estender a mensagem mudaria o RF013, o RNF06 e a RN08. | Grupo e quem faz o firmware |
+| 1 | **Bateria, sinal Wi-Fi e firmware.** As telas de Dispositivos preveem esses campos, mas a mensagem MQTT (RNF06) tem só cinco campos e nenhum RF os pede. A BOM não tem nada que meça a bateria. | Não estender a mensagem agora. `bateria_pct` e `sinal_wifi_dbm` ficam opcionais e nulos; sem valores, a lista oculta as colunas e a ficha oculta a bateria e o valor do sinal. Na ficha, a comunicação ativa mostra que a intensidade Wi-Fi não foi informada; sem mensagens recentes, mostra ausência de comunicação. O `firmware` é preenchido no cadastro. Estender a mensagem mudaria o RF013, o RNF06 e a RN08. | Grupo e quem faz o firmware |
 | 2 | **`temperatura_rua_c`.** O dashboard a mostra no gráfico como "temperatura da cidade", mas ela vem de uma estação de referência, não do dispositivo, e nenhum RF define a fonte. Está ligada à OP2 (validar as leituras com a Defesa Civil). | Manter a coluna opcional, sem carga. Sem valor, o gráfico não mostra a linha da cidade. | SEMASA e grupo |
 | 3 | **`recebida_em`.** A RN05 e a RN11 falam em mensagem **recebida**, e o contrato dos protótipos só tem `coletada_em`. Depois de uma queda de WiFi (RN20), os dois momentos diferem. | Manter o campo. O RNF03 também o usa para medir o atraso até o painel. | Grupo |
 | 4 | **Encerramento de chamado.** Os protótipos não têm chamado concluído, e o RF019 só pede destacar os dispositivos que precisam de manutenção. | Acrescentar `chamado.encerrado_em` (nulo = aberto), como detalhe do RF019, sem RF novo. | Grupo |
@@ -307,7 +307,7 @@ Pontos que o levantamento encontrou e que não têm resposta nos requisitos atua
 | 7 | **Trocar um dispositivo de refúgio.** A leitura aponta para o dispositivo, e o refúgio vem dele. | Não suportar no MVP. Se virar necessidade, `leitura` passa a guardar `refugio_id`. | Grupo |
 | 8 | **Formato `RC-NN`.** Limita a 99 dispositivos (seção 2.3). | Manter. Como a coluna é texto, alargar o padrão depois não exige migração. | Grupo |
 | 9 | **Retenção das leituras.** O RF017 manda guardar durante o "período de retenção configurado", ainda não definido. A política de privacidade diz "enquanto durar o programa". | Pedir o prazo ao SEMASA e, até lá, **não apagar leituras**. Ordem de grandeza: com envio a cada 60 s, 14 dispositivos geram cerca de 20 mil leituras por dia (7 milhões por ano); estimando 100 a 150 bytes por leitura com índice, são de 0,7 a 1 GB por ano, acima dos cerca de 500 MB do plano gratuito do Supabase (limite a confirmar). Para o piloto, com 1 a 3 aparelhos, não pesa. Para a rede inteira, seria preciso um intervalo maior (a RN24 só exige 30 s ou mais) ou guardar o dado bruto por um período e agregar por hora. | SEMASA e grupo |
-| 10 | **Código de erro do detalhe do dispositivo.** A tela mostra "Sem resposta (erro E02)" quando há falha de sensor. É texto fixo do protótipo: o dispositivo não envia código de erro (RNF06). | Tirar do detalhe ou manter como texto de demonstração. Não modelar. Se virar requisito, entra na mensagem e em `leitura`. | Grupo |
+| 10 | **Código de erro do detalhe do dispositivo.** A ficha atual não atribui E02 à falha do AHT10. Ela mostra `Falha informada` para o AHT10 quando a leitura indica `falha_sensor`; o firmware não envia código de erro (RNF06). O código E02 permanece no diagnóstico de um chamado simulado, que é um campo separado. | Não modelar E02 na leitura. Se virar requisito de telemetria, definir sua origem no contrato de mensagem e em `leitura`. O chamado simulado deve continuar identificado como dado de demonstração. | Grupo |
 
 ## 9. Privacidade (critério CR02)
 

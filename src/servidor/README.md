@@ -3,7 +3,7 @@
 Um processo Node que guarda a **chave secreta do Supabase** (que não pode ir para o navegador nem para o dispositivo) e faz dois trabalhos:
 
 1. **Recebe as mensagens MQTT dos dispositivos (ESP32)** e grava as leituras no banco, só se o dispositivo for um dos nossos (RF009, RF010, RF012, RF013).
-2. **Cria usuários do painel** (`POST /api/usuarios`), pela API administrativa do Supabase, quando quem pede é administração ativa (RN12).
+2. **Gerencia os usuários do painel**, pela API administrativa do Supabase, quando quem pede é administração ativa (RN12): cadastra (`POST /api/usuarios`), edita nome, e-mail e perfil (`PATCH /api/usuarios/<id>`) e exclui (`DELETE /api/usuarios/<id>`). Conta de administração não pode ser excluída e nela só o nome muda; a regra também está no banco (`acesso.sql`, migração `003`). A **administração geral** é a exceção: edita e exclui as outras contas de administração (a dela é protegida de todos).
 
 O dashboard continua sendo um site estático. Ele **não** recebe nem grava as leituras: elas chegam aqui e entram no banco, e o dashboard as lê do banco como lê o resto.
 
@@ -45,13 +45,74 @@ cd src/servidor
 npm install
 cp .env.example .env   # SUPABASE_URL e SUPABASE_SECRET_KEY; TLS_CERT e TLS_KEY (ou ACEITA_SEM_TLS=sim só para testar)
 npm run iniciar
-npm test               # 31 testes, sem rede e sem banco (o banco é trocado por um falso)
+npm test               # 41 testes, sem rede e sem banco (o banco é trocado por um falso)
 npm run e2e            # ingestão de ponta a ponta (cria 2 dispositivos de teste com ids RC-NN livres e apaga só o que criou; precisa do .env de src/banco e de SOLARIS_E2E_BANCO_DE_TESTE=sim, num banco de TESTE)
 ```
 
 O painel em desenvolvimento (`npm run dashboard`) leva `/api` a `localhost:3000` pelo proxy do Vite. Em produção, defina `ORIGENS_PERMITIDAS` (o endereço do painel) e `VITE_API_URL` no build do dashboard.
 
 **Testar com um ESP32 de verdade:** [`TESTE-COM-ESP32.md`](TESTE-COM-ESP32.md) (passo a passo completo, com um sketch de teste em `exemplos/esp32-teste-mqtt/` e um publicador sem o ESP em `exemplos/publicar-teste.mjs`).
+
+## Subir para a demonstração, em outro computador ou outra rede
+
+Lista curta para quem vai levar o servidor para outra máquina. O detalhe de cada passo (cadastro do dispositivo, firmware, firewall) está em [`TESTE-COM-ESP32.md`](TESTE-COM-ESP32.md).
+
+1. Instale o Node 20.19 ou mais novo, atualize o repositório e rode `npm install` em `src/servidor`.
+2. Copie `.env.example` para `.env` e preencha `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `MQTT_PORTA=1883`, `HTTP_PORTA=3000` e `ACEITA_SEM_TLS=sim`. Para os avisos, `RESEND_API_KEY`, `ALERTA_EMAIL_PARA` e `NTFY_TOPICO`. Os valores passam entre pessoas por um meio privado, nunca pelo Git nem pelo grupo.
+3. Rode `npm test` (41 testes).
+4. Ponha o computador e o ESP32 na **mesma rede Wi-Fi de 2,4 GHz, com internet**. Redes que isolam os aparelhos, como a Inteli-Alunos, não servem: use o ponto de acesso de um celular.
+5. Veja o IPv4 do computador (`ipconfig`) e libere a porta 1883 no firewall (passo 3 do `TESTE-COM-ESP32.md`). Remova a regra depois.
+6. Rode `npm run iniciar`. Têm de aparecer `MQTT na porta 1883` e `API na porta 3000`. O erro `EADDRINUSE` quer dizer que já há um servidor aberto nessa porta.
+7. No `mqtt_config.h` do firmware, atualize a rede e o `MQTT_BROKER_HOST` com o IPv4 novo e grave o ESP32. O id e a chave do dispositivo **não mudam** de um computador para outro, porque o hash está no banco.
+8. Rode `npm run testar-avisos` e confira no celular se o e-mail e o push chegaram.
+9. Para a leitura de hoje aparecer como atual nas telas, o "agora simulado" precisa estar desligado (passo 8 do `TESTE-COM-ESP32.md`).
+
+### O que o terminal mostra
+
+Cada linha começa com a data e a hora em UTC e `mqtt`. A chave nunca aparece.
+
+| Linha | O que quer dizer | O que fazer |
+|---|---|---|
+| `RC-NN conectou` | Id e chave aceitos | Nada |
+| `conexão recusada (ip ...)` | Id ou chave errados, chave revogada, dispositivo inativo, ou endereço bloqueado por tentativas | Conferir o id e a chave no `mqtt_config.h`; depois de 10 recusas em 5 min, esperar ou reiniciar o servidor |
+| `RC-NN: leitura registrada` | Gravou no banco | Nada |
+| `RC-NN: leitura duplicada` | Reenvio de uma leitura que já estava no banco | Nada |
+| `RC-NN: mensagem recusada (motivo)` | Conteúdo fora do contrato; o motivo diz o quê (`campos`, `valores`, `coletada_em`...) | Conferir o firmware |
+| `RC-NN: publicação fora do permitido` | Outro tópico, `retain`, QoS 2 ou mensagem grande demais | Conferir o tópico no firmware |
+| `RC-NN: assinatura negada` | Tentou assinar algo além da própria confirmação | Conferir o tópico no firmware |
+| `RC-NN: mensagens demais` | Mais de 20 mensagens em um minuto | Conferir o intervalo de envio |
+| `RC-NN: leitura descartada (o banco a recusou)` | Data fora do aceitável ou valor que o banco recusa | Conferir o relógio do ESP32 (a rede precisa de internet para o NTP) |
+| `RC-NN: chave deixou de valer` | A chave foi revogada ou trocada com o dispositivo conectado | Gravar a chave nova |
+| `RC-NN: falha ao gravar` | O banco não respondeu | Conferir a internet do computador e se o projeto do Supabase não está pausado |
+
+Se não aparece **nenhuma** linha quando o ESP32 liga, ele não está chegando ao computador: confira a rede, o IPv4 e o firewall.
+
+### Avisos do alerta de manutenção
+
+`npm run testar-avisos` envia um aviso de teste por e-mail (Resend) e por push (ntfy) e mostra o código da resposta de cada um. No celular, o push chega pelo navegador: abra `ntfy.sh/app`, assine o tópico do `.env`, permita as notificações e ligue as notificações em segundo plano. A decisão e os cuidados estão em [`decisao-broker-e-alerta.md`](../../document/outros/decisao-broker-e-alerta.md).
+
+Com algum canal configurado, o servidor também envia o aviso sozinho:
+
+- A cada 15 s ele lê o status de cada dispositivo (RN11). Quando um dispositivo **ativo** passa a *sem comunicação* (mais de 2 vezes o intervalo de envio sem mensagem) ou a *falha de sensor*, abre um chamado, que aparece na tela Manutenção do dashboard, e envia o e-mail e o push.
+- O chamado aberto pelo servidor começa com "Alerta automático" e é encerrado por ele quando o problema passa. Chamado aberto por pessoas não é alterado.
+- O mesmo problema no mesmo dispositivo não avisa de novo por 10 minutos.
+- A primeira conferência depois de subir só registra como cada um está. O que mudou com o servidor desligado não é avisado.
+- Sem nenhum canal no `.env`, o alerta fica desligado e nenhum chamado é aberto.
+- Cotas do plano gratuito: 100 e-mails por dia no Resend e 250 mensagens por dia no ntfy.
+
+No terminal, as linhas começam com `alerta`: o canal ligado, o chamado aberto ou encerrado e o código da resposta de cada serviço, sem a chave, o e-mail nem o tópico.
+
+## Para hospedar, ou trocar de broker
+
+**Hospedar com TLS** ainda não foi feito nem testado. Falta:
+
+- um host que aceite conexão TCP na porta do MQTT;
+- um certificado (`TLS_CERT` e `TLS_KEY`, porta 8883), sem `ACEITA_SEM_TLS`;
+- o firmware passar a usar `WiFiClientSecure`, conferindo o certificado;
+- a API HTTP atrás de um proxy com HTTPS, e o endereço do painel em `ORIGENS_PERMITIDAS`;
+- um papel do banco com menos acesso que o `service_role`.
+
+**Usar o broker do SEMASA** muda o papel deste servidor, que passaria de broker a cliente. O que muda em cada parte está na seção 4 de [`decisao-broker-e-alerta.md`](../../document/outros/decisao-broker-e-alerta.md).
 
 ## O que os testes cobrem
 

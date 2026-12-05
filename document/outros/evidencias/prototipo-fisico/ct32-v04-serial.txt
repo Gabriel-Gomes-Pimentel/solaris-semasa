@@ -1,0 +1,137 @@
+11:10:55 Temperatura: 25.46 C | Umidade: 63.26 % | Estado: CONFORTAVEL
+11:10:55 Displays: LIGADOS
+11:10:57 Displays: LIGADOS
+11:10:57 MQTT publicado em solaris/dispositivos/RC-90/leituras: {"id":"RC-90","temperatura_c":25.46,"umidade_pct":63.26,"coletada_em":"2026-11-30T11:10:56-03:00","estado_operacional":"em_operacao"}
+11:10:57 Temperatura: 25.46 C | Umidade: 63.89 % | Estado: CONFORTAVEL
+11:10:58 Displays: LIGADOS
+11:10:58 MQTT recebido em solaris/dispositivos/RC-90/confirmacao: {"situacao":"registrada","coletada_em":"2026-11-30T11:10:56-03:00"}
+11:10:59 Temperatura: 25.49 C | Umidade: 64.14 % | Estado: CONFORTAVEL
+11:11:00 Displays: LIGADOS
+11:11:01 Temperatura: 25.53 C | Umidade: 64.00 % | Estado: CONFORTAVEL
+11:11:01 Displays: LIGADOS
+11:11:03 Displays: LIGADOS
+11:11:03 Temperatura: 25.53 C | Umidade: 64.64 % | Estado: CONFORTAVEL
+11:11:04 Displays: LIGADOS
+11:11:05 Temperatura: 25.57 C | Umidade: 65.02 % | Estado: CONFORTAVEL
+11:11:06 Displays: LIGADOS
+11:11:07 Temperatura: 25.58 C | Umidade: 64.84 % | Estado: CONFORTAVEL
+11:11:07 Displays: LIGADOS
+11:11:09 Displays: LIGADOS
+11:11:09 Temperatura: 25.58 C | Umidade: 65.81 % | Estado: CONFORTAVEL
+11:11:10 Displays: LIGADOS
+11:11:11 Temperatura: 25.62 C | Umidade: 65.36 % | Estado: CONFORTAVEL
+11:11:12 Displays: LIGADOS
+11:11:13 Temperatura: 25.62 C | Umidade: 64.62 % | Estado: CONFORTAVEL
+11:11:14 Displays: LIGADOS
+11:11:15 Temperatura: 25.63 C | Umidade: 64.19 % | Estado: CONFORTAVEL
+11:11:15 Displays: LIGADOS
+11:11:17 Displays: LIGADOS
+11:11:17 Temperatura: 25.65 C | Umidade: 65.00 % | Estado: CONFORTAVEL
+11:11:18 Displays: LIGADOS
+11:11:19 Temperatura: 25.65 C | Umidade: 67.34 % | Estado: CONFORTAVEL
+11:11:20 Displays: LIGADOS
+11:11:21 Temperatura: 25.67 C | Umidade: 67.62 % | Estado: CONFORTAVEL
+11:11:21 Displays: LIGADOS
+11:11:23 Displays: LIGADOS
+11:11:23 AHT10 detectado, mas a leitura falhou.
+11:11:23 Falha na leitura do AHT10.
+11:11:24 Displays: LIGADOS
+11:11:25 LCD nao encontrado em 0x27 ou 0x3F.
+11:11:25 Falha ao inicializar o AHT10.
+11:11:25 Falha na leitura do AHT10.
+11:11:26 Displays: LIGADOS
+11:11:27 MQTT publicado em solaris/dispositivos/RC-90/leituras: {"id":"RC-90","temperatura_c":null,"umidade_pct":null,"coletada_em":"2026-11-30T11:11:26-03:00","estado_operacional":"falha_sensor"}
+11:11:27 Falha na leitura do AHT10.
+11:11:27 Displays: LIGADOS
+11:11:28 MQTT recebido em solaris/dispositivos/RC-90/confirmacao: {"situacao":"registrada","coletada_em":"2026-11-30T11:11:26-03:00"}
+11:11:29 Displays: LIGADOS
+11:11:29 Falha na leitura do AHT10.
+11:11:31 LCD 16x2 encontrado em 0x27
+11:11:31 AHT10 inicializado em 0x38.
+11:11:31 Temperatura: 25.66 C | Umidade: 65.67 % | Estado: CONFORTAVEL
+11:11:31 Displays: LIGADOS
+11:11:33 Displays: LIGADOS
+11:11:33 Temperatura: 25.67 C | Umidade: 64.58 % | Estado: CONFORTAVEL
+11:11:34 Displays: LIGADOS
+11:11:35 LCD nao encontrado em 0x27 ou 0x3F.
+11:11:35 AHT10 detectado, mas a leitura falhou.
+11:11:35 Falha na leitura do AHT10.
+11:11:36 Displays: LIGADOS
+11:11:37 Falha ao inicializar o AHT10.
+11:11:37 Falha na leitura do AHT10.
+11:11:37 Displays: LIGADOS
+11:11:39 Displays: LIGADOS
+11:11:39 Falha na leitura do AHT10.
+11:11:40 LCD nao encontrado em 0x27 ou 0x3F.
+11:11:40 Displays: LIGADOS
+11:11:41 Falha na leitura do AHT10.
+11:11:42 Displays: LIGADOS
+11:11:43 Falha ao inicializar o AHT10.
+11:11:43 Falha na leitura do AHT10.
+11:11:43 Displays: LIGADOS
+11:11:45 LCD nao encontrado em 0x27 ou 0x3F.
+11:11:45 Displays: LIGADOS
+11:11:45 Falha na leitura do AHT10.
+11:11:46 Displays: LIGADOS
+11:11:47 Falha na leitura do AHT10.
+11:11:48 Displays: LIGADOS
+11:11:49 Falha ao inicializar o AHT10.
+11:11:49 Falha na leitura do AHT10.
+11:11:49 Displays: LIGADOS
+11:11:50 LCD nao encontrado em 0x27 ou 0x3F.
+11:11:51 Falha na leitura do AHT10.
+11:11:51 Displays: LIGADOS
+11:11:52 Displays: LIGADOS
+11:11:53 Falha na leitura do AHT10.
+11:11:54 Displays: LIGADOS
+11:11:55 LCD nao encontrado em 0x27 ou 0x3F.
+11:11:55 Falha ao inicializar o AHT10.
+11:11:55 Falha na leitura do AHT10.
+11:11:56 Displays: LIGADOS
+11:11:57 MQTT publicado em solaris/dispositivos/RC-90/leituras: {"id":"RC-90","temperatura_c":null,"umidade_pct":null,"coletada_em":"2026-11-30T11:11:56-03:00","estado_operacional":"falha_sensor"}
+11:11:57 Falha na leitura do AHT10.
+11:11:57 Displays: LIGADOS
+11:11:58 MQTT recebido em solaris/dispositivos/RC-90/confirmacao: {"situacao":"registrada","coletada_em":"2026-11-30T11:11:56-03:00"}
+11:11:59 Displays: LIGADOS
+11:11:59 Falha na leitura do AHT10.
+11:12:00 LCD nao encontrado em 0x27 ou 0x3F.
+11:12:00 Displays: LIGADOS
+11:12:01 Falha ao inicializar o AHT10.
+11:12:01 Falha na leitura do AHT10.
+11:12:02 Displays: LIGADOS
+11:12:03 Falha na leitura do AHT10.
+11:12:03 Displays: LIGADOS
+11:12:05 Displays: LIGADOS
+11:12:05 LCD nao encontrado em 0x27 ou 0x3F.
+11:12:05 Falha na leitura do AHT10.
+11:12:06 Displays: LIGADOS
+11:12:07 Falha ao inicializar o AHT10.
+11:12:07 Falha na leitura do AHT10.
+11:12:08 Displays: LIGADOS
+11:12:09 Falha na leitura do AHT10.
+11:12:09 Displays: LIGADOS
+11:12:10 LCD nao encontrado em 0x27 ou 0x3F.
+11:12:11 Displays: DESLIGADOS
+11:12:11 Falha na leitura do AHT10.
+11:12:12 Displays: DESLIGADOS
+11:12:13 AHT10 inicializado em 0x38.
+11:12:13 Temperatura: 25.62 C | Umidade: 66.49 % | Estado: CONFORTAVEL
+11:12:14 Displays: DESLIGADOS
+11:12:16 LCD 16x2 encontrado em 0x27
+11:12:16 Temperatura: 25.63 C | Umidade: 67.72 % | Estado: CONFORTAVEL
+11:12:16 Displays: DESLIGADOS
+11:12:18 Displays: DESLIGADOS
+11:12:18 Temperatura: 25.63 C | Umidade: 66.59 % | Estado: CONFORTAVEL
+11:12:19 Displays: DESLIGADOS
+11:12:20 Temperatura: 25.61 C | Umidade: 65.04 % | Estado: CONFORTAVEL
+11:12:21 Displays: LIGADOS
+11:12:22 Temperatura: 25.59 C | Umidade: 64.69 % | Estado: CONFORTAVEL
+11:12:22 Displays: LIGADOS
+11:12:24 Displays: LIGADOS
+11:12:24 Temperatura: 25.58 C | Umidade: 64.23 % | Estado: CONFORTAVEL
+11:12:25 Displays: LIGADOS
+11:12:27 Displays: LIGADOS
+11:12:27 MQTT publicado em solaris/dispositivos/RC-90/leituras: {"id":"RC-90","temperatura_c":25.58,"umidade_pct":64.37,"coletada_em":"2026-11-30T11:12:26-03:00","estado_operacional":"em_operacao"}
+11:12:28 MQTT recebido em solaris/dispositivos/RC-90/confirmacao: {"situacao":"registrada","coletada_em":"2026-11-30T11:12:26-03:00"}
+11:12:28 Temperatura: 25.56 C | Umidade: 64.22 % | Estado: CONFORTAVEL
+11:12:28 Displays: DESLIGADOS

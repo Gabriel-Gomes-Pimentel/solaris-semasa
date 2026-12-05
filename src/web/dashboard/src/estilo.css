@@ -652,16 +652,15 @@ p {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  @keyframes revelar {
-    from {
-      opacity: 0;
-    }
+  :root:not([data-animacoes="ligadas"]) .revela,
+  :root:not([data-animacoes="ligadas"]) .revela-linha {
+    animation-name: so-surgir;
   }
+}
 
-  @keyframes revelar-linha {
-    from {
-      opacity: 0;
-    }
+@keyframes so-surgir {
+  from {
+    opacity: 0;
   }
 }
 

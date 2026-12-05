@@ -27,6 +27,8 @@ interface PropsLista {
   aoAbrir?: (refugioId: string) => void;
   /** Sem internet, o nível some e a linha diz "Dado das HH:MM", sem confirmar (RN20). */
   semConexao?: boolean;
+  /** Refúgios que mudaram na última releitura. */
+  mudaram?: ReadonlySet<string>;
 }
 
 /** Texto ao lado do selo: funcionamento e hora da leitura, último sinal ou ausência de leitura válida. */
@@ -51,7 +53,7 @@ function Selo({ nivel, status }: Pick<ItemRefugio, "nivel" | "status">) {
   );
 }
 
-export function ListaRefugios({ itens, agora, selecionado = null, aoSelecionar, aoAbrir, semConexao = false }: PropsLista) {
+export function ListaRefugios({ itens, agora, selecionado = null, aoSelecionar, aoAbrir, semConexao = false, mudaram }: PropsLista) {
   const linhas = useRef(new Map<string, HTMLButtonElement>());
 
   // Rola só o necessário para a linha selecionada aparecer (sem pular se ela já está visível).
@@ -71,7 +73,7 @@ export function ListaRefugios({ itens, agora, selecionado = null, aoSelecionar, 
           <li key={refugio.id}>
             <button
               type="button"
-              className={`linha${ativo ? " linha-selecionada" : ""}`}
+              className={`linha${ativo ? " linha-selecionada" : ""}${mudaram?.has(refugio.id) ? " linha-mudou" : ""}`}
               data-refugio={refugio.id}
               aria-current={ativo ? "true" : undefined}
               ref={(elemento) => {
