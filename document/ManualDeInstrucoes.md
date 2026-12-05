@@ -39,6 +39,7 @@
 | 04/12/2026 | 0.25 | Arthur Augusto Proença Gonçalves | Problemas comuns na operação, com causa provável e solução (Tabela 10), e quando chamar a equipe na Seção 5; as tabelas seguintes foram renumeradas (as antigas Tabelas 10, 11 e 12 passam a ser 11, 12 e 13); as figuras foram renumeradas em sequência depois da inclusão das Figuras 3 e 4 na Seção 1.1 (as da Seção 5 passam a ser 5 a 9) |
 | 04/12/2026 | 0.26 | Arthur Augusto Proença Gonçalves | Revisão de figuras, tabelas e referências: citação no texto das Figuras 7, 8 e 9 e remoção do nome de usuário das imagens do dashboard |
 | 04/12/2026 | 0.27 | Mariana Pires de Carvalho Moussa | Separação da montagem demonstrada por USB das alimentações ainda não testadas e correção da quantidade de protoboards |
+| 04/12/2026 | 0.30 | Equipe Solaris | Card #274, US #109. Registro da compilação de conferência da v04 e das versões usadas. |
 | 04/12/2026 | 0.29 | Equipe Solaris | Card #274, US #109. Atualização do download da v04, dos alertas, da operação por presença e das referências de solução de problemas. |
 | 04/12/2026 | 0.28 | Equipe Solaris | Card #274, US #109. Revisão da montagem, da instalação, das telas e do inventário de descarte para a v04. |
 
@@ -492,6 +493,8 @@ A placa tem um pequeno chip que faz a ponte entre o USB e a ESP32. O chip fica n
 As bibliotecas `WiFi`, `Wire` e `time`, também usadas pelo firmware, **já vêm com o pacote esp32** do Passo 2 e não precisam ser instaladas.
 
 O ensaio do CT32 registra Adafruit AHTX0 **2.0.6**. O roteiro de bancada indica **Arduino IDE 2**, o pacote **esp32** da Espressif e a placa **ESP32 Dev Module**. O patch do IDE, a versão do pacote esp32 e as versões das outras bibliotecas instaladas na gravação original não constam do registro. Ao gravar novamente, anote as versões exibidas nos gerenciadores de placas e bibliotecas junto ao resultado da compilação. Consulte o [registro da v04](outros/evidencias/prototipo-fisico/ponta-a-ponta-v04.md) e o [roteiro de bancada](../src/servidor/TESTE-COM-ESP32.md).
+
+Em 04/12/2026, a v04 compilou para ESP32 Dev Module (esp32:esp32:esp32) com Arduino CLI 1.4.1 e pacote esp32 3.3.11. A conferência usou Adafruit AHTX0 2.0.6, Adafruit BusIO 1.17.4, Adafruit Unified Sensor 1.1.15, Adafruit GFX Library 1.13.0, Adafruit SSD1306 2.5.17, LiquidCrystal I2C 1.1.2, TinyGPSPlus 1.0.3 e PubSubClient 2.8. A LiquidCrystal I2C declarou suporte a AVR e emitiu um aviso durante a compilação para ESP32. Esta conferência foi apenas de compilação.
 
 A gravação do programa na placa está na Seção 3.2.
 
