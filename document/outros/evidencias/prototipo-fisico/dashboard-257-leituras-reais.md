@@ -9,11 +9,19 @@
 
 | Critério do card | Resultado | Como |
 |---|---|---|
-| Uma leitura física aparece no dashboard com data e hora corretas | Passou | A leitura de 10:27:00 aparece no painel como "Última leitura válida 10:27", "atual", com a mesma hora que o banco gravou (coletada 10:27:00, recebida 10:27:00). |
-| **CA01:** a leitura mostrada é igual à do dispositivo, com uma casa decimal | Passou, **com o LCD e o banco no lugar do Monitor Serial** | O Monitor Serial não estava mais disponível no momento do registro. A comparação foi feita com o LCD da placa (24,3 °C, umidade 60%, que é 59,9% arredondado) e com o valor gravado no banco para a mesma leitura (24,3 °C e 59,9%). |
-| Histórico e status coerentes com o dispositivo | Passou, depois de duas correções (abaixo) | O status do RC-90 é "Online" e o histórico mostra as leituras do dia. |
-| **CA02:** leitura desatualizada marcada (RN05) | Passou | Com a placa desligada às 13:00 (última leitura 13:00:15), às 13:02 a ficha do RC-90 mostrou o status "Sem comunicação", o aviso "sem comunicação desde 02/12 13:00; o nível do refúgio não é calculado e a última leitura não aparece como atual" e "Última leitura 13:00 (há 2 min) · desatualizada". Ao religar, voltou a "Online" e "atual". |
-| **CA03:** a releitura automática continua | Passou | O selo "Atualizado há X s" avança, e a temperatura e a umidade mudam sozinhas (24,3 → 24,7 °C e 59,9 → 66,3% em 10 min, com a mão perto do sensor). |
+| Uma leitura física aparece no dashboard com data e hora corretas | Passou com limitação | A captura do detalhe mostra 24,7 °C, 66,3% e o minuto 10:37. Consulta somente de leitura ao banco em 05/12/2026 às 00:05:44 BRT encontrou a leitura de 10:37:30, coletada e recebida nesse instante, com esses valores. No código, o horário do cartão é formatado a partir de `coletada_em`, sem segundos. O cabeçalho "Atualizado às 10:37" usa `AGORA`, preenchido com o horário devolvido pelo banco na atualização dos dados; não é o horário de recebimento da leitura nem um registro do instante da captura. |
+| **CA01:** a leitura mostrada é igual à do dispositivo, com uma casa decimal | Passou com limitação | O Monitor Serial não estava disponível. A foto do LCD mostra 24,3 °C e 60% UR, compatíveis com a leitura do banco às 10:27 (24,3 °C e 59,9%). A captura do painel com 24,7 °C e 66,3% corresponde a outra leitura, de 10:37:30. As evidências confirmam cada leitura em seu registro, mas não mostram uma comparação simultânea do painel e LCD para a mesma amostra. |
+| Histórico e status coerentes com o dispositivo | Passou com limitação | O status do RC-90 aparece como "Online" e o histórico mostra leituras do dia. A captura estática não comprova atualização sem recarga manual. |
+| **CA02:** leitura desatualizada marcada (RN05) | Parcial | Com a placa desligada às 13:00 (última leitura 13:00:15), a captura das 13:02 mostra o status "Sem comunicação", o aviso correspondente e "Última leitura 13:00 (há 2 min) · desatualizada". O registro relata retorno a "Online" e "atual", e o banco tem leituras posteriores às 16:00; não há registro da hora do religamento nem captura da tela após a recuperação. |
+| **CA03:** a releitura automática continua | Parcial | O banco confirma leituras variáveis entre 10:27 e 10:37:30 e as capturas mostram valores e histórico. A afirmação de que a tela mudou sem recarga e a observação da mão perto do sensor constam no relato, mas as imagens estáticas não comprovam a sequência nem excluem recarga manual. |
+
+### Consulta ampliada ao banco (02/12/2026, 10:36 a 10:40 BRT)
+
+| Coletada | Recebida pelo servidor | Estado | Temperatura (°C) | Umidade (%) |
+|---|---|---|---|---|
+| 10:37:30 | 10:37:30 | em operação | 24,7 | 66,3 |
+
+Essa linha corresponde aos valores mostrados na captura do detalhe do refúgio. O horário 10:37 do cartão é o minuto de `coletada_em`; o cabeçalho "Atualizado às 10:37" é `AGORA`, obtido do banco durante a atualização dos dados. A imagem não registra de forma independente o instante em que a captura de tela foi feita.
 
 ### As seis últimas leituras do `RC-90` no banco (10:27 a 10:29)
 
@@ -43,7 +51,7 @@ As capturas abaixo documentam a execução de 02/12/2026, anterior ao commit `a1
 | Arquivo | O que mostra |
 |---|---|
 | `dashboard-257-lcd-da-placa.jpg` | O LCD da placa com T:24.3C U:60% e CONFORTAVEL, o LED verde aceso e a carinha feliz no OLED |
-| `dashboard-257-detalhe-do-refugio.jpg` | Detalhe do refúgio: nível, temperatura e umidade agora e "Última leitura válida 10:37, atual" |
+| `dashboard-257-detalhe-do-refugio.jpg` | Detalhe do refúgio: 24,7 °C e 66,3%; cartão com minuto 10:37, correspondente à leitura coletada e recebida às 10:37:30. O cabeçalho "Atualizado às" é o horário de referência retornado pelo banco, não o horário de recebimento nem a hora comprovada da captura. |
 | `dashboard-257-historico-resumo.jpg` | Histórico de 7 dias: médias e o aviso das falhas de sensor de 30/11 |
 | `dashboard-257-historico-grafico.jpg` | Histórico: gráfico por hora e ocorrências |
 | `dashboard-257-lista-de-dispositivos.jpg` | Lista de dispositivos com só o RC-90, online, depois de esconder os simulados |
@@ -52,7 +60,7 @@ As capturas abaixo documentam a execução de 02/12/2026, anterior ao commit `a1
 | `dashboard-257-grafico-de-hoje.jpg` | "Temperatura hoje" com lacunas onde a placa ficou sem enviar |
 
 ## Limites
-- O CA01 foi comparado com o LCD e o banco, não com o Monitor Serial.
+- O CA01 não teve comparação simultânea entre LCD e painel para a mesma amostra: o LCD documenta a leitura de 10:27, enquanto a captura do painel corresponde à leitura de 10:37:30. O Monitor Serial não estava disponível.
 - O horário do histórico de 30/11 (falhas de sensor às 11:11 a 11:20) vem de testes anteriores com o sensor retirado.
 - A bateria e o sinal de Wi-Fi não são enviados pelo firmware v04 (decisão da seção 8 do modelo de dados: não estender a mensagem agora); por isso o painel não os mostra.
 - As capturas de 02/12 depois das 13:00 foram tiradas no painel de pré-visualização do app, que estava estreito, por isso aparecem no formato de celular.
