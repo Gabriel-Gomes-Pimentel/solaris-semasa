@@ -39,9 +39,10 @@
 | 04/12/2026 | 0.25 | Arthur Augusto Proença Gonçalves | Problemas comuns na operação, com causa provável e solução (Tabela 10), e quando chamar a equipe na Seção 5; as tabelas seguintes foram renumeradas (as antigas Tabelas 10, 11 e 12 passam a ser 11, 12 e 13); as figuras foram renumeradas em sequência depois da inclusão das Figuras 3 e 4 na Seção 1.1 (as da Seção 5 passam a ser 5 a 9) |
 | 04/12/2026 | 0.26 | Arthur Augusto Proença Gonçalves | Revisão de figuras, tabelas e referências: citação no texto das Figuras 7, 8 e 9 e remoção do nome de usuário das imagens do dashboard |
 | 04/12/2026 | 0.27 | Mariana Pires de Carvalho Moussa | Separação da montagem demonstrada por USB das alimentações ainda não testadas e correção da quantidade de protoboards |
-| 04/12/2026 | 0.30 | Equipe Solaris | Card #274, US #109. Registro da compilação de conferência da v04 e das versões usadas. |
-| 04/12/2026 | 0.29 | Equipe Solaris | Card #274, US #109. Atualização do download da v04, dos alertas, da operação por presença e das referências de solução de problemas. |
 | 04/12/2026 | 0.28 | Equipe Solaris | Card #274, US #109. Revisão da montagem, da instalação, das telas e do inventário de descarte para a v04. |
+| 04/12/2026 | 0.29 | Equipe Solaris | Card #274, US #109. Atualização do download da v04, dos alertas, da operação por presença e das referências de solução de problemas. |
+| 04/12/2026 | 0.30 | Equipe Solaris | Card #274, US #109. Registro da compilação de conferência da v04 e das versões usadas. |
+| 04/12/2026 | 0.31 | William Junior dos Santos Maia | Identificação da Figura 9 como mockup simulado e orientação para localizar o diagnóstico atual na ficha do dispositivo. |
 
 ---
 
@@ -936,9 +937,9 @@ O sistema avisa de duas formas: **no próprio dashboard**, com selos, faixas ver
 
 *Fonte: Autoria própria (2026), com base no código do dashboard e no registro do alerta de manutenção (card #251).*
 
-A **Figura 9** mostra o detalhe de um refúgio com o dispositivo em falha de sensor: a faixa vermelha com o motivo e o horário, e o chamado de manutenção.
+A **Figura 9** é um mockup com dados simulados. Ela ajuda a localizar o aviso e o chamado de manutenção, mas a tabela de componentes desenhada ali não representa o diagnóstico atual. Para consultar esse diagnóstico no painel, abra **Dispositivos**, selecione o aparelho e veja a tabela **Diagnóstico** na ficha do dispositivo. Ela mostra o estado informado pelo AHT10 e se o painel está recebendo mensagens.
 
-*Figura 9: Detalhe de um refúgio com dispositivo em falha de sensor: faixa vermelha com o motivo e o horário, chamado de manutenção aberto e o que a população vê no portal. Imagem do projeto de telas, com dados simulados; o dashboard desenvolvido mostra a faixa vermelha, as leituras e o chamado, mas não a tabela de componentes.*
+*Figura 9: Mockup do detalhe de um refúgio com dados simulados, aviso de falha e chamado de manutenção. A tabela de componentes desenhada na imagem não representa a ficha atual; a tabela Diagnóstico fica na ficha do dispositivo.*
 ![Figura 9 - Detalhe de refúgio com faixa vermelha de falha de sensor, chamado de manutenção e dados do dispositivo](assets/dashboard/dashboard-detalhe-falha-de-sensor.jpg)
 *Fonte: Registro dos autores (2026).*
 
