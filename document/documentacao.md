@@ -21,6 +21,7 @@
 
 | Data | Referência | Alteração |
 |---|---|---|
+| 08/12/2026 | #290 | Abertura da Seção 3.3.7 e registro dos pontos da avaliação da arquitetura da Sprint 3, com a renumeração das tabelas seguintes. |
 | 05/12/2026 | #274, #109 | Registro das versões da compilação de conferência na visão de tecnologia, separado da gravação original da v04. |
 | 05/12/2026 | #274, #109 | Alinhamento dos CT36 a CT42 com a RTM e revisão das evidências de recuperação do RC-90 e do alerta de manutenção. |
 | 05/12/2026 | #274, #109 | Reavaliação dos CT36 a CT42 com a leitura do banco, o código do painel e os limites das evidências existentes. |
@@ -1300,11 +1301,28 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 ### 3.3.7. Arquitetura Refinada da Solução (sprint 5)	
 
-_Descreva a revisão da arquitetura técnica da solução de forma detalhada (visão de arquitetura). <br>
+&emsp;Esta seção apresenta a arquitetura final do Solaris, revisada depois dos testes do protótipo físico e das avaliações das Sprints 3 e 4. Para o SEMASA, ela é a referência para instalar o dispositivo em um refúgio climático, ligá-lo à plataforma e saber qual parte verificar quando uma leitura não chega ao dashboard ou ao app. A revisão parte das Seções 3.3.5 e 3.3.6 e mantém os nomes dos blocos usados nelas, para que as três seções possam ser lidas em conjunto.
 
-Justifique como a arquitetura suporta os requisitos funcionais e não funcionais. <br>
+#### Pontos levantados nas avaliações da arquitetura
 
-A revisão deverá incluir comentários sobre cada ponto levantado, mostrando como os ajustes foram realizados, além da descrição da arquitetura revisada._
+&emsp;A Tabela 23 reúne os pontos levantados pelos professores na avaliação da arquitetura da Sprint 3, apresentada na Seção 3.3.5, e indica o ajuste feito na Seção 3.3.6 para cada um. As duas últimas linhas vêm da avaliação individual da mesma sprint, que pediu o GPS na arquitetura e a condição da RN02 com a palavra *ou*.
+
+<p align="center">Tabela 23 – Pontos levantados na avaliação da arquitetura da Sprint 3 e ajustes realizados</p>
+
+| Ponto levantado | Ajuste realizado | Onde ver |
+|---|---|---|
+| Incluir o botão e o caminho de volta da confirmação do servidor | O botão de envio, o botão de reinício e a confirmação publicada pelo broker no tópico do dispositivo entraram no diagrama e na lista de mensagens MQTT | Seção 3.3.6, Figura 13 e Tabela 20 |
+| Percorrer uma interação completa, da ação do usuário à tela | A interação foi descrita em cinco passos, do aperto do botão de envio até a atualização da ficha no dashboard, cada passo com o caso de teste que o registra | Seção 3.3.6, Tabela 21 |
+| Definir como a interface local orienta a pessoa | Foi proposta uma orientação por nível de conforto, separada do que o firmware já mostra. A orientação continua fora do firmware, até a validação dos textos com o SEMASA | Seção 3.3.6, Tabelas 18 e 22 |
+| Esclarecer o papel do GPS | O GPS aparece como experimento. Ele não entra na classificação nem na telemetria, e a posição de cada refúgio vem do cadastro na plataforma (RF011) | Seção 3.3.6, Figura 13, Tabela 22 e texto sobre a função dos sensores |
+| Deixar explícito o que as interfaces web já usam de leitura física | O dashboard mostra leituras do protótipo físico nos CT36 a CT38. O app usa os dados da plataforma, sem leitura do protótipo físico registrada | Seção 3.3.6, Tabela 22 |
+| Dar a cada função um responsável e manter texto, vídeo e diagrama coerentes | Cada função recebeu um bloco responsável, a dependência e a situação. O texto, a Figura 13 e as tabelas descrevem os mesmos componentes e as mesmas limitações | Seção 3.3.6, Tabela 22 |
+| Mostrar o GPS na arquitetura | O receptor GPS NEO-6M está no diagrama de blocos e na tabela de componentes | Seção 3.3.5, Figura 12, e Seção 3.3.6, Tabela 14 |
+| Escrever a condição da RN02 com *ou* e citar o RNF03 como requisito de tempo de resposta | A RN02 define o nível grave pela temperatura maior ou igual a 32 °C ou pela umidade abaixo de 30%. O RNF03 aparece como o requisito de comportamento temporal, com o nível no display em até 3 s | Seção 3.3.2, RN02, e Seção 3.3.5, Tabela 12 |
+
+<p align="center">Fonte: Autoria própria, com base na avaliação da Sprint 3 e nas Seções 3.3.2, 3.3.5 e 3.3.6.</p>
+
+&emsp;Todos os pontos da Sprint 3 receberam um ajuste no documento. Dois deles ainda dependem de demonstração no protótipo: a orientação da interface local, que espera a validação dos textos pelo SEMASA, e a leitura do protótipo físico no app.
 
 
 ## 3.4. Resultados	
