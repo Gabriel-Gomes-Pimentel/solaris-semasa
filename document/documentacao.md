@@ -21,6 +21,7 @@
 
 | Data | Referência | Alteração |
 |---|---|---|
+| 09/12/2026 | #291 | Diagrama de blocos da arquitetura final na Seção 3.3.7 (Figura 14), com a renumeração das figuras seguintes. |
 | 08/12/2026 | #290 | Abertura da Seção 3.3.7 e registro dos pontos da avaliação da arquitetura da Sprint 3, com a renumeração das tabelas seguintes. |
 | 05/12/2026 | #274, #109 | Registro das versões da compilação de conferência na visão de tecnologia, separado da gravação original da v04. |
 | 05/12/2026 | #274, #109 | Alinhamento dos CT36 a CT42 com a RTM e revisão das evidências de recuperação do RC-90 e do alerta de manutenção. |
@@ -1323,6 +1324,16 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 <p align="center">Fonte: Autoria própria, com base na avaliação da Sprint 3 e nas Seções 3.3.2, 3.3.5 e 3.3.6.</p>
 
 &emsp;Todos os pontos da Sprint 3 receberam um ajuste no documento. Dois deles ainda dependem de demonstração no protótipo: a orientação da interface local, que espera a validação dos textos pelo SEMASA, e a leitura do protótipo físico no app.
+
+#### Diagrama de blocos da arquitetura final
+
+&emsp;A Figura 14 mostra a arquitetura final do Solaris na visão de arquitetura. Ela parte da Figura 12, da Seção 3.3.5, e acrescenta o que entrou no protótipo depois dela: o sensor de presença HC-SR04, os botões de envio e de reinício, a confirmação que o servidor devolve ao dispositivo, o banco de dados Supabase e o alerta de manutenção por e-mail e push. Os blocos tracejados indicam o GPS, mantido como experimento, e a alimentação pela tomada e pela bateria, prevista e ainda sem teste. Os modelos, os pinos e os protocolos de cada ligação estão na Figura 13 e nas Tabelas 14 e 19, da Seção 3.3.6.
+
+<p align="center">Figura 14 – Diagrama de blocos da arquitetura final da solução</p>
+<p align="center"><img src="assets/arquitetura/diagrama-blocos-final.png" alt="Arquitetura final: no refúgio, o ESP32 recebe o AHT10, o HC-SR04, o GPS experimental e os botões, mostra o nível no LCD, no OLED e nos LEDs e troca leitura e confirmação por MQTT com o servidor do Solaris. O servidor grava no Supabase e alimenta o alerta de manutenção por e-mail e push. O dashboard e o app consultam o Supabase." width="70%"></p>
+<p align="center">Fonte: Autoria própria, com base no firmware sprint-04_esp32_v04, no código de src/servidor e de src/web e na Figura 13.</p>
+
+&emsp;No dispositivo, a interface local funciona sem a rede, porque o ESP32 classifica e mostra o nível antes de publicar a leitura. Na rede, o servidor é a única entrada das leituras: ele confere a chave de cada dispositivo, grava a leitura no banco e devolve a confirmação. O dashboard e o app leem o mesmo banco, e o alerta de manutenção também parte dele, o que permite ao SEMASA acompanhar a leitura e a falha de cada refúgio em um único lugar.
 
 
 ## 3.4. Resultados	
