@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2100" height="1120" viewBox="0 0 2100 1120">
+<defs>
+<marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1a1a1a"/></marker>
+<marker id="seta-inicio" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#1a1a1a"/></marker>
+</defs>
+<rect width="2100" height="1120" fill="#ffffff"/>
+<text x="505" y="45" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="20" font-weight="bold" fill="#1a1a1a" text-anchor="middle">DISPOSITIVO NO REFÚGIO</text>
+<text x="1560" y="45" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="20" font-weight="bold" fill="#1a1a1a" text-anchor="middle">REDE, PLATAFORMA E INTERFACES</text>
+<rect x="30" y="90" width="340" height="105" rx="12" fill="#dbe9f8" stroke="#2f6aa3" stroke-width="2.5"/>
+<text x="200.0" y="120" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="17" font-weight="bold" fill="#1a1a1a" text-anchor="middle">AHT10</text>
+<text x="200.0" y="148" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#1a1a1a" text-anchor="middle">Temperatura e umidade do ar</text>
+<text x="200.0" y="168" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#1a1a1a" text-anchor="middle">Base do nível de conforto</text>
+<rect x="30" y="220" width="340" height="105" rx="12" fill="#dbe9f8" stroke="#2f6aa3" stroke-width="2.5"/>
+<text x="200.0" y="250" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="17" font-weight="bold" fill="#1a1a1a" text-anchor="middle">HC-SR04</text>
+<text x="200.0" y="278" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#1a1a1a" text-anchor="middle">Presença a até 1 m</text>
+<text x="200.0" y="298" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#1a1a1a" text-anchor="middle">Liga as telas e os LEDs de nível</text>
+<rect x="30" y="350" width="340" height="105" rx="12" fill="#dbe9f8" stroke="#2f6aa3" stroke-width="2.5" stroke-dasharray="10 6"/>
+<text x="200.0" y="380" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="17" font-weight="bold" fill="#1a1a1a" text-anchor="middle">GPS NEO-6M</text>
+<text x="200.0" y="408" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#1a1a1a" text-anchor="middle">Experimento, sem posição válida</text>
+<text x="200.0" y="428" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#1a1a1a" text-anchor="middle">Fora da classificação e do envio</text>
+<rect x="30" y="480" width="340" height="125" rx="12" fill="#dbe9f8" stroke="#2f6aa3" stroke-width="2.5"/>
+<text x="200.0" y="510" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="17" font-weight="bold" fill="#1a1a1a" text-anchor="middle">Botões</text>
+<text x="200.0" y="538" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#1a1a1a" text-anchor="middle">Envio imediato da leitura</text>
+<text x="200.0" y="558" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#1a1a1a" text-anchor="middle">Reinício no local</text>
+<rect x="30" y="630" width="340" height="105" rx="12" fill="#f3f3f3" stroke="#6b6b6b" stroke-width="2.5"/>
+<text x="200.0" y="660" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="17" font-weight="bold" fill="#1a1a1a" text-anchor="middle">Alimentação USB de 5 V</text>
+<text x="200.0" y="688" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#1a1a1a" text-anchor="middle">Usada em todos os testes</text>
+<rect x="30" y="760" width="340" height="105" rx="12" fill="#f3f3f3" stroke="#6b6b6b" stroke-width="2.5" stroke-dasharray="10 6"/>
+<text x="200.0" y="790" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="17" font-weight="bold" fill="#1a1a1a" text-anchor="middle">Tomada e bateria</text>
+<text x="200.0" y="818" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#1a1a1a" text-anchor="middle">Configuração prevista</text>
+<text x="200.0" y="838" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#1a1a1a" text-anchor="middle">Sem teste registrado</text>
+<rect x="530" y="90" width="430" height="515" rx="12" fill="#e5e0f4" stroke="#5b3fa0" stroke-width="2.5"/>
+<text x="745.0" y="120" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="17" font-weight="bold" fill="#1a1a1a" text-anchor="middle">ESP32</text>
+<text x="745.0" y="148" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#1a1a1a" text-anchor="middle">Firmware sprint-04_esp32_v04</text>
+<text x="745.0" y="168" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#1a1a1a" text-anchor="middle"></text>
+<text x="745.0" y="188" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#1a1a1a" text-anchor="middle">Lê o AHT10 a cada 2 s</text>
+<text x="745.0" y="208" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#1a1a1a" text-anchor="middle">Classifica o nível pela RN02</text>
+<text x="745.0" y="228" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#1a1a1a" text-anchor="middle">Mostra o nível com presença</text>
+<text x="745.0" y="248" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#1a1a1a" text-anchor="middle">Sinaliza a falha do sensor</text>
+<text x="745.0" y="268" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#1a1a1a" text-anchor="middle"></text>
+<text x="745.0" y="288" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#1a1a1a" text-anchor="middle">Mantém a interface local sem rede</text>
+<text x="745.0" y="308" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#1a1a1a" text-anchor="middle">Reinicia pelo botão de reinício</text>
+<text x="745.0" y="328" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#1a1a1a" text-anchor="middle"></text>
+<text x="745.0" y="348" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#1a1a1a" text-anchor="middle">Publica a cada 30 s ou pelo botão</text>
+<text x="745.0" y="368" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#1a1a1a" text-anchor="middle">Recebe a confirmação do registro</text>
+<rect x="530" y="690" width="205" height="125" rx="12" fill="#ddf0ee" stroke="#1f7f78" stroke-width="2.5"/>
+<text x="632.5" y="720" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="17" font-weight="bold" fill="#1a1a1a" text-anchor="middle">LCD 16×2</text>
+<text x="632.5" y="748" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#1a1a1a" text-anchor="middle">Valores e nível</text>
+<text x="632.5" y="768" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#1a1a1a" text-anchor="middle">ou falha</text>
+<rect x="755" y="690" width="205" height="125" rx="12" fill="#ddf0ee" stroke="#1f7f78" stroke-width="2.5"/>
+<text x="857.5" y="720" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="17" font-weight="bold" fill="#1a1a1a" text-anchor="middle">OLED</text>
+<text x="857.5" y="748" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#1a1a1a" text-anchor="middle">Rosto do nível</text>
+<text x="857.5" y="768" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#1a1a1a" text-anchor="middle">ou da falha</text>
+<rect x="530" y="840" width="430" height="105" rx="12" fill="#fdf0d8" stroke="#b06d00" stroke-width="2.5"/>
+<text x="745.0" y="870" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="17" font-weight="bold" fill="#1a1a1a" text-anchor="middle">LEDs verde, amarelo e vermelho</text>
+<text x="745.0" y="898" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#1a1a1a" text-anchor="middle">Cor do nível · amarelo pisca na falha</text>
+<rect x="1120" y="90" width="360" height="125" rx="12" fill="#ececec" stroke="#555555" stroke-width="2.5"/>
+<text x="1300.0" y="120" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="17" font-weight="bold" fill="#1a1a1a" text-anchor="middle">Servidor do Solaris</text>
+<text x="1300.0" y="148" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#1a1a1a" text-anchor="middle">Broker MQTT com chave por dispositivo</text>
+<text x="1300.0" y="168" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#1a1a1a" text-anchor="middle">Valida, grava e confirma a leitura</text>
+<text x="1300.0" y="188" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#1a1a1a" text-anchor="middle">API de administração do painel</text>
+<rect x="1640" y="90" width="400" height="125" rx="12" fill="#ececec" stroke="#555555" stroke-width="2.5"/>
+<text x="1840.0" y="120" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="17" font-weight="bold" fill="#1a1a1a" text-anchor="middle">Alerta de manutenção</text>
+<text x="1840.0" y="148" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#1a1a1a" text-anchor="middle">Abre chamado sem comunicação</text>
+<text x="1840.0" y="168" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#1a1a1a" text-anchor="middle">ou com falha do sensor</text>
+<text x="1840.0" y="188" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#1a1a1a" text-anchor="middle">Encerra quando o dispositivo volta</text>
+<rect x="1640" y="320" width="400" height="105" rx="12" fill="#ececec" stroke="#555555" stroke-width="2.5"/>
+<text x="1840.0" y="350" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="17" font-weight="bold" fill="#1a1a1a" text-anchor="middle">E-mail e push</text>
+<text x="1840.0" y="378" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#1a1a1a" text-anchor="middle">Aviso à equipe de manutenção</text>
+<text x="1840.0" y="398" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#1a1a1a" text-anchor="middle">Resend e ntfy</text>
+<rect x="1120" y="400" width="360" height="125" rx="12" fill="#ececec" stroke="#555555" stroke-width="2.5"/>
+<text x="1300.0" y="430" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="17" font-weight="bold" fill="#1a1a1a" text-anchor="middle">Banco de dados Supabase</text>
+<text x="1300.0" y="458" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#1a1a1a" text-anchor="middle">Refúgios, dispositivos e chaves</text>
+<text x="1300.0" y="478" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#1a1a1a" text-anchor="middle">Leituras e chamados</text>
+<text x="1300.0" y="498" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#1a1a1a" text-anchor="middle">Login e permissão por perfil</text>
+<rect x="1120" y="690" width="400" height="140" rx="12" fill="#ececec" stroke="#555555" stroke-width="2.5"/>
+<text x="1320.0" y="720" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="17" font-weight="bold" fill="#1a1a1a" text-anchor="middle">Dashboard da gestão</text>
+<text x="1320.0" y="748" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#1a1a1a" text-anchor="middle">Última leitura, histórico e status</text>
+<text x="1320.0" y="768" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#1a1a1a" text-anchor="middle">Manutenção e exportação em CSV</text>
+<text x="1320.0" y="788" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#1a1a1a" text-anchor="middle">Acesso com login</text>
+<rect x="1640" y="690" width="400" height="140" rx="12" fill="#ececec" stroke="#555555" stroke-width="2.5"/>
+<text x="1840.0" y="720" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="17" font-weight="bold" fill="#1a1a1a" text-anchor="middle">App da população</text>
+<text x="1840.0" y="748" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#1a1a1a" text-anchor="middle">Refúgio mais próximo</text>
+<text x="1840.0" y="768" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#1a1a1a" text-anchor="middle">e condição de cada refúgio</text>
+<text x="1840.0" y="788" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#1a1a1a" text-anchor="middle">Instalável no celular</text>
+<path d="M 370 142 L 530 142" fill="none" stroke="#1a1a1a" stroke-width="2.4" marker-end="url(#seta)"/>
+<text x="450" y="132" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13.5" fill="#1a1a1a" text-anchor="middle">I2C</text>
+<path d="M 370 272 L 530 272" fill="none" stroke="#1a1a1a" stroke-width="2.4" marker-end="url(#seta)"/>
+<text x="450" y="262" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13.5" fill="#1a1a1a" text-anchor="middle">Pulso e eco</text>
+<path d="M 370 402 L 530 402" fill="none" stroke="#1a1a1a" stroke-width="2.4" marker-end="url(#seta)"/>
+<text x="450" y="392" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13.5" fill="#1a1a1a" text-anchor="middle">UART</text>
+<path d="M 370 542 L 530 542" fill="none" stroke="#1a1a1a" stroke-width="2.4" marker-end="url(#seta)"/>
+<text x="450" y="532" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13.5" fill="#1a1a1a" text-anchor="middle">Entradas digitais</text>
+<path d="M 370 682 L 450 682 L 450 580 L 530 580" fill="none" stroke="#1a1a1a" stroke-width="2.4" marker-end="url(#seta)"/>
+<text x="410" y="674" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13.5" fill="#1a1a1a" text-anchor="middle">5 V</text>
+<path d="M 370 812 L 480 812 L 480 600 L 530 600" fill="none" stroke="#1a1a1a" stroke-width="2.4" marker-end="url(#seta)"/>
+<path d="M 632 605 L 632 690" fill="none" stroke="#1a1a1a" stroke-width="2.4" marker-end="url(#seta)"/>
+<text x="642" y="652" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13.5" fill="#1a1a1a" text-anchor="start">I2C</text>
+<path d="M 857 605 L 857 690" fill="none" stroke="#1a1a1a" stroke-width="2.4" marker-end="url(#seta)"/>
+<text x="867" y="652" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13.5" fill="#1a1a1a" text-anchor="start">I2C</text>
+<path d="M 945 605 L 945 660 L 1000 660 L 1000 892 L 960 892" fill="none" stroke="#1a1a1a" stroke-width="2.4" marker-end="url(#seta)"/>
+<text x="1010" y="780" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13.5" fill="#1a1a1a" text-anchor="start">Pinos digitais</text>
+<path d="M 960 152 L 1120 152" fill="none" stroke="#1a1a1a" stroke-width="2.4" stroke-dasharray="9 6" marker-start="url(#seta-inicio)" marker-end="url(#seta)"/>
+<text x="1040" y="140" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13.5" fill="#1a1a1a" text-anchor="middle">Wi-Fi · MQTT</text>
+<text x="1040" y="178" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13.5" fill="#1a1a1a" text-anchor="middle">leitura e</text>
+<text x="1040" y="195" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13.5" fill="#1a1a1a" text-anchor="middle">confirmação</text>
+<path d="M 1300 215 L 1300 400" fill="none" stroke="#1a1a1a" stroke-width="2.4" stroke-dasharray="9 6" marker-start="url(#seta-inicio)" marker-end="url(#seta)"/>
+<text x="1312" y="312" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13.5" fill="#1a1a1a" text-anchor="start">Grava e consulta</text>
+<path d="M 1480 152 L 1640 152" fill="none" stroke="#1a1a1a" stroke-width="2.4" marker-end="url(#seta)"/>
+<text x="1560" y="140" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13.5" fill="#1a1a1a" text-anchor="middle">Consulta o banco</text>
+<path d="M 1840 215 L 1840 320" fill="none" stroke="#1a1a1a" stroke-width="2.4" stroke-dasharray="9 6" marker-end="url(#seta)"/>
+<text x="1852" y="272" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13.5" fill="#1a1a1a" text-anchor="start">HTTPS</text>
+<path d="M 1240 525 L 1240 690" fill="none" stroke="#1a1a1a" stroke-width="2.4" stroke-dasharray="9 6" marker-start="url(#seta-inicio)" marker-end="url(#seta)"/>
+<text x="1252" y="612" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13.5" fill="#1a1a1a" text-anchor="start">HTTPS</text>
+<path d="M 1420 525 L 1420 600 L 1840 600 L 1840 690" fill="none" stroke="#1a1a1a" stroke-width="2.4" stroke-dasharray="9 6" marker-start="url(#seta-inicio)" marker-end="url(#seta)"/>
+<text x="1630" y="590" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13.5" fill="#1a1a1a" text-anchor="middle">HTTPS</text>
+<path d="M 1520 760 L 1580 760 L 1580 195 L 1480 195" fill="none" stroke="#1a1a1a" stroke-width="2.4" stroke-dasharray="9 6" marker-end="url(#seta)"/>
+<text x="1592" y="470" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13.5" fill="#1a1a1a" text-anchor="start">API HTTP</text>
+<path d="M 1120 990 L 1230 990" stroke="#1a1a1a" stroke-width="2.4"/>
+<text x="1250" y="995" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="15" fill="#1a1a1a" text-anchor="start">Ligação com fio ou fluxo interno do servidor</text>
+<path d="M 1120 1035 L 1230 1035" stroke="#1a1a1a" stroke-width="2.4" stroke-dasharray="9 6"/>
+<text x="1250" y="1040" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="15" fill="#1a1a1a" text-anchor="start">Comunicação sem fio ou pela rede</text>
+<rect x="1120" y="1062" width="110" height="32" rx="8" fill="#f3f3f3" stroke="#6b6b6b" stroke-width="2" stroke-dasharray="10 6"/>
+<text x="1250" y="1084" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="15" fill="#1a1a1a" text-anchor="start">Experimento ou configuração prevista, sem teste</text>
+</svg>
