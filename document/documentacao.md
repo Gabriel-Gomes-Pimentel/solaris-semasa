@@ -21,6 +21,7 @@
 
 | Data | Referência | Alteração |
 |---|---|---|
+| 10/12/2026 | #292 | Correção da função da API do servidor nas Tabelas 14 e 19 da Seção 3.3.6, que cria, altera e exclui as contas do painel. |
 | 09/12/2026 | #291 | Diagrama de blocos da arquitetura final na Seção 3.3.7 (Figura 14), com a renumeração das figuras seguintes. |
 | 08/12/2026 | #290 | Abertura da Seção 3.3.7 e registro dos pontos da avaliação da arquitetura da Sprint 3, com a renumeração das tabelas seguintes. |
 | 05/12/2026 | #274, #109 | Registro das versões da compilação de conferência na visão de tecnologia, separado da gravação original da v04. |
@@ -1053,7 +1054,7 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 | Antena externa de 2,4 GHz | Recebe e transmite o sinal de Wi-Fi do módulo ESP-32U, usado para publicar as leituras e acertar o relógio. Tem conector SMA. | Comunicação sem fio |
 | Rede Wi-Fi de 2,4 GHz | Liga o ESP32 ao broker MQTT e aos servidores de horário pool.ntp.org e time.google.com, que fornecem a data e a hora de cada leitura. O ESP32 usa o padrão 802.11 b/g/n e não se conecta a redes de 5 GHz. Sem rede, a medição continua e a interface local segue a regra de presença. O firmware tenta reconectar a cada 10 s e não guarda as leituras desse período para envio posterior. | Rede |
 | Bibliotecas do firmware | A Adafruit_AHTX0 lê o AHT10, a LiquidCrystal_I2C escreve no LCD, a Adafruit_SSD1306 e a Adafruit_GFX desenham no OLED, a TinyGPSPlus interpreta as mensagens do GPS e a PubSubClient faz a comunicação MQTT. A PubSubClient usa o MQTT 3.1.1 e só publica com QoS 0, ou seja, sem confirmação de entrega pelo próprio protocolo (O’LEARY, [s.d.]). Por isso, a confirmação de registro chega em uma mensagem própria do servidor. Consulte as versões registradas para cada etapa abaixo. | Software embarcado |
-| Broker MQTT e API HTTP do Solaris | Servidor Node.js com Aedes. Autentica o ESP32, valida a telemetria e confirma a gravação. A API atende operações administrativas do painel, como emitir ou revogar chaves. A conexão MQTT usada nos ensaios foi TCP local na porta 1883. | Servidor |
+| Broker MQTT e API HTTP do Solaris | Servidor Node.js com Aedes. Autentica o ESP32, valida a telemetria e confirma a gravação. A API cria, altera e exclui as contas de acesso ao painel. A conexão MQTT usada nos ensaios foi TCP local na porta 1883. | Servidor |
 | Alerta de manutenção, Resend e ntfy | O servidor consulta o estado no Supabase, abre ou encerra chamados e envia avisos por e-mail via Resend e por push via ntfy. | Notificações |
 | Banco de dados Supabase | Guarda as leituras, os cadastros de refúgios e de dispositivos e as contas de acesso. Cada projeto do Supabase tem um banco PostgreSQL completo (SUPABASE, [s.d.]b). O servidor grava as leituras validadas por HTTPS, com a biblioteca supabase-js 2.119.0. | Banco de dados em nuvem |
 | Dashboard | Interface web de quem trabalha na prefeitura, para acompanhar os refúgios, o histórico, os dispositivos e a manutenção, com login pelo Supabase. Usa React 18.3.1, Vite 7.3.7, TypeScript 5.9.3 e o mapa Leaflet 1.9.4. | Interface web |
@@ -1215,7 +1216,7 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 | Broker MQTT para o Supabase | Pela internet | HTTPS, pela biblioteca supabase-js 2.119.0 | Endereço do projeto e chave secreta nas variáveis de ambiente do servidor | A conferência da chave do dispositivo e a gravação de cada leitura validada |
 | Supabase para o dashboard | Pela internet | HTTPS, pela API do Supabase, com login | Endereço do projeto e chave pública nas variáveis de ambiente do dashboard | A última leitura, o histórico, os dispositivos e os cadastros |
 | Supabase para o app | Pela internet | HTTPS com a API do Supabase, sem login | URL e chave pública nas variáveis de ambiente do app | Consulta aos refúgios e às leituras disponíveis |
-| Dashboard e API do servidor | Pela rede | HTTP pelo proxy do Vite no ambiente local. HTTPS por proxy na implantação | Rota /api e porta HTTP do servidor | Operações administrativas, como emissão e revogação de chaves |
+| Dashboard e API do servidor | Pela rede | HTTP pelo proxy do Vite no ambiente local. HTTPS por proxy na implantação | Rota /api/usuarios e porta HTTP do servidor | Cadastro, alteração e exclusão das contas de acesso ao painel |
 | Alerta para Resend e ntfy | Pela internet | Requisições HTTPS aos serviços configurados | Resend para e-mail e ntfy para push | Aviso de manutenção com o dispositivo e o motivo |
 
 <p align="center">Fonte: Autoria própria, com base na Figura 13, no firmware sprint-04_esp32_v04 e no código de src/servidor e de src/web.</p>
