@@ -53,19 +53,28 @@ Visão geral do que há na raiz do projeto:
 │   ├── inteli.png               logo do Inteli
 │   └── design/                  telas do Figma (app e dashboard), ícones e vídeos dos fluxos
 ├── document/
-│   ├── documentacao.md        documentação completa do projeto (seções 1 a 5)
-│   ├── assets/                figuras da documentação, por seção
+│   ├── documentacao.md        documentação completa do projeto (seções 1 a 6)
+│   ├── ManualDeInstrucoes.md  manual de instruções do dispositivo
+│   ├── assets/                figuras da documentação e do manual, por assunto
 │   │   ├── negocio/             cinco forças, SWOT, matriz de riscos e VPCs
 │   │   ├── usuario/             personas, jornadas e storyboard
-│   │   └── prototipo-fisico/    esquemas, fotos, capturas do Wokwi e vídeos dos testes
-│   └── outros/                levantamentos, planejamento de testes e mapa dos requisitos não funcionais
+│   │   ├── arquitetura/         diagramas de blocos da solução e do protótipo
+│   │   ├── prototipo-fisico/    esquemas, fotos, capturas do Wokwi e vídeos dos testes
+│   │   ├── dashboard/           capturas do dashboard
+│   │   ├── modelos-3D/          modelos 3D dos componentes e da montagem
+│   │   ├── circuito-rc/         fotos e vídeos da montagem do circuito RC
+│   │   └── anexos/              esquema e gráficos do circuito RC (Seção 6)
+│   └── outros/                levantamentos, planejamento de testes, decisões e materiais de apoio
 │       ├── prototipos/          especificações do design e checklist de consistência
-│       └── evidencias/          casos de teste, logs e capturas (prototipo-web/ e prototipo-fisico/)
+│       ├── circuito-rc/         protocolo, dados e scripts da análise do circuito RC
+│       └── evidencias/          registros dos testes (protótipo web, protótipo físico, banco e alerta)
 ├── src/
 │   ├── README.md              guia dos protótipos: como rodar, instalar o app, regras e testes
-│   ├── web/                   protótipos web: app/, dashboard/ e compartilhado/ (e os arquivos do npm)
-│   ├── firmware/              código do dispositivo (versão da Sprint 1 no simulador Wokwi)
-│   └── banco/                 banco de dados PostgreSQL no Supabase: scripts SQL e README próprio
+│   ├── firmware/
+│   │   └── versoes/             código do dispositivo, uma pasta por versão (sprint-01_wokwi_v01 a sprint-04_esp32_v04)
+│   ├── servidor/              servidor do Solaris: broker MQTT, gravação das leituras e aviso de manutenção
+│   ├── banco/                 banco de dados PostgreSQL no Supabase: scripts SQL, migrações, testes e README próprio
+│   └── web/                   protótipos web: app/, dashboard/ e compartilhado/ (e os arquivos do npm)
 └── README.md                  este arquivo
 ```
 
