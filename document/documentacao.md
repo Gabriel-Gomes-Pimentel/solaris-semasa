@@ -11,7 +11,6 @@
 - [Gabriel Gomes Pimentel](https://www.linkedin.com/in/gabriel-gomes-pimentel/)
 - [Kaylan Alexandre de Paula Sathler](https://www.linkedin.com/in/kaylan-alexandre/)
 - [Mariana Pires de Carvalho Moussa](https://www.linkedin.com/in/marianamoussa/)
-- [Nicolas Brosse Dely](https://www.linkedin.com/in/nicolasdely/)
 - [Vito Giuliano Martins Pinheiro](https://www.linkedin.com/in/vito-bertolai-b88260206/)
 - [William Junior dos Santos Maia](https://www.linkedin.com/in/william-maia-95785b323/)
 
