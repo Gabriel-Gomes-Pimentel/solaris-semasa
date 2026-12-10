@@ -95,6 +95,12 @@ Posicione aqui um link para o Manual de Instruções. (Link do Template: https:/
 
 ## 🗃 Histórico de lançamentos
 
+* 0.3.0 - 20/11/2026 (Sprint 3)
+    * Firmware sprint-03_esp32_v03 com Wi-Fi, horário obtido pela rede e envio das leituras por MQTT ao servidor do Solaris, que só aceita a chave emitida pelo SEMASA. O dispositivo recebe a confirmação de cada leitura, e o botão envia a leitura na hora.
+    * Banco de dados PostgreSQL no Supabase, com esquema, visões, regras de acesso, dados iniciais e testes. O app e o dashboard passaram a ler o banco a cada 10 s.
+    * Primeira versão do Manual de Instruções.
+    * Documentação: arquitetura da solução (Seção 3.3.5), revisão dos requisitos funcionais, das regras de negócio, dos requisitos não funcionais e da matriz de rastreabilidade, casos de uso e de teste do protótipo com MQTT e I2C (Seção 3.4.3), lista de materiais com o AHT10, o OLED e a bateria 18650 e análise experimental de um circuito RC (Seção 6.1).
+    * Nova organização das pastas e dos arquivos de imagem do repositório.
 * 0.2.0 - 06/11/2026 (Sprint 2)
     * Protótipos web com dados simulados: o <b>dashboard</b> do SEMASA (login e perfis, visão geral, refúgios com mapa e mapa de calor, histórico em gráficos, dispositivos, manutenção, cadastro e perfil) e o <b>app da população</b> (refúgios por proximidade, localização só no aparelho ou escolha do bairro, detalhe com nível de conforto e orientações, estados sem conexão e telas Sobre, Instalar e Compartilhar).
     * Instalador Android de teste do app (.apk, gerado com o Capacitor), em versão de depuração e sem assinatura de release.
