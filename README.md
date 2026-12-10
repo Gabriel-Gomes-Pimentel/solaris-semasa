@@ -78,13 +78,13 @@ Visão geral do que há na raiz do projeto:
 └── README.md                  este arquivo
 ```
 
-- <b>assets</b>: os arquivos gerais do projeto: o logo e, em <b>design</b>, as exportações das telas do Figma, os ícones e os vídeos dos fluxos.
+- <i>assets</i>: os arquivos gerais do projeto: o logo e, em <i>design</i>, as exportações das telas do Figma, os ícones e os vídeos dos fluxos.
 
-- <b>document</b>: os documentos do projeto. A <b>documentacao.md</b> é o documento principal, a pasta <b>assets</b> guarda as figuras da documentação organizadas por seção, e a pasta <b>outros</b> reúne os documentos complementares, as especificações de design e as evidências dos testes.
+- <i>document</i>: os documentos do projeto. A <i>documentacao.md</i> é o documento principal, e o <i>ManualDeInstrucoes.md</i> explica como montar, instalar, configurar, operar e descartar o dispositivo. A pasta <i>assets</i> guarda as figuras dos dois documentos organizadas por assunto, e a pasta <i>outros</i> reúne os documentos complementares, as especificações de design e as evidências dos testes.
 
-- <b>src</b>: todo o código fonte, separado por tipo: <b>web</b> (os dois protótipos web com o pacote que eles compartilham), <b>firmware</b> do dispositivo e <b>banco</b> de dados. O guia está em [src/README.md](src/README.md).
+- <i>src</i>: todo o código fonte, separado pelas partes da arquitetura: <i>firmware</i> do dispositivo, <i>servidor</i> que recebe as leituras por MQTT, <i>banco</i> de dados e <i>web</i> (os dois protótipos web com o pacote que eles compartilham). O guia está em [src/README.md](src/README.md).
 
-- <b>README.md</b>: o guia geral sobre o projeto (o mesmo que você está lendo agora).
+- <i>README.md</i>: o guia geral sobre o projeto (o mesmo que você está lendo agora).
 
 ## 🔧 Instalação
 
