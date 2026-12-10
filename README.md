@@ -95,6 +95,12 @@ Posicione aqui um link para o Manual de Instruções. (Link do Template: https:/
 
 ## 🗃 Histórico de lançamentos
 
+* 0.4.0 - 05/12/2026 (Sprint 4)
+    * Protótipo físico online com o firmware sprint-04_esp32_v04: sensor AHT10, sensor ultrassônico HC-SR04, que acende as telas e os LEDs quando alguém se aproxima, display LCD 16x2, display OLED, três LEDs de nível, botão de envio imediato, botão de reinício e GPS NEO-6M, com a situação mostrada no Monitor Serial.
+    * Servidor e broker MQTT do grupo, com a confirmação de cada leitura para a placa, e aviso de manutenção por e-mail e notificação push quando um dispositivo fica sem comunicação ou com falha no sensor.
+    * Dashboard com as leituras reais do protótipo, novo visual, relatório com exportação em CSV, gestão de usuários e endereço no cadastro. App com a identidade do Solaris, tema escuro e instalador Android 1.1.
+    * Manual de Instruções com componentes, montagem, instalação do firmware, configuração da rede e do broker e operação.
+    * Documentação: arquitetura do protótipo (Seção 3.3.6), novas User Stories, atualização dos requisitos, das regras de negócio, dos requisitos não funcionais e da matriz de rastreabilidade e casos de teste do protótipo online em diagramas de sequência UML (Seção 3.4.4).
 * 0.3.0 - 20/11/2026 (Sprint 3)
     * Firmware sprint-03_esp32_v03 com Wi-Fi, horário obtido pela rede e envio das leituras por MQTT ao servidor do Solaris, que só aceita a chave emitida pelo SEMASA. O dispositivo recebe a confirmação de cada leitura, e o botão envia a leitura na hora.
     * Banco de dados PostgreSQL no Supabase, com esquema, visões, regras de acesso, dados iniciais e testes. O app e o dashboard passaram a ler o banco a cada 10 s.
