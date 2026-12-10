@@ -21,6 +21,7 @@
 
 | Data | Referência | Alteração |
 |---|---|---|
+| 10/12/2026 | #292 | Tabela das ligações da arquitetura final na Seção 3.3.7 (Tabela 24), com a renumeração das tabelas seguintes. |
 | 10/12/2026 | #292 | Descrição dos blocos da arquitetura final na Seção 3.3.7. |
 | 10/12/2026 | #292 | Correção da função da API do servidor nas Tabelas 14 e 19 da Seção 3.3.6, que cria, altera e exclui as contas do painel. |
 | 09/12/2026 | #291 | Diagrama de blocos da arquitetura final na Seção 3.3.7 (Figura 14), com a renumeração das figuras seguintes. |
@@ -1356,6 +1357,33 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 &emsp;O banco de dados Supabase guarda os refúgios, os dispositivos, as chaves, as leituras, os chamados e as contas de acesso. A chave de cada dispositivo fica guardada só como resumo criptográfico, e não pode ser lida de volta. O login e as regras de acesso por perfil também ficam no Supabase, pelo Supabase Auth e pela Row Level Security. O banco é o ponto comum da arquitetura, porque o servidor grava nele e o dashboard, o app e o alerta leem dele.
 
 &emsp;O dashboard é a interface da gestão. Ele exige login e mostra a última leitura, o histórico com exportação em CSV, o status de cada dispositivo e os chamados de manutenção. Em 04/12/2026, a ficha do dispositivo passou a separar o diagnóstico do AHT10 do diagnóstico da comunicação. A falha informada pelo próprio dispositivo aparece como falha do sensor, e a falta de mensagens aparece como perda de comunicação, com o sensor indisponível, porque, sem mensagem, o painel não tem como saber qual parte parou. O app é a interface da população, não pede login e mostra o refúgio mais próximo e a condição de cada refúgio. Ele não mudou em relação à Seção 3.3.6, e a exibição de uma leitura do protótipo físico no app continua sem demonstração.
+
+#### Ligações da arquitetura final
+
+&emsp;A Tabela 24 descreve as ligações da Figura 14, com o meio, o protocolo e o dado transportado em cada uma. Os pinos, os endereços e os parâmetros de cada protocolo estão na Tabela 19, da Seção 3.3.6, e nenhum deles mudou na arquitetura final, exceto o pino de recepção do GPS no firmware, que passou a coincidir com o da tabela.
+
+<p align="center">Tabela 24 – Ligações da arquitetura final da solução</p>
+
+| Ligação | Meio | Protocolo | Dado transportado |
+|---|---|---|---|
+| AHT10 para o ESP32 | Com fio | I2C | Temperatura e umidade do ar, a cada 2 s |
+| HC-SR04 para o ESP32 | Com fio | Pulso digital de disparo e eco | Tempo do eco, que o ESP32 converte em distância, a cada 100 ms |
+| GPS NEO-6M para o ESP32 | Com fio, em experimento | UART a 9600 baud | Mensagens NMEA com a posição e a situação do receptor |
+| Botões para o ESP32 | Com fio | Entrada digital | Pedido de envio imediato e pedido de reinício |
+| Alimentação USB para o ESP32 | Com fio | USB, com 5 V | Energia, gravação do firmware e mensagens do Monitor Serial |
+| Tomada e bateria para o ESP32 | Com fio, sem teste | 5 V em corrente contínua | Só energia |
+| ESP32 para o LCD e o OLED | Com fio | I2C, em dois barramentos | Texto do LCD e imagem do OLED, a cada 2 s |
+| ESP32 para os LEDs | Com fio | Saída digital | Comando de acender e apagar cada cor |
+| ESP32 e servidor do Solaris | Sem fio até a rede Wi-Fi do refúgio | MQTT 3.1.1 sobre TCP | Leitura em JSON, do ESP32 para o servidor, e confirmação do registro, do servidor para o ESP32 |
+| Servidor do Solaris e Supabase | Pela internet | HTTPS | Conferência da chave, gravação da leitura e consulta do status dos dispositivos |
+| Alerta de manutenção para e-mail e push | Pela internet | HTTPS | Aviso com o dispositivo, o refúgio e o motivo |
+| Supabase e dashboard | Pela internet | HTTPS, com login | Leituras, histórico, dispositivos e chamados, além da geração e da revogação de chaves pela administração |
+| Supabase para o app | Pela internet | HTTPS, sem login | Refúgios e leituras disponíveis |
+| Dashboard para a API do servidor | Pela rede | HTTP no ambiente local e HTTPS na implantação | Cadastro, alteração e exclusão das contas de acesso ao painel |
+
+<p align="center">Fonte: Autoria própria, com base na Figura 14, na Tabela 19, no firmware sprint-04_esp32_v04 e no código de src/servidor e de src/web.</p>
+
+&emsp;Só a ligação entre o ESP32 e o servidor depende da rede Wi-Fi do refúgio. As ligações com fio ficam dentro do dispositivo, e as que passam pela internet usam HTTPS, que cifra os dados. A ligação MQTT do protótipo ainda usa a porta 1883, sem TLS, e por isso a chave do dispositivo passa sem proteção pela rede Wi-Fi, limitação descrita na Seção 3.3.6. Para o SEMASA, essa separação indica onde procurar a causa quando uma leitura não chega ao dashboard. Se as telas do dispositivo também param, a causa está no dispositivo. Se só o envio falha, a causa provável é a rede do refúgio. Se vários refúgios ficam sem leitura ao mesmo tempo, a causa provável está no servidor ou no banco.
 
 
 ## 3.4. Resultados	
