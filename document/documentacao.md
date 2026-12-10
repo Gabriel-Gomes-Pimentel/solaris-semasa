@@ -21,6 +21,7 @@
 
 | Data | Referência | Alteração |
 |---|---|---|
+| 10/12/2026 | #292 | Descrição dos blocos da arquitetura final na Seção 3.3.7. |
 | 10/12/2026 | #292 | Correção da função da API do servidor nas Tabelas 14 e 19 da Seção 3.3.6, que cria, altera e exclui as contas do painel. |
 | 09/12/2026 | #291 | Diagrama de blocos da arquitetura final na Seção 3.3.7 (Figura 14), com a renumeração das figuras seguintes. |
 | 08/12/2026 | #290 | Abertura da Seção 3.3.7 e registro dos pontos da avaliação da arquitetura da Sprint 3, com a renumeração das tabelas seguintes. |
@@ -1335,6 +1336,26 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 <p align="center">Fonte: Autoria própria, com base no firmware sprint-04_esp32_v04, no código de src/servidor e de src/web e na Figura 13.</p>
 
 &emsp;No dispositivo, a interface local funciona sem a rede, porque o ESP32 classifica e mostra o nível antes de publicar a leitura. Na rede, o servidor é a única entrada das leituras: ele confere a chave de cada dispositivo, grava a leitura no banco e devolve a confirmação. O dashboard e o app leem o mesmo banco, e o alerta de manutenção também parte dele, o que permite ao SEMASA acompanhar a leitura e a falha de cada refúgio em um único lugar.
+
+#### Blocos da arquitetura final
+
+&emsp;Os blocos da Figura 14 são os mesmos do protótipo descrito na Seção 3.3.6. Nenhum componente entrou ou saiu da montagem depois da Sprint 4, e o firmware continua na versão sprint-04_esp32_v04. As mudanças da arquitetura final estão em dois pontos, que são o pino de recepção do GPS no firmware e a separação, no dashboard, entre a falha do sensor e a perda de comunicação. Os parágrafos a seguir descrevem cada bloco pela função, pela tecnologia e pela mudança em relação à Seção 3.3.6.
+
+&emsp;O dispositivo tem quatro entradas. O AHT10 mede a temperatura e a umidade do ar por I2C a cada 2 s e é a única base do nível de conforto da RN02. O HC-SR04 mede a distância a cada 100 ms e liga as telas e os LEDs de nível quando há uma pessoa a até 1 m, sem participar da classificação nem do envio. O GPS NEO-6M continua como experimento, com o bloco tracejado, porque o protótipo ainda não obteve uma posição válida, e a localização de cada refúgio vem do cadastro na plataforma (RF011). Em 04/12/2026, o firmware passou a receber os dados do GPS no GPIO 19, valor que a Tabela 19 já indicava, no lugar do GPIO 21 usado até então. Os botões de envio e de reinício são entradas digitais. O primeiro antecipa a publicação, com no mínimo 3 s entre dois envios, e o segundo reinicia o ESP32 no local.
+
+&emsp;A alimentação usada em todos os testes é o cabo USB de 5 V, que também grava o firmware e leva as mensagens do Monitor Serial. A alimentação pela tomada e pela bateria aparece tracejada porque segue o esquema elétrico da Seção 3.3.6 e ainda não tem teste registrado. Ela continua na arquitetura final como a configuração prevista para o dispositivo funcionar no refúgio sem um computador ligado a ele.
+
+&emsp;O ESP32 concentra o processamento do dispositivo. Ele lê o AHT10 a cada 2 s, classifica o nível pelas faixas da RN02, controla as saídas conforme a presença, indica a falha do sensor e publica a última leitura a cada 30 s ou pelo botão de envio. A classificação acontece no próprio dispositivo, antes do envio, e por isso a interface local continua a funcionar quando a rede ou o servidor param, como registrou o CT30.
+
+&emsp;A interface local tem três saídas. O LCD 16×2 mostra a temperatura, a umidade e o nome do nível, o OLED mostra o rosto do nível e os LEDs verde, amarelo e vermelho repetem o nível pela cor. Na falha do AHT10, o LCD mostra FALHA SENSOR, o OLED mostra um rosto com olhos em X e o LED amarelo pisca a cada 400 ms. A orientação por nível proposta na Tabela 18 ainda não está no firmware e, por isso, não aparece na Figura 14.
+
+&emsp;O servidor do Solaris é um único programa em Node.js com duas entradas. A primeira é o broker MQTT, construído com a biblioteca Aedes, que recebe as leituras, confere a chave de cada dispositivo no Supabase, valida a mensagem, grava a leitura e publica a confirmação no tópico do dispositivo. A segunda é a API HTTP, que atende o dashboard em uma única função, a de criar, alterar e excluir as contas de acesso ao painel, previstas na RN12. Essa função fica no servidor porque usa a chave secreta do Supabase, que não pode ir para o navegador. A chave de cada dispositivo não passa pela API: o dashboard a gera ou a revoga por funções do próprio Supabase, que só o perfil de administração pode executar, e a chave nova aparece uma única vez na tela.
+
+&emsp;O alerta de manutenção roda dentro do mesmo servidor. A cada 15 s, ele consulta no Supabase o status de cada dispositivo ativo. Quando um deles passa a sem comunicação ou a falha do sensor, o alerta abre um chamado, que aparece no dashboard, e envia o aviso por e-mail, pelo serviço Resend, e por push, pelo serviço ntfy. O chamado é encerrado quando o dispositivo volta a operar, e o mesmo problema no mesmo dispositivo não gera um novo aviso dentro de 10 min.
+
+&emsp;O banco de dados Supabase guarda os refúgios, os dispositivos, as chaves, as leituras, os chamados e as contas de acesso. A chave de cada dispositivo fica guardada só como resumo criptográfico, e não pode ser lida de volta. O login e as regras de acesso por perfil também ficam no Supabase, pelo Supabase Auth e pela Row Level Security. O banco é o ponto comum da arquitetura, porque o servidor grava nele e o dashboard, o app e o alerta leem dele.
+
+&emsp;O dashboard é a interface da gestão. Ele exige login e mostra a última leitura, o histórico com exportação em CSV, o status de cada dispositivo e os chamados de manutenção. Em 04/12/2026, a ficha do dispositivo passou a separar o diagnóstico do AHT10 do diagnóstico da comunicação. A falha informada pelo próprio dispositivo aparece como falha do sensor, e a falta de mensagens aparece como perda de comunicação, com o sensor indisponível, porque, sem mensagem, o painel não tem como saber qual parte parou. O app é a interface da população, não pede login e mostra o refúgio mais próximo e a condição de cada refúgio. Ele não mudou em relação à Seção 3.3.6, e a exibição de uma leitura do protótipo físico no app continua sem demonstração.
 
 
 ## 3.4. Resultados	
