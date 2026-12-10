@@ -99,7 +99,7 @@ npm run app          # http://localhost:5174
 
 O passo a passo, as contas de demonstração do dashboard e o [instalador Android de teste do app](src/README.md#21-baixar-o-app-para-android) (versão de depuração, sem assinatura de release) estão em [src/README.md](src/README.md). O protótipo inicial do dispositivo roda no simulador Wokwi (Seção 3.4.1 da documentação).
 
-Posicione aqui um link para o Manual de Instruções. (Link do Template: https://docs.google.com/document/d/1HqNJ_Ex2HnDIw98rVrJIXhpvu9lmujeO/edit) (Sprint 4)
+O [Manual de Instruções](document/ManualDeInstrucoes.md) explica como montar o dispositivo, gravar o firmware, configurar a rede e o servidor, operar o Solaris e descartar o dispositivo.
 
 
 ## 🗃 Histórico de lançamentos
