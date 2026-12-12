@@ -21,6 +21,7 @@
 
 | Data | Referência | Alteração |
 |---|---|---|
+| 11/12/2026 | #293 | Cobertura dos requisitos funcionais pelos blocos da arquitetura final e requisitos ainda sem evidência na Seção 3.3.7. |
 | 11/12/2026 | #293 | Requisitos funcionais por bloco da arquitetura final na Seção 3.3.7 (Tabela 25), com a renumeração das tabelas seguintes. |
 | 10/12/2026 | #292 | Tabela das ligações da arquitetura final na Seção 3.3.7 (Tabela 24), com a renumeração das tabelas seguintes. |
 | 10/12/2026 | #292 | Descrição dos blocos da arquitetura final na Seção 3.3.7. |
@@ -1426,6 +1427,12 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 | RF036 Exportar o histórico de leituras | Dashboard | Teste automático da montagem do arquivo CSV; sem caso com leitura física |
 
 <p align="center">Fonte: Autoria própria, com base na Figura 14 e nas Seções 3.3.1 e 3.3.4.</p>
+
+&emsp;Dos 35 requisitos ativos, 29 têm um bloco responsável na Figura 14. Todo bloco atende a pelo menos um requisito, exceto o GPS NEO-6M, mantido como experimento, e os dois blocos de alimentação, que sustentam os demais. Em relação à Tabela 11, quatro blocos novos passaram a responder por requisitos. O HC-SR04 atende o RF033, que liga as telas e os LEDs quando há uma pessoa diante do dispositivo. Os botões atendem o envio imediato do RF010 e o reinício no local do RF034. O alerta de manutenção, com o e-mail e o push, atende o RF035 e completa o RF019, porque o chamado que ele abre é o que a tela Manutenção do dashboard mostra. O Supabase, que a Tabela 11 reunia no bloco Plataforma, guarda o cadastro do RF011, a chave do RF012, o login do RF014 e o histórico do RF017.
+
+&emsp;Alguns requisitos têm bloco, mas ainda não têm evidência completa. O RF006 depende de o firmware passar a mostrar a orientação da Tabela 18, depois que o SEMASA validar os textos, como pede a RN04. O RF033 está no firmware e não tem execução registrada. O RF008 espera o CT29, da queda do Wi-Fi, o RF017 espera o CT28, de consulta direta ao banco, e o RF035 tem o CT42 parcial, sem captura da entrega no celular. O RF036 só tem o teste automático da montagem do arquivo. Os requisitos do app, do RF026 ao RF032, foram verificados no protótipo web, e a exibição de uma leitura do protótipo físico no app continua sem demonstração.
+
+&emsp;Os requisitos RF020 a RF025, do ponto de hidratação, continuam sem bloco na Figura 14. O TAPI os coloca como funcionalidade complementar, sujeita a estudo de viabilidade (SEMASA, 2026a), e o sensor de vazão YF-S201 que eles pedem está previsto como expansão na BOM (Seção 3.1.7). Se a viabilidade for confirmada, o RF020 a RF023 passam a depender de um bloco de sensor ligado ao ESP32, e o RF024 e o RF025 usam o servidor, o Supabase e o dashboard que já estão na arquitetura final. Para o SEMASA, a Tabela 25 serve de lista de conferência antes da instalação em um refúgio: os requisitos com evidência do protótipo físico podem ser verificados no local, e os demais precisam do teste indicado antes de serem tratados como atendidos.
 
 
 ## 3.4. Resultados	
