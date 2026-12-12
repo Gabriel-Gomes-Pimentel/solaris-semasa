@@ -21,6 +21,7 @@
 
 | Data | Referência | Alteração |
 |---|---|---|
+| 11/12/2026 | #293 | Requisitos funcionais por bloco da arquitetura final na Seção 3.3.7 (Tabela 25), com a renumeração das tabelas seguintes. |
 | 10/12/2026 | #292 | Tabela das ligações da arquitetura final na Seção 3.3.7 (Tabela 24), com a renumeração das tabelas seguintes. |
 | 10/12/2026 | #292 | Descrição dos blocos da arquitetura final na Seção 3.3.7. |
 | 10/12/2026 | #292 | Correção da função da API do servidor nas Tabelas 14 e 19 da Seção 3.3.6, que cria, altera e exclui as contas do painel. |
@@ -1384,6 +1385,47 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 <p align="center">Fonte: Autoria própria, com base na Figura 14, na Tabela 19, no firmware sprint-04_esp32_v04 e no código de src/servidor e de src/web.</p>
 
 &emsp;Só a ligação entre o ESP32 e o servidor depende da rede Wi-Fi do refúgio. As ligações com fio ficam dentro do dispositivo, e as que passam pela internet usam HTTPS, que cifra os dados. A ligação MQTT do protótipo ainda usa a porta 1883, sem TLS, e por isso a chave do dispositivo passa sem proteção pela rede Wi-Fi, limitação descrita na Seção 3.3.6. Para o SEMASA, essa separação indica onde procurar a causa quando uma leitura não chega ao dashboard. Se as telas do dispositivo também param, a causa está no dispositivo. Se só o envio falha, a causa provável é a rede do refúgio. Se vários refúgios ficam sem leitura ao mesmo tempo, a causa provável está no servidor ou no banco.
+
+#### Requisitos funcionais na arquitetura final
+
+&emsp;Ligar cada requisito funcional a um bloco da arquitetura final mostra ao SEMASA qual parte da solução responde por cada função e qual parte verificar quando ela deixa de funcionar. A Tabela 25 relaciona cada requisito ativo da Seção 3.3.1 ao bloco da Figura 14 que o atende e à evidência registrada na RTM da Seção 3.3.4. Ela atualiza a Tabela 11, da Seção 3.3.5, com os blocos que entraram depois da Sprint 3 e com os requisitos RF033 a RF036, criados na Sprint 4. O RF007, retirado na Sprint 2, fica fora da tabela.
+
+<p align="center">Tabela 25 – Requisitos funcionais, bloco responsável e evidência na arquitetura final</p>
+
+| Requisito funcional | Bloco responsável na Figura 14 | Evidência registrada na RTM |
+|---|---|---|
+| RF001 Medir temperatura | AHT10, lido pelo ESP32 | Wokwi CT01 e CT09; físico CT11, CT19, CT36 e CT38 |
+| RF002 Medir umidade relativa | AHT10, lido pelo ESP32 | Wokwi CT01 e CT09; físico CT11, CT19, CT36 e CT38 |
+| RF003 Detectar falha de leitura do sensor | AHT10, ESP32, LCD, OLED e LEDs | Wokwi CT09 e CT10; físico CT17 e CT32 |
+| RF004 Classificar o conforto térmico | ESP32 | Wokwi CT01 a CT06; físico CT11, no nível confortável, e CT12, no de atenção; CT13 a CT16 pendentes |
+| RF005 Exibir as leituras e o nível no local | ESP32, LCD, OLED e LEDs | Wokwi CT01 a CT06, CT09 e CT10; físico CT11, CT12, CT17, CT19 e CT20 |
+| RF006 Exibir orientações sobre o calor | LCD, pela proposta da Tabela 18 | Sem evidência, porque a orientação ainda não está no firmware |
+| RF008 Conectar à rede Wi-Fi | ESP32 | CT23; CT29 pendente |
+| RF009 Formatar as leituras para MQTT | ESP32 | CT24 e CT41 |
+| RF010 Publicar as leituras no broker | ESP32, botão de envio e servidor do Solaris | CT24, CT27, CT30, CT40 e CT41; CT25 parcial |
+| RF011 Cadastrar devices na plataforma | Dashboard e Supabase | Protótipo web CT-D10 e CT-D11 |
+| RF012 Identificar o device por chave | ESP32, servidor do Solaris, Supabase e dashboard | CT23, CT31 e CT41; casos do banco de 02/12 |
+| RF013 Informar o estado operacional do device | ESP32 | CT24 e CT32 |
+| RF014 Controlar o acesso por chave de usuário | Dashboard e Supabase | Protótipo web CT-D01 a CT-D05; casos do banco de 02/12 |
+| RF015 Exibir a última leitura por refúgio | Dashboard | CT36 e CT37; CT38 parcial; protótipo web CT-D06 |
+| RF016 Exibir o histórico em gráficos | Dashboard | CT38 parcial; protótipo web CT-D08 |
+| RF017 Armazenar o histórico de leituras | Servidor do Solaris e Supabase | CT24, CT36 e CT41; CT28 pendente |
+| RF018 Indicar o status de cada device | Dashboard | CT37 e CT42; protótipo web CT-D06 e CT-D07 |
+| RF019 Sinalizar a necessidade de manutenção | Dashboard e alerta de manutenção | CT37 e CT42; protótipo web CT-D07 |
+| RF020 a RF025 Ponto de hidratação | Nenhum bloco da Figura 14 | Sem evidência, porque os requisitos estão planejados |
+| RF026 Listar os refúgios por proximidade | App | Protótipo web CT-A01, CT-A02 e CT-A10 |
+| RF027 Usar a localização só no aparelho | App | Protótipo web CT-A10 e CT-A11; teste automático de privacidade |
+| RF028 Escolher o bairro | App | Protótipo web CT-A02, CT-A03 e CT-A11 |
+| RF029 Exibir os refúgios no mapa e filtrar | App | Protótipo web CT-A04 e CT-A05 |
+| RF030 Detalhar o refúgio | App | Protótipo web CT-A06 a CT-A09 |
+| RF031 Exibir orientações no aplicativo | App | Teste automático dos textos de cada nível |
+| RF032 Indicar quando não há dado atual | App | Protótipo web CT-A07 e CT-A08 |
+| RF033 Ligar a interface local pela presença | HC-SR04 e ESP32 | Sem execução registrada |
+| RF034 Reiniciar o dispositivo no local | Botão de reinício e ESP32 | CT39 |
+| RF035 Avisar a manutenção fora do painel | Alerta de manutenção e e-mail e push | CT42 parcial |
+| RF036 Exportar o histórico de leituras | Dashboard | Teste automático da montagem do arquivo CSV; sem caso com leitura física |
+
+<p align="center">Fonte: Autoria própria, com base na Figura 14 e nas Seções 3.3.1 e 3.3.4.</p>
 
 
 ## 3.4. Resultados	
