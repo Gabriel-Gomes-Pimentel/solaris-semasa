@@ -50,7 +50,7 @@ export function Refugios({ vista, aoMudarVista, filtros, aoMudarFiltros }: Props
           <h1 className="painel-texto-titulo">Refúgios</h1>
           <p className="painel-texto-tabela apoio" aria-live="polite">
             {linhas.length === todas.length
-              ? `${todas.length} refúgios cadastrados.`
+              ? `${todas.length} ${todas.length === 1 ? "refúgio cadastrado" : "refúgios cadastrados"}.`
               : linhas.length === 0
                 ? "Nenhum refúgio com esses filtros."
                 : `${linhas.length} de ${todas.length} refúgios com esses filtros.`}{" "}
