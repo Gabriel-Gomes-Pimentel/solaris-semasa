@@ -1575,14 +1575,18 @@ Na montagem física registrada em 06/11, a placa ESP32 DevKit está conectada ao
 |------------|--------|-----------|-------------|------------|
 | ESP32 DevKit | Microcontrolador | GPIO e I2C/UART por software | Alimentação USB de 5 V observada na montagem; lógica de 3,3 V | O modelo comercial exato não foi identificado. Os pinos abaixo seguem as definições do firmware usado na montagem fotografada. |
 | AHT10 | Temperatura e umidade relativa | I2C, endereço 0x38 | 3,3 V | Lógica de 3,3 V, compatível com a placa ESP32 usada. |
-| GY-GPS6MV2 (NEO-6M) | Localização | UART, 9600 baud | Conforme ligação da montagem | A obtenção de posição válida depende de recepção adequada de satélites; a foto atual não comprova um fix GPS. |
+| GY-GPS6MV2 (NEO-6M) | Localização | UART, 9600 baud | Pino 3V3 do ESP32, conforme a Tabela 25 | A obtenção de posição válida depende de recepção adequada de satélites; a foto atual não comprova um fix GPS. |
 | LED verde, amarelo e vermelho | Estado do ambiente | Saída digital | Resistor em série com cada LED | Pinos e cores correspondem ao firmware: verde confortável, amarelo atenção/falha e vermelho grave. |
-| Display LCD 16×2 com módulo I2C | Temperatura, umidade e estado | I2C, endereço 0x27 ou 0x3F | Conforme ligação da montagem | Compartilha SDA/SCL com o AHT10. |
-| OLED SSD1306 128×64 | Leituras e representação visual do estado | Segundo barramento I2C, endereço 0x3C ou 0x3D | Conforme ligação da montagem | Usa GPIOs separados do barramento do AHT10 e do LCD. |
+| Display LCD 16×2 com módulo I2C | Temperatura, umidade e estado | I2C, endereço 0x27 ou 0x3F | Pino 5V do ESP32, conforme a Tabela 25 | Compartilha SDA/SCL com o AHT10; a segurança elétrica do barramento com o módulo alimentado em 5 V ainda precisa ser conferida. |
+| OLED SSD1306 128×64 | Leituras e representação visual do estado | Segundo barramento I2C, endereço 0x3C ou 0x3D | A foto da montagem da Sprint 2 não permite confirmar o pino de alimentação; o manual atual prevê 3,3 V | Usa GPIOs separados do barramento do AHT10 e do LCD. |
 
 <div align="center"><sup>Fonte: Autoria própria (2026).</sup></div>
 
 O AHT10 e o LCD dividem o mesmo barramento I2C nos GPIOs 22 (SDA) e 23 (SCL), com endereços distintos: 0x38 para o AHT10 e 0x27 ou 0x3F para o LCD. O OLED usa um barramento I2C separado nos GPIOs 16 (SDA) e 17 (SCL), com endereço 0x3C ou 0x3D. O GPS usa UART a 9600 baud: TX do módulo vai ao GPIO 19 (RX do ESP32) e RX do módulo ao GPIO 18 (TX do ESP32). O Monitor Serial opera a 115200 baud.
+
+Na montagem da Sprint 2, o cabo USB alimentou o ESP32 com 5 V; o pino 3V3 forneceu energia ao AHT10 e ao GPS, o pino 5V alimentou o LCD e todos os módulos compartilharam o GND. A ligação de alimentação do OLED não pode ser confirmada apenas pelas fotos dessa montagem e deve ser verificada antes de reproduzi-la. Também é necessário conferir se o módulo I2C do LCD, alimentado em 5 V, eleva as linhas SDA e SCL acima de 3,3 V; essa verificação elétrica não está registrada nos testes da Sprint 2. A alimentação pela tomada ou bateria não foi demonstrada neste protótipo offline.
+
+O firmware desta etapa está em src/firmware/versoes/sprint-02_esp32_v02. Ele inclui as bibliotecas LiquidCrystal_I2C, Adafruit_AHTX0, Adafruit_GFX, Adafruit_SSD1306 e TinyGPSPlus, além das bibliotecas Arduino, Wire e math do ambiente de compilação. A placa usada é uma ESP32 DevKit, mas o modelo comercial exato, a versão da Arduino IDE, a versão do pacote de placas ESP32 e as versões dessas bibliotecas na gravação original não foram registradas. Portanto, não é possível afirmar que a montagem de 06/11 é reproduzível com versões idênticas às usadas naquele dia. A lista de versões de uma compilação posterior da v04 aparece na Seção 3.3.6 e no Manual de Instruções, mas não deve ser atribuída retroativamente à v02. Ao repetir o ensaio, é preciso registrar as versões instaladas junto com o resultado da compilação e da execução física.
 
 <div align="center"><sub>Tabela 29 – Pinagem da montagem do protótipo físico</sub></div>
 
@@ -1673,7 +1677,7 @@ CT11, CT12, CT17, CT19 e CT20 foram executados e têm registros audiovisuais rel
 
 As Figuras 21 e 22 documentam a montagem energizada e desligada. As execuções comprovadas dos CT11, CT12, CT17, CT19 e CT20 estão descritas acima. CT13–CT16, CT18 e CT21–CT22 continuam pendentes de execução e evidência.
 
-Após executar os testes, relacionar os resultados observados e as evidências de cada CT na RTM, preservando os identificadores. Fotografias e gravações devem mostrar a montagem e, quando aplicável, LCD, OLED, LEDs e Monitor Serial.
+Os resultados já observados estão ligados aos CTs correspondentes na matriz de rastreabilidade da Seção 3.3.4. Para os CT13 a CT16, CT18, CT21 e CT22, ainda faltam medições e evidências físicas. Ao executá-los, o registro deverá mostrar a leitura de entrada, as saídas visíveis e a versão do firmware, preservando os identificadores dos casos na matriz. Fotografias e gravações devem permitir conferir a montagem e, quando aplicável, LCD, OLED, LEDs e Monitor Serial.
 
 ### 3.4.3. Protótipo do Projeto com MQTT e I2C (sprint 3)	
 
