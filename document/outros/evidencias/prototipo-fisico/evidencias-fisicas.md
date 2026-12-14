@@ -56,17 +56,17 @@ Os estados abaixo acompanham a Seção 3.4.2 da `dev`: “Executado” significa
 |----|--------|-----------|----------------------------------|
 | CT11 | Executado | [Vídeo dos CT11 e CT19](../../../assets/prototipo-fisico/videos/CT11_CT-19.mp4) e Figura 1 | Displays indicam valores próximos de 23,1 °C e 52% UR e `CONFORTAVEL`, com LED verde aceso. Em momento próximo, o Serial registra cerca de 23,06 °C e 51,67% UR. A gravação alterna entre montagem e Serial, sem mostrar todas as saídas no mesmo quadro. A foto complementar registra 23,9 °C e 52%. |
 | CT12 | Executado | [Vídeo do CT12](../../../assets/prototipo-fisico/videos/CT-12.mp4) | O OLED mostra 29,0 °C com `CONFORTAVEL` e, em seguida, 29,1 °C com `ATENCAO`; depois a câmera mostra o LED amarelo aceso e volta ao OLED, que segue em `ATENCAO`. Presume-se que o vídeo foi gravado com o limiar de 29 °C, pois a evidência não identifica a versão do firmware usada. Os outros dois LEDs aparecem ao lado do amarelo e parecem apagados, mas a cor de cada um não é identificável com segurança; por isso, os LEDs verde e vermelho não foram verificados. O LCD e o Serial não aparecem no vídeo. |
-| CT13 | Não executado | — | Pendente: atenção por umidade abaixo de 40%, sem condição grave. |
-| CT14 | Não executado | — | Pendente: estado grave por temperatura a partir de 32 °C. |
-| CT15 | Não executado | — | Pendente: estado grave por umidade abaixo de 30%. |
-| CT16 | Não executado | — | Pendente: transições das faixas com leituras reais do AHT10, sem exigir setpoints decimais exatos. |
+| CT13 | Execução relatada pelo grupo | — | O grupo relata que observou a atenção por umidade abaixo de 40%, sem condição grave. Leituras e saídas não foram preservadas. |
+| CT14 | Execução relatada pelo grupo | — | O grupo relata que observou o estado grave por temperatura a partir de 32 °C. Leituras e saídas não foram preservadas. |
+| CT15 | Execução relatada pelo grupo | — | O grupo relata que observou o estado grave por umidade abaixo de 30%. Leituras e saídas não foram preservadas. |
+| CT16 | Execução relatada pelo grupo | — | O grupo relata que observou as transições das faixas. As leituras e as saídas do ensaio não foram preservadas. |
 | CT17 | Executado | [Vídeo do CT17](../../../assets/prototipo-fisico/videos/CT-17.mp4); Figura 2 é complementar | O vídeo registra falha do AHT10 sinalizada no OLED e pelo LED amarelo e, após reconexão e reinicialização do sensor, o retorno das leituras no Serial. A foto da Figura 2, por si só, mostra divergência entre LCD e OLED e não comprova a recuperação. |
-| CT18 | Não executado | — | Pendente: receber sentenças do GPS sem obter fix válido. A indicação `GPS: sem dados` nas fotos não comprova recebimento de sentenças sem fix. |
+| CT18 | Execução relatada pelo grupo | — | O grupo relata que observou sentenças do GPS sem posição válida. O conteúdo recebido não foi preservado; a indicação de ausência de dados nas fotos não comprova esse cenário. |
 | CT19 | Executado | [Vídeo dos CT11 e CT19](../../../assets/prototipo-fisico/videos/CT11_CT-19.mp4) | Serial informa `GPS sem dados UART. Caracteres recebidos: 1`, enquanto temperatura, umidade e estado climático continuam sendo atualizados. O registro não deve ser confundido com CT18, que exige sentenças recebidas sem fix. |
 | CT20 | Executado | [Vídeo do CT20](../../../assets/prototipo-fisico/videos/CT-20.mp4) | LCD desconectado da placa; OLED e LEDs funcionando; Serial exibe `LCD nao encontrado em 0x27 ou 0x3F.`. A checagem do firmware detecta a ausência do módulo, não o funcionamento de um display conectado. |
-| CT21 | Não executado | — | Pendente: abrir o circuito de cada LED, um por vez, e registrar as demais saídas e a ausência de acendimento do LED interrompido. |
-| CT22 | Não executado | — | Pendente: obter e registrar fix GPS válido com latitude e longitude, mantendo a atualização climática. |
+| CT21 | Execução relatada pelo grupo | — | O grupo relata que interrompeu o circuito de cada LED e observou as demais saídas. As observações não foram preservadas. |
+| CT22 | Execução relatada pelo grupo | — | O grupo relata que obteve uma posição GPS válida com atualização climática mantida. As coordenadas e as saídas não foram preservadas. |
 
-### Pendências de execução
+### Registros ainda necessários
 
-Executar e registrar os CT13–CT16, CT18 e CT21–CT22 conforme os procedimentos da Tabela 26 da Seção 3.4.2. Os resultados devem incluir somente valores e saídas efetivamente observados. Para CT18, registrar sentenças recebidas sem fix; para CT22, registrar coordenadas de fix válido. Não atribuir evidência de recuperação do sensor à foto estática da Figura 2: essa evidência está no vídeo do CT17.
+O grupo informou que executou CT13–CT16, CT18 e CT21–CT22 e obteve os resultados esperados, mas não preservou registros que permitam conferir as leituras e as saídas. Para documentar esses casos, são necessários valores e imagens efetivamente obtidos: sentenças recebidas sem posição válida no CT18 e coordenadas de uma posição válida no CT22. A foto estática da Figura 2 não demonstra a recuperação do sensor; esse resultado aparece no vídeo do CT17.
