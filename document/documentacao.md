@@ -21,6 +21,7 @@
 
 | Data | Referência | Alteração |
 |---|---|---|
+| 14/12/2026 | #294 | Limites conhecidos da arquitetura final, como a ligação MQTT sem cifra, e mudanças pendentes por requisito não funcional na Seção 3.3.7. |
 | 14/12/2026 | #294 | Requisitos não funcionais por decisão da arquitetura final na Seção 3.3.7 (Tabela 26), com a renumeração das tabelas seguintes. |
 | 11/12/2026 | #293 | Cobertura dos requisitos funcionais pelos blocos da arquitetura final e requisitos ainda sem evidência na Seção 3.3.7. |
 | 11/12/2026 | #293 | Requisitos funcionais por bloco da arquitetura final na Seção 3.3.7 (Tabela 25), com a renumeração das tabelas seguintes. |
@@ -1453,6 +1454,12 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 | RNF08, portabilidade | O mesmo firmware serve a qualquer refúgio, com o identificador, a chave, a rede e o broker no mqtt_config.h. A localização vem do cadastro no painel (RF011), e a chave nova é gerada no dashboard. A alimentação pela tomada e pela bateria está prevista na Figura 14. | Nada até esta etapa. | Sem resultado. Faltam a instalação de um segundo dispositivo seguindo o manual e o uso das duas fontes da BOM. |
 
 <p align="center">Fonte: Autoria própria, com base na Figura 14, na Seção 3.3.3, no firmware sprint-04_esp32_v04 e no código de src/servidor e de src/banco.</p>
+
+&emsp;Nenhum dos oito RNF aparece como atendido na Tabela 26, porque nenhum teve todos os critérios da Seção 3.3.3 executados. Cinco têm resultado parcial e três ainda não têm resultado medido. Em relação à Tabela 12, três decisões passaram a sustentar requisitos não funcionais. O alerta de manutenção leva ao RNF04 o aviso à gestão quando um refúgio para de enviar leituras. O Supabase leva ao RNF05 a chave guardada só como resumo e o acesso por perfil. O limite de tentativas e de mensagens do servidor também entra no RNF05, porque reduz o efeito de uma chave testada repetidas vezes ou de um dispositivo que envia mensagens demais.
+
+&emsp;Os limites conhecidos da arquitetura final estão na ligação com o dispositivo e no registro dos acessos. A ligação MQTT usa a porta 1883, sem TLS, e a chave do dispositivo passa sem cifra pela rede Wi-Fi do refúgio. O servidor do Solaris já aceita TLS na porta 8883 e só inicia sem cifra quando a configuração permite isso para teste, mas o firmware ainda usa um cliente de rede sem TLS. Enquanto essa troca não for feita, o terceiro teste do RNF05 não passa. O registro de acessos ao dashboard tem tabela no Supabase, mas nenhum programa grava os logins, e por isso o quarto teste do RNF05 também não passaria. O firmware não guarda as leituras feitas sem Wi-Fi e, depois da reconexão, volta a publicar a leitura do ciclo atual. A RN20 aceita esse comportamento, porque só exige o horário original quando uma leitura antiga é enviada, mas o histórico do refúgio fica sem os pontos do período sem rede.
+
+&emsp;Além dos testes, cinco RNF dependem de mudança no código ou na implantação. O RNF05 depende do TLS no firmware e da gravação dos acessos, o RNF06 depende da exportação do histórico em JSON e o RNF07 depende de separar a leitura do sensor e os parâmetros do restante do firmware. O RNF04 e o RNF08 dependem também da implantação, porque o servidor do Solaris ainda não está hospedado e o banco ainda não tem perfil de produção nem cópia de segurança definidos. Para o SEMASA, esses itens formam a lista do que resolver antes de instalar o Solaris em um refúgio, e os demais critérios da Seção 3.3.3 dependem só da execução dos testes previstos.
 
 
 ## 3.4. Resultados	
