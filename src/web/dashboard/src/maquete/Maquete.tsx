@@ -7,8 +7,8 @@ import { AttributionControl, Map as Mapa3D, Marker, setWorkerUrl, type GeoJSONSo
 import urlDoWorker from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { AGORA, LEGENDA_CALOR, ROTULO_NIVEL, ROTULO_STATUS, formatarNumero, horaDe } from "@solaris/compartilhado";
-import { haQuanto } from "../refugios/logica.ts";
+import { AGORA, LEGENDA_CALOR, ROTULO_NIVEL, ROTULO_STATUS, formatarNumero } from "@solaris/compartilhado";
+import { haQuanto, horaDaLeitura } from "../refugios/logica.ts";
 import { ORIGEM_DOS_DADOS } from "../dados/banco.ts";
 import { dataBr } from "../dispositivos/Dispositivos.tsx";
 import {
@@ -505,7 +505,7 @@ export function Maquete({ aoFalhar }: { aoFalhar: (motivo: string) => void }) {
         </p>
         <p className="maquete-apoio">
           {presente
-            ? atual.coletadaEm ? `Última leitura às ${horaDe(atual.coletadaEm)}, ${haQuanto(atual.coletadaEm)}${atual.status === "sem_comunicacao" ? " (desatualizada)" : ""}.` : "Nunca enviou leitura."
+            ? atual.coletadaEm ? `Última leitura ${horaDaLeitura(atual.coletadaEm).includes("/") ? "em" : "às"} ${horaDaLeitura(atual.coletadaEm)}, ${haQuanto(atual.coletadaEm)}${atual.status === "sem_comunicacao" ? " (desatualizada)" : ""}.` : "Nunca enviou leitura."
             : "Releitura do histórico, não é a condição atual."}
         </p>
         <a className="botao botao-primario painel-texto-corpo-forte maquete-abrir" href={`#/refugios/${atual.refugio.id}`}>Abrir o refúgio</a>

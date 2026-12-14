@@ -6,7 +6,7 @@ import { lazy, type CSSProperties } from "react";
 import { AGORA, formatarNumero, horaDe } from "@solaris/compartilhado";
 import { MapaSobDemanda } from "../MapaSobDemanda.tsx";
 import { AvisoOficial, SeloNivel, SeloStatus } from "./Selos.tsx";
-import { bairros, filtrar, SEM_FILTROS, temFiltro, todasAsLinhas, type Filtros, type FiltroNivel, type FiltroStatus } from "./logica.ts";
+import { bairros, filtrar, SEM_FILTROS, temFiltro, todasAsLinhas, type Filtros, type FiltroNivel, type FiltroStatus, horaDaLeitura } from "./logica.ts";
 import { ORIGEM_DOS_DADOS } from "../dados/banco.ts";
 import { dataBr } from "../dispositivos/Dispositivos.tsx";
 
@@ -146,7 +146,7 @@ export function Refugios({ vista, aoMudarVista, filtros, aoMudarFiltros }: Props
                     <td>
                       <SeloStatus status={x.status} />
                       <span className="sublinha">
-                        {l ? `Última leitura ${horaDe(l.coletada_em)}${x.desatualizada ? " · desatualizada" : ""}` : "Aguardando a primeira leitura"}
+                        {l ? `Última leitura ${horaDaLeitura(l.coletada_em)}${x.desatualizada ? " · desatualizada" : ""}` : "Aguardando a primeira leitura"}
                       </span>
                     </td>
                   </tr>
