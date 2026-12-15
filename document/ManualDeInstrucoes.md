@@ -48,6 +48,7 @@
 | 05/12/2026 | 0.32 | Equipe Solaris | Card #274, US #109. Distinção entre o tempo de publicação e o intervalo cadastrado, atualização do estado dos alertas e registro das decisões pendentes de instalação. Remoção das notas internas de cronograma. |
 | 15/12/2026 | 0.33 | Kaylan Alexandre de Paula Sathler | Correções do feedback do Artefato 13: procedimento de conferência do pull-up do LCD; HC-SR04 fora da montagem de bancada, com testes de presença na Sprint 5; esquema de ligação, tabela de pinos e fotos por grupo de passos na Seção 2; tensão do OLED na Seção 2.3; nomes unificados (sensor de presença e botão de envio); remissões a casos de teste, cards e regras trocadas por texto explicativo; na Seção 6, critérios de troca, passo a passo de descarte e base legal (Decreto nº 10.240/2020 e Resolução CONAMA nº 401/2008); responsável pelo Solaris na Seção 5.8 |
 | 14/12/2026 | 0.34 | Arthur Augusto Proença Gonçalves | Card #311. Situação de cada componente na Tabela 1 (instalado, com teste pendente ou apenas previsto), nomes da legenda da Figura 1 alinhados à tabela e nota sobre a quantidade de fios jumper. |
+| 14/12/2026 | 0.35 | Arthur Augusto Proença Gonçalves | Card #312. Revisão da Seção 2: figuras citadas na montagem, diferenças em relação ao esquema elétrico, tensão e função da tela OLED e mensagens do GPS conforme o firmware v04. |
 
 ---
 
@@ -181,7 +182,7 @@ Antes de começar a montagem, separe os materiais e as ferramentas desta seção
 
 ### 2.1. Materiais
 
-A **Tabela 4** lista os materiais usados para montar o dispositivo, com a quantidade e a função de cada um na montagem. Os números são os mesmos da **Tabela 1** da Seção 1.1, em que estão as especificações de cada peça. Os itens 1 a 15 aparecem na **Figura 1**, e os itens 16 a 19, na **Figura 2**. Os itens foram separados em duas partes: a do circuito que lê, mostra e envia as informações, e a da alimentação por tomada e bateria, que aparece no esquema elétrico e ainda não foi testada.
+A **Tabela 4** lista os materiais usados para montar o dispositivo, com a quantidade e a função de cada um na montagem. Os números são os mesmos da **Tabela 1** da Seção 1.1, em que estão as especificações de cada peça. Os itens 1 a 15 aparecem na **Figura 1**, os itens 16 a 19, na **Figura 2**, o item 21, na **Figura 3**, e o botão de envio (item 20), na **Figura 4**. Os itens foram separados em duas partes: a do circuito que lê, mostra e envia as informações, e a da alimentação por tomada e bateria, que aparece no esquema elétrico e ainda não foi testada.
 
 **Tabela 4: Materiais para a montagem do dispositivo**
 
@@ -191,7 +192,7 @@ A **Tabela 4** lista os materiais usados para montar o dispositivo, com a quanti
 | Circuito | Sensor AHT10 (item 2) | 1 | Mede a temperatura e a umidade do ar. |
 | Circuito | Módulo GPS GY-GPS6MV2 com antena (item 3) | 1 | Pode enviar dados de localização à placa. Os testes ainda não demonstraram uma posição válida. |
 | Circuito | Tela LCD 16×2 com módulo de 4 fios (item 4) | 1 | Escreve a temperatura, a umidade e o nível de conforto. |
-| Circuito | Tela OLED 0,96″ (item 5) | 1 | Mostra a temperatura, a umidade, o nível e um rosto. |
+| Circuito | Tela OLED 0,96″ (item 5) | 1 | Mostra um rosto que representa o nível de conforto. |
 | Circuito | LEDs de 5 mm: verde, amarelo e vermelho (item 6) | 3 (1 de cada) | Indicam o nível de conforto pela cor. |
 | Circuito | Resistores de 220 Ω (item 7) | 3 | Um para cada LED, para limitar a corrente e não queimar o LED. |
 | Circuito | Protoboards de tamanho completo, com 63 colunas numeradas (item 8) | 2 | Bases unidas em que as peças são encaixadas sem solda. |
@@ -258,6 +259,12 @@ A **Figura 5** mostra as ligações de todos os GPIO usados. A **Tabela 5** list
 | GPIO 18 | Módulo GPS (item 3) | RX | 35 |
 
 Fonte: elaborado pelo grupo a partir do firmware sprint-04_esp32_v04 e da Tabela 1.
+
+O [esquema elétrico v4](assets/prototipo-fisico/esquemas/esquema_eletrico_completo_v4.png) mostra o circuito projetado, mas difere deste passo a passo em três pontos. **Siga o passo a passo:**
+
+* **Tela LCD:** o esquema a alimenta com 3,3 V, e a montagem usa o pino 5V (passo 12).
+* **Botões:** o esquema os liga a 5 V, o que pode danificar a placa; ligue-os à linha de 3V3 (passos 28 a 31).
+* **Sensor HC-SR04:** o esquema liga o ECHO direto na placa, mas o sensor fica fora da montagem de bancada (passos 37 e 38).
 
 **Antes de começar**
 
@@ -445,11 +452,11 @@ O programa **v04** precisa estar gravado na placa antes do teste. Para gravar o 
 
 **Resultado esperado**
 
-* **Monitor Serial, ao ligar:** aparecem, nesta ordem, a mensagem de que o LCD foi encontrado (em `0x27` ou `0x3F`), `AHT10 inicializado em 0x38.`, a de que o OLED foi encontrado (em `0x3C` ou `0x3D`), `Monitor climatico iniciado.`, `GPS configurado para 9600 baud.`, `Sensor ultrassonico: TRIG GPIO 25, ECHO GPIO 26`, `Entrada booleana no GPIO 27` e `Botao de reset no GPIO 14`. Se a placa foi gravada sem os dados de rede, também aparece `MQTT desativado`, o que é normal neste teste. Se as mensagens do início passarem antes de o Monitor Serial abrir, aperte o botão de reinício.
+* **Monitor Serial, ao ligar:** aparecem, nesta ordem, a mensagem de que o LCD foi encontrado (em `0x27` ou `0x3F`), `AHT10 inicializado em 0x38.`, a de que o OLED foi encontrado (em `0x3C` ou `0x3D`), `Monitor climatico iniciado.`, `GPS UART2 configurada: RX GPIO 19 <- TX do modulo; TX GPIO 18 -> RX do modulo; 9600 baud, 8N1.`, `Sensor ultrassonico: TRIG GPIO 25, ECHO GPIO 26`, `Entrada booleana no GPIO 27` e `Botao de reset no GPIO 14`. Se a placa foi gravada sem os dados de rede, também aparece `MQTT desativado`, o que é normal neste teste. Se as mensagens do início passarem antes de o Monitor Serial abrir, aperte o botão de reinício.
 * **Monitor Serial, durante o uso:** a cada 2 segundos aparece uma linha com `Temperatura`, `Umidade` e `Estado`. O estado é `CONFORTAVEL` com temperatura abaixo de 29 °C e umidade a partir de 40%, `ATENCAO` com temperatura a partir de 29 °C ou umidade abaixo de 40%, sem condição grave, e `GRAVE` com temperatura a partir de 32 °C ou umidade abaixo de 30%.
 * **Sensor de presença:** sem o HC-SR04 ligado, aparecem blocos `ULTRASSOM` com `Sem eco detectado`. Isso é esperado.
 * **Telas e luzes:** sem o HC-SR04, o LCD e o OLED ficam apagados e os LEDs de nível não acendem. Isso é esperado e não indica erro na montagem.
-* **GPS:** em ambiente fechado, o Monitor Serial pode mostrar `GPS recebe dados, aguardando posicao valida.` Isso não impede o restante do teste. Uma posição válida ainda não foi demonstrada nos testes do protótipo.
+* **GPS:** a cada 2 segundos aparece também um bloco `GPS`. Em ambiente fechado, ele pode mostrar `Fix GPS: ainda sem posicao valida; aguarde visao aberta do ceu.` Isso não impede o restante do teste. Uma posição válida ainda não foi demonstrada nos testes do protótipo.
 
 Não aqueça nem molhe o sensor para forçar os outros estados.
 
@@ -479,7 +486,7 @@ A montagem passa neste teste quando todos os itens da conferência estão marcad
 * **O LED amarelo não pisca no teste de falha:** confira se a perna mais longa está do lado do resistor, se o GPIO é o 2 e se a outra perna chega à linha de terra (passos 23 e 24).
 * **Um botão não gera mensagem:** confira os passos 27 a 31 e se os dois fios estão em lados do botão que ficam separados quando ele está solto.
 * **A placa reinicia sozinha ou não para de reiniciar:** desligue o cabo USB e confira o botão de reinício (passos 30 e 31). As causas mais prováveis são um **fio solto** ou encostando no **GPIO 14**, e um **curto entre a linha de 3V3 e a linha de terra**. Um botão que já está apertado ou com os dois lados unidos ao ligar a placa não reinicia sozinho, porque o programa lê o estado inicial.
-* **Mensagem `GPS sem dados UART`:** confira os passos 32 a 35, principalmente se o TX do módulo está no GPIO 19 e o RX no GPIO 18.
+* **Mensagem `UART: nenhum byte recebido desde a inicializacao.` ou `sem dados recentes`:** confira os passos 32 a 35, principalmente se o TX do módulo está no GPIO 19 e o RX no GPIO 18.
 * **Letras estranhas no Monitor Serial:** confira se a velocidade está em 115200 baud.
 * **O problema continua:** consulte a Seção 7 e peça ajuda à equipe responsável, informando o passo em que o problema apareceu e a mensagem do Monitor Serial.
 
