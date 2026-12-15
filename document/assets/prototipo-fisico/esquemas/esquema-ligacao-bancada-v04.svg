@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 900" width="1280" height="900" font-family="Arial, Helvetica, sans-serif">
+<title>Esquema de ligação da montagem de bancada (firmware sprint-04_esp32_v04)</title>
+<desc>Placa ESP32 no centro, com os pinos nos dois lados. Cada fio liga um GPIO a um componente identificado pelo número do item da Tabela 1 do manual.</desc>
+<rect width="1280" height="900" fill="#FFFFFF"/>
+<text x="620.0" y="72" font-size="15" text-anchor="middle" fill="#222222" font-weight="bold">Placa ESP32 DevKit com módulo ESP-32U (item 1)</text>
+<rect x="520" y="90" width="200" height="620" rx="4" fill="#F4F4F4" stroke="#333333" stroke-width="1.5"/>
+<rect x="520" y="90" width="200" height="620" rx="6" fill="none" stroke="#333333" stroke-width="2.5"/>
+<polyline points="490,130 520,130" fill="none" stroke="#222222" stroke-width="2"/>
+<text x="528" y="134" font-size="12" text-anchor="start" fill="#222222" font-weight="bold">3V3</text>
+<polyline points="490,160 520,160" fill="none" stroke="#BBBBBB" stroke-width="2"/>
+<text x="528" y="164" font-size="12" text-anchor="start" fill="#999999">EN</text>
+<polyline points="490,190 520,190" fill="none" stroke="#BBBBBB" stroke-width="2"/>
+<text x="528" y="194" font-size="12" text-anchor="start" fill="#999999">GPIO 36</text>
+<polyline points="490,220 520,220" fill="none" stroke="#BBBBBB" stroke-width="2"/>
+<text x="528" y="224" font-size="12" text-anchor="start" fill="#999999">GPIO 39</text>
+<polyline points="490,250 520,250" fill="none" stroke="#BBBBBB" stroke-width="2"/>
+<text x="528" y="254" font-size="12" text-anchor="start" fill="#999999">GPIO 34</text>
+<polyline points="490,280 520,280" fill="none" stroke="#BBBBBB" stroke-width="2"/>
+<text x="528" y="284" font-size="12" text-anchor="start" fill="#999999">GPIO 35</text>
+<polyline points="490,310 520,310" fill="none" stroke="#BBBBBB" stroke-width="2"/>
+<text x="528" y="314" font-size="12" text-anchor="start" fill="#999999">GPIO 32</text>
+<polyline points="490,340 520,340" fill="none" stroke="#BBBBBB" stroke-width="2"/>
+<text x="528" y="344" font-size="12" text-anchor="start" fill="#999999">GPIO 33</text>
+<polyline points="490,370 520,370" fill="none" stroke="#BBBBBB" stroke-width="2"/>
+<text x="528" y="374" font-size="12" text-anchor="start" fill="#999999">GPIO 25</text>
+<polyline points="490,400 520,400" fill="none" stroke="#BBBBBB" stroke-width="2"/>
+<text x="528" y="404" font-size="12" text-anchor="start" fill="#999999">GPIO 26</text>
+<polyline points="490,430 520,430" fill="none" stroke="#222222" stroke-width="2"/>
+<text x="528" y="434" font-size="12" text-anchor="start" fill="#222222" font-weight="bold">GPIO 27</text>
+<polyline points="490,460 520,460" fill="none" stroke="#222222" stroke-width="2"/>
+<text x="528" y="464" font-size="12" text-anchor="start" fill="#222222" font-weight="bold">GPIO 14</text>
+<polyline points="490,490 520,490" fill="none" stroke="#BBBBBB" stroke-width="2"/>
+<text x="528" y="494" font-size="12" text-anchor="start" fill="#999999">GPIO 12</text>
+<polyline points="490,520 520,520" fill="none" stroke="#222222" stroke-width="2"/>
+<text x="528" y="524" font-size="12" text-anchor="start" fill="#222222" font-weight="bold">GND</text>
+<polyline points="490,550 520,550" fill="none" stroke="#BBBBBB" stroke-width="2"/>
+<text x="528" y="554" font-size="12" text-anchor="start" fill="#999999">GPIO 13</text>
+<polyline points="490,580 520,580" fill="none" stroke="#BBBBBB" stroke-width="2"/>
+<text x="528" y="584" font-size="12" text-anchor="start" fill="#999999">GPIO 9 (D2)</text>
+<polyline points="490,610 520,610" fill="none" stroke="#BBBBBB" stroke-width="2"/>
+<text x="528" y="614" font-size="12" text-anchor="start" fill="#999999">GPIO 10 (D3)</text>
+<polyline points="490,640 520,640" fill="none" stroke="#BBBBBB" stroke-width="2"/>
+<text x="528" y="644" font-size="12" text-anchor="start" fill="#999999">GPIO 11 (CMD)</text>
+<polyline points="490,670 520,670" fill="none" stroke="#222222" stroke-width="2"/>
+<text x="528" y="674" font-size="12" text-anchor="start" fill="#222222" font-weight="bold">5V</text>
+<polyline points="720,130 750,130" fill="none" stroke="#222222" stroke-width="2"/>
+<text x="712" y="134" font-size="12" text-anchor="end" fill="#222222" font-weight="bold">GND</text>
+<polyline points="720,160 750,160" fill="none" stroke="#222222" stroke-width="2"/>
+<text x="712" y="164" font-size="12" text-anchor="end" fill="#222222" font-weight="bold">GPIO 23</text>
+<polyline points="720,190 750,190" fill="none" stroke="#222222" stroke-width="2"/>
+<text x="712" y="194" font-size="12" text-anchor="end" fill="#222222" font-weight="bold">GPIO 22</text>
+<polyline points="720,220 750,220" fill="none" stroke="#BBBBBB" stroke-width="2"/>
+<text x="712" y="224" font-size="12" text-anchor="end" fill="#999999">GPIO 1 (TX0)</text>
+<polyline points="720,250 750,250" fill="none" stroke="#BBBBBB" stroke-width="2"/>
+<text x="712" y="254" font-size="12" text-anchor="end" fill="#999999">GPIO 3 (RX0)</text>
+<polyline points="720,280 750,280" fill="none" stroke="#BBBBBB" stroke-width="2"/>
+<text x="712" y="284" font-size="12" text-anchor="end" fill="#999999">GPIO 21</text>
+<polyline points="720,310 750,310" fill="none" stroke="#222222" stroke-width="2"/>
+<text x="712" y="314" font-size="12" text-anchor="end" fill="#222222" font-weight="bold">GND</text>
+<polyline points="720,340 750,340" fill="none" stroke="#222222" stroke-width="2"/>
+<text x="712" y="344" font-size="12" text-anchor="end" fill="#222222" font-weight="bold">GPIO 19</text>
+<polyline points="720,370 750,370" fill="none" stroke="#222222" stroke-width="2"/>
+<text x="712" y="374" font-size="12" text-anchor="end" fill="#222222" font-weight="bold">GPIO 18</text>
+<polyline points="720,400 750,400" fill="none" stroke="#BBBBBB" stroke-width="2"/>
+<text x="712" y="404" font-size="12" text-anchor="end" fill="#999999">GPIO 5</text>
+<polyline points="720,430 750,430" fill="none" stroke="#222222" stroke-width="2"/>
+<text x="712" y="434" font-size="12" text-anchor="end" fill="#222222" font-weight="bold">GPIO 17</text>
+<polyline points="720,460 750,460" fill="none" stroke="#222222" stroke-width="2"/>
+<text x="712" y="464" font-size="12" text-anchor="end" fill="#222222" font-weight="bold">GPIO 16</text>
+<polyline points="720,490 750,490" fill="none" stroke="#222222" stroke-width="2"/>
+<text x="712" y="494" font-size="12" text-anchor="end" fill="#222222" font-weight="bold">GPIO 4</text>
+<polyline points="720,520 750,520" fill="none" stroke="#BBBBBB" stroke-width="2"/>
+<text x="712" y="524" font-size="12" text-anchor="end" fill="#999999">GPIO 0</text>
+<polyline points="720,550 750,550" fill="none" stroke="#222222" stroke-width="2"/>
+<text x="712" y="554" font-size="12" text-anchor="end" fill="#222222" font-weight="bold">GPIO 2</text>
+<polyline points="720,580 750,580" fill="none" stroke="#222222" stroke-width="2"/>
+<text x="712" y="584" font-size="12" text-anchor="end" fill="#222222" font-weight="bold">GPIO 15</text>
+<polyline points="720,610 750,610" fill="none" stroke="#BBBBBB" stroke-width="2"/>
+<text x="712" y="614" font-size="12" text-anchor="end" fill="#999999">GPIO 8 (D1)</text>
+<polyline points="720,640 750,640" fill="none" stroke="#BBBBBB" stroke-width="2"/>
+<text x="712" y="644" font-size="12" text-anchor="end" fill="#999999">GPIO 7 (D0)</text>
+<polyline points="720,670 750,670" fill="none" stroke="#BBBBBB" stroke-width="2"/>
+<text x="712" y="674" font-size="12" text-anchor="end" fill="#999999">GPIO 6 (CLK)</text>
+<text x="484" y="134" font-size="12" text-anchor="end" fill="#B35900" font-weight="bold">3V3</text>
+<text x="484" y="674" font-size="12" text-anchor="end" fill="#C0392B" font-weight="bold">5V</text>
+<text x="756" y="134" font-size="12" text-anchor="start" fill="#333333" font-weight="bold">GND</text>
+<text x="756" y="314" font-size="12" text-anchor="start" fill="#333333" font-weight="bold">GND</text>
+<rect x="980" y="110" width="200" height="80" rx="4" fill="#FFFFFF" stroke="#333333" stroke-width="1.5"/>
+<text x="1080.0" y="126" font-size="13" text-anchor="middle" fill="#222222" font-weight="bold">Sensor AHT10 (item 2)</text>
+<text x="988" y="144" font-size="12" text-anchor="start" fill="#222222">SCL</text>
+<text x="988" y="174" font-size="12" text-anchor="start" fill="#222222">SDA</text>
+<polyline points="1180,140 1205,140" fill="none" stroke="#222222" stroke-width="2"/>
+<text x="1210" y="144" font-size="12" text-anchor="start" fill="#B35900" font-weight="bold">3V3</text>
+<polyline points="1180,170 1205,170" fill="none" stroke="#222222" stroke-width="2"/>
+<text x="1210" y="174" font-size="12" text-anchor="start" fill="#333333" font-weight="bold">GND</text>
+<text x="1172" y="144" font-size="12" text-anchor="end" fill="#222222">VCC</text>
+<text x="1172" y="174" font-size="12" text-anchor="end" fill="#222222">GND</text>
+<rect x="980" y="240" width="200" height="80" rx="4" fill="#FFFFFF" stroke="#333333" stroke-width="1.5"/>
+<text x="1080.0" y="256" font-size="13" text-anchor="middle" fill="#222222" font-weight="bold">Tela LCD (item 4)</text>
+<text x="988" y="274" font-size="12" text-anchor="start" fill="#222222">SCL</text>
+<text x="988" y="304" font-size="12" text-anchor="start" fill="#222222">SDA</text>
+<polyline points="1180,270 1205,270" fill="none" stroke="#222222" stroke-width="2"/>
+<text x="1210" y="274" font-size="12" text-anchor="start" fill="#C0392B" font-weight="bold">5V</text>
+<polyline points="1180,300 1205,300" fill="none" stroke="#222222" stroke-width="2"/>
+<text x="1210" y="304" font-size="12" text-anchor="start" fill="#333333" font-weight="bold">GND</text>
+<text x="1172" y="274" font-size="12" text-anchor="end" fill="#222222">VCC</text>
+<text x="1172" y="304" font-size="12" text-anchor="end" fill="#222222">GND</text>
+<polyline points="750,160 830,160" fill="none" stroke="#222222" stroke-width="2"/>
+<polyline points="830,140 830,270" fill="none" stroke="#222222" stroke-width="2"/>
+<polyline points="830,140 980,140" fill="none" stroke="#222222" stroke-width="2"/>
+<polyline points="830,270 980,270" fill="none" stroke="#222222" stroke-width="2"/>
+<circle cx="830" cy="160" r="3.5" fill="#222222"/>
+<polyline points="750,190 800,190" fill="none" stroke="#222222" stroke-width="2"/>
+<polyline points="800,170 800,300" fill="none" stroke="#222222" stroke-width="2"/>
+<polyline points="800,170 980,170" fill="none" stroke="#222222" stroke-width="2"/>
+<polyline points="800,300 980,300" fill="none" stroke="#222222" stroke-width="2"/>
+<circle cx="800" cy="190" r="3.5" fill="#222222"/>
+<rect x="980" y="355" width="200" height="80" rx="4" fill="#FFFFFF" stroke="#333333" stroke-width="1.5"/>
+<text x="1080.0" y="369" font-size="13" text-anchor="middle" fill="#222222" font-weight="bold">Módulo GPS (item 3)</text>
+<text x="988" y="384" font-size="12" text-anchor="start" fill="#222222">TX</text>
+<text x="988" y="414" font-size="12" text-anchor="start" fill="#222222">RX</text>
+<polyline points="1180,380 1205,380" fill="none" stroke="#222222" stroke-width="2"/>
+<text x="1210" y="384" font-size="12" text-anchor="start" fill="#B35900" font-weight="bold">3V3</text>
+<polyline points="1180,410 1205,410" fill="none" stroke="#222222" stroke-width="2"/>
+<text x="1210" y="414" font-size="12" text-anchor="start" fill="#333333" font-weight="bold">GND</text>
+<text x="1172" y="384" font-size="12" text-anchor="end" fill="#222222">VCC</text>
+<text x="1172" y="414" font-size="12" text-anchor="end" fill="#222222">GND</text>
+<polyline points="750,340 900,340 900,380 980,380" fill="none" stroke="#222222" stroke-width="2"/>
+<polyline points="750,370 880,370 880,410 980,410" fill="none" stroke="#222222" stroke-width="2"/>
+<rect x="980" y="500" width="200" height="90" rx="4" fill="#FFFFFF" stroke="#333333" stroke-width="1.5"/>
+<text x="1080.0" y="516" font-size="13" text-anchor="middle" fill="#222222" font-weight="bold">Tela OLED (item 5)</text>
+<text x="988" y="534" font-size="12" text-anchor="start" fill="#222222">SCK</text>
+<text x="988" y="564" font-size="12" text-anchor="start" fill="#222222">SDA</text>
+<polyline points="1180,530 1205,530" fill="none" stroke="#222222" stroke-width="2"/>
+<text x="1210" y="534" font-size="12" text-anchor="start" fill="#B35900" font-weight="bold">3V3</text>
+<polyline points="1180,560 1205,560" fill="none" stroke="#222222" stroke-width="2"/>
+<text x="1210" y="564" font-size="12" text-anchor="start" fill="#333333" font-weight="bold">GND</text>
+<text x="1172" y="534" font-size="12" text-anchor="end" fill="#222222">VDD</text>
+<text x="1172" y="564" font-size="12" text-anchor="end" fill="#222222">GND</text>
+<polyline points="750,430 950,430 950,530 980,530" fill="none" stroke="#222222" stroke-width="2"/>
+<polyline points="750,460 930,460 930,560 980,560" fill="none" stroke="#222222" stroke-width="2"/>
+<rect x="980" y="625" width="200" height="40" rx="4" fill="#FFFFFF" stroke="#333333" stroke-width="1.5"/>
+<text x="1080.0" y="641" font-size="13" text-anchor="middle" fill="#222222" font-weight="bold">LED verde (item 6)</text>
+<text x="1080.0" y="657" font-size="12" text-anchor="middle" fill="#222222">resistor de 220 Ω (item 7)</text>
+<polyline points="1180,645 1205,645" fill="none" stroke="#222222" stroke-width="2"/>
+<text x="1210" y="649" font-size="12" text-anchor="start" fill="#333333" font-weight="bold">GND</text>
+<polyline points="750,490 910,490 910,645 980,645" fill="none" stroke="#222222" stroke-width="2"/>
+<rect x="980" y="670" width="200" height="40" rx="4" fill="#FFFFFF" stroke="#333333" stroke-width="1.5"/>
+<text x="1080.0" y="686" font-size="13" text-anchor="middle" fill="#222222" font-weight="bold">LED amarelo (item 6)</text>
+<text x="1080.0" y="702" font-size="12" text-anchor="middle" fill="#222222">resistor de 220 Ω (item 7)</text>
+<polyline points="1180,690 1205,690" fill="none" stroke="#222222" stroke-width="2"/>
+<text x="1210" y="694" font-size="12" text-anchor="start" fill="#333333" font-weight="bold">GND</text>
+<polyline points="750,550 890,550 890,690 980,690" fill="none" stroke="#222222" stroke-width="2"/>
+<rect x="980" y="715" width="200" height="40" rx="4" fill="#FFFFFF" stroke="#333333" stroke-width="1.5"/>
+<text x="1080.0" y="731" font-size="13" text-anchor="middle" fill="#222222" font-weight="bold">LED vermelho (item 6)</text>
+<text x="1080.0" y="747" font-size="12" text-anchor="middle" fill="#222222">resistor de 220 Ω (item 7)</text>
+<polyline points="1180,735 1205,735" fill="none" stroke="#222222" stroke-width="2"/>
+<text x="1210" y="739" font-size="12" text-anchor="start" fill="#333333" font-weight="bold">GND</text>
+<polyline points="750,580 870,580 870,735 980,735" fill="none" stroke="#222222" stroke-width="2"/>
+<rect x="100" y="495" width="170" height="50" rx="4" fill="#FFFFFF" stroke="#333333" stroke-width="1.5"/>
+<text x="185.0" y="524" font-size="13" text-anchor="middle" fill="#222222" font-weight="bold">Botão de envio (item 20)</text>
+<polyline points="100,520 75,520" fill="none" stroke="#222222" stroke-width="2"/>
+<text x="70" y="524" font-size="12" text-anchor="end" fill="#B35900" font-weight="bold">3V3</text>
+<polyline points="490,430 450,430 450,520 270,520" fill="none" stroke="#222222" stroke-width="2"/>
+<rect x="100" y="555" width="170" height="50" rx="4" fill="#FFFFFF" stroke="#333333" stroke-width="1.5"/>
+<text x="185.0" y="584" font-size="13" text-anchor="middle" fill="#222222" font-weight="bold">Botão de reinício (item 20)</text>
+<polyline points="100,580 75,580" fill="none" stroke="#222222" stroke-width="2"/>
+<text x="70" y="584" font-size="12" text-anchor="end" fill="#B35900" font-weight="bold">3V3</text>
+<polyline points="490,460 470,460 470,580 270,580" fill="none" stroke="#222222" stroke-width="2"/>
+<polyline points="40,790 1240,790" fill="none" stroke="#BBBBBB" stroke-width="1"/>
+<text x="40" y="812" font-size="13" text-anchor="start" fill="#222222">Pontos com o mesmo nome (3V3, 5V, GND) estão ligados entre si. A placa tem três pinos GND, todos ligados entre si.</text>
+<text x="40" y="832" font-size="13" text-anchor="start" fill="#222222">Alimentação da montagem de bancada: cabo USB (item 10). A tela LCD e o HC-SR04 usam 5 V; AHT10, OLED, GPS e botões usam 3V3.</text>
+<text x="40" y="852" font-size="13" text-anchor="start" fill="#222222">Os GPIO usados são os do programa sprint-04_esp32_v04. Pinos em cinza não são usados. O HC-SR04 (item 21) não é ligado nesta montagem.</text>
+</svg>
