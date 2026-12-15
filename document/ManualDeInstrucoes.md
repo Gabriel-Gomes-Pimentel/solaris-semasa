@@ -487,14 +487,14 @@ O dispositivo vai ficar dentro de uma caixa, o **case**, feita de MDF, uma chapa
 * **Frente (170 × 180 mm).** Tem, de cima para baixo: o logo gravado; três furos de 5,2 mm para os LEDs de 5 mm; uma janela de 71,2 × 24,3 mm para o LCD; uma janela de 25 × 27 mm para o OLED; dois furos de 16 mm para os dois cilindros do sensor de presença HC-SR04 (item 21 da Tabela 1); e dois quadrados de 6 × 6 mm para o botão de envio e o botão de reinício (item 20).
 * **Topo (170 × 80 mm).** Tem uma abertura quadrada de 25,1 mm para a antena de cerâmica do GPS e, ao lado dela, um furo de 6,8 mm para o conector da antena Wi-Fi.
 * **Lateral do sensor de temperatura e umidade (80 × 180 mm).** Tem uma abertura de 10,6 × 15,3 mm para o AHT10.
-* **Lateral do pino seletor de alimentação (80 × 180 mm).** Tem uma abertura de 13,1 × 8,1 mm para o pino seletor que troca a alimentação para a bateria. A alimentação por bateria ainda não foi testada (Seção 5.1).
+* **Lateral da chave ON-OFF (80 × 180 mm).** Tem uma abertura de 13,1 × 8,1 mm para a alavanca da chave ON-OFF (item 19 da Tabela 1), que liga e desliga o dispositivo. Essa chave faz parte da alimentação por tomada e por bateria, que ainda não foi testada (Seção 5.1).
 * **Traseira (170 × 180 mm).** Fica na face oposta à do LCD. Tem o nome "Solaris" gravado e uma abertura de 75,8 × 40,6 mm, ligada ao compartimento das baterias. Vai ganhar também um furo para a entrada do cabo de tomada, que **ainda não está no arquivo de corte**.
 * **Base (170 × 80 mm).** Não tem abertura.
 * **Compartimento das baterias.** Cinco peças lisas, sem dentes (duas de 20 × 40,6 mm, duas de 75,8 × 20 mm e uma de 75,8 × 40,6 mm), formam uma caixinha de 75,8 × 40,6 × 20 mm atrás da abertura da traseira. A alimentação por bateria ainda não foi testada (Seção 5.1), então esse compartimento não deve ser usado.
 
 **O sensor de presença no case.** O sensor de presença continua no protótipo e fica na frente do case, nos dois furos de 16 mm. O sinal ECHO dele sai com 5 V, e o pino GPIO 26 da placa aceita no máximo 3,3 V (item 21 da Tabela 1). Antes de ligar o ECHO, a proteção desse sinal precisa ser confirmada. Os testes de presença estão previstos para a Sprint 5.
 
-**Cuidados.** A montagem segue a Seção 2.3: com toda a energia desligada e sem fios soltos. Não feche o case com o dispositivo ligado. A entrada do cabo de tomada e o pino seletor da bateria fazem parte do projeto, mas a alimentação pela tomada e por bateria ainda não foi testada: continue ligando o dispositivo só pelo cabo USB.
+**Cuidados.** A montagem segue a Seção 2.3: com toda a energia desligada e sem fios soltos. Não feche o case com o dispositivo ligado. A entrada do cabo de tomada e a chave ON-OFF fazem parte do projeto, mas a alimentação pela tomada e por bateria ainda não foi testada: continue ligando o dispositivo só pelo cabo USB.
 
 ---
 
