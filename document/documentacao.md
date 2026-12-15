@@ -352,6 +352,8 @@
 
 &emsp;O controlador dos dados é o Serviço Municipal de Saneamento Ambiental de Santo André (SEMASA), autarquia vinculada à administração municipal, com sede na Avenida José Caballero, 143, Centro, Santo André (SP), CEP 09040-210 (SEMASA, [s.d.]a). A política vale para a solução de monitoramento dos refúgios climáticos: o dispositivo instalado em cada refúgio, o painel de gestão usado pelos servidores e o aplicativo opcional da população.
 
+&emsp;A equipe do grupo e o Inteli participam do desenvolvimento do protótipo como parte do módulo 4 do curso. Eles não operam o painel nem decidem sobre o tratamento dos dados, que cabe ao SEMASA como controlador. [a confirmar: se a equipe tem acesso ao banco de dados durante o desenvolvimento.]
+
 #### 3.1.6.2 Informações sobre o tratamento de dados
 
 &emsp;Como ente público, o SEMASA trata os dados para executar a política de enfrentamento ao calor extremo, com base no art. 7º, inciso III, e no art. 23 da LGPD, sem depender de consentimento (BRASIL, 2018). O tratamento segue os princípios da finalidade e da necessidade do art. 6º da mesma lei: só se tratam os dados indispensáveis ao controle de acesso ao painel, e o dispositivo não coleta dado pessoal. O aplicativo da população também não envia dado ao SEMASA: a posição que ele usa fica só no aparelho de quem o usa.
@@ -401,6 +403,8 @@
 
 &emsp;Como exige o art. 46 da LGPD (BRASIL, 2018), a solução adota senha armazenada com hash, acesso ao painel restrito a servidores cadastrados, chave própria para cada dispositivo enviar dados e registro de acessos para auditoria. A criptografia da comunicação entre dispositivo, servidor e painel fica prevista como requisito não funcional de segurança, a ser registrado na Seção 3.3.3.
 
+&emsp;Em caso de incidente de segurança que possa causar risco ou dano relevante aos titulares, o SEMASA comunica o fato à ANPD e aos titulares afetados, no prazo definido pela ANPD, com a descrição dos dados afetados, das medidas adotadas e dos riscos envolvidos (BRASIL, 2018, art. 48).
+
 #### 3.1.6.11 Orientações sobre como a empresa/organização atende aos direitos dos usuários
 
 &emsp;O SEMASA garante aos titulares, que aqui são os servidores cadastrados no painel, os direitos do art. 18 da LGPD: confirmação de que há tratamento, acesso aos dados, correção, anonimização, bloqueio ou eliminação de dados desnecessários ou excessivos, portabilidade e informação sobre com quem os dados são compartilhados (BRASIL, 2018). Os direitos ligados ao consentimento, como a revogação, não se aplicam, porque o tratamento se baseia na execução de política pública, e não no consentimento. Como o SEMASA não recebe nem guarda dado de quem usa o refúgio ou o aplicativo, não há dado dela a consultar ou corrigir.
@@ -413,7 +417,6 @@
 
 &emsp;A LGPD exige que o controlador indique um encarregado e divulgue publicamente a identidade e o contato dele (BRASIL, 2018). Hoje nem o portal do SEMASA nem o da Prefeitura apresentam um encarregado (SANTO ANDRÉ, [2026]; SEMASA, [s.d.]a). Até essa indicação, as solicitações seguem os canais da subseção 3.1.6.12, e a publicação do encarregado fica como recomendação do grupo ao SEMASA.
 
-&emsp;Como ganho, a política mostra ao SEMASA que a solução trata apenas os dados de acesso dos servidores ao painel, e nenhum dado da população, nem mesmo com o aplicativo, que mantém a posição só no aparelho, o que cumpre a restrição do TAPI. Ela também aponta a única pendência legal do parceiro: indicar e publicar o encarregado de dados.
 
 ### 3.1.7. Bill of Material (BOM) (sprint 1)
 Esta BOM descreve a composição de uma unidade do Sistema de IoT Semasa. A estrutura segue as orientações para listas de materiais (MONTEIRO, 2026): produto final, subconjuntos intermediários e componentes, identificados por código, descrição, unidade, quantidade e especificações. Os níveis 0, 1 e 2 representam, respectivamente, o produto final, os subconjuntos e seus componentes.
