@@ -124,7 +124,7 @@ A coluna "Especificações" traz, quando se aplicam, três informações de cada
 | Computador com navegador de internet | Gravar o programa no dispositivo e abrir o painel da prefeitura. | Não vem no kit. |
 | Celular | Usar o aplicativo da população. | Android; o aplicativo de teste é instalado por um arquivo, ou abre no navegador. |
 | Rede Wi-Fi de 2,4 GHz com internet | O dispositivo envia as leituras por ela e acerta o relógio pela internet. | O dispositivo **não** usa redes de 5 GHz. |
-| Gabinete (caixa) | Proteger o dispositivo. | **Ainda não existe:** hoje o dispositivo funciona montado na protoboard, sobre a bancada. |
+| Gabinete (caixa) | Proteger o dispositivo. | **Em montagem:** o case de MDF já tem o projeto de corte (Seção 2.6), mas o dispositivo ainda não foi registrado dentro dele. Até lá, a montagem de bancada, na protoboard, é a que este manual demonstra. |
 | Peças opcionais do projeto (sensor de pressão BME280, sensor de vazão de água e a tela TFT de 2,8″) | Possíveis acréscimos futuros. | **Não fazem parte do kit.** |
 
 *Fonte: Autoria própria (2026).*
@@ -168,7 +168,7 @@ Para enviar as leituras, o dispositivo precisa de uma rede Wi-Fi e de acesso a u
 
 ## 2. Guia de Montagem
 
-> **Estado:** materiais, ferramentas e cuidados escritos na Sprint 4; o passo a passo, a verificação, o teste inicial, o esquema de ligação, a tabela de pinos e as fotos de cada grupo de passos estão nesta seção. A montagem de bancada está documentada nesta seção; a montagem definitiva em gabinete está planejada para a Sprint 5 e será mostrada nessa etapa.
+> **Estado:** materiais, ferramentas e cuidados escritos na Sprint 4; o passo a passo, a verificação, o teste inicial, o esquema de ligação, a tabela de pinos e as fotos de cada grupo de passos estão nesta seção. A montagem de bancada está documentada nesta seção; a montagem definitiva no case de MDF está em andamento: o projeto de corte está na Seção 2.6, e as fotos da montagem entram quando ela terminar.
 
 Antes de começar a montagem, separe os materiais e as ferramentas desta seção e leia os cuidados de segurança. A montagem demonstrada usa duas protoboards de tamanho completo unidas, placas cheias de furos em que as peças são encaixadas e ligadas sem solda.
 
@@ -222,7 +222,7 @@ O encaixe na protoboard não exige solda. Separe:
 
 ### 2.4. Passo a passo da montagem física
 
-> **Estado:** montagem do circuito alimentado pelo cabo USB, com os dois botões do programa sprint-04_esp32_v04. O HC-SR04 (item 21) não faz parte da montagem de bancada (passos 37 e 38). O teste inicial está na Seção 2.5. A montagem de bancada está documentada nesta seção. A montagem definitiva em gabinete está planejada para a Sprint 5 e será mostrada nessa etapa. A montagem da alimentação por tomada e bateria não faz parte deste passo a passo.
+> **Estado:** montagem do circuito alimentado pelo cabo USB, com os dois botões do programa sprint-04_esp32_v04. O HC-SR04 (item 21) não faz parte da montagem de bancada (passos 37 e 38). O teste inicial está na Seção 2.5. A montagem de bancada está documentada nesta seção. A montagem definitiva no case de MDF está em andamento (Seção 2.6). A montagem da alimentação por tomada e bateria não faz parte deste passo a passo.
 
 Siga os passos na ordem. Cada passo tem uma única ação. Os pinos são os usados pelo programa do dispositivo e estão escritos na placa com o número do **GPIO** (os pinos de entrada e saída da placa). Em cada ligação, use o fio jumper com as pontas que se encaixam na peça: **macho-macho** entre furos da protoboard e **macho-fêmea** quando um dos lados é um pino solto. As peças são as da **Tabela 4**, com o número do item entre parênteses.
 
@@ -476,13 +476,33 @@ A montagem passa neste teste quando todos os itens da conferência estão marcad
 * **Letras estranhas no Monitor Serial:** confira se a velocidade está em 115200 baud.
 * **O problema continua:** consulte a Seção 7 e peça ajuda à equipe responsável, informando o passo em que o problema apareceu e a mensagem do Monitor Serial.
 
+### 2.6. Case de MDF (em montagem)
+
+O dispositivo vai ficar dentro de uma caixa, o **case**, feita de MDF, uma chapa de madeira prensada. Hoje o case está **em montagem**, junto com a soldagem da placa. Esta seção traz o projeto de corte, que está pronto. Ela **não** traz os passos de montagem nem fotos do case montado, porque ainda não foram registrados. O arquivo de corte mostra as peças e as aberturas, mas não comprova que a placa e os módulos cabem. Isso só será conferido com o case montado.
+
+**O arquivo de corte.** O desenho está em [solaris_corte_e_gravacao.dxf](assets/prototipo-fisico/case/solaris_corte_e_gravacao.dxf), em milímetros, e uma [imagem do desenho](assets/prototipo-fisico/case/solaris_corte_e_gravacao-visualizacao.png) mostra todas as peças. As linhas da camada de **corte** separam as peças e abrem os furos. As linhas da camada de **gravação** desenham o logo do Inteli na frente e o nome "Solaris" na traseira, sem cortar a chapa. As peças que formam as paredes têm **dentes de encaixe** de 3 mm de profundidade nas bordas, que entram nos vãos da peça vizinha.
+
+**As peças e as aberturas.** As medidas abaixo são das peças, com os dentes de encaixe.
+
+* **Frente (170 × 180 mm).** Tem, de cima para baixo: o logo gravado; três furos de 5,2 mm para os LEDs de 5 mm; uma janela de 71,2 × 24,3 mm para o LCD; uma janela de 25 × 27 mm para o OLED; dois furos de 16 mm para os dois cilindros do sensor de presença HC-SR04 (item 21 da Tabela 1); e dois quadrados de 6 × 6 mm para o botão de envio e o botão de reinício (item 20).
+* **Topo (170 × 80 mm).** Tem uma abertura quadrada de 25,1 mm para a antena de cerâmica do GPS e um furo de 6,8 mm para o conector da antena Wi-Fi.
+* **Lateral com a entrada USB (80 × 180 mm).** Tem uma abertura de 13,1 × 8,1 mm para o cabo micro-USB.
+* **Outra lateral (80 × 180 mm).** Tem uma abertura de 10,6 × 15,3 mm. O uso dessa abertura será registrado quando a montagem terminar.
+* **Traseira (170 × 180 mm).** Tem o nome "Solaris" gravado e uma abertura de 75,8 × 40,6 mm, ligada ao compartimento das baterias.
+* **Base (170 × 80 mm).** Não tem abertura.
+* **Compartimento das baterias.** Cinco peças lisas, sem dentes (duas de 20 × 40,6 mm, duas de 75,8 × 20 mm e uma de 75,8 × 40,6 mm), formam uma caixinha de 75,8 × 40,6 × 20 mm atrás da abertura da traseira. A alimentação por bateria ainda não foi testada (Seção 5.1), então esse compartimento não deve ser usado.
+
+**O sensor de presença no case.** O sensor de presença continua no protótipo e fica na frente do case, nos dois furos de 16 mm. O sinal ECHO dele sai com 5 V, e o pino GPIO 26 da placa aceita no máximo 3,3 V (item 21 da Tabela 1). Antes de ligar o ECHO, a proteção desse sinal precisa ser confirmada. Os testes de presença estão previstos para a Sprint 5.
+
+**Cuidados.** A montagem segue a Seção 2.3: com toda a energia desligada e sem fios soltos. Não feche o case com o dispositivo ligado.
+
 ---
 
 ## 3. Guia de Instalação
 
 Esta seção explica como preparar um computador para gravar o programa do dispositivo (o **firmware**) na placa ESP32 (item 1 da Tabela 1). Os passos valem para um computador que nunca foi usado com o Solaris. A configuração da rede Wi-Fi e do servidor fica na Seção 4.
 
-A instalação física no refúgio continua pendente. A Tabela 2 registra que o protótipo de bancada ainda não tem gabinete. A [documentação do projeto](documentacao.md) prevê reutilizar o mesmo firmware em outro refúgio, com os dados da rede, o endereço do broker, a identificação e a chave do novo dispositivo. Para escolher o ponto, confira também a cobertura de Wi-Fi de 2,4 GHz segundo a Seção 1.2. A equipe precisa definir com o SEMASA o local e a altura de instalação, a forma de fixação, o gabinete, a proteção contra água e poeira e a alimentação disponível. Esses dados precisam ser validados no local antes de instalar.
+A instalação física no refúgio continua pendente. O case de MDF da Seção 2.6 ainda está em montagem e não foi testado contra água e poeira. A [documentação do projeto](documentacao.md) prevê reutilizar o mesmo firmware em outro refúgio, com os dados da rede, o endereço do broker, a identificação e a chave do novo dispositivo. Para escolher o ponto, confira também a cobertura de Wi-Fi de 2,4 GHz segundo a Seção 1.2. A equipe precisa definir com o SEMASA o local e a altura de instalação, a forma de fixação, o gabinete, a proteção contra água e poeira e a alimentação disponível. Esses dados precisam ser validados no local antes de instalar.
 
 ### 3.1. Preparação do computador e das bibliotecas
 
@@ -1074,7 +1094,7 @@ Antes de tudo, **desligue o cabo USB** se for mexer em algum fio. A **Tabela 11*
 
 > **Estado:** esta seção vale para o protótipo final, com alimentação pela tomada e por baterias, como previsto para a Sprint 5. A bancada da Sprint 4 é alimentada só pelo cabo USB e usa os mesmos componentes da Tabela 12, sem a fonte, o comutador e as baterias.
 
-O dispositivo combina componentes eletrônicos, duas baterias e cabos. O gabinete fica fora deste inventário até haver registro de uma unidade incorporada ao MVP. Esses itens não devem ser colocados juntos no lixo comum, pois precisam de formas de descarte diferentes. Alguns também podem provocar acidentes ou liberar substâncias prejudiciais ao ambiente quando são danificados ou encaminhados ao local errado. As orientações desta seção ajudam a preparar o equipamento, separar seus materiais e escolher o encaminhamento adequado para cada parte.
+O dispositivo combina componentes eletrônicos, duas baterias e cabos. O case de MDF (Seção 2.6) ainda está em montagem e fica fora deste inventário até a unidade montada ser registrada; a orientação de descarte dele ainda não foi levantada pelo grupo. Esses itens não devem ser colocados juntos no lixo comum, pois precisam de formas de descarte diferentes. Alguns também podem provocar acidentes ou liberar substâncias prejudiciais ao ambiente quando são danificados ou encaminhados ao local errado. As orientações desta seção ajudam a preparar o equipamento, separar seus materiais e escolher o encaminhamento adequado para cada parte.
 
 Antes de iniciar a desmontagem, desligue a chave ON-OFF, desconecte o cabo da tomada e retire o cabo USB. Não toque nos componentes nem remova conexões enquanto houver alimentação pela rede elétrica ou pelo USB. Depois de desconectar essas duas fontes, retire as duas baterias e mantenha os terminais delas afastados de objetos metálicos. As baterias também alimentam o circuito e, por isso, o aparelho não está seguro para desmontagem apenas por ter sido retirado da tomada e do USB.
 
