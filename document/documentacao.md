@@ -509,6 +509,68 @@ A fonte bivolt de 12 V alimenta um conversor LM2596 ajustado para 5 V; o módulo
   <sup>Fonte: Autoria própria, com base em SEMASA (2026a, 2026b); imagem gerada com ChatGPT e editada no Canva.</sup>
 </div>
 
+#### Por que a Dona Cida é a persona principal
+
+&emsp;A Dona Cida é o público que mais frequenta o refúgio. Por isso a solução foi direcionada a ela: as informações do painel facilitam entender o clima e saber a situação atual de cada ponto. Ela depende mais da leitura imediata no local (cor, palavra e ícone, sem celular e sem cadastro), e esse formato também atende quem tem letramento digital maior (ver Tabela B).
+
+&emsp;Alice e Willy são personas de apoio: representam a gestão e a manutenção, que usam o painel e os avisos, e não o refúgio em si.
+
+#### Letramento digital: base dos níveis
+
+&emsp;Os níveis de letramento digital das fichas (Dona Cida 2 de 5; Alice Nunes 4 de 5; Willy Moussa 3 de 5) foram atribuídos pelo grupo a partir da escolaridade, da profissão e dos hábitos de cada persona. O levantamento usa o Censo 2022 e o Cidades@ (IBGE, 2022a, 2022b, [s.d.]) para idade, população e renda, mas esses dados não medem letramento digital. Para o nível de letramento, **[fonte a definir pelo grupo]**. Enquanto não houver fonte, o texto da seção deve tratar os níveis como hipótese de projeto, e não como dado de pesquisa. A escolaridade da Dona Cida (ensino fundamental incompleto), a de Alice (pós-graduação em geoprocessamento) e a de Willy (técnico em eletrotécnica) também estão nas fichas **sem fonte** [fonte a definir pelo grupo].
+
+&emsp;O mesmo vale para as afirmações sobre calor e saúde das fichas (por exemplo, "tontura e cansaço no trajeto" e "só descobre um ponto passando na frente"): o levantamento as apoia no TAPI e no projeto-piloto (SEMASA, 2026a, 2026b), mas nenhuma fonte externa de saúde sustenta os sintomas. [fonte a definir pelo grupo: referência sobre efeitos do calor na saúde de idosos, caso o grupo queira manter a afirmação.]
+
+#### Como cada campo do template sustenta uma decisão
+
+&emsp;A Tabela B mostra, para cada campo do template, a decisão de projeto que ele sustenta. Os exemplos vêm das fichas e dos requisitos da Seção 3.3.1.
+
+<p align="center"><sub>Tabela B – Campos do template e decisões que sustentam</sub></p>
+
+| Campo do template | Decisão que sustenta | Exemplo nas fichas |
+|---|---|---|
+| Apresentação e dados demográficos (idade, profissão, bairro, renda, escolaridade) | Quem é o usuário e em qual canal ele usa o produto (dispositivo, painel ou celular); linguagem e vocabulário das telas. | Dona Cida: 68 anos, ensino fundamental incompleto, usa o dispositivo no refúgio. Alice: usa o painel em nuvem. Willy: recebe avisos no celular. |
+| Background | Por que a pessoa precisa do produto e em que contexto de trabalho ou de rotina ele entra. | Alice acompanha o programa de adaptação ao calor extremo e precisa comprovar o efeito dos refúgios. |
+| Dores | O problema que a funcionalidade deve resolver e a prioridade dela (crítica, importante ou desejável). | Dor crítica do Willy: só descobre o bebedouro vazio ou o sensor parado por reclamação. |
+| Necessidades | O requisito funcional que atende a dor. | Alice precisa de histórico por ponto (RF016, RF017); Willy precisa de aviso com o local do ponto (RF035). |
+| Desejos | O que pode entrar na evolução do produto e depende de outros requisitos. | "Chamar a manutenção antes do morador perceber" depende de RF018, RF019 e RF035 (Tabela A). |
+| Cenários de interação (onde, quando, ação) | Onde o dispositivo fica, em que momento ele é consultado e qual a ação esperada depois da leitura. | Dona Cida lê o aviso, verifica a cor e decide se descansa. Isso exige leitura imediata no local, e não no celular. |
+| Interesses e hábitos | O canal e o formato dos avisos. | Willy usa o WhatsApp do setor e o aplicativo de ordem de serviço; Dona Cida usa o WhatsApp só para áudios. [a confirmar: se o canal de aviso do Willy será o WhatsApp; o RF035 prevê e-mail e notificação no celular.] |
+| Letramento digital | O formato do aviso. Nível 2: cor, palavra e ícone no display (RF004), sem cadastro. Nível 3: aviso curto, com o local e o motivo, no celular (RF035). Nível 4: gráficos com filtro de período e exportação (RF016, RF036). | Citação da Dona Cida: "uma cor e uma palavra, tipo 'bom' ou 'perigo'". |
+| Citações diretas | O texto e o tom da interface e dos avisos. | "Se o aviso chegar com o endereço do ponto, eu já saio com a peça certa." (Willy) |
+| Limite do produto | O que o texto das telas não pode prometer (restrições do TAPI). | Nenhuma ficha promete alerta oficial; os alertas continuam com a Defesa Civil. |
+
+#### Limite do produto nas três fichas
+
+&emsp;O bloco "Limite do produto" estava só na ficha da Alice. Passa a constar nas três fichas, com o texto adaptado ao que cada persona usa. Os limites vêm das restrições do TAPI registradas no levantamento (sem dados pessoais, sem alerta oficial e sem reposição automática de água) e das Seções 3.2.2 e 3.3.1.
+
+| Ficha | Texto do bloco "Limite do produto para ela/ele" |
+|---|---|
+| Dona Cida (nova) | O dispositivo mostra o nível de conforto do refúgio onde está. Ele não é alerta oficial de emergência, que continua com a Defesa Civil. Não identifica quem passa e não mostra o caminho até o ponto. |
+| Alice Nunes (já existe, sem mudança) | O painel serve para acompanhar e avaliar os refúgios. Ele não é alerta oficial de emergência, que continua com a Defesa Civil. |
+| Willy Moussa (novo) | O aviso mostra qual ponto verificar. Ele não é alerta oficial, que continua com a Defesa Civil, e não repõe água nem aciona bomba. A indicação de água é estudo de viabilidade (RF020, planejado). |
+
+&emsp;[a confirmar: o grupo deve conferir se a frase "não mostra o caminho até o ponto" da ficha da Dona Cida está de acordo com o que o grupo quer declarar; ela se apoia no texto da Seção 3.2.2, que diz que o Solaris não localiza refúgios.]
+
+#### Desejos que dependem do RF018 e do RF019
+
+&emsp;O RF018 mostra no painel o status de cada dispositivo (online, sem comunicação ou com falha de sensor). O RF019 destaca os dispositivos com falha de sensor ou sem comunicação, para a manutenção saber quais pontos verificar. A Tabela A marca cada desejo e cada necessidade ligada a esses dois requisitos. Os desejos que dependem de outros requisitos aparecem com o requisito indicado.
+
+<p align="center"><sub>Tabela A – Desejos e necessidades que dependem do RF018 e do RF019</sub></p>
+
+| Persona | Desejo ou necessidade (ficha) | Depende de RF018 e RF019? | Requisito |
+|---|---|---|---|
+| Dona Cida | Todos os desejos (manter a rotina sem depender da filha; saber a hora de parar e beber água; sair de casa já sabendo onde vai parar) | Não | RF004 (nível de conforto) e RF003 (falha do sensor). "Sair de casa já sabendo onde vai parar" não tem requisito, porque o dispositivo fica no refúgio e não localiza pontos. |
+| Alice Nunes | Desejo importante: "Chamar a manutenção antes do morador perceber" | Sim | RF018 e RF019, com o RF035 para abrir o chamado |
+| Alice Nunes | Necessidade importante: "Aviso de sensor sem dados ou com leitura fora do padrão" | Em parte: o sensor sem dados, sim | RF018 e RF019 para sem comunicação e falha de sensor. [a confirmar: leitura fora do padrão não aparece em nenhum RF; o grupo deve dizer se entra em requisito ou sai da ficha.] |
+| Alice Nunes | Desejo crítico: "Mostrar à prefeitura quais refúgios funcionam" | Sim, em parte | RF018 (status online); RF015 (última leitura) |
+| Alice Nunes | Necessidade desejável: "Exportar os dados" e desejo "Escolher o próximo bairro com base em dados" | Não | RF036, RF016 e RF017 |
+| Willy Moussa | Desejo crítico: "Resolver antes da população sentir" | Sim | RF018 e RF019, com o RF035 |
+| Willy Moussa | Necessidade crítica: "Aviso de falta de água e de sensor sem dados, com o local do ponto" | Em parte: o sensor sem dados, sim | RF018, RF019 e RF035. A falta de água é RF020 (planejado). |
+| Willy Moussa | Desejo importante: "Montar a rota do dia pelo que o sistema indica" | Sim, em parte | RF019 (destaca os pontos a verificar). [a confirmar: a "ordem de prioridade" pedida na necessidade não está em nenhum RF.] |
+| Willy Moussa | Necessidade desejável: "Saber quando um dispositivo parou de transmitir de repente" | Sim | RF018 (sem comunicação) e RF019 |
+| Willy Moussa | Desejo desejável: "Registrar a ocorrência com o dado em mãos" | Não, a rigor | RF035 (o chamado traz refúgio, motivo e horário) e RF017 (histórico). [a confirmar.] |
+
 ### 3.2.2. Jornada do Usuário e Storyboard (sprint 2)	
 
 #### Jornada atual da Dona Cida
