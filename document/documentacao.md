@@ -1908,6 +1908,104 @@ sequenceDiagram
   <sup>Fonte: Autoria própria (2026).</sup>
 </div>
 
+#### Diagramas de sequência das situações de uso finais
+
+&emsp;Os três diagramas a seguir mostram as situações de uso do protótipo final e seguem o código do firmware v04 (`src/firmware/versoes/sprint-04_esp32_v04`) e do servidor (`src/servidor`). Cada caminho de falha aparece em um fragmento `alt`. O Diagrama 1 mostra o envio da leitura e a confirmação do servidor. O Diagrama 2 mostra como o dashboard e o app exibem o estado de um refúgio. O Diagrama 3 mostra o alerta de manutenção. Os diagramas descrevem o comportamento do código, e não o resultado de um ensaio: o resultado de cada caso está nas Seções 3.4.3 e 3.4.4, e o que depende de ensaio ainda não feito está na Tabela 32.
+
+&emsp;**Diagrama 1 – Envio da leitura e confirmação do servidor.** A placa conecta com o identificador do dispositivo e a chave emitida pelo SEMASA, e publica a leitura a cada 30 s ou quando o botão do GPIO 27 pede o envio imediato. A publicação usa QoS 0, e o firmware não reenvia nem guarda fila: se o servidor está fora do ar ou recusa a leitura, ela se perde. Só quando o banco grava, o servidor publica a confirmação em `solaris/dispositivos/<id>/confirmacao`.
+
+```mermaid
+sequenceDiagram
+    participant ESP32
+    participant Broker as Broker MQTT
+    participant Servidor as Servidor Solaris
+    participant Banco as Banco de dados
+    ESP32->>Broker: Conecta com o identificador e a chave
+    Broker->>Banco: Confere a chave do dispositivo
+    alt Chave inválida, revogada ou dispositivo inativo
+        Broker-->>ESP32: Recusa a conexão
+        Note over ESP32: Tenta de novo a cada 5 s
+    else Chave válida
+        Broker-->>ESP32: Aceita a conexão
+        ESP32->>Broker: Assina o próprio tópico de confirmação
+    end
+    alt Passaram 30 s ou o botão do GPIO 27 foi pressionado
+        ESP32->>Broker: Publica a leitura no próprio tópico, QoS 0
+        Broker->>Servidor: Confere tópico, tamanho, limite de mensagens e campos
+        alt Mensagem fora do permitido ou inválida
+            Servidor-->>ESP32: Fecha a conexão, sem confirmação
+            Note over ESP32: Reconecta em 5 s, a leitura não é reenviada
+        else Mensagem válida
+            Servidor->>Banco: Registra a leitura com a chave da conexão
+            alt O banco grava
+                Banco-->>Servidor: Registrada ou duplicada
+                Servidor-->>ESP32: Confirmação com a situação e o horário da leitura
+            else O banco recusa a leitura, por exemplo data fora do aceitável
+                Banco-->>Servidor: Recusa
+                Note over Servidor,ESP32: Descarta e anota no log, sem publicar confirmação
+            else O banco ou a chave falham
+                Banco-->>Servidor: Falha
+                Servidor-->>ESP32: Fecha a conexão, sem confirmação
+                Note over ESP32: Reconecta em 5 s, a leitura não é reenviada
+            end
+        end
+    end
+```
+
+&emsp;A v04 aceita qualquer confirmação com "registrada" ou "duplicada", sem conferir a qual leitura ela se refere, e o OLED não mostra a confirmação. Esses dois pontos estão pendentes na Tabela 32.
+
+&emsp;**Diagrama 2 – Estado do refúgio no dashboard e no app.** O painel e o app leem as mesmas leituras do banco e decidem o que mostrar pela idade e pelo estado da última leitura. Um dispositivo fica sem comunicação depois de 2 intervalos de envio sem mensagem (2 min no RC-90), e nesse caso o nível não é calculado. Na falha de sensor, a leitura chega sem valores, e o histórico mostra uma lacuna.
+
+```mermaid
+sequenceDiagram
+    actor Pessoa as Gestor ou população
+    participant Tela as Dashboard ou app
+    participant Banco as Banco de dados
+    Pessoa->>Tela: Abre o painel ou o app
+    Tela->>Banco: Pede a última leitura de cada refúgio
+    Banco-->>Tela: Leitura, estado do dispositivo e horário
+    alt Leitura recente e em operação
+        Tela-->>Pessoa: Nível de conforto, temperatura, umidade e horário
+    else Estado de falha de sensor
+        Tela-->>Pessoa: Sem nível, aviso de falha de sensor e lacuna no histórico
+    else Sem mensagem há 2 intervalos de envio
+        Tela-->>Pessoa: Sem comunicação, sem nível e última leitura marcada como desatualizada
+    end
+```
+
+&emsp;**Diagrama 3 – Alerta de manutenção.** O servidor confere o status dos dispositivos a cada 15 s. A primeira conferência só registra como cada um está, e só a mudança para sem comunicação ou falha de sensor gera chamado e aviso. Por isso, um dispositivo que já estava com problema quando o servidor subiu, ou que ficou assim com o servidor desligado, não gera chamado novo. O mesmo aviso não se repete em 10 minutos, e a falha de um canal não impede o outro.
+
+```mermaid
+sequenceDiagram
+    participant Vigia as Servidor Solaris
+    participant Banco as Banco de dados
+    participant Email as E-mail (Resend)
+    participant Push as Push (ntfy)
+    actor Equipe as Equipe de manutenção
+    loop A cada 15 s
+        Vigia->>Banco: Consulta o status dos dispositivos
+        Banco-->>Vigia: Online, sem comunicação ou falha de sensor
+        alt Primeira conferência desde que o servidor subiu
+            Note over Vigia: Só registra o status de cada dispositivo
+        else O dispositivo ativo mudou para sem comunicação ou falha de sensor
+            Vigia->>Banco: Abre o chamado automático, se não houver outro igual aberto
+            alt Mesmo problema avisado há menos de 10 min
+                Note over Vigia: Não repete o aviso
+            else Aviso novo
+                par Os dois canais ao mesmo tempo
+                    Vigia->>Email: Envia o aviso
+                and
+                    Vigia->>Push: Envia o aviso
+                end
+                Email-->>Equipe: Mensagem, se o serviço aceitar
+                Push-->>Equipe: Notificação, se o serviço aceitar
+            end
+        else O dispositivo voltou a ficar online
+            Vigia->>Banco: Encerra o chamado automático
+        end
+    end
+```
+
 ### 3.4.6. Protótipos digitais do dashboard e do app (sprint 2)
 
 Esta seção descreve os dois protótipos digitais da solução: o painel de gestão, usado pelo SEMASA, e o aplicativo da população. Os dois foram desenhados no Figma e implementados como aplicações web. O código oferece modo com dados simulados e modo de consulta ao Supabase, configurado por variáveis de ambiente. Eles complementam o protótipo físico das Seções 3.4.1 a 3.4.5: o painel mostra as leituras e o app mostra à população o que o refúgio informa no local. A consulta a dados reais depende da configuração do banco. Os CT36–CT38 da Seção 3.4.4 registram leituras físicas no dashboard; ainda não há evidência de leitura física exibida no app. Nenhum dado pessoal de quem usa os refúgios é coletado ou exibido (RN18 e RN21).
