@@ -1880,31 +1880,31 @@ sequenceDiagram
 
 <div align="center">
   <sub>Figura 29 – Dashboard, visão geral dos refúgios, com o refúgio de teste sem comunicação.</sub><br>
-  <img src="../assets/dashboard/dashboard-final-visao-geral.jpg" width="100%" alt="Visão geral do dashboard com o refúgio de teste sem comunicação"><br>
+  <img src="assets/dashboard/dashboard-final-visao-geral.jpg" width="100%" alt="Visão geral do dashboard com o refúgio de teste sem comunicação"><br>
   <sup>Fonte: Autoria própria (2026).</sup>
 </div>
 
 <div align="center">
   <sub>Figura 30 – Dashboard, detalhe do refúgio de teste: sem nível, aviso de sem comunicação e última leitura válida com a data.</sub><br>
-  <img src="../assets/dashboard/dashboard-final-detalhe-refugio.jpg" width="100%" alt="Detalhe do refúgio de teste no dashboard, sem nível e com a última leitura válida de 04/12"><br>
+  <img src="assets/dashboard/dashboard-final-detalhe-refugio.jpg" width="100%" alt="Detalhe do refúgio de teste no dashboard, sem nível e com a última leitura válida de 04/12"><br>
   <sup>Fonte: Autoria própria (2026).</sup>
 </div>
 
 <div align="center">
   <sub>Figura 31 – Dashboard, histórico de 30 dias, com a lacuna da falha de sensor.</sub><br>
-  <img src="../assets/dashboard/dashboard-final-historico.jpg" width="100%" alt="Histórico de 30 dias do refúgio de teste no dashboard, com o aviso da falha de sensor"><br>
+  <img src="assets/dashboard/dashboard-final-historico.jpg" width="100%" alt="Histórico de 30 dias do refúgio de teste no dashboard, com o aviso da falha de sensor"><br>
   <sup>Fonte: Autoria própria (2026).</sup>
 </div>
 
 <div align="center">
   <sub>Figura 32 – App, lista de refúgios próximos, com o refúgio sem comunicação e a data da última leitura.</sub><br>
-  <img src="../assets/app/app-final-lista-de-refugios.jpg" width="35%" alt="Tela do app com o mapa e a lista de refúgios, com o refúgio de teste sem comunicação"><br>
+  <img src="assets/app/app-final-lista-de-refugios.jpg" width="35%" alt="Tela do app com o mapa e a lista de refúgios, com o refúgio de teste sem comunicação"><br>
   <sup>Fonte: Autoria própria (2026).</sup>
 </div>
 
 <div align="center">
   <sub>Figura 33 – App, detalhe do refúgio sem dado recente, com a data da última leitura.</sub><br>
-  <img src="../assets/app/app-final-detalhe-refugio.jpg" width="35%" alt="Detalhe do refúgio no app, sem dado recente e sem nível"><br>
+  <img src="assets/app/app-final-detalhe-refugio.jpg" width="35%" alt="Detalhe do refúgio no app, sem dado recente e sem nível"><br>
   <sup>Fonte: Autoria própria (2026).</sup>
 </div>
 
