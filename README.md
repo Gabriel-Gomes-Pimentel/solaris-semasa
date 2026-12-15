@@ -127,7 +127,7 @@ Com o `arduino-cli`, a verificação é:
 arduino-cli compile --fqbn esp32:esp32:esp32 src/firmware/versoes/sprint-04_esp32_v04
 ```
 
-As outras versões compilam do mesmo jeito. As bibliotecas de cada versão, inclusive a `sprint-01_wokwi_v01`, que é do simulador Wokwi e usa outra biblioteca de sensor, estão em [src/firmware/README.md](src/firmware/README.md). O passo a passo com figuras (instalação do IDE, driver USB e gravação) está na Seção 3 do [Manual de Instruções](document/ManualDeInstrucoes.md).
+As outras versões compilam do mesmo jeito, com as mesmas bibliotecas (a v02 não usa a PubSubClient). A `sprint-01_wokwi_v01` é do simulador Wokwi: ela lê um sensor DHT22 e pede a biblioteca "DHT sensor library for ESPx", de beegee_tokyo, que fornece o `DHTesp.h`, além da LiquidCrystal I2C. O passo a passo com figuras (instalação do IDE, driver USB e gravação) está na Seção 3 do [Manual de Instruções](document/ManualDeInstrucoes.md).
 
 ### Servidor e banco
 
