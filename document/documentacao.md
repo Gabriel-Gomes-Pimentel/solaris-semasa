@@ -21,6 +21,7 @@
 
 | Data | Referência | Alteração |
 |---|---|---|
+| 15/12/2026 | #295 | Registro do ponto da avaliação da arquitetura da Sprint 4 na Tabela 23 da Seção 3.3.7, com a origem de cada ponto e o ajuste feito. |
 | 14/12/2026 | #294 | Limites conhecidos da arquitetura final, como a ligação MQTT sem cifra, e mudanças pendentes por requisito não funcional na Seção 3.3.7. |
 | 14/12/2026 | #294 | Requisitos não funcionais por decisão da arquitetura final na Seção 3.3.7 (Tabela 26), com a renumeração das tabelas seguintes. |
 | 11/12/2026 | #293 | Cobertura dos requisitos funcionais pelos blocos da arquitetura final e requisitos ainda sem evidência na Seção 3.3.7. |
@@ -1313,7 +1314,7 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 #### Pontos levantados nas avaliações da arquitetura
 
-&emsp;A Tabela 23 reúne os pontos levantados pelos professores na avaliação da arquitetura da Sprint 3, apresentada na Seção 3.3.5, e indica o ajuste feito na Seção 3.3.6 para cada um. As duas últimas linhas vêm da avaliação individual da mesma sprint, que pediu o GPS na arquitetura e a condição da RN02 com a palavra *ou*.
+&emsp;A Tabela 23 reúne os pontos levantados pelos professores nas avaliações da arquitetura das Sprints 3 e 4 e indica o ajuste feito para cada um. A avaliação da Sprint 3, sobre a Seção 3.3.5, trouxe seis pontos na avaliação do grupo e dois na avaliação individual, que pediu o GPS na arquitetura e a condição da RN02 com a palavra *ou*, e os ajustes foram feitos na Seção 3.3.6. A avaliação da Sprint 4, sobre a Seção 3.3.6 e o vídeo da arquitetura do protótipo, trouxe um ponto.
 
 <p align="center">Tabela 23 – Pontos levantados nas avaliações da arquitetura das Sprints 3 e 4 e ajustes realizados</p>
 
@@ -1332,6 +1333,8 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 <p align="center">Fonte: Autoria própria, com base nas avaliações das Sprints 3 e 4 e nas Seções 3.3.2, 3.3.5, 3.3.6 e 3.3.7.</p>
 
 &emsp;Todos os pontos da Sprint 3 receberam um ajuste no documento. Dois deles ainda dependem de demonstração no protótipo: a orientação da interface local, que espera a validação dos textos pelo SEMASA, e a leitura do protótipo físico no app.
+
+&emsp;A avaliação da Sprint 4 reconheceu que a arquitetura passou a descrever os modelos, os protocolos, as conexões, os fluxos de dados e os limites do protótipo, e não pediu mudança nos blocos, nas ligações nem nos protocolos. O único ponto foi a dúvida sobre qual versão a documentação e o vídeo descrevem. Por isso, a arquitetura final cita uma única versão de firmware, e as mudanças feitas depois dela, como o pino de recepção do GPS e a separação entre a falha do sensor e a perda de comunicação no dashboard, aparecem com a data em que entraram. Para o SEMASA, isso garante que a Figura 14 e as Tabelas 24 a 26 descrevem a mesma versão do dispositivo usada nos ensaios da Sprint 4.
 
 #### Diagrama de blocos da arquitetura final
 
