@@ -1038,8 +1038,8 @@ Na versão v04, a tela OLED mostra **somente o rosto**, e as telas não mostram 
 ![Figura 17 - Montagem com o LCD mostrando FALHA SENSOR, o OLED com o rosto de olhos em X e o LED amarelo aceso](assets/prototipo-fisico/fotos/ct32-v04-falha-do-sensor.jpg)
 *Fonte: Registro dos autores (2026).*
 
-*Figura 18: Dispositivo em nível confortável (foto de 06/11/2026, com a versão anterior do programa). O LCD mostra `T:26.0C U:56%` e `CONFORTAVEL`, o LED verde está aceso e o rosto sorri. Nessa versão a tela OLED mostrava também a medição e o nome do nível; na v04, ela mostra só o rosto.*
-![Figura 18 - Montagem energizada com o LCD mostrando T:26.0C U:56% e CONFORTAVEL, o OLED com rosto sorrindo e o LED verde aceso](assets/prototipo-fisico/fotos/prototipo-fisico-on.jpeg)
+*Figura 18: Dispositivo em nível confortável com o programa v04. O LCD mostra `T:24.3C U:60%` e `CONFORTAVEL`, o LED verde está aceso e a tela OLED mostra só o rosto sorrindo.*
+![Figura 18 - Montagem energizada com o LCD mostrando T:24.3C U:60% e CONFORTAVEL, o OLED só com o rosto sorrindo e o LED verde aceso](assets/prototipo-fisico/fotos/prototipo-fisico-confortavel-v04.jpg)
 *Fonte: Registro dos autores (2026).*
 
 ### 5.6. Como ler o dashboard
