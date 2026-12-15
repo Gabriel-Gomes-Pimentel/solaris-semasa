@@ -103,7 +103,7 @@ ligacao([(960, 152), (1120, 152)], ["Wi-Fi · MQTT"], (1040, 140), sem_fio=True,
 texto(1040, 178, "leitura e", 13.5)
 texto(1040, 195, "confirmação", 13.5)
 ligacao([(1300, 215), (1300, 400)], ["Grava e consulta"], (1312, 312), sem_fio=True, duas_pontas=True, ancora="start")
-ligacao([(1480, 152), (1640, 152)], ["Consulta o banco"], (1560, 140))
+ligacao([(1480, 152), (1640, 152)], ["Roda no servidor", "e consulta o banco"], (1560, 123))
 ligacao([(1840, 215), (1840, 320)], ["HTTPS"], (1852, 272), sem_fio=True, ancora="start")
 ligacao([(1240, 525), (1240, 690)], ["HTTPS"], (1252, 612), sem_fio=True, duas_pontas=True, ancora="start")
 ligacao([(1420, 525), (1420, 600), (1840, 600), (1840, 690)], ["HTTPS"], (1630, 590), sem_fio=True, duas_pontas=True)

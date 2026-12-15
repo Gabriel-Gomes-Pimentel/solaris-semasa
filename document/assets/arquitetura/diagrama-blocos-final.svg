@@ -107,7 +107,8 @@
 <path d="M 1300 215 L 1300 400" fill="none" stroke="#1a1a1a" stroke-width="2.4" stroke-dasharray="9 6" marker-start="url(#seta-inicio)" marker-end="url(#seta)"/>
 <text x="1312" y="312" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13.5" fill="#1a1a1a" text-anchor="start">Grava e consulta</text>
 <path d="M 1480 152 L 1640 152" fill="none" stroke="#1a1a1a" stroke-width="2.4" marker-end="url(#seta)"/>
-<text x="1560" y="140" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13.5" fill="#1a1a1a" text-anchor="middle">Consulta o banco</text>
+<text x="1560" y="123" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13.5" fill="#1a1a1a" text-anchor="middle">Roda no servidor</text>
+<text x="1560" y="140" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13.5" fill="#1a1a1a" text-anchor="middle">e consulta o banco</text>
 <path d="M 1840 215 L 1840 320" fill="none" stroke="#1a1a1a" stroke-width="2.4" stroke-dasharray="9 6" marker-end="url(#seta)"/>
 <text x="1852" y="272" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13.5" fill="#1a1a1a" text-anchor="start">HTTPS</text>
 <path d="M 1240 525 L 1240 690" fill="none" stroke="#1a1a1a" stroke-width="2.4" stroke-dasharray="9 6" marker-start="url(#seta-inicio)" marker-end="url(#seta)"/>
