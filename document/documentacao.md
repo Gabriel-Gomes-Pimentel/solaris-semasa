@@ -466,9 +466,9 @@ A configuração completa prevê duas formas selecionáveis de alimentação, ai
 
 <div align="center"><sup>Fonte: Elaborado pelos autores (2026), com base nas fontes de preço indicadas na tabela.</sup></div>
 
-Os componentes que não integram a configuração base e as expansões ainda em avaliação estão na **Tabela 5**, a seguir. Seus custos não estão somados ao subtotal base.
+Os componentes que não integram a configuração base, as expansões ainda em avaliação e os itens do protótipo de bancada que a BOM base não traz estão na **Tabela 5**, a seguir. Seus custos não estão somados ao subtotal base.
 
-<div align="center"><sub>Tabela 5 – Itens opcionais e expansões avaliadas</sub></div>
+<div align="center"><sub>Tabela 5 – Itens opcionais, expansões avaliadas e itens do protótipo de bancada fora da BOM base</sub></div>
 
 | Código | Item opcional / expansão | Qtd. | Unid. | Especificações / relação com a base | Custo unitário | Total | Fornecedor / fonte |
 |---|---|---:|---|---|---:|---:|---|
@@ -477,10 +477,23 @@ Os componentes que não integram a configuração base e as expansões ainda em 
 | OPC-103 | Sensor de vazão YF-S201 | 1 | un. | Expansão para ponto de hidratação; depende de requisitos, instalação hidráulica e validação da interface. Preço no Pix. | R&#36;&nbsp;35,14 | R&#36;&nbsp;35,14 | [BR Eletrônica](https://www.breletronica.com.br/sensor-hall-fluxo-vazao-agua-yf-s201-12-30lm) (BR ELETRÔNICA, [s.d.]) |
 | OPC-104 | Display TFT SPI de 2,8″ | 1 | un. | Antigo SEM-113, retirado da configuração base. Alternativa em avaliação ao OLED (SEM-116), e não display adicional; confirmar controlador, compatibilidade e viabilidade antes da compra. | R&#36;&nbsp;99,00 | R&#36;&nbsp;99,00 | [Curto Circuito](https://curtocircuito.com.br/display-tft-2-8-spi-touch-screen-st7735.html) (CURTO CIRCUITO, [s.d.]a) |
 | — | **TOTAL DOS ITENS OPCIONAIS** | — | — | Soma dos quatro componentes opcionais listados. | — | **R&#36;&nbsp;222,03** | — |
+| PRT-101 | Placa ESP32 DevKit com módulo ESP-32U | 1 | un. | Placa usada na montagem de bancada (item 1 da Tabela 1 do manual). A BOM base usa a ESP32-S3 (SEM-102). Preço não cotado. | A cotar | A cotar | A definir |
+| PRT-102 | Display LCD 16×2 com backlight azul e módulo I²C | 1 | un. | Tela LCD da montagem (item 4 do manual). Preço de tabela; à vista no Pix, R&#36;&nbsp;25,18. | R&#36;&nbsp;26,50 | R&#36;&nbsp;26,50 | [Eletrogate](https://www.eletrogate.com/display-lcd-16x2-i2c-backlight-azul) (ELETROGATE, [s.d.]g) |
+| PRT-103 | Protoboard de 830 pontos | 2 | un. | Duas unidades de tamanho completo (item 8 do manual). Preço à vista no Pix. | R&#36;&nbsp;12,79 | R&#36;&nbsp;25,58 | [Usinainfo](https://www.usinainfo.com.br/protoboard/protoboard-830-pontos-para-montagem-de-projetos-3733.html) (USINAINFO, [s.d.]c) |
+| PRT-104 | Jumpers macho-fêmea de 20 cm, kit com 40 | 1 | kit | Um dos dois tipos de fio jumper da montagem, que usa cerca de 20 fios no total (item 9 do manual). Preço de tabela; à vista no Pix, R&#36;&nbsp;9,40. | R&#36;&nbsp;9,90 | R&#36;&nbsp;9,90 | [Eletrogate](https://www.eletrogate.com/jumpers-macho-femea-40-unidades-de-20-cm) (ELETROGATE, [s.d.]h) |
+| PRT-105 | Jumpers macho-macho | 1 | kit | Outro tipo de fio jumper da montagem (item 9 do manual). Preço não cotado. | A cotar | A cotar | A definir |
+| PRT-106 | Cabo micro-USB | 1 | un. | Alimenta a placa e permite gravar o programa (item 10 do manual). Preço não confirmado em página aberta. | A cotar | A cotar | A definir |
+| PRT-107 | Antena Wi-Fi de 2,4 GHz com conector SMA e cabo para a placa | 1 | un. | Haste preta ligada ao conector de antena da placa (item 15 do manual). Preço não confirmado em loja brasileira. | A cotar | A cotar | A definir |
+| PRT-108 | Botão táctil 6 × 6 × 6 mm | 2 | un. | Botões de envio e de reinício (item 20 do manual). O modelo do protótipo não está registrado; o preço é o de um botão 6 × 6 × 6 mm de referência. À vista no Pix, R&#36;&nbsp;0,21. | R&#36;&nbsp;0,22 | R&#36;&nbsp;0,44 | [Eletrogate](https://www.eletrogate.com/push-button-chave-tactil-6x6x6mm) (ELETROGATE, [s.d.]i) |
+| PRT-109 | Sensor ultrassônico HC-SR04 | 1 | un. | Sensor de presença, encaixado na frente do case (item 21 do manual). Preço de tabela; à vista no Pix, R&#36;&nbsp;8,46. | R&#36;&nbsp;8,90 | R&#36;&nbsp;8,90 | [Eletrogate](https://www.eletrogate.com/modulo-sensor-de-distancia-ultrassonico-hc-sr04) (ELETROGATE, [s.d.]k) |
+| PRT-110 | Jack P4 fêmea com borne a parafuso, 2,1 × 5,5 mm | 1 | un. | Entrada da energia da fonte (item 11 do manual). Preço à vista no Pix. | R&#36;&nbsp;6,29 | R&#36;&nbsp;6,29 | [Usinainfo](https://www.usinainfo.com.br/conectores-e-adaptadores/jack-p4-femea-com-borne-a-parafuso-21x55mm-2843.html) (USINAINFO, [s.d.]d) |
+| PRT-111 | Diodo retificador (modelo a confirmar) | 1 | un. | Diodo da linha da bateria no esquema (item 13 do manual); só se lê "1N58 70iy" na peça. Preço não cotado. | A cotar | A cotar | A definir |
+| PRT-112 | Regulador de tensão de 5 V, WS78L05 | 1 | un. | Regulador de 5 V da linha da bateria (item 14 do manual), 100 mA. Preço de tabela; à vista no Pix, R&#36;&nbsp;0,49. | R&#36;&nbsp;0,52 | R&#36;&nbsp;0,52 | [Eletrogate](https://www.eletrogate.com/circuito-integrado-ws78l05-regulador-de-tensao) (ELETROGATE, [s.d.]j) |
+| — | **TOTAL COTADO DOS ITENS DO PROTÓTIPO DE BANCADA** | — | — | Soma dos sete itens com preço; os outros cinco (PRT-101, PRT-105, PRT-106, PRT-107 e PRT-111) aguardam cotação. | — | **R&#36;&nbsp;78,13** | — |
 
 <div align="center"><sup>Fonte: Elaborado pelos autores (2026), com base nas fontes de preço indicadas na tabela.</sup></div>
 
-Os quatro itens opcionais — BME280, GNSS, YF-S201 e TFT de 2,8″ — somam **R&#36;&nbsp;222,03**. Se os quatro forem somados à base, a referência de custo passa a **R&#36;&nbsp;553,92**. Esse valor é um teto, porque conta o TFT junto com o OLED; se o TFT substituir o OLED (R&#36;&nbsp;25,00), a referência fica em **R&#36;&nbsp;528,92**. Esse cenário não integra o subtotal da configuração base.
+Os itens PRT são os da montagem de bancada e do case que a BOM base não traz, com os números da Tabela 1 do Manual de Instruções (Seção 1.1). O total cotado deles, **R&#36;&nbsp;78,13**, não está somado ao subtotal base nem aos totais dos opcionais. Os quatro itens opcionais — BME280, GNSS, YF-S201 e TFT de 2,8″ — somam **R&#36;&nbsp;222,03**. Se os quatro forem somados à base, a referência de custo passa a **R&#36;&nbsp;553,92**. Esse valor é um teto, porque conta o TFT junto com o OLED; se o TFT substituir o OLED (R&#36;&nbsp;25,00), a referência fica em **R&#36;&nbsp;528,92**. Esse cenário não integra o subtotal da configuração base.
 
 A fonte bivolt de 12 V alimenta um conversor LM2596 ajustado para 5 V; o módulo carregador JL-1P carrega a bateria de lítio 18650 e fornece 5 V a partir dela, com a ligação ainda por confirmar. A referência S-360-60 do desenho precisa ser confirmada quanto a modelo, tensão e corrente antes da compra. Confirmar também a separação elétrica entre rede e baixa tensão, o pinout da ESP32-S3, a autonomia da bateria e o encaixe dos componentes. Recortes e furos são operações de fabricação e não entram na BOM.
 ## 3.2. Domínio de Fundamentos de Experiência de Usuário 
@@ -2206,6 +2219,16 @@ ELETROGATE. **LED difuso de 5 mm**. [S.l.]: Eletrogate, [s.d.]e. Disponível em:
 
 ELETROGATE. **Mini chave gangorra de 2 terminais**. [S.l.]: Eletrogate, [s.d.]f. Disponível em: https://www.eletrogate.com/mini-chave-gangorra-2-terminais. Acesso em: 22 out. 2026.
 
+ELETROGATE. **Display LCD 16x2 com Backlight Azul e I2C**. [S.l.]: Eletrogate, [s.d.]g. Disponível em: https://www.eletrogate.com/display-lcd-16x2-i2c-backlight-azul. Acesso em: 15 dez. 2026.
+
+ELETROGATE. **Jumpers - Macho/Fêmea - 40 unidades de 20 cm**. [S.l.]: Eletrogate, [s.d.]h. Disponível em: https://www.eletrogate.com/jumpers-macho-femea-40-unidades-de-20-cm. Acesso em: 15 dez. 2026.
+
+ELETROGATE. **Push Button (Chave Táctil) 6x6x6mm**. [S.l.]: Eletrogate, [s.d.]i. Disponível em: https://www.eletrogate.com/push-button-chave-tactil-6x6x6mm. Acesso em: 15 dez. 2026.
+
+ELETROGATE. **Circuito Integrado WS78L05 - Regulador de Tensão**. [S.l.]: Eletrogate, [s.d.]j. Disponível em: https://www.eletrogate.com/circuito-integrado-ws78l05-regulador-de-tensao. Acesso em: 15 dez. 2026.
+
+ELETROGATE. **Módulo Sensor de Distância Ultrassônico HC-SR04**. [S.l.]: Eletrogate, [s.d.]k. Disponível em: https://www.eletrogate.com/modulo-sensor-de-distancia-ultrassonico-hc-sr04. Acesso em: 15 dez. 2026.
+
 ESPRESSIF SYSTEMS. **ESP32 Series Datasheet**: versão 5.3. Xangai: Espressif Systems, 2026. Disponível em: https://documentation.espressif.com/esp32_datasheet_en.pdf. Acesso em: 11 nov. 2026.
 
 FIND COMP ELETRONICS BRAZIL. **Conector IEC C14 para painel, 250 V, 3 pinos**. [S.l.]: Find Comp Electronics Brazil, [s.d.]. Disponível em: https://www.findcomp.com.br/conector-iec-c14-para-painel-250v-3-pinos-adam-tech-iec-a-3. Acesso em: 22 out. 2026.
@@ -2301,6 +2324,10 @@ UNICASERV. **Abraçadeira de nylon tipo enforca-gato 2,5 mm × 100 mm branca, em
 USINAINFO. **ESP32-S3 DevKitC-1 N16R8 16 MB USB-C**. [S.l.]: UsinaInfo, [s.d.]a. Disponível em: https://www.usinainfo.com.br/esp32/esp32-s3-devkitc-1-n16r8-16mb-flash-com-wifi-e-bluetooth-com-usb-c-9361.html. Acesso em: 22 out. 2026.
 
 USINAINFO. **Espaçador plástico sextavado em nylon M3 × 10 mm, PCB fêmea × fêmea, kit com 10 unidades**. [S.l.]: UsinaInfo, [s.d.]b. Disponível em: https://www.usinainfo.com.br/espacador-plastico-m3/espacador-plastico-sextavado-em-nylon-m3-x-10mm-pcb-femea-x-femea-kit-com-10-unidades-5375.html. Acesso em: 22 out. 2026.
+
+USINAINFO. **Protoboard 830 pontos para montagem de projetos**. [S.l.]: UsinaInfo, [s.d.]c. Disponível em: https://www.usinainfo.com.br/protoboard/protoboard-830-pontos-para-montagem-de-projetos-3733.html. Acesso em: 15 dez. 2026.
+
+USINAINFO. **Jack P4 fêmea com borne a parafuso (2,1 × 5,5 mm)**. [S.l.]: UsinaInfo, [s.d.]d. Disponível em: https://www.usinainfo.com.br/conectores-e-adaptadores/jack-p4-femea-com-borne-a-parafuso-21x55mm-2843.html. Acesso em: 15 dez. 2026.
 
 VOIDZERO. **Getting started**: Vite. [S.l.]: VoidZero, [s.d.]. Disponível em: https://vite.dev/guide/. Acesso em: 27 nov. 2026.
 
