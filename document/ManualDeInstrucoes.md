@@ -440,8 +440,8 @@ O programa **v04** precisa estar gravado na placa antes do teste. Para gravar o 
 
 * **Monitor Serial, ao ligar:** aparecem, nesta ordem, a mensagem de que o LCD foi encontrado (em `0x27` ou `0x3F`), `AHT10 inicializado em 0x38.`, a de que o OLED foi encontrado (em `0x3C` ou `0x3D`), `Monitor climatico iniciado.`, `GPS configurado para 9600 baud.`, `Sensor ultrassonico: TRIG GPIO 25, ECHO GPIO 26`, `Entrada booleana no GPIO 27` e `Botao de reset no GPIO 14`. Se a placa foi gravada sem os dados de rede, também aparece `MQTT desativado`, o que é normal neste teste. Se as mensagens do início passarem antes de o Monitor Serial abrir, aperte o botão de reinício.
 * **Monitor Serial, durante o uso:** a cada 2 segundos aparece uma linha com `Temperatura`, `Umidade` e `Estado`. O estado é `CONFORTAVEL` com temperatura abaixo de 29 °C e umidade a partir de 40%, `ATENCAO` com temperatura a partir de 29 °C ou umidade abaixo de 40%, sem condição grave, e `GRAVE` com temperatura a partir de 32 °C ou umidade abaixo de 30%.
-* **Sensor de presença:** sem o HC-SR04 ligado, aparecem blocos `ULTRASSOM` com `Sem eco detectado`. Isso é esperado.
-* **Telas e luzes:** sem o HC-SR04, o LCD e o OLED ficam apagados e os LEDs de nível não acendem. Isso é esperado e não indica erro na montagem.
+* **Sensor de presença:** sem o HC-SR04 ligado, aparecem blocos `ULTRASSOM` com `Sem eco detectado`. Isso é esperado. Cerca de 30 segundos depois de ligar, sem nenhum eco, aparece também `Sem eco do sensor de presenca: displays ligados por padrao.`
+* **Telas e luzes:** sem o HC-SR04, o LCD, o OLED e os LEDs de nível ficam apagados nos primeiros 30 segundos. Depois disso, o programa entende que o sensor não está ligado, acende as telas e as luzes de nível e as mantém ligadas. Isso é esperado e não indica erro na montagem.
 * **GPS:** em ambiente fechado, o Monitor Serial pode mostrar `GPS recebe dados, aguardando posicao valida.` Isso não impede o restante do teste. Uma posição válida ainda não foi demonstrada nos testes do protótipo.
 
 Não aqueça nem molhe o sensor para forçar os outros estados.
@@ -657,7 +657,7 @@ Displays: LIGADOS
 -----------------------------
 ```
 
-As telas e as luzes começam apagadas e só ligam quando alguém fica a até 1 m do sensor. Nessa hora aparece `Presenca detectada a ate 1 m: displays ligados.`. Sem ninguém perto por cerca de 5 segundos, elas apagam e aparece `Nenhuma pessoa a ate 1 m: displays desligados.`. A exceção é a falha do sensor de temperatura: a luz amarela pisca mesmo sem ninguém perto. Com nada a menos de cerca de 1,2 m, o bloco mostra `Distancia: Sem eco detectado`, o que é normal. Se essa linha continuar com a mão parada a um palmo do sensor, confira as ligações do sensor de presença (item 21 da Tabela 1).
+As telas e as luzes começam apagadas e só ligam quando alguém fica a até 1 m do sensor. Nessa hora aparece `Presenca detectada a ate 1 m: displays ligados.`. Sem ninguém perto por cerca de 5 segundos, elas apagam e aparece `Nenhuma pessoa a ate 1 m: displays desligados.`. A exceção é a falha do sensor de temperatura: a luz amarela pisca mesmo sem ninguém perto. Com nada a menos de cerca de 1,2 m, o bloco mostra `Distancia: Sem eco detectado`, o que é normal. Se essa linha continuar com a mão parada a um palmo do sensor, confira as ligações do sensor de presença (item 21 da Tabela 1). Se o sensor não estiver ligado, como na montagem de bancada, as telas e as luzes ligam sozinhas depois de cerca de 30 segundos, com a linha `Sem eco do sensor de presenca: displays ligados por padrao.` Elas ficam ligadas até o sensor registrar o primeiro eco.
 
 7. Se o `mqtt_config.h` ainda não foi preenchido, aparece também esta linha, e o dispositivo não envia as leituras:
 
@@ -857,16 +857,16 @@ No dia a dia, o Solaris funciona sozinho: depois de ligado, ele mede o ar a cada
 * o programa **v04** está gravado na placa (a gravação é assunto da Seção 3);
 * o dispositivo está em um lugar seco, sem fios soltos e sem objetos de metal sobre o circuito.
 
-O programa v04 foi configurado para controlar as luzes de nível e as telas pelo *sensor de presença HC-SR04* (item 21). A ativação por presença ainda não foi testada; os testes estão previstos para a Sprint 5.
+O programa v04 foi configurado para controlar as luzes de nível e as telas pelo *sensor de presença HC-SR04* (item 21). A ativação por presença ainda não foi testada; os testes estão previstos para a Sprint 5. Se o sensor não estiver ligado, como na montagem de bancada, o programa liga as telas e as luzes depois de cerca de 30 segundos sem nenhum eco, e as mantém ligadas até o sensor registrar o primeiro eco.
 
 **Para ligar**
 
 1. Encaixe a ponta menor do cabo micro-USB na placa.
 2. Encaixe a outra ponta em uma porta USB de um computador.
-3. Fique na frente do sensor de presença, a até **1 metro** dele.
+3. Fique na frente do sensor de presença, a até **1 metro** dele. Se o sensor não estiver ligado, como na montagem de bancada, espere cerca de **30 segundos**: as telas e as luzes ligam sozinhas.
 4. Pelo comportamento programado, as telas ligam quando o sensor registra três medições seguidas a até 1 metro. A luz de nível indica o estado ambiental conforme a Seção 5.2.
 
-**Luzes apagadas não significam que o ambiente está confortável.** Para ligar as telas e as luzes de nível, é preciso ter alguém a até 1 metro. Elas desligam cerca de 5 segundos depois que o sensor deixa de perceber alguém a até 1,2 metro. Mesmo apagado, o dispositivo continua medindo. A única luz que aparece sem ninguém por perto é a amarela piscando, que avisa de uma falha.
+**Luzes apagadas não significam que o ambiente está confortável.** Para ligar as telas e as luzes de nível, é preciso ter alguém a até 1 metro. Elas desligam cerca de 5 segundos depois que o sensor deixa de perceber alguém a até 1,2 metro. Mesmo apagado, o dispositivo continua medindo. A única luz que aparece sem ninguém por perto é a amarela piscando, que avisa de uma falha. Sem o sensor de presença ligado, as telas e as luzes ficam apagadas só nos primeiros 30 segundos.
 
 **Para desligar**
 
@@ -1052,7 +1052,7 @@ Antes de tudo, **desligue o cabo USB** se for mexer em algum fio. A **Tabela 11*
 
 | Problema | Causa provável | O que fazer |
 | :--- | :--- | :--- |
-| **Telas e luzes apagadas** | Pode não haver ninguém a até 1 metro do sensor de presença. As telas só devem ligar quando há presença e devem apagar cerca de 5 segundos depois que a pessoa se afasta (Seção 5.1). Também pode faltar energia ou haver problema na ligação do HC-SR04 ou das telas. | Fique a até 1 metro do sensor. Confira se o cabo USB está firme e se o LED de energia da placa, quando houver, está aceso. Se as telas continuarem apagadas, abra o Monitor Serial (Seção 2.5.2). As linhas de Temperatura e Umidade a cada 2 segundos indicam que a placa está medindo, mas não identificam a causa das telas apagadas. Se o problema persistir, desligue o USB e peça à equipe responsável para conferir as ligações do HC-SR04 e das telas. |
+| **Telas e luzes apagadas** | Pode ser o começo: sem o sensor de presença ligado, o dispositivo leva cerca de 30 segundos para ligar as telas. Com o sensor ligado, pode não haver ninguém a até 1 metro dele. As telas só devem ligar quando há presença e devem apagar cerca de 5 segundos depois que a pessoa se afasta (Seção 5.1). Também pode faltar energia ou haver problema na ligação do HC-SR04 ou das telas. | Espere 30 segundos depois de ligar. Com o sensor ligado, fique a até 1 metro dele. Confira se o cabo USB está firme e se o LED de energia da placa, quando houver, está aceso. Se as telas continuarem apagadas, abra o Monitor Serial (Seção 2.5.2). As linhas de Temperatura e Umidade a cada 2 segundos indicam que a placa está medindo, mas não identificam a causa das telas apagadas. Se o problema persistir, desligue o USB e peça à equipe responsável para conferir as ligações do HC-SR04 e das telas. |
 | **Luz amarela piscando e LCD com `FALHA SENSOR`** | O sensor de temperatura e umidade (AHT10) não respondeu: fio solto no SDA (GPIO 22) ou no SCL (GPIO 23), ou sensor mal encaixado. | Desligue o USB, confira os passos 8 a 11 da Seção 2.4 e religue. O Monitor Serial mostra `Falha na leitura do AHT10.` a cada 2 segundos enquanto a falha durar. Com o sensor firme no lugar, as leituras voltam e a luz amarela para de piscar. |
 | **LCD parado, com valores antigos, ou `LCD nao encontrado`** | Fio solto no SDA ou no SCL. O LCD e o sensor usam os mesmos fios, e soltar um deles pode desligar os dois. | Desligue o USB, confira os passos 10, 11, 14 e 15 da Seção 2.4 e religue. |
 | **O refúgio aparece como Sem comunicação no dashboard** | O dispositivo não está chegando ao servidor: servidor desligado, computador do servidor em outra rede, Wi-Fi errado ou porta 1883 bloqueada. No Monitor Serial, aparece `Falha MQTT, codigo: -2` a cada poucos segundos. | Confira se a janela do servidor está aberta, se o computador do servidor e o dispositivo estão na mesma rede de 2,4 GHz e se o endereço do servidor no `mqtt_config.h` é o do computador (Seção 4.1). Quando o servidor volta, o dispositivo reconecta **sem reiniciar**. |
