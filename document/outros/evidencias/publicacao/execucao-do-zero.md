@@ -39,6 +39,6 @@ Bibliotecas instaladas na máquina: Adafruit AHTX0 2.0.6, Adafruit BusIO 1.17.4,
 | `sprint-02_esp32_v02` | Compilou | 316.608 bytes (24%) |
 | `sprint-03_esp32_v03` | Compilou | 463.193 bytes (35%) |
 | `sprint-04_esp32_v04` | Compilou | 466.205 bytes (35%) |
-| `sprint-01_wokwi_v01` | **Não compilou:** `DHTesp.h: No such file or directory` | |
+| `sprint-01_wokwi_v01` | **Não compilou sem a biblioteca do sensor:** `DHTesp.h: No such file or directory` | |
 
-Sem o `mqtt_config.h`, a v03 e a v04 usam valores vazios e compilam, mas ficam com o MQTT desligado. A v01 foi feita para o simulador Wokwi e usa a biblioteca `DHTesp`, que não está entre as bibliotecas do README; ela não foi instalada para esta conferência.
+Sem o `mqtt_config.h`, a v03 e a v04 usam valores vazios e compilam, mas ficam com o MQTT desligado. A v01 foi feita para o simulador Wokwi e usa a biblioteca `DHTesp` ("DHT sensor library for ESPx"), que não é instalada para as outras versões. Não instalei a biblioteca para esta conferência. Com ela, o !231 (cartão #327) registra que a v01 compila, com 309.879 bytes (23%); essa verificação é da autora do !231, e não foi repetida aqui.

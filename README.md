@@ -127,7 +127,7 @@ Com o `arduino-cli`, a verificação é:
 arduino-cli compile --fqbn esp32:esp32:esp32 src/firmware/versoes/sprint-04_esp32_v04
 ```
 
-As versões `sprint-02_esp32_v02` e `sprint-03_esp32_v03` compilam do mesmo jeito. A `sprint-01_wokwi_v01` foi feita para o simulador Wokwi e usa a biblioteca `DHTesp`, que as versões seguintes não usam. O passo a passo com figuras (instalação do IDE, driver USB e gravação) está na Seção 3 do [Manual de Instruções](document/ManualDeInstrucoes.md).
+As outras versões compilam do mesmo jeito. As bibliotecas de cada versão, inclusive a `sprint-01_wokwi_v01`, que é do simulador Wokwi e usa outra biblioteca de sensor, estão em [src/firmware/README.md](src/firmware/README.md). O passo a passo com figuras (instalação do IDE, driver USB e gravação) está na Seção 3 do [Manual de Instruções](document/ManualDeInstrucoes.md).
 
 ### Servidor e banco
 
