@@ -48,6 +48,7 @@
 | 05/12/2026 | 0.32 | Equipe Solaris | Card #274, US #109. Distinção entre o tempo de publicação e o intervalo cadastrado, atualização do estado dos alertas e registro das decisões pendentes de instalação. Remoção das notas internas de cronograma. |
 | 14/12/2026 | 0.33 | Arthur Augusto Proença Gonçalves | Card #311. Situação de cada componente na Tabela 1 (instalado, com teste pendente ou apenas previsto), nomes da legenda da Figura 1 alinhados à tabela e nota sobre a quantidade de fios jumper. |
 | 14/12/2026 | 0.34 | Arthur Augusto Proença Gonçalves | Card #312. Revisão da Seção 2: figuras citadas na montagem, diferenças em relação ao esquema elétrico, tensão e função da tela OLED e mensagens do GPS conforme o firmware v04. |
+| 15/12/2026 | 0.35 | Arthur Augusto Proença Gonçalves | Card #314. Revisão da Seção 4: separação entre configuração obrigatória e opcional, campos opcionais do servidor, códigos de recusa MQTT e mensagens do servidor conforme o código atual. |
 
 ---
 
@@ -638,6 +639,12 @@ Com o arquivo preenchido, as linhas de conexão com o Wi-Fi e com o servidor est
 
 O dispositivo do Solaris **não cria uma rede Wi-Fi própria** nem tem página de configuração. O nome e a senha do Wi-Fi, o endereço do servidor e a chave do dispositivo são escritos no arquivo `mqtt_config.h` e gravados junto com o programa, pelo computador (Seção 3.2). Para mudar qualquer um desses dados, é preciso editar o arquivo e gravar a placa de novo.
 
+**O que é obrigatório e o que é opcional:**
+
+* **Obrigatório para o dispositivo enviar leituras:** servidor do Solaris ligado, dispositivo cadastrado no painel, chave gerada, arquivo `mqtt_config.h` preenchido e conexão confirmada (Seção 4.1, Passos 1 a 4). Esse caminho foi testado com a placa, em rede local e sem conexão segura.
+* **Opcional e ainda não demonstrado com a placa:** conexão segura (TLS, porta 8883) e servidor hospedado fora da rede local.
+* **Opcional e testado em parte:** alerta de manutenção por e-mail e por notificação no celular, que só liga o canal que estiver configurado (Passo 1, item 3). O registro do teste está na Seção 3.4.4 da documentação (CT42).
+
 ### 4.1. Rede Wi-Fi e servidor (broker MQTT)
 
 O **broker MQTT** é o servidor que recebe as mensagens do dispositivo. No Solaris, o broker é o próprio **servidor do Solaris** (Tabela 3). Antes de começar, confira os requisitos da rede e do broker na Seção 1.2: rede de **2,4 GHz**, com senha, sem página de login e com internet.
@@ -661,8 +668,12 @@ Nesta versão, o servidor roda em modo de teste, em um computador da mesma rede 
    * `SUPABASE_URL` e `SUPABASE_SECRET_KEY`: os dados de acesso ao banco. A equipe técnica passa esses valores por um meio privado, **nunca** pelo repositório nem por grupo de mensagens;
    * `MQTT_PORTA=1883`, a porta do broker sem conexão segura;
    * `HTTP_PORTA=3000`;
-   * `ACEITA_SEM_TLS=sim`, que liga o modo de teste sem conexão segura (TLS).
-4. Rode `npm run iniciar`. Devem aparecer as linhas `MQTT na porta 1883` e `API na porta 3000`. **Deixe essa janela aberta**: o servidor só funciona enquanto ela estiver aberta, e é nela que aparecem as conexões dos dispositivos.
+   * `ACEITA_SEM_TLS=sim`, que liga o modo de teste sem conexão segura (TLS). Sem essa linha e sem os arquivos de certificado, o servidor não sobe.
+
+   Se aparecer `Faltam SUPABASE_URL e SUPABASE_SECRET_KEY no .env`, o arquivo está vazio ou na pasta errada.
+
+   O `.env.example` traz também campos **opcionais**, que você pode deixar em branco para conectar o dispositivo: `ORIGENS_PERMITIDAS` (endereço do painel que pode chamar a API; o padrão é `http://localhost:5173`), `TLS_CERT` e `TLS_KEY` (conexão segura), `RESEND_API_KEY` e `ALERTA_EMAIL_PARA` (alerta por e-mail) e `NTFY_TOPICO` (alerta por notificação no celular). O tópico do ntfy funciona como senha. Essas chaves e o e-mail também **nunca** vão para o repositório, para capturas de tela nem para vídeo.
+4. Rode `npm run iniciar`. Devem aparecer as linhas `MQTT na porta 1883` e `API na porta 3000` (esta última seguida das origens permitidas). **Deixe essa janela aberta**: o servidor só funciona enquanto ela estiver aberta, e é nela que aparecem as conexões dos dispositivos.
 5. Descubra o endereço do computador na rede: em outra janela do PowerShell, rode `ipconfig` e anote o **Endereço IPv4** da rede Wi-Fi (por exemplo, `192.168.0.10`). Esse é o **endereço do broker**.
 6. Libere a porta 1883 no Firewall do Windows. Abra o PowerShell **como administrador** e rode:
 
@@ -761,15 +772,17 @@ MQTT recebido em solaris/dispositivos/RC-90/confirmacao: {"situacao":"registrada
 
 5. Confira também a janela do servidor (Passo 1): devem aparecer `RC-90 conectou` e `RC-90: leitura registrada`. A tela OLED do dispositivo mostra só o rosto do nível de conforto e não indica a conexão.
 
-Com isso, o dispositivo está conectado. A conferência no painel está na Seção 4.2 (será escrita no card #216).
+Com isso, o dispositivo está conectado. A conferência no painel estará na Seção 4.2, que ainda não foi escrita (card #216).
 
 #### Se a conexão não acontecer
 
 * **Depois de `Tentando conectar ao Wi-Fi...`, não aparece `Wi-Fi conectado`.** O nome ou a senha da rede estão errados, a rede é de 5 GHz ou o dispositivo está longe do roteador. Confira o `mqtt_config.h` e a Seção 1.2.
 * **Aparece `Falha MQTT, codigo: -2`.** O dispositivo não encontrou o broker: endereço errado, servidor desligado, porta bloqueada no firewall ou rede que isola os aparelhos entre si. Confira o Passo 1. Se tudo estiver certo, peça à equipe de TI outra rede ou use outra rede de 2,4 GHz (Seção 1.2).
-* **Aparece `Falha MQTT, codigo: 4` ou `Falha MQTT, codigo: 5`.** O servidor recusou o dispositivo: código ou chave errados, ou a chave foi trocada no painel. Gere uma chave nova (Passo 2) e grave de novo. Depois de 10 recusas em 5 minutos, o servidor bloqueia o endereço do dispositivo: desligue o dispositivo, corrija a chave e espere alguns minutos ou peça à equipe técnica para reiniciar o servidor.
+* **Aparece `Falha MQTT, codigo: 4`.** O servidor recusou o dispositivo: código ou chave errados, ou a chave foi trocada no painel. Na janela do servidor aparece `conexão recusada`. Gere uma chave nova (Passo 2) e grave de novo. Depois de 10 recusas em 5 minutos, o servidor bloqueia o endereço do dispositivo: desligue o dispositivo, corrija a chave e espere alguns minutos ou peça à equipe técnica para reiniciar o servidor.
+* **Aparece `Falha MQTT, codigo: 3`.** O servidor está no ar, mas não conseguiu consultar o banco. A equipe técnica confere o acesso ao Supabase no `.env` e a internet do computador do servidor. O dispositivo tenta de novo sozinho.
 * **Aparece `Publicacao MQTT aguardando sincronizacao do horario.`** O dispositivo ainda não acertou o relógio pela internet e só envia leituras com data e hora. Confira se a rede tem acesso à internet (Seção 1.2).
 * **A janela do servidor não mostra nenhuma linha quando o dispositivo liga.** O dispositivo não está chegando ao computador. Confira a rede, o endereço do broker e o firewall (Passo 1).
+* **A janela do servidor mostra `chave deixou de valer`.** A chave foi trocada no painel depois de o dispositivo conectar. Grave a placa com a chave nova (Passo 2).
 * **A janela do servidor mostra `leitura descartada`.** O banco recusou a leitura: a data está fora do aceito ou algum valor foi recusado pelo banco. A causa mais provável é o relógio do dispositivo, que não acertou a hora. Confira o acesso à internet.
 
 ---
