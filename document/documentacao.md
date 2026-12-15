@@ -258,17 +258,17 @@
 
 | Critério de sucesso | Medida | Como obter | Meta |
 |---|---|---|---|
-| O conforto é classificado corretamente, segundo os parâmetros da RN02, ainda a validar com o SEMASA | Casos de teste do protótipo aprovados | Execução dos casos CT01 a CT10 da Seção 3.4.1, com captura ou log | 10 de 10 |
+| Cada refúgio com a solução instalada tem a condição de conforto informada no local e no painel | Refúgios instalados que mostram a leitura atual no local e no painel | Inspeção no local e no painel, com captura de tela, por refúgio instalado | Todos os refúgios instalados (proposta do grupo, a validar com o SEMASA) |
 | Nenhum dado errado é exibido ou enviado quando o sensor falha | Casos de falha aprovados (CT09, CT10, CT-RN01 e CT-RN09) | Execução dos casos, com captura ou log | 100% |
-| Os dados chegam ao painel | Percentual de leituras publicadas que aparecem no histórico e percentual de refúgios com status "online" (RN11) | Registro do painel durante um período de teste | A validar com o SEMASA |
+| Os dados chegam ao painel | Percentual de leituras publicadas que aparecem no histórico e percentual de refúgios com status "online" (RN11) | Registro do painel durante um período de teste | Pelo menos 95% das leituras publicadas aparecem no histórico (proposta do grupo, a validar com o SEMASA) |
 | A população entende o nível de conforto | Proporção dos participantes que identificam o nível e a ação indicada sem ajuda | Teste de usabilidade com usuários representativos, como idosos e trabalhadores externos | Proposta: 4 em cada 5 (a validar) |
-| A gestão consegue avaliar um refúgio | Quantas perguntas de avaliação o SEMASA responde só com o painel (o refúgio ofereceu conforto no período? houve falha?) | Sessão de validação com o SEMASA | A validar com o SEMASA |
+| A gestão consegue avaliar um refúgio | Quantas perguntas de avaliação o SEMASA responde só com o painel (o refúgio ofereceu conforto no período? houve falha?) | Sessão de validação com o SEMASA | Três de três perguntas respondidas só com o painel (proposta do grupo, a validar com o SEMASA) |
 | As restrições do TAPI são respeitadas | Dados pessoais coletados e alertas oficiais emitidos | Inspeção das mensagens e das interfaces (RN06 e RN18) | 0 |
 
   <sup>Fonte: Autoria própria, com base nas Seções 3.3.2, 3.3.4 e 3.4.1; as metas marcadas como "a validar" são propostas do grupo.</sup>
 </div>
 
-&emsp;Para o MVP, a solução é bem-sucedida se os critérios de classificação, de falha e de restrições forem cumpridos nos testes, e se os critérios de chegada dos dados, de entendimento pela população e de avaliação pela gestão forem confirmados com o SEMASA. A evolução da solução acrescenta novas medidas, como os dispositivos com falha identificados no painel e a água monitorada nos pontos de hidratação.
+&emsp;Para o MVP, a solução é bem-sucedida se os critérios de falha e de restrições forem cumpridos nos testes, se cada refúgio instalado mostrar a condição de conforto no local e no painel, e se os critérios de chegada dos dados, de entendimento pela população e de avaliação pela gestão forem confirmados com o SEMASA. A evolução da solução acrescenta novas medidas, como os dispositivos com falha identificados no painel e a água monitorada nos pontos de hidratação.
 	
 ### 3.1.4. Value Proposition Canvas (sprint 1)	
 
