@@ -1147,16 +1147,29 @@ Com este plano, a equipe do SEMASA consegue retirar um dispositivo de operação
 
 ## 7. Troubleshooting
 
-Use a **Tabela 14** para localizar a primeira verificação. Consulte a Seção 5.8 para interpretar os sinais observados no dispositivo.
+Use a **Tabela 14** para achar o problema pelo que você vê e ir direto à solução. Cada linha aponta a seção do manual com o procedimento completo, e a Seção 5.8 (Tabela 11) detalha as causas dos sinais do dispositivo. Antes de mexer em qualquer fio, **retire o cabo USB**. Se alguma peça aquecer, soltar cheiro ou fumaça, siga a Seção 5.3.
 
 <p align="center">Tabela 14: Problemas comuns e soluções</p>
 
-| # | Problema | Possível Solução |
-| :---: | :--- | :--- |
-| **1** | Falta de conectividade com a rede Wi-Fi | Verificar se as credenciais cadastradas estão corretas e aproximar o dispositivo do roteador. |
-| **2** | Perda de comunicação com o Broker MQTT | Conferir o endereço e a porta do servidor (Seção 4.1) e consultar o Monitor Serial conforme a Seção 5.8. |
-| **3** | Sensor apresentando dados zerados ou inconsistentes | Desligar a alimentação e conferir os fios do AHT10 conforme a Seção 2.4. |
-| **4** | Dispositivo não liga / Ausência de energia | Verificar a integridade dos cabos de alimentação, tomada ou nível de carga da bateria. |
+| # | Problema | O que você vê | O que fazer | Onde ver mais |
+| :---: | :--- | :--- | :--- | :--- |
+| **1** | O computador não reconhece a placa | O menu **Ferramentas > Porta** do Arduino IDE está vazio ou cinza. | Troque o cabo por um cabo USB de dados e instale o driver CP210x, se o Windows não o reconheceu. | Seção 3.1, Passo 3 |
+| **2** | A gravação não conecta | A gravação fica parada em `Connecting...` e depois dá erro. | Segure o botão **BOOT** da placa enquanto a gravação tenta se conectar. | Seção 3.2, "Erros comuns na gravação" |
+| **3** | O Verificar acusa arquivo `.h` ausente | Mensagem como `PubSubClient.h: No such file or directory`. | Instale a biblioteca citada na mensagem e clique em Verificar de novo. | Seção 3.1, Passo 4 |
+| **4** | O dispositivo não liga | Nenhuma tela, nenhuma luz e o LED de energia da placa, se houver, apagado. | Confira se o cabo USB está firme. A alimentação pela tomada e por bateria ainda não foi testada e não deve ser usada. | Seção 5.1 |
+| **5** | Telas e luzes apagadas | Nada aceso depois de ligar, mas o Monitor Serial mostra as medidas. | Espere 30 segundos: sem o sensor de presença ligado, as telas ligam sozinhas. Com o sensor ligado, fique a até 1 metro dele. | Seções 5.1 e 5.8 |
+| **6** | Falha do sensor de temperatura e umidade | Luz amarela piscando e `FALHA SENSOR` no LCD. | Retire o USB e confira os fios do AHT10 (SDA no GPIO 22 e SCL no GPIO 23). Se continuar, aperte o botão de reinício. | Seções 5.3 e 5.8 |
+| **7** | LCD parado ou não encontrado | Valores antigos na tela ou `LCD nao encontrado` no Monitor Serial. | Retire o USB e confira o SDA e o SCL: o LCD e o AHT10 usam os mesmos fios. | Seção 5.8 |
+| **8** | A placa reinicia sozinha | O dispositivo desliga e volta a ligar sem ninguém apertar o botão de reinício. | Retire o USB e confira se há fio solto no GPIO 14 ou curto entre a linha de 3V3 e a de terra. | Seções 2.5.3 e 5.8 |
+| **9** | Não conecta ao Wi-Fi | O Monitor Serial fica em `Tentando conectar ao Wi-Fi...`. | Confira o nome e a senha no `mqtt_config.h` e use uma rede de 2,4 GHz, perto do roteador. | Seção 4.1 |
+| **10** | Não encontra o servidor | `Falha MQTT, codigo: -2` no Monitor Serial. | Confira o endereço e a porta do servidor, se ele está ligado e se a rede não bloqueia a porta 1883. | Seção 4.1 |
+| **11** | O servidor recusa o dispositivo | `Falha MQTT, codigo: 4` ou `5`. | Gere uma chave nova no painel e grave o programa de novo. | Seção 4.1 |
+| **12** | A leitura é descartada | A janela do servidor mostra `leitura descartada`. | Confira o acesso do dispositivo à internet: a causa mais provável é o relógio, que não acertou a hora. | Seção 4.1 |
+| **13** | O refúgio aparece como Sem comunicação | O painel mostra **Sem comunicação** ou a leitura **Desatualizada**. | Confira se o servidor está ligado e a conexão do dispositivo (linhas 9 a 11). Uma leitura nova pode levar até cerca de 40 segundos para aparecer. | Seções 4.2 e 5.8 |
+| **14** | Faltam leituras no histórico | Faltam leituras no histórico do painel. | As leituras do período em que o servidor ficou desligado se perdem e não são reenviadas. Não há como recuperá-las. | Seção 5.8 |
+| **15** | O GPS não dá posição | `aguardando posicao valida` no Monitor Serial. | É esperado em ambiente fechado e não impede o resto do funcionamento. Uma posição válida ainda não foi demonstrada nos testes. | Seção 5.8 |
+
+*Fonte: Autoria própria (2026), com base nos testes do protótipo de 30/11/2026, nos ensaios com o servidor e no programa sprint-04_esp32_v04.*
 
 ---
 
