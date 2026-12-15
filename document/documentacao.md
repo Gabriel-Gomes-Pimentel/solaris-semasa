@@ -1395,15 +1395,15 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 | Requisito funcional | Bloco responsável na Figura 14 | Evidência registrada na RTM |
 |---|---|---|
-| RF001 Medir temperatura | AHT10, lido pelo ESP32 | Wokwi CT01 e CT09; físico CT11, CT19, CT36 e CT38 |
-| RF002 Medir umidade relativa | AHT10, lido pelo ESP32 | Wokwi CT01 e CT09; físico CT11, CT19, CT36 e CT38 |
+| RF001 Medir temperatura | AHT10, lido pelo ESP32 | Wokwi CT01 e CT09; físico CT11 e CT12, com CT14 e CT16 pendentes; continuidade da leitura no CT19, com CT18 e CT22 pendentes; dashboard CT36 e CT38 |
+| RF002 Medir umidade relativa | AHT10, lido pelo ESP32 | Wokwi CT01 e CT09; físico CT11, com CT13, CT15 e CT16 pendentes; continuidade da leitura no CT19, com CT18 e CT22 pendentes; dashboard CT36 e CT38 |
 | RF003 Detectar falha de leitura do sensor | AHT10, ESP32, LCD, OLED e LEDs | Wokwi CT09 e CT10; físico CT17 e CT32 |
 | RF004 Classificar o conforto térmico | ESP32 | Wokwi CT01 a CT06; físico CT11, no nível confortável, e CT12, no de atenção; CT13 a CT16 pendentes |
 | RF005 Exibir as leituras e o nível no local | ESP32, LCD, OLED e LEDs | Wokwi CT01 a CT06, CT09 e CT10; físico CT11, CT12, CT17, CT19 e CT20 |
 | RF006 Exibir orientações sobre o calor | LCD, pela proposta da Tabela 18 | Sem evidência, porque a orientação ainda não está no firmware |
 | RF008 Conectar à rede Wi-Fi | ESP32 | CT23; CT29 pendente |
 | RF009 Formatar as leituras para MQTT | ESP32 | CT24 e CT41 |
-| RF010 Publicar as leituras no broker | ESP32, botão de envio e servidor do Solaris | CT24, CT27, CT30, CT40 e CT41; CT25 parcial |
+| RF010 Publicar as leituras no broker | ESP32, botão de envio e servidor do Solaris | CT24, CT27, CT30, CT36, CT40 e CT41; CT25 parcial |
 | RF011 Cadastrar devices na plataforma | Dashboard e Supabase | Protótipo web CT-D10 e CT-D11 |
 | RF012 Identificar o device por chave | ESP32, servidor do Solaris, Supabase e dashboard | CT23, CT31 e CT41; casos do banco de 02/12 |
 | RF013 Informar o estado operacional do device | ESP32 | CT24 e CT32 |
@@ -1422,7 +1422,7 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 | RF031 Exibir orientações no aplicativo | App | Teste automático dos textos de cada nível |
 | RF032 Indicar quando não há dado atual | App | Protótipo web CT-A07 e CT-A08 |
 | RF033 Ligar a interface local pela presença | HC-SR04 e ESP32 | Sem execução registrada |
-| RF034 Reiniciar o dispositivo no local | Botão de reinício e ESP32 | CT39 |
+| RF034 Reiniciar o dispositivo no local | Botão de reinício e ESP32 | CT27 e CT39 |
 | RF035 Avisar a manutenção fora do painel | Alerta de manutenção e e-mail e push | CT42 parcial |
 | RF036 Exportar o histórico de leituras | Dashboard | Teste automático da montagem do arquivo CSV; sem caso com leitura física |
 
@@ -1430,7 +1430,7 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 &emsp;Dos 35 requisitos ativos, 29 têm um bloco responsável na Figura 14. Todo bloco atende a pelo menos um requisito, exceto o GPS NEO-6M, mantido como experimento, e os dois blocos de alimentação, que sustentam os demais. Em relação à Tabela 11, quatro blocos novos passaram a responder por requisitos. O HC-SR04 atende o RF033, que liga as telas e os LEDs quando há uma pessoa diante do dispositivo. Os botões atendem o envio imediato do RF010 e o reinício no local do RF034. O alerta de manutenção, com o e-mail e o push, atende o RF035 e completa o RF019, porque o chamado que ele abre é o que a tela Manutenção do dashboard mostra. O Supabase, que a Tabela 11 reunia no bloco Plataforma, guarda o cadastro do RF011, a chave do RF012, o login do RF014 e o histórico do RF017.
 
-&emsp;Alguns requisitos têm bloco, mas ainda não têm evidência completa. O RF006 depende de o firmware passar a mostrar a orientação da Tabela 18, depois que o SEMASA validar os textos, como pede a RN04. O RF033 está no firmware e não tem execução registrada. O RF008 espera o CT29, da queda do Wi-Fi, o RF017 espera o CT28, de consulta direta ao banco, e o RF035 tem o CT42 parcial, sem captura da entrega no celular. O RF036 só tem o teste automático da montagem do arquivo. Os requisitos do app, do RF026 ao RF032, foram verificados no protótipo web, e a exibição de uma leitura do protótipo físico no app continua sem demonstração.
+&emsp;Alguns requisitos têm bloco, mas ainda não têm evidência completa. O RF001 e o RF002 dependem dos casos de fronteira do protótipo físico, do CT13 ao CT16, que também faltam ao RF004. O RF006 depende de o firmware passar a mostrar a orientação da Tabela 18, depois que o SEMASA validar os textos, como pede a RN04. O RF033 está no firmware e não tem execução registrada. O RF008 espera o CT29, da queda do Wi-Fi, o RF017 espera o CT28, de consulta direta ao banco, e o RF035 tem o CT42 parcial, sem captura da entrega no celular. O RF036 só tem o teste automático da montagem do arquivo. Os requisitos do app, do RF026 ao RF032, foram verificados no protótipo web, e a exibição de uma leitura do protótipo físico no app continua sem demonstração.
 
 &emsp;Os requisitos RF020 a RF025, do ponto de hidratação, continuam sem bloco na Figura 14. O TAPI os coloca como funcionalidade complementar, sujeita a estudo de viabilidade (SEMASA, 2026a), e o sensor de vazão YF-S201 que eles pedem está previsto como expansão na BOM (Seção 3.1.7). Se a viabilidade for confirmada, o RF020 a RF023 passam a depender de um bloco de sensor ligado ao ESP32, e o RF024 e o RF025 usam o servidor, o Supabase e o dashboard que já estão na arquitetura final. Para o SEMASA, a Tabela 25 serve de lista de conferência antes da instalação em um refúgio: os requisitos com evidência do protótipo físico podem ser verificados no local, e os demais precisam do teste indicado antes de serem tratados como atendidos.
 
