@@ -53,29 +53,38 @@ Visão geral do que há na raiz do projeto:
 │   ├── inteli.png               logo do Inteli
 │   └── design/                  telas do Figma (app e dashboard), ícones e vídeos dos fluxos
 ├── document/
-│   ├── documentacao.md        documentação completa do projeto (seções 1 a 5)
-│   ├── assets/                figuras da documentação, por seção
+│   ├── documentacao.md        documentação completa do projeto (seções 1 a 6)
+│   ├── ManualDeInstrucoes.md  manual de instruções do dispositivo
+│   ├── assets/                figuras da documentação e do manual, por assunto
 │   │   ├── negocio/             cinco forças, SWOT, matriz de riscos e VPCs
 │   │   ├── usuario/             personas, jornadas e storyboard
-│   │   └── prototipo-fisico/    esquemas, fotos, capturas do Wokwi e vídeos dos testes
-│   └── outros/                levantamentos, planejamento de testes e mapa dos requisitos não funcionais
+│   │   ├── arquitetura/         diagramas de blocos da solução e do protótipo
+│   │   ├── prototipo-fisico/    esquemas, fotos, capturas do Wokwi e vídeos dos testes
+│   │   ├── dashboard/           capturas do dashboard
+│   │   ├── modelos-3D/          modelos 3D dos componentes e da montagem
+│   │   ├── circuito-rc/         fotos e vídeos da montagem do circuito RC
+│   │   └── anexos/              esquema e gráficos do circuito RC (Seção 6)
+│   └── outros/                levantamentos, planejamento de testes, decisões e materiais de apoio
 │       ├── prototipos/          especificações do design e checklist de consistência
-│       └── evidencias/          casos de teste, logs e capturas (prototipo-web/ e prototipo-fisico/)
+│       ├── circuito-rc/         protocolo, dados e scripts da análise do circuito RC
+│       └── evidencias/          registros dos testes (protótipo web, protótipo físico, banco e alerta)
 ├── src/
 │   ├── README.md              guia dos protótipos: como rodar, instalar o app, regras e testes
-│   ├── web/                   protótipos web: app/, dashboard/ e compartilhado/ (e os arquivos do npm)
-│   ├── firmware/              código do dispositivo (versão da Sprint 1 no simulador Wokwi)
-│   └── banco/                 banco de dados PostgreSQL no Supabase: scripts SQL e README próprio
+│   ├── firmware/
+│   │   └── versoes/             código do dispositivo, uma pasta por versão (sprint-01_wokwi_v01 a sprint-04_esp32_v04)
+│   ├── servidor/              servidor do Solaris: broker MQTT, gravação das leituras e aviso de manutenção
+│   ├── banco/                 banco de dados PostgreSQL no Supabase: scripts SQL, migrações, testes e README próprio
+│   └── web/                   protótipos web: app/, dashboard/ e compartilhado/ (e os arquivos do npm)
 └── README.md                  este arquivo
 ```
 
-- <b>assets</b>: os arquivos gerais do projeto: o logo e, em <b>design</b>, as exportações das telas do Figma, os ícones e os vídeos dos fluxos.
+- <i>assets</i>: os arquivos gerais do projeto: o logo e, em <i>design</i>, as exportações das telas do Figma, os ícones e os vídeos dos fluxos.
 
-- <b>document</b>: os documentos do projeto. A <b>documentacao.md</b> é o documento principal, a pasta <b>assets</b> guarda as figuras da documentação organizadas por seção, e a pasta <b>outros</b> reúne os documentos complementares, as especificações de design e as evidências dos testes.
+- <i>document</i>: os documentos do projeto. A <i>documentacao.md</i> é o documento principal, e o <i>ManualDeInstrucoes.md</i> explica como montar, instalar, configurar, operar e descartar o dispositivo. A pasta <i>assets</i> guarda as figuras dos dois documentos organizadas por assunto, e a pasta <i>outros</i> reúne os documentos complementares, as especificações de design e as evidências dos testes.
 
-- <b>src</b>: todo o código fonte, separado por tipo: <b>web</b> (os dois protótipos web com o pacote que eles compartilham), <b>firmware</b> do dispositivo e <b>banco</b> de dados. O guia está em [src/README.md](src/README.md).
+- <i>src</i>: todo o código fonte, separado pelas partes da arquitetura: <i>firmware</i> do dispositivo, <i>servidor</i> que recebe as leituras por MQTT, <i>banco</i> de dados e <i>web</i> (os dois protótipos web com o pacote que eles compartilham). O guia está em [src/README.md](src/README.md).
 
-- <b>README.md</b>: o guia geral sobre o projeto (o mesmo que você está lendo agora).
+- <i>README.md</i>: o guia geral sobre o projeto (o mesmo que você está lendo agora).
 
 ## 🔧 Instalação
 
@@ -90,7 +99,7 @@ npm run app          # http://localhost:5174
 
 O passo a passo, as contas de demonstração do dashboard e o [instalador Android de teste do app](src/README.md#21-baixar-o-app-para-android) (versão de depuração, sem assinatura de release) estão em [src/README.md](src/README.md). O protótipo inicial do dispositivo roda no simulador Wokwi (Seção 3.4.1 da documentação).
 
-Posicione aqui um link para o Manual de Instruções. (Link do Template: https://docs.google.com/document/d/1HqNJ_Ex2HnDIw98rVrJIXhpvu9lmujeO/edit) (Sprint 4)
+O [Manual de Instruções](document/ManualDeInstrucoes.md) explica como montar o dispositivo, gravar o firmware, configurar a rede e o servidor, operar o Solaris e descartar o dispositivo.
 
 
 ## 🗃 Histórico de lançamentos
