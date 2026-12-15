@@ -1026,7 +1026,7 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 &emsp;A Seção 3.3.5 mostra o que cada bloco faz e como a medição chega à gestão e à população, sem depender do modelo de cada peça. Esta seção usa os mesmos blocos e acrescenta o que só a visão de tecnologia informa, que é o modelo de cada componente, a versão de cada programa, os pinos, os endereços e os protocolos das ligações e os tempos definidos no firmware. Assim, quem precisar trocar uma peça ou repetir um teste encontra aqui o produto exato e o valor que deve conferir.
 
-&emsp;O [vídeo da arquitetura do protótipo](https://drive.google.com/file/d/1nAD09d_67X2kKQVIpenQqaBI4ADiDa6b/view?usp=sharing) complementa esta seção. A Figura 13 representa a v04.
+&emsp;O [vídeo da arquitetura do protótipo](https://drive.google.com/file/d/1nAD09d_67X2kKQVIpenQqaBI4ADiDa6b/view?usp=sharing) registra uma etapa anterior da explicação. Por volta de 0:50, o diagrama exibido no vídeo ainda identifica o firmware v03 no bloco do ESP32, embora a apresentação também comente mudanças da v04. A Figura 13 e as tabelas desta seção descrevem a v04 e devem ser usadas para conferir a configuração documentada. O vídeo, sem uma nova gravação, não demonstra visualmente essa versão atual do diagrama.
 
 #### Diagrama de blocos na visão de tecnologia
 
@@ -1328,13 +1328,13 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 | Sprint 3, grupo | Dar a cada função um responsável e manter texto, vídeo e diagrama coerentes | Cada função recebeu um bloco responsável, a dependência e a situação. O texto, a Figura 13 e as tabelas descrevem os mesmos componentes e as mesmas limitações | Seção 3.3.6, Tabela 22 |
 | Sprint 3, individual | Mostrar o GPS na arquitetura | O receptor GPS NEO-6M está no diagrama de blocos e na tabela de componentes | Seção 3.3.5, Figura 12, e Seção 3.3.6, Tabela 14 |
 | Sprint 3, individual | Escrever a condição da RN02 com *ou* e citar o RNF03 como requisito de tempo de resposta | A RN02 define o nível grave pela temperatura maior ou igual a 32 °C ou pela umidade abaixo de 30%. O RNF03 aparece como o requisito de comportamento temporal, com o nível no display em até 3 s | Seção 3.3.2, RN02, e Seção 3.3.5, Tabela 12 |
-| Sprint 4, grupo | Manter a mesma versão do firmware na documentação e no vídeo da arquitetura | A arquitetura final se refere a uma única versão de firmware, a sprint-04_esp32_v04, no texto, na fonte da Figura 14 e nas fontes das Tabelas 24 e 26. A Seção 3.3.6 separa a gravação original da v04, usada nos ensaios, da compilação de conferência de 04/12/2026 | Seção 3.3.6, texto sobre as versões da gravação e da compilação, e Seção 3.3.7, Figura 14 e Tabelas 24 e 26 |
+| Sprint 4, grupo | Esclarecer a diferença de versão entre a documentação e o vídeo da arquitetura | A arquitetura final se refere à sprint-04_esp32_v04 no texto, na Figura 14 e nas Tabelas 24 e 26. A Seção 3.3.6 identifica que o vídeo original ainda exibe um diagrama com v03, apesar de comentar mudanças da v04. A gravação não foi substituída, e a figura atual é a referência para a configuração v04 | Seção 3.3.6, texto junto ao link do vídeo, e Seção 3.3.7, Figura 14 e Tabelas 24 e 26 |
 
 <p align="center">Fonte: Autoria própria, com base nas avaliações das Sprints 3 e 4 e nas Seções 3.3.2, 3.3.5, 3.3.6 e 3.3.7.</p>
 
 &emsp;Todos os pontos da Sprint 3 receberam um ajuste no documento. Dois deles ainda dependem de demonstração no protótipo: a orientação da interface local, que espera a validação dos textos pelo SEMASA, e a leitura do protótipo físico no app.
 
-&emsp;A avaliação da Sprint 4 reconheceu que a arquitetura passou a descrever os modelos, os protocolos, as conexões, os fluxos de dados e os limites do protótipo, e não pediu mudança nos blocos, nas ligações nem nos protocolos. O único ponto foi a dúvida sobre qual versão a documentação e o vídeo descrevem. Por isso, a arquitetura final cita uma única versão de firmware, e as mudanças feitas depois dela, como o pino de recepção do GPS e a separação entre a falha do sensor e a perda de comunicação no dashboard, aparecem com a data em que entraram. Para o SEMASA, isso garante que a Figura 14 e as Tabelas 24 a 26 descrevem a mesma versão do dispositivo usada nos ensaios da Sprint 4.
+&emsp;A avaliação da Sprint 4 reconheceu que a arquitetura passou a descrever os modelos, os protocolos, as conexões, os fluxos de dados e os limites do protótipo, e não pediu mudança nos blocos, nas ligações nem nos protocolos. O único ponto foi a dúvida sobre qual versão a documentação e o vídeo descrevem. A arquitetura final cita a v04; mudanças posteriores, como o pino de recepção do GPS e a separação entre falha do sensor e perda de comunicação no dashboard, aparecem com a data em que entraram. A gravação de apoio ainda mostra o diagrama anterior em parte da apresentação, como esclarece a Seção 3.3.6. A Figura 14 e as Tabelas 24 a 26 são as referências para a configuração documentada da v04.
 
 #### Diagrama de blocos da arquitetura final
 
@@ -1834,25 +1834,25 @@ sequenceDiagram
 
 <p align="center"><sub>Figura 24 – LCD, OLED e LED verde do protótipo durante o registro de uma leitura física.</sub></p>
 <p align="center"><img src="outros/evidencias/prototipo-fisico/dashboard-257-lcd-da-placa.jpg" width="80%" alt="Placa física com leitura do AHT10 no LCD, emoji de conforto no OLED e LED verde aceso"></p>
-<p align="center"><sub>Fonte: Registro do teste do card #257 (2026).</sub></p>
+<p align="center"><sub>Fonte: Registro do ensaio de integração com leituras físicas (2026).</sub></p>
 
 <p align="center"><sub>Figura 25 – Dashboard com os dados atuais do refúgio RC-90 recebidos do protótipo físico.</sub></p>
 <p align="center"><img src="outros/evidencias/prototipo-fisico/dashboard-257-detalhe-do-refugio.jpg" width="80%" alt="Detalhe do refúgio RC-90 no dashboard com nível, temperatura, umidade e horário da última leitura"></p>
-<p align="center"><sub>Fonte: Registro do teste do card #257 (2026).</sub></p>
+<p align="center"><sub>Fonte: Registro do ensaio de integração com leituras físicas (2026).</sub></p>
 
-<p align="center"><sub>Figura 26 – Dashboard com ausência de comunicação e leitura desatualizada no CT37. O cartão inferior mostra o diagnóstico anterior ao commit a144e8b.</sub></p>
+<p align="center"><sub>Figura 26 – Dashboard com ausência de comunicação e leitura desatualizada no CT37. O cartão inferior mostra uma versão anterior do diagnóstico.</sub></p>
 <p align="center"><img src="outros/evidencias/prototipo-fisico/dashboard-257-dispositivo-sem-comunicacao.jpg" width="80%" alt="Ficha do RC-90 no dashboard com status sem comunicação e última leitura desatualizada"></p>
-<p align="center"><sub>Fonte: Registro do teste do card #257 (2026).</sub></p>
+<p align="center"><sub>Fonte: Registro do ensaio de integração com leituras físicas (2026).</sub></p>
 
 <p align="center"><sub>Figura 27 – Histórico de leituras físicas do RC-90 no dashboard, com lacunas nos períodos sem publicação.</sub></p>
 <p align="center"><img src="outros/evidencias/prototipo-fisico/dashboard-257-historico-grafico.jpg" width="80%" alt="Gráfico de histórico do RC-90 no dashboard com leituras reais e intervalos sem dados"></p>
-<p align="center"><sub>Fonte: Registro do teste do card #257 (2026).</sub></p>
+<p align="center"><sub>Fonte: Registro do ensaio de integração com leituras físicas (2026).</sub></p>
 
 &emsp;As imagens e os registros complementares estão em [leituras reais no dashboard](outros/evidencias/prototipo-fisico/dashboard-257-leituras-reais.md). O CT36 não foi comparado com o Monitor Serial, e as capturas feitas após 13:00 foram produzidas no painel de pré-visualização em formato estreito; esses limites permanecem declarados no registro da execução.
 
 <a id="vinculo-ct37-e-ct42"></a>
 
-&emsp;O [registro do card #257](outros/evidencias/prototipo-fisico/dashboard-257-leituras-reais.md) previa conferir a perda de comunicação durante o desligamento do card #256. O commit 11991fe anotou a última leitura às 13:00:15 e reuniu as capturas da interrupção e da retomada do RC-90. O [relato do chamado #19](outros/evidencias/alerta/teste-alerta-automatico-2026-12-02.md) registra a última mensagem às 13:00:15,8, a abertura do chamado às 13:02 e a primeira leitura recebida na volta às 13:04:38,0. Esses registros identificam o mesmo ensaio de 02/12/2026. O log bruto versionado cobre a medição do chamado #17. Os segundos da retomada do #19 vêm do relato, e a hora exata do religamento não foi registrada.
+&emsp;O [registro das leituras reais no dashboard](outros/evidencias/prototipo-fisico/dashboard-257-leituras-reais.md) reúne as capturas da interrupção e da retomada do RC-90 e indica a última leitura às 13:00:15. O [relato do chamado #19](outros/evidencias/alerta/teste-alerta-automatico-2026-12-02.md) registra a última mensagem às 13:00:15,8, a abertura do chamado às 13:02 e a primeira leitura recebida na volta às 13:04:38,0. Esses registros identificam o mesmo ensaio de 02/12/2026. O log bruto disponível cobre a medição do chamado #17. Os segundos da retomada do #19 vêm do relato, e a hora exata do religamento não foi registrada.
 
 #### Casos de teste dos botões de envio e de reinício
 
@@ -2014,7 +2014,11 @@ sequenceDiagram
 
 ##### Conclusões preliminares de MQTT e dashboard
 
-&emsp;O CT41 comprovou a gravação da leitura e o retorno da confirmação à placa. No CT42, o log do chamado #17 registra a abertura, o encerramento e o aceite dos serviços de e-mail e push. Para o chamado #19, as capturas mostram a abertura e a lista vazia após o encerramento. A entrega das notificações ao celular foi relatada e não foi capturada. O mesmo alerta também foi exercitado para a falha do sensor, com um único aviso para cinco publicações seguidas com falha. O que ficou limitado: a notificação push pode atrasar no navegador, e o alerta só dispara enquanto o computador do servidor está acordado, sem avisar depois o que mudou enquanto ele esteve desligado. O que falta: o dispositivo não reenvia as leituras feitas com o servidor fora do ar, que se perdem (CT30), o servidor ainda roda em um computador da rede local, sem TLS, e as capturas do painel foram feitas em uma janela estreita.
+&emsp;O CT41 comprovou a gravação da leitura e o retorno da confirmação à placa. No CT42, o log do chamado #17 registra a abertura, o encerramento e o aceite dos serviços de e-mail e push. Para o chamado #19, as capturas mostram a abertura e a lista vazia após o encerramento. A entrega das notificações ao celular foi relatada e não foi capturada. O mesmo alerta também foi exercitado para a falha do sensor, com um único aviso para cinco publicações seguidas com falha.
+
+&emsp;A indisponibilidade do servidor foi provocada no reteste CT30-R, com a versão v04. O servidor foi desligado às 12:47:38 e religado às 12:49:17. Nesse intervalo, o [Monitor Serial](outros/evidencias/prototipo-fisico/ct30-v04-reteste-serial.txt) registrou tentativas de conexão sem publicação, enquanto a placa continuou medindo. Depois, o dispositivo se reconectou sem reiniciar e teve três leituras confirmadas; o [registro do servidor](outros/evidencias/prototipo-fisico/ct30-v04-reteste-servidor.txt) mostra as publicações antes e depois da interrupção. O [relato do ensaio](outros/evidencias/prototipo-fisico/ponta-a-ponta-v04.md) informa que o banco não recebeu leituras durante a queda, porque o firmware não guarda uma fila para reenvio. O LCD e os LEDs continuaram funcionando por observação do executor, mas não há captura simultânea das telas e do Monitor Serial nesse reteste.
+
+&emsp;Os limites permanecem: a notificação push pode atrasar no navegador, e o alerta só dispara enquanto o computador do servidor está acordado, sem avisar depois o que mudou enquanto ele esteve desligado. O dispositivo não reenvia as leituras feitas com o servidor fora do ar, que se perdem; o servidor ainda roda em um computador da rede local, sem TLS; e as capturas do painel foram feitas em uma janela estreita. Um novo ensaio deve mostrar Monitor Serial e telas no mesmo intervalo da falha e da retomada para registrar visualmente o comportamento local e a recuperação da plataforma.
 
 ### 3.4.5. Protótipo Final do Projeto (sprint 5)	
 
