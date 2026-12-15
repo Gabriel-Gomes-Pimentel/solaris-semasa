@@ -478,23 +478,23 @@ A montagem passa neste teste quando todos os itens da conferência estão marcad
 
 ### 2.6. Case de MDF (em montagem)
 
-O dispositivo vai ficar dentro de uma caixa, o **case**, feita de MDF, uma chapa de madeira prensada. Hoje o case está **em montagem**, junto com a soldagem da placa. Esta seção traz o projeto de corte, que está pronto. Ela **não** traz os passos de montagem nem fotos do case montado, porque ainda não foram registrados. O arquivo de corte mostra as peças e as aberturas, mas não comprova que a placa e os módulos cabem. Isso só será conferido com o case montado.
+O dispositivo vai ficar dentro de uma caixa, o **case**, feita de MDF, uma chapa de madeira prensada. Hoje o case está **em montagem**, junto com a soldagem da placa. Esta seção traz o projeto de corte, que está pronto. Em 15/12/2026, a frente do case já tinha o LCD, o OLED, o sensor de presença e os dois botões encaixados, e a antena Wi-Fi estava presa no topo. Ela **não** traz os passos de montagem nem fotos do case pronto, porque o case ainda não foi finalizado e os registros ainda não foram feitos. O arquivo de corte mostra as peças e as aberturas, mas não comprova que a placa e os módulos cabem. Isso só será conferido com o case montado.
 
 **O arquivo de corte.** O desenho está em [solaris_corte_e_gravacao.dxf](assets/prototipo-fisico/case/solaris_corte_e_gravacao.dxf), em milímetros, e uma [imagem do desenho](assets/prototipo-fisico/case/solaris_corte_e_gravacao-visualizacao.png) mostra todas as peças. As linhas da camada de **corte** separam as peças e abrem os furos. As linhas da camada de **gravação** desenham o logo do Inteli na frente e o nome "Solaris" na traseira, sem cortar a chapa. As peças que formam as paredes têm **dentes de encaixe** de 3 mm de profundidade nas bordas, que entram nos vãos da peça vizinha.
 
 **As peças e as aberturas.** As medidas abaixo são das peças, com os dentes de encaixe.
 
 * **Frente (170 × 180 mm).** Tem, de cima para baixo: o logo gravado; três furos de 5,2 mm para os LEDs de 5 mm; uma janela de 71,2 × 24,3 mm para o LCD; uma janela de 25 × 27 mm para o OLED; dois furos de 16 mm para os dois cilindros do sensor de presença HC-SR04 (item 21 da Tabela 1); e dois quadrados de 6 × 6 mm para o botão de envio e o botão de reinício (item 20).
-* **Topo (170 × 80 mm).** Tem uma abertura quadrada de 25,1 mm para a antena de cerâmica do GPS e um furo de 6,8 mm para o conector da antena Wi-Fi.
-* **Lateral com a entrada USB (80 × 180 mm).** Tem uma abertura de 13,1 × 8,1 mm para o cabo micro-USB.
-* **Outra lateral (80 × 180 mm).** Tem uma abertura de 10,6 × 15,3 mm. O uso dessa abertura será registrado quando a montagem terminar.
-* **Traseira (170 × 180 mm).** Tem o nome "Solaris" gravado e uma abertura de 75,8 × 40,6 mm, ligada ao compartimento das baterias.
+* **Topo (170 × 80 mm).** Tem uma abertura quadrada de 25,1 mm para a antena de cerâmica do GPS e, ao lado dela, um furo de 6,8 mm para o conector da antena Wi-Fi.
+* **Lateral do sensor de temperatura e umidade (80 × 180 mm).** Tem uma abertura de 10,6 × 15,3 mm para o AHT10.
+* **Lateral da chave de alimentação (80 × 180 mm).** Tem uma abertura de 13,1 × 8,1 mm para a chave que troca a alimentação para a bateria. A alimentação por bateria ainda não foi testada (Seção 5.1).
+* **Traseira (170 × 180 mm).** Fica na face oposta à do LCD. Tem o nome "Solaris" gravado e uma abertura de 75,8 × 40,6 mm, ligada ao compartimento das baterias. Vai ganhar também um furo para a entrada do cabo de tomada, que **ainda não está no arquivo de corte**.
 * **Base (170 × 80 mm).** Não tem abertura.
 * **Compartimento das baterias.** Cinco peças lisas, sem dentes (duas de 20 × 40,6 mm, duas de 75,8 × 20 mm e uma de 75,8 × 40,6 mm), formam uma caixinha de 75,8 × 40,6 × 20 mm atrás da abertura da traseira. A alimentação por bateria ainda não foi testada (Seção 5.1), então esse compartimento não deve ser usado.
 
 **O sensor de presença no case.** O sensor de presença continua no protótipo e fica na frente do case, nos dois furos de 16 mm. O sinal ECHO dele sai com 5 V, e o pino GPIO 26 da placa aceita no máximo 3,3 V (item 21 da Tabela 1). Antes de ligar o ECHO, a proteção desse sinal precisa ser confirmada. Os testes de presença estão previstos para a Sprint 5.
 
-**Cuidados.** A montagem segue a Seção 2.3: com toda a energia desligada e sem fios soltos. Não feche o case com o dispositivo ligado.
+**Cuidados.** A montagem segue a Seção 2.3: com toda a energia desligada e sem fios soltos. Não feche o case com o dispositivo ligado. A entrada do cabo de tomada e a chave da bateria fazem parte do projeto, mas a alimentação pela tomada e por bateria ainda não foi testada: continue ligando o dispositivo só pelo cabo USB.
 
 ---
 
