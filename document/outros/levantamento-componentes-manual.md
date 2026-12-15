@@ -1,6 +1,6 @@
 # Levantamento dos componentes para o manual de instruções (Artefato 9, card #163)
 
-Base da Seção 1.1 do manual (`TemplateManual.md`): o que o dispositivo usa, em que quantidade, e onde a BOM, o esquema elétrico, o firmware e o protótipo físico **não concordam**. A Seção 1.1 do manual (card #166) deve sair daqui.
+Base da Seção 1.1 do manual (ManualDeInstrucoes.md): o que o dispositivo usa, em que quantidade, e onde a BOM, o esquema elétrico, o firmware e o protótipo físico **não concordam**. A Seção 1.1 do manual (card #166) deve sair daqui.
 
 **Fontes conferidas** (18/11/2026):
 
