@@ -514,6 +514,8 @@ O dispositivo vai ficar dentro de uma caixa, o **case**, feita de MDF, uma chapa
 3. Prenda cada componente no seu lugar de encaixe, nas aberturas da frente, do topo e das laterais descritas acima.
 4. O que sobrar, como fios e módulos sem encaixe próprio, é preso por dentro com abraçadeiras de nylon (enforca-gato) ou de outra forma, conforme o espaço.
 
+**Resultado esperado.** O case fica fechado, com o circuito preso por dentro, o LCD, o OLED, o sensor de presença e os botões encaixados na frente, os três LEDs nos furos acima do LCD e a antena Wi-Fi e o GPS no topo. Os passos de montagem com foto de cada etapa dependem do case finalizado (Figuras 13 e 14 mostram o case ainda em montagem).
+
 ![Figura 13 - Case de MDF em montagem, visto de frente e de lado, com a antena Wi-Fi no topo](assets/prototipo-fisico/case/case-em-montagem-vista-angulada.jpg)
 
 *Figura 13: Case de MDF em montagem, visto de frente e de lado (foto de 15/12/2026). Na frente aparecem o logo gravado, os três furos dos LEDs, o LCD, o OLED, o sensor de presença e os dois botões; no topo, a abertura do GPS e a antena Wi-Fi. O case ainda não está finalizado. Fonte: registro dos autores (2026).*
@@ -1215,21 +1217,21 @@ Use a **Tabela 14** para achar o problema pelo que você vê e ir direto à solu
 
 | # | Problema | O que você vê | O que fazer | Onde ver mais |
 | :---: | :--- | :--- | :--- | :--- |
-| **1** | O computador não reconhece a placa | O menu **Ferramentas > Porta** do Arduino IDE está vazio ou cinza. | Troque o cabo por um cabo USB de dados e instale o driver CP210x, se o Windows não o reconheceu. | PRT-101 (a lista base prevê a ESP32-S3, SEM-102) |
+| **1** | O computador não reconhece a placa | O menu **Ferramentas > Porta** do Arduino IDE está vazio ou cinza. | Troque o cabo por um cabo USB de dados e instale o driver CP210x, se o Windows não o reconheceu. | Seção 3.1, Passo 3 |
 | **2** | A gravação não conecta | A gravação fica parada em `Connecting...` e depois dá erro. | Segure o botão **BOOT** da placa enquanto a gravação tenta se conectar. | Seção 3.2, "Erros comuns na gravação" |
 | **3** | O Verificar acusa arquivo `.h` ausente | Mensagem como `PubSubClient.h: No such file or directory`. | Instale a biblioteca citada na mensagem e clique em Verificar de novo. | Seção 3.1, Passo 4 |
-| **4** | O dispositivo não liga | Nenhuma tela, nenhuma luz e o LED de energia da placa, se houver, apagado. | Confira se o cabo USB está firme. A alimentação pela tomada e por bateria ainda não foi testada e não deve ser usada. | PRT-102 |
+| **4** | O dispositivo não liga | Nenhuma tela, nenhuma luz e o LED de energia da placa, se houver, apagado. | Confira se o cabo USB está firme. A alimentação pela tomada e por bateria ainda não foi testada e não deve ser usada. | Seção 5.1 |
 | **5** | Telas e luzes apagadas | Nada aceso depois de ligar, mas o Monitor Serial mostra as medidas. | Espere 30 segundos: sem o sensor de presença ligado, as telas ligam sozinhas. Com o sensor ligado, fique a até 1 metro dele. | Seções 5.1 e 5.8 |
 | **6** | Falha do sensor de temperatura e umidade | Luz amarela piscando e `FALHA SENSOR` no LCD. | Retire o USB e confira os fios do AHT10 (SDA no GPIO 22 e SCL no GPIO 23). Se continuar, aperte o botão de reinício. | Seções 5.3 e 5.8 |
 | **7** | LCD parado ou não encontrado | Valores antigos na tela ou `LCD nao encontrado` no Monitor Serial. | Retire o USB e confira o SDA e o SCL: o LCD e o AHT10 usam os mesmos fios. | Seção 5.8 |
-| **8** | A placa reinicia sozinha | O dispositivo desliga e volta a ligar sem ninguém apertar o botão de reinício. | Retire o USB e confira se há fio solto no GPIO 14 ou curto entre a linha de 3V3 e a de terra. | PRT-103 (a lista base prevê uma placa de circuito impresso, SEM-101) |
-| **9** | Não conecta ao Wi-Fi | O Monitor Serial fica em `Tentando conectar ao Wi-Fi...`. | Confira o nome e a senha no `mqtt_config.h` e use uma rede de 2,4 GHz, perto do roteador. | PRT-104 e PRT-105 |
-| **10** | Não encontra o servidor | `Falha MQTT, codigo: -2` no Monitor Serial. | Confira o endereço e a porta do servidor, se ele está ligado e se a rede não bloqueia a porta 1883. | PRT-106 |
-| **11** | O servidor recusa o dispositivo | `Falha MQTT, codigo: 4` ou `5`. | Gere uma chave nova no painel e grave o programa de novo. | PRT-110 |
+| **8** | A placa reinicia sozinha | O dispositivo desliga e volta a ligar sem ninguém apertar o botão de reinício. | Retire o USB e confira se há fio solto no GPIO 14 ou curto entre a linha de 3V3 e a de terra. | Seções 2.5.3 e 5.8 |
+| **9** | Não conecta ao Wi-Fi | O Monitor Serial fica em `Tentando conectar ao Wi-Fi...`. | Confira o nome e a senha no `mqtt_config.h` e use uma rede de 2,4 GHz, perto do roteador. | Seção 4.1 |
+| **10** | Não encontra o servidor | `Falha MQTT, codigo: -2` no Monitor Serial. | Confira o endereço e a porta do servidor, se ele está ligado e se a rede não bloqueia a porta 1883. | Seção 4.1 |
+| **11** | O servidor recusa o dispositivo | `Falha MQTT, codigo: 4` ou `5`. | Gere uma chave nova no painel e grave o programa de novo. | Seção 4.1 |
 | **12** | A leitura é descartada | A janela do servidor mostra `leitura descartada`. | Confira o acesso do dispositivo à internet: a causa mais provável é o relógio, que não acertou a hora. | Seção 4.1 |
-| **13** | O refúgio aparece como Sem comunicação | O painel mostra **Sem comunicação** ou a leitura **Desatualizada**. | Confira se o servidor está ligado e a conexão do dispositivo (linhas 9 a 11). Uma leitura nova pode levar até cerca de 40 segundos para aparecer. | PRT-111 |
-| **14** | Faltam leituras no histórico | Faltam leituras no histórico do painel. | As leituras do período em que o servidor ficou desligado se perdem e não são reenviadas. Não há como recuperá-las. | PRT-112 |
-| **15** | O GPS não dá posição | `aguardando posicao valida` no Monitor Serial. | É esperado em ambiente fechado e não impede o resto do funcionamento. Uma posição válida ainda não foi demonstrada nos testes. | PRT-107 |
+| **13** | O refúgio aparece como Sem comunicação | O painel mostra **Sem comunicação** ou a leitura **Desatualizada**. | Confira se o servidor está ligado e a conexão do dispositivo (linhas 9 a 11). Uma leitura nova pode levar até cerca de 40 segundos para aparecer. | Seções 4.2 e 5.8 |
+| **14** | Faltam leituras no histórico | Faltam leituras no histórico do painel. | As leituras do período em que o servidor ficou desligado se perdem e não são reenviadas. Não há como recuperá-las. | Seção 5.8 |
+| **15** | O GPS não dá posição | `Fix GPS: ainda sem posicao valida; aguarde visao aberta do ceu.` no Monitor Serial. | É esperado em ambiente fechado e não impede o resto do funcionamento. Uma posição válida ainda não foi demonstrada nos testes. | Seção 5.8 |
 
 *Fonte: Autoria própria (2026), com base nos testes do protótipo de 30/11/2026, nos ensaios com o servidor e no programa sprint-04_esp32_v04.*
 
