@@ -1688,17 +1688,17 @@ O firmware publica mensagens no tópico `solaris/dispositivos/<id>/leituras` e a
 
 #### Configuração do ambiente
 
-&emsp;A Tabela 31 reúne a configuração que vale para todos os casos. Cada caso da seção seguinte parte dela e indica apenas o que muda. Os componentes e a pinagem da montagem são os das Tabelas 28 e 29 da Seção 3.4.2, e o botão do GPIO 27 é a única ligação acrescentada. O AHT10 e o LCD 16×2 dividem um barramento I2C, nos GPIOs 22 e 23, e o OLED usa um segundo barramento I2C, nos GPIOs 16 e 17. Como o firmware só publica a leitura depois de saber a data e a hora, a rede Wi-Fi precisa ter acesso à internet para o NTP. A chave do dispositivo e a senha da rede ficam no arquivo `mqtt_config.h`, que o Git ignora, e não aparecem na documentação nem nas evidências (RN21).
+&emsp;A Tabela 31 reúne a configuração que vale para todos os casos. Cada caso da seção seguinte parte dela e indica apenas o que muda. Os componentes e a pinagem da montagem são os das Tabelas 28 e 29 da Seção 3.4.2, e o botão do GPIO 27 é a única ligação acrescentada na Sprint 3. Os casos executados em 30/11 usaram a versão sprint-04_esp32_v04, em que o botão vai ao 3V3, e não ao GND; as linhas Montagem, Firmware e Entrada booleana indicam a ligação de cada versão. O AHT10 e o LCD 16×2 dividem um barramento I2C, nos GPIOs 22 e 23, e o OLED usa um segundo barramento I2C, nos GPIOs 16 e 17. Como o firmware só publica a leitura depois de saber a data e a hora, a rede Wi-Fi precisa ter acesso à internet para o NTP. A chave do dispositivo e a senha da rede ficam no arquivo `mqtt_config.h`, que o Git ignora, e não aparecem na documentação nem nas evidências (RN21).
 
 <div align="center"><sub>Tabela 31 – Configuração base do ambiente dos casos de teste do protótipo com MQTT e I2C</sub></div>
 
 | Item | Configuração necessária | Observação |
 |---|---|---|
-| Montagem | Protótipo físico da Seção 3.4.2 (Figuras 21 e 22) com o botão entre o GPIO 27 e o GND. | O botão usa o resistor de pull-up interno do ESP32. |
-| Firmware | `sprint-03_esp32_v03`, gravado com o `mqtt_config.h` preenchido: rede Wi-Fi, endereço do servidor, id e chave do dispositivo. | Sem o `mqtt_config.h`, o MQTT fica desativado (CT34). |
+| Montagem | Protótipo físico da Seção 3.4.2 (Figuras 21 e 22) com o botão no GPIO 27: entre o GPIO 27 e o GND na `sprint-03_esp32_v03` e entre o GPIO 27 e o 3V3 na `sprint-04_esp32_v04`. | Na v03, o botão usa o resistor de pull-up interno do ESP32; na v04, o de pull-down interno. |
+| Firmware | `sprint-03_esp32_v03` no CT23, no CT24 e na primeira execução do CT30; `sprint-04_esp32_v04` no CT27, no CT31, no CT32 e na repetição do CT30, em 30/11. Nos dois casos, gravado com o `mqtt_config.h` preenchido: rede Wi-Fi, endereço do servidor, id e chave do dispositivo. | Sem o `mqtt_config.h`, o MQTT fica desativado (CT34). A versão usada na gravação atual do CT25 não foi confirmada. |
 | Sensor e displays | AHT10 (0x38) e LCD 16×2 (0x27 ou 0x3F) nos GPIOs 22 e 23; OLED SSD1306 (0x3C ou 0x3D) nos GPIOs 16 e 17. | O firmware procura cada display no endereço previsto e confere a presença a cada 5 s. |
 | LEDs | Verde no GPIO 4, amarelo no GPIO 2 e vermelho no GPIO 15, com resistores de 220 Ω. | Um LED por nível, e o amarelo pisca na falha do sensor. |
-| Entrada booleana | Botão entre o GPIO 27 e o GND. | O debounce é por software; o firmware confirma a mudança após 50 ms estáveis. Ao pressionar, solicita o envio imediato da leitura, respeitando o mínimo de 3 s entre publicações. |
+| Entrada booleana | Botão no GPIO 27, ligado ao GND na v03 e ao 3V3 na v04. | O debounce é por software; o firmware confirma a mudança após 50 ms estáveis. Ao pressionar, solicita o envio imediato da leitura, respeitando o mínimo de 3 s entre publicações. |
 | Alimentação e leitura local | Cabo USB de 5 V ligado ao computador e Monitor Serial a 115200 baud. | O Serial é o registro do que o dispositivo faz. |
 | Rede | Wi-Fi de 2,4 GHz, com o ESP32 e o computador do servidor na mesma sub-rede e com acesso à internet. | Redes que isolam os aparelhos, como a Inteli-Alunos, impedem a conexão com o servidor. |
 | Servidor e broker | Servidor do Solaris (`src/servidor`) em execução no computador da rede, com broker MQTT 3.1.1 na porta 1883 e sem TLS. | Uso restrito à rede local de teste. A hospedagem definitiva ainda não foi decidida. |
@@ -1706,7 +1706,7 @@ O firmware publica mensagens no tópico `solaris/dispositivos/<id>/leituras` e a
 | Tópico e mensagem | Publicação periódica em `solaris/dispositivos/<id>/leituras`, com um JSON de cinco campos, a cada 30 s; o firmware também assina `solaris/dispositivos/<id>/confirmacao`. | O intervalo periódico mínimo é de 30 s (RN24). O botão pode antecipar uma publicação, com no mínimo 3 s entre envios. |
 | Onde observar | Monitor Serial (dispositivo), terminal do servidor (conexão e registro) e consulta ao banco (leitura gravada). | O servidor registra, em cada mensagem aceita, `<id>: leitura registrada`. |
 
-<p align="center">Fonte: Autoria própria, com base no firmware da Sprint 3, no servidor do Solaris e na Seção 3.4.2.</p>
+<p align="center">Fonte: Autoria própria, com base nos firmwares sprint-03_esp32_v03 e sprint-04_esp32_v04, no servidor do Solaris, na Seção 3.4.2 e nos registros de 30/11 (ct27-v04.md e ponta-a-ponta-v04.md).</p>
 
 #### Casos de uso e de teste
 
