@@ -2711,6 +2711,26 @@ Outras possíveis fontes de diferença incluem a tolerância dos resistores e do
 
 O experimento sustenta o comportamento exponencial previsto para o circuito RC e mostra boa concordância entre a constante de tempo teórica e a estimativa normalizada pelo valor final observado. Entretanto, a tensão medida permaneceu abaixo da curva calculada com 5 V. Assim, a montagem e a coleta confirmam a forma e a escala temporal esperadas para a carga do capacitor, enquanto a diferença na tensão final deve permanecer registrada como limitação do ensaio.
 
+#### 6.7.1. Por que a tensão ficou abaixo de 5 V
+
+Esta subseção responde de frente por que a tensão no capacitor se aproximou de um valor perto de 4,3 V, e não dos 5 V nominais da alimentação. A resposta curta é que os dados do ensaio mostram a diferença, mas não identificam a sua causa, porque a tensão da fonte não foi medida durante a coleta. A seguir estão, nesta ordem, o que foi medido, o que não foi medido, as hipóteses e a forma de checar cada uma.
+
+Antes de seguir, vale separar dois números. O valor de 4,35 V é a tensão **teórica** da Tabela 42 aos 118,27 s, calculada com 5 V e τ = 58,1 s. O último valor **medido** é 4,31 V, aos 295,27 s, conforme a Tabela 41 e o arquivo [dados-carga-rc.csv](outros/circuito-rc/dados-carga-rc.csv).
+
+**O que foi medido.** Antes da energização, a tensão residual no capacitor era de 0,08 V (Seção 6.3). Durante a carga, foram registrados 50 pares de tempo e tensão, de 2,76 s a 295,27 s, com o multímetro Minipa ET-1002 (resolução de 0,01 V) e um cronômetro de celular (Seção 6.4). A última leitura foi de 4,31 V aos 295,27 s, enquanto a curva teórica com 5 V chega a 4,97 V no mesmo instante (Tabela 42). Nos dez últimos pontos, a tensão subiu 0,18 V, de 4,13 V para 4,31 V (Seção 6.5). Com a última leitura como referência final, a constante de tempo experimental ficou em 58,0 s, contra 58,1 s do projeto (Tabela 43).
+
+**O que não foi medido.** A tensão da fonte, isto é, da saída de 5 V da ESP32, não foi medida durante a coleta, nem a tensão no ponto da protoboard em que a associação dos resistores recebe a alimentação (Seções 6.4 e 6.7). Também não foram medidos os valores reais de *R*<sub>1</sub>, *R*<sub>2</sub> e *C*, e o instante exato da energização não foi registrado, já que a primeira leitura ocorreu aos 2,76 s. Por fim, a coleta terminou com a tensão ainda subindo, e por isso 4,31 V não é um valor de equilíbrio confirmado (Seção 6.7).
+
+**Hipóteses.** Os itens abaixo são hipóteses, já listadas nas Seções 6.6 e 6.7 e no [metodo-interpretacao.md](outros/circuito-rc/metodo-interpretacao.md). Nenhuma delas foi confirmada ou descartada com as medições disponíveis. Ao lado de cada uma está a verificação que permitiria checá-la.
+
+1. **Hipótese: a tensão realmente aplicada ao circuito era menor que 5 V.** Nesse caso, a curva se aproximaria desse valor menor mesmo com a constante de tempo próxima da prevista, o que é compatível com os 58,0 s da Tabela 43. Como checar: medir com o multímetro a tensão entre o ponto de alimentação da associação e o GND durante a carga.
+2. **Hipótese: a coleta terminou antes de a tensão se estabilizar.** Nesse caso, o valor final seria maior que 4,31 V. Como checar: prolongar as leituras até que a tensão deixe de mudar na resolução de 0,01 V do multímetro.
+3. **Hipótese: os valores reais dos resistores e do capacitor diferem dos nominais (tolerância).** Como checar: medir a resistência e a capacitância reais antes da montagem e recalcular *R*<sub>eq</sub> e τ, como prevê a Seção 6.2.4.
+4. **Hipótese: há resistência de contato nas ligações da protoboard.** Como checar: medir a tensão na saída da placa e no ponto da protoboard onde a associação recebe a alimentação; uma diferença entre as duas leituras indicaria queda nas ligações.
+5. **Hipótese: atraso entre a energização e o início do cronômetro, e leitura manual do multímetro.** Esses fatores afetam o tempo atribuído a cada leitura. Como checar: registrar tempo e tensão de forma automática, como sugere a Seção 6.7.
+
+Com essas medições ausentes, o grupo não atribui a diferença a uma causa específica. A montagem corresponde ao projeto da Seção 6.2 (Seção 6.3), e a diferença na tensão final segue registrada como limitação do ensaio, conforme a conclusão da Seção 6.7.
+
 ### 6.8. Vídeo demonstrativo
 
 O vídeo demonstrativo reúne o projeto e o cálculo do circuito, a montagem na protoboard, o procedimento de coleta, os pontos experimentais, os gráficos, a comparação com o modelo teórico e a interpretação dos resultados. A gravação tem 4 min 29 s, apresenta a narração sincronizada com as evidências do ensaio e está disponível para leitura por integrantes do domínio institucional do Inteli.
