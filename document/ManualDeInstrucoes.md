@@ -193,7 +193,7 @@ A **Tabela 4** lista os materiais usados para montar o dispositivo, com a quanti
 | Circuito | Sensor AHT10 (item 2) | 1 | Mede a temperatura e a umidade do ar. |
 | Circuito | Módulo GPS GY-GPS6MV2 com antena (item 3) | 1 | Pode enviar dados de localização à placa. Os testes ainda não demonstraram uma posição válida. |
 | Circuito | Tela LCD 16×2 com módulo de 4 fios (item 4) | 1 | Escreve a temperatura, a umidade e o nível de conforto. |
-| Circuito | Tela OLED 0,96″ (item 5) | 1 | Mostra um rosto que representa o nível de conforto. |
+| Circuito | Tela OLED 0,96″ (item 5) | 1 | Mostra o rosto associado ao nível de conforto ou à falha do sensor. As leituras e o nome do nível aparecem no LCD. |
 | Circuito | LEDs de 5 mm: verde, amarelo e vermelho (item 6) | 3 (1 de cada) | Indicam o nível de conforto pela cor. |
 | Circuito | Resistores de 220 Ω (item 7) | 3 | Um para cada LED, para limitar a corrente e não queimar o LED. |
 | Circuito | Protoboards de tamanho completo, com 63 colunas numeradas (item 8) | 2 | Bases unidas em que as peças são encaixadas sem solda. |
