@@ -2080,7 +2080,7 @@ sequenceDiagram
   <sup>Fonte: Autoria própria (2026).</sup>
 </div>
 
-&emsp;As Figuras 35 e 36 mostram o protótipo físico na versão final do programa. A Figura 35 é a montagem de bancada ligada, com o programa v04. A Figura 36 é o case de MDF em montagem, em 15/12/2026, e será substituída pela foto do case finalizado.
+&emsp;As Figuras 35 e 36 mostram o protótipo físico na versão final do programa. A Figura 35 é a montagem de bancada ligada, com o programa v04. A Figura 36 é o case de MDF em montagem, em 15/12/2026: é o registro disponível até a entrega, e o case finalizado não está documentado aqui.
 
 <div align="center">
   <sub>Figura 35 – Montagem de bancada ligada, com o programa v04: LCD com `T:24.3C U:60%` e `CONFORTAVEL`, OLED só com o rosto sorrindo e LED verde aceso.</sub><br>
