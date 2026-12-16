@@ -526,6 +526,12 @@ O dispositivo vai ficar dentro de uma caixa, o **case**, feita de MDF, uma chapa
 
 **Cuidados.** A montagem segue a Seção 2.3: com toda a energia desligada e sem fios soltos. Não feche o case com o dispositivo ligado. A entrada do cabo de tomada e a chave ON-OFF fazem parte do projeto, mas a alimentação pela tomada e por bateria ainda não foi testada: continue ligando o dispositivo só pelo cabo USB.
 
+**Fato, hipótese e pendência no case.** Para saber no que confiar nesta seção:
+
+* **Fato (vem do arquivo de corte ou das fotos de 15/12/2026):** as medidas das peças e das aberturas; o logo e os furos da frente, o GPS e a antena no topo; o sensor de presença ligado na bancada.
+* **Hipótese (ainda não conferida):** que a placa e os módulos cabem dentro do case; que o divisor de 1 kΩ e 2 kΩ protege o GPIO 26 (o valor é o do projeto, sem medição); o modelo do diodo retificador (item 13); a quantidade de chapas de MDF por case.
+* **Pendência (falta fazer ou registrar):** o furo do cabo de tomada no arquivo de corte; as fotos de cada etapa e do case pronto; o teste de presença; os testes de alimentação por tomada e por bateria; o teste contra água e poeira.
+
 ---
 
 ## 3. Guia de Instalação
