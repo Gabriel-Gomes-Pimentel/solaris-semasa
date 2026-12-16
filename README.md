@@ -143,6 +143,7 @@ O servidor (`src/servidor`) recebe as leituras por MQTT, grava no banco e avisa 
 | Avisos de manutenção | Resend (e-mail) e ntfy (push) |
 | Dashboard e app | TypeScript, React 18, Vite, Leaflet, MapLibre GL JS e Capacitor 7 (instalador Android); a lista completa está em [src/README.md](src/README.md#52-stack) |
 | Testes | Vitest (web) e `node --test` (servidor) |
+| Segurança das dependências | `npm audit --omit=dev` dá 0 avisos em produção; os 4 avisos do `npm install` vêm da ferramenta de build do Android (`@capacitor/cli`), e o tratamento está em [execucao-do-zero.md](document/outros/evidencias/publicacao/execucao-do-zero.md) |
 | Design | Figma |
 
 
