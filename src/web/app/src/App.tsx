@@ -20,7 +20,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   AGORA,
   POSICAO_PADRAO,
-  horaDe,
+  quandoDe,
   lerLocalizacao,
   refugios,
   type Bairro,
@@ -156,8 +156,10 @@ function Principal() {
     setFalhou(!deuCerto);
   }
   const semConexao = useSemConexao() || dadoGuardado;
+  // Com o banco, o AGORA pode ser o da última resposta guardada, de outro dia: a data aparece comparando com o relógio do aparelho.
+  const hoje = MODO_BANCO ? new Date().toISOString() : AGORA;
   const atualizacao: EstadoAtualizacao = {
-    hora: horaDe(AGORA), confirmado: !semConexao, atualizando, falhou, aoAtualizar: MODO_BANCO ? atualizarAgora : undefined,
+    hora: quandoDe(AGORA, hoje), confirmado: !semConexao, atualizando, falhou, aoAtualizar: MODO_BANCO ? atualizarAgora : undefined,
   };
   /** Refúgio selecionado no mapa ou na lista. */
   const [selecionado, setSelecionado] = useState<string | null>(null);
@@ -263,7 +265,7 @@ function Principal() {
   // Detalhe do refúgio (Figma A3 e A4, card #74): ocupa a tela toda; "Voltar" devolve à lista.
   const itemAberto = aberto ? itens.find((i) => i.refugio.id === aberto) : undefined;
   if (itemAberto) {
-    return <DetalheRefugio item={itemAberto} todos={montarItens(refugios, SEM_FILTROS, posicao, AGORA)} agora={AGORA} semConexao={semConexao} atualizacao={atualizacao} mudou={mudaram.has(itemAberto.refugio.id)} aoVoltar={() => setAberto(null)} />;
+    return <DetalheRefugio item={itemAberto} todos={montarItens(refugios, SEM_FILTROS, posicao, AGORA)} agora={AGORA} hoje={hoje} semConexao={semConexao} atualizacao={atualizacao} mudou={mudaram.has(itemAberto.refugio.id)} aoVoltar={() => setAberto(null)} />;
   }
 
   // Lista vazia (Figma 93:524): sem o contexto do cabeçalho, a faixa de instalação e o "Escolher bairro".
@@ -296,6 +298,7 @@ function Principal() {
               key={posicao.nome}
               itens={itens}
               agora={AGORA}
+              hoje={hoje}
               selecionado={selecionadoVisivel}
               aoSelecionar={setSelecionado}
               aoAbrir={abrir}
