@@ -60,7 +60,7 @@ As outras páginas do Figma (versões anteriores) não valem como referência; a
 
 ### 2.1 Baixar o app para Android
 
-O instalador de teste fica no Google Drive do grupo: **[Baixar o Solaris 1.0 (.apk)](https://drive.google.com/file/d/1ehXnhriVjh2rooV3ZTBzN7WqwDAg7DUH/view?usp=sharing)**. É o mesmo código deste repositório, já compilado, para dispensar o JDK e o Android SDK.
+O instalador de teste fica no Google Drive do grupo: **[Baixar o Solaris 1.2 (.apk)](https://drive.google.com/file/d/1U--Hc6vMPRofe43IIK7Vl_fx1MVmUgv-/view?usp=sharing)**. É o mesmo código deste repositório, já compilado, para dispensar o JDK e o Android SDK.
 
 > **Atenção: esta ainda não é uma versão assinada para distribuição.** É um `.apk` de **depuração**, assinado só com a chave de depuração pública do Android. Serve apenas para **testar e avaliar o protótipo**. **Não repasse o arquivo, não o publique em loja nem em outro site, e baixe-o só pelo link acima**: como o instalador não vem de uma loja, o Android não tem como garantir de onde ele veio.
 >
@@ -68,7 +68,7 @@ O instalador de teste fica no Google Drive do grupo: **[Baixar o Solaris 1.0 (.a
 
 **Como instalar** (Android 6.0 ou mais novo; **não funciona no iPhone**, onde o app se usa pelo navegador):
 
-1. Abra o link no navegador do celular e baixe o arquivo `solaris-1.0-debug.apk`. O navegador pode avisar que um `.apk` pode ser perigoso: isso é esperado para instalador fora de loja; mantenha o download.
+1. Abra o link no navegador do celular e baixe o arquivo `solaris-1.2-debug.apk`. O navegador pode avisar que um `.apk` pode ser perigoso: isso é esperado para instalador fora de loja; mantenha o download.
 2. Abra o arquivo. Se o Android pedir, **permita a instalação de apps deste navegador** (ou do Drive) e volte.
 3. O Play Protect pode avisar que o app não é reconhecido, porque ele não vem da Google Play. Escolha "Instalar mesmo assim".
 4. Abra o Solaris pelo ícone. Para ver o funcionamento sem internet, ligue o modo avião e reabra o app. Depois do teste, tire a permissão de instalar apps do navegador.
@@ -373,7 +373,7 @@ Conferida nos dois protótipos com a fórmula de contraste do WCAG 2.1 (AA: 4,5:
 
 - **Fora dos protótipos:** MQTT (o recebimento das leituras reais); alertas oficiais e notificações; dado pessoal de quem usa os refúgios; Google Play, App Store e iOS.
 - **Dados:** os locais dos refúgios são fictícios (serão definidos pelo município). Sem o banco, o cadastro grava só na sessão do navegador e não chega ao app; com o banco, ele é gravado e o app o mostra.
-- **Offline:** sem o banco, o "último dado salvo" do app instalado é o dos dados simulados que vão dentro do arquivo. Com o banco, o app guarda no aparelho a última resposta (sem a posição) e a mostra como não confirmada. Os `.apk` já gerados não usam o banco: é preciso gerar de novo com o `.env`.
+- **Offline:** sem o banco, o "último dado salvo" do app instalado é o dos dados simulados que vão dentro do arquivo. Com o banco, o app guarda no aparelho a última resposta (sem a posição) e a mostra como não confirmada. O `.apk` 1.2 (seção 2.1) foi gerado com o `.env` e usa o banco; sem esse arquivo, a compilação sai só com os dados simulados.
 - **A validar com o SEMASA:** os limites dos níveis, o texto de orientação do nível grave (cita o 192) e as 3 horas que separam "Sem comunicação" de "Sem dado recente" no app.
 - **Site oficial:** ainda não existe; o endereço só deve ser publicado na Sprint 5. Até lá, o link, o QR code e a mensagem do "Compartilhar" usam um endereço de exemplo que não abre, e a página "Instalar" não consegue entregar o `.apk` (o download é pelo Drive, seção 2.1).
 - **Para distribuir o app:** gerar o `.apk` de release (seção 2.4), publicar o site e definir o endereço real no build (`VITE_URL_DO_SITE`).
