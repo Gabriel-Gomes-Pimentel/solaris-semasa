@@ -1124,9 +1124,9 @@ Com todas as fontes de energia desconectadas, separe os componentes sem quebrar 
 1. Desligue a chave ON-OFF, se a montagem tiver uma, retire o cabo da tomada e o cabo USB.
 2. Se houver baterias 18650, retire as duas, cubra os terminais de cada uma com fita não condutiva e guarde-as separadas do restante, para levar à Green Eletron.
 3. Solte os fios, os cabos e a antena sem cortar nem puxar pelos fios, e retire as peças da protoboard sem forçar.
-4. Separe o que está inteiro e funcionando para reaproveitamento: LEDs, resistores, botões, jumpers, protoboards, cabo USB, chave e conector.
-5. Coloque em um recipiente o que vai para descarte como eletroeletrônico: placa, sensores, telas, GPS, antena, fonte (com o conversor LM2596), comutador, receptáculo, transistor T8L05, diodo zener e as peças pequenas danificadas. Envolva em papel o que tiver vidro trincado ou pontas expostas.
-6. Entregue esse recipiente em uma Estação de Coleta do SEMASA ou no ecoponto do Atrium e, à parte, as baterias à Green Eletron ou ao comerciante.
+4. Separe o que está inteiro e funcionando para reaproveitamento: LEDs, resistores, botões, jumpers, protoboards e cabo USB; se a montagem os tiver, também a chave e o conector.
+5. Coloque em um recipiente o que vai para descarte como eletroeletrônico: placa, sensores, telas, GPS, antena e as peças pequenas danificadas; se a montagem os tiver, também a fonte (com o conversor LM2596), o comutador, o receptáculo, o transistor T8L05 e o diodo zener. Envolva em papel o que tiver vidro trincado ou pontas expostas.
+6. Entregue esse recipiente em uma Estação de Coleta do SEMASA ou no ecoponto do Atrium e, à parte, as baterias, se houver, à Green Eletron ou ao comerciante.
 7. Não coloque nenhuma peça no lixo comum nem na coleta de recicláveis.
 
 **O que vai para onde:** placas, módulos, fonte, transistor T8L05 e diodo zener vão para a Estação de Coleta do SEMASA ou ao ecoponto do Atrium; as baterias 18650 vão para a Green Eletron ou para o comerciante; os demais grupos seguem a Tabela 12.
