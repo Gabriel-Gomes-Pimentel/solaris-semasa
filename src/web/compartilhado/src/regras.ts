@@ -194,6 +194,13 @@ export function horaDe(iso: string): string {
   return `${String(d.getUTCHours()).padStart(2, "0")}:${String(d.getUTCMinutes()).padStart(2, "0")}`;
 }
 
+/** Hora de um instante; se não for do mesmo dia (Brasília) de `hoje`, leva a data junto ("04/12, 09:34"). */
+export function quandoDe(iso: string, hoje: string): string {
+  const dia = (x: string) => new Date(Date.parse(x) - 3 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  const [, mes, d] = dia(iso).split("-");
+  return dia(iso) === dia(hoje) ? horaDe(iso) : `${d}/${mes}, ${horaDe(iso)}`;
+}
+
 /** Rótulos em português dos níveis e dos status (os mesmos nomes nas duas interfaces). */
 export const ROTULO_NIVEL: Record<Nivel, string> = {
   confortavel: "Confortável",

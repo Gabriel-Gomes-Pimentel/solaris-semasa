@@ -3,7 +3,7 @@
  * conexão, e cada exceção tem o seu texto, sem nível e sem dado técnico (RN05, RN11, RN17, RN20 e RN21).
  */
 import { describe, expect, it } from "vitest";
-import { AGORA, POSICAO_PADRAO, pontosDeCalor, refugios } from "@solaris/compartilhado";
+import { AGORA, POSICAO_PADRAO, pontosDeCalor, quandoDe, refugios } from "@solaris/compartilhado";
 import { montarDetalhe } from "./detalhe.ts";
 import { montarItens } from "./itens.ts";
 
@@ -92,5 +92,17 @@ describe("mapa de calor do detalhe (RN05, RN11, RN17)", () => {
 
   it("sem refúgio com leitura atual não há pontos de calor", () => {
     expect(pontosDeCalor([de("Parque Central"), de("Escola Vila Luzita")])).toEqual([]);
+  });
+});
+
+describe("leitura de outro dia leva a data (card #300)", () => {
+  it("no mesmo dia só a hora; no dia seguinte, data e hora", () => {
+    const d = montarDetalhe(de("Escola Vila Luzita"), false, AGORA, "2026-10-30T08:00:00-03:00");
+    expect(d.apoio).toBe("Última leitura · 29/10, 09:47");
+  });
+
+  it("o dia é o de Brasília, não o de UTC", () => {
+    expect(quandoDe("2026-10-29T23:00:00Z", "2026-10-30T01:00:00Z")).toBe("20:00");
+    expect(quandoDe("2026-10-30T02:00:00Z", "2026-10-30T04:00:00Z")).toBe("29/10, 23:00");
   });
 });
