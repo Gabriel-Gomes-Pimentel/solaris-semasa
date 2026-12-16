@@ -10,8 +10,6 @@
 
 ## 📋 Controle do Documento & Histórico de Revisões
 
-> **Orientação:** Esta tabela deve ser atualizada ao longo de todo o módulo a cada revisão realizada pelo grupo.
-
 | Data | Versão | Autor | Resumo da Atividade / Alterações |
 | :---: | :---: | :--- | :--- |
 | 18/11/2026 | 0.1 | Vito Giuliano Martins Pinheiro | Criação do manual a partir do template, com as Figuras 1 e 2, a Seção 1.1 (componentes do kit, o que não vem no kit e softwares) e a revisão contra o protótipo físico e a lista de materiais (Sprint 3) |
