@@ -55,6 +55,8 @@
 
 ### 1.1. Componentes Externos
 
+**Configuração deste manual:** placa ESP32 DevKit com o módulo ESP-32U (item 1), alimentada somente pelo cabo USB (item 10). A lista de materiais (Seção 3.1.7 da documentação) e o esquema elétrico v4 ainda descrevem outra configuração, com peças de alimentação por rede e bateria, como mostram a Tabela 1 e o texto "Diferenças entre a montagem, o esquema e a lista de materiais", no fim desta seção. A correção desses dois documentos está fora desta revisão do manual.
+
 Esta seção identifica os componentes visíveis no protótipo físico, os itens previstos no esquema elétrico e o sensor de presença previsto no firmware v04. A **Figura 1** mostra a montagem fotografada, com cada peça identificada por um número. A **Tabela 1** descreve os itens numerados, suas quantidades e funções; ela também indica quando um item aparece apenas no esquema ou não consta na lista de materiais. A presença no esquema não comprova que a função elétrica foi testada. A **Tabela 2** lista os recursos externos necessários, e a **Tabela 3** os programas, serviços e equipamentos usados para acompanhar as leituras.
 
 O Solaris mede a temperatura e a umidade do ar em um refúgio climático, diz se o ambiente está confortável, em atenção ou grave, e mostra isso no próprio dispositivo (telas e luzes) e, pela internet, no painel da prefeitura e no aplicativo da população. Na versão v04 do programa, as telas e as luzes só ligam quando alguém chega perto, percebido pelo sensor de presença (item 21).
