@@ -21,6 +21,7 @@
 
 | Data | Referência | Alteração |
 |---|---|---|
+| 16/12/2026 | #343 | Tabelas 6 e 7 na Seção 3.2.1 (campos do template e desejos ligados ao RF018 e ao RF019), com a renumeração das tabelas seguintes; ajuste da justificativa da Dona Cida e das limitações das fichas. |
 | 15/12/2026 | #295 | Registro do ponto da avaliação da arquitetura da Sprint 4 na Tabela 23 da Seção 3.3.7, com a origem de cada ponto e o ajuste feito. |
 | 14/12/2026 | #294 | Limites conhecidos da arquitetura final, como a ligação MQTT sem cifra, e mudanças pendentes por requisito não funcional na Seção 3.3.7. |
 | 14/12/2026 | #294 | Requisitos não funcionais por decisão da arquitetura final na Seção 3.3.7 (Tabela 26), com a renumeração das tabelas seguintes. |
@@ -581,9 +582,9 @@ A fonte bivolt de 12 V alimenta um conversor LM2596 ajustado para 5 V; o módulo
 
 #### Jornada atual da Dona Cida
 
-A jornada atual acompanha Dona Cida, apresentada na Figura 6, em um trajeto a pé pelo Centro de Santo André no fim da manhã de um dia quente. Ela procura um Ponto de Sombra para fazer uma pausa antes de continuar seu caminho. O percurso começa quando percebe que precisa sair do calor e termina quando deixa o espaço e retoma o trajeto. As cinco fases mantêm a mesma ordem e os mesmos limites previstos para a comparação com a jornada futura. As situações e os pensamentos a seguir são uma representação construída a partir da persona e do contexto do parceiro, não observações ou falas coletadas diretamente com munícipes. Esta é a experiência anterior à solução: Dona Cida não dispõe de uma medição das condições dentro do refúgio para apoiar sua decisão. A Tabela 6 descreve cada fase.
+A jornada atual acompanha Dona Cida, apresentada na Figura 6, em um trajeto a pé pelo Centro de Santo André no fim da manhã de um dia quente. Ela procura um Ponto de Sombra para fazer uma pausa antes de continuar seu caminho. O percurso começa quando percebe que precisa sair do calor e termina quando deixa o espaço e retoma o trajeto. As cinco fases mantêm a mesma ordem e os mesmos limites previstos para a comparação com a jornada futura. As situações e os pensamentos a seguir são uma representação construída a partir da persona e do contexto do parceiro, não observações ou falas coletadas diretamente com munícipes. Esta é a experiência anterior à solução: Dona Cida não dispõe de uma medição das condições dentro do refúgio para apoiar sua decisão. A Tabela 8 descreve cada fase.
 
-<p align="center"><sub>Tabela 6 – Jornada atual da Dona Cida por fase</sub></p>
+<p align="center"><sub>Tabela 8 – Jornada atual da Dona Cida por fase</sub></p>
 
 | Fase | Ação de Dona Cida | Pensamento ilustrativo | Sentimento | Ponto de contato atual |
 |---|---|---|---|---|
@@ -597,9 +598,9 @@ A jornada atual acompanha Dona Cida, apresentada na Figura 6, em um trajeto a p�
 
 ##### Curva emocional e vales de frustração
 
-A curva emocional usa a mesma escala qualitativa de 1 a 5 em todas as fases. O nível 1 representa uma experiência muito desconfortável; o 2, desconforto que pode ter algum alívio, mas ainda sem segurança; o 3, uma experiência mista, com alívio e dúvida; o 4, predomínio de alívio; e o 5, alívio acompanhado de confiança. Assim, F01 e F03 podem ter o mesmo nível 2 por motivos diferentes: na primeira fase predomina o calor da caminhada, enquanto na chegada há alívio parcial, mas falta informação sobre o ambiente. Os níveis indicam uma interpretação da jornada construída a partir da persona, das ações e dos sentimentos descritos acima. Não representam respostas de entrevistas nem medições feitas com munícipes. A Tabela 7 apresenta o nível de cada fase.
+A curva emocional usa a mesma escala qualitativa de 1 a 5 em todas as fases. O nível 1 representa uma experiência muito desconfortável; o 2, desconforto que pode ter algum alívio, mas ainda sem segurança; o 3, uma experiência mista, com alívio e dúvida; o 4, predomínio de alívio; e o 5, alívio acompanhado de confiança. Assim, F01 e F03 podem ter o mesmo nível 2 por motivos diferentes: na primeira fase predomina o calor da caminhada, enquanto na chegada há alívio parcial, mas falta informação sobre o ambiente. Os níveis indicam uma interpretação da jornada construída a partir da persona, das ações e dos sentimentos descritos acima. Não representam respostas de entrevistas nem medições feitas com munícipes. A Tabela 9 apresenta o nível de cada fase.
 
-<p align="center"><sub>Tabela 7 – Nível emocional da jornada atual por fase</sub></p>
+<p align="center"><sub>Tabela 9 – Nível emocional da jornada atual por fase</sub></p>
 
 | Fase | Nível emocional | Relação com a experiência descrita |
 |---|---:|---|
@@ -609,7 +610,7 @@ A curva emocional usa a mesma escala qualitativa de 1 a 5 em todas as fases. O n
 | F04 — Permanência e decisão | 3 | A pausa traz algum alívio, embora permaneça a dúvida sobre quanto tempo ficar antes de seguir. |
 | F05 — Saída e continuidade do trajeto | 2 | Ao voltar para a rua, ela retoma a exposição ao calor e segue com cautela. |
 
-<p align="center"><sup>Fonte: Autoria própria, com base na Tabela 6.</sup></p>
+<p align="center"><sup>Fonte: Autoria própria, com base na Tabela 8.</sup></p>
 
 Do início ao fim, a curva segue a sequência 2 → 1 → 2 → 3 → 2. O vale principal está em F02: o desconforto da caminhada se soma à incerteza de encontrar um local de proteção sem prolongar o trajeto. A chegada em F03 melhora a experiência, mas não elimina a dúvida sobre as condições do refúgio, por isso a recuperação é parcial. A segunda queda ocorre em F05, quando Dona Cida deixa a sombra e volta a se expor ao calor. Cada mudança na curva corresponde à ação e ao sentimento registrados na mesma fase; não foram acrescentadas dificuldades apenas para acentuar os vales.
 
@@ -623,9 +624,9 @@ A Figura 9 reúne as cinco fases da jornada atual no modelo visual também usado
 
 &emsp;A jornada futura mostra ao SEMASA o que muda para quem usa o refúgio quando o Solaris está instalado e o que continua igual. Nela, a Dona Cida encontra o Solaris em cinco pontos de contato no próprio dispositivo, sem celular ou cadastro, já que a solução não coleta dados pessoais (RN18). O primeiro é o display, que mostra a temperatura, a umidade e o nível de conforto em linguagem simples (RF005 e RN03). O segundo é o LED, que acende em verde, amarelo ou vermelho conforme o nível (RF005) e permite entender a condição do refúgio sem ler os números. O terceiro são as orientações no display nos níveis de atenção e grave, como procurar sombra e se hidratar (RF006 e RN04). O quarto é a indicação de falha, em que o display mostra "--" e o LED sinaliza que a leitura não está disponível, para que nenhum dado errado seja apresentado (RF003). O quinto é complementar e vale apenas nos refúgios com ponto de hidratação e medição de água instalada: a indicação de que há água disponível para beber (RF020 e RN13). Esses pontos continuam funcionando sem internet (RN20) e não são apresentados como alerta oficial (RN06).
 
-&emsp;A jornada futura acompanha a Dona Cida no mesmo trajeto a pé pelo Centro de Santo André, no fim da manhã de um dia quente, agora com o dispositivo do Solaris instalado no Ponto de Sombra. O início e o fim são os mesmos da jornada atual: começa quando ela percebe que precisa sair do calor e termina quando deixa o espaço e retoma o trajeto, nas mesmas cinco fases. Como na jornada atual, as situações e os pensamentos são uma representação construída a partir da persona e dos requisitos da solução, e não falas coletadas com munícipes. Na Tabela 8, a coluna "Pico ou vale" indica o momento de maior satisfação ou a frustração que ainda resta em cada fase.
+&emsp;A jornada futura acompanha a Dona Cida no mesmo trajeto a pé pelo Centro de Santo André, no fim da manhã de um dia quente, agora com o dispositivo do Solaris instalado no Ponto de Sombra. O início e o fim são os mesmos da jornada atual: começa quando ela percebe que precisa sair do calor e termina quando deixa o espaço e retoma o trajeto, nas mesmas cinco fases. Como na jornada atual, as situações e os pensamentos são uma representação construída a partir da persona e dos requisitos da solução, e não falas coletadas com munícipes. Na Tabela 10, a coluna "Pico ou vale" indica o momento de maior satisfação ou a frustração que ainda resta em cada fase.
 
-<p align="center"><sub>Tabela 8 – Jornada futura da Dona Cida com o Solaris</sub></p>
+<p align="center"><sub>Tabela 10 – Jornada futura da Dona Cida com o Solaris</sub></p>
 
 | Fase | Ação de Dona Cida | Pensamento ilustrativo | Sentimento | Ponto de contato com o Solaris | Pico ou vale |
 |---|---|---|---|---|---|
@@ -647,9 +648,9 @@ A Figura 9 reúne as cinco fases da jornada atual no modelo visual também usado
 
 #### Comparação fase a fase das jornadas
 
-A comparação mantém o mesmo início, o mesmo fim e as fases F01 a F05 nas duas jornadas. Em cada fase, a Tabela 9 relaciona o que Dona Cida faz e pensa, como se sente, os pontos de contato e a mudança na curva emocional. Os valores expressam uma interpretação do grupo a partir da persona e dos requisitos; não são resultados observados com munícipes. Uma diferença causada apenas pelo cenário narrado não é atribuída ao Solaris.
+A comparação mantém o mesmo início, o mesmo fim e as fases F01 a F05 nas duas jornadas. Em cada fase, a Tabela 11 relaciona o que Dona Cida faz e pensa, como se sente, os pontos de contato e a mudança na curva emocional. Os valores expressam uma interpretação do grupo a partir da persona e dos requisitos; não são resultados observados com munícipes. Uma diferença causada apenas pelo cenário narrado não é atribuída ao Solaris.
 
-<p align="center"><sub>Tabela 9 – Comparação fase a fase das jornadas atual e futura</sub></p>
+<p align="center"><sub>Tabela 11 – Comparação fase a fase das jornadas atual e futura</sub></p>
 
 | Fase | Ações e pensamentos: atual e futura | Sentimentos e curva: atual → futura | Pontos de contato, mudança e limite |
 |---|---|---|---|
@@ -659,7 +660,7 @@ A comparação mantém o mesmo início, o mesmo fim e as fases F01 a F05 nas dua
 | F04 — Permanência e decisão | Hoje, ela descansa e se pergunta se já pode continuar. Na jornada futura, acompanha o nível no dispositivo e, se ele indicar condição grave, pensa que é melhor esperar antes de voltar ao sol. As orientações e a indicação de água dependem das condições previstas para cada função. | O alívio com incerteza passa a uma decisão mais informada, mas sem alívio completo; 3 → 4. | Sombra e assento continuam importantes. Display e LED acrescentam informação local (RF005). As orientações do RF006 e da RN04 estão planejadas; a indicação de água do RF020 e da RN13 só cabe onde houver medição compatível. Se o sensor falhar, o RF003 impede apresentar uma leitura inválida como atual e a dúvida retorna. |
 | F05 — Saída e continuidade do trajeto | Hoje, Dona Cida deixa o espaço com cautela e pensa em buscar outra pausa se o calor voltar a incomodá-la. Na jornada futura, consulta uma última vez a informação local, bebe água se ela estiver disponível no ponto e pensa que pode seguir com cuidado. | A cautela permanece, acompanhada de mais segurança sobre a decisão de sair; 2 → 3. | A saída e a calçada encerram ambas as jornadas. O display e o LED são consultados ainda no refúgio (RF005). A água pode ser consumida quando existir no ponto; sua indicação no dispositivo depende de medição compatível (RF020 e RN13). O dispositivo não informa as condições da rua nem elimina a exposição ao calor após a saída. |
 
-<p align="center"><sup>Fonte: Autoria própria, com base nas Tabelas 6 e 8 e nas Figuras 9 e 10.</sup></p>
+<p align="center"><sup>Fonte: Autoria própria, com base nas Tabelas 8 e 10 e nas Figuras 9 e 10.</sup></p>
 
 As mudanças atribuíveis à solução concentram-se na avaliação do refúgio e na decisão de permanecer ou sair, quando Dona Cida pode consultar a informação local. O aumento de F02 não deve ser usado como evidência de que o Solaris ajuda a encontrar um ponto, pois as duas jornadas não apresentam essa função. Em F03, F04 e F05, a curva futura descreve uma experiência esperada: depende de leitura válida, da compreensão da interface e, no caso das orientações e da água, de funções ainda planejadas ou condicionais.
 
@@ -695,9 +696,9 @@ A consistência do texto foi conferida com a persona, o levantamento, os materia
 
 &emsp;O storyboard mostra, em quadros sequenciais, como a Dona Cida, persona principal do projeto (Figura 6), usa o Solaris em um dia quente no Centro de Santo André. Ela foi escolhida porque representa a população que a solução deve proteger e porque é quem lê a interface local do dispositivo no Ponto de Sombra. Para o SEMASA, o storyboard torna concreto como o dispositivo comunica a quem está no refúgio o nível de conforto térmico (confortável, atenção ou grave, conforme o RF004) e indica os momentos em que essa sinalização precisa ser entendida sem ajuda. Cada quadro registra o ambiente e a circunstância, a ação ou decisão da Dona Cida e a reação do sistema.
 
-&emsp;O roteiro da Tabela 10 segue a ordem das fases da jornada futura, com um quadro por fase e três na F04, porque é nela que o nível muda e que a Dona Cida decide com base na medição. O quadro 6 é uma variação do quadro 5 e mostra a falha do sensor, para que a sequência cubra todos os estados que a interface local apresenta a ela. As temperaturas e as umidades são exemplos ilustrativos, escolhidos dentro das faixas demonstrativas da RN02, e não medições reais. As reações descrevem o comportamento previsto da solução, inclusive as que ainda estão planejadas, como as orientações (RF006) e a indicação de água (RF020).
+&emsp;O roteiro da Tabela 12 segue a ordem das fases da jornada futura, com um quadro por fase e três na F04, porque é nela que o nível muda e que a Dona Cida decide com base na medição. O quadro 6 é uma variação do quadro 5 e mostra a falha do sensor, para que a sequência cubra todos os estados que a interface local apresenta a ela. As temperaturas e as umidades são exemplos ilustrativos, escolhidos dentro das faixas demonstrativas da RN02, e não medições reais. As reações descrevem o comportamento previsto da solução, inclusive as que ainda estão planejadas, como as orientações (RF006) e a indicação de água (RF020).
 
-<p align="center"><sub>Tabela 10 – Roteiro do storyboard da Dona Cida</sub></p>
+<p align="center"><sub>Tabela 12 – Roteiro do storyboard da Dona Cida</sub></p>
 
 | Quadro | Fase | Ambiente e circunstância | Ação ou decisão da Dona Cida | Reação do sistema |
 |---|---|---|---|---|
@@ -993,7 +994,7 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 &emsp;O AHT10 é o sensor de temperatura e umidade relativa do ar. Mede de −40 °C a +85 °C, com precisão de ±0,3 °C, e de 0% a 100% de umidade relativa, com precisão de ±2% (LCSC ELECTRONICS, [s.d.]). Comunica-se com o ESP32 por I2C, no endereço 0x38 (LINUX KERNEL ORGANIZATION, [s.d.]), pelos GPIOs 22 (SDA) e 23 (SCL). O protótipo o alimenta com 3,3 V, dentro da faixa de 1,8 V a 3,6 V indicada para o componente (LCSC ELECTRONICS, [s.d.]). As leituras do AHT10 são a entrada da classificação de conforto da RN02.
 
-&emsp;O GPS NEO-6M é o receptor de posição do dispositivo. O módulo GY-GPS6MV2 usa o chip NEO-6M, da u-blox, que tem 50 canais, usa o sinal GPS L1, atualiza a posição em até 5 Hz e tem erro horizontal de 2,5 m com bom sinal (U-BLOX, 2010). Ele informa a latitude e a longitude ao ESP32 por UART, em sentenças NMEA a 9600 baud, que é a taxa padrão do chip, pelos GPIOs 19 (RX do ESP32) e 18 (TX do ESP32); a UART não usa endereço. O chip opera de 2,7 V a 3,6 V (U-BLOX, 2010), e o protótipo o alimenta com 3,3 V. Em ambiente fechado, o receptor pode ficar sem posição, e nesse caso o monitoramento climático continua, como verificam os casos CT18 e CT19 da Seção 3.4.2. Nenhum requisito funcional usa a posição do GPS até aqui: a latitude e a longitude de cada refúgio vêm do cadastro na plataforma (RF011). Por isso, o GPS permanece em teste no protótipo, e o seu uso na solução ainda será definido. A pinagem completa está na Tabela 29.
+&emsp;O GPS NEO-6M é o receptor de posição do dispositivo. O módulo GY-GPS6MV2 usa o chip NEO-6M, da u-blox, que tem 50 canais, usa o sinal GPS L1, atualiza a posição em até 5 Hz e tem erro horizontal de 2,5 m com bom sinal (U-BLOX, 2010). Ele informa a latitude e a longitude ao ESP32 por UART, em sentenças NMEA a 9600 baud, que é a taxa padrão do chip, pelos GPIOs 19 (RX do ESP32) e 18 (TX do ESP32); a UART não usa endereço. O chip opera de 2,7 V a 3,6 V (U-BLOX, 2010), e o protótipo o alimenta com 3,3 V. Em ambiente fechado, o receptor pode ficar sem posição, e nesse caso o monitoramento climático continua, como verificam os casos CT18 e CT19 da Seção 3.4.2. Nenhum requisito funcional usa a posição do GPS até aqui: a latitude e a longitude de cada refúgio vêm do cadastro na plataforma (RF011). Por isso, o GPS permanece em teste no protótipo, e o seu uso na solução ainda será definido. A pinagem completa está na Tabela 31.
 
 #### Displays e LEDs
 
@@ -1015,9 +1016,9 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 #### Requisitos funcionais por bloco
 
-&emsp;Ligar cada bloco da Figura 12 aos requisitos funcionais da Seção 3.3.1 mostra ao SEMASA qual parte da solução responde por cada função e qual bloco verificar quando uma delas deixa de funcionar. A Tabela 11 faz essa ligação para os dez blocos do diagrama, com os mesmos nomes da figura. A rede Wi-Fi aparece na Figura 12 como ligação, e não como bloco, e por isso o RF008 está na linha do ESP32, que faz a conexão.
+&emsp;Ligar cada bloco da Figura 12 aos requisitos funcionais da Seção 3.3.1 mostra ao SEMASA qual parte da solução responde por cada função e qual bloco verificar quando uma delas deixa de funcionar. A Tabela 13 faz essa ligação para os dez blocos do diagrama, com os mesmos nomes da figura. A rede Wi-Fi aparece na Figura 12 como ligação, e não como bloco, e por isso o RF008 está na linha do ESP32, que faz a conexão.
 
-<p align="center">Tabela 11 – Requisitos funcionais atendidos por cada bloco da arquitetura</p>
+<p align="center">Tabela 13 – Requisitos funcionais atendidos por cada bloco da arquitetura</p>
 
 | Bloco | Requisitos funcionais | Como o bloco atende |
 |---|---|---|
@@ -1034,15 +1035,15 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 <p align="center">Fonte: Autoria própria, com base na Figura 12 e na Seção 3.3.1.</p>
 
-&emsp;A Tabela 11 também mostra os requisitos que dependem de mais de um bloco. O RF003 passa pelo AHT10, que é a origem da falha, pelo ESP32, que a detecta, e pelas três saídas locais, que a indicam, e o RF005 depende do ESP32 e dessas mesmas saídas. O RF012 liga o ESP32, que envia a chave na conexão, o broker, que recebe essa conexão, e a plataforma, que valida a chave. O RF011 depende da plataforma, que guarda o cadastro, e do dashboard, que tem as telas para preenchê-lo. Os requisitos do dashboard e do app só mostram leituras reais quando a plataforma guarda o histórico (RF017), e por isso uma falha nela atinge as duas interfaces ao mesmo tempo. Os CT36–CT38 da Seção 3.4.4 demonstram a leitura física no dashboard; a exibição da leitura física no app ainda não tem evidência.
+&emsp;A Tabela 13 também mostra os requisitos que dependem de mais de um bloco. O RF003 passa pelo AHT10, que é a origem da falha, pelo ESP32, que a detecta, e pelas três saídas locais, que a indicam, e o RF005 depende do ESP32 e dessas mesmas saídas. O RF012 liga o ESP32, que envia a chave na conexão, o broker, que recebe essa conexão, e a plataforma, que valida a chave. O RF011 depende da plataforma, que guarda o cadastro, e do dashboard, que tem as telas para preenchê-lo. Os requisitos do dashboard e do app só mostram leituras reais quando a plataforma guarda o histórico (RF017), e por isso uma falha nela atinge as duas interfaces ao mesmo tempo. Os CT36–CT38 da Seção 3.4.4 demonstram a leitura física no dashboard; a exibição da leitura física no app ainda não tem evidência.
 
 &emsp;Os requisitos RF020 a RF025, da água no ponto de hidratação, não têm bloco na Figura 12. O TAPI os coloca como funcionalidade complementar, sujeita a estudo de viabilidade (SEMASA, 2026a), e o sensor de vazão YF-S201 que eles pedem está previsto como expansão na BOM (Seção 3.1.7), fora da configuração base. Se a viabilidade for confirmada, o RF020 a RF023 passam a depender de um bloco de sensor ligado ao ESP32, e o RF024 e o RF025 usam a plataforma e o dashboard que já estão na figura. Os outros 25 requisitos ativos estão ligados a pelo menos um bloco, e o GPS NEO-6M é o único bloco sem requisito, o que é coerente com o seu uso ainda em teste no protótipo.
 
 #### Requisitos não funcionais na arquitetura
 
-&emsp;Os requisitos não funcionais da Seção 3.3.3 dizem como a solução deve funcionar, e cada um depende de uma decisão tomada na arquitetura. A Tabela 12 liga cada RNF à decisão que o sustenta e ao bloco ou à ligação da Figura 12 em que ela fica, e registra o limite dessa decisão no protótipo atual. Com isso, o SEMASA vê quais qualidades já dependem só do dispositivo instalado no refúgio e quais ainda dependem da rede e da plataforma.
+&emsp;Os requisitos não funcionais da Seção 3.3.3 dizem como a solução deve funcionar, e cada um depende de uma decisão tomada na arquitetura. A Tabela 14 liga cada RNF à decisão que o sustenta e ao bloco ou à ligação da Figura 12 em que ela fica, e registra o limite dessa decisão no protótipo atual. Com isso, o SEMASA vê quais qualidades já dependem só do dispositivo instalado no refúgio e quais ainda dependem da rede e da plataforma.
 
-<p align="center">Tabela 12 – Decisões de arquitetura que sustentam cada requisito não funcional</p>
+<p align="center">Tabela 14 – Decisões de arquitetura que sustentam cada requisito não funcional</p>
 
 | RNF | Decisão de arquitetura, com o bloco ou a ligação | Limite no protótipo atual |
 |---|---|---|
@@ -1057,13 +1058,13 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 <p align="center">Fonte: Autoria própria, com base nas Seções 3.3.3 e 3.4.2 e no firmware do protótipo físico.</p>
 
-&emsp;A Tabela 12 separa as decisões já implementadas das qualidades ainda sem verificação suficiente. Os CT23 e CT24 confirmam conexão MQTT válida, publicação e registro das mensagens no servidor; o CT25 permanece parcial e o CT30 passou ao verificar a continuidade da informação local durante a indisponibilidade do servidor. Em 30/11, o CT31 registrou a recusa de credencial inválida, e o CT32, a publicação da falha do sensor. Ainda faltam, entre outros, o CT28 de consulta direta ao banco, a demonstração no dashboard, a conexão com TLS e as medições de desempenho, disponibilidade e instalação previstas na Seção 3.3.3.
+&emsp;A Tabela 14 separa as decisões já implementadas das qualidades ainda sem verificação suficiente. Os CT23 e CT24 confirmam conexão MQTT válida, publicação e registro das mensagens no servidor; o CT25 permanece parcial e o CT30 passou ao verificar a continuidade da informação local durante a indisponibilidade do servidor. Em 30/11, o CT31 registrou a recusa de credencial inválida, e o CT32, a publicação da falha do sensor. Ainda faltam, entre outros, o CT28 de consulta direta ao banco, a demonstração no dashboard, a conexão com TLS e as medições de desempenho, disponibilidade e instalação previstas na Seção 3.3.3.
 
 #### Ligações entre os elementos
 
-&emsp;A Tabela 13 reúne cada ligação do diagrama da Figura 12, com o meio, o protocolo, os pinos ou o endereço e o que trafega por ela. As ligações com fio entre o ESP32, os sensores, os displays e os LEDs estão montadas no protótipo físico, e os pinos seguem a Tabela 29 da Seção 3.4.2. A publicação por Wi-Fi e MQTT está implementada e foi registrada nos CT23 e CT24; o CT25 permanece parcial e o CT30 passou. A integração do dashboard com leituras reais ainda não tem evidência de ponta a ponta.
+&emsp;A Tabela 15 reúne cada ligação do diagrama da Figura 12, com o meio, o protocolo, os pinos ou o endereço e o que trafega por ela. As ligações com fio entre o ESP32, os sensores, os displays e os LEDs estão montadas no protótipo físico, e os pinos seguem a Tabela 31 da Seção 3.4.2. A publicação por Wi-Fi e MQTT está implementada e foi registrada nos CT23 e CT24; o CT25 permanece parcial e o CT30 passou. A integração do dashboard com leituras reais ainda não tem evidência de ponta a ponta.
 
-<p align="center">Tabela 13 – Ligações entre os elementos da arquitetura</p>
+<p align="center">Tabela 15 – Ligações entre os elementos da arquitetura</p>
 
 | Ligação (origem → destino) | Meio | Protocolo | Pinos ou endereço | O que trafega |
 |---|---|---|---|---|
@@ -1078,15 +1079,15 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 | Banco → dashboard | Pela rede | HTTPS pela API do Supabase | URL e chave pública configuradas no `.env` do dashboard | Última leitura, histórico, status dos devices e cadastros |
 | Banco → app | Pela rede | HTTPS pela API do Supabase | URL e chave pública configuradas no `.env` do app | Nível de conforto, temperatura, umidade e horário da leitura de cada refúgio |
 
-<p align="center">Fonte: Autoria própria, com base na Figura 12, na Tabela 29 e nos requisitos RF008 a RF019 e RNF06.</p>
+<p align="center">Fonte: Autoria própria, com base na Figura 12, na Tabela 31 e nos requisitos RF008 a RF019 e RNF06.</p>
 
-&emsp;A alimentação do dispositivo vem de uma entrada USB de 5 V no ESP32. O pino 3V3 do ESP32 alimenta o AHT10 e o GPS com 3,3 V, o pino 5V alimenta o LCD, e todos os módulos compartilham o mesmo GND (Tabela 29).
+&emsp;A alimentação do dispositivo vem de uma entrada USB de 5 V no ESP32. O pino 3V3 do ESP32 alimenta o AHT10 e o GPS com 3,3 V, o pino 5V alimenta o LCD, e todos os módulos compartilham o mesmo GND (Tabela 31).
 
 &emsp;Quando a rede Wi-Fi cai, as ligações com fio não são afetadas: o ESP32 continua lendo o AHT10, classificando o nível de conforto e atualizando o LCD, o OLED e os LEDs, de modo que a informação local segue disponível a quem está no refúgio. O que não chega à plataforma não aparece no dashboard como condição atual, e, quando a conexão volta, as leituras enviadas depois conservam o momento original da coleta (RN20). O teste previsto para o RNF04 verifica essa continuidade com o Wi-Fi desligado por 30 min no protótipo físico.
 
 #### Ganho para o SEMASA
 
-&emsp;Separar o dispositivo da rede e da plataforma traz três ganhos ao SEMASA. O primeiro é que o refúgio continua informando o nível de conforto no local mesmo sem Wi-Fi, porque a medição, a classificação e as saídas ficam no ESP32. O segundo é que cada bloco tem uma função e liga a requisitos conhecidos (Tabelas 11 e 12), o que permite achar o ponto a verificar quando uma função falha e trocar um componente, como o sensor ou o display, sem alterar o restante. O terceiro é que fica claro o estágio atual: o dispositivo publica no servidor local, que registra as leituras no banco, e o dashboard e o app possuem modo de consulta ao banco, além do modo com dados simulados (Seção 3.4.6). A evidência de leitura real aparecendo nas interfaces ainda precisa ser registrada.
+&emsp;Separar o dispositivo da rede e da plataforma traz três ganhos ao SEMASA. O primeiro é que o refúgio continua informando o nível de conforto no local mesmo sem Wi-Fi, porque a medição, a classificação e as saídas ficam no ESP32. O segundo é que cada bloco tem uma função e liga a requisitos conhecidos (Tabelas 13 e 14), o que permite achar o ponto a verificar quando uma função falha e trocar um componente, como o sensor ou o display, sem alterar o restante. O terceiro é que fica claro o estágio atual: o dispositivo publica no servidor local, que registra as leituras no banco, e o dashboard e o app possuem modo de consulta ao banco, além do modo com dados simulados (Seção 3.4.6). A evidência de leitura real aparecendo nas interfaces ainda precisa ser registrada.
 
 ### 3.3.6. Arquitetura do Protótipo(sprint 4)	
 
@@ -1098,19 +1099,19 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 #### Diagrama de blocos na visão de tecnologia
 
-&emsp;A Figura 13 mostra a arquitetura do protótipo na visão de tecnologia. Cada bloco traz o nome usado na Tabela 14, o modelo ou a tecnologia e a função no sistema, e cada ligação indica o meio, o protocolo e, quando existe, o pino ou o endereço. As linhas cheias indicam ligação física ou fluxo interno do servidor. As tracejadas indicam comunicação sem fio ou pela rede. O bloco de contorno tracejado reúne a alimentação pela tomada e pela bateria, que está no esquema elétrico, mas ainda não foi testada.
+&emsp;A Figura 13 mostra a arquitetura do protótipo na visão de tecnologia. Cada bloco traz o nome usado na Tabela 16, o modelo ou a tecnologia e a função no sistema, e cada ligação indica o meio, o protocolo e, quando existe, o pino ou o endereço. As linhas cheias indicam ligação física ou fluxo interno do servidor. As tracejadas indicam comunicação sem fio ou pela rede. O bloco de contorno tracejado reúne a alimentação pela tomada e pela bateria, que está no esquema elétrico, mas ainda não foi testada.
 
 &emsp;A Figura 13 detalha a Figura 12 com os componentes e protocolos da v04. A API HTTP e o broker MQTT rodam no mesmo servidor. A figura separa os fluxos de telemetria, consulta ao banco, administração e alertas.
 
 <p align="center">Figura 13 – Diagrama de blocos da arquitetura do protótipo na visão de tecnologia</p>
 <p align="center"><img src="assets/arquitetura/diagrama-blocos-tecnologia.png" alt="Arquitetura v04: ESP32 com AHT10, HC-SR04, GPS experimental, dois botões, LCD, OLED e LEDs. O servidor reúne broker MQTT, API HTTP e alertas por e-mail e push. O dashboard e o app consultam o Supabase." width="100%"></p>
-<p align="center">Fonte: Autoria própria, com base no firmware sprint-04_esp32_v04, no código de src/servidor e de src/web e na Tabela 14.</p>
+<p align="center">Fonte: Autoria própria, com base no firmware sprint-04_esp32_v04, no código de src/servidor e de src/web e na Tabela 16.</p>
 
 #### Componentes do protótipo
 
-&emsp;A Tabela 14 reúne os componentes da Figura 13. Os dados de catálogo descrevem as peças. Os pinos, os tempos e as regras de operação descrevem a v04.
+&emsp;A Tabela 16 reúne os componentes da Figura 13. Os dados de catálogo descrevem as peças. Os pinos, os tempos e as regras de operação descrevem a v04.
 
-<p align="center">Tabela 14 – Componentes do protótipo</p>
+<p align="center">Tabela 16 – Componentes do protótipo</p>
 
 | Componente | Descrição | Tipo |
 |---|---|---|
@@ -1141,15 +1142,15 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 &emsp;**Compilação de conferência.** Em 04/12/2026, a v04 compilou para ESP32 Dev Module (esp32:esp32:esp32) com Arduino CLI 1.4.1 e pacote esp32 3.3.11. A conferência usou Adafruit AHTX0 2.0.6, Adafruit BusIO 1.17.4, Adafruit Unified Sensor 1.1.15, Adafruit GFX Library 1.13.0, Adafruit SSD1306 2.5.17, LiquidCrystal I2C 1.1.2, TinyGPSPlus 1.0.3 e PubSubClient 2.8. A LiquidCrystal I2C declarou suporte a AVR e emitiu um aviso durante a compilação para ESP32. Esta conferência foi apenas de compilação. O passo de instalação das bibliotecas consta na Seção 3.1 do [Manual de Instruções](ManualDeInstrucoes.md).
 
-&emsp;A placa montada é uma ESP32 DevKit com o módulo ESP-32U, e o modelo comercial exato não foi registrado. Ela é diferente da ESP32-S3 DevKitC-1 prevista na BOM (SEM-102, Seção 3.1.7). Por isso, as especificações da Tabela 14 são as da família ESP32, e não as da ESP32-S3.
+&emsp;A placa montada é uma ESP32 DevKit com o módulo ESP-32U, e o modelo comercial exato não foi registrado. Ela é diferente da ESP32-S3 DevKitC-1 prevista na BOM (SEM-102, Seção 3.1.7). Por isso, as especificações da Tabela 16 são as da família ESP32, e não as da ESP32-S3.
 
 &emsp;O AHT10 tem dois limites que importam para o uso em refúgios. A faixa normal de umidade vai de 0% a 80%, e a exposição prolongada acima dela pode causar desvio temporário na leitura (ASAIR, [s.d.]). O manual do sensor também restringe o trabalho a temperaturas entre −40 °C e +80 °C (ASAIR, [s.d.]), que é a faixa usada pelo firmware para aceitar uma leitura.
 
-&emsp;O GPS montado é experimental. A configuração principal do protótipo usa o AHT10, o ESP32, o LCD, o OLED, os três LEDs, os dois botões e o cabo micro-USB. O HC-SR04 integra a v04 para controle da interface por presença, com teste físico pendente. A parte online inclui Wi-Fi, broker MQTT, API HTTP, Supabase, dashboard, app e alertas de manutenção. O cadastro da plataforma fornece a localização de cada refúgio (RF011). Quando o GPS tem posição válida, o firmware só a mostra no Monitor Serial. O CT19 registrou a ausência de dados úteis na UART com monitoramento climático mantido, e o CT18 e o CT22 seguem pendentes. A precisão de 2,5 m da Tabela 14 é um valor de catálogo, ainda não medido no protótipo. A Figura 13 identifica o bloco do GPS como experimento. Ele só passa à configuração principal se o grupo e o SEMASA decidirem usar a posição medida, por exemplo para conferir o local cadastrado, e se o CT18 e o CT22 forem executados.
+&emsp;O GPS montado é experimental. A configuração principal do protótipo usa o AHT10, o ESP32, o LCD, o OLED, os três LEDs, os dois botões e o cabo micro-USB. O HC-SR04 integra a v04 para controle da interface por presença, com teste físico pendente. A parte online inclui Wi-Fi, broker MQTT, API HTTP, Supabase, dashboard, app e alertas de manutenção. O cadastro da plataforma fornece a localização de cada refúgio (RF011). Quando o GPS tem posição válida, o firmware só a mostra no Monitor Serial. O CT19 registrou a ausência de dados úteis na UART com monitoramento climático mantido, e o CT18 e o CT22 seguem pendentes. A precisão de 2,5 m da Tabela 16 é um valor de catálogo, ainda não medido no protótipo. A Figura 13 identifica o bloco do GPS como experimento. Ele só passa à configuração principal se o grupo e o SEMASA decidirem usar a posição medida, por exemplo para conferir o local cadastrado, e se o CT18 e o CT22 forem executados.
 
-&emsp;A Tabela 15 resume a informação coletada por sensor, com a unidade, a faixa, a precisão, o intervalo de coleta e o destino de cada dado.
+&emsp;A Tabela 17 resume a informação coletada por sensor, com a unidade, a faixa, a precisão, o intervalo de coleta e o destino de cada dado.
 
-<p align="center">Tabela 15 – Informação coletada pelos sensores do protótipo</p>
+<p align="center">Tabela 17 – Informação coletada pelos sensores do protótipo</p>
 
 | Sensor | Grandeza | Unidade | Faixa | Precisão de catálogo | Coleta pelo ESP32 | Destino do dado |
 |---|---|---|---|---|---|---|
@@ -1168,15 +1169,15 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 &emsp;A solução não tem atuador. Um atuador age sobre o ambiente, como um ventilador ou uma válvula, e nenhum componente do protótipo altera a temperatura ou a umidade do refúgio. Os LEDs, o LCD e o OLED são saídas do ESP32, mas apenas apresentam informação às pessoas. Por isso, os LEDs estão classificados como sinalização visual, e as telas, como displays. O buzzer, que dava o aviso sonoro, existiu só na simulação da Sprint 1 (Seção 3.4.1) e saiu da solução na Sprint 2, junto com o RF007.
 
-&emsp;A Tabela 14 segue a montagem registrada no Manual de Instruções, e não a BOM da Seção 3.1.7, porque as duas descrevem configurações diferentes. O LCD 16×2, a protoboard, os fios jumper, o cabo USB e a antena não constam da BOM. Já a fonte de 12 V (SEM-201), o conversor LM2596 (SEM-109), o módulo carregador JL-1P (SEM-211) e a placa de circuito impresso (SEM-101) estão na BOM, mas não fazem parte da montagem. O módulo LoRa SX1276 (SEM-114) também fica fora da tabela, porque não tem montagem nem código.
+&emsp;A Tabela 16 segue a montagem registrada no Manual de Instruções, e não a BOM da Seção 3.1.7, porque as duas descrevem configurações diferentes. O LCD 16×2, a protoboard, os fios jumper, o cabo USB e a antena não constam da BOM. Já a fonte de 12 V (SEM-201), o conversor LM2596 (SEM-109), o módulo carregador JL-1P (SEM-211) e a placa de circuito impresso (SEM-101) estão na BOM, mas não fazem parte da montagem. O módulo LoRa SX1276 (SEM-114) também fica fora da tabela, porque não tem montagem nem código.
 
 &emsp;O dashboard e o app consultam o banco quando o endereço e a chave pública do Supabase estão configurados. Sem essa configuração, usam dados simulados. Os CT36 a CT38 registram leituras físicas e mudanças de estado no dashboard. A exibição de leitura física no app ainda não foi demonstrada.
 
 #### Função do microcontrolador
 
-&emsp;O ESP32 inicia os barramentos, os sensores, os botões e as saídas da v04. Depois lê sensores, monitora presença, mantém as conexões e publica por MQTT quando há rede e horário sincronizado. A Tabela 16 resume os intervalos e os testes associados.
+&emsp;O ESP32 inicia os barramentos, os sensores, os botões e as saídas da v04. Depois lê sensores, monitora presença, mantém as conexões e publica por MQTT quando há rede e horário sincronizado. A Tabela 18 resume os intervalos e os testes associados.
 
-<p align="center">Tabela 16 – Intervalos definidos no firmware do ESP32</p>
+<p align="center">Tabela 18 – Intervalos definidos no firmware do ESP32</p>
 
 | Tarefa | Intervalo | O que acontece | Caso de teste |
 |---|---|---|---|
@@ -1214,9 +1215,9 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 #### Displays e LEDs
 
-&emsp;O LCD 16×2 exibe texto por LiquidCrystal_I2C. O OLED SSD1306 desenha um rosto com Adafruit_SSD1306 e Adafruit_GFX. A Tabela 17 separa o comportamento da v04 das evidências registradas, inclusive as de versões anteriores.
+&emsp;O LCD 16×2 exibe texto por LiquidCrystal_I2C. O OLED SSD1306 desenha um rosto com Adafruit_SSD1306 e Adafruit_GFX. A Tabela 19 separa o comportamento da v04 das evidências registradas, inclusive as de versões anteriores.
 
-<p align="center">Tabela 17 – Conteúdo do LCD, do OLED e dos LEDs em cada nível e na falha do sensor</p>
+<p align="center">Tabela 19 – Conteúdo do LCD, do OLED e dos LEDs em cada nível e na falha do sensor</p>
 
 | Situação | LCD, primeira linha | LCD, segunda linha | OLED | LEDs | Caso de teste |
 |---|---|---|---|---|---|
@@ -1235,9 +1236,9 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 &emsp;Hoje, a interface local informa a condição, mas não diz o que a pessoa deve fazer com ela. O LCD mostra o nome do nível, o OLED mostra o rosto e os LEDs mostram a cor, e quem não conhece a escala precisa decidir sozinho se fica, se procura água ou se pede ajuda. A RN04 pede que, nos níveis de atenção e grave, a interface local apresente orientações sobre sombra, hidratação e redução da exposição ao calor, e o RF006, que trata disso no display, continua planejado. O app já mostra uma orientação curta por nível, guardada no pacote compartilhado de src/web, com os textos "Pode ficar aqui.", "Beba água. Fique na sombra." e "Fique em local fresco. Passou mal? Ligue 192." (RN30).
 
-&emsp;A proposta para o dispositivo é usar as mesmas orientações do app, para que a pessoa receba a mesma mensagem no refúgio e no celular. Como a segunda linha do LCD tem 16 colunas e o firmware escreve sem acentos, cada orientação foi dividida em frases de até 15 caracteres, que se alternam com o nome do nível a cada ciclo de 2 s. A Tabela 18 mostra a proposta para cada situação. Ela ainda não está no firmware, e os textos precisam ser validados com o SEMASA e com a Secretaria de Saúde antes do uso em ambiente real, como pede a RN04. A orientação não é alerta oficial (RN06).
+&emsp;A proposta para o dispositivo é usar as mesmas orientações do app, para que a pessoa receba a mesma mensagem no refúgio e no celular. Como a segunda linha do LCD tem 16 colunas e o firmware escreve sem acentos, cada orientação foi dividida em frases de até 15 caracteres, que se alternam com o nome do nível a cada ciclo de 2 s. A Tabela 20 mostra a proposta para cada situação. Ela ainda não está no firmware, e os textos precisam ser validados com o SEMASA e com a Secretaria de Saúde antes do uso em ambiente real, como pede a RN04. A orientação não é alerta oficial (RN06).
 
-<p align="center">Tabela 18 – Proposta de orientação na interface local por situação</p>
+<p align="center">Tabela 20 – Proposta de orientação na interface local por situação</p>
 
 | Situação | O que a interface mostra hoje | Orientação proposta na segunda linha do LCD | O que se espera da pessoa |
 |---|---|---|---|
@@ -1246,7 +1247,7 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 | Grave | GRAVE, rosto triste e LED vermelho | FIQUE NO FRESCO, alternando com PASSOU MAL? 192 | Procurar um lugar fresco e ligar para o SAMU se passar mal |
 | Falha do sensor | FALHA SENSOR, rosto com olhos em X e LED amarelo piscando | SEM MEDICAO | Saber que o dispositivo não está medindo e não tomar a tela como condição atual |
 
-<p align="center">Fonte: Autoria própria, com base na RN04, na RN06, na RN30, no arquivo src/web/compartilhado/src/regras.ts e na Tabela 17.</p>
+<p align="center">Fonte: Autoria própria, com base na RN04, na RN06, na RN30, no arquivo src/web/compartilhado/src/regras.ts e na Tabela 19.</p>
 
 &emsp;A proposta não muda o OLED nem os LEDs, que continuam a mostrar o nível pelo rosto e pela cor. Assim, a cor nunca é o único sinal, porque o nome do nível, o rosto e a orientação aparecem juntos. Quando o firmware passar a mostrar a orientação, o CT12, do nível de atenção, e o CT14 e o CT15, do nível grave, precisam registrar também o texto da segunda linha do LCD.
 
@@ -1270,9 +1271,9 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 #### Ligações e protocolos
 
-&emsp;A Tabela 19 detalha as ligações da Figura 13, do circuito às interfaces web. A protoboard e os jumpers servem de suporte às ligações físicas.
+&emsp;A Tabela 21 detalha as ligações da Figura 13, do circuito às interfaces web. A protoboard e os jumpers servem de suporte às ligações físicas.
 
-<p align="center">Tabela 19 – Ligações da arquitetura do protótipo na visão de tecnologia</p>
+<p align="center">Tabela 21 – Ligações da arquitetura do protótipo na visão de tecnologia</p>
 
 | Ligação | Meio | Protocolo e parâmetros | Pino, endereço ou configuração | O que trafega |
 |---|---|---|---|---|
@@ -1302,9 +1303,9 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 &emsp;Os dois botões são lidos em nível alto quando pressionados. Os LEDs também são acionados em nível alto. O firmware envia um pulso de 10 µs no TRIG e mede o tempo do eco. A ligação física do ECHO depende de confirmação da proteção de nível.
 
-&emsp;Na parte sem fio, o ESP32 entra na rede Wi-Fi como cliente de um ponto de acesso e não cria uma rede própria. Depois de conectado, pede a data e a hora aos servidores pool.ntp.org e time.google.com, com o fuso de Brasília, e só publica depois que o relógio está acertado, porque cada leitura leva a data e a hora da coleta. Em seguida, abre uma conexão TCP com o broker e usa o MQTT 3.1.1. Nesse protocolo, quem envia publica a mensagem em um tópico, que é um nome de canal, e o broker a entrega a quem assinou esse tópico (OASIS, 2014). O ESP32 publica no tópico de leituras e assina o tópico de confirmação, e os dois levam o identificador do próprio dispositivo. A Tabela 20 mostra uma mensagem de cada sentido.
+&emsp;Na parte sem fio, o ESP32 entra na rede Wi-Fi como cliente de um ponto de acesso e não cria uma rede própria. Depois de conectado, pede a data e a hora aos servidores pool.ntp.org e time.google.com, com o fuso de Brasília, e só publica depois que o relógio está acertado, porque cada leitura leva a data e a hora da coleta. Em seguida, abre uma conexão TCP com o broker e usa o MQTT 3.1.1. Nesse protocolo, quem envia publica a mensagem em um tópico, que é um nome de canal, e o broker a entrega a quem assinou esse tópico (OASIS, 2014). O ESP32 publica no tópico de leituras e assina o tópico de confirmação, e os dois levam o identificador do próprio dispositivo. A Tabela 22 mostra uma mensagem de cada sentido.
 
-<p align="center">Tabela 20 – Mensagens MQTT enviadas e recebidas pelo ESP32</p>
+<p align="center">Tabela 22 – Mensagens MQTT enviadas e recebidas pelo ESP32</p>
 
 | Item | Mensagem enviada, com a leitura | Mensagem recebida, com a confirmação |
 |---|---|---|
@@ -1328,9 +1329,9 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 #### Interação completa, do botão ao dashboard
 
-&emsp;A Tabela 21 reúne evidências de execuções diferentes. O CT27 registrou o acionamento e a publicação antecipada. Os CT36 a CT38 registraram leitura e atualização no dashboard.
+&emsp;A Tabela 23 reúne evidências de execuções diferentes. O CT27 registrou o acionamento e a publicação antecipada. Os CT36 a CT38 registraram leitura e atualização no dashboard.
 
-<p align="center">Tabela 21 – Interação do botão de envio ao dashboard</p>
+<p align="center">Tabela 23 – Interação do botão de envio ao dashboard</p>
 
 | Passo | Quem age | O que acontece | Onde se observa | Evidência |
 |---|---|---|---|---|
@@ -1344,9 +1345,9 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 #### Responsável por cada função
 
-&emsp;Cada função do protótipo tem um bloco responsável, ou seja, a parte da Figura 13 que executa aquela função e que deve ser verificada quando ela falha. A Tabela 22 reúne as funções, o bloco responsável, o que ainda depende de outro bloco e a situação de cada uma. As quatro últimas linhas tratam das interfaces web e dizem o que já usa uma leitura do protótipo físico e o que ainda precisa ser demonstrado.
+&emsp;Cada função do protótipo tem um bloco responsável, ou seja, a parte da Figura 13 que executa aquela função e que deve ser verificada quando ela falha. A Tabela 24 reúne as funções, o bloco responsável, o que ainda depende de outro bloco e a situação de cada uma. As quatro últimas linhas tratam das interfaces web e dizem o que já usa uma leitura do protótipo físico e o que ainda precisa ser demonstrado.
 
-<p align="center">Tabela 22 – Funções do protótipo, bloco responsável e situação</p>
+<p align="center">Tabela 24 – Funções do protótipo, bloco responsável e situação</p>
 
 | Função | Bloco responsável | Depende de | Situação |
 |---|---|---|---|
@@ -1354,7 +1355,7 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 | Validar a leitura e classificar o nível | ESP32 | AHT10 e faixas da RN02 | Confortável demonstrado no CT11 e atenção no CT12; grave pendente no CT14 e no CT15 |
 | Mostrar valores no LCD e o nível no LCD e no OLED | LCD e OLED | ESP32 | Demonstrada no CT11 e, na falha do sensor, no CT17 |
 | Sinalizar o nível pela cor | LEDs | ESP32 | Verde no CT11, amarelo no CT12 e pisca da falha no CT17 |
-| Orientar a pessoa | LCD, pela proposta da Tabela 18 | ESP32 e validação dos textos com o SEMASA | Proposta, fora do firmware |
+| Orientar a pessoa | LCD, pela proposta da Tabela 20 | ESP32 e validação dos textos com o SEMASA | Proposta, fora do firmware |
 | Pedir o envio imediato | Botão de envio | ESP32 e broker | Demonstrado no CT27 e no CT40 |
 | Reiniciar no local | Botão de reinício | ESP32, Wi-Fi e broker | Demonstrado no CT39 |
 | Ativar interface por presença | HC-SR04 e ESP32 | Proteção do ECHO a confirmar | Implementado. RF033 sem teste registrado |
@@ -1370,11 +1371,11 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 | Mostrar à população o refúgio mais próximo e a condição | App | Supabase | Demonstrada nos casos CT-A04 a CT-A09 do protótipo web, sem leitura do protótipo físico |
 | Levar uma leitura física até as telas | Broker, Supabase, dashboard e app em conjunto | Todos os blocos da rede | Dashboard demonstrado nos CT36–CT38; exibição da leitura física no app ainda sem evidência |
 
-<p align="center">Fonte: Autoria própria, com base na Figura 13, nas Tabelas 14, 17 e 21 e nos casos de teste das Seções 3.4.2 a 3.4.4.</p>
+<p align="center">Fonte: Autoria própria, com base na Figura 13, nas Tabelas 16, 19 e 23 e nos casos de teste das Seções 3.4.2 a 3.4.4.</p>
 
 &emsp;A tabela mostra onde a cadeia está completa e onde ainda falta prova. No dispositivo, a medição, a classificação, a exibição e a publicação têm evidência, e a orientação e a posição GPS válida seguem sem demonstração. Na rede, a leitura física chega ao broker e ao banco. O dashboard mostra leituras físicas nos CT36–CT38; a integração de ponta a ponta com o app ainda precisa ser demonstrada.
 
-&emsp;O texto desta seção, a Figura 13 e as Tabelas 14, 19 e 22 descrevem o mesmo conjunto de componentes, com o GPS como experimento e a alimentação pela tomada e pela bateria como prevista e não testada. O vídeo de explicação da arquitetura deve seguir essa mesma configuração e as mesmas limitações.
+&emsp;O texto desta seção, a Figura 13 e as Tabelas 16, 21 e 24 descrevem o mesmo conjunto de componentes, com o GPS como experimento e a alimentação pela tomada e pela bateria como prevista e não testada. O vídeo de explicação da arquitetura deve seguir essa mesma configuração e as mesmas limitações.
 
 ### 3.3.7. Arquitetura Refinada da Solução (sprint 5)	
 
@@ -1382,31 +1383,31 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 #### Pontos levantados nas avaliações da arquitetura
 
-&emsp;A Tabela 23 reúne os pontos levantados pelos professores nas avaliações da arquitetura das Sprints 3 e 4 e indica o ajuste feito para cada um. A avaliação da Sprint 3, sobre a Seção 3.3.5, trouxe seis pontos na avaliação do grupo e dois na avaliação individual, que pediu o GPS na arquitetura e a condição da RN02 com a palavra *ou*, e os ajustes foram feitos na Seção 3.3.6. A avaliação da Sprint 4, sobre a Seção 3.3.6 e o vídeo da arquitetura do protótipo, trouxe um ponto.
+&emsp;A Tabela 25 reúne os pontos levantados pelos professores nas avaliações da arquitetura das Sprints 3 e 4 e indica o ajuste feito para cada um. A avaliação da Sprint 3, sobre a Seção 3.3.5, trouxe seis pontos na avaliação do grupo e dois na avaliação individual, que pediu o GPS na arquitetura e a condição da RN02 com a palavra *ou*, e os ajustes foram feitos na Seção 3.3.6. A avaliação da Sprint 4, sobre a Seção 3.3.6 e o vídeo da arquitetura do protótipo, trouxe um ponto.
 
-<p align="center">Tabela 23 – Pontos levantados nas avaliações da arquitetura das Sprints 3 e 4 e ajustes realizados</p>
+<p align="center">Tabela 25 – Pontos levantados nas avaliações da arquitetura das Sprints 3 e 4 e ajustes realizados</p>
 
 | Origem | Ponto levantado | Ajuste realizado | Onde ver |
 |---|---|---|---|
-| Sprint 3, grupo | Incluir o botão e o caminho de volta da confirmação do servidor | O botão de envio, o botão de reinício e a confirmação publicada pelo broker no tópico do dispositivo entraram no diagrama e na lista de mensagens MQTT | Seção 3.3.6, Figura 13 e Tabela 20 |
-| Sprint 3, grupo | Percorrer uma interação completa, da ação do usuário à tela | A interação foi descrita em cinco passos, do aperto do botão de envio até a atualização da ficha no dashboard, cada passo com o caso de teste que o registra | Seção 3.3.6, Tabela 21 |
-| Sprint 3, grupo | Definir como a interface local orienta a pessoa | Foi proposta uma orientação por nível de conforto, separada do que o firmware já mostra. A orientação continua fora do firmware, até a validação dos textos com o SEMASA | Seção 3.3.6, Tabelas 18 e 22 |
-| Sprint 3, grupo | Esclarecer o papel do GPS | O GPS aparece como experimento. Ele não entra na classificação nem na telemetria, e a posição de cada refúgio vem do cadastro na plataforma (RF011) | Seção 3.3.6, Figura 13, Tabela 22 e texto sobre a função dos sensores |
-| Sprint 3, grupo | Deixar explícito o que as interfaces web já usam de leitura física | O dashboard mostra leituras do protótipo físico nos CT36 a CT38. O app usa os dados da plataforma, sem leitura do protótipo físico registrada | Seção 3.3.6, Tabela 22 |
-| Sprint 3, grupo | Dar a cada função um responsável e manter texto, vídeo e diagrama coerentes | Cada função recebeu um bloco responsável, a dependência e a situação. O texto, a Figura 13 e as tabelas descrevem os mesmos componentes e as mesmas limitações | Seção 3.3.6, Tabela 22 |
-| Sprint 3, individual | Mostrar o GPS na arquitetura | O receptor GPS NEO-6M está no diagrama de blocos e na tabela de componentes | Seção 3.3.5, Figura 12, e Seção 3.3.6, Tabela 14 |
-| Sprint 3, individual | Escrever a condição da RN02 com *ou* e citar o RNF03 como requisito de tempo de resposta | A RN02 define o nível grave pela temperatura maior ou igual a 32 °C ou pela umidade abaixo de 30%. O RNF03 aparece como o requisito de comportamento temporal, com o nível no display em até 3 s | Seção 3.3.2, RN02, e Seção 3.3.5, Tabela 12 |
-| Sprint 4, grupo | Manter a mesma versão do firmware na documentação e no vídeo da arquitetura | A arquitetura final se refere a uma única versão de firmware, a sprint-04_esp32_v04, no texto, na fonte da Figura 14 e nas fontes das Tabelas 24 e 26. A Seção 3.3.6 separa a gravação original da v04, usada nos ensaios, da compilação de conferência de 04/12/2026 | Seção 3.3.6, texto sobre as versões da gravação e da compilação, e Seção 3.3.7, Figura 14 e Tabelas 24 e 26 |
+| Sprint 3, grupo | Incluir o botão e o caminho de volta da confirmação do servidor | O botão de envio, o botão de reinício e a confirmação publicada pelo broker no tópico do dispositivo entraram no diagrama e na lista de mensagens MQTT | Seção 3.3.6, Figura 13 e Tabela 22 |
+| Sprint 3, grupo | Percorrer uma interação completa, da ação do usuário à tela | A interação foi descrita em cinco passos, do aperto do botão de envio até a atualização da ficha no dashboard, cada passo com o caso de teste que o registra | Seção 3.3.6, Tabela 23 |
+| Sprint 3, grupo | Definir como a interface local orienta a pessoa | Foi proposta uma orientação por nível de conforto, separada do que o firmware já mostra. A orientação continua fora do firmware, até a validação dos textos com o SEMASA | Seção 3.3.6, Tabelas 20 e 24 |
+| Sprint 3, grupo | Esclarecer o papel do GPS | O GPS aparece como experimento. Ele não entra na classificação nem na telemetria, e a posição de cada refúgio vem do cadastro na plataforma (RF011) | Seção 3.3.6, Figura 13, Tabela 24 e texto sobre a função dos sensores |
+| Sprint 3, grupo | Deixar explícito o que as interfaces web já usam de leitura física | O dashboard mostra leituras do protótipo físico nos CT36 a CT38. O app usa os dados da plataforma, sem leitura do protótipo físico registrada | Seção 3.3.6, Tabela 24 |
+| Sprint 3, grupo | Dar a cada função um responsável e manter texto, vídeo e diagrama coerentes | Cada função recebeu um bloco responsável, a dependência e a situação. O texto, a Figura 13 e as tabelas descrevem os mesmos componentes e as mesmas limitações | Seção 3.3.6, Tabela 24 |
+| Sprint 3, individual | Mostrar o GPS na arquitetura | O receptor GPS NEO-6M está no diagrama de blocos e na tabela de componentes | Seção 3.3.5, Figura 12, e Seção 3.3.6, Tabela 16 |
+| Sprint 3, individual | Escrever a condição da RN02 com *ou* e citar o RNF03 como requisito de tempo de resposta | A RN02 define o nível grave pela temperatura maior ou igual a 32 °C ou pela umidade abaixo de 30%. O RNF03 aparece como o requisito de comportamento temporal, com o nível no display em até 3 s | Seção 3.3.2, RN02, e Seção 3.3.5, Tabela 14 |
+| Sprint 4, grupo | Manter a mesma versão do firmware na documentação e no vídeo da arquitetura | A arquitetura final se refere a uma única versão de firmware, a sprint-04_esp32_v04, no texto, na fonte da Figura 14 e nas fontes das Tabelas 26 e 28. A Seção 3.3.6 separa a gravação original da v04, usada nos ensaios, da compilação de conferência de 04/12/2026 | Seção 3.3.6, texto sobre as versões da gravação e da compilação, e Seção 3.3.7, Figura 14 e Tabelas 26 e 28 |
 
 <p align="center">Fonte: Autoria própria, com base nas avaliações das Sprints 3 e 4 e nas Seções 3.3.2, 3.3.5, 3.3.6 e 3.3.7.</p>
 
 &emsp;Todos os pontos da Sprint 3 receberam um ajuste no documento. Dois deles ainda dependem de demonstração no protótipo: a orientação da interface local, que espera a validação dos textos pelo SEMASA, e a leitura do protótipo físico no app.
 
-&emsp;A avaliação da Sprint 4 reconheceu que a arquitetura passou a descrever os modelos, os protocolos, as conexões, os fluxos de dados e os limites do protótipo, e não pediu mudança nos blocos, nas ligações nem nos protocolos. O único ponto foi a dúvida sobre qual versão a documentação e o vídeo descrevem. Por isso, a arquitetura final cita uma única versão de firmware, e as mudanças feitas depois dela, como o pino de recepção do GPS e a separação entre a falha do sensor e a perda de comunicação no dashboard, aparecem com a data em que entraram. Para o SEMASA, isso garante que a Figura 14 e as Tabelas 24 a 26 descrevem a mesma versão do dispositivo usada nos ensaios da Sprint 4.
+&emsp;A avaliação da Sprint 4 reconheceu que a arquitetura passou a descrever os modelos, os protocolos, as conexões, os fluxos de dados e os limites do protótipo, e não pediu mudança nos blocos, nas ligações nem nos protocolos. O único ponto foi a dúvida sobre qual versão a documentação e o vídeo descrevem. Por isso, a arquitetura final cita uma única versão de firmware, e as mudanças feitas depois dela, como o pino de recepção do GPS e a separação entre a falha do sensor e a perda de comunicação no dashboard, aparecem com a data em que entraram. Para o SEMASA, isso garante que a Figura 14 e as Tabelas 26 a 28 descrevem a mesma versão do dispositivo usada nos ensaios da Sprint 4.
 
 #### Diagrama de blocos da arquitetura final
 
-&emsp;A Figura 14 mostra a arquitetura final do Solaris na visão de arquitetura. Ela parte da Figura 12, da Seção 3.3.5, e acrescenta o que entrou no protótipo depois dela: o sensor de presença HC-SR04, os botões de envio e de reinício, a confirmação que o servidor devolve ao dispositivo, o banco de dados Supabase e o alerta de manutenção por e-mail e push. Os blocos tracejados indicam o GPS, mantido como experimento, e a alimentação pela tomada e pela bateria, prevista e ainda sem teste. Os modelos, os pinos e os protocolos de cada ligação estão na Figura 13 e nas Tabelas 14 e 19, da Seção 3.3.6.
+&emsp;A Figura 14 mostra a arquitetura final do Solaris na visão de arquitetura. Ela parte da Figura 12, da Seção 3.3.5, e acrescenta o que entrou no protótipo depois dela: o sensor de presença HC-SR04, os botões de envio e de reinício, a confirmação que o servidor devolve ao dispositivo, o banco de dados Supabase e o alerta de manutenção por e-mail e push. Os blocos tracejados indicam o GPS, mantido como experimento, e a alimentação pela tomada e pela bateria, prevista e ainda sem teste. Os modelos, os pinos e os protocolos de cada ligação estão na Figura 13 e nas Tabelas 16 e 21, da Seção 3.3.6.
 
 <p align="center">Figura 14 – Diagrama de blocos da arquitetura final da solução</p>
 <p align="center"><img src="assets/arquitetura/diagrama-blocos-final.png" alt="Arquitetura final: no refúgio, o ESP32 recebe o AHT10, o HC-SR04, o GPS experimental e os botões, mostra o nível no LCD, no OLED e nos LEDs e troca leitura e confirmação por MQTT com o servidor do Solaris. O servidor grava no Supabase e alimenta o alerta de manutenção por e-mail e push. O dashboard e o app consultam o Supabase." width="70%"></p>
@@ -1418,13 +1419,13 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 &emsp;Os blocos da Figura 14 são os mesmos do protótipo descrito na Seção 3.3.6. Nenhum componente entrou ou saiu da montagem depois da versão sprint-04_esp32_v04 do firmware, que continua em uso. As mudanças da arquitetura final estão em dois pontos, que são o pino de recepção do GPS no firmware e a separação, no dashboard, entre a falha do sensor e a perda de comunicação. Os parágrafos a seguir descrevem cada bloco pela função, pela tecnologia e pela mudança em relação à Seção 3.3.6.
 
-&emsp;O dispositivo tem quatro entradas. O AHT10 mede a temperatura e a umidade do ar por I2C a cada 2 s e é a única base do nível de conforto da RN02. O HC-SR04 mede a distância a cada 100 ms e liga as telas e os LEDs de nível quando há uma pessoa a até 1 m, sem participar da classificação nem do envio. O GPS NEO-6M continua como experimento, com o bloco tracejado, porque o protótipo ainda não obteve uma posição válida, e a localização de cada refúgio vem do cadastro na plataforma (RF011). Em 04/12/2026, o firmware passou a receber os dados do GPS no GPIO 19, valor que a Tabela 19 já indicava, no lugar do GPIO 21 usado até então. Os botões de envio e de reinício são entradas digitais. O primeiro antecipa a publicação, com no mínimo 3 s entre dois envios, e o segundo reinicia o ESP32 no local.
+&emsp;O dispositivo tem quatro entradas. O AHT10 mede a temperatura e a umidade do ar por I2C a cada 2 s e é a única base do nível de conforto da RN02. O HC-SR04 mede a distância a cada 100 ms e liga as telas e os LEDs de nível quando há uma pessoa a até 1 m, sem participar da classificação nem do envio. O GPS NEO-6M continua como experimento, com o bloco tracejado, porque o protótipo ainda não obteve uma posição válida, e a localização de cada refúgio vem do cadastro na plataforma (RF011). Em 04/12/2026, o firmware passou a receber os dados do GPS no GPIO 19, valor que a Tabela 21 já indicava, no lugar do GPIO 21 usado até então. Os botões de envio e de reinício são entradas digitais. O primeiro antecipa a publicação, com no mínimo 3 s entre dois envios, e o segundo reinicia o ESP32 no local.
 
 &emsp;A alimentação usada em todos os testes é o cabo USB de 5 V, que também grava o firmware e leva as mensagens do Monitor Serial. A alimentação pela tomada e pela bateria aparece tracejada porque segue o esquema elétrico da Seção 3.3.6 e ainda não tem teste registrado. Ela continua na arquitetura final como a configuração prevista para o dispositivo funcionar no refúgio sem um computador ligado a ele.
 
 &emsp;O ESP32 concentra o processamento do dispositivo. Ele lê o AHT10 a cada 2 s, classifica o nível pelas faixas da RN02, controla as saídas conforme a presença, indica a falha do sensor e publica a última leitura a cada 30 s ou pelo botão de envio. A classificação acontece no próprio dispositivo, antes do envio, e por isso a interface local continua a funcionar quando a rede ou o servidor param, como registrou o CT30.
 
-&emsp;A interface local tem três saídas. O LCD 16×2 mostra a temperatura, a umidade e o nome do nível, o OLED mostra o rosto do nível e os LEDs verde, amarelo e vermelho repetem o nível pela cor. Na falha do AHT10, o LCD mostra FALHA SENSOR, o OLED mostra um rosto com olhos em X e o LED amarelo pisca a cada 400 ms. A orientação por nível proposta na Tabela 18 ainda não está no firmware e, por isso, não aparece na Figura 14.
+&emsp;A interface local tem três saídas. O LCD 16×2 mostra a temperatura, a umidade e o nome do nível, o OLED mostra o rosto do nível e os LEDs verde, amarelo e vermelho repetem o nível pela cor. Na falha do AHT10, o LCD mostra FALHA SENSOR, o OLED mostra um rosto com olhos em X e o LED amarelo pisca a cada 400 ms. A orientação por nível proposta na Tabela 20 ainda não está no firmware e, por isso, não aparece na Figura 14.
 
 &emsp;O servidor do Solaris é um único programa em Node.js com duas entradas. A primeira é o broker MQTT, construído com a biblioteca Aedes, que recebe as leituras, confere a chave de cada dispositivo no Supabase, valida a mensagem, grava a leitura e publica a confirmação no tópico do dispositivo. A segunda é a API HTTP, que atende o dashboard em uma única função, a de criar, alterar e excluir as contas de acesso ao painel, previstas na RN12. Essa função fica no servidor porque usa a chave secreta do Supabase, que não pode ir para o navegador. A chave de cada dispositivo não passa pela API: o dashboard a gera ou a revoga por funções do próprio Supabase, que só o perfil de administração pode executar, e a chave nova aparece uma única vez na tela.
 
@@ -1436,9 +1437,9 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 #### Ligações da arquitetura final
 
-&emsp;A Tabela 24 descreve as ligações da Figura 14, com o meio, o protocolo e o dado transportado em cada uma. Os pinos, os endereços e os parâmetros de cada protocolo estão na Tabela 19, da Seção 3.3.6, e nenhum deles mudou na arquitetura final, exceto o pino de recepção do GPS no firmware, que passou a coincidir com o da tabela.
+&emsp;A Tabela 26 descreve as ligações da Figura 14, com o meio, o protocolo e o dado transportado em cada uma. Os pinos, os endereços e os parâmetros de cada protocolo estão na Tabela 21, da Seção 3.3.6, e nenhum deles mudou na arquitetura final, exceto o pino de recepção do GPS no firmware, que passou a coincidir com o da tabela.
 
-<p align="center">Tabela 24 – Ligações da arquitetura final da solução</p>
+<p align="center">Tabela 26 – Ligações da arquitetura final da solução</p>
 
 | Ligação | Meio | Protocolo | Dado transportado |
 |---|---|---|---|
@@ -1457,15 +1458,15 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 | Supabase para o app | Pela internet | HTTPS, sem login | Refúgios e leituras disponíveis |
 | Dashboard para a API do servidor | Pela rede | HTTP no ambiente local e HTTPS na implantação | Cadastro, alteração e exclusão das contas de acesso ao painel |
 
-<p align="center">Fonte: Autoria própria, com base na Figura 14, na Tabela 19, no firmware sprint-04_esp32_v04 e no código de src/servidor e de src/web.</p>
+<p align="center">Fonte: Autoria própria, com base na Figura 14, na Tabela 21, no firmware sprint-04_esp32_v04 e no código de src/servidor e de src/web.</p>
 
 &emsp;Só a ligação entre o ESP32 e o servidor depende da rede Wi-Fi do refúgio. As ligações com fio ficam dentro do dispositivo, e as que passam pela internet usam HTTPS, que cifra os dados. A ligação MQTT do protótipo ainda usa a porta 1883, sem TLS, e por isso a chave do dispositivo passa sem proteção pela rede Wi-Fi, limitação descrita na Seção 3.3.6. Para o SEMASA, essa separação indica onde procurar a causa quando uma leitura não chega ao dashboard. Se as telas do dispositivo também param, a causa está no dispositivo. Se só o envio falha, a causa provável é a rede do refúgio. Se vários refúgios ficam sem leitura ao mesmo tempo, a causa provável está no servidor ou no banco.
 
 #### Requisitos funcionais na arquitetura final
 
-&emsp;Ligar cada requisito funcional a um bloco da arquitetura final mostra ao SEMASA qual parte da solução responde por cada função e qual parte verificar quando ela deixa de funcionar. A Tabela 25 relaciona cada requisito ativo da Seção 3.3.1 ao bloco da Figura 14 que o atende e à evidência registrada na RTM da Seção 3.3.4. Ela atualiza a Tabela 11, da Seção 3.3.5, com os blocos que entraram depois da Sprint 3 e com os requisitos RF033 a RF036, criados na Sprint 4. O RF007, retirado na Sprint 2, fica fora da tabela.
+&emsp;Ligar cada requisito funcional a um bloco da arquitetura final mostra ao SEMASA qual parte da solução responde por cada função e qual parte verificar quando ela deixa de funcionar. A Tabela 27 relaciona cada requisito ativo da Seção 3.3.1 ao bloco da Figura 14 que o atende e à evidência registrada na RTM da Seção 3.3.4. Ela atualiza a Tabela 13, da Seção 3.3.5, com os blocos que entraram depois da Sprint 3 e com os requisitos RF033 a RF036, criados na Sprint 4. O RF007, retirado na Sprint 2, fica fora da tabela.
 
-<p align="center">Tabela 25 – Requisitos funcionais, bloco responsável e evidência na arquitetura final</p>
+<p align="center">Tabela 27 – Requisitos funcionais, bloco responsável e evidência na arquitetura final</p>
 
 | Requisito funcional | Bloco responsável na Figura 14 | Evidência registrada na RTM |
 |---|---|---|
@@ -1474,7 +1475,7 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 | RF003 Detectar falha de leitura do sensor | AHT10, ESP32, LCD, OLED e LEDs | Wokwi CT09 e CT10; físico CT17 e CT32 |
 | RF004 Classificar o conforto térmico | ESP32 | Wokwi CT01 a CT06; físico CT11, no nível confortável, e CT12, no de atenção; CT13 a CT16 pendentes |
 | RF005 Exibir as leituras e o nível no local | ESP32, LCD, OLED e LEDs | Wokwi CT01 a CT06, CT09 e CT10; físico CT11, CT12, CT17, CT19 e CT20 |
-| RF006 Exibir orientações sobre o calor | LCD, pela proposta da Tabela 18 | Sem evidência, porque a orientação ainda não está no firmware |
+| RF006 Exibir orientações sobre o calor | LCD, pela proposta da Tabela 20 | Sem evidência, porque a orientação ainda não está no firmware |
 | RF008 Conectar à rede Wi-Fi | ESP32 | CT23; CT29 pendente |
 | RF009 Formatar as leituras para MQTT | ESP32 | CT24 e CT41 |
 | RF010 Publicar as leituras no broker | ESP32, botão de envio e servidor do Solaris | CT24, CT27, CT30, CT36, CT40 e CT41; CT25 parcial |
@@ -1502,17 +1503,17 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 <p align="center">Fonte: Autoria própria, com base na Figura 14 e nas Seções 3.3.1 e 3.3.4.</p>
 
-&emsp;Dos 35 requisitos ativos, 29 têm um bloco responsável na Figura 14. Todo bloco atende a pelo menos um requisito, exceto o GPS NEO-6M, mantido como experimento, e os dois blocos de alimentação, que sustentam os demais. Em relação à Tabela 11, quatro blocos novos passaram a responder por requisitos. O HC-SR04 atende o RF033, que liga as telas e os LEDs quando há uma pessoa diante do dispositivo. Os botões atendem o envio imediato do RF010 e o reinício no local do RF034. O alerta de manutenção, com o e-mail e o push, atende o RF035 e completa o RF019, porque o chamado que ele abre é o que a tela Manutenção do dashboard mostra. O Supabase, que a Tabela 11 reunia no bloco Plataforma, guarda o cadastro do RF011, a chave do RF012, o login do RF014 e o histórico do RF017.
+&emsp;Dos 35 requisitos ativos, 29 têm um bloco responsável na Figura 14. Todo bloco atende a pelo menos um requisito, exceto o GPS NEO-6M, mantido como experimento, e os dois blocos de alimentação, que sustentam os demais. Em relação à Tabela 13, quatro blocos novos passaram a responder por requisitos. O HC-SR04 atende o RF033, que liga as telas e os LEDs quando há uma pessoa diante do dispositivo. Os botões atendem o envio imediato do RF010 e o reinício no local do RF034. O alerta de manutenção, com o e-mail e o push, atende o RF035 e completa o RF019, porque o chamado que ele abre é o que a tela Manutenção do dashboard mostra. O Supabase, que a Tabela 13 reunia no bloco Plataforma, guarda o cadastro do RF011, a chave do RF012, o login do RF014 e o histórico do RF017.
 
-&emsp;Alguns requisitos têm bloco, mas ainda não têm evidência completa. O RF001 e o RF002 dependem dos casos de fronteira do protótipo físico, do CT13 ao CT16, que também faltam ao RF004. O RF006 depende de o firmware passar a mostrar a orientação da Tabela 18, depois que o SEMASA validar os textos, como pede a RN04. O RF033 está no firmware e não tem execução registrada. O RF008 espera o CT29, da queda do Wi-Fi, o RF017 espera o CT28, de consulta direta ao banco, e o RF035 tem o CT42 parcial, sem captura da entrega no celular. O RF036 só tem o teste automático da montagem do arquivo. Os requisitos do app, do RF026 ao RF032, foram verificados no protótipo web, e a exibição de uma leitura do protótipo físico no app continua sem demonstração.
+&emsp;Alguns requisitos têm bloco, mas ainda não têm evidência completa. O RF001 e o RF002 dependem dos casos de fronteira do protótipo físico, do CT13 ao CT16, que também faltam ao RF004. O RF006 depende de o firmware passar a mostrar a orientação da Tabela 20, depois que o SEMASA validar os textos, como pede a RN04. O RF033 está no firmware e não tem execução registrada. O RF008 espera o CT29, da queda do Wi-Fi, o RF017 espera o CT28, de consulta direta ao banco, e o RF035 tem o CT42 parcial, sem captura da entrega no celular. O RF036 só tem o teste automático da montagem do arquivo. Os requisitos do app, do RF026 ao RF032, foram verificados no protótipo web, e a exibição de uma leitura do protótipo físico no app continua sem demonstração.
 
-&emsp;Os requisitos RF020 a RF025, do ponto de hidratação, continuam sem bloco na Figura 14. O TAPI os coloca como funcionalidade complementar, sujeita a estudo de viabilidade (SEMASA, 2026a), e o sensor de vazão YF-S201 que eles pedem está previsto como expansão na BOM (Seção 3.1.7). Se a viabilidade for confirmada, o RF020 a RF023 passam a depender de um bloco de sensor ligado ao ESP32, e o RF024 e o RF025 usam o servidor, o Supabase e o dashboard que já estão na arquitetura final. Para o SEMASA, a Tabela 25 serve de lista de conferência antes da instalação em um refúgio: os requisitos com evidência do protótipo físico podem ser verificados no local, e os demais precisam do teste indicado antes de serem tratados como atendidos.
+&emsp;Os requisitos RF020 a RF025, do ponto de hidratação, continuam sem bloco na Figura 14. O TAPI os coloca como funcionalidade complementar, sujeita a estudo de viabilidade (SEMASA, 2026a), e o sensor de vazão YF-S201 que eles pedem está previsto como expansão na BOM (Seção 3.1.7). Se a viabilidade for confirmada, o RF020 a RF023 passam a depender de um bloco de sensor ligado ao ESP32, e o RF024 e o RF025 usam o servidor, o Supabase e o dashboard que já estão na arquitetura final. Para o SEMASA, a Tabela 27 serve de lista de conferência antes da instalação em um refúgio: os requisitos com evidência do protótipo físico podem ser verificados no local, e os demais precisam do teste indicado antes de serem tratados como atendidos.
 
 #### Requisitos não funcionais na arquitetura final
 
-&emsp;Os requisitos não funcionais da Seção 3.3.3 dizem como a solução deve funcionar, e cada um depende de uma decisão tomada na arquitetura. Para o SEMASA, saber qual decisão sustenta cada qualidade indica o que manter ao instalar um novo refúgio e o que ainda precisa de teste antes da operação. A Tabela 26 atualiza a Tabela 12, da Seção 3.3.5, com os blocos da Figura 14. O resultado medido é o mesmo registrado na Seção 3.3.3, e a última coluna indica o que ainda falta comprovar.
+&emsp;Os requisitos não funcionais da Seção 3.3.3 dizem como a solução deve funcionar, e cada um depende de uma decisão tomada na arquitetura. Para o SEMASA, saber qual decisão sustenta cada qualidade indica o que manter ao instalar um novo refúgio e o que ainda precisa de teste antes da operação. A Tabela 28 atualiza a Tabela 14, da Seção 3.3.5, com os blocos da Figura 14. O resultado medido é o mesmo registrado na Seção 3.3.3, e a última coluna indica o que ainda falta comprovar.
 
-<p align="center">Tabela 26 – Requisitos não funcionais, decisão da arquitetura final e resultado medido</p>
+<p align="center">Tabela 28 – Requisitos não funcionais, decisão da arquitetura final e resultado medido</p>
 
 | RNF | Decisão da arquitetura final | Resultado medido | Situação |
 |---|---|---|---|
@@ -1527,7 +1528,7 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 <p align="center">Fonte: Autoria própria, com base na Figura 14, na Seção 3.3.3, no firmware sprint-04_esp32_v04 e no código de src/servidor e de src/banco.</p>
 
-&emsp;Nenhum dos oito RNF aparece como atendido na Tabela 26, porque nenhum teve todos os critérios da Seção 3.3.3 executados. Cinco têm resultado parcial e três ainda não têm resultado medido. Em relação à Tabela 12, três decisões passaram a sustentar requisitos não funcionais. O alerta de manutenção leva ao RNF04 o aviso à gestão quando um refúgio para de enviar leituras. O Supabase leva ao RNF05 a chave guardada só como resumo e o acesso por perfil. O limite de tentativas e de mensagens do servidor também entra no RNF05, porque reduz o efeito de uma chave testada repetidas vezes ou de um dispositivo que envia mensagens demais.
+&emsp;Nenhum dos oito RNF aparece como atendido na Tabela 28, porque nenhum teve todos os critérios da Seção 3.3.3 executados. Cinco têm resultado parcial e três ainda não têm resultado medido. Em relação à Tabela 14, três decisões passaram a sustentar requisitos não funcionais. O alerta de manutenção leva ao RNF04 o aviso à gestão quando um refúgio para de enviar leituras. O Supabase leva ao RNF05 a chave guardada só como resumo e o acesso por perfil. O limite de tentativas e de mensagens do servidor também entra no RNF05, porque reduz o efeito de uma chave testada repetidas vezes ou de um dispositivo que envia mensagens demais.
 
 &emsp;Os limites conhecidos da arquitetura final estão na ligação com o dispositivo e no registro dos acessos. A ligação MQTT usa a porta 1883, sem TLS, e a chave do dispositivo passa sem cifra pela rede Wi-Fi do refúgio. O servidor do Solaris já aceita TLS na porta 8883 e só inicia sem cifra quando a configuração permite isso para teste, mas o firmware ainda usa um cliente de rede sem TLS. Enquanto essa troca não for feita, o terceiro teste do RNF05 não passa. O registro de acessos ao dashboard tem tabela no Supabase, mas nenhum programa grava os logins, e por isso o quarto teste do RNF05 também não passaria. O firmware não guarda as leituras feitas sem Wi-Fi e, depois da reconexão, volta a publicar a leitura do ciclo atual. A RN20 aceita esse comportamento, porque só exige o horário original quando uma leitura antiga é enviada, mas o histórico do refúgio fica sem os pontos do período sem rede.
 
@@ -1558,7 +1559,7 @@ Os limites usados nesta versão demonstrativa são: **confortável** quando a te
 
 #### Esquema elétrico completo da Sprint 1 (versão histórica)
 
-Além do circuito funcional demonstrado no Wokwi, o grupo elaborou na Sprint 1 um esquema elétrico completo para orientar a montagem física. A **Figura 16** registra essa versão, anterior à retirada do aviso sonoro e à troca do DHT22 pelo AHT10, e por isso não representa a configuração física atual, descrita nas Tabelas 28 e 29 da Seção 3.4.2. O esquema detalha a alimentação e os componentes da solução. Na alimentação pela rede, a fonte chaveada recebe 220 V~ da tomada e fornece 12 V; um conversor step-down LM2596 reduz essa tensão para 5 V. Como alternativa, uma bateria de 9 V alimenta um segundo step-down, também ajustado para 5 V (a BOM da Seção 3.1.7 passou a prever bateria de lítio 18650 com módulo carregador UPS). Uma chave seleciona entre as duas fontes, e uma chave geral liga ou desliga o circuito após essa seleção.
+Além do circuito funcional demonstrado no Wokwi, o grupo elaborou na Sprint 1 um esquema elétrico completo para orientar a montagem física. A **Figura 16** registra essa versão, anterior à retirada do aviso sonoro e à troca do DHT22 pelo AHT10, e por isso não representa a configuração física atual, descrita nas Tabelas 30 e 31 da Seção 3.4.2. O esquema detalha a alimentação e os componentes da solução. Na alimentação pela rede, a fonte chaveada recebe 220 V~ da tomada e fornece 12 V; um conversor step-down LM2596 reduz essa tensão para 5 V. Como alternativa, uma bateria de 9 V alimenta um segundo step-down, também ajustado para 5 V (a BOM da Seção 3.1.7 passou a prever bateria de lítio 18650 com módulo carregador UPS). Uma chave seleciona entre as duas fontes, e uma chave geral liga ou desliga o circuito após essa seleção.
 
 No circuito completo dessa versão, a parte de monitoramento incluía a ESP32-S3, o buzzer, três LEDs com resistores, o sensor DHT22 para temperatura e umidade relativa, o receptor GPS/GNSS GY-NEO6MV2 e o sensor de vazão YF-S201, destinado ao monitoramento do fluxo de água. O esquema também representava um display LCD TFT de 2,8 polegadas, cuja implementação dependeria de avaliar alimentação, interface, disponibilidade de pinos e integração com o firmware. O protótipo Wokwi documentado acima usa um LCD 20×4 por I2C. A etapa de alimentação por rede/bateria e as chaves do esquema completo não são simuladas no Wokwi. Na configuração atual, o buzzer saiu da solução e o sensor passou a ser o AHT10 (Seção 3.4.2).
 
@@ -1609,9 +1610,9 @@ As **Figuras 17 a 20** registram quatro situações complementares da tabela. A 
   <sup>Fonte: Autoria própria, captura do simulador Wokwi (2026).</sup>
 </div>
 
-Além das quatro capturas, os casos restantes foram executados no mesmo projeto Wokwi. A **Tabela 27** registra as entradas ajustadas e os resultados observados no Monitor Serial; para CT08 e CT10, também registra as mensagens de transição após a ação no botão. O CT03 foi repetido em 32,0 °C para verificar o limite exato, pois a captura da Figura 18 registra 32,4 °C.
+Além das quatro capturas, os casos restantes foram executados no mesmo projeto Wokwi. A **Tabela 29** registra as entradas ajustadas e os resultados observados no Monitor Serial; para CT08 e CT10, também registra as mensagens de transição após a ação no botão. O CT03 foi repetido em 32,0 °C para verificar o limite exato, pois a captura da Figura 18 registra 32,4 °C.
 
-<div align="center"><sub>Tabela 27 – Registros complementares de execução dos casos de teste no Wokwi</sub></div>
+<div align="center"><sub>Tabela 29 – Registros complementares de execução dos casos de teste no Wokwi</sub></div>
 
 | Caso | Entrada e ação executadas | Resultado observado no Monitor Serial | Verificação |
 |------|---------------------------|---------------------------------------|-------------|
@@ -1631,9 +1632,9 @@ Nesta versão, o código comanda LEDs, buzzer e LCD, mas não mede eletricamente
 
 #### Componentes e pinagem da montagem
 
-Na montagem física registrada em 06/11, a placa ESP32 DevKit está conectada ao sensor AHT10, ao receptor GPS GY-GPS6MV2 (GY-NEO6MV2), a três LEDs, a um OLED SSD1306 e a um LCD I2C 16×2. O modelo exato da placa não está identificado no registro, por isso esta seção descreve a placa como ESP32 DevKit e usa a pinagem do firmware anexado. O AHT10 e o LCD compartilham o barramento I2C nos GPIOs 22 e 23; o OLED usa um segundo barramento nos GPIOs 16 e 17; o GPS comunica pela UART nos GPIOs 19 e 18. A **Tabela 28** lista os componentes, e a **Tabela 29** registra a pinagem.
+Na montagem física registrada em 06/11, a placa ESP32 DevKit está conectada ao sensor AHT10, ao receptor GPS GY-GPS6MV2 (GY-NEO6MV2), a três LEDs, a um OLED SSD1306 e a um LCD I2C 16×2. O modelo exato da placa não está identificado no registro, por isso esta seção descreve a placa como ESP32 DevKit e usa a pinagem do firmware anexado. O AHT10 e o LCD compartilham o barramento I2C nos GPIOs 22 e 23; o OLED usa um segundo barramento nos GPIOs 16 e 17; o GPS comunica pela UART nos GPIOs 19 e 18. A **Tabela 30** lista os componentes, e a **Tabela 31** registra a pinagem.
 
-<div align="center"><sub>Tabela 28 – Componentes do protótipo físico offline</sub></div>
+<div align="center"><sub>Tabela 30 – Componentes do protótipo físico offline</sub></div>
 
 | Componente | Função | Interface | Alimentação | Observação |
 |------------|--------|-----------|-------------|------------|
@@ -1648,7 +1649,7 @@ Na montagem física registrada em 06/11, a placa ESP32 DevKit está conectada ao
 
 O AHT10 e o LCD dividem o mesmo barramento I2C nos GPIOs 22 (SDA) e 23 (SCL), com endereços distintos: 0x38 para o AHT10 e 0x27 ou 0x3F para o LCD. O OLED usa um barramento I2C separado nos GPIOs 16 (SDA) e 17 (SCL), com endereço 0x3C ou 0x3D. O GPS usa UART a 9600 baud: TX do módulo vai ao GPIO 19 (RX do ESP32) e RX do módulo ao GPIO 18 (TX do ESP32). O Monitor Serial opera a 115200 baud.
 
-<div align="center"><sub>Tabela 29 – Pinagem da montagem do protótipo físico</sub></div>
+<div align="center"><sub>Tabela 31 – Pinagem da montagem do protótipo físico</sub></div>
 
 | Sinal | Componente | Pino do ESP32 | Observação |
 |-------|------------|------------------|------------|
@@ -1668,7 +1669,7 @@ O AHT10 e o LCD dividem o mesmo barramento I2C nos GPIOs 22 (SDA) e 23 (SCL), co
 
 <div align="center"><sup>Fonte: Autoria própria (2026).</sup></div>
 
-O buzzer consta no protótipo Wokwi e no esquema completo, mas não aparece instalado nesta montagem física; por isso, os CTs físicos não registram saída sonora como componente executado. A **Figura 21** mostra a montagem energizada e a **Figura 22** a montagem desligada. Os vídeos das execuções dos CT11, CT17 e CT19 são relacionados após a Tabela 30.
+O buzzer consta no protótipo Wokwi e no esquema completo, mas não aparece instalado nesta montagem física; por isso, os CTs físicos não registram saída sonora como componente executado. A **Figura 21** mostra a montagem energizada e a **Figura 22** a montagem desligada. Os vídeos das execuções dos CT11, CT17 e CT19 são relacionados após a Tabela 32.
 
 <p align="center">Figura 21 – Protótipo físico energizado em 06/11, com ESP32, AHT10, GPS, OLED, LCD 16×2 e LEDs; o estado confortável é indicado nos displays e pelo LED verde.</p>
 <p align="center">
@@ -1686,9 +1687,9 @@ O buzzer consta no protótipo Wokwi e no esquema completo, mas não aparece inst
 
 Os casos abaixo especificam verificações reproduzíveis para a montagem offline. As entradas são lidas pelo AHT10; as saídas podem ser observadas nos LEDs, no LCD 16×2, no OLED e no Monitor Serial. No CT16, os limiares são verificados com leituras reais que cruzam cada faixa, sem exigir setpoints decimais exatos. A classificação segue a lógica do projeto: **CONFORTAVEL** quando a temperatura está abaixo de 29 °C e a umidade é igual ou superior a 40%; **ATENCAO** quando a temperatura é igual ou superior a 29 °C e menor que 32 °C, ou a umidade fica abaixo de 40%; e **GRAVE** quando a temperatura é igual ou superior a 32 °C ou a umidade fica abaixo de 30%. O estado grave tem precedência sobre atenção.
 
-CT11, CT12, CT17, CT19 e CT20 foram executados e têm registros audiovisuais relacionados após a Tabela 30. Os demais casos continuam como procedimentos planejados, sem resultado atribuído. No CT11, os displays mostram valores arredondados próximos aos do Serial e o mesmo estado confortável; a gravação alterna entre a montagem e o Monitor Serial, sem exibir todas as saídas no mesmo quadro. No CT17, a falha do AHT10 é sinalizada no OLED e pelo LED amarelo, e a sequência registra a retomada da leitura. No CT19, o Serial indica ausência de dados UART do GPS enquanto o monitoramento climático continua. Sem realimentação elétrica dos LEDs ou dos displays, o firmware não detecta se um componente de saída deixou de acender ou exibir; a única detecção é a presença do módulo LCD no barramento I2C.
+CT11, CT12, CT17, CT19 e CT20 foram executados e têm registros audiovisuais relacionados após a Tabela 32. Os demais casos continuam como procedimentos planejados, sem resultado atribuído. No CT11, os displays mostram valores arredondados próximos aos do Serial e o mesmo estado confortável; a gravação alterna entre a montagem e o Monitor Serial, sem exibir todas as saídas no mesmo quadro. No CT17, a falha do AHT10 é sinalizada no OLED e pelo LED amarelo, e a sequência registra a retomada da leitura. No CT19, o Serial indica ausência de dados UART do GPS enquanto o monitoramento climático continua. Sem realimentação elétrica dos LEDs ou dos displays, o firmware não detecta se um componente de saída deixou de acender ou exibir; a única detecção é a presença do módulo LCD no barramento I2C.
 
-<div align="center"><sub>Tabela 30 – Casos de teste do protótipo físico offline</sub></div>
+<div align="center"><sub>Tabela 32 – Casos de teste do protótipo físico offline</sub></div>
 
 | CT | Entradas previstas e objetivo | Pré-condição | Procedimento | Pós-condição e saídas esperadas |
 |----|-------------------------------|--------------|--------------|---------------------------------|
@@ -1741,15 +1742,15 @@ Após executar os testes, relacionar os resultados observados e as evidências d
 
 ### 3.4.3. Protótipo do Projeto com MQTT e I2C (sprint 3)	
 
-&emsp;Esta seção descreve os casos de uso e de teste previstos para o protótipo físico com comunicação MQTT e displays por I2C. O firmware da Sprint 3 acrescenta conexão Wi-Fi, horário obtido pela rede (NTP), publicação das leituras no servidor do Solaris, assinatura do tópico de confirmação do próprio dispositivo e um botão no GPIO 27. Ao ser pressionado, o botão pede o envio da leitura sem esperar os 30 s do envio periódico; o firmware respeita pelo menos 3 s entre publicações. Quando recebe uma confirmação, o callback registra a mensagem no Serial e o OLED mostra `SRV:OK` por 60 s. A recepção da confirmação foi registrada no Monitor Serial em 30/11, com a versão sprint-04_esp32_v04; a indicação no OLED, da Sprint 3, não foi observada na placa. Os casos descrevem a configuração necessária, a ação de quem opera o dispositivo e a resposta esperada. A numeração dos casos de teste continua a partir do CT23, após o CT22 registrado na Tabela 30.
+&emsp;Esta seção descreve os casos de uso e de teste previstos para o protótipo físico com comunicação MQTT e displays por I2C. O firmware da Sprint 3 acrescenta conexão Wi-Fi, horário obtido pela rede (NTP), publicação das leituras no servidor do Solaris, assinatura do tópico de confirmação do próprio dispositivo e um botão no GPIO 27. Ao ser pressionado, o botão pede o envio da leitura sem esperar os 30 s do envio periódico; o firmware respeita pelo menos 3 s entre publicações. Quando recebe uma confirmação, o callback registra a mensagem no Serial e o OLED mostra `SRV:OK` por 60 s. A recepção da confirmação foi registrada no Monitor Serial em 30/11, com a versão sprint-04_esp32_v04; a indicação no OLED, da Sprint 3, não foi observada na placa. Os casos descrevem a configuração necessária, a ação de quem opera o dispositivo e a resposta esperada. A numeração dos casos de teste continua a partir do CT23, após o CT22 registrado na Tabela 32.
 
 O firmware publica mensagens no tópico `solaris/dispositivos/<id>/leituras` e assina somente `solaris/dispositivos/<id>/confirmacao`. O servidor permite essa assinatura apenas para o próprio dispositivo e, após registrar ou reconhecer como duplicada uma leitura, publica um JSON com a situação e o horário da coleta. O callback do ESP32 registra a resposta recebida no Serial e, na versão da Sprint 3, mostra `SRV:OK` no OLED por 60 s quando a situação é `registrada` ou `duplicada`. A chegada da mensagem à placa foi registrada no Monitor Serial em 30/11, com a versão sprint-04_esp32_v04. Essa versão não mostra `SRV:OK`; por isso, a confirmação no OLED permanece sem evidência física.
 
 #### Configuração do ambiente
 
-&emsp;A Tabela 31 reúne a configuração que vale para todos os casos. Cada caso da seção seguinte parte dela e indica apenas o que muda. Os componentes e a pinagem da montagem são os das Tabelas 28 e 29 da Seção 3.4.2, e o botão do GPIO 27 é a única ligação acrescentada. O AHT10 e o LCD 16×2 dividem um barramento I2C, nos GPIOs 22 e 23, e o OLED usa um segundo barramento I2C, nos GPIOs 16 e 17. Como o firmware só publica a leitura depois de saber a data e a hora, a rede Wi-Fi precisa ter acesso à internet para o NTP. A chave do dispositivo e a senha da rede ficam no arquivo `mqtt_config.h`, que o Git ignora, e não aparecem na documentação nem nas evidências (RN21).
+&emsp;A Tabela 33 reúne a configuração que vale para todos os casos. Cada caso da seção seguinte parte dela e indica apenas o que muda. Os componentes e a pinagem da montagem são os das Tabelas 30 e 31 da Seção 3.4.2, e o botão do GPIO 27 é a única ligação acrescentada. O AHT10 e o LCD 16×2 dividem um barramento I2C, nos GPIOs 22 e 23, e o OLED usa um segundo barramento I2C, nos GPIOs 16 e 17. Como o firmware só publica a leitura depois de saber a data e a hora, a rede Wi-Fi precisa ter acesso à internet para o NTP. A chave do dispositivo e a senha da rede ficam no arquivo `mqtt_config.h`, que o Git ignora, e não aparecem na documentação nem nas evidências (RN21).
 
-<div align="center"><sub>Tabela 31 – Configuração base do ambiente dos casos de teste do protótipo com MQTT e I2C</sub></div>
+<div align="center"><sub>Tabela 33 – Configuração base do ambiente dos casos de teste do protótipo com MQTT e I2C</sub></div>
 
 | Item | Configuração necessária | Observação |
 |---|---|---|
@@ -1769,13 +1770,13 @@ O firmware publica mensagens no tópico `solaris/dispositivos/<id>/leituras` e a
 
 #### Casos de uso e de teste
 
-&emsp;A Tabela 32 reúne os procedimentos e resultados documentados para o protótipo físico. Todos os casos partem da configuração da Tabela 31, e cada linha indica o que muda no ambiente e na ação. Os níveis seguem a RN02: confortável quando a temperatura está abaixo de 29 °C e a umidade é de 40% ou mais, atenção a partir de 29 °C ou com umidade abaixo de 40%, e grave a partir de 32 °C ou com umidade abaixo de 30%. Entre os fluxos nominais, CT23, CT24 e CT27 passaram, CT25 passou parcialmente, e CT26 e CT28 estão pendentes. Entre as condições de falha dos CT29 a CT35, o CT30, o CT31 e o CT32 têm execução registrada: o CT30 e o CT32 passaram, o CT31 passou para a recusa da chave, com a conferência visual das telas pendente, e os demais permanecem pendentes. A assinatura do tópico de confirmação está implementada no firmware e autorizada pelo servidor, e a entrega da mensagem à placa foi registrada no Monitor Serial em 30/11, com a versão sprint-04_esp32_v04. Os CT27, CT30, CT31 e CT32 executados em 30/11, já na Sprint 4, têm o resultado registrado nesta seção, junto da definição de cada caso, e a consolidação dos resultados da Sprint 4 fica na Seção 3.4.4.
+&emsp;A Tabela 34 reúne os procedimentos e resultados documentados para o protótipo físico. Todos os casos partem da configuração da Tabela 33, e cada linha indica o que muda no ambiente e na ação. Os níveis seguem a RN02: confortável quando a temperatura está abaixo de 29 °C e a umidade é de 40% ou mais, atenção a partir de 29 °C ou com umidade abaixo de 40%, e grave a partir de 32 °C ou com umidade abaixo de 30%. Entre os fluxos nominais, CT23, CT24 e CT27 passaram, CT25 passou parcialmente, e CT26 e CT28 estão pendentes. Entre as condições de falha dos CT29 a CT35, o CT30, o CT31 e o CT32 têm execução registrada: o CT30 e o CT32 passaram, o CT31 passou para a recusa da chave, com a conferência visual das telas pendente, e os demais permanecem pendentes. A assinatura do tópico de confirmação está implementada no firmware e autorizada pelo servidor, e a entrega da mensagem à placa foi registrada no Monitor Serial em 30/11, com a versão sprint-04_esp32_v04. Os CT27, CT30, CT31 e CT32 executados em 30/11, já na Sprint 4, têm o resultado registrado nesta seção, junto da definição de cada caso, e a consolidação dos resultados da Sprint 4 fica na Seção 3.4.4.
 
-<div align="center"><sub>Tabela 32 – Casos de teste do protótipo físico com MQTT e I2C</sub></div>
+<div align="center"><sub>Tabela 34 – Casos de teste do protótipo físico com MQTT e I2C</sub></div>
 
 | CT | Configuração do ambiente | Ação do usuário | Resposta esperada do sistema | RF e RN | Resultado e evidência |
 |---|---|---|---|---|---|
-| CT23 | Configuração base (Tabela 31), com o servidor em execução e o ESP32 desligado. | Ligar o ESP32 pelo cabo USB e abrir o Monitor Serial a 115200 baud. | O Serial registra o início de cada componente, nesta ordem (`LCD 16x2 encontrado em 0x…`, `AHT10 inicializado em 0x38.` e `OLED encontrado em 0x…`), depois dois pares de linhas, em ordem que pode variar entre as execuções: `Wi-Fi conectado. IP: …` seguida de `Sincronizacao do relogio via NTP solicitada.`, e `Conectando ao broker MQTT <endereço>:1883` seguida de `Conectado ao broker MQTT.`. O terminal do servidor registra `<id> conectou`. | RF008 e RF012 | Passou para conexão Wi-Fi/MQTT com credencial válida. Evidências: [vídeo CT23](assets/prototipo-fisico/videos/CT-23.mp4), [trecho do Serial](outros/evidencias/prototipo-fisico/ct23-serial.txt) e [log do servidor](outros/evidencias/prototipo-fisico/ct23-ct24-servidor.txt). |
+| CT23 | Configuração base (Tabela 33), com o servidor em execução e o ESP32 desligado. | Ligar o ESP32 pelo cabo USB e abrir o Monitor Serial a 115200 baud. | O Serial registra o início de cada componente, nesta ordem (`LCD 16x2 encontrado em 0x…`, `AHT10 inicializado em 0x38.` e `OLED encontrado em 0x…`), depois dois pares de linhas, em ordem que pode variar entre as execuções: `Wi-Fi conectado. IP: …` seguida de `Sincronizacao do relogio via NTP solicitada.`, e `Conectando ao broker MQTT <endereço>:1883` seguida de `Conectado ao broker MQTT.`. O terminal do servidor registra `<id> conectou`. | RF008 e RF012 | Passou para conexão Wi-Fi/MQTT com credencial válida. Evidências: [vídeo CT23](assets/prototipo-fisico/videos/CT-23.mp4), [trecho do Serial](outros/evidencias/prototipo-fisico/ct23-serial.txt) e [log do servidor](outros/evidencias/prototipo-fisico/ct23-ct24-servidor.txt). |
 | CT24 | Configuração base, com o ESP32 conectado ao broker (CT23) e o AHT10 respondendo. | Manter o dispositivo ligado por pelo menos 2 min, sem alterar o ambiente, e registrar as linhas de publicação do Serial. | A cada 30 s o Serial mostra `MQTT publicado em solaris/dispositivos/<id>/leituras:` seguido de um JSON com `id`, `temperatura_c`, `umidade_pct`, `coletada_em` em ISO 8601 com fuso (`-03:00`) e `estado_operacional` igual a `em_operacao`. | RF009, RF010 e RF013; RN08 e RN24 | Passou para publicação em operação e registro no servidor. Evidências: [vídeo CT24](assets/prototipo-fisico/videos/CT-24.mp4), [trecho do Serial](outros/evidencias/prototipo-fisico/ct24-serial.txt) e [log do servidor](outros/evidencias/prototipo-fisico/ct23-ct24-servidor.txt). |
 | CT25 | Configuração base, com o ambiente em condição confortável (temperatura abaixo de 29 °C e umidade a partir de 40%) e o ESP32 publicando. | Comparar, no mesmo instante, o LCD, o OLED, o LED aceso e a última mensagem publicada no Serial. | O LCD e o OLED mostram temperatura e umidade compatíveis com a mensagem, considerando o arredondamento e o ciclo de leitura de 2 s, e o nível `CONFORTAVEL`. O LED verde fica aceso, e os outros dois, apagados. | RF004 e RF005; RN02 e RN03 | Passou em parte. O [vídeo atual do CT25](assets/prototipo-fisico/videos/CT-25.mp4) mostra LCD e OLED em estado confortável e o terminal com leitura registrada, mas não permite conferir todos os LEDs, o JSON completo e a simultaneidade. O [trecho do Monitor Serial](outros/evidencias/prototipo-fisico/ct25-serial.txt) pertence a uma execução anterior. |
 | CT26 | Configuração base, com o ESP32 publicando e a umidade em 30% ou mais. | Aquecer o AHT10, por exemplo com ar morno, até a temperatura ficar entre 29 °C e 32 °C. | O LCD e o OLED mostram `ATENCAO`, o LED amarelo fica aceso sem piscar, e a mensagem publicada em seguida traz `temperatura_c` entre 29 e 32 e `em_operacao`. | RF004, RF005 e RF010; RN02 | Pendente de execução e evidência física. |
@@ -1823,9 +1824,9 @@ O [trecho do Monitor Serial](outros/evidencias/prototipo-fisico/ct25-serial.txt)
 
 #### Configuração do ambiente
 
-&emsp;A Tabela 33 reúne as condições usadas nos testes. A senha da rede, as credenciais do broker e os segredos do banco não são registrados neste documento nem nas capturas.
+&emsp;A Tabela 35 reúne as condições usadas nos testes. A senha da rede, as credenciais do broker e os segredos do banco não são registrados neste documento nem nas capturas.
 
-<div align="center"><sub>Tabela 33 – Configuração base dos casos de teste do protótipo físico online</sub></div>
+<div align="center"><sub>Tabela 35 – Configuração base dos casos de teste do protótipo físico online</sub></div>
 
 | Item | Configuração necessária | Observação |
 |---|---|---|
@@ -1837,15 +1838,15 @@ O [trecho do Monitor Serial](outros/evidencias/prototipo-fisico/ct25-serial.txt)
 
 #### Casos de uso e de teste
 
-&emsp;A Tabela 34 descreve os passos e resultados. Os resultados observados estão separados das respostas esperadas para que a documentação não trate um comportamento apenas previsto como se já tivesse sido comprovado.
+&emsp;A Tabela 36 descreve os passos e resultados. Os resultados observados estão separados das respostas esperadas para que a documentação não trate um comportamento apenas previsto como se já tivesse sido comprovado.
 
-<div align="center"><sub>Tabela 34 – Casos de teste do protótipo físico integrado ao dashboard</sub></div>
+<div align="center"><sub>Tabela 36 – Casos de teste do protótipo físico integrado ao dashboard</sub></div>
 
 | CT | Configuração do ambiente | Ação do usuário | Resposta esperada do sistema | RF e RN | Resultado observado e evidência |
 |---|---|---|---|---|---|
-| CT36 | Configuração da Tabela 33, com o ESP32 conectado ao broker e o dashboard no modo banco. | Manter o protótipo publicando e consultar no dashboard a leitura mais recente do RC-90; comparar o horário com o banco e os valores com o LCD. | A leitura física deve ser gravada e exibida no dashboard com seu horário, estado atual e valores compatíveis com o LCD após arredondamento. O histórico deve incluir a leitura. | RF001, RF002, RF009, RF010, RF015 e RF017; RN01, RN05 e RN24. | **Passou com limitação:** a consulta somente de leitura ao banco encontrou 24,7 °C e 66,3% coletados e recebidos às 10:37:30 de 02/12. A Figura 25 mostra esses valores e “10:37” no cartão. No código, esse horário do cartão vem de `coletada_em`, formatado até o minuto; o cabeçalho “Atualizado às” usa `AGORA`, obtido do banco, e não indica recebimento nem horário de captura. A foto do LCD mostra outra amostra: 24,3 °C e 60% às 10:27, compatível com a leitura do banco desse horário, mas não é comparação simultânea com a captura das 10:37. O Monitor Serial não estava disponível. Evidência: [registro do teste](outros/evidencias/prototipo-fisico/dashboard-257-leituras-reais.md), [LCD da placa](outros/evidencias/prototipo-fisico/dashboard-257-lcd-da-placa.jpg), [detalhe do refúgio](outros/evidencias/prototipo-fisico/dashboard-257-detalhe-do-refugio.jpg) e consulta ao banco em 05/12/2026. |
-| CT37 | Configuração da Tabela 33, com o RC-90 online e uma leitura recente registrada. | Desligar a placa após a última publicação, aguardar cerca de 2 min e consultar o status do dispositivo e a última leitura no dashboard; depois religar a placa. | Sem novas mensagens, o dashboard deve indicar ausência de comunicação e marcar a última leitura como desatualizada, sem apresentá-la como atual. Depois de uma nova publicação, o estado deve voltar a online e a leitura deve voltar a ser atual. | RF015, RF018 e RF019; RN05, RN11 e RN24. | **Passou com limitação:** em 02/12, a ficha do RC-90 às 13:02 mostra ausência de comunicação e indica a última leitura das 13:00 como antiga. A [ficha após a retomada](outros/evidencias/prototipo-fisico/dashboard-257-dispositivo-rc90-online.jpg) mostra leitura recente às 13:04 e o [painel às 13:05](outros/evidencias/prototipo-fisico/dashboard-257-grafico-de-hoje.jpg) já mostra leitura atual. O [histórico do card #257](#vinculo-ct37-e-ct42) vincula essas capturas ao desligamento usado no #256. O instante em que a placa foi religada não foi registrado. |
-| CT38 | Configuração da Tabela 33, com o AHT10 enviando leituras periódicas e o dashboard aberto na ficha ou no histórico do RC-90. | Aproximar a mão do sensor para alterar a condição ao redor e acompanhar o painel por 10 min, sem recarregar manualmente a página. | As novas leituras devem chegar ao banco e atualizar automaticamente os valores e o horário no dashboard; o histórico deve refletir as novas amostras sem unir intervalos longos sem dados como se houvesse medição contínua. | RF001, RF002, RF015 e RF016; RN01, RN03 e RN24. | **Parcial:** a consulta ao banco confirma leituras variáveis no período, inclusive 24,7 °C e 66,3% às 10:37:30, e as capturas mostram valores e histórico. O registro relata mudança no painel sem recarga, mas as imagens estáticas não demonstram a sequência de atualização nem excluem recarga manual. A resposta à mão próxima do sensor também é uma observação do executor, não isolada pelas evidências disponíveis. Evidência: [registro do teste](outros/evidencias/prototipo-fisico/dashboard-257-leituras-reais.md), [gráfico do histórico](outros/evidencias/prototipo-fisico/dashboard-257-historico-grafico.jpg), [gráfico de hoje](outros/evidencias/prototipo-fisico/dashboard-257-grafico-de-hoje.jpg) e consulta ao banco. |
+| CT36 | Configuração da Tabela 35, com o ESP32 conectado ao broker e o dashboard no modo banco. | Manter o protótipo publicando e consultar no dashboard a leitura mais recente do RC-90; comparar o horário com o banco e os valores com o LCD. | A leitura física deve ser gravada e exibida no dashboard com seu horário, estado atual e valores compatíveis com o LCD após arredondamento. O histórico deve incluir a leitura. | RF001, RF002, RF009, RF010, RF015 e RF017; RN01, RN05 e RN24. | **Passou com limitação:** a consulta somente de leitura ao banco encontrou 24,7 °C e 66,3% coletados e recebidos às 10:37:30 de 02/12. A Figura 25 mostra esses valores e “10:37” no cartão. No código, esse horário do cartão vem de `coletada_em`, formatado até o minuto; o cabeçalho “Atualizado às” usa `AGORA`, obtido do banco, e não indica recebimento nem horário de captura. A foto do LCD mostra outra amostra: 24,3 °C e 60% às 10:27, compatível com a leitura do banco desse horário, mas não é comparação simultânea com a captura das 10:37. O Monitor Serial não estava disponível. Evidência: [registro do teste](outros/evidencias/prototipo-fisico/dashboard-257-leituras-reais.md), [LCD da placa](outros/evidencias/prototipo-fisico/dashboard-257-lcd-da-placa.jpg), [detalhe do refúgio](outros/evidencias/prototipo-fisico/dashboard-257-detalhe-do-refugio.jpg) e consulta ao banco em 05/12/2026. |
+| CT37 | Configuração da Tabela 35, com o RC-90 online e uma leitura recente registrada. | Desligar a placa após a última publicação, aguardar cerca de 2 min e consultar o status do dispositivo e a última leitura no dashboard; depois religar a placa. | Sem novas mensagens, o dashboard deve indicar ausência de comunicação e marcar a última leitura como desatualizada, sem apresentá-la como atual. Depois de uma nova publicação, o estado deve voltar a online e a leitura deve voltar a ser atual. | RF015, RF018 e RF019; RN05, RN11 e RN24. | **Passou com limitação:** em 02/12, a ficha do RC-90 às 13:02 mostra ausência de comunicação e indica a última leitura das 13:00 como antiga. A [ficha após a retomada](outros/evidencias/prototipo-fisico/dashboard-257-dispositivo-rc90-online.jpg) mostra leitura recente às 13:04 e o [painel às 13:05](outros/evidencias/prototipo-fisico/dashboard-257-grafico-de-hoje.jpg) já mostra leitura atual. O [histórico do card #257](#vinculo-ct37-e-ct42) vincula essas capturas ao desligamento usado no #256. O instante em que a placa foi religada não foi registrado. |
+| CT38 | Configuração da Tabela 35, com o AHT10 enviando leituras periódicas e o dashboard aberto na ficha ou no histórico do RC-90. | Aproximar a mão do sensor para alterar a condição ao redor e acompanhar o painel por 10 min, sem recarregar manualmente a página. | As novas leituras devem chegar ao banco e atualizar automaticamente os valores e o horário no dashboard; o histórico deve refletir as novas amostras sem unir intervalos longos sem dados como se houvesse medição contínua. | RF001, RF002, RF015 e RF016; RN01, RN03 e RN24. | **Parcial:** a consulta ao banco confirma leituras variáveis no período, inclusive 24,7 °C e 66,3% às 10:37:30, e as capturas mostram valores e histórico. O registro relata mudança no painel sem recarga, mas as imagens estáticas não demonstram a sequência de atualização nem excluem recarga manual. A resposta à mão próxima do sensor também é uma observação do executor, não isolada pelas evidências disponíveis. Evidência: [registro do teste](outros/evidencias/prototipo-fisico/dashboard-257-leituras-reais.md), [gráfico do histórico](outros/evidencias/prototipo-fisico/dashboard-257-historico-grafico.jpg), [gráfico de hoje](outros/evidencias/prototipo-fisico/dashboard-257-grafico-de-hoje.jpg) e consulta ao banco. |
 
 #### Diagramas de sequência UML
 
@@ -1926,7 +1927,7 @@ sequenceDiagram
 
 &emsp;Os dois botões da placa são as entradas booleanas do protótipo. O botão do GPIO 27 pede o envio imediato da leitura, e o botão do GPIO 14 reinicia o ESP32, para que a manutenção recupere o dispositivo no local sem desligar a alimentação. O CT27 da Seção 3.4.3 cobre um aperto simples do botão de envio. Os casos CT39 e CT40 continuam a numeração dos casos de teste e tratam do reinício pelo botão e de situações que uma pessoa provoca sem querer, como apertar o botão de envio várias vezes seguidas ou segurar um dos botões.
 
-&emsp;Os dois casos partem da configuração base da Seção 3.4.3 (Tabela 31), com três mudanças. O firmware é o sprint-04_esp32_v04, os dois botões ficam ligados entre o pino e o 3V3 (o de envio no GPIO 27 e o de reinício no GPIO 14), e o dispositivo é o RC-90, publicando no servidor do grupo em uma rede local de teste. Os dois foram executados em 30/11/2026, junto com o CT27, e o Monitor Serial e o terminal do servidor foram gravados no [registro do teste dos botões](outros/evidencias/prototipo-fisico/ct27-v04.md). Os horários citados são os do Monitor Serial, no horário de Brasília.
+&emsp;Os dois casos partem da configuração base da Seção 3.4.3 (Tabela 33), com três mudanças. O firmware é o sprint-04_esp32_v04, os dois botões ficam ligados entre o pino e o 3V3 (o de envio no GPIO 27 e o de reinício no GPIO 14), e o dispositivo é o RC-90, publicando no servidor do grupo em uma rede local de teste. Os dois foram executados em 30/11/2026, junto com o CT27, e o Monitor Serial e o terminal do servidor foram gravados no [registro do teste dos botões](outros/evidencias/prototipo-fisico/ct27-v04.md). Os horários citados são os do Monitor Serial, no horário de Brasília.
 
 ##### CT39, reinício pelo botão
 
@@ -2005,9 +2006,9 @@ sequenceDiagram
 
 #### Casos de teste de MQTT e dashboard
 
-&emsp;Os casos CT41 e CT42 acompanham uma leitura e uma falha de comunicação pela parte de rede do protótipo. O CT41 é o fluxo de sucesso, em que a leitura publicada é gravada e confirmada ao dispositivo. O CT42 é o fluxo de falha, em que o dispositivo para de se comunicar e a plataforma abre um chamado e aciona os canais de aviso (RF018, RF019, RF035 e RN34). Os dois partem da configuração base da Seção 3.4.3 (Tabela 31), com o firmware sprint-04_esp32_v04, o dispositivo RC-90 publicando a cada 30 s e o servidor do grupo em uma rede local de teste. Os horários são de Brasília. A Tabela 35 descreve os dois casos, e os resultados esperados foram escritos antes de cada execução.
+&emsp;Os casos CT41 e CT42 acompanham uma leitura e uma falha de comunicação pela parte de rede do protótipo. O CT41 é o fluxo de sucesso, em que a leitura publicada é gravada e confirmada ao dispositivo. O CT42 é o fluxo de falha, em que o dispositivo para de se comunicar e a plataforma abre um chamado e aciona os canais de aviso (RF018, RF019, RF035 e RN34). Os dois partem da configuração base da Seção 3.4.3 (Tabela 33), com o firmware sprint-04_esp32_v04, o dispositivo RC-90 publicando a cada 30 s e o servidor do grupo em uma rede local de teste. Os horários são de Brasília. A Tabela 37 descreve os dois casos, e os resultados esperados foram escritos antes de cada execução.
 
-<div align="center"><sub>Tabela 35 – Casos de teste de MQTT e dashboard</sub></div>
+<div align="center"><sub>Tabela 37 – Casos de teste de MQTT e dashboard</sub></div>
 
 | CT | Configuração do ambiente | Ação do usuário | Resposta esperada do sistema | RF e RN | Resultado e evidência |
 |---|---|---|---|---|---|
@@ -2275,9 +2276,9 @@ ESPRESSIF SYSTEMS. **ESP32 Series Datasheet**: versão 5.3. Xangai: Espressif Sy
 
 FIND COMP ELETRONICS BRAZIL. **Conector IEC C14 para painel, 250 V, 3 pinos**. [S.l.]: Find Comp Electronics Brazil, [s.d.]. Disponível em: https://www.findcomp.com.br/conector-iec-c14-para-painel-250v-3-pinos-adam-tech-iec-a-3. Acesso em: 22 out. 2026.
 
-IBGE. **Censo Demográfico 2022**: Tabela 4714 – População residente, área da unidade territorial e densidade demográfica. Rio de Janeiro: IBGE, 2022a. Disponível em: https://sidra.ibge.gov.br/tabela/4714. Acesso em: 21 out. 2026.
+IBGE. **Censo Demográfico 2022**: Tabela 4716 – População residente, área da unidade territorial e densidade demográfica. Rio de Janeiro: IBGE, 2022a. Disponível em: https://sidra.ibge.gov.br/tabela/4714. Acesso em: 21 out. 2026.
 
-IBGE. **Censo Demográfico 2022**: Tabela 9514 – População residente, por sexo, idade e forma de declaração da idade. Rio de Janeiro: IBGE, 2022b. Disponível em: https://sidra.ibge.gov.br/tabela/9514. Acesso em: 21 out. 2026.
+IBGE. **Censo Demográfico 2022**: Tabela 9516 – População residente, por sexo, idade e forma de declaração da idade. Rio de Janeiro: IBGE, 2022b. Disponível em: https://sidra.ibge.gov.br/tabela/9514. Acesso em: 21 out. 2026.
 
 INMET. Inmet emite alerta para onda de calor nos próximos dias. **Portal INMET**, Brasília, 8 nov. 2023. Disponível em: https://portal.inmet.gov.br/noticias/inmet-emite-alerta-para-onda-de-calor-nos-pr%C3%B3ximos-dias. Acesso em: 21 out. 2026.
 
@@ -2407,9 +2408,9 @@ Essa é uma equação diferencial, isto é, uma equação que liga a carga à su
 V_C(t) = V_0 \left(1 - e^{-t/\tau}\right), \qquad \tau = R_{eq} \, C
 ```
 
-Cada símbolo da equação tem um significado físico e uma unidade no Sistema Internacional (Tabela 36).
+Cada símbolo da equação tem um significado físico e uma unidade no Sistema Internacional (Tabela 38).
 
-<p align="center">Tabela 36 – Símbolos da equação da tensão no capacitor durante a carga</p>
+<p align="center">Tabela 38 – Símbolos da equação da tensão no capacitor durante a carga</p>
 
 | Símbolo | Significado | Unidade no SI |
 |---|---|---|
@@ -2440,9 +2441,9 @@ O valor de τ também diz se a carga é rápida ou lenta. Um resistor maior limi
 
 A inclinação da curva no início traz outra leitura de τ. Em *t* = 0, a corrente é *I*<sub>0</sub> = *V*<sub>0</sub> / *R*<sub>eq</sub> (LING; SANNY; MOEBS, 2016), e a tensão no capacitor sobe a uma taxa de *I*<sub>0</sub> / *C* = *V*<sub>0</sub> / τ. Se essa taxa inicial se mantivesse, o capacitor chegaria à tensão da fonte exatamente em *t* = τ (reta tracejada da Figura 35). A subida, porém, desacelera, e em τ a tensão está em 63,2%.
 
-A cada novo intervalo de τ, a diferença que ainda falta para a tensão da fonte cai para cerca de 36,8% (e<sup>−1</sup> ≈ 0,368) do que faltava antes, e a tensão passa de 63,2% em τ para 99,3% em 5τ (Tabela 37).
+A cada novo intervalo de τ, a diferença que ainda falta para a tensão da fonte cai para cerca de 36,8% (e<sup>−1</sup> ≈ 0,368) do que faltava antes, e a tensão passa de 63,2% em τ para 99,3% em 5τ (Tabela 39).
 
-<p align="center">Tabela 37 – Tensão no capacitor em múltiplos da constante de tempo</p>
+<p align="center">Tabela 39 – Tensão no capacitor em múltiplos da constante de tempo</p>
 
 | Tempo | Fração de *V*<sub>0</sub>, 1 − e<sup>−*t*/τ</sup> | *V*<sub>C</sub> com *V*<sub>0</sub> = 5 V |
 |---|---|---|
@@ -2462,9 +2463,9 @@ A equação de *V*<sub>C</sub>(*t*) parte de algumas hipóteses. A fonte mantém
 
 ### 6.2. Projeto e cálculo do circuito
 
-O projeto do circuito segue as condições do enunciado do Artefato de Física (INSTITUTO DE TECNOLOGIA E LIDERANÇA, 2025). O capacitor é de 2200 µF, o resistor *R*<sub>1</sub> é o valor atribuído a cada grupo, e a constante de tempo τ do circuito deve ficar em torno de 60 s, com margem de erro de 10 s para mais ou para menos. Ao grupo 3, a Tabela 1 do enunciado atribui *R*<sub>1</sub> = 82 kΩ. Falta definir o resistor *R*<sub>2</sub>, que deve ser um dos quatro valores da Tabela 2 do enunciado e o mais próximo do valor calculado (Tabela 38).
+O projeto do circuito segue as condições do enunciado do Artefato de Física (INSTITUTO DE TECNOLOGIA E LIDERANÇA, 2025). O capacitor é de 2200 µF, o resistor *R*<sub>1</sub> é o valor atribuído a cada grupo, e a constante de tempo τ do circuito deve ficar em torno de 60 s, com margem de erro de 10 s para mais ou para menos. Ao grupo 3, a Tabela 1 do enunciado atribui *R*<sub>1</sub> = 82 kΩ. Falta definir o resistor *R*<sub>2</sub>, que deve ser um dos quatro valores da Tabela 2 do enunciado e o mais próximo do valor calculado (Tabela 40).
 
-<p align="center">Tabela 38 – Dados de partida do projeto do circuito RC</p>
+<p align="center">Tabela 40 – Dados de partida do projeto do circuito RC</p>
 
 | Grandeza | Valor | Origem |
 |---|---|---|
@@ -2520,9 +2521,9 @@ O enunciado aceita τ entre 50 s e 70 s, e as resistências equivalentes dessa f
 
 #### 6.2.3. Escolha do R2 entre os valores disponíveis
 
-O enunciado pede o resistor da Tabela 2 que mais se aproxima do valor calculado, de 40,9 kΩ (INSTITUTO DE TECNOLOGIA E LIDERANÇA, 2025). Para cada candidato, a Tabela 39 mostra a diferença para o valor calculado, a resistência equivalente com *R*<sub>1</sub> = 82 kΩ e a constante de tempo resultante, obtida de τ = *R*<sub>eq</sub> · *C* com *C* = 2,2 × 10<sup>−3</sup> F.
+O enunciado pede o resistor da Tabela 2 que mais se aproxima do valor calculado, de 40,9 kΩ (INSTITUTO DE TECNOLOGIA E LIDERANÇA, 2025). Para cada candidato, a Tabela 41 mostra a diferença para o valor calculado, a resistência equivalente com *R*<sub>1</sub> = 82 kΩ e a constante de tempo resultante, obtida de τ = *R*<sub>eq</sub> · *C* com *C* = 2,2 × 10<sup>−3</sup> F.
 
-<p align="center">Tabela 39 – Comparação dos valores disponíveis de R2 com o valor calculado</p>
+<p align="center">Tabela 41 – Comparação dos valores disponíveis de R2 com o valor calculado</p>
 
 | *R*<sub>2</sub> | Diferença para 40,9 kΩ | *R*<sub>eq</sub> | τ | Diferença para 60 s | Dentro de 50 s a 70 s |
 |---|---|---|---|---|---|
@@ -2549,9 +2550,9 @@ Com ela, a constante de tempo teórica do circuito fica assim. A unidade sai em 
 \tau = R_{eq} \, C = 26\,430 \ \Omega \times 2{,}2 \times 10^{-3} \ \text{F} \approx 58{,}1 \ \text{s}
 ```
 
-Esse valor está 1,9 s abaixo dos 60 s do enunciado, uma diferença de 3,1%, e dentro da faixa de 50 s a 70 s (Tabela 40). Como *R*<sub>1</sub> e *R*<sub>2</sub> têm dois algarismos significativos, o resultado vale cerca de 58 s, e o terceiro algarismo é mantido para que os cálculos seguintes não acumulem arredondamento.
+Esse valor está 1,9 s abaixo dos 60 s do enunciado, uma diferença de 3,1%, e dentro da faixa de 50 s a 70 s (Tabela 42). Como *R*<sub>1</sub> e *R*<sub>2</sub> têm dois algarismos significativos, o resultado vale cerca de 58 s, e o terceiro algarismo é mantido para que os cálculos seguintes não acumulem arredondamento.
 
-<p align="center">Tabela 40 – Valores teóricos do circuito projetado</p>
+<p align="center">Tabela 42 – Valores teóricos do circuito projetado</p>
 
 | Grandeza | Valor |
 |---|---|
@@ -2594,9 +2595,9 @@ O grupo aguardou a descarga do capacitor antes de iniciar o ensaio. Em seguida, 
 
 A coleta ocorreu em 16 de novembro de 2026 durante uma única carga contínua do capacitor. O tempo foi acompanhado em um cronômetro de celular, e a tensão foi lida em um multímetro Minipa ET-1002 na faixa de tensão contínua, com resolução visual de 0,01 V. Antes da energização, o grupo aguardou a descarga e conferiu a tensão residual de 0,08 V. Essa leitura descreve a condição inicial e não integra os cinquenta pares da série, que começam aos 2,76 s.
 
-A Tabela 41 preserva os tempos efetivamente exibidos no cronômetro e as tensões observadas no multímetro. Foram selecionadas vinte leituras no primeiro minuto, vinte entre um e três minutos e dez entre três e cinco minutos, de modo a concentrar mais pontos no trecho em que a tensão muda mais rapidamente. Nenhuma linha foi interpolada, suavizada ou substituída por um valor teórico. O arquivo [dados-carga-rc.csv](outros/circuito-rc/dados-carga-rc.csv) conserva a mesma série em formato próprio para a geração dos gráficos.
+A Tabela 43 preserva os tempos efetivamente exibidos no cronômetro e as tensões observadas no multímetro. Foram selecionadas vinte leituras no primeiro minuto, vinte entre um e três minutos e dez entre três e cinco minutos, de modo a concentrar mais pontos no trecho em que a tensão muda mais rapidamente. Nenhuma linha foi interpolada, suavizada ou substituída por um valor teórico. O arquivo [dados-carga-rc.csv](outros/circuito-rc/dados-carga-rc.csv) conserva a mesma série em formato próprio para a geração dos gráficos.
 
-<p align="center">Tabela 41 – Tensão experimental do capacitor durante a carga do circuito RC</p>
+<p align="center">Tabela 43 – Tensão experimental do capacitor durante a carga do circuito RC</p>
 
 | N.º | Tempo real (s) | Tensão no capacitor (V) |
 |---:|---:|---:|
@@ -2653,7 +2654,7 @@ A Tabela 41 preserva os tempos efetivamente exibidos no cronômetro e as tensõe
 
 <p align="center">Fonte: Autoria própria, a partir das leituras do ensaio de 16 de novembro de 2026.</p>
 
-A conferência entre a Tabela 41 e o arquivo CSV não encontrou diferenças nos cinquenta pares. Os tempos crescem sem duplicações e as tensões aumentam durante toda a carga. A coluna de observações do arquivo permaneceu vazia porque nenhuma ocorrência foi associada às leituras selecionadas; ainda assim, nenhum ponto foi retirado da série. A primeira leitura não representa o instante zero, e a tensão da fonte não foi medida separadamente durante o ensaio. Essas condições devem ser mantidas na interpretação do gráfico e na comparação com a curva teórica.
+A conferência entre a Tabela 43 e o arquivo CSV não encontrou diferenças nos cinquenta pares. Os tempos crescem sem duplicações e as tensões aumentam durante toda a carga. A coluna de observações do arquivo permaneceu vazia porque nenhuma ocorrência foi associada às leituras selecionadas; ainda assim, nenhum ponto foi retirado da série. A primeira leitura não representa o instante zero, e a tensão da fonte não foi medida separadamente durante o ensaio. Essas condições devem ser mantidas na interpretação do gráfico e na comparação com a curva teórica.
 
 ### 6.5. Gráfico experimental
 
@@ -2683,9 +2684,9 @@ A curva aparece como uma linha contínua no mesmo gráfico dos 50 pontos medidos
 <p align="center"><img src="assets/anexos/circuito-rc-grafico-comparativo.svg" alt="Gráfico com 50 pontos azuis medidos e uma linha laranja da curva teórica; no início os pontos ficam sobre a curva, e depois ficam abaixo dela, chegando a 4,31 V aos 295 s enquanto a curva chega a 4,97 V" width="70%"></p>
 <p align="center">Fonte: Autoria própria, com os dados da coleta de 16 de novembro de 2026 e a equação de Ling, Sanny e Moebs (2016).</p>
 
-Nos primeiros segundos, os pontos ficam praticamente sobre a curva. A primeira leitura, de 0,28 V aos 2,76 s, fica 0,05 V acima do valor teórico, e as leituras até os 15 s ficam no máximo 0,12 V abaixo dele. A partir daí, todos os pontos ficam abaixo da curva, e a diferença cresce ao longo da carga. Ela chega a 0,41 V perto de 60 s e ao valor máximo de 0,69 V aos 178,27 s, e fica em 0,66 V na última leitura (Tabela 42).
+Nos primeiros segundos, os pontos ficam praticamente sobre a curva. A primeira leitura, de 0,28 V aos 2,76 s, fica 0,05 V acima do valor teórico, e as leituras até os 15 s ficam no máximo 0,12 V abaixo dele. A partir daí, todos os pontos ficam abaixo da curva, e a diferença cresce ao longo da carga. Ela chega a 0,41 V perto de 60 s e ao valor máximo de 0,69 V aos 178,27 s, e fica em 0,66 V na última leitura (Tabela 44).
 
-<p align="center">Tabela 42 – Tensão medida e tensão teórica em instantes da coleta</p>
+<p align="center">Tabela 44 – Tensão medida e tensão teórica em instantes da coleta</p>
 
 | Tempo (s) | Tensão medida (V) | Tensão teórica (V) | Diferença, medida menos teórica (V) |
 |---:|---:|---:|---:|
@@ -2722,7 +2723,7 @@ Ao usar 4,31 V, a última tensão registrada, a tensão-alvo passa a ser 2,75 V.
 \tau_{exp,4{,}31V} = 56{,}78 + \frac{2{,}753 - 2{,}72}{2{,}80 - 2{,}72}\left(59{,}78 - 56{,}78\right) \approx 58{,}0 \ \text{s}
 ```
 
-<p align="center">Tabela 43 – Estimativas da constante de tempo experimental</p>
+<p align="center">Tabela 45 – Estimativas da constante de tempo experimental</p>
 
 | Referência para a tensão final | Tensão-alvo | Leituras usadas na interpolação | τ experimental | Diferença para 58,1 s | Diferença percentual |
 |---|---:|---|---:|---:|---:|
