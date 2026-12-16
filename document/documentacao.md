@@ -1758,6 +1758,31 @@ O [trecho do Monitor Serial](outros/evidencias/prototipo-fisico/ct25-serial.txt)
 
 **Resultado do CT24.** Na execução limpa, o Serial publicou oito vezes em `solaris/dispositivos/RC-90/leituras`, entre 20:21:39 e 20:25:09 (horário local), com `estado_operacional` igual a `em_operacao`. O servidor registrou oito leituras do RC-90, entre 20:21:40 e 20:25:09. **Passou.** Evidências: vídeo `CT-24.mp4`, Serial (`ct24-serial.txt`) e log do servidor (`ct23-ct24-servidor.txt`). Ressalva: na publicação das 20:23:09, o Monitor Serial não exibe a chave de abertura `{`; o servidor recebeu e registrou a leitura normalmente.
 
+#### Situação por função
+
+&emsp;A Tabela 31-A resume, por função do protótipo, o que está implementado no firmware ou no servidor, o que foi testado e o que continua pendente, com base nos casos desta seção. A confirmação do servidor tem duas etapas distintas: a chegada da mensagem ao ESP32, registrada no Monitor Serial em 30/11 com a versão sprint-04_esp32_v04, e a indicação `SRV:OK` no OLED, que existe só na versão sprint-03_esp32_v03 e não foi observada na placa. Nas duas versões, o firmware considera confirmada qualquer mensagem do tópico de confirmação que contenha `registrada` ou `duplicada`, sem comparar o horário da coleta da confirmação com o da leitura publicada. A recusa de uma confirmação antiga, incompleta ou com conteúdo inadequado fica como pendência, sem caso de teste.
+
+<div align="center"><sub>Tabela 31-A – Situação por função do protótipo com MQTT e I2C</sub></div>
+
+| Função | Implementada | Testada | Pendente |
+|---|---|---|---|
+| Conexão ao Wi-Fi e ao broker com chave válida | Sim, na v03 e na v04 | CT23 passou (v03) | Nenhuma |
+| Publicação periódica a cada 30 s | Sim, na v03 e na v04 | CT24 passou (v03) | Nenhuma |
+| Exibição local coerente com a publicação (LCD, OLED e LEDs) | Sim, na v03 e na v04 | CT25 passou em parte | Gravação com LCD, OLED, LEDs e mensagem publicada no mesmo instante |
+| Nível de atenção nas saídas e na mensagem | Sim, na v03 e na v04 | CT26 não executado: projeto encerrado | Sem evidência física |
+| Envio imediato pelo botão, com debounce por software de 50 ms | Sim, na v03 e na v04 | CT27 passou (v04, 30/11) | Filtro físico do botão: não será feito, por decisão do grupo |
+| Chegada da confirmação do servidor ao ESP32 | Sim, na v03 e na v04 | Registrada no Monitor Serial em 30/11 (v04), nos CT27 e CT41 | Nenhuma |
+| Indicação `SRV:OK` no OLED | Só na v03; a v04 não mostra | Não observada na placa | Indicação no display sem evidência física |
+| Recusa de confirmação antiga, incompleta ou inadequada | Não: o firmware aceita qualquer mensagem com `registrada` ou `duplicada` | Sem caso de teste | Validação e teste da confirmação |
+| Gravação da leitura com os valores enviados | Sim, no servidor | CT28 não executado: projeto encerrado; conferida no CT41 (v04, 30/11, Seção 3.4.4) | Consulta no formato previsto no CT28 |
+| Exibição da leitura física no dashboard | Sim, no dashboard | CT36 e CT37 passaram com limitação e CT38 ficou parcial (Seção 3.4.4) | Ver a Tabela 34 |
+| Reconexão depois de o servidor ficar fora | Sim, na v03 e na v04 | CT30 passou (v03 e v04) | Reenvio das leituras do período sem servidor: não implementado |
+| Recusa da chave inválida | Sim, no servidor | CT31 passou para a recusa (v04) | Conferência visual das telas |
+| Sinalização e publicação da falha do sensor | Sim, na v03 e na v04 | CT32 passou (v04) | Medição do tempo de retorno |
+| Perda e volta do Wi-Fi, falta de internet, falta do `mqtt_config.h` e LCD desconectado | Sim, na v03 e na v04 | CT29, CT33, CT34 e CT35 não executados: projeto encerrado | Sem evidência física |
+
+<p align="center">Fonte: Autoria própria, com base nas Tabelas 31 e 32, nos resultados desta seção, na Seção 3.4.4 e nos firmwares sprint-03_esp32_v03 e sprint-04_esp32_v04.</p>
+
 ### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)
 
 &emsp;Esta seção registra a integração do protótipo físico com o servidor e o dashboard usando leituras reais do dispositivo RC-90. Os casos CT36 a CT38 verificam a leitura física no painel, a indicação de ausência de comunicação e a atualização automática do dashboard; foram executados em 02/12/2026 e têm registros e capturas na pasta de evidências. O CT36 confirma no banco a amostra exibida na captura do painel e compara separadamente a foto do LCD com a amostra das 10:27. O Monitor Serial não estava disponível. Os CT39 e CT40 documentam, respectivamente, o reinício pelo botão do GPIO 14 e os pedidos repetidos de envio pelo GPIO 27; ambos foram executados em 30/11/2026, com evidências próprias. Os CT41 e CT42 tratam da leitura confirmada ao dispositivo e do alerta de dispositivo sem comunicação.
