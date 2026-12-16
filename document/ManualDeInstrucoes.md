@@ -10,8 +10,6 @@
 
 ## 📋 Controle do Documento & Histórico de Revisões
 
-> **Orientação:** Esta tabela deve ser atualizada ao longo de todo o módulo a cada revisão realizada pelo grupo.
-
 | Data | Versão | Autor | Resumo da Atividade / Alterações |
 | :---: | :---: | :--- | :--- |
 | 18/11/2026 | 0.1 | Vito Giuliano Martins Pinheiro | Criação do manual a partir do template, com as Figuras 1 e 2, a Seção 1.1 (componentes do kit, o que não vem no kit e softwares) e a revisão contra o protótipo físico e a lista de materiais (Sprint 3) |
@@ -46,6 +44,13 @@
 | 04/12/2026 | 0.30 | Equipe Solaris | Card #274, US #109. Registro da compilação de conferência da v04 e das versões usadas. |
 | 04/12/2026 | 0.31 | William Junior dos Santos Maia | Identificação da Figura 9 como mockup simulado e orientação para localizar o diagnóstico atual na ficha do dispositivo. |
 | 05/12/2026 | 0.32 | Equipe Solaris | Card #274, US #109. Distinção entre o tempo de publicação e o intervalo cadastrado, atualização do estado dos alertas e registro das decisões pendentes de instalação. Remoção das notas internas de cronograma. |
+| 15/12/2026 | 0.33 | Kaylan Alexandre de Paula Sathler | Correções do feedback do Artefato 13: procedimento de conferência do pull-up do LCD; HC-SR04 fora da montagem de bancada, com testes de presença na Sprint 5; esquema de ligação, tabela de pinos e fotos por grupo de passos na Seção 2; tensão do OLED na Seção 2.3; nomes unificados (sensor de presença e botão de envio); remissões a casos de teste, cards e regras trocadas por texto explicativo; na Seção 6, critérios de troca, passo a passo de descarte e base legal (Decreto nº 10.240/2020 e Resolução CONAMA nº 401/2008); responsável pelo Solaris na Seção 5.8 |
+| 14/12/2026 | 0.34 | Arthur Augusto Proença Gonçalves | Card #311. Situação de cada componente na Tabela 1 (instalado, com teste pendente ou apenas previsto), nomes da legenda da Figura 1 alinhados à tabela e nota sobre a quantidade de fios jumper. |
+| 14/12/2026 | 0.35 | Arthur Augusto Proença Gonçalves | Card #312. Revisão da Seção 2: figuras citadas na montagem, diferenças em relação ao esquema elétrico, tensão e função da tela OLED e mensagens do GPS conforme o firmware v04. |
+| 15/12/2026 | 0.36 | Arthur Augusto Proença Gonçalves | Card #314. Revisão da Seção 4: separação entre configuração obrigatória e opcional, campos opcionais do servidor, códigos de recusa MQTT e mensagens do servidor conforme o código atual. |
+| 15/12/2026 | 0.37 | Arthur Augusto Proença Gonçalves | Card #315. Revisão da Seção 5: diferença entre falha de sensor e perda de comunicação, regras dos avisos automáticos, envio pelo botão sem conexão, códigos de recusa MQTT, alerta de bateria e exportação do histórico. |
+| 16/12/2026 | 0.38 | Arthur Augusto Proença Gonçalves | Card #316. Revisão da Seção 6: itens da bancada conferidos com a Tabela 1, passo a passo de desmontagem com todas as peças e diferença entre prazo documentado, envelhecimento documentado e prazo desconhecido. |
+| 16/12/2026 | 0.39 | Arthur Augusto Proença Gonçalves | Card #317. Conferência de figuras, tabelas, links e histórico: citação das Figuras 6 a 12 nos passos da montagem, posição e legenda da Figura 6 e correção de três remissões. |
 
 ---
 
@@ -53,19 +58,19 @@
 
 ### 1.1. Componentes Externos
 
-Esta seção identifica os componentes visíveis no protótipo físico, os itens previstos no esquema elétrico e o sensor de distância previsto no firmware v04. A **Figura 1** mostra a montagem fotografada, com cada peça identificada por um número. A **Tabela 1** descreve os itens numerados, suas quantidades e funções; ela também indica quando um item aparece apenas no esquema ou não consta na lista de materiais. A presença no esquema não comprova que a função elétrica foi testada. A **Tabela 2** lista os recursos externos necessários, e a **Tabela 3** os programas, serviços e equipamentos usados para acompanhar as leituras.
+Esta seção identifica os componentes visíveis no protótipo físico, os itens previstos no esquema elétrico e o sensor de presença previsto no firmware v04. A **Figura 1** mostra a montagem fotografada, com cada peça identificada por um número. A **Tabela 1** descreve os itens numerados, suas quantidades e funções; ela também indica quando um item aparece apenas no esquema ou não consta na lista de materiais. A presença no esquema não comprova que a função elétrica foi testada. A **Tabela 2** lista os recursos externos necessários, e a **Tabela 3** os programas, serviços e equipamentos usados para acompanhar as leituras.
 
-O Solaris mede a temperatura e a umidade do ar em um refúgio climático, diz se o ambiente está confortável, em atenção ou grave, e mostra isso no próprio dispositivo (telas e luzes) e, pela internet, no painel da prefeitura e no aplicativo da população. Na versão v04 do programa, as telas e as luzes só ligam quando alguém chega perto, percebido por um sensor de distância (item 21).
+O Solaris mede a temperatura e a umidade do ar em um refúgio climático, diz se o ambiente está confortável, em atenção ou grave, e mostra isso no próprio dispositivo (telas e luzes) e, pela internet, no painel da prefeitura e no aplicativo da população. Na versão v04 do programa, as telas e as luzes só ligam quando alguém chega perto, percebido pelo sensor de presença (item 21).
 
-A configuração reproduzida na bancada usa alimentação pelo cabo USB. O kit dessa configuração é formado pela placa ESP32 DevKit com módulo ESP-32U, AHT10, GPS em caráter experimental, LCD 16×2, OLED, três LEDs, três resistores de 220 Ω, duas protoboards de tamanho completo, cerca de vinte jumpers, cabo micro-USB e antena Wi-Fi. A versão v04 também documenta dois botões, de envio e de reinício, testados em 30/11, conforme os registros da Seção 3.4.3 da documentação. O HC-SR04 aparece encaixado na foto do CT32, mas a função de detecção de presença ainda não tem teste registrado. A fonte ligada à rede, as baterias, o comutador e os componentes associados à alimentação alternativa continuam separados como proposta ainda não validada.
+A configuração reproduzida na bancada usa alimentação pelo cabo USB. O kit dessa configuração é formado pela placa ESP32 DevKit com módulo ESP-32U, AHT10, GPS em caráter experimental, LCD 16×2, OLED, três LEDs, três resistores de 220 Ω, duas protoboards de tamanho completo, cerca de vinte jumpers, cabo micro-USB e antena Wi-Fi. A versão v04 também documenta dois botões, de envio e de reinício, testados em 30/11, conforme os registros da Seção 3.4.3 da documentação. O sensor de presença HC-SR04 aparece encaixado na foto de um teste de bancada (Figura 3), mas a função de detecção de presença será testada na Sprint 5. A fonte ligada à rede, as baterias, o comutador e os componentes associados à alimentação alternativa continuam separados como proposta ainda não validada.
 
 > ⚠️ **Aviso de segurança.** A configuração demonstrada usa somente o cabo USB. A entrada de 220 V e as baterias de lítio pertencem à configuração prevista no esquema e ainda não foram testadas. Não conecte nem manuseie essa parte sem validação prévia e supervisão de uma pessoa habilitada. Antes de qualquer intervenção na configuração demonstrada, desconecte o cabo USB. Esta lista descreve as peças para você reconhecê-las, e não é instrução para abrir, ligar ou modificar a parte elétrica.
 
-*Figura 1: Componentes do protótipo físico, numerados como na Tabela 1. O firmware lê o GPS pela UART, mas os testes registrados ainda não demonstraram uma posição válida. A legenda incorporada à fotografia que diz que o GPS está “ainda sem função” é anterior à versão atual do firmware. A entrada booleana (item 20) e o sensor ultrassônico (item 21) não estão visíveis nesta fotografia. A fonte de 5 V, o receptáculo de 220 V, as baterias 18650 e a chave ON-OFF do esquema elétrico também não aparecem nesta foto (veja a Figura 2).*
+*Figura 1: Componentes do protótipo físico, numerados como na Tabela 1. O firmware lê o GPS pela UART, mas os testes registrados ainda não demonstraram uma posição válida. Os botões (item 20) e o sensor de presença (item 21) não estão visíveis nesta fotografia. A fonte, o receptáculo de 220 V, as baterias 18650 e a chave ON-OFF do esquema elétrico também não aparecem nesta foto (veja a Figura 2).*
 ![Figura 1 - Componentes do kit do dispositivo, numerados de 1 a 15](assets/prototipo-fisico/fotos/figura-1-componentes-do-kit.jpeg)
 *Fonte: Autoria própria (2026), com fotografia do protótipo físico e marcações numéricas.*
 
-Os números de 1 a 15 da Tabela 1 são os mesmos da Figura 1. Os itens 16 a 19 aparecem no esquema elétrico, mas não na fotografia; a **Figura 2** mostra ilustrações genéricas desses componentes. Na **Figura 3**, aparece o sensor ultrassônico (item 21) encaixado na protoboard. A **Figura 4** mostra o botão de envio (item 20). A coluna "Na lista de materiais" indica como cada item aparece na configuração planejada da Seção 3.1.7.
+Os números de 1 a 15 da Tabela 1 são os mesmos da Figura 1. Os itens 16 a 19 aparecem no esquema elétrico, mas não na fotografia; a **Figura 2** mostra ilustrações genéricas desses componentes. Na **Figura 3**, aparece o sensor de presença (item 21) encaixado na protoboard. A **Figura 4** mostra o botão de envio (item 20). A coluna "Na lista de materiais" indica como cada item aparece na configuração planejada da Seção 3.1.7 da [documentação do projeto](documentacao.md).
 
 A coluna "Especificações" traz, quando se aplicam, três informações de cada peça:
 
@@ -73,47 +78,53 @@ A coluna "Especificações" traz, quando se aplicam, três informações de cada
 * **Interface:** o jeito como a peça se liga à placa e troca informação com ela. **I²C** e **UART** são tipos de ligação por poucos fios; **GPIO** é um pino de entrada ou saída da placa, indicado pelo número.
 * **Faixa de medição:** os valores mínimo e máximo que um sensor consegue medir.
 
+A coluna "Situação" separa o que está montado do que é apenas previsto:
+
+* **Instalado:** a peça está na montagem alimentada por USB, confirmada por foto ou por teste.
+* **Instalado; teste pendente:** a peça aparece na bancada, mas a função dela ainda não foi demonstrada em teste.
+* **Previsto; pendente:** a peça está no esquema elétrico, e a sua instalação no protótipo não foi confirmada.
+
 **Tabela 1: Componentes do protótipo físico e itens previstos no esquema elétrico**
 
-| Item | Componente | Qtd. | Para que serve | Especificações | Na lista de materiais |
-| :---: | :--- | :---: | :--- | :--- | :--- |
-| **1** | Placa ESP32 DevKit, com o módulo ESP-32U | 1 | É o "cérebro" do dispositivo: lê o sensor, decide o nível de conforto, comanda as telas e as luzes e envia os dados pelo Wi-Fi. **Tensão:** recebe 5 V pelo cabo USB (item 10) e trabalha com 3,3 V por dentro; o módulo ESP-32U aceita de 3,0 V a 3,6 V. **Interface:** Wi-Fi de 2,4 GHz (padrões 802.11 b/g/n); pinos de entrada e saída (GPIO), I²C e UART para falar com as outras peças; micro-USB para gravar o programa. Tem conector para antena externa (item 15). | SEM-102, mas a lista prevê outra placa (ESP32-S3) |
-| **2** | Sensor AHT10 | 1 | Mede a temperatura e a umidade do ar. | **Tensão:** 3,3 V (o sensor aceita de 1,8 V a 3,6 V). **Interface:** I²C, no endereço 0x38, pelos GPIO 22 e 23. **Faixa de medição:** de −40 °C a +85 °C (erro de ±0,3 °C) e de 0 % a 100 % de umidade (erro de ±2 %). | SEM-115 |
-| **3** | Módulo GPS GY-GPS6MV2, com antena | 1 | Pode fornecer a localização do dispositivo. O firmware lê os dados pela UART, mas os testes registrados ainda não demonstraram uma posição válida. | Chip NEO-6M; antena de cerâmica quadrada ligada ao módulo. **Tensão:** 3,3 V (o chip aceita de 2,7 V a 3,6 V). **Interface:** UART a 9600 baud (a velocidade da ligação), pelos GPIO 19 (a placa recebe) e 18 (a placa envia). | OPC-102 (opcional na lista) |
-| **4** | Tela LCD 16×2 | 1 | Escreve a temperatura, a umidade e o nível em texto (por exemplo, "CONFORTAVEL"). | 16 colunas e 2 linhas, fundo azul. **Tensão:** 5 V, ligada ao pino 5V da placa (o esquema elétrico v4 desenha 3,3 V, mas a montagem usa 5 V). **Interface:** I²C, por um pequeno módulo de 4 fios, no endereço 0x27 ou 0x3F, pelos GPIO 22 e 23 (os mesmos do sensor AHT10). | Não consta |
-| **5** | Tela OLED 0,96″ | 1 | Mostra somente o rosto associado ao nível. Em falha do AHT10, os olhos ficam em X. O LCD é a tela que mostra as leituras e o nome do nível. | 128 × 64 pontos; módulo de 4 pinos. **Tensão:** 3,3 V, ligada ao pino 3V3 da placa, como no esquema elétrico v4. **Interface:** I²C, no endereço 0x3C ou 0x3D, pelos GPIO 16 e 17. | SEM-116 |
-| **6** | LEDs de 5 mm: verde, amarelo e vermelho | 3 (1 de cada) | São as luzes de aviso: **verde** = confortável, **amarelo** = atenção (pisca quando o sensor falha) e **vermelho** = grave. | 5 mm. **Tensão:** acesos pela placa com 3,3 V, cada um com um resistor (item 7) no caminho. **Interface:** um pino de saída para cada cor: verde no GPIO 4, amarelo no GPIO 2 e vermelho no GPIO 15. | SEM-111 |
-| **7** | Resistores de 220 Ω | 3 | Protegem os LEDs: cada resistor limita a corrente de um LED para ele não queimar. | 220 ohms (Ω), ¼ W (o quanto de calor o resistor aguenta). Não tem interface: só fica no caminho da corrente de cada LED. | SEM-103 |
-| **8** | Protoboards | 2 | Placas cheias de furos onde as peças são encaixadas e ligadas sem solda. | Duas unidades de tamanho completo, com 63 colunas numeradas, unidas na montagem fotografada. Não têm tensão própria: apenas levam energia e sinais entre as peças. | Não constam (a lista prevê uma placa de circuito impresso) |
-| **9** | Fios jumper | cerca de 20 | Fios com ponta de encaixe que ligam as peças entre si e à protoboard. | Dois tipos: macho-macho e macho-fêmea. Não têm tensão própria: levam a energia e os sinais. | Não consta |
-| **10** | Cabo USB (micro-USB) | 1 | Alimenta a placa com 5 V e permite gravar o programa e ver as mensagens no computador. | **Tensão:** 5 V, vindos do computador. **Interface:** USB, com ponta micro-USB na placa; as mensagens do dispositivo chegam ao computador a 115200 baud. | Não consta |
-| **11** | Conector DC fêmea (jack) | 1 | É a entrada da energia que vem da fonte ligada na tomada. | Com borne de parafuso. **Tensão:** recebe 5 V da fonte (item 16), conforme o esquema. O encaixe é de tamanho padrão. | Não consta |
-| **12** | Módulo comutador X801 | 1 | Está representado no esquema elétrico para selecionar entre a fonte da rede e a bateria. A comutação automática não foi testada na montagem. | Módulo azul com relé e bornes de parafuso. **Tensão:** no esquema, recebe 5 V da fonte (item 16) e 5 V do regulador ligado às baterias (item 14), e entrega 5 V à placa pela chave ON-OFF (item 19). Valores impressos na etiqueta: 10 A 250 VAC e 10 A 30 VDC; 10 A 125 VAC e 10 A 28 VDC. | Não consta; a BOM prevê chave seletora e módulo carregador JL-1P |
-| **13** | Diodo retificador | 1 | Deixa a corrente passar em um sentido só. Está representado na linha da bateria no esquema elétrico. | No esquema, fica entre a saída do regulador (item 14) e a entrada de bateria do módulo X801 (item 12). Modelo: a confirmar. Marcação impressa no corpo: "1N58 70iy", que não mostra o número completo do modelo. | Não consta |
-| **14** | Regulador T8L05, saída de 5 V | 1 | Está representado no esquema para reduzir a tensão da bateria de cerca de 8 V para 5 V. O funcionamento com bateria não foi testado na montagem. | Peça de três terminais (entrada, GND e saída), conforme o esquema. **Tensão:** entrada de cerca de 8 V das baterias e saída de 5 V. Na peça lê-se **WS 78L05** (o esquema escreve T8L05): regulador de 5 V com corrente máxima de saída de 100 mA. | Não consta |
-| **15** | Antena Wi-Fi de 2,4 GHz | 1 | Melhora o sinal de Wi-Fi para o dispositivo enviar os dados. | Haste preta com conector SMA, ligada ao conector de antena da placa por um cabo fino. Funciona em 2,4 GHz, a mesma faixa do Wi-Fi da placa. Não tem tensão própria. | Não consta |
-| **16** | Fonte de 5 V | 1 | Está representada no esquema como alimentação pela rede. A operação dessa fonte na montagem não foi testada. | Fonte AC/DC; a referência S-360-60 do esquema não é essa peça. **Tensão:** entrada AC 100 V a 240 V, 50/60 Hz; saída DC 5 V, 2 A. | SEM-201, mas a BOM atual prevê fonte de 12 V e conversor |
-| **17** | Receptáculo de entrada da rede | 1 | Recebe o cabo de alimentação da tomada, conforme o esquema. A ligação à rede ainda não foi testada. | **Interface:** encaixe de 3 pinos: fase (L), neutro (N) e terra (PE), como na Figura 2. **Valores impressos:** os mesmos do item 12 (10 A 250 VAC e 10 A 30 VDC; 10 A 125 VAC e 10 A 28 VDC). **Tensão de uso:** 127 V ou 220 V, conforme a tomada do local (o grupo não tem essa informação). O esquema mostra 220 V~, e a representação do receptáculo está marcada como 120 V. **Modelo:** não registrado. | SEM-204 (entrada C14) |
-| **18** | Baterias de lítio 18650 | 2 | Fonte alternativa representada no esquema elétrico; o funcionamento do dispositivo alimentado por bateria ainda não foi testado. | Samsung ICR18650-22P. **Tensão:** cerca de 3,6 V cada (4,2 V quando carregada); as duas juntas dão de 7,2 V a 8,4 V, os "8 V" do esquema. **Capacidade:** cerca de 2150 mAh cada. As duas estão ligadas em série, como indica o esquema de 8 V. | A BOM prevê uma célula 18650 no módulo carregador JL-1P |
-| **19** | Chave ON-OFF de alavanca | 1 | Liga e desliga o dispositivo. | Chave de alavanca de 2 posições. No esquema, fica entre a saída de 5 V do módulo X801 (item 12) e a placa. **Valores máximos:** 6 A e 125 V, impressos na chave. | SEM-207 (chave geral ON-OFF) |
-| **20** | Botões momentâneos: envio e reinício | 2 | O botão de **envio** pede o envio imediato da leitura por MQTT, sem esperar os 30 s do envio periódico, respeitando o intervalo mínimo de 3 s entre publicações. O botão de **reinício** reinicia a placa. | **Interface:** entradas digitais no GPIO 27 (envio) e no GPIO 14 (reinício), que aceitam até 3,3 V. No firmware v04, cada botão fica entre o seu GPIO e o 3,3 V (3V3), com o resistor interno de pull-down: apertado, ele leva 3,3 V ao pino. Toques de menos de 50 ms são ignorados (debounce por software). Programa sprint-04_esp32_v04. A Figura 4 mostra o botão de envio montado na protoboard. | Não consta na lista de materiais |
-| **21** | Sensor ultrassônico HC-SR04 | 1 | Mede a distância até o primeiro obstáculo à frente do dispositivo. O programa v04 usa a medida só para saber se alguém está perto: com alguém a até 1 m, liga as telas e as luzes; sem ninguém por perto por cerca de 5 s, desliga. Não conta nem identifica pessoas, e a medida não é enviada ao painel. O sensor aparece encaixado na Figura 3, mas sua função de detecção de presença ainda não tem teste registrado. | **Tensão:** 5 V (consome cerca de 15 mA). **Interface:** dois pinos digitais: disparo (TRIG) no GPIO 25 e eco (ECHO) no GPIO 26. **Faixa de medição:** de 2 cm a 4 m, com som de 40 kHz, que o ouvido não escuta, e ângulo de cerca de 15° (a v04 usa 1 m para detectar presença e 1,2 m como limite para mantê-la). O eco sai em 5 V, e o GPIO 26 aceita no máximo 3,3 V. O esquema v4 desenha uma ligação direta. A proteção de nível na montagem precisa ser confirmada. Mantenha o ECHO desconectado e siga a orientação da Seção 2.4. | Não consta |
+| Item | Componente | Qtd. | Situação | Para que serve | Especificações | Na lista de materiais |
+| :---: | :--- | :---: | :---: | :--- | :--- | :--- |
+| **1** | Placa ESP32 DevKit, com o módulo ESP-32U | 1 | **Instalado** | É o "cérebro" do dispositivo: lê o sensor, decide o nível de conforto, comanda as telas e as luzes e envia os dados pelo Wi-Fi. | **Tensão:** recebe 5 V pelo cabo USB (item 10) e trabalha com 3,3 V por dentro; o módulo ESP-32U aceita de 3,0 V a 3,6 V. **Interface:** Wi-Fi de 2,4 GHz (padrões 802.11 b/g/n); pinos de entrada e saída (GPIO), I²C e UART para falar com as outras peças; micro-USB para gravar o programa. Tem conector para antena externa (item 15). | SEM-102, mas a lista prevê outra placa (ESP32-S3) |
+| **2** | Sensor AHT10 | 1 | **Instalado** | Mede a temperatura e a umidade do ar. | **Tensão:** 3,3 V (o sensor aceita de 1,8 V a 3,6 V). **Interface:** I²C, no endereço 0x38, pelos GPIO 22 e 23. **Faixa de medição:** de −40 °C a +85 °C (erro de ±0,3 °C) e de 0 % a 100 % de umidade (erro de ±2 %). | SEM-115 |
+| **3** | Módulo GPS GY-GPS6MV2, com antena | 1 | **Instalado; teste pendente** | Pode fornecer a localização do dispositivo. O firmware lê os dados pela UART, mas os testes registrados ainda não demonstraram uma posição válida. | Chip NEO-6M; antena de cerâmica quadrada ligada ao módulo. **Tensão:** 3,3 V (o chip aceita de 2,7 V a 3,6 V). **Interface:** UART a 9600 baud (a velocidade da ligação), pelos GPIO 19 (a placa recebe) e 18 (a placa envia). | OPC-102 (opcional na lista) |
+| **4** | Tela LCD 16×2 | 1 | **Instalado** | Escreve a temperatura, a umidade e o nível em texto (por exemplo, "CONFORTAVEL"). | 16 colunas e 2 linhas, fundo azul. **Tensão:** 5 V, ligada ao pino 5V da placa (o esquema elétrico v4 desenha 3,3 V, mas a montagem usa 5 V). **Interface:** I²C, por um pequeno módulo de 4 fios, no endereço 0x27 ou 0x3F, pelos GPIO 22 e 23 (os mesmos do sensor AHT10). | Não consta |
+| **5** | Tela OLED 0,96″ | 1 | **Instalado** | Mostra somente o rosto associado ao nível. Em falha do AHT10, os olhos ficam em X. O LCD é a tela que mostra as leituras e o nome do nível. | 128 × 64 pontos; módulo de 4 pinos. **Tensão:** 3,3 V, ligada ao pino 3V3 da placa, como no esquema elétrico v4. **Interface:** I²C, no endereço 0x3C ou 0x3D, pelos GPIO 16 e 17. | SEM-116 |
+| **6** | LEDs de 5 mm: verde, amarelo e vermelho | 3 (1 de cada) | **Instalado** | São as luzes de aviso: **verde** = confortável, **amarelo** = atenção (pisca quando o sensor falha) e **vermelho** = grave. | 5 mm. **Tensão:** acesos pela placa com 3,3 V, cada um com um resistor (item 7) no caminho. **Interface:** um pino de saída para cada cor: verde no GPIO 4, amarelo no GPIO 2 e vermelho no GPIO 15. | SEM-111 |
+| **7** | Resistores de 220 Ω | 3 | **Instalado** | Protegem os LEDs: cada resistor limita a corrente de um LED para ele não queimar. | 220 ohms (Ω), ¼ W (o quanto de calor o resistor aguenta). Não tem interface: só fica no caminho da corrente de cada LED. | SEM-103 |
+| **8** | Protoboards | 2 | **Instalado** | Placas cheias de furos onde as peças são encaixadas e ligadas sem solda. | Duas unidades de tamanho completo, com 63 colunas numeradas, unidas na montagem fotografada. Não têm tensão própria: apenas levam energia e sinais entre as peças. | Não constam (a lista prevê uma placa de circuito impresso) |
+| **9** | Fios jumper | cerca de 20 | **Instalado** | Fios com ponta de encaixe que ligam as peças entre si e à protoboard. A quantidade corresponde à montagem da Figura 1; os fios dos botões (item 20) são adicionais, e a contagem final está pendente. | Dois tipos: macho-macho e macho-fêmea. Não têm tensão própria: levam a energia e os sinais. | Não consta |
+| **10** | Cabo USB (micro-USB) | 1 | **Instalado** | Alimenta a placa com 5 V e permite gravar o programa e ver as mensagens no computador. | **Tensão:** 5 V, vindos do computador. **Interface:** USB, com ponta micro-USB na placa; as mensagens do dispositivo chegam ao computador a 115200 baud. | Não consta |
+| **11** | Conector DC fêmea (jack) | 1 | **Previsto; pendente** | É a entrada da energia que vem da fonte ligada na tomada. | Com borne de parafuso. **Tensão:** recebe a energia da fonte (item 16), conforme o esquema. O encaixe é de tamanho padrão. | Não consta |
+| **12** | Módulo comutador X801 | 1 | **Previsto; pendente** | Está representado no esquema elétrico para selecionar entre a fonte da rede e a bateria. A comutação automática não foi testada na montagem. | Módulo azul com relé e bornes de parafuso. **Tensão:** no esquema, recebe a energia da fonte (item 16) e 5 V do transistor T8L05 (regulador de 5 V) ligado às baterias (item 14), e entrega 5 V à placa pela chave ON-OFF (item 19). Valores impressos na etiqueta: 10 A 250 VAC e 10 A 30 VDC; 10 A 125 VAC e 10 A 28 VDC. | Não consta; a BOM prevê chave seletora e módulo carregador JL-1P |
+| **13** | Diodo zener | 1 | **Previsto; pendente** | Deixa a corrente passar em um sentido só. Está representado na linha da bateria no esquema elétrico. | No esquema, fica entre a saída do transistor T8L05 (item 14) e a entrada de bateria do módulo X801 (item 12). Modelo não registrado na documentação do projeto. Marcação impressa no corpo: "1N58 70iy", que não mostra o número completo do modelo. | Não consta |
+| **14** | Transistor T8L05 (regulador de 5 V), saída de 5 V | 1 | **Previsto; pendente** | Está representado no esquema para reduzir a tensão da bateria de cerca de 8 V para 5 V. O funcionamento com bateria não foi testado na montagem. | Peça de três terminais (entrada, GND e saída), conforme o esquema. **Tensão:** entrada de cerca de 8 V das baterias e saída de 5 V. Na peça lê-se **WS 78L05** (a foto e o esquema escrevem T8L05): regulador de 5 V com corrente máxima de saída de 100 mA. | Não consta |
+| **15** | Antena Wi-Fi de 2,4 GHz | 1 | **Instalado** | Melhora o sinal de Wi-Fi para o dispositivo enviar os dados. | Haste preta com conector SMA, ligada ao conector de antena da placa por um cabo fino. Funciona em 2,4 GHz, a mesma faixa do Wi-Fi da placa. Não tem tensão própria. | Não consta |
+| **16** | Fonte chaveada slim de 12 V, 5 A, 60 W, capa preta (Eletro Light), com conversor step-down LM2596 para 5 V | 1 | **Previsto; pendente** | Está representada no esquema como alimentação pela rede. A operação dessa fonte na montagem não foi testada. | Fonte chaveada bivolt, conforme a documentação do projeto (SEM-201). **Tensão:** saída de 12 V, reduzida para 5 V pelo conversor LM2596 (SEM-109). A corrente real e as dimensões ainda precisam ser confirmadas. A referência S-360-60 do esquema não é essa peça. | SEM-201 e SEM-109 |
+| **17** | Receptáculo de entrada da rede | 1 | **Previsto; pendente** | Recebe o cabo de alimentação da tomada, conforme o esquema. A ligação à rede ainda não foi testada. | **Interface:** encaixe de 3 pinos: fase (L), neutro (N) e terra (PE), como na Figura 2. **Valores impressos:** os mesmos do item 12 (10 A 250 VAC e 10 A 30 VDC; 10 A 125 VAC e 10 A 28 VDC). **Tensão de uso:** 127 V ou 220 V, conforme a tomada do local (o grupo não tem essa informação). O esquema mostra 220 V~, e a representação do receptáculo está marcada como 120 V. **Modelo:** não registrado. | SEM-204 (entrada C14) |
+| **18** | Baterias de lítio 18650 | 2 | **Previsto; pendente** | Fonte alternativa representada no esquema elétrico; o funcionamento do dispositivo alimentado por bateria ainda não foi testado. | Samsung ICR18650-22P. **Tensão:** cerca de 3,6 V cada (4,2 V quando carregada); as duas juntas dão de 7,2 V a 8,4 V, os "8 V" do esquema. **Capacidade:** cerca de 2150 mAh cada. As duas estão ligadas em série, como indica o esquema de 8 V. | A BOM prevê uma célula 18650 no módulo carregador JL-1P |
+| **19** | Chave ON-OFF de alavanca | 1 | **Previsto; pendente** | Liga e desliga o dispositivo. | Chave de alavanca de 2 posições. No esquema, fica entre a saída de 5 V do módulo X801 (item 12) e a placa. **Valores máximos:** 6 A e 125 V, impressos na chave. | SEM-207 (chave geral ON-OFF) |
+| **20** | Botões momentâneos: envio e reinício | 2 | **Instalado** | O botão de **envio** pede o envio imediato da leitura por MQTT, sem esperar os 30 s do envio periódico, respeitando o intervalo mínimo de 3 s entre publicações. O botão de **reinício** reinicia a placa. | **Interface:** entradas digitais no GPIO 27 (envio) e no GPIO 14 (reinício), que aceitam até 3,3 V. No firmware v04, cada botão fica entre o seu GPIO e o 3,3 V (3V3), com o resistor interno de pull-down: apertado, ele leva 3,3 V ao pino. Toques de menos de 50 ms são ignorados (debounce por software). Programa sprint-04_esp32_v04. A Figura 4 mostra o botão de envio montado na protoboard. | Não consta na lista de materiais |
+| **21** | Sensor de presença HC-SR04 | 1 | **Previsto; pendente** | Mede a distância até o primeiro obstáculo à frente do dispositivo. O programa v04 usa a medida só para saber se alguém está perto: com alguém a até 1 m, liga as telas e as luzes; sem ninguém por perto por cerca de 5 s, desliga. Não conta nem identifica pessoas, e a medida não é enviada ao painel. O sensor aparece encaixado na Figura 3, num teste de bancada de 30/11/2026, mas não é ligado na montagem de bancada. Sua função de detecção de presença será testada na Sprint 5. | **Tensão:** 5 V (consome cerca de 15 mA). **Interface:** dois pinos digitais: disparo (TRIG) no GPIO 25 e eco (ECHO) no GPIO 26. **Faixa de medição:** de 2 cm a 4 m, com som de 40 kHz, que o ouvido não escuta, e ângulo de cerca de 15° (a v04 usa 1 m para detectar presença e 1,2 m como limite para mantê-la). O eco sai em 5 V, e o GPIO 26 aceita no máximo 3,3 V. O esquema v4 desenha uma ligação direta, que não serve, porque o ECHO envia 5 V. A proteção prevista é um divisor de tensão com resistores de 1 kΩ e 2 kΩ, ainda não testado. Na montagem de bancada, o ECHO fica desconectado (Seção 2.4). | Não consta |
 
 *Fonte: Autoria própria (2026), com base no protótipo físico, no esquema elétrico atualizado, no firmware v04 e na lista de materiais da Seção 3.1.7 da documentação. Tensões e faixas de medição conferidas nas folhas de dados (datasheets) dos fabricantes: ESP32-WROOM-32U (ESPRESSIF, disponível em https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32d_esp32-wroom-32u_datasheet_en.pdf), AHT10 (ASAIR, 2019), módulo GPS NEO6MV2 (disponível em https://microcontroller-course.web.cern.ch/Project_Material/resources/NEO6MV2_GPS_Module_Datasheet.pdf), HC-SR04 (ELECFREAKS, disponível em https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf), WS78L05 (Wing Shing, disponível em https://www.qdatasheet.com/pdf-view/WS78L05-WingShing?vm=html) e ICR18650-22P (SAMSUNG SDI, [s. d.]a); acesso em: 3 dez. 2026.*
 
 *Figura 2: Ilustração genérica dos itens 16 a 19 previstos no esquema elétrico e ausentes da foto da Figura 1. Os desenhos são ilustrativos: o aspecto e o tamanho das peças variam conforme o fabricante. O uso da fonte da rede e das baterias não foi testado na montagem.*
-![Figura 2 - Ilustração genérica da fonte de 5 V, do receptáculo de 220 V, das baterias 18650 e da chave ON-OFF](assets/prototipo-fisico/fotos/figura-2-componentes-fora-da-foto.png)
+![Figura 2 - Ilustração genérica da fonte, do receptáculo de 220 V, das baterias 18650 e da chave ON-OFF](assets/prototipo-fisico/fotos/figura-2-componentes-fora-da-foto.png)
 *Fonte: Autoria própria (2026).*
 
-*Figura 3: Sensor ultrassônico HC-SR04 (item 21), a peça com dois cilindros de metal na parte de baixo, à direita, da protoboard. A foto foi tirada em 30/11/2026, no teste CT32, com o programa v04. Nesse teste, o sensor de temperatura foi desligado de propósito: por isso as telas mostram falha e o LED amarelo pisca.*
-![Figura 3 - Montagem na protoboard com o sensor ultrassônico HC-SR04 encaixado na parte de baixo, à direita](assets/prototipo-fisico/fotos/ct32-v04-falha-do-sensor.jpg)
-*Fonte: Autoria própria (2026), registro do teste CT32.*
+*Figura 3: Sensor de presença HC-SR04 (item 21), a peça com dois cilindros de metal na parte de baixo, à direita, da protoboard. A foto foi tirada em 30/11/2026, num teste de bancada com o programa v04. Nesse teste, o sensor de temperatura foi desligado de propósito: por isso as telas mostram falha e o LED amarelo pisca.*
+![Figura 3 - Montagem na protoboard com o sensor de presença HC-SR04 encaixado na parte de baixo, à direita](assets/prototipo-fisico/fotos/ct32-v04-falha-do-sensor.jpg)
+*Fonte: Autoria própria (2026), registro do teste de bancada de 30/11/2026.*
 
 *Figura 4: Botão momentâneo (item 20), ligado ao GPIO 27, montado na protoboard.*
 ![Figura 4 - Botão momentâneo (item 20) na protoboard](assets/prototipo-fisico/fotos/botao-gpio27.jpg)
 *Fonte: Autoria própria (2026).*
 
-*Diferenças entre a montagem, o esquema e a lista de materiais.* A Tabela 1 identifica os componentes da configuração demonstrada por USB e os itens que aparecem apenas no esquema ou no programa. A montagem fotografada na Figura 1 usa a placa ESP32 comum, o AHT10, os displays, os LEDs e duas protoboards; a alimentação demonstrada é USB. As Figuras 3 e 4 registram o sensor ultrassônico encaixado e o botão de envio na bancada. O CT32 documenta a falha do AHT10 com a versão v04, mas essa foto não comprova a função de detecção de presença do HC-SR04, que ainda não tem caso de teste executado. O módulo comutador X801, o regulador T8L05, o diodo retificador, a fonte da rede e as baterias aparecem no esquema ou na fotografia, mas a alimentação por rede e bateria não foi testada. A BOM descreve outra configuração planejada, com ESP32-S3, fonte de 12 V, conversor LM2596, célula 18650 e módulo carregador JL-1P. A tela LCD 16×2, as protoboards, os fios jumper, o cabo USB, a antena e o sensor ultrassônico HC-SR04 não constam na BOM. Portanto, a presença de um componente na foto, no esquema ou no programa não comprova, por si só, o funcionamento da função correspondente.
+*Diferenças entre a montagem, o esquema e a lista de materiais.* A Tabela 1 identifica os componentes da configuração demonstrada por USB e os itens que aparecem apenas no esquema ou no programa. A montagem fotografada na Figura 1 usa a placa ESP32 comum, o AHT10, os displays, os LEDs e duas protoboards; a alimentação demonstrada é USB. As Figuras 3 e 4 registram o sensor de presença encaixado e o botão de envio na bancada. O teste de 30/11/2026 documenta a falha do AHT10 com a versão v04, mas essa foto não comprova a função de detecção de presença do HC-SR04, que ainda não tem caso de teste executado. O módulo comutador X801, o transistor T8L05 (regulador de 5 V), o diodo zener, a fonte da rede e as baterias aparecem no esquema ou na fotografia, mas a alimentação por rede e bateria não foi testada. A BOM descreve outra configuração planejada, com ESP32-S3, fonte de 12 V, conversor LM2596, célula 18650 e módulo carregador JL-1P. A tela LCD 16×2, as protoboards, os fios jumper, o cabo USB, a antena e o sensor de presença HC-SR04 não constam na BOM. Portanto, a presença de um componente na foto, no esquema ou no programa não comprova, por si só, o funcionamento da função correspondente.
 
 **Tabela 2: O que não vem no kit**
 
@@ -167,13 +178,13 @@ Para enviar as leituras, o dispositivo precisa de uma rede Wi-Fi e de acesso a u
 
 ## 2. Guia de Montagem
 
-> **Estado:** materiais, ferramentas e cuidados escritos na Sprint 4; o passo a passo, a verificação e o teste inicial foram escritos, e as fotos e o esquema de ligação estão em preenchimento.
+> **Estado:** materiais, ferramentas e cuidados escritos na Sprint 4; o passo a passo, a verificação, o teste inicial, o esquema de ligação, a tabela de pinos e as fotos de cada grupo de passos estão nesta seção. A montagem de bancada está documentada nesta seção; a montagem definitiva em gabinete está planejada para a Sprint 5 e será mostrada nessa etapa.
 
 Antes de começar a montagem, separe os materiais e as ferramentas desta seção e leia os cuidados de segurança. A montagem demonstrada usa duas protoboards de tamanho completo unidas, placas cheias de furos em que as peças são encaixadas e ligadas sem solda.
 
 ### 2.1. Materiais
 
-A **Tabela 4** lista os materiais usados para montar o dispositivo, com a quantidade e a função de cada um na montagem. Os números são os mesmos da **Tabela 1** da Seção 1.1, em que estão as especificações de cada peça. Os itens 1 a 15 aparecem na **Figura 1**, e os itens 16 a 19, na **Figura 2**. Os itens foram separados em duas partes: a do circuito que lê, mostra e envia as informações, e a da alimentação por tomada e bateria, que aparece no esquema elétrico e ainda não foi testada.
+A **Tabela 4** lista os materiais usados para montar o dispositivo, com a quantidade e a função de cada um na montagem. Os números são os mesmos da **Tabela 1** da Seção 1.1, em que estão as especificações de cada peça. Os itens 1 a 15 aparecem na **Figura 1**, os itens 16 a 19, na **Figura 2**, o item 21, na **Figura 3**, e o botão de envio (item 20), na **Figura 4**. Os itens foram separados em duas partes: a do circuito que lê, mostra e envia as informações, e a da alimentação por tomada e bateria, que aparece no esquema elétrico e ainda não foi testada.
 
 **Tabela 4: Materiais para a montagem do dispositivo**
 
@@ -183,7 +194,7 @@ A **Tabela 4** lista os materiais usados para montar o dispositivo, com a quanti
 | Circuito | Sensor AHT10 (item 2) | 1 | Mede a temperatura e a umidade do ar. |
 | Circuito | Módulo GPS GY-GPS6MV2 com antena (item 3) | 1 | Pode enviar dados de localização à placa. Os testes ainda não demonstraram uma posição válida. |
 | Circuito | Tela LCD 16×2 com módulo de 4 fios (item 4) | 1 | Escreve a temperatura, a umidade e o nível de conforto. |
-| Circuito | Tela OLED 0,96″ (item 5) | 1 | Mostra a temperatura, a umidade, o nível e um rosto. |
+| Circuito | Tela OLED 0,96″ (item 5) | 1 | Mostra o rosto associado ao nível de conforto ou à falha do sensor. As leituras e o nome do nível aparecem no LCD. |
 | Circuito | LEDs de 5 mm: verde, amarelo e vermelho (item 6) | 3 (1 de cada) | Indicam o nível de conforto pela cor. |
 | Circuito | Resistores de 220 Ω (item 7) | 3 | Um para cada LED, para limitar a corrente e não queimar o LED. |
 | Circuito | Protoboards de tamanho completo, com 63 colunas numeradas (item 8) | 2 | Bases unidas em que as peças são encaixadas sem solda. |
@@ -191,8 +202,8 @@ A **Tabela 4** lista os materiais usados para montar o dispositivo, com a quanti
 | Circuito | Cabo USB com ponta micro-USB (item 10) | 1 | Alimenta a placa com 5 V e permite gravar o programa. |
 | Circuito | Antena Wi-Fi de 2,4 GHz (item 15) | 1 | É ligada ao conector de antena da placa para melhorar o sinal de Wi-Fi. |
 | Circuito | Botões momentâneos (item 20) | 2 | Um pede o envio imediato de uma leitura, e o outro reinicia a placa. |
-| Alimentação por tomada e bateria | Conector DC fêmea (item 11), módulo comutador X801 (item 12), diodo retificador (item 13) e regulador T8L05 (item 14) | 1 de cada | No esquema elétrico, o conector recebe a energia da fonte, o módulo X801 escolhe entre tomada e bateria e o regulador reduz a tensão da bateria. A função do diodo retificador não está documentada. |
-| Alimentação por tomada e bateria | Fonte de 5 V (item 16), receptáculo de entrada da rede (item 17) e chave ON-OFF (item 19) | 1 de cada | Fazem, no esquema elétrico, a alimentação pela tomada e servem para ligar e desligar o dispositivo. |
+| Alimentação por tomada e bateria | Conector DC fêmea (item 11), módulo comutador X801 (item 12), diodo zener (item 13) e transistor T8L05, regulador de 5 V (item 14) | 1 de cada | No esquema elétrico, o conector recebe a energia da fonte, o módulo X801 escolhe entre tomada e bateria e o transistor T8L05 reduz a tensão da bateria. A função do diodo zener não está documentada. |
+| Alimentação por tomada e bateria | Fonte (item 16), receptáculo de entrada da rede (item 17) e chave ON-OFF (item 19) | 1 de cada | Fazem, no esquema elétrico, a alimentação pela tomada e servem para ligar e desligar o dispositivo. |
 | Alimentação por tomada e bateria | Baterias de lítio 18650 (item 18) | 2 | São a fonte alternativa representada no esquema elétrico. |
 
 *Fonte: Autoria própria (2026), com base na Tabela 1 da Seção 1.1 deste manual.*
@@ -213,7 +224,7 @@ O encaixe na protoboard não exige solda. Separe:
 1. **Desligue toda a energia** antes de mexer nas ligações: tire o cabo USB, tire o cabo da tomada, desligue a chave ON-OFF e retire as baterias, quando a montagem tiver esses itens.
 2. **Não mexa nas ligações da rede elétrica nem das baterias** sem a orientação de uma pessoa habilitada.
 3. **Monte sobre uma mesa limpa, seca e que não conduza eletricidade**, como uma mesa de madeira, sem líquidos e sem pedaços de metal por perto.
-4. **Confira a tensão das peças principais antes de ligar** (a tensão é a força da energia elétrica, medida em volts, V): o sensor AHT10 e o módulo GPS usam **3,3 V**, e a tela LCD usa **5 V**. A tensão da tela OLED ainda será confirmada no esquema de ligação. Todas as peças compartilham o **GND**, que é o ponto de retorno da energia. Ligar uma peça na tensão errada pode danificá-la.
+4. **Confira a tensão das peças principais antes de ligar** (a tensão é a força da energia elétrica, medida em volts, V): o sensor AHT10, a tela OLED e o módulo GPS usam **3,3 V**, e a tela LCD usa **5 V** (Figura 5). Todas as peças compartilham o **GND**, que é o ponto de retorno da energia. Ligar uma peça na tensão errada pode danificá-la.
 5. **Não ligue um LED sem o resistor** de 220 Ω, porque ele pode queimar.
 6. **Segure as placas pelas bordas** e não force os encaixes, para não entortar os pinos.
 7. **Mantenha os terminais das baterias longe de objetos de metal** e não use uma bateria amassada, furada, estufada ou vazando.
@@ -221,9 +232,41 @@ O encaixe na protoboard não exige solda. Separe:
 
 ### 2.4. Passo a passo da montagem física
 
-> **Estado:** montagem do circuito alimentado pelo cabo USB, com os dois botões do programa sprint-04_esp32_v04. Deixe o HC-SR04 (item 21) desconectado no teste inicial. Veja a preparação do sensor na Seção 2.4 e o teste inicial na Seção 2.5. O registro fotográfico passo a passo está pendente. A montagem da alimentação por tomada e bateria não faz parte deste passo a passo.
+> **Estado:** montagem do circuito alimentado pelo cabo USB, com os dois botões do programa sprint-04_esp32_v04. O HC-SR04 (item 21) não faz parte da montagem de bancada (passos 37 e 38). O teste inicial está na Seção 2.5. A montagem de bancada está documentada nesta seção. A montagem definitiva em gabinete está planejada para a Sprint 5 e será mostrada nessa etapa. A montagem da alimentação por tomada e bateria não faz parte deste passo a passo.
 
 Siga os passos na ordem. Cada passo tem uma única ação. Os pinos são os usados pelo programa do dispositivo e estão escritos na placa com o número do **GPIO** (os pinos de entrada e saída da placa). Em cada ligação, use o fio jumper com as pontas que se encaixam na peça: **macho-macho** entre furos da protoboard e **macho-fêmea** quando um dos lados é um pino solto. As peças são as da **Tabela 4**, com o número do item entre parênteses.
+
+A **Figura 5** mostra as ligações de todos os GPIO usados. A **Tabela 5** lista, para cada GPIO, o componente ligado e os passos em que a ligação é feita.
+
+![Figura 5 - Esquema de ligação da montagem de bancada, com os GPIO da placa ESP32 e os componentes pelo número do item da Tabela 1](assets/prototipo-fisico/esquemas/esquema-ligacao-bancada-v04.svg)
+
+*Figura 5: Esquema de ligação da montagem de bancada com o programa sprint-04_esp32_v04. A placa aparece com os pinos nos dois lados, como na placa física, e cada linha é um fio entre um GPIO e um componente. Os pontos com o mesmo nome (3V3, 5V e GND) estão ligados entre si. O HC-SR04 (item 21) não aparece no esquema, porque não é ligado nesta montagem. Fonte: elaborado pelo grupo a partir do firmware sprint-04_esp32_v04.*
+
+**Tabela 5: Tabela de pinos da placa ESP32 na montagem de bancada**
+
+| GPIO | Componente (item da Tabela 1) | Pino do componente | Passos |
+| :--- | :--- | :--- | :--- |
+| GPIO 22 | Sensor AHT10 (item 2) | SDA | 10 |
+| GPIO 22 | Tela LCD (item 4) | SDA (compartilha o GPIO 22 com o AHT10) | 14 |
+| GPIO 23 | Sensor AHT10 (item 2) | SCL | 11 |
+| GPIO 23 | Tela LCD (item 4) | SCL (compartilha o GPIO 23 com o AHT10) | 15 |
+| GPIO 16 | Tela OLED (item 5) | SDA | 18 |
+| GPIO 17 | Tela OLED (item 5) | SCK (ou SCL) | 19 |
+| GPIO 4 | LED verde (item 6), com resistor de 220 Ω (item 7) | Perna mais longa | 21 e 22 |
+| GPIO 2 | LED amarelo (item 6), com resistor de 220 Ω (item 7) | Perna mais longa | 23 e 24 |
+| GPIO 15 | LED vermelho (item 6), com resistor de 220 Ω (item 7) | Perna mais longa | 25 e 26 |
+| GPIO 27 | Botão de envio (item 20) | Um lado do botão | 28 e 29 |
+| GPIO 14 | Botão de reinício (item 20) | Um lado do botão | 30 e 31 |
+| GPIO 19 | Módulo GPS (item 3) | TX | 34 |
+| GPIO 18 | Módulo GPS (item 3) | RX | 35 |
+
+Fonte: elaborado pelo grupo a partir do firmware sprint-04_esp32_v04 e da Tabela 1.
+
+O [esquema elétrico v4](assets/prototipo-fisico/esquemas/esquema_eletrico_completo_v4.png) mostra o circuito projetado, mas difere deste passo a passo em três pontos. **Siga o passo a passo:**
+
+* **Tela LCD:** o esquema a alimenta com 3,3 V, e a montagem usa o pino 5V (passo 12).
+* **Botões:** o esquema os liga a 5 V, o que pode danificar a placa; ligue-os à linha de 3V3 (passos 28 a 31).
+* **Sensor HC-SR04:** o esquema liga o ECHO direto na placa, mas o sensor fica fora da montagem de bancada (passos 37 e 38).
 
 **Antes de começar**
 
@@ -236,12 +279,17 @@ Siga os passos na ordem. Cada passo tem uma única ação. Os pinos são os usad
 4. Encaixe a placa ESP32 (item 1) na protoboard (item 8), deixando livres furos ao lado das duas fileiras de pinos.
 
 5. Rosqueie a antena Wi-Fi (item 15) no conector de antena da placa, sem forçar.
-
 **Energia comum**
 
 6. Ligue um pino **GND** da placa à linha de terra da protoboard (a linha marcada com o sinal de menos). Todos os GND das próximas peças vão para essa linha.
 
 **Passo 6A.** Ligue o pino **3V3** da placa a outra linha da protoboard (a marcada com o sinal de mais). Será a **linha de 3V3**: cinco fios vão para ela (sensor AHT10, tela OLED, os dois botões e o módulo GPS), e a fileira do próprio pino não comporta tantos. **Nunca ligue essa linha ao pino 5V nem à linha de terra.**
+
+A **Figura 6** mostra a placa, a antena e as duas linhas da protoboard.
+
+![Figura 6 - Montagem da placa, da antena e das linhas de terra e 3V3, passos 4 a 6A](assets/prototipo-fisico/fotos/passos-04-06a-placa-e-antena.jpg)
+
+*Figura 6: Placa ESP32, antena Wi-Fi e as linhas de terra e de 3V3 da protoboard, correspondentes aos passos 4 a 6A.*
 
 **Sensor de temperatura e umidade (item 2)**
 
@@ -256,16 +304,30 @@ Siga os passos na ordem. Cada passo tem uma única ação. Os pinos são os usad
 12. Ligue o **VCC** da tela LCD ao pino **5V** da placa.
 13. Ligue o **GND** da tela LCD à linha de terra.
 14. Ligue o **SDA** da tela LCD ao **GPIO 22**, o mesmo do sensor. Use um furo da mesma fileira do fio do passo 10.
-15. Ligue o **SCL** da tela LCD ao **GPIO 23**, o mesmo do sensor. Use um furo da mesma fileira do fio do passo 11.
+15. Ligue o **SCL** da tela LCD ao **GPIO 23**, o mesmo do sensor. Use um furo da mesma fileira do fio do passo 11. A **Figura 7** mostra o sensor e o LCD ligados.
 
-> ⚠️ **Atenção com a tensão do LCD:** a tela LCD é alimentada pelo **5V** (passo 12), mas divide o SDA e o SCL (GPIO 22 e 23) com o sensor AHT10 e com a placa, que aceitam no máximo 3,3 V. Se o módulo do LCD tiver resistores de pull-up ligados ao seu VCC, o SDA e o SCL podem chegar a 5 V e danificar a placa. **Ainda não foi confirmado na bancada** se o módulo usado tem essa ligação. Até a confirmação, não ligue o cabo USB sem antes pedir à equipe que verifique o módulo.
+![Figura 7 - Sensor AHT10 e tela LCD ligados ao barramento I²C, passos 7 a 15](assets/prototipo-fisico/fotos/passos-07-15-sensor-e-lcd.jpg)
+
+*Figura 7: Sensor AHT10 e tela LCD com os fios de SDA (GPIO 22) e SCL (GPIO 23), correspondentes aos passos 7 a 15.*
+
+> ⚠️ **Atenção com a tensão do LCD:** a tela LCD é alimentada pelo **5 V** (passo 12), mas o SDA e o SCL (GPIO 22 e 23) são compartilhados com o sensor AHT10 e com a placa, que aceitam no máximo 3,3 V. Muitos módulos de LCD têm resistores de pull-up ligados ao VCC. Nesse caso, o SDA e o SCL sobem a 5 V e podem danificar a placa. **Antes de ligar o cabo USB, confira o módulo:**
+>
+> 1. Com a alimentação desligada, ajuste o multímetro para medir resistência (Ω).
+> 2. Encoste uma ponta no pino **VCC** do módulo e a outra no pino **SDA**. Anote o valor.
+> 3. Repita o passo 2 com o pino **SCL**. Anote o valor.
+> 4. Se algum dos dois valores for **menor que 100 kΩ**, o módulo tem pull-up ligado ao 5 V. Retire os dois resistores de pull-up do módulo, ou use um conversor de nível bidirecional entre o LCD e os GPIO 22 e 23, antes de ligar o cabo USB.
+> 5. Se os dois valores forem maiores que 100 kΩ, o módulo não tem essa ligação, e você pode seguir para o passo 16.
 
 **Tela OLED (item 5)**
 
 16. Ligue o **VDD** (ou VCC) da tela OLED à **linha de 3V3** (passo 6A).
 17. Ligue o **GND** da tela OLED à linha de terra.
 18. Ligue o **SDA** da tela OLED ao **GPIO 16**.
-19. Ligue o **SCK** (ou SCL) da tela OLED ao **GPIO 17**.
+19. Ligue o **SCK** (ou SCL) da tela OLED ao **GPIO 17**. A **Figura 8** mostra a tela ligada.
+
+![Figura 8 - Tela OLED ligada aos GPIO 16 e 17, passos 16 a 19](assets/prototipo-fisico/fotos/passos-16-19-tela-oled.jpg)
+
+*Figura 8: Tela OLED com os fios de SDA (GPIO 16) e SCK (GPIO 17), correspondentes aos passos 16 a 19.*
 
 **Luzes de aviso (itens 6 e 7)**
 
@@ -277,7 +339,11 @@ Cada LED tem duas pernas: a **mais longa** é a positiva e a mais curta vai para
 23. Ligue um resistor de 220 Ω entre o **GPIO 2** e a perna mais longa do LED **amarelo**.
 24. Ligue a perna mais curta do LED amarelo à linha de terra.
 25. Ligue um resistor de 220 Ω entre o **GPIO 15** e a perna mais longa do LED **vermelho**.
-26. Ligue a perna mais curta do LED vermelho à linha de terra.
+26. Ligue a perna mais curta do LED vermelho à linha de terra. A **Figura 9** mostra as três luzes ligadas.
+
+![Figura 9 - Três LEDs com resistores de 220 Ω, passos 20 a 26](assets/prototipo-fisico/fotos/passos-20-26-luzes-de-aviso.jpg)
+
+*Figura 9: Os três LEDs com seus resistores de 220 Ω, correspondentes aos passos 20 a 26.*
 
 **Botões (item 20)**
 
@@ -287,7 +353,11 @@ Os botões são ligados à **linha de 3V3** (passo 6A). **Nunca ligue um botão 
 28. Ligue um lado do botão de **envio** à **linha de 3V3** (passo 6A).
 29. Ligue o outro lado do botão de **envio** ao **GPIO 27**.
 30. Ligue um lado do botão de **reinício** à **linha de 3V3** (passo 6A).
-31. Ligue o outro lado do botão de **reinício** ao **GPIO 14**.
+31. Ligue o outro lado do botão de **reinício** ao **GPIO 14**. A **Figura 10** mostra os dois botões ligados.
+
+![Figura 10 - Botões de envio e de reinício, passos 27 a 31](assets/prototipo-fisico/fotos/passos-27-31-botoes.jpg)
+
+*Figura 10: Os dois botões, de envio (GPIO 27) e de reinício (GPIO 14), correspondentes aos passos 27 a 31.*
 
 **Módulo GPS (item 3)**
 
@@ -295,20 +365,28 @@ Os botões são ligados à **linha de 3V3** (passo 6A). **Nunca ligue um botão 
 33. Ligue o **GND** do módulo GPS à linha de terra.
 34. Ligue o **TX** do módulo GPS ao **GPIO 19**.
 35. Ligue o **RX** do módulo GPS ao **GPIO 18**.
-36. Confira se a antena de cerâmica está presa ao módulo GPS.
+36. Confira se a antena de cerâmica está presa ao módulo GPS. A **Figura 11** mostra o módulo ligado.
 
-**Sensor de presença HC-SR04 (item 21)**
+![Figura 11 - Módulo GPS ligado à placa, passos 32 a 36](assets/prototipo-fisico/fotos/passos-32-36-gps.jpg)
 
-37. Com o USB desconectado e o circuito sem alimentação, identifique no módulo os pinos VCC, GND, TRIG e ECHO. Na v04, a saída de disparo do ESP32 é o GPIO 25. O HC-SR04 usa 5 V e terra comum.
-38. Mantenha o ECHO desconectado. A saída do módulo é de 5 V e a entrada prevista no ESP32 é o GPIO 26, que usa lógica de 3,3 V. A montagem e o teste de presença só prosseguem depois que a equipe confirmar a proteção de nível. Enquanto isso, deixe o HC-SR04 fora do teste inicial e use o procedimento da Seção 2.5.
+*Figura 11: Módulo GPS com a antena de cerâmica presa, ligado aos GPIO 18 e 19, correspondentes aos passos 32 a 36.*
+
+**Sensor de presença HC-SR04 (item 21): não ligado nesta montagem**
+
+37. O sensor HC-SR04 (item 21) não faz parte da montagem de bancada. Não ligue nenhum fio ao módulo, nem à placa nos GPIO 25 e 26.
+38. O sensor será ligado na Sprint 5, quando os testes de presença forem feitos. Até lá, use o procedimento da Seção 2.5 para o teste inicial, sem o sensor.
 
 **Fim da montagem**
 
-39. Compare cada ligação com os passos acima, uma por uma, antes de ligar o cabo USB (item 10). A conferência completa e o primeiro teste estão na Seção 2.5.
+39. Compare cada ligação com os passos acima, uma por uma, antes de ligar o cabo USB (item 10). A conferência completa e o primeiro teste estão na Seção 2.5. A **Figura 12** mostra a montagem completa.
+
+![Figura 12 - Montagem completa da bancada, passo 39](assets/prototipo-fisico/fotos/passo-39-montagem-completa.jpg)
+
+*Figura 12: Montagem completa da bancada com a placa, os sensores, as telas e os LEDs, correspondente ao passo 39.*
 
 ### 2.5. Verificação da montagem e teste inicial
 
-O teste inicial abaixo usa o Monitor Serial e o aviso de falha, com o HC-SR04 fora do circuito. As telas e os LEDs de nível dependem da presença. Confira essas saídas depois que a equipe validar a proteção de nível do sensor (Seção 2.4).
+O teste inicial abaixo usa o Monitor Serial e o aviso de falha, com o HC-SR04 fora do circuito. As telas e os LEDs de nível dependem da presença. Os testes de presença não fazem parte desta sprint e estão previstos para a Sprint 5.
 
 #### 2.5.1. Conferência da montagem
 
@@ -371,18 +449,18 @@ O programa **v04** precisa estar gravado na placa antes do teste. Para gravar o 
 
 **Como ligar**
 
-1. Com o USB desligado e o módulo HC-SR04 desconectado, ligue apenas o **GPIO 26 do ESP32** à linha de terra com um fio temporário. Isso evita que a entrada sem ligação capte ruído e ligue as telas. Remova o fio após o teste, com a alimentação desligada. Mantenha o módulo desconectado até a confirmação da proteção de nível.
+1. Com o USB desligado e o módulo HC-SR04 desconectado, ligue apenas o **GPIO 26 do ESP32** à linha de terra com um fio temporário. Isso evita que a entrada sem ligação capte ruído e ligue as telas. Remova o fio após o teste, com a alimentação desligada. Mantenha o módulo desconectado: os testes de presença estão previstos para a Sprint 5.
 2. Ligue o cabo USB na placa e no computador.
 3. No computador, abra o **Monitor Serial** (a janela do programa de gravação que mostra as mensagens da placa) na velocidade de **115200 baud**.
 4. Espere cerca de 10 segundos e compare o que aparece com o resultado esperado.
 
 **Resultado esperado**
 
-* **Monitor Serial, ao ligar:** aparecem, nesta ordem, a mensagem de que o LCD foi encontrado (em `0x27` ou `0x3F`), `AHT10 inicializado em 0x38.`, a de que o OLED foi encontrado (em `0x3C` ou `0x3D`), `Monitor climatico iniciado.`, `GPS configurado para 9600 baud.`, `Sensor ultrassonico: TRIG GPIO 25, ECHO GPIO 26`, `Entrada booleana no GPIO 27` e `Botao de reset no GPIO 14`. Se a placa foi gravada sem os dados de rede, também aparece `MQTT desativado`, o que é normal neste teste. Se as mensagens do início passarem antes de o Monitor Serial abrir, aperte o botão de reinício.
+* **Monitor Serial, ao ligar:** aparecem, nesta ordem, a mensagem de que o LCD foi encontrado (em `0x27` ou `0x3F`), `AHT10 inicializado em 0x38.`, a de que o OLED foi encontrado (em `0x3C` ou `0x3D`), `Monitor climatico iniciado.`, `GPS UART2 configurada: RX GPIO 19 <- TX do modulo; TX GPIO 18 -> RX do modulo; 9600 baud, 8N1.`, `Sensor ultrassonico: TRIG GPIO 25, ECHO GPIO 26`, `Entrada booleana no GPIO 27` e `Botao de reset no GPIO 14`. Se a placa foi gravada sem os dados de rede, também aparece `MQTT desativado`, o que é normal neste teste. Se as mensagens do início passarem antes de o Monitor Serial abrir, aperte o botão de reinício.
 * **Monitor Serial, durante o uso:** a cada 2 segundos aparece uma linha com `Temperatura`, `Umidade` e `Estado`. O estado é `CONFORTAVEL` com temperatura abaixo de 29 °C e umidade a partir de 40%, `ATENCAO` com temperatura a partir de 29 °C ou umidade abaixo de 40%, sem condição grave, e `GRAVE` com temperatura a partir de 32 °C ou umidade abaixo de 30%.
 * **Sensor de presença:** sem o HC-SR04 ligado, aparecem blocos `ULTRASSOM` com `Sem eco detectado`. Isso é esperado.
 * **Telas e luzes:** sem o HC-SR04, o LCD e o OLED ficam apagados e os LEDs de nível não acendem. Isso é esperado e não indica erro na montagem.
-* **GPS:** em ambiente fechado, o Monitor Serial pode mostrar `GPS recebe dados, aguardando posicao valida.` Isso não impede o restante do teste. Uma posição válida ainda não foi demonstrada nos testes do protótipo.
+* **GPS:** a cada 2 segundos aparece também um bloco `GPS`. Em ambiente fechado, ele pode mostrar `Fix GPS: ainda sem posicao valida; aguarde visao aberta do ceu.` Isso não impede o restante do teste. Uma posição válida ainda não foi demonstrada nos testes do protótipo.
 
 Não aqueça nem molhe o sensor para forçar os outros estados.
 
@@ -412,7 +490,7 @@ A montagem passa neste teste quando todos os itens da conferência estão marcad
 * **O LED amarelo não pisca no teste de falha:** confira se a perna mais longa está do lado do resistor, se o GPIO é o 2 e se a outra perna chega à linha de terra (passos 23 e 24).
 * **Um botão não gera mensagem:** confira os passos 27 a 31 e se os dois fios estão em lados do botão que ficam separados quando ele está solto.
 * **A placa reinicia sozinha ou não para de reiniciar:** desligue o cabo USB e confira o botão de reinício (passos 30 e 31). As causas mais prováveis são um **fio solto** ou encostando no **GPIO 14**, e um **curto entre a linha de 3V3 e a linha de terra**. Um botão que já está apertado ou com os dois lados unidos ao ligar a placa não reinicia sozinho, porque o programa lê o estado inicial.
-* **Mensagem `GPS sem dados UART`:** confira os passos 32 a 35, principalmente se o TX do módulo está no GPIO 19 e o RX no GPIO 18.
+* **Mensagem `UART: nenhum byte recebido desde a inicializacao.` ou `sem dados recentes`:** confira os passos 32 a 35, principalmente se o TX do módulo está no GPIO 19 e o RX no GPIO 18.
 * **Letras estranhas no Monitor Serial:** confira se a velocidade está em 115200 baud.
 * **O problema continua:** consulte a Seção 7 e peça ajuda à equipe responsável, informando o passo em que o problema apareceu e a mensagem do Monitor Serial.
 
@@ -422,7 +500,7 @@ A montagem passa neste teste quando todos os itens da conferência estão marcad
 
 Esta seção explica como preparar um computador para gravar o programa do dispositivo (o **firmware**) na placa ESP32 (item 1 da Tabela 1). Os passos valem para um computador que nunca foi usado com o Solaris. A configuração da rede Wi-Fi e do servidor fica na Seção 4.
 
-A instalação física no refúgio continua pendente. A Tabela 2 registra que o protótipo de bancada ainda não tem gabinete. O RNF08 da [documentação do projeto](documentacao.md) prevê reutilizar o mesmo firmware em outro refúgio, com os dados da rede, o endereço do broker, a identificação e a chave do novo dispositivo. Para escolher o ponto, confira também a cobertura de Wi-Fi de 2,4 GHz segundo a Seção 1.2. A equipe precisa definir com o SEMASA o local e a altura de instalação, a forma de fixação, o gabinete, a proteção contra água e poeira e a alimentação disponível. Esses dados precisam ser validados no local antes de instalar.
+A instalação física no refúgio continua pendente. A Tabela 2 registra que o protótipo de bancada ainda não tem gabinete. A [documentação do projeto](documentacao.md) prevê reutilizar o mesmo firmware em outro refúgio, com os dados da rede, o endereço do broker, a identificação e a chave do novo dispositivo. Para escolher o ponto, confira também a cobertura de Wi-Fi de 2,4 GHz segundo a Seção 1.2. A equipe precisa definir com o SEMASA o local e a altura de instalação, a forma de fixação, o gabinete, a proteção contra água e poeira e a alimentação disponível. Esses dados precisam ser validados no local antes de instalar.
 
 ### 3.1. Preparação do computador e das bibliotecas
 
@@ -495,7 +573,7 @@ A placa tem um pequeno chip que faz a ponte entre o USB e a ESP32. O chip fica n
 
 As bibliotecas `WiFi`, `Wire` e `time`, também usadas pelo firmware, **já vêm com o pacote esp32** do Passo 2 e não precisam ser instaladas.
 
-O ensaio do CT32 registra Adafruit AHTX0 **2.0.6**. O roteiro de bancada indica **Arduino IDE 2**, o pacote **esp32** da Espressif e a placa **ESP32 Dev Module**. O patch do IDE, a versão do pacote esp32 e as versões das outras bibliotecas instaladas na gravação original não constam do registro. Ao gravar novamente, anote as versões exibidas nos gerenciadores de placas e bibliotecas junto ao resultado da compilação. Consulte o [registro da v04](outros/evidencias/prototipo-fisico/ponta-a-ponta-v04.md) e o [roteiro de bancada](../src/servidor/TESTE-COM-ESP32.md).
+O teste de bancada de 30/11/2026 registra Adafruit AHTX0 **2.0.6**. O roteiro de bancada indica **Arduino IDE 2**, o pacote **esp32** da Espressif e a placa **ESP32 Dev Module**. O patch do IDE, a versão do pacote esp32 e as versões das outras bibliotecas instaladas na gravação original não constam do registro. Ao gravar novamente, anote as versões exibidas nos gerenciadores de placas e bibliotecas junto ao resultado da compilação. Consulte o [registro da v04](outros/evidencias/prototipo-fisico/ponta-a-ponta-v04.md) e o [roteiro de bancada](../src/servidor/TESTE-COM-ESP32.md).
 
 Em 04/12/2026, a v04 compilou para ESP32 Dev Module (esp32:esp32:esp32) com Arduino CLI 1.4.1 e pacote esp32 3.3.11. A conferência usou Adafruit AHTX0 2.0.6, Adafruit BusIO 1.17.4, Adafruit Unified Sensor 1.1.15, Adafruit GFX Library 1.13.0, Adafruit SSD1306 2.5.17, LiquidCrystal I2C 1.1.2, TinyGPSPlus 1.0.3 e PubSubClient 2.8. A LiquidCrystal I2C declarou suporte a AVR e emitiu um aviso durante a compilação para ESP32. Esta conferência foi apenas de compilação.
 
@@ -520,7 +598,7 @@ O firmware fica no repositório do projeto, no GitLab do Inteli: `https://git.in
 
 Não mude o nome da pasta nem o do arquivo `.ino`: o Arduino IDE só abre o programa se os dois tiverem o mesmo nome.
 
-A v04 foi testada na placa em 30/11/2026, nos casos CT27, CT30, CT31 e CT32 (Seção 3.4.3 da documentação). A pasta `sprint-03_esp32_v03` tem a versão anterior, sem o sensor de distância (item 21 da Tabela 1) e com o botão ligado ao GND. Não use essa pasta com este manual.
+A v04 foi testada na placa em 30/11/2026, nos testes de bancada registrados na Seção 3.4.3 da documentação. A pasta `sprint-03_esp32_v03` tem a versão anterior, sem o sensor de presença (item 21 da Tabela 1) e com o botão ligado ao GND. Não use essa pasta com este manual.
 
 <a id="passo-2--criar-o-arquivo-de-configuração"></a>
 
@@ -563,7 +641,7 @@ O **Monitor Serial** mostra, no computador, as mensagens que o programa escreve 
 1. Com a placa ainda ligada no USB, abra **Ferramentas > Monitor Serial**.
 2. No canto do Monitor Serial, escolha a velocidade **115200 baud**.
 3. Para ver as mensagens desde o começo, aperte uma vez o botão **EN** da placa (ou tire e ponha o cabo USB). O programa reinicia.
-4. Confira as mensagens de partida. Cada peça encontrada escreve uma linha, e depois o programa mostra os pinos do sensor de distância e dos dois botões:
+4. Confira as mensagens de partida. Cada peça encontrada escreve uma linha, e depois o programa mostra os pinos do sensor de presença e dos dois botões:
 
 ```
 LCD 16x2 encontrado em 0x27
@@ -587,7 +665,7 @@ GPS recebe dados, aguardando posicao valida.
 
 O estado pode ser `CONFORTAVEL`, `ATENCAO` ou `GRAVE`, os mesmos níveis das telas e das luzes. Não é alerta oficial. Alertas: Defesa Civil. Como diz a Tabela 1, o GPS ainda não demonstrou uma posição válida, então a linha do GPS pode continuar como "aguardando posicao valida" ou "sem dados UART".
 
-6. A cada 1,5 segundo aparece também o bloco do sensor de distância, por exemplo:
+6. A cada 1,5 segundo aparece também o bloco do sensor de presença, por exemplo:
 
 ```
 --------- ULTRASSOM ---------
@@ -597,7 +675,7 @@ Displays: LIGADOS
 -----------------------------
 ```
 
-As telas e as luzes começam apagadas e só ligam quando alguém fica a até 1 m do sensor. Nessa hora aparece `Presenca detectada a ate 1 m: displays ligados.`. Sem ninguém perto por cerca de 5 segundos, elas apagam e aparece `Nenhuma pessoa a ate 1 m: displays desligados.`. A exceção é a falha do sensor de temperatura: a luz amarela pisca mesmo sem ninguém perto. Com nada a menos de cerca de 1,2 m, o bloco mostra `Distancia: Sem eco detectado`, o que é normal. Se essa linha continuar com a mão parada a um palmo do sensor, confira as ligações do sensor de distância (item 21 da Tabela 1).
+As telas e as luzes começam apagadas e só ligam quando alguém fica a até 1 m do sensor. Nessa hora aparece `Presenca detectada a ate 1 m: displays ligados.`. Sem ninguém perto por cerca de 5 segundos, elas apagam e aparece `Nenhuma pessoa a ate 1 m: displays desligados.`. A exceção é a falha do sensor de temperatura: a luz amarela pisca mesmo sem ninguém perto. Com nada a menos de cerca de 1,2 m, o bloco mostra `Distancia: Sem eco detectado`, o que é normal. Se essa linha continuar com a mão parada a um palmo do sensor, confira as ligações do sensor de presença (item 21 da Tabela 1).
 
 7. Se o `mqtt_config.h` ainda não foi preenchido, aparece também esta linha, e o dispositivo não envia as leituras:
 
@@ -622,6 +700,12 @@ Com o arquivo preenchido, as linhas de conexão com o Wi-Fi e com o servidor est
 
 O dispositivo do Solaris **não cria uma rede Wi-Fi própria** nem tem página de configuração. O nome e a senha do Wi-Fi, o endereço do servidor e a chave do dispositivo são escritos no arquivo `mqtt_config.h` e gravados junto com o programa, pelo computador (Seção 3.2). Para mudar qualquer um desses dados, é preciso editar o arquivo e gravar a placa de novo.
 
+**O que é obrigatório e o que é opcional:**
+
+* **Obrigatório para o dispositivo enviar leituras:** servidor do Solaris ligado, dispositivo cadastrado no painel, chave gerada, arquivo `mqtt_config.h` preenchido e conexão confirmada (Seção 4.1, Passos 1 a 4). Esse caminho foi testado com a placa, em rede local e sem conexão segura.
+* **Opcional e ainda não demonstrado com a placa:** conexão segura (TLS, porta 8883) e servidor hospedado fora da rede local.
+* **Opcional e testado em parte:** alerta de manutenção por e-mail e por notificação no celular, que só liga o canal que estiver configurado (Passo 1, item 3). O registro do teste está na Seção 3.4.4 da documentação.
+
 ### 4.1. Rede Wi-Fi e servidor (broker MQTT)
 
 O **broker MQTT** é o servidor que recebe as mensagens do dispositivo. No Solaris, o broker é o próprio **servidor do Solaris** (Tabela 3). Antes de começar, confira os requisitos da rede e do broker na Seção 1.2: rede de **2,4 GHz**, com senha, sem página de login e com internet.
@@ -645,8 +729,12 @@ Nesta versão, o servidor roda em modo de teste, em um computador da mesma rede 
    * `SUPABASE_URL` e `SUPABASE_SECRET_KEY`: os dados de acesso ao banco. A equipe técnica passa esses valores por um meio privado, **nunca** pelo repositório nem por grupo de mensagens;
    * `MQTT_PORTA=1883`, a porta do broker sem conexão segura;
    * `HTTP_PORTA=3000`;
-   * `ACEITA_SEM_TLS=sim`, que liga o modo de teste sem conexão segura (TLS).
-4. Rode `npm run iniciar`. Devem aparecer as linhas `MQTT na porta 1883` e `API na porta 3000`. **Deixe essa janela aberta**: o servidor só funciona enquanto ela estiver aberta, e é nela que aparecem as conexões dos dispositivos.
+   * `ACEITA_SEM_TLS=sim`, que liga o modo de teste sem conexão segura (TLS). Sem essa linha e sem os arquivos de certificado, o servidor não sobe.
+
+   Se aparecer `Faltam SUPABASE_URL e SUPABASE_SECRET_KEY no .env`, o arquivo está vazio ou na pasta errada.
+
+   O `.env.example` traz também campos **opcionais**, que você pode deixar em branco para conectar o dispositivo: `ORIGENS_PERMITIDAS` (endereço do painel que pode chamar a API; o padrão é `http://localhost:5173`), `TLS_CERT` e `TLS_KEY` (conexão segura), `RESEND_API_KEY` e `ALERTA_EMAIL_PARA` (alerta por e-mail) e `NTFY_TOPICO` (alerta por notificação no celular). O tópico do ntfy funciona como senha. Essas chaves e o e-mail também **nunca** vão para o repositório, para capturas de tela nem para vídeo.
+4. Rode `npm run iniciar`. Devem aparecer as linhas `MQTT na porta 1883` e `API na porta 3000` (esta última seguida das origens permitidas). **Deixe essa janela aberta**: o servidor só funciona enquanto ela estiver aberta, e é nela que aparecem as conexões dos dispositivos.
 5. Descubra o endereço do computador na rede: em outra janela do PowerShell, rode `ipconfig` e anote o **Endereço IPv4** da rede Wi-Fi (por exemplo, `192.168.0.10`). Esse é o **endereço do broker**.
 6. Libere a porta 1883 no Firewall do Windows. Abra o PowerShell **como administrador** e rode:
 
@@ -741,26 +829,51 @@ MQTT publicado em solaris/dispositivos/RC-90/leituras: {"id":"RC-90","temperatur
 MQTT recebido em solaris/dispositivos/RC-90/confirmacao: {"situacao":"registrada","coletada_em":"2026-12-03T10:15:00-03:00"}
 ```
 
-   Para não esperar os 30 segundos, aperte o botão do dispositivo (item 20 da Tabela 1): ele pede o envio na hora.
+   Para não esperar os 30 segundos, aperte o botão de envio (item 20 da Tabela 1): ele pede o envio na hora.
 
 5. Confira também a janela do servidor (Passo 1): devem aparecer `RC-90 conectou` e `RC-90: leitura registrada`. A tela OLED do dispositivo mostra só o rosto do nível de conforto e não indica a conexão.
 
-Com isso, o dispositivo está conectado. A conferência no painel está na Seção 4.2 (será escrita no card #216).
+Com isso, o dispositivo está conectado. A conferência no painel está na Seção 4.2.
 
 #### Se a conexão não acontecer
 
 * **Depois de `Tentando conectar ao Wi-Fi...`, não aparece `Wi-Fi conectado`.** O nome ou a senha da rede estão errados, a rede é de 5 GHz ou o dispositivo está longe do roteador. Confira o `mqtt_config.h` e a Seção 1.2.
 * **Aparece `Falha MQTT, codigo: -2`.** O dispositivo não encontrou o broker: endereço errado, servidor desligado, porta bloqueada no firewall ou rede que isola os aparelhos entre si. Confira o Passo 1. Se tudo estiver certo, peça à equipe de TI outra rede ou use outra rede de 2,4 GHz (Seção 1.2).
-* **Aparece `Falha MQTT, codigo: 4` ou `Falha MQTT, codigo: 5`.** O servidor recusou o dispositivo: código ou chave errados, ou a chave foi trocada no painel. Gere uma chave nova (Passo 2) e grave de novo. Depois de 10 recusas em 5 minutos, o servidor bloqueia o endereço do dispositivo: desligue o dispositivo, corrija a chave e espere alguns minutos ou peça à equipe técnica para reiniciar o servidor.
+* **Aparece `Falha MQTT, codigo: 4`.** O servidor recusou o dispositivo: código ou chave errados, ou a chave foi trocada no painel. Na janela do servidor aparece `conexão recusada`. Gere uma chave nova (Passo 2) e grave de novo. Depois de 10 recusas em 5 minutos, o servidor bloqueia o endereço do dispositivo: desligue o dispositivo, corrija a chave e espere alguns minutos ou peça à equipe técnica para reiniciar o servidor.
+* **Aparece `Falha MQTT, codigo: 3`.** O servidor está no ar, mas não conseguiu consultar o banco. A equipe técnica confere o acesso ao Supabase no `.env` e a internet do computador do servidor. O dispositivo tenta de novo sozinho.
 * **Aparece `Publicacao MQTT aguardando sincronizacao do horario.`** O dispositivo ainda não acertou o relógio pela internet e só envia leituras com data e hora. Confira se a rede tem acesso à internet (Seção 1.2).
 * **A janela do servidor não mostra nenhuma linha quando o dispositivo liga.** O dispositivo não está chegando ao computador. Confira a rede, o endereço do broker e o firewall (Passo 1).
+* **A janela do servidor mostra `chave deixou de valer`.** A chave foi trocada no painel depois de o dispositivo conectar. Grave a placa com a chave nova (Passo 2).
 * **A janela do servidor mostra `leitura descartada`.** O banco recusou a leitura: a data está fora do aceito ou algum valor foi recusado pelo banco. A causa mais provável é o relógio do dispositivo, que não acertou a hora. Confira o acesso à internet.
 
 ---
 
+### 4.2. Conferência da primeira leitura no painel
+
+Depois que o dispositivo se conectar (Passo 4 da Seção 4.1), confira no painel se a primeira leitura chegou. Use o mesmo usuário de acesso ao painel da prefeitura.
+
+1. Abra o painel do Solaris no navegador e entre com o seu usuário.
+2. Clique em **Dispositivos** no menu superior.
+3. Digite o código do refúgio (por exemplo, **RC-90**) na caixa **Buscar refúgio ou código**.
+4. Na linha do refúgio, confira a coluna **Status**, que deve mostrar **Online**, e a coluna **Última leitura**, que deve mostrar um horário recente, com "há" alguns segundos (Figura 13).
+5. Clique no nome do refúgio para abrir o detalhe. Em **Equipamento**, confira se a **Situação do cadastro** está **Ativo** e se a **Última leitura** bate com a da lista (Figura 14).
+6. Se o status estiver em **Sem comunicação**, volte ao Passo 4 da Seção 4.1, confira a conexão e siga a Seção 5.3.
+
+![Figura 13 - Lista de dispositivos no painel, com o RC-90 em status Online e a última leitura recente](outros/evidencias/prototipo-fisico/dashboard-257-lista-de-dispositivos.jpg)
+
+*Figura 13: Lista de dispositivos do painel com o RC-90 em status Online e última leitura recente, em teste de bancada.*
+
+*Fonte: Autoria própria (2026), captura de tela do painel.*
+
+![Figura 14 - Detalhe do dispositivo RC-90 no painel, com os sensores em funcionamento](outros/evidencias/prototipo-fisico/dashboard-257-dispositivo-rc90-online.jpg)
+
+*Figura 14: Detalhe do dispositivo RC-90, com os sensores em "Funcionando" e a última leitura. O campo "Firmware" mostra 1.0.2, valor que ainda não foi conferido com a versão v04 gravada na placa.*
+
+*Fonte: Autoria própria (2026), captura de tela do painel.*
+
 ## 5. Guia de Operação
 
-> *Estado:* as orientações sobre a operação local consideram o programa sprint-04_esp32_v04. Nos testes de 30/11/2026, foram observados os dois botões, o LED amarelo piscando e as duas telas durante a falha do sensor. A validação completa das cores dos níveis e do controle das telas por presença com essa versão ainda não está demonstrada. A Figura 5 registra a falha na v04; a Figura 6 mostra o LED verde com uma versão anterior e não comprova o comportamento da v04. As Seções 5.6 e 5.7 descrevem o dashboard e os alertas a partir do código e do registro do alerta de manutenção. As imagens desta seção usam dados simulados. O registro do CT42, vinculado na Seção 5.7, descreve a execução do alerta automático por e-mail e push com um dispositivo físico. A Seção 5.8 reúne orientações baseadas nos testes de 30/11/2026 e no programa v04.
+> *Estado:* as orientações sobre a operação local consideram o programa sprint-04_esp32_v04. Nos testes de 30/11/2026, foram observados os dois botões, o LED amarelo piscando e as duas telas durante a falha do sensor. A validação completa das cores dos níveis e do controle das telas por presença com essa versão ainda não está demonstrada; os testes de presença estão previstos para a Sprint 5. A Figura 15 registra a falha na v04; a Figura 16 mostra o LED verde com uma versão anterior e não comprova o comportamento da v04. As Seções 5.6 e 5.7 descrevem o dashboard e os alertas a partir do código e do registro do alerta de manutenção. As imagens desta seção usam dados simulados. O registro do teste do alerta automático, vinculado na Seção 5.7, descreve a execução do alerta automático por e-mail e push com um dispositivo físico. A Seção 5.8 reúne orientações baseadas nos testes de 30/11/2026 e no programa v04.
 
 No dia a dia, o Solaris funciona sozinho: depois de ligado, ele mede o ar a cada 2 segundos e mostra o resultado quando alguém chega perto.
 
@@ -774,7 +887,7 @@ No dia a dia, o Solaris funciona sozinho: depois de ligado, ele mede o ar a cada
 * o programa **v04** está gravado na placa (a gravação é assunto da Seção 3);
 * o dispositivo está em um lugar seco, sem fios soltos e sem objetos de metal sobre o circuito.
 
-O programa v04 foi configurado para controlar as luzes de nível e as telas pelo *sensor de presença HC-SR04* (item 21). Siga os passos de presença somente após confirmar a proteção elétrica indicada na Seção 2.4. A ativação por presença ainda aguarda teste de bancada.
+O programa v04 foi configurado para controlar as luzes de nível e as telas pelo *sensor de presença HC-SR04* (item 21). A ativação por presença ainda não foi testada; os testes estão previstos para a Sprint 5.
 
 **Para ligar**
 
@@ -794,9 +907,9 @@ Esse passo vale para a montagem alimentada **somente pelo cabo USB**. Se a monta
 
 ### 5.2. O que cada luz significa
 
-O dispositivo tem três luzes (LEDs): **verde**, **amarela** e **vermelha**. O programa acende **no máximo uma de cada vez**. Quando as telas estão ligadas, o visor LCD também escreve o nome da situação, para que a cor não seja o único aviso (Seção 5.5). A **Tabela 5** mostra o que cada luz significa e o que fazer.
+O dispositivo tem três luzes (LEDs): **verde**, **amarela** e **vermelha**. O programa acende **no máximo uma de cada vez**. Quando as telas estão ligadas, o visor LCD também escreve o nome da situação, para que a cor não seja o único aviso (Seção 5.5). A **Tabela 6** mostra o que cada luz significa e o que fazer.
 
-**Tabela 5: Luzes do dispositivo, significado e ação de quem está no local**
+**Tabela 6: Luzes do dispositivo, significado e ação de quem está no local**
 
 | Luz | O que significa | O que fazer |
 | :--- | :--- | :--- |
@@ -807,11 +920,11 @@ O dispositivo tem três luzes (LEDs): **verde**, **amarela** e **vermelha**. O p
 | ⚪ **Todas apagadas** | Não há alguém perto o bastante, ou há um **erro** de energia ou no sensor de presença. | Fique a até 1 metro do sensor. Se nada acender, siga a Seção 5.3. |
 | **Duas ou mais acesas ao mesmo tempo** | **Erro:** o programa não faz isso, então o problema está no circuito. | Desligue o cabo USB e avise a equipe responsável. |
 
-*Fonte: Autoria própria (2026), com base no firmware sprint-04_esp32_v04 e nas orientações por nível usadas no aplicativo (RN30).*
+*Fonte: Autoria própria (2026), com base no firmware sprint-04_esp32_v04 e nas orientações por nível usadas no aplicativo.*
 
 As orientações para os três níveis são as mesmas do aplicativo. Elas ainda precisam ser validadas com o SEMASA e com a Secretaria de Saúde antes do uso em ambiente real e **não são um alerta oficial**. Quem passar mal deve procurar ajuda, qualquer que seja a cor da luz.
 
-As Figuras 5 e 6 mostram, respectivamente, o LED amarelo durante a falha do sensor na v04 e o LED verde com uma versão anterior. Essas imagens não demonstram todas as cores dos níveis em funcionamento com a v04.
+As Figuras 15 e 16 mostram, respectivamente, o LED amarelo durante a falha do sensor na v04 e o LED verde com uma versão anterior. Essas imagens não demonstram todas as cores dos níveis em funcionamento com a v04.
 
 **Nenhuma luz mostra a conexão.** O programa v04 não tem luz de "conectando" nem de erro de rede, e as telas também não mostram a conexão. As luzes indicam apenas o nível do ambiente e a falha do sensor, e continuam funcionando sem Wi-Fi ou sem servidor. Por isso, uma luz verde não garante que as leituras estão chegando ao painel. A equipe responsável pode conferir a conexão pelo painel ou pelo Monitor Serial (a Seção 1.2 traz os requisitos de rede). As leituras feitas enquanto não há conexão **não são enviadas depois**.
 
@@ -844,11 +957,11 @@ Ao avisar a equipe, diga qual luz estava acesa ou piscando, o que o visor mostra
 
 ### 5.4. Como usar os botões
 
-O dispositivo tem **dois botões**, montados nos passos 27 a 31 da Seção 2.4. Os dois funcionam com as telas ligadas ou apagadas, e **nenhuma tela ou luz muda quando um botão é apertado**. Para saber se o botão funcionou, confira o resultado descrito na **Tabela 6**.
+O dispositivo tem **dois botões**, montados nos passos 27 a 31 da Seção 2.4. Os dois funcionam com as telas ligadas ou apagadas, e **nenhuma tela ou luz muda quando um botão é apertado**. Para saber se o botão funcionou, confira o resultado descrito na **Tabela 7**.
 
 Se os botões não tiverem etiqueta, confirme com a equipe qual é o de **envio** (ligado ao GPIO 27) e qual é o de **reinício** (ligado ao GPIO 14) antes de apertar. Não confunda com os dois botõezinhos da própria placa ESP32 (EN e BOOT), que não são usados na operação.
 
-**Tabela 6: Botões do dispositivo, ação e resultado**
+**Tabela 7: Botões do dispositivo, ação e resultado**
 
 | Botão | Como apertar | O que acontece | Quando usar |
 | :--- | :--- | :--- | :--- |
@@ -860,7 +973,7 @@ Se os botões não tiverem etiqueta, confirme com a equipe qual é o de **envio*
 
 *Fonte: Autoria própria (2026), com base no firmware sprint-04_esp32_v04.*
 
-O envio imediato só sai se o dispositivo estiver conectado ao Wi-Fi e ao servidor e com o relógio acertado. Se não estiver, o pedido fica guardado e o envio sai assim que a conexão voltar. O botão de envio também não liga as telas: elas dependem só da presença de alguém a até 1 metro (Seção 5.1).
+O envio imediato só sai se o dispositivo estiver conectado ao Wi-Fi e ao servidor e com o relógio acertado. Se não estiver, o pedido fica guardado e o envio sai assim que a conexão voltar. Com o servidor inacessível, o programa para por cerca de 1 segundo a cada tentativa de conexão, e um aperto curto dentro dessa pausa ainda pode se perder. O botão de envio também não liga as telas: elas dependem só da presença de alguém a até 1 metro (Seção 5.1).
 
 O reinício **não apaga nada configurado** no dispositivo, porque o Wi-Fi, o endereço do servidor e a chave ficam gravados no programa. Só se perdem as leituras que ainda não tinham sido enviadas. Depois de reiniciar, o envio normal acontece cerca de 30 segundos depois de ligar.
 
@@ -872,9 +985,9 @@ O reinício **não apaga nada configurado** no dispositivo, porque o Wi-Fi, o en
 
 ### 5.5. O que cada tela mostra
 
-O dispositivo tem duas telas, que mostram a mesma situação de maneiras diferentes: o **visor LCD**, com texto em duas linhas, e a **tela OLED**, com um rosto. As duas ligam quando alguém chega a até 1 metro do sensor de presença e se apagam cerca de 5 segundos depois que a pessoa se afasta (Seção 5.1). Elas se atualizam a cada 2 segundos. A **Tabela 7** mostra o que cada tela exibe em cada situação, a **Figura 5** mostra as duas na falha do sensor, e a **Figura 6**, no nível confortável.
+O dispositivo tem duas telas, que mostram a mesma situação de maneiras diferentes: o **visor LCD**, com texto em duas linhas, e a **tela OLED**, com um rosto. As duas ligam quando alguém chega a até 1 metro do sensor de presença e se apagam cerca de 5 segundos depois que a pessoa se afasta (Seção 5.1). Elas se atualizam a cada 2 segundos. A **Tabela 8** mostra o que cada tela exibe em cada situação, a **Figura 15** mostra as duas na falha do sensor, e a **Figura 16**, no nível confortável.
 
-**Tabela 7: O que as telas mostram em cada situação**
+**Tabela 8: O que as telas mostram em cada situação**
 
 | Situação | LCD, linha 1 | LCD, linha 2 | Tela OLED |
 | :--- | :--- | :--- | :--- |
@@ -889,28 +1002,28 @@ Na linha 1 do LCD, o `T` é a temperatura do ar em graus Celsius, com uma casa d
 
 Na versão v04, a tela OLED mostra **somente o rosto**, e as telas não mostram a conexão, a hora, a posição do GPS nem o estado dos botões. A cor da luz e o rosto da tela OLED indicam o mesmo nível, e o nome está escrito na linha 2 do LCD.
 
-*Figura 5: Dispositivo com a versão v04 do programa na falha do sensor (teste de 30/11/2026). O LCD mostra `T:--.-C U:--%` e `FALHA SENSOR`, a tela OLED mostra o rosto com os olhos em X, e o LED amarelo aparece aceso no instante da foto, porque pisca na falha.*
-![Figura 5 - Montagem com o LCD mostrando FALHA SENSOR, o OLED com o rosto de olhos em X e o LED amarelo aceso](assets/prototipo-fisico/fotos/ct32-v04-falha-do-sensor.jpg)
+*Figura 15: Dispositivo com a versão v04 do programa na falha do sensor (teste de 30/11/2026). O LCD mostra `T:--.-C U:--%` e `FALHA SENSOR`, a tela OLED mostra o rosto com os olhos em X, e o LED amarelo aparece aceso no instante da foto, porque pisca na falha.*
+![Figura 15 - Montagem com o LCD mostrando FALHA SENSOR, o OLED com o rosto de olhos em X e o LED amarelo aceso](assets/prototipo-fisico/fotos/ct32-v04-falha-do-sensor.jpg)
 *Fonte: Registro dos autores (2026).*
 
-*Figura 6: Dispositivo em nível confortável (foto de 06/11/2026, com a versão anterior do programa). O LCD mostra `T:26.0C U:56%` e `CONFORTAVEL`, o LED verde está aceso e o rosto sorri. Nessa versão a tela OLED mostrava também a medição e o nome do nível; na v04, ela mostra só o rosto.*
-![Figura 6 - Montagem energizada com o LCD mostrando T:26.0C U:56% e CONFORTAVEL, o OLED com rosto sorrindo e o LED verde aceso](assets/prototipo-fisico/fotos/prototipo-fisico-on.jpeg)
+*Figura 16: Dispositivo em nível confortável (foto de 06/11/2026, com a versão anterior do programa). O LCD mostra `T:26.0C U:56%` e `CONFORTAVEL`, o LED verde está aceso e o rosto sorri. Nessa versão a tela OLED mostrava também a medição e o nome do nível; na v04, ela mostra só o rosto.*
+![Figura 16 - Montagem energizada com o LCD mostrando T:26.0C U:56% e CONFORTAVEL, o OLED com rosto sorrindo e o LED verde aceso](assets/prototipo-fisico/fotos/prototipo-fisico-on.jpeg)
 *Fonte: Registro dos autores (2026).*
 
 ### 5.6. Como ler o dashboard
 
 O dashboard é a página onde a equipe da SEMASA acompanha todos os refúgios. Para entrar, use o **e-mail e a senha fornecidos pela prefeitura**. A sessão termina sozinha depois de **30 minutos sem uso**, e a tela de entrada avisa que a sessão expirou. Há dois perfis: **Consulta**, que vê tudo, menos o cadastro e os usuários, e **Administração**, que vê tudo. Cada tela escreve no topo de onde vêm os dados (por exemplo, "Dados simulados") e a hora da última atualização. O dashboard relê o banco sozinho a cada 10 segundos, e o dispositivo envia uma leitura a cada 30 segundos, então um valor novo pode levar até cerca de 40 segundos para aparecer.
 
-O menu lateral tem as telas da **Tabela 8**.
+O menu lateral tem as telas da **Tabela 9**.
 
-**Tabela 8: Telas do dashboard e como ler cada uma**
+**Tabela 9: Telas do dashboard e como ler cada uma**
 
 | Tela | O que mostra | Como ler |
 | :--- | :--- | :--- |
 | **Visão geral** | Uma linha por refúgio, com nível, status do dispositivo, temperatura no refúgio e na rua e hora da última leitura. | Comece por aqui: procure os selos **Grave**, **Atenção**, **Falha de sensor** e **Sem comunicação**. |
 | **Refúgios** | A mesma informação em lista, em mapa ou em mapa de calor, com busca por nome, bairro ou endereço e filtros de nível, bairro e status do dispositivo. | Use os filtros para ver só os refúgios que precisam de atenção. Clique no nome para abrir o detalhe. |
 | **Detalhe do refúgio** | Temperatura no refúgio, na rua, umidade, última leitura válida, gráfico de temperatura do dia, cadastro e dados do dispositivo. | O gráfico mostra uma **lacuna** quando não há leitura, em vez de ligar os pontos. |
-| **Histórico** | Gráfico de temperatura ou de umidade de um refúgio por período (24 horas, 7 dias, 30 dias ou datas escolhidas), com médias e a lista de ocorrências de Atenção, Grave e falha de sensor. | O período mostrado fica escrito na tela. Compare a linha do refúgio com a da rua. |
+| **Histórico** | Gráfico de temperatura ou de umidade de um refúgio por período (24 horas, 7 dias, 30 dias ou datas escolhidas), com médias, a lista de ocorrências de Atenção, Grave e falha de sensor e o botão **Exportar CSV**. | O período mostrado fica escrito na tela. Compare a linha do refúgio com a da rua. |
 | **Dispositivos** | Lista com status, última leitura e próxima manutenção. Bateria e intensidade do Wi-Fi aparecem quando há dados disponíveis. | Se o dispositivo ficar sem comunicação, confira o horário da última leitura e siga a Seção 5.8. O estado indica ausência de mensagens recentes. |
 | **Manutenção** | Os chamados abertos, com prioridade, componente, o que foi informado, prazo e equipe, e o botão **Exportar CSV**. | A lista vem da prioridade mais alta para a mais baixa (Seção 5.7). |
 
@@ -924,48 +1037,53 @@ Os valores seguem estas regras.
 * **Sem nível** e a ausência dos números indicam que **não há leitura atual válida**: o dashboard nunca inventa um nível nem mostra um valor antigo como se fosse o de agora.
 * A marca **Desatualizada** aparece quando a última coleta tem mais de **duas vezes o intervalo cadastrado**. O painel usa a hora da coleta. A checagem do servidor para disparar alertas usa a hora do recebimento no banco e o mesmo critério de duas vezes o intervalo cadastrado. A leitura antiga continua no histórico. Consulte a [regra do painel](../src/web/compartilhado/src/regras.ts) e [visão de status do banco](../src/banco/visoes.sql).
 
-A **Figura 7** mostra a tela Refúgios em lista, e a **Figura 8**, a tela Histórico.
+A **Figura 17** mostra a tela Refúgios em lista, e a **Figura 18**, a tela Histórico.
 
-*Figura 7: Tela Refúgios, em lista, com o nível, as temperaturas no refúgio e na rua, a diferença e o status do dispositivo de cada refúgio. Imagem do projeto de telas, com dados simulados.*
-![Figura 7 - Lista de refúgios com selos de nível, temperaturas, diferença e status do dispositivo](assets/dashboard/dashboard-lista-de-refugios.jpg)
+*Figura 17: Tela Refúgios, em lista, com o nível, as temperaturas no refúgio e na rua, a diferença e o status do dispositivo de cada refúgio. Imagem do projeto de telas, com dados simulados.*
+![Figura 17 - Lista de refúgios com selos de nível, temperaturas, diferença e status do dispositivo](assets/dashboard/dashboard-lista-de-refugios.jpg)
 *Fonte: Registro dos autores (2026).*
 
-*Figura 8: Tela Histórico, com o gráfico de temperatura por hora do refúgio e da rua, as médias do período e as ocorrências de Atenção e Grave. Imagem do projeto de telas, com dados simulados.*
-![Figura 8 - Histórico de um refúgio com gráfico por hora, resumo do período e lista de ocorrências](assets/dashboard/dashboard-historico.jpg)
+*Figura 18: Tela Histórico, com o gráfico de temperatura por hora do refúgio e da rua, as médias do período e as ocorrências de Atenção e Grave. Imagem do projeto de telas, com dados simulados.*
+![Figura 18 - Histórico de um refúgio com gráfico por hora, resumo do período e lista de ocorrências](assets/dashboard/dashboard-historico.jpg)
 *Fonte: Registro dos autores (2026).*
 
 O dashboard **não é alerta oficial**: toda tela com nível de calor traz o aviso "Não é alerta oficial. Alertas: Defesa Civil."
 
 ### 5.7. Alertas do sistema e o que fazer
 
-O sistema avisa de duas formas: **no próprio dashboard**, com selos, faixas vermelhas e a tela Manutenção, e, quando os canais automáticos estão configurados no servidor, por **e-mail e notificação no celular** da equipe de manutenção. No CT42, os serviços aceitaram os envios. O recebimento no celular foi relatado pelo executor e não tem captura da execução. A **Tabela 9** descreve cada situação, o que ela significa e o que a pessoa deve fazer.
+O sistema avisa de duas formas: **no próprio dashboard**, com selos, faixas vermelhas e a tela Manutenção, e, quando os canais automáticos estão configurados no servidor, por **e-mail e notificação no celular** da equipe de manutenção. No teste do alerta automático, os serviços aceitaram os envios. O recebimento no celular foi relatado pelo executor e não tem captura da execução. A **Tabela 10** descreve cada situação, o que ela significa e o que a pessoa deve fazer.
 
-**Tabela 9: Alertas do sistema, significado e ação**
+**Falha de sensor e sem comunicação são problemas diferentes**, e a ação muda:
+
+* **Falha de sensor:** o dispositivo está ligado e conectado, e avisa que o AHT10 não consegue medir. O painel mostra o selo **Falha de sensor**, sem temperatura nem umidade, e a luz amarela do dispositivo pisca. A ação é no sensor: conferir o AHT10 e os fios (Seção 5.3).
+* **Sem comunicação:** o painel não recebe mensagens do dispositivo, e por isso não sabe se o sensor funciona: na ficha do dispositivo, o sensor aparece como indisponível. O dispositivo pode estar até medindo e mostrando o nível no local. A ação é na energia e na rede: conferir o cabo USB, o Wi-Fi e o servidor (Seção 5.8).
+
+**Tabela 10: Alertas do sistema, significado e ação**
 
 | Situação | Onde aparece | Quando acontece | O que fazer |
 | :--- | :--- | :--- | :--- |
 | **Falha de sensor** | Selo **Falha de sensor** na Visão geral, em Refúgios e em Dispositivos; faixa vermelha no detalhe do refúgio; chamado de prioridade **Alta** em Manutenção; aviso por e-mail e push. | O dispositivo manda uma mensagem recente avisando que o sensor falhou. O nível **não é calculado** e a última leitura não é mostrada como atual. | Não use esse refúgio para saber a condição do local. Confira o dispositivo: a luz amarela piscando (Seção 5.2) confirma a falha. Aperte o botão de reinício (Seção 5.4) e, se a luz continuar piscando, siga a Seção 5.3 e acione a manutenção. |
 | **Sem comunicação** | Selo **Sem comunicação**; faixa vermelha no detalhe, com a data da última mensagem; chamado de prioridade **Alta** em Manutenção; aviso por e-mail e push. | Passou de **duas vezes o intervalo cadastrado**. Com 60 segundos no cadastro, como no teste do RC-90, o estado é sinalizado depois de mais de 120 segundos sem leitura nova. A v04 continua configurada para publicar a cada 30 segundos. | Confira se o dispositivo está ligado pelo cabo USB (Seção 5.1), se há Wi-Fi e se o servidor está no ar. Reinicie o dispositivo. Se não voltar, acione a manutenção. |
 | **Leitura desatualizada** | Marca **Desatualizada** ao lado da hora da última leitura. | A última coleta é mais antiga que duas vezes o intervalo cadastrado. | Não trate como a condição de agora. Espere a próxima leitura; se a marca continuar, trate como **sem comunicação**. |
-| **Bateria baixa** | Chamado de prioridade **Média** em Manutenção; coluna Bateria em Dispositivos. | A bateria do dispositivo está abaixo de **20%**. | Troque ou recarregue a bateria na próxima visita de manutenção. |
+| **Bateria baixa** | Chamado de prioridade **Média** em Manutenção; coluna Bateria em Dispositivos. | A bateria do dispositivo está abaixo de **20%**. A versão v04 do programa não envia o nível de bateria, e o protótipo atual é alimentado pelo cabo USB, então esse alerta só aparece quando o dado existe no cadastro. | Troque ou recarregue a bateria na próxima visita de manutenção. |
 | **Nível Atenção ou Grave** | Selos **Atenção** e **Grave** nas telas de refúgios, no mapa e no histórico. | Os limites da Seção 5.6 foram atingidos. É a **leitura do refúgio**, não um alerta oficial. | **Atenção:** acompanhe o refúgio e a orientação do nível (beber água e ficar na sombra). **Grave:** a orientação é ficar em local fresco e, se alguém passar mal, ligar para o 192. Alerta oficial à população continua sendo da **Defesa Civil**. |
 | **Sessão expirada** | Tela de entrada, com o aviso "Sua sessão expirou". | Passaram 30 minutos sem uso. | Entre de novo com e-mail e senha. |
 
-*Fonte: Autoria própria (2026), com base no código do dashboard e no registro do alerta de manutenção (card #251).*
+*Fonte: Autoria própria (2026), com base no código do dashboard e no registro do alerta de manutenção.*
 
-A **Figura 9** é um mockup com dados simulados. Ela ajuda a localizar o aviso e o chamado de manutenção, mas a tabela de componentes desenhada ali não representa o diagnóstico atual. Para consultar esse diagnóstico no painel, abra **Dispositivos**, selecione o aparelho e veja a tabela **Diagnóstico** na ficha do dispositivo. Ela mostra o estado informado pelo AHT10 e se o painel está recebendo mensagens.
+A **Figura 19** é um mockup com dados simulados. Ela ajuda a localizar o aviso e o chamado de manutenção, mas a tabela de componentes desenhada ali não representa o diagnóstico atual. Para consultar esse diagnóstico no painel, abra **Dispositivos**, selecione o aparelho e veja a tabela **Diagnóstico** na ficha do dispositivo. Ela mostra o estado informado pelo AHT10 e se o painel está recebendo mensagens.
 
-*Figura 9: Mockup do detalhe de um refúgio com dados simulados, aviso de falha e chamado de manutenção. A tabela de componentes desenhada na imagem não representa a ficha atual; a tabela Diagnóstico fica na ficha do dispositivo.*
-![Figura 9 - Detalhe de refúgio com faixa vermelha de falha de sensor, chamado de manutenção e dados do dispositivo](assets/dashboard/dashboard-detalhe-falha-de-sensor.jpg)
+*Figura 19: Mockup do detalhe de um refúgio com dados simulados, aviso de falha e chamado de manutenção. A tabela de componentes desenhada na imagem não representa a ficha atual; a tabela Diagnóstico fica na ficha do dispositivo.*
+![Figura 19 - Detalhe de refúgio com faixa vermelha de falha de sensor, chamado de manutenção e dados do dispositivo](assets/dashboard/dashboard-detalhe-falha-de-sensor.jpg)
 *Fonte: Registro dos autores (2026).*
 
-**Aviso por e-mail e por notificação no celular.** Quando os canais estão configurados, o servidor envia um aviso de manutenção por e-mail e por push ao detectar a entrada nos estados **sem comunicação** ou **falha de sensor**. O aviso informa o refúgio, o motivo e o horário. O servidor evita avisos repetidos enquanto o estado continua igual. No [registro do CT42](outros/evidencias/alerta/teste-alerta-automatico-2026-12-02.md), o servidor abriu e encerrou chamados e os serviços aceitaram envios automáticos pelos dois canais. O registro aponta atraso em uma notificação no navegador. Ao receber um aviso, ou se suspeitar de falha, confira o chamado na tela **Manutenção** do dashboard.
+**Aviso por e-mail e por notificação no celular.** Quando os canais estão configurados, o servidor envia um aviso de manutenção por e-mail e por push ao detectar a entrada nos estados **sem comunicação** ou **falha de sensor**. O aviso informa o refúgio, o motivo e o horário. O servidor confere os dispositivos a cada 15 segundos e avisa **quando o estado muda**: se o dispositivo já estava com problema quando o servidor foi ligado, não sai aviso, e o problema só aparece no painel. O mesmo problema no mesmo dispositivo não gera um novo aviso em menos de 10 minutos. O chamado é encerrado sozinho quando o dispositivo volta a operar. No [registro do teste do alerta automático](outros/evidencias/alerta/teste-alerta-automatico-2026-12-02.md), o servidor abriu e encerrou chamados e os serviços aceitaram envios automáticos pelos dois canais. O registro aponta atraso em uma notificação no navegador. Ao receber um aviso, ou se suspeitar de falha, confira o chamado na tela **Manutenção** do dashboard.
 
 ### 5.8. Problemas comuns e o que fazer
 
-Antes de tudo, **desligue o cabo USB** se for mexer em algum fio. A **Tabela 10** reúne problemas observados nos testes e situações que podem ocorrer durante o uso, com possíveis causas e o que a pessoa pode conferir. As situações do dashboard estão na Seção 5.7.
+Antes de tudo, **desligue o cabo USB** se for mexer em algum fio. A **Tabela 11** reúne problemas observados nos testes e situações que podem ocorrer durante o uso, com possíveis causas e o que a pessoa pode conferir. As situações do dashboard estão na Seção 5.7.
 
-**Tabela 10: Problemas comuns, causa provável e solução**
+**Tabela 11: Problemas comuns, causa provável e solução**
 
 | Problema | Causa provável | O que fazer |
 | :--- | :--- | :--- |
@@ -976,72 +1094,94 @@ Antes de tudo, **desligue o cabo USB** se for mexer em algum fio. A **Tabela 10*
 | **A leitura no dashboard está parada ou "Desatualizada"** | O dispositivo envia a cada 30 segundos, e o dashboard relê o banco a cada 10 segundos: uma leitura nova pode levar até cerca de 40 segundos. O estado Sem comunicação usa duas vezes o intervalo cadastrado (veja a Seção 5.7). | Confira a hora da última leitura e o intervalo cadastrado na ficha do dispositivo. Aperte o botão de **envio** (Seção 5.4) e veja se a leitura aparece. No Monitor Serial, `MQTT publicado` seguido de `MQTT recebido` com `"situacao":"registrada"` mostra que a leitura chegou ao banco. |
 | **Leituras faltando no histórico** | O dispositivo não guarda leituras enquanto não consegue enviar. As leituras do período em que o servidor ficou desligado **se perdem** e não são reenviadas. | Não há como recuperá-las. Ligue o servidor de novo: o envio volta ao normal. |
 | **Fica em `Tentando conectar ao Wi-Fi...`** | Nome ou senha da rede errados, rede de 5 GHz ou dispositivo longe do roteador. O dispositivo não tem luz nem tela que mostre a falta de Wi-Fi. | Confira o `mqtt_config.h` e a Seção 1.2 e use uma rede de 2,4 GHz. Para ver essa mensagem, use o Monitor Serial. |
-| **`Falha MQTT, codigo: 4` ou `5`** | O servidor recusou o dispositivo: código ou chave errados, ou a chave foi trocada no painel. | Gere uma chave nova no painel, grave de novo (Seção 4.1) e espere alguns minutos se houve muitas recusas seguidas, porque o servidor bloqueia o endereço depois de 10 recusas em 5 minutos. |
-| **O botão de envio não parece funcionar** | O dispositivo não mostra nada nas telas ao apertar o botão. O envio só sai com Wi-Fi e servidor, e o aperto pode se perder se o dispositivo estiver tentando reconectar. | Veja no Monitor Serial a linha `Botao pressionado: envio imediato da leitura solicitado.` Se não aparecer, aperte de novo e confira os passos 27 a 29 da Seção 2.4. |
+| **`Falha MQTT, codigo: -2`** | O dispositivo não encontrou o servidor: servidor desligado, endereço errado, porta bloqueada ou outra rede. | Confira se a janela do servidor está aberta e se o computador e o dispositivo estão na mesma rede (Seção 4.1). O dispositivo tenta de novo sozinho. |
+| **`Falha MQTT, codigo: 4`** | O servidor recusou o dispositivo: código ou chave errados, ou a chave foi trocada no painel. | Gere uma chave nova no painel, grave de novo (Seção 4.1) e espere alguns minutos se houve muitas recusas seguidas, porque o servidor bloqueia o endereço depois de 10 recusas em 5 minutos. |
+| **`Falha MQTT, codigo: 3`** | O servidor recebeu o dispositivo, mas não conseguiu consultar o banco. | Não há o que corrigir no dispositivo: ele tenta de novo sozinho. Avise a equipe técnica para conferir o banco e a internet do computador do servidor (Seção 4.1). |
+| **O botão de envio não parece funcionar** | O dispositivo não mostra nada nas telas ao apertar o botão. O envio só sai com Wi-Fi, servidor e relógio acertado. Sem conexão, o pedido fica guardado e o envio sai quando a conexão voltar, mas, com o servidor inacessível, um aperto curto ainda pode se perder. | Veja no Monitor Serial a linha `Botao pressionado: envio imediato da leitura solicitado.` Se não aparecer, aperte de novo e confira os passos 27 a 29 da Seção 2.4. |
 | **A placa reinicia sozinha** | Fio solto ou encostando no GPIO 14, ou curto entre a linha de 3V3 e a de terra (Seção 2.5.3). | Desligue o USB e confira o botão de reinício e a linha de 3V3 (passos 6A, 30 e 31). |
 | **GPS sem posição (`aguardando posicao valida`)** | Em ambiente fechado, o GPS pode não achar satélites. | É esperado e não impede o resto do funcionamento. Uma posição válida ainda não foi demonstrada nos testes do protótipo. |
 
-*Fonte: Autoria própria (2026), com base nos testes do protótipo de 30/11/2026 (CT30, CT31 e CT32) e no programa sprint-04_esp32_v04.*
+*Fonte: Autoria própria (2026), com base nos testes do protótipo de 30/11/2026 e no programa sprint-04_esp32_v04.*
 
-**Quando chamar a equipe.** Peça ajuda à equipe responsável pelo Solaris quando o problema continuar depois de **reiniciar o dispositivo** e de conferir a linha da Tabela 10, ou quando houver aquecimento, cheiro de queimado ou fumaça (nesse caso, desligue o cabo USB antes). Informe o **código do dispositivo**, o **horário**, o que o dashboard mostra, a **mensagem do Monitor Serial** e o que já foi conferido. **Nunca envie a senha do Wi-Fi nem a chave do dispositivo** na mensagem. O canal de contato (e-mail ou telefone) ainda não está definido e deve ser preenchido na entrega do manual à SEMASA.
+**Quando chamar a equipe.** Peça ajuda à equipe responsável pelo Solaris quando o problema continuar depois de **reiniciar o dispositivo** e de conferir a linha da Tabela 11, ou quando houver aquecimento, cheiro de queimado ou fumaça (nesse caso, desligue o cabo USB antes). Informe o **código do dispositivo**, o **horário**, o que o dashboard mostra, a **mensagem do Monitor Serial** e o que já foi conferido. **Nunca envie a senha do Wi-Fi nem a chave do dispositivo** na mensagem. O responsável pelo Solaris é o Inteli (Instituto de Tecnologia e Liderança). Para contato, procure a instituição.
 
 ---
 
 ## 6. Como Descartar Este Dispositivo
 
-> **Estado:** inventário de descarte da Sprint 4. Os componentes previstos para alimentação e os itens da bancada estão identificados na Tabela 1.
+> **Estado:** esta seção vale para o protótipo final, com alimentação pela tomada e por baterias, como previsto para a Sprint 5. A bancada da Sprint 4 é alimentada só pelo cabo USB e não usa os itens 11 a 14 e 16 a 19, que a Tabela 1 marca como previstos: ao desmontá-la, siga apenas as linhas da Tabela 12 das peças que estão montadas.
 
 O dispositivo combina componentes eletrônicos, duas baterias e cabos. O gabinete fica fora deste inventário até haver registro de uma unidade incorporada ao MVP. Esses itens não devem ser colocados juntos no lixo comum, pois precisam de formas de descarte diferentes. Alguns também podem provocar acidentes ou liberar substâncias prejudiciais ao ambiente quando são danificados ou encaminhados ao local errado. As orientações desta seção ajudam a preparar o equipamento, separar seus materiais e escolher o encaminhamento adequado para cada parte.
 
 Antes de iniciar a desmontagem, desligue a chave ON-OFF, desconecte o cabo da tomada e retire o cabo USB. Não toque nos componentes nem remova conexões enquanto houver alimentação pela rede elétrica ou pelo USB. Depois de desconectar essas duas fontes, retire as duas baterias e mantenha os terminais delas afastados de objetos metálicos. As baterias também alimentam o circuito e, por isso, o aparelho não está seguro para desmontagem apenas por ter sido retirado da tomada e do USB.
 
-Com todas as fontes de energia desconectadas, separe os componentes sem quebrar placas, perfurar as baterias, esmagar peças ou puxar cabos pelos fios. A Tabela 11 apresenta o encaminhamento de cada grupo de materiais do dispositivo. Caso uma peça esteja deformada, aquecida, vazando ou com sinais de dano, interrompa o manuseio e mantenha-a isolada até receber orientação do ponto de coleta responsável.
+Com todas as fontes de energia desconectadas, separe os componentes sem quebrar placas, perfurar as baterias, esmagar peças ou puxar cabos pelos fios. A Tabela 12 apresenta o encaminhamento de cada grupo de materiais do dispositivo. Caso uma peça esteja deformada, aquecida, vazando ou com sinais de dano, interrompa o manuseio e mantenha-a isolada até receber orientação do ponto de coleta responsável.
 
-A Tabela 11 usa os itens da Seção 1.1, incluindo componentes previstos no esquema de alimentação. Um prazo ou uma medida de envelhecimento só é informada quando há fonte. Onde o prazo é desconhecido, use os sinais de desgaste ou falha para decidir a substituição. Deriva de leitura e capacidade por ciclos descrevem o envelhecimento e dependem das condições de uso.
+**Passo a passo para desmontar e encaminhar:**
 
-<p align="center">Tabela 11: Materiais do dispositivo, vida útil e método de descarte</p>
+1. Desligue a chave ON-OFF, se a montagem tiver uma, retire o cabo da tomada e o cabo USB.
+2. Se houver baterias 18650, retire as duas, cubra os terminais de cada uma com fita não condutiva e guarde-as separadas do restante, para levar à Green Eletron.
+3. Solte os fios, os cabos e a antena sem cortar nem puxar pelos fios, e retire as peças da protoboard sem forçar.
+4. Separe o que está inteiro e funcionando para reaproveitamento: LEDs, resistores, botões, jumpers, protoboards e cabo USB; se a montagem os tiver, também a chave e o conector.
+5. Coloque em um recipiente o que vai para descarte como eletroeletrônico: placa, sensores, telas, GPS, antena e as peças pequenas danificadas; se a montagem os tiver, também a fonte (com o conversor LM2596), o comutador, o receptáculo, o transistor T8L05 e o diodo zener. Envolva em papel o que tiver vidro trincado ou pontas expostas.
+6. Entregue esse recipiente em uma Estação de Coleta do SEMASA ou no ecoponto do Atrium e, à parte, as baterias, se houver, à Green Eletron ou ao comerciante.
+7. Não coloque nenhuma peça no lixo comum nem na coleta de recicláveis.
 
-| Grupo | Material (item da Tabela 1) | Prazo documentado ou critério por condição | Método de descarte | Risco do descarte incorreto |
+**O que vai para onde:** placas, módulos, fonte, transistor T8L05 e diodo zener vão para a Estação de Coleta do SEMASA ou ao ecoponto do Atrium; as baterias 18650 vão para a Green Eletron ou para o comerciante; os demais grupos seguem a Tabela 12.
+
+A Tabela 12 usa os itens da Seção 1.1, incluindo componentes previstos no esquema de alimentação. Os resistores de 1 kΩ e 2 kΩ do divisor previsto para o sensor de presença seguem o mesmo encaminhamento dos resistores de 220 Ω. Nenhuma vida útil foi estimada: um número só aparece quando há fonte. A terceira coluna da Tabela 12 começa dizendo qual é o caso de cada peça:
+
+* **Prazo documentado:** o fabricante publica uma medida de duração. Só as baterias têm, em ciclos de carga e descarga, e o número depende das condições de uso.
+* **Envelhecimento documentado:** o fabricante publica quanto a leitura se desvia com o tempo, mas não por quanto tempo a peça dura. É o caso do sensor AHT10.
+* **Prazo desconhecido:** o grupo não tem fonte com a duração da peça.
+
+Nos três casos, a decisão de trocar é **por condição**, pelo critério escrito na própria linha.
+
+<p align="center">Tabela 12: Materiais do dispositivo, vida útil e método de descarte</p>
+
+| Grupo | Material (item da Tabela 1) | Prazo documentado, desconhecido e critério por condição | Método de descarte | Risco do descarte incorreto |
 | :--- | :--- | :--- | :--- | :--- |
-| Placa e módulos eletrônicos | Placa ESP32 DevKit com o módulo ESP-32U (item 1): placa de circuito com chips e pontos de solda | Prazo desconhecido. Substituir quando a placa deixar de ligar, de receber o programa ou de conectar ao Wi-Fi, mesmo com a alimentação correta. | Desligar e retirar as baterias antes. Entregar desligada em ponto de recebimento de resíduos eletroeletrônicos ou devolver ao comerciante ou distribuidor, como prevê a logística reversa desses produtos (BRASIL, 2010). Não colocar no lixo comum nem na coleta de recicláveis. | É resíduo eletrônico, que pode conter substâncias perigosas, incluindo o chumbo, e liberar substâncias tóxicas quando é queimado ou desmontado de forma inadequada (WORLD HEALTH ORGANIZATION, 2024). |
-| Placa e módulos eletrônicos | Sensor AHT10 (item 2): pequena placa de circuito com o sensor soldado | O fabricante indica deriva menor que 0,5 % de umidade e 0,04 °C por ano em uso normal, e desvio maior quando o sensor fica muito tempo acima de 80 % de umidade (ASAIR, 2019). Substituir quando a leitura se afastar de um termo-higrômetro de referência mais do que a precisão indicada na Tabela 1. | Entregar como resíduo eletroeletrônico, junto com a placa do item 1. Não separar as peças nem colocar no lixo comum ou na coleta de recicláveis. | Mesmo pequeno, é resíduo eletrônico, com os mesmos riscos da placa do item 1 (WORLD HEALTH ORGANIZATION, 2024). |
-| Placa e módulos eletrônicos | HC-SR04 (item 21): módulo eletrônico com placa e dois transdutores | Prazo desconhecido. Substituir se o módulo quebrar ou se deixar de responder depois de a equipe conferir sua alimentação e suas ligações. | Desligar o aparelho antes de retirar o módulo. Reaproveitar se estiver em condições de uso. Se estiver danificado, entregar inteiro com os demais resíduos eletroeletrônicos, sem desmontar a placa (SEMASA, [s.d.]a). | Terminais expostos podem perfurar a embalagem. A placa exige o mesmo encaminhamento dos demais resíduos eletrônicos. |
-| Placa e módulos eletrônicos | Módulo GPS GY-GPS6MV2 com antena (item 3): placa de circuito e antena de cerâmica | Prazo desconhecido. O módulo é experimental e ainda não tem posição válida demonstrada (Tabela 1). Se continuar sem uso, retirar e guardar o módulo para reaproveitamento; o descarte fica para quando ele estiver danificado ou deixar de funcionar. | Entregar como resíduo eletroeletrônico, junto com a placa do item 1. Não separar as peças nem colocar no lixo comum ou na coleta de recicláveis. Manter a antena de cerâmica presa ao módulo. | Tem os mesmos riscos da placa do item 1 (WORLD HEALTH ORGANIZATION, 2024). A antena de cerâmica quebra com facilidade e pode soltar lascas. |
-| Placa e módulos eletrônicos | Tela LCD 16×2 com módulo I²C (item 4): painel de cristal líquido sobre vidro, luz de fundo e placa de circuito | Prazo desconhecido. Substituir quando a luz de fundo apagar, quando faltarem pontos nos caracteres ou quando o vidro trincar. | Entregar como resíduo eletroeletrônico, junto com a placa do item 1. Não separar as peças nem colocar no lixo comum ou na coleta de recicláveis. Se o vidro estiver trincado, envolver a tela em papel e fita antes de entregar. | O vidro corta quando quebra, e a placa tem os mesmos riscos da placa do item 1 (WORLD HEALTH ORGANIZATION, 2024). |
-| Placa e módulos eletrônicos | Tela OLED 0,96″ (item 5): painel OLED sobre vidro e placa de circuito | Prazo desconhecido. Substituir quando a tela perder brilho, apresentar pontos apagados ou o vidro trincar. | Entregar como resíduo eletroeletrônico, junto com a placa do item 1. Não separar as peças nem colocar no lixo comum ou na coleta de recicláveis. Se o vidro estiver trincado, envolver a tela em papel e fita antes de entregar. | O vidro corta quando quebra, e a placa tem os mesmos riscos da placa do item 1 (WORLD HEALTH ORGANIZATION, 2024). |
-| Placa e módulos eletrônicos | Antena Wi-Fi de 2,4 GHz (item 15): haste plástica com condutor metálico e conector SMA | Prazo desconhecido. Substituir quando a haste ou o conector quebrar. | Entregar como resíduo eletroeletrônico, junto com a placa do item 1, mesmo depois de desconectada. | O risco é menor que o das placas, mas, no lixo comum, o metal e o plástico deixam de ser reaproveitados e passam a ocupar espaço em aterro. |
-| Alimentação pela tomada e pelo USB | Receptáculo de entrada da rede (item 17): conector plástico com terminais metálicos | Prazo desconhecido. Substituir quando o corpo trincar, os terminais ficarem frouxos ou oxidados ou aparecerem marcas de aquecimento. | Tirar o cabo da tomada antes de mexer na peça. Entregar como resíduo eletroeletrônico, junto com a placa do item 1, como prevê a logística reversa desses produtos (BRASIL, 2010). Não colocar no lixo comum nem na coleta de recicláveis. | É a peça que recebe a energia da rede: manuseá-la com o cabo na tomada traz risco de choque elétrico. No lixo comum, segue com os demais resíduos e deixa de receber o tratamento próprio do resíduo eletrônico (WORLD HEALTH ORGANIZATION, 2024). |
-| Alimentação pela tomada e pelo USB | Fonte de 5 V (item 16): adaptador AC/DC externo descrito na Tabela 1. Modelo a confirmar | Prazo desconhecido. Substituir quando a fonte deixar de entregar 5 V, aquecer além do normal ou tiver a carcaça danificada. Para fontes chaveadas fechadas, como esta, o fabricante orienta que só um técnico qualificado examine uma falha (MEAN WELL, [s.d.]). | Desconectar a fonte da tomada e garantir que ela não seja religada por engano (MEAN WELL, [s.d.]). Não abrir a carcaça. Entregar a fonte inteira como resíduo eletroeletrônico (BRASIL, 2010), sem colocar no lixo comum nem na coleta de recicláveis. | O fabricante desse tipo de fonte alerta para risco de choque elétrico e de energia e pede que a carcaça não seja aberta por quem não é técnico (MEAN WELL, [s.d.]). Aberta ou quebrada, expõe a placa interna, que tem os mesmos riscos da placa do item 1 (WORLD HEALTH ORGANIZATION, 2024). |
-| Alimentação pela tomada e pelo USB | Conector DC fêmea com borne (item 11): corpo plástico e contatos metálicos | Prazo desconhecido. Substituir quando o encaixe ficar frouxo, os contatos oxidarem ou o borne deixar de prender o fio. | Com o dispositivo sem energia, soltar o fio do borne sem cortá-lo. Se a peça estiver em bom estado, guardá-la para reaproveitamento; se não, entregar como resíduo eletroeletrônico, junto com a placa do item 1 (BRASIL, 2010). | Os contatos metálicos podem perfurar sacos e machucar no manuseio. No lixo comum, o metal e o plástico deixam de ser reaproveitados. |
-| Alimentação pela tomada e pelo USB | Módulo comutador X801 (item 12): placa de circuito com relé e bornes de parafuso | Prazo desconhecido. Substituir quando o relé deixar de comutar entre a tomada e as baterias ou quando a placa tiver marcas de aquecimento. A comutação automática ainda não foi testada na montagem (Tabela 1). | Desconectar a tomada, o USB e as baterias antes de soltar os fios dos bornes. Entregar o módulo inteiro como resíduo eletroeletrônico, junto com a placa do item 1 (BRASIL, 2010). Não colocar no lixo comum nem na coleta de recicláveis. | Como está ligado à tomada e às baterias, pode continuar energizado se uma das fontes não for desconectada. É uma placa eletrônica, com os mesmos riscos da placa do item 1 (WORLD HEALTH ORGANIZATION, 2024). |
-| Alimentação pela tomada e pelo USB | Chave ON-OFF de alavanca (item 19): corpo plástico e contatos metálicos | Prazo desconhecido. Substituir quando a alavanca não firmar a posição ou quando a chave deixar de ligar e desligar o dispositivo. | Com o dispositivo sem energia, soltar os fios da chave. Guardar a chave em bom estado para reaproveitamento; se estiver danificada, entregar como resíduo eletroeletrônico, junto com a placa do item 1 (BRASIL, 2010). | Os terminais podem perfurar sacos. No lixo comum, o metal e o plástico deixam de ser reaproveitados. |
-| Alimentação pela tomada e pelo USB | Cabo USB micro-USB (item 10): fios de cobre com capa plástica | Prazo desconhecido. Substituir quando a capa rasgar, o fio ficar exposto ou o conector ficar frouxo ou deixar de carregar e transmitir dados. | Reaproveitar o cabo em bom estado. Se estiver danificado, entregar inteiro como resíduo eletroeletrônico (BRASIL, 2010), sem cortar nem queimar a capa para retirar o metal. | Queimar cabos para retirar o metal libera fumaça tóxica: a queima a céu aberto é considerada a atividade mais perigosa no tratamento do resíduo eletrônico (WORLD HEALTH ORGANIZATION, 2024). |
-| Baterias e linha da bateria | Baterias de lítio 18650 Samsung ICR18650-22P (item 18, 2 unidades): células de íon de lítio com invólucro metálico | A especificação da célula registra pelo menos 70% da capacidade nominal depois de 700 ciclos em sua condição de ensaio e pelo menos 80% depois de 300 ciclos em uma condição de carga e descarga mais intensa (SAMSUNG SDI, [s.d.]a). Na prática, substituir as duas células juntas quando a autonomia cair de forma significativa ou quando houver aquecimento anormal, vazamento, deformação, descoloração ou dano no revestimento (SAMSUNG SDI, [s.d.]b). | Desligar o dispositivo, desconectar a alimentação pela tomada e retirar as duas células sem abrir, perfurar ou amassar. Cobrir separadamente os terminais de cada célula com fita não condutiva, mantendo os rótulos legíveis, ou colocar cada uma em um saco plástico separado. Não colocar no lixo comum nem na coleta de recicláveis. Levar a um ponto da Green Eletron indicado pelo SEMASA para a logística reversa de pilhas e baterias (SEMASA, [s.d.]b; UNITED STATES ENVIRONMENTAL PROTECTION AGENCY, 2026). Se alguma célula estiver danificada, deformada, aquecida ou vazando, não reutilizar nem transportar junto com as demais; pedir ao ponto de recebimento orientação para o acondicionamento. | O contato dos terminais com metal ou com outra bateria pode provocar curto-circuito, aquecimento e incêndio, inclusive durante a coleta e a triagem. Impactos, perfurações e esmagamento também podem causar incêndio ou explosão. O conteúdo de uma célula danificada pode irritar ou queimar a pele e os olhos, e o descarte comum impede a recuperação de materiais como lítio e cobalto (SAMSUNG SDI, [s.d.]b; UNITED STATES ENVIRONMENTAL PROTECTION AGENCY, 2026). |
-| Baterias e linha da bateria | Regulador T8L05 (item 14): componente eletrônico de três terminais | Prazo desconhecido. Substituir quando o componente estiver trincado, com terminais quebrados, apresentar aquecimento anormal ou deixar de manter a tensão esperada mesmo com a alimentação e as conexões corretas. | Retirar primeiro as baterias e entregar o componente junto com os demais resíduos eletroeletrônicos. Não colocar no lixo comum nem na coleta de recicláveis e não tentar abrir o encapsulamento. | Se permanecer ligado a uma bateria, pode manter partes do circuito energizadas. No lixo comum, o componente pode ser quebrado ou queimado junto com outros resíduos e deixa de seguir o tratamento próprio dos resíduos eletrônicos (WORLD HEALTH ORGANIZATION, 2024). |
-| Baterias e linha da bateria | Diodo retificador (item 13): componente eletrônico de dois terminais | Prazo desconhecido. Substituir quando o encapsulamento ou os terminais estiverem danificados ou quando o componente deixar de conduzir em um sentido só, ou seja, quando passar corrente nos dois sentidos (curto) ou em nenhum (aberto). | Retirar primeiro as baterias e entregar o componente junto com os demais resíduos eletroeletrônicos. Manter os terminais protegidos para não perfurar a embalagem. Não colocar no lixo comum nem na coleta de recicláveis. | O componente pequeno pode se perder no lixo comum, ter o encapsulamento quebrado ou ser queimado com outros resíduos. O encaminhamento como resíduo eletrônico evita esse tratamento inadequado e permite recuperar parte dos materiais (WORLD HEALTH ORGANIZATION, 2024). |
-| Sinalização, montagem e botão | LEDs de 5 mm verde, amarelo e vermelho (item 6): componentes eletrônicos com corpo de resina | Prazo desconhecido. Enquanto funcionarem, podem ser reaproveitados. Substituir o LED que não acender, perder muito brilho ou piscar de forma irregular depois de verificar seu resistor e suas conexões. | Guardar os LEDs que ainda funcionarem como peças de reposição. Quando não puderem ser reutilizados, manter os terminais protegidos e entregar como resíduos eletroeletrônicos em uma Estação de Coleta do SEMASA. Não colocar no lixo comum nem na coleta de recicláveis (SEMASA, [s.d.]a). | Os terminais podem perfurar sacos e machucar durante o manuseio. Se forem queimados, quebrados ou tratados de forma inadequada junto com outros resíduos eletrônicos, podem contribuir para a liberação de substâncias prejudiciais à saúde e ao ambiente (WORLD HEALTH ORGANIZATION, 2024). |
-| Sinalização, montagem e botão | Resistores de 220 Ω (item 7): componentes eletrônicos com terminais metálicos | Prazo desconhecido. Enquanto permanecerem próximos do valor nominal e não apresentarem trincas, corrosão ou sinais de queimadura, podem ser reaproveitados. Substituir o resistor quando estiver danificado, apresentar circuito aberto ou tiver um valor muito diferente dos 220 Ω indicados na Tabela 1. | Guardar os resistores em bom estado como peças de reposição. Quando estiverem danificados, proteger os terminais e entregar com os demais resíduos eletroeletrônicos em uma Estação de Coleta do SEMASA. Não colocar no lixo comum nem na coleta de recicláveis (SEMASA, [s.d.]a). | Os terminais podem perfurar embalagens e machucar. O descarte no lixo comum também mistura metal e outros materiais eletrônicos aos resíduos que não recebem tratamento próprio (WORLD HEALTH ORGANIZATION, 2024). |
-| Sinalização, montagem e botão | Protoboard (item 8): base plástica com contatos metálicos internos | Prazo desconhecido. Reutilizar enquanto a base estiver inteira e os contatos prenderem os componentes com firmeza. Substituir quando houver rachadura, deformação, marca de aquecimento, oxidação ou contato frouxo que cause falhas na montagem. | Retirar todos os componentes e fios sem forçar os contatos. Se a protoboard ainda estiver firme, guardá-la para outras montagens. Quando não puder ser reutilizada, entregá-la inteira como resíduo eletroeletrônico em uma Estação de Coleta do SEMASA; não separar os contatos metálicos nem colocar a peça no lixo comum ou na coleta de recicláveis (SEMASA, [s.d.]a). | Uma protoboard danificada pode causar mau contato durante o uso. Se for quebrada no descarte, libera peças plásticas e contatos metálicos pequenos, que podem se perder no ambiente ou provocar cortes. |
-| Sinalização, montagem e botão | Fios jumper (item 9): fios de cobre com capa plástica e pontas metálicas | Prazo desconhecido. Reutilizar enquanto a capa estiver inteira, as pontas permanecerem firmes e houver continuidade elétrica. Substituir o fio quando a capa estiver cortada, o condutor estiver exposto, a ponta estiver solta ou não houver continuidade. | Separar os jumpers que ainda funcionam para reaproveitamento. Juntar e prender os fios sem cortar nem retirar a capa. Quando não puderem ser reutilizados, entregar como resíduos eletroeletrônicos em uma Estação de Coleta do SEMASA. Não colocar no lixo comum nem na coleta de recicláveis (SEMASA, [s.d.]a). | Pontas soltas podem perfurar embalagens e a capa rompida deixa o condutor exposto. A queima ou a desmontagem inadequada dos fios pode liberar substâncias prejudiciais e impede o reaproveitamento do cobre (WORLD HEALTH ORGANIZATION, 2024). |
-| Sinalização, montagem e botão | Botão momentâneo (item 20): corpo plástico e contatos metálicos | Prazo desconhecido. Reutilizar enquanto o botão voltar à posição normal e produzir uma mudança estável de estado. Substituir quando travar, quebrar ou continuar falhando depois de conferir a ligação ao GPIO 27 (envio) ou ao GPIO 14 (reinício) e o funcionamento do firmware. | Guardar o botão funcional como peça de reposição. Quando estiver danificado, proteger seus terminais e entregar com os demais resíduos eletroeletrônicos em uma Estação de Coleta do SEMASA. Não abrir o corpo do botão nem colocá-lo no lixo comum ou na coleta de recicláveis (SEMASA, [s.d.]a). | Os terminais podem perfurar embalagens. Quando quebrado, o botão solta pequenas partes de plástico e metal, e o descarte comum impede que esses materiais sigam o tratamento destinado aos resíduos eletrônicos. |
+| Placa e módulos eletrônicos | Placa ESP32 DevKit com o módulo ESP-32U (item 1): placa de circuito com chips e pontos de solda | **Prazo desconhecido.** Troca por condição. Substituir quando a gravação do programa falhar mesmo com 3,3 V estáveis, quando o sinal Wi-Fi cair abaixo de −85 dBm a menos de 2 m do roteador ou quando a placa reiniciar sozinha ou esquentar além do normal, mesmo com a alimentação correta. | Desligar e retirar as baterias antes. Entregar desligada em ponto de recebimento de resíduos eletroeletrônicos ou devolver ao comerciante ou distribuidor, como prevê a logística reversa desses produtos (BRASIL, 2010). Não colocar no lixo comum nem na coleta de recicláveis. | É resíduo eletrônico, que pode conter substâncias perigosas, incluindo o chumbo, e liberar substâncias tóxicas quando é queimado ou desmontado de forma inadequada (WORLD HEALTH ORGANIZATION, 2024). |
+| Placa e módulos eletrônicos | Sensor AHT10 (item 2): pequena placa de circuito com o sensor soldado | **Envelhecimento documentado.** O fabricante indica deriva menor que 0,5 % de umidade e 0,04 °C por ano em uso normal, e desvio maior quando o sensor fica muito tempo acima de 80 % de umidade (ASAIR, 2019). Substituir quando a leitura se afastar de um termo-higrômetro de referência mais do que a precisão indicada na Tabela 1. | Entregar como resíduo eletroeletrônico, junto com a placa do item 1. Não separar as peças nem colocar no lixo comum ou na coleta de recicláveis. | Mesmo pequeno, é resíduo eletrônico, com os mesmos riscos da placa do item 1 (WORLD HEALTH ORGANIZATION, 2024). |
+| Placa e módulos eletrônicos | HC-SR04 (item 21): módulo eletrônico com placa e dois transdutores | **Prazo desconhecido.** Troca por condição. Substituir quando a leitura ficar travada em 0 cm ou acima de 400 cm diante de um obstáculo plano a 20 a 50 cm, ou quando o erro passar de 2 cm numa distância conferida com trena, depois de conferir a alimentação e as ligações. | Desligar o aparelho antes de retirar o módulo. Reaproveitar se estiver em condições de uso. Se estiver danificado, entregar inteiro com os demais resíduos eletroeletrônicos, sem desmontar a placa (SEMASA, [s.d.]a). | Terminais expostos podem perfurar a embalagem. A placa exige o mesmo encaminhamento dos demais resíduos eletrônicos. |
+| Placa e módulos eletrônicos | Módulo GPS GY-GPS6MV2 com antena (item 3): placa de circuito e antena de cerâmica | **Prazo desconhecido.** Troca por condição. O módulo é experimental e ainda não tem posição válida demonstrada (Tabela 1). Substituir quando, em céu aberto, o primeiro sinal de posição demorar mais de 5 minutos ou quando a data e a hora voltarem ao início a cada desligamento (fim da bateria de reserva do módulo). Se continuar sem uso, retirar e guardar o módulo para reaproveitamento; o descarte fica para quando ele estiver danificado ou deixar de funcionar. | Entregar como resíduo eletroeletrônico, junto com a placa do item 1. Não separar as peças nem colocar no lixo comum ou na coleta de recicláveis. Manter a antena de cerâmica presa ao módulo. | Tem os mesmos riscos da placa do item 1 (WORLD HEALTH ORGANIZATION, 2024). A antena de cerâmica quebra com facilidade e pode soltar lascas. |
+| Placa e módulos eletrônicos | Tela LCD 16×2 com módulo I²C (item 4): painel de cristal líquido sobre vidro, luz de fundo e placa de circuito | **Prazo desconhecido.** Troca por condição. Substituir quando a luz de fundo não acender com 5 V no módulo, quando o módulo deixar de responder no endereço 0x27 ou 0x3F numa varredura do barramento I²C, quando os caracteres ficarem ilegíveis mesmo ajustando o contraste, quando faltarem pontos nos caracteres ou quando o vidro trincar. | Entregar como resíduo eletroeletrônico, junto com a placa do item 1. Não separar as peças nem colocar no lixo comum ou na coleta de recicláveis. Se o vidro estiver trincado, envolver a tela em papel e fita antes de entregar. | O vidro corta quando quebra, e a placa tem os mesmos riscos da placa do item 1 (WORLD HEALTH ORGANIZATION, 2024). |
+| Placa e módulos eletrônicos | Tela OLED 0,96″ (item 5): painel OLED sobre vidro e placa de circuito | **Prazo desconhecido.** Troca por condição. Substituir quando a tela perder brilho a ponto de não ser lida em ambiente iluminado, deixar de responder no endereço 0x3C ou 0x3D, mostrar linhas apagadas ou a imagem ficar marcada, ou quando o vidro trincar. | Entregar como resíduo eletroeletrônico, junto com a placa do item 1. Não separar as peças nem colocar no lixo comum ou na coleta de recicláveis. Se o vidro estiver trincado, envolver a tela em papel e fita antes de entregar. | O vidro corta quando quebra, e a placa tem os mesmos riscos da placa do item 1 (WORLD HEALTH ORGANIZATION, 2024). |
+| Placa e módulos eletrônicos | Antena Wi-Fi de 2,4 GHz (item 15): haste plástica com condutor metálico e conector SMA | **Prazo desconhecido.** Troca por condição. Substituir quando a haste ou o conector quebrar. | Entregar como resíduo eletroeletrônico, junto com a placa do item 1, mesmo depois de desconectada. | O risco é menor que o das placas, mas, no lixo comum, o metal e o plástico deixam de ser reaproveitados e passam a ocupar espaço em aterro. |
+| Alimentação pela tomada e pelo USB | Receptáculo de entrada da rede (item 17): conector plástico com terminais metálicos | **Prazo desconhecido.** Troca por condição. Substituir quando o corpo trincar, os terminais ficarem frouxos ou oxidados ou aparecerem marcas de aquecimento. | Tirar o cabo da tomada antes de mexer na peça. Entregar como resíduo eletroeletrônico, junto com a placa do item 1, como prevê a logística reversa desses produtos (BRASIL, 2010). Não colocar no lixo comum nem na coleta de recicláveis. | É a peça que recebe a energia da rede: manuseá-la com o cabo na tomada traz risco de choque elétrico. No lixo comum, segue com os demais resíduos e deixa de receber o tratamento próprio do resíduo eletrônico (WORLD HEALTH ORGANIZATION, 2024). |
+| Alimentação pela tomada e pelo USB | Fonte chaveada de 12 V, 5 A, com conversor LM2596 (item 16), descrita na Tabela 1 | **Prazo desconhecido.** Troca por condição. Substituir quando a saída de 5 V do conversor LM2596 ficar fora de 4,75 a 5,25 V com o dispositivo ligado, aquecer além do normal ou tiver a carcaça danificada. Para fontes chaveadas fechadas, como esta, o fabricante orienta que só um técnico qualificado examine uma falha (MEAN WELL, [s.d.]). | Desconectar a fonte da tomada e garantir que ela não seja religada por engano (MEAN WELL, [s.d.]). Não abrir a carcaça. Entregar a fonte inteira como resíduo eletroeletrônico (BRASIL, 2010), sem colocar no lixo comum nem na coleta de recicláveis. | O fabricante desse tipo de fonte alerta para risco de choque elétrico e de energia e pede que a carcaça não seja aberta por quem não é técnico (MEAN WELL, [s.d.]). Aberta ou quebrada, expõe a placa interna, que tem os mesmos riscos da placa do item 1 (WORLD HEALTH ORGANIZATION, 2024). |
+| Alimentação pela tomada e pelo USB | Conector DC fêmea com borne (item 11): corpo plástico e contatos metálicos | **Prazo desconhecido.** Troca por condição. Substituir quando o encaixe ficar frouxo, os contatos oxidarem ou o borne deixar de prender o fio. | Com o dispositivo sem energia, soltar o fio do borne sem cortá-lo. Se a peça estiver em bom estado, guardá-la para reaproveitamento; se não, entregar como resíduo eletroeletrônico, junto com a placa do item 1 (BRASIL, 2010). | Os contatos metálicos podem perfurar sacos e machucar no manuseio. No lixo comum, o metal e o plástico deixam de ser reaproveitados. |
+| Alimentação pela tomada e pelo USB | Módulo comutador X801 (item 12): placa de circuito com relé e bornes de parafuso | **Prazo desconhecido.** Troca por condição. Substituir quando o relé deixar de comutar entre a tomada e as baterias ou quando a placa tiver marcas de aquecimento. A comutação automática ainda não foi testada na montagem (Tabela 1). | Desconectar a tomada, o USB e as baterias antes de soltar os fios dos bornes. Entregar o módulo inteiro como resíduo eletroeletrônico, junto com a placa do item 1 (BRASIL, 2010). Não colocar no lixo comum nem na coleta de recicláveis. | Como está ligado à tomada e às baterias, pode continuar energizado se uma das fontes não for desconectada. É uma placa eletrônica, com os mesmos riscos da placa do item 1 (WORLD HEALTH ORGANIZATION, 2024). |
+| Alimentação pela tomada e pelo USB | Chave ON-OFF de alavanca (item 19): corpo plástico e contatos metálicos | **Prazo desconhecido.** Troca por condição. Substituir quando a alavanca não firmar a posição ou quando a chave deixar de ligar e desligar o dispositivo. | Com o dispositivo sem energia, soltar os fios da chave. Guardar a chave em bom estado para reaproveitamento; se estiver danificada, entregar como resíduo eletroeletrônico, junto com a placa do item 1 (BRASIL, 2010). | Os terminais podem perfurar sacos. No lixo comum, o metal e o plástico deixam de ser reaproveitados. |
+| Alimentação pela tomada e pelo USB | Cabo USB micro-USB (item 10): fios de cobre com capa plástica | **Prazo desconhecido.** Troca por condição. Substituir quando a capa rasgar, o fio ficar exposto ou o conector ficar frouxo ou deixar de carregar e transmitir dados. | Reaproveitar o cabo em bom estado. Se estiver danificado, entregar inteiro como resíduo eletroeletrônico (BRASIL, 2010), sem cortar nem queimar a capa para retirar o metal. | Queimar cabos para retirar o metal libera fumaça tóxica: a queima a céu aberto é considerada a atividade mais perigosa no tratamento do resíduo eletrônico (WORLD HEALTH ORGANIZATION, 2024). |
+| Baterias e linha da bateria | Baterias de lítio 18650 Samsung ICR18650-22P (item 18, 2 unidades): células de íon de lítio com invólucro metálico | **Prazo documentado, em ciclos.** A especificação da célula registra pelo menos 70% da capacidade nominal depois de 700 ciclos em sua condição de ensaio e pelo menos 80% depois de 300 ciclos em uma condição de carga e descarga mais intensa (SAMSUNG SDI, [s.d.]a). Na prática, substituir as duas células juntas quando a autonomia cair de forma significativa ou quando houver aquecimento anormal, vazamento, deformação, descoloração ou dano no revestimento (SAMSUNG SDI, [s.d.]b). | Desligar o dispositivo, desconectar a alimentação pela tomada e retirar as duas células sem abrir, perfurar ou amassar. Cobrir separadamente os terminais de cada célula com fita não condutiva, mantendo os rótulos legíveis, ou colocar cada uma em um saco plástico separado. Não colocar no lixo comum nem na coleta de recicláveis. Levar a um ponto da Green Eletron indicado pelo SEMASA para a logística reversa de pilhas e baterias (SEMASA, [s.d.]b; UNITED STATES ENVIRONMENTAL PROTECTION AGENCY, 2026). Se alguma célula estiver danificada, deformada, aquecida ou vazando, não reutilizar nem transportar junto com as demais; pedir ao ponto de recebimento orientação para o acondicionamento. | O contato dos terminais com metal ou com outra bateria pode provocar curto-circuito, aquecimento e incêndio, inclusive durante a coleta e a triagem. Impactos, perfurações e esmagamento também podem causar incêndio ou explosão. O conteúdo de uma célula danificada pode irritar ou queimar a pele e os olhos, e o descarte comum impede a recuperação de materiais como lítio e cobalto (SAMSUNG SDI, [s.d.]b; UNITED STATES ENVIRONMENTAL PROTECTION AGENCY, 2026). |
+| Baterias e linha da bateria | Transistor T8L05, regulador de 5 V (item 14): componente eletrônico de três terminais | **Prazo desconhecido.** Troca por condição. Substituir quando o componente estiver trincado, com terminais quebrados, apresentar aquecimento anormal ou deixar de manter a saída entre 4,75 e 5,25 V mesmo com a alimentação e as conexões corretas. | Retirar primeiro as baterias e entregar o componente junto com os demais resíduos eletroeletrônicos. Não colocar no lixo comum nem na coleta de recicláveis e não tentar abrir o encapsulamento. | Se permanecer ligado a uma bateria, pode manter partes do circuito energizadas. No lixo comum, o componente pode ser quebrado ou queimado junto com outros resíduos e deixa de seguir o tratamento próprio dos resíduos eletrônicos (WORLD HEALTH ORGANIZATION, 2024). |
+| Baterias e linha da bateria | Diodo zener (item 13): componente eletrônico de dois terminais | **Prazo desconhecido.** Troca por condição. Substituir quando o encapsulamento ou os terminais estiverem danificados ou quando o componente deixar de conduzir em um sentido só, ou seja, quando passar corrente nos dois sentidos (curto) ou em nenhum (aberto). | Retirar primeiro as baterias e entregar o componente junto com os demais resíduos eletroeletrônicos. Manter os terminais protegidos para não perfurar a embalagem. Não colocar no lixo comum nem na coleta de recicláveis. | O componente pequeno pode se perder no lixo comum, ter o encapsulamento quebrado ou ser queimado com outros resíduos. O encaminhamento como resíduo eletrônico evita esse tratamento inadequado e permite recuperar parte dos materiais (WORLD HEALTH ORGANIZATION, 2024). |
+| Sinalização, montagem e botão | LEDs de 5 mm verde, amarelo e vermelho (item 6): componentes eletrônicos com corpo de resina | **Prazo desconhecido.** Troca por condição. Enquanto funcionarem, podem ser reaproveitados. Substituir o LED que não acender, ficar com menos da metade do brilho original ou piscar de forma irregular depois de verificar seu resistor e suas conexões. | Guardar os LEDs que ainda funcionarem como peças de reposição. Quando não puderem ser reutilizados, manter os terminais protegidos e entregar como resíduos eletroeletrônicos em uma Estação de Coleta do SEMASA. Não colocar no lixo comum nem na coleta de recicláveis (SEMASA, [s.d.]a). | Os terminais podem perfurar sacos e machucar durante o manuseio. Se forem queimados, quebrados ou tratados de forma inadequada junto com outros resíduos eletrônicos, podem contribuir para a liberação de substâncias prejudiciais à saúde e ao ambiente (WORLD HEALTH ORGANIZATION, 2024). |
+| Sinalização, montagem e botão | Resistores de 220 Ω (item 7): componentes eletrônicos com terminais metálicos | **Prazo desconhecido.** Troca por condição. Enquanto permanecerem próximos do valor nominal e não apresentarem trincas, corrosão ou sinais de queimadura, podem ser reaproveitados. Substituir o resistor quando estiver danificado, apresentar circuito aberto ou tiver um valor muito diferente dos 220 Ω indicados na Tabela 1. | Guardar os resistores em bom estado como peças de reposição. Quando estiverem danificados, proteger os terminais e entregar com os demais resíduos eletroeletrônicos em uma Estação de Coleta do SEMASA. Não colocar no lixo comum nem na coleta de recicláveis (SEMASA, [s.d.]a). | Os terminais podem perfurar embalagens e machucar. O descarte no lixo comum também mistura metal e outros materiais eletrônicos aos resíduos que não recebem tratamento próprio (WORLD HEALTH ORGANIZATION, 2024). |
+| Sinalização, montagem e botão | Protoboard (item 8): base plástica com contatos metálicos internos | **Prazo desconhecido.** Troca por condição. Reutilizar enquanto a base estiver inteira e os contatos prenderem os componentes com firmeza. Substituir quando houver rachadura, deformação, marca de aquecimento, oxidação ou contato frouxo que cause falhas na montagem. | Retirar todos os componentes e fios sem forçar os contatos. Se a protoboard ainda estiver firme, guardá-la para outras montagens. Quando não puder ser reutilizada, entregá-la inteira como resíduo eletroeletrônico em uma Estação de Coleta do SEMASA; não separar os contatos metálicos nem colocar a peça no lixo comum ou na coleta de recicláveis (SEMASA, [s.d.]a). | Uma protoboard danificada pode causar mau contato durante o uso. Se for quebrada no descarte, libera peças plásticas e contatos metálicos pequenos, que podem se perder no ambiente ou provocar cortes. |
+| Sinalização, montagem e botão | Fios jumper (item 9): fios de cobre com capa plástica e pontas metálicas | **Prazo desconhecido.** Troca por condição. Reutilizar enquanto a capa estiver inteira, as pontas permanecerem firmes e houver continuidade elétrica. Substituir o fio quando a capa estiver cortada, o condutor estiver exposto, a ponta estiver solta ou não houver continuidade. | Separar os jumpers que ainda funcionam para reaproveitamento. Juntar e prender os fios sem cortar nem retirar a capa. Quando não puderem ser reutilizados, entregar como resíduos eletroeletrônicos em uma Estação de Coleta do SEMASA. Não colocar no lixo comum nem na coleta de recicláveis (SEMASA, [s.d.]a). | Pontas soltas podem perfurar embalagens e a capa rompida deixa o condutor exposto. A queima ou a desmontagem inadequada dos fios pode liberar substâncias prejudiciais e impede o reaproveitamento do cobre (WORLD HEALTH ORGANIZATION, 2024). |
+| Sinalização, montagem e botão | Botão momentâneo (item 20): corpo plástico e contatos metálicos | **Prazo desconhecido.** Troca por condição. Reutilizar enquanto o botão voltar à posição normal e produzir uma mudança estável de estado. Substituir quando travar, quebrar, medir mais de 100 Ω com o contato fechado ou continuar falhando depois de conferir a ligação ao GPIO 27 (envio) ou ao GPIO 14 (reinício) e o funcionamento do firmware. | Guardar o botão funcional como peça de reposição. Quando estiver danificado, proteger seus terminais e entregar com os demais resíduos eletroeletrônicos em uma Estação de Coleta do SEMASA. Não abrir o corpo do botão nem colocá-lo no lixo comum ou na coleta de recicláveis (SEMASA, [s.d.]a). | Os terminais podem perfurar embalagens. Quando quebrado, o botão solta pequenas partes de plástico e metal, e o descarte comum impede que esses materiais sigam o tratamento destinado aos resíduos eletrônicos. |
 
 <p align="center">Fonte: Autoria própria (2026), com base na Tabela 1 da Seção 1.1 deste manual e nas fontes citadas.</p>
 
-A Tabela 12 resume os riscos que exigem mais atenção durante a retirada e o descarte dos materiais. Ela complementa a Tabela 11 ao relacionar cada situação de descarte incorreto com uma consequência compreensível, sem substituir as orientações específicas de acondicionamento e entrega.
+A Tabela 13 resume os riscos que exigem mais atenção durante a retirada e o descarte dos materiais. Ela complementa a Tabela 12 ao relacionar cada situação de descarte incorreto com uma consequência compreensível, sem substituir as orientações específicas de acondicionamento e entrega.
 
-<p align="center">Tabela 12: Riscos do descarte incorreto dos materiais do dispositivo</p>
+<p align="center">Tabela 13: Riscos do descarte incorreto dos materiais do dispositivo</p>
 
 | Nível de atenção | Materiais relacionados | Situação de descarte incorreto | Possível consequência |
 | :--- | :--- | :--- | :--- |
 | Maior | Duas baterias de lítio 18650 | Deixar os terminais em contato com metais, misturar as células soltas com outros resíduos, perfurar, esmagar ou transportar uma bateria danificada sem orientação do ponto de recebimento. | Pode ocorrer curto-circuito, aquecimento, incêndio ou explosão. O contato com o conteúdo de uma célula danificada também pode irritar ou queimar a pele e os olhos. O descarte comum ainda impede a recuperação de materiais como lítio e cobalto (SAMSUNG SDI, [s.d.]b; UNITED STATES ENVIRONMENTAL PROTECTION AGENCY, 2026). |
-| Maior | ESP32, AHT10, HC-SR04, GPS, telas, placas da fonte e do comutador, regulador e diodo | Jogar no lixo comum, quebrar, queimar ou desmontar de forma inadequada para separar as peças. | Resíduos eletrônicos podem liberar substâncias perigosas, incluindo chumbo, e contaminar o ar, o solo e a água. A exposição a essas substâncias pode prejudicar a saúde, especialmente quando há queima ou processamento informal (WORLD HEALTH ORGANIZATION, 2024). |
+| Maior | ESP32, AHT10, HC-SR04, GPS, telas, placas da fonte e do comutador, transistor T8L05 e diodo zener | Jogar no lixo comum, quebrar, queimar ou desmontar de forma inadequada para separar as peças. | Resíduos eletrônicos podem liberar substâncias perigosas, incluindo chumbo, e contaminar o ar, o solo e a água. A exposição a essas substâncias pode prejudicar a saúde, especialmente quando há queima ou processamento informal (WORLD HEALTH ORGANIZATION, 2024). |
 | Maior durante o manuseio | Receptáculo da rede, fonte chaveada, conector, comutador e chave ON-OFF | Soltar fios, abrir a fonte ou manusear as peças enquanto a tomada, o USB ou as baterias ainda estiverem conectados. | Partes do dispositivo podem permanecer energizadas e provocar choque elétrico ou outro acidente. A fonte deve ser desconectada de modo que não possa ser religada por engano e uma falha interna deve ser examinada por pessoa qualificada (MEAN WELL, [s.d.]). |
 | Atenção | Telas LCD e OLED, LEDs, resistores, fios, conectores, chave e botão | Colocar peças com vidro trincado ou terminais expostos soltas em sacos e recipientes. | O vidro pode causar cortes, e os terminais podem perfurar embalagens e machucar quem manuseia ou transporta o resíduo. |
 | Ambiental e material | Antena, cabo USB, protoboard, fios jumper, LEDs, resistores e botão | Descartar no lixo comum, queimar cabos para retirar o cobre ou jogar fora componentes que ainda funcionam. | A queima pode liberar substâncias tóxicas, enquanto o descarte comum impede o reaproveitamento de cobre, metais, plástico e componentes funcionais (WORLD HEALTH ORGANIZATION, 2024). |
 
 <p align="center">Fonte: Autoria própria (2026), com base em Samsung SDI ([s.d.]b), United States Environmental Protection Agency (2026), World Health Organization (2024) e Mean Well ([s.d.]).</p>
 
-Em Santo André, o destino de cada parte depende do grupo de material da Tabela 11. Os resíduos eletroeletrônicos reúnem os grupos Placa e módulos eletrônicos, Alimentação pela tomada e pelo USB e Sinalização, montagem e botão, além do regulador de 5 V e do diodo do item 13. Eles podem ser entregues nas Estações de Coleta do SEMASA ou no ecoponto exclusivo para resíduos eletrônicos do Atrium Shopping, na Rua Giovanni Battista Pirelli, 155, Vila Homero Thon (SEMASA, [s.d.]a).
+Em Santo André, o destino de cada parte depende do grupo de material da Tabela 12. Os resíduos eletroeletrônicos reúnem os grupos Placa e módulos eletrônicos, Alimentação pela tomada e pelo USB e Sinalização, montagem e botão, além do transistor T8L05 (regulador de 5 V) e do diodo zener do item 13. Eles podem ser entregues nas Estações de Coleta do SEMASA ou no ecoponto exclusivo para resíduos eletrônicos do Atrium Shopping, na Rua Giovanni Battista Pirelli, 155, Vila Homero Thon (SEMASA, [s.d.]a).
+
+Esse encaminhamento segue a logística reversa prevista na Política Nacional de Resíduos Sólidos (BRASIL, 2010), regulamentada para os produtos eletroeletrônicos de uso doméstico e seus componentes pelo Decreto nº 10.240/2020 (BRASIL, 2020). Para pilhas e baterias, a Resolução CONAMA nº 401/2008 estabelece os critérios e padrões para o gerenciamento ambientalmente adequado (CONSELHO NACIONAL DO MEIO AMBIENTE, 2008).
 
 As baterias seguem outro caminho. Desde 1º de outubro de 2018, as Estações de Coleta do SEMASA não recebem pilhas e baterias, que devem ser levadas aos postos da Green Eletron, entidade dos fabricantes que recebe esse material gratuitamente na cidade (SEMASA, [s.d.]b). Os dois tipos de resíduo também podem ser devolvidos ao comerciante ou ao distribuidor, que, com os fabricantes e os importadores, deve manter a logística reversa de pilhas, baterias e produtos eletroeletrônicos (BRASIL, 2010). Como os pontos de recebimento podem mudar, confira os endereços e os horários nas páginas do SEMASA e da Green Eletron antes de sair com o material.
 
@@ -1051,9 +1191,9 @@ Com este plano, a equipe do SEMASA consegue retirar um dispositivo de operação
 
 ## 7. Troubleshooting
 
-Use a **Tabela 13** para localizar a primeira verificação. Consulte a Seção 5.8 para interpretar os sinais observados no dispositivo.
+Use a **Tabela 14** para localizar a primeira verificação. Consulte a Seção 5.8 para interpretar os sinais observados no dispositivo.
 
-<p align="center">Tabela 13: Problemas comuns e soluções</p>
+<p align="center">Tabela 14: Problemas comuns e soluções</p>
 
 | # | Problema | Possível Solução |
 | :---: | :--- | :--- |
@@ -1069,6 +1209,10 @@ Use a **Tabela 13** para localizar a primeira verificação. Consulte a Seção 
 ASAIR. *AHT10 technical manual*: temperature and humidity sensor. Versão 1.1. [S. l.]: Aosong Electronics, 2019. Disponível em: https://narodmon.ru/img/sens/AHT10.pdf. Acesso em: 25 nov. 2026.
 
 BRASIL. *Lei nº 12.305, de 2 de agosto de 2010*. Institui a Política Nacional de Resíduos Sólidos; altera a Lei nº 9.605, de 12 de fevereiro de 1998; e dá outras providências. Brasília, DF: Presidência da República, 2010. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2010/lei/l12305.htm. Acesso em: 25 nov. 2026.
+
+BRASIL. *Decreto nº 10.240, de 12 de fevereiro de 2020*. Regulamenta o inciso VI do caput do art. 33 e o art. 56 da Lei nº 12.305, de 2 de agosto de 2010, e complementa o Decreto nº 9.177, de 23 de outubro de 2017, quanto à implementação de sistema de logística reversa de produtos eletroeletrônicos e seus componentes de uso doméstico. Brasília, DF: Presidência da República, 2020. Disponível em: https://www.lexml.gov.br/urn/urn:lex:br:federal:decreto:2020-02-12;10240. Acesso em: 15 dez. 2026.
+
+CONSELHO NACIONAL DO MEIO AMBIENTE (Brasil). *Resolução nº 401, de 4 de novembro de 2008*. Estabelece os limites máximos de chumbo, cádmio e mercúrio para pilhas e baterias comercializadas no território nacional e os critérios e padrões para o seu gerenciamento ambientalmente adequado, e dá outras providências. Brasília, DF: CONAMA, 2008. Disponível em: https://conama.mma.gov.br/?option=com_sisconama&task=arquivo.download&id=570. Acesso em: 15 dez. 2026.
 
 MEAN WELL. *Installation manual*: enclosed type switching power supply. [S. l.]: Mean Well, [s. d.]. Disponível em: https://www.meanwell.com/Upload/PDF/Enclosed_Type_EN.pdf. Acesso em: 26 nov. 2026.
 

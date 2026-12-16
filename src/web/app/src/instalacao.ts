@@ -10,7 +10,7 @@
 import { Capacitor } from "@capacitor/core";
 
 /** Versão mostrada nas telas; segue o `versionName` do projeto Android (`android/app/build.gradle`). */
-export const VERSAO_DO_APP = "1.0";
+export const VERSAO_DO_APP = "1.2";
 
 /**
  * Endereço do site oficial do app, usado no link, na mensagem e no QR code do "Compartilhar".

@@ -374,7 +374,7 @@ export function Relatorio() {
         <ul className="relatorio-lista painel-texto-corpo">
           {INVESTIMENTOS.map((x) => (
             <li key={x.link}>
-              {x.texto} <a href={x.link} target="_blank" rel="noreferrer">{x.fonte}, {x.data}</a>.
+              {x.texto} <a className="link-fonte" href={x.link} target="_blank" rel="noreferrer">{x.fonte}, {x.data}</a>.
             </li>
           ))}
         </ul>

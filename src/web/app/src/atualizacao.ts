@@ -13,4 +13,4 @@ export const quaisMudaram = (antes: ReadonlyMap<string, string>, depois: Readonl
   new Set([...depois].filter(([id, valor]) => antes.has(id) && antes.get(id) !== valor).map(([id]) => id));
 
 /** Só diz "Atualizado" quando a última leitura deu certo; senão, o dado é antigo e não confirmado (RN20). */
-export const textoAtualizacao = (hora: string, confirmado: boolean): string => (confirmado ? `Atualizado ${hora}` : `Dado das ${hora}, não confirmado`);
+export const textoAtualizacao = (hora: string, confirmado: boolean): string => (confirmado ? `Atualizado ${hora}` : `Dado ${hora.includes("/") ? "de" : "das"} ${hora}, não confirmado`);

@@ -11,7 +11,7 @@ import {
   ORIENTACAO_NIVEL,
   ROTULO_NIVEL,
   formatarNumero,
-  horaDe,
+  quandoDe,
   ultimoSinalRecente,
   type Nivel,
 } from "@solaris/compartilhado";
@@ -36,10 +36,10 @@ export interface Detalhe {
 }
 
 /** Monta o detalhe de um refúgio. `semConexao` vem do navegador (RN20) e `agora` é o instante simulado. */
-export function montarDetalhe(item: ItemRefugio, semConexao: boolean, agora: string): Detalhe {
+export function montarDetalhe(item: ItemRefugio, semConexao: boolean, agora: string, hoje: string = agora): Detalhe {
   const { refugio, status, nivel } = item;
   const leitura = refugio.leitura;
-  const hora = leitura ? horaDe(leitura.coletada_em) : null;
+  const hora = leitura ? quandoDe(leitura.coletada_em, hoje) : null;
 
   if (status === "falha_sensor") {
     return {
@@ -78,7 +78,7 @@ export function montarDetalhe(item: ItemRefugio, semConexao: boolean, agora: str
     nivel,
     titulo: ROTULO_NIVEL[nivel],
     temperatura: leitura.temperatura_c === null ? "—" : formatarNumero(leitura.temperatura_c),
-    apoio: `Umidade ${leitura.umidade_pct === null ? "—" : `${Math.round(leitura.umidade_pct)}%`} · às ${hora}`,
+    apoio: `Umidade ${leitura.umidade_pct === null ? "—" : `${Math.round(leitura.umidade_pct)}%`} · ${hora?.includes("/") ? "em" : "às"} ${hora}`,
     orientacao: ORIENTACAO_NIVEL[nivel],
   };
 }

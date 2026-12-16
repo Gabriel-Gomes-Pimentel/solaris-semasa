@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { AGORA, historico } from "@solaris/compartilhado";
-import { csvDoHistorico, dataCompleta, duracao, duracaoDeHoras, falhasNoPeriodo, janelaDe, leiturasNoPeriodo, ocorrencias, primeiroDia, resumir, ultimoDia, valorDe } from "./logica.ts";
+import { csvDoHistorico, dataCompleta, duracao, duracaoDeHoras, falhasNoPeriodo, janelaDe, leiturasNoPeriodo, ocorrencias, primeiroDia, resumir, ultimoDia, ultimoDiaComDados, valorDe } from "./logica.ts";
 
 const semana = janelaDe("7d", "", "")!;
 
@@ -23,6 +23,11 @@ describe("período", () => {
   it("o histórico simulado vai de 24/10 a 29/10", () => {
     expect(primeiroDia()).toBe("2026-10-24");
     expect(ultimoDia()).toBe("2026-10-29");
+  });
+
+  it("o último dia com dados é o da leitura mais recente, e não o de hoje", () => {
+    expect(ultimoDiaComDados() <= ultimoDia()).toBe(true);
+    expect(ultimoDiaComDados()).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 });
 
