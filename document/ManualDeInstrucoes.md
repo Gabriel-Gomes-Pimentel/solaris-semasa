@@ -201,7 +201,7 @@ A **Tabela 4** lista os materiais usados para montar o dispositivo, com a quanti
 | Circuito | LEDs de 5 mm: verde, amarelo e vermelho (item 6) | 3 (1 de cada) | Indicam o nível de conforto pela cor. |
 | Circuito | Resistores de 220 Ω (item 7) | 3 | Um para cada LED, para limitar a corrente e não queimar o LED. |
 | Circuito | Protoboards de tamanho completo, com 63 colunas numeradas (item 8) | 2 | Bases unidas em que as peças são encaixadas sem solda. |
-| Circuito | Fios jumper macho-macho e macho-fêmea (item 9) | cerca de 20 | Ligam as peças entre si e à protoboard. |
+| Circuito | Fios jumper macho-macho e macho-fêmea (item 9) | cerca de 20 | Ligam as peças entre si e à protoboard. Os fios dos botões são adicionais, e a contagem final está pendente, como no item 9 da Tabela 1. |
 | Circuito | Cabo USB com ponta micro-USB (item 10) | 1 | Alimenta a placa com 5 V e permite gravar o programa. |
 | Circuito | Antena Wi-Fi de 2,4 GHz (item 15) | 1 | É ligada ao conector de antena da placa para melhorar o sinal de Wi-Fi. |
 | Circuito | Botões momentâneos (item 20) | 2 | Um pede o envio imediato de uma leitura, e o outro reinicia a placa. |
