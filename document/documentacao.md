@@ -481,19 +481,19 @@ Os componentes que não integram a configuração base, as expansões ainda em a
 | PRT-102 | Display LCD 16×2 com backlight azul e módulo I²C | 1 | un. | Tela LCD da montagem (item 4 do manual). Preço de tabela; à vista no Pix, R&#36;&nbsp;25,18. | R&#36;&nbsp;26,50 | R&#36;&nbsp;26,50 | [Eletrogate](https://www.eletrogate.com/display-lcd-16x2-i2c-backlight-azul) (ELETROGATE, [s.d.]g) |
 | PRT-103 | Protoboard de 830 pontos | 2 | un. | Duas unidades de tamanho completo (item 8 do manual). Preço à vista no Pix. | R&#36;&nbsp;12,79 | R&#36;&nbsp;25,58 | [Usinainfo](https://www.usinainfo.com.br/protoboard/protoboard-830-pontos-para-montagem-de-projetos-3733.html) (USINAINFO, [s.d.]c) |
 | PRT-104 | Jumpers macho-fêmea de 20 cm, kit com 40 | 1 | kit | Um dos dois tipos de fio jumper da montagem, que usa cerca de 20 fios no total (item 9 do manual). Preço de tabela; à vista no Pix, R&#36;&nbsp;9,40. | R&#36;&nbsp;9,90 | R&#36;&nbsp;9,90 | [Eletrogate](https://www.eletrogate.com/jumpers-macho-femea-40-unidades-de-20-cm) (ELETROGATE, [s.d.]h) |
-| PRT-105 | Jumpers macho-macho | 1 | kit | Outro tipo de fio jumper da montagem (item 9 do manual). Preço não cotado. | A cotar | A cotar | A definir |
-| PRT-106 | Cabo micro-USB | 1 | un. | Alimenta a placa e permite gravar o programa (item 10 do manual). Preço não confirmado em página aberta. | A cotar | A cotar | A definir |
-| PRT-107 | Antena Wi-Fi de 2,4 GHz com conector SMA e cabo para a placa | 1 | un. | Haste preta ligada ao conector de antena da placa (item 15 do manual). Preço não confirmado em loja brasileira. | A cotar | A cotar | A definir |
+| PRT-105 | Jumpers macho-macho | 1 | kit | Outro tipo de fio jumper da montagem (item 9 do manual). Preço de tabela; à vista no Pix, R&#36;&nbsp;9,40. | R&#36;&nbsp;9,90 | R&#36;&nbsp;9,90 | [Eletrogate](https://www.eletrogate.com/jumpers-macho-macho-40-unidades-de-20-cm) (ELETROGATE, [s.d.]l) |
+| PRT-106 | Cabo micro-USB | 1 | un. | Alimenta a placa e permite gravar o programa (item 10 do manual). Cabo de 1 m; o modelo do protótipo não está registrado. À vista no Pix, R&#36;&nbsp;13,61. | R&#36;&nbsp;14,03 | R&#36;&nbsp;14,03 | [Eletro Parts](https://www.eletropartscomponentes.com.br/produto/cabo-micro-usb-tipo-v8/) (ELETRO PARTS, [s.d.]) |
+| PRT-107 | Antena Wi-Fi de 2,4 GHz com conector SMA e cabo para a placa | 1 | un. | Haste ligada ao conector de antena da placa (item 15 do manual). Antena de 3 dBi com conector SMA e cabo IPEX/U.FL de cerca de 15 cm; o modelo do protótipo não está registrado. À vista no Pix, R&#36;&nbsp;11,30. | R&#36;&nbsp;11,90 | R&#36;&nbsp;11,90 | [Bit Maker](https://www.bitmaker.com.br/antena-externa-wifi-2-4ghz-3dbi-para-esp32-esp8266) (BIT MAKER, [s.d.]) |
 | PRT-108 | Botão táctil 6 × 6 × 6 mm | 2 | un. | Botões de envio e de reinício (item 20 do manual). O modelo do protótipo não está registrado; o preço é o de um botão 6 × 6 × 6 mm de referência. À vista no Pix, R&#36;&nbsp;0,21. | R&#36;&nbsp;0,22 | R&#36;&nbsp;0,44 | [Eletrogate](https://www.eletrogate.com/push-button-chave-tactil-6x6x6mm) (ELETROGATE, [s.d.]i) |
 | PRT-109 | Sensor ultrassônico HC-SR04 | 1 | un. | Sensor de presença, encaixado na frente do case (item 21 do manual). Preço de tabela; à vista no Pix, R&#36;&nbsp;8,46. | R&#36;&nbsp;8,90 | R&#36;&nbsp;8,90 | [Eletrogate](https://www.eletrogate.com/modulo-sensor-de-distancia-ultrassonico-hc-sr04) (ELETROGATE, [s.d.]k) |
 | PRT-110 | Jack P4 fêmea com borne a parafuso, 2,1 × 5,5 mm | 1 | un. | Entrada da energia da fonte (item 11 do manual). Preço à vista no Pix. | R&#36;&nbsp;6,29 | R&#36;&nbsp;6,29 | [Usinainfo](https://www.usinainfo.com.br/conectores-e-adaptadores/jack-p4-femea-com-borne-a-parafuso-21x55mm-2843.html) (USINAINFO, [s.d.]d) |
 | PRT-111 | Diodo retificador (modelo a confirmar) | 1 | un. | Diodo da linha da bateria no esquema (item 13 do manual); só se lê "1N58 70iy" na peça. Preço não cotado. | A cotar | A cotar | A definir |
 | PRT-112 | Regulador de tensão de 5 V, WS78L05 | 1 | un. | Regulador de 5 V da linha da bateria (item 14 do manual), 100 mA. Preço de tabela; à vista no Pix, R&#36;&nbsp;0,49. | R&#36;&nbsp;0,52 | R&#36;&nbsp;0,52 | [Eletrogate](https://www.eletrogate.com/circuito-integrado-ws78l05-regulador-de-tensao) (ELETROGATE, [s.d.]j) |
-| — | **TOTAL COTADO DOS ITENS DO PROTÓTIPO DE BANCADA** | — | — | Soma dos sete itens com preço; os outros cinco (PRT-101, PRT-105, PRT-106, PRT-107 e PRT-111) aguardam cotação. | — | **R&#36;&nbsp;78,13** | — |
+| — | **TOTAL COTADO DOS ITENS DO PROTÓTIPO DE BANCADA** | — | — | Soma dos dez itens com preço; os outros dois (PRT-101 e PRT-111) aguardam cotação. | — | **R&#36;&nbsp;113,96** | — |
 
 <div align="center"><sup>Fonte: Elaborado pelos autores (2026), com base nas fontes de preço indicadas na tabela.</sup></div>
 
-Os itens PRT são os da montagem de bancada e do case que a BOM base não traz, com os números da Tabela 1 do Manual de Instruções (Seção 1.1). O total cotado deles, **R&#36;&nbsp;78,13**, não está somado ao subtotal base nem aos totais dos opcionais. Os quatro itens opcionais — BME280, GNSS, YF-S201 e TFT de 2,8″ — somam **R&#36;&nbsp;222,03**. Se os quatro forem somados à base, a referência de custo passa a **R&#36;&nbsp;553,92**. Esse valor é um teto, porque conta o TFT junto com o OLED; se o TFT substituir o OLED (R&#36;&nbsp;25,00), a referência fica em **R&#36;&nbsp;528,92**. Esse cenário não integra o subtotal da configuração base.
+Os itens PRT são os da montagem de bancada e do case que a BOM base não traz, com os números da Tabela 1 do Manual de Instruções (Seção 1.1). O total cotado deles, **R&#36;&nbsp;113,96**, não está somado ao subtotal base nem aos totais dos opcionais. Os quatro itens opcionais — BME280, GNSS, YF-S201 e TFT de 2,8″ — somam **R&#36;&nbsp;222,03**. Se os quatro forem somados à base, a referência de custo passa a **R&#36;&nbsp;553,92**. Esse valor é um teto, porque conta o TFT junto com o OLED; se o TFT substituir o OLED (R&#36;&nbsp;25,00), a referência fica em **R&#36;&nbsp;528,92**. Esse cenário não integra o subtotal da configuração base.
 
 A fonte bivolt de 12 V alimenta um conversor LM2596 ajustado para 5 V; o módulo carregador JL-1P carrega a bateria de lítio 18650 e fornece 5 V a partir dela, com a ligação ainda por confirmar. A referência S-360-60 do desenho precisa ser confirmada quanto a modelo, tensão e corrente antes da compra. Confirmar também a separação elétrica entre rede e baixa tensão, o pinout da ESP32-S3, a autonomia da bateria e o encaixe dos componentes. Recortes e furos são operações de fabricação e não entram na BOM.
 ## 3.2. Domínio de Fundamentos de Experiência de Usuário 
@@ -2155,6 +2155,8 @@ AUTORIDADE NACIONAL DE PROTEÇÃO DE DADOS (Brasil). **Cookies e proteção de d
 
 BELO HORIZONTE (Município). Secretaria Municipal de Meio Ambiente. **Refúgios climáticos**. Belo Horizonte: PBH, 2025. Disponível em: https://prefeitura.pbh.gov.br/meio-ambiente/refugios-climaticos. Acesso em: 19 out. 2026.
 
+BIT MAKER. **Antena externa WiFi 2.4GHz 3dBi para ESP32 ESP8266**. [S.l.]: Bit Maker, [s.d.]. Disponível em: https://www.bitmaker.com.br/antena-externa-wifi-2-4ghz-3dbi-para-esp32-esp8266. Acesso em: 15 dez. 2026.
+
 BNDES. **Fundo Clima – Desenvolvimento Urbano Resiliente e Sustentável**. Rio de Janeiro: BNDES, [s.d.]. Disponível em: https://www.bndes.gov.br/wps/portal/site/home/financiamento/produto/fundo-clima/fundo-clima-desenvolvimento-urbano-resiliente-sustentavel. Acesso em: 21 out. 2026.
 
 BR ELETRÔNICA. **Sensor de fluxo de água YF-S201, 1–30 L/min**. [S.l.]: BR Eletrônica, [s.d.]. Disponível em: https://www.breletronica.com.br/sensor-hall-fluxo-vazao-agua-yf-s201-12-30lm. Acesso em: 22 out. 2026.
@@ -2207,6 +2209,8 @@ ELECFREAKS. **Ultrasonic Ranging Module HC-SR04**. [S.l.]: Elecfreaks, [s.d.]. D
 
 ELETRO LIGHT. **Fonte chaveada slim 12 V, 5 A, 60 W, capa preta**. [S.l.]: Eletro Light, [s.d.]. Disponível em: https://www.eletrolight.com.br/fonte-chaveada-slim-12v-5a-60w-capa-preta-07878. Acesso em: 22 out. 2026.
 
+ELETRO PARTS. **Cabo micro USB tipo V8**. [S.l.]: Eletro Parts, [s.d.]. Disponível em: https://www.eletropartscomponentes.com.br/produto/cabo-micro-usb-tipo-v8/. Acesso em: 15 dez. 2026.
+
 ELETROGATE. **Barra de pinos macho 1×40**. [S.l.]: Eletrogate, [s.d.]a. Disponível em: https://www.eletrogate.com/barra-de-pinos. Acesso em: 22 out. 2026.
 
 ELETROGATE. **Barra de soquete fêmea 1×40**. [S.l.]: Eletrogate, [s.d.]b. Disponível em: https://www.eletrogate.com/barra-de-pinos-femea-1x40-180. Acesso em: 22 out. 2026.
@@ -2228,6 +2232,8 @@ ELETROGATE. **Push Button (Chave Táctil) 6x6x6mm**. [S.l.]: Eletrogate, [s.d.]i
 ELETROGATE. **Circuito Integrado WS78L05 - Regulador de Tensão**. [S.l.]: Eletrogate, [s.d.]j. Disponível em: https://www.eletrogate.com/circuito-integrado-ws78l05-regulador-de-tensao. Acesso em: 15 dez. 2026.
 
 ELETROGATE. **Módulo Sensor de Distância Ultrassônico HC-SR04**. [S.l.]: Eletrogate, [s.d.]k. Disponível em: https://www.eletrogate.com/modulo-sensor-de-distancia-ultrassonico-hc-sr04. Acesso em: 15 dez. 2026.
+
+ELETROGATE. **Jumpers - Macho/Macho - 40 unidades de 20 cm**. [S.l.]: Eletrogate, [s.d.]l. Disponível em: https://www.eletrogate.com/jumpers-macho-macho-40-unidades-de-20-cm. Acesso em: 15 dez. 2026.
 
 ESPRESSIF SYSTEMS. **ESP32 Series Datasheet**: versão 5.3. Xangai: Espressif Systems, 2026. Disponível em: https://documentation.espressif.com/esp32_datasheet_en.pdf. Acesso em: 11 nov. 2026.
 
