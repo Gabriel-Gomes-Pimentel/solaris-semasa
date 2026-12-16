@@ -48,6 +48,7 @@
 | 14/12/2026 | 0.34 | Arthur Augusto Proença Gonçalves | Card #311. Situação de cada componente na Tabela 1 (instalado, com teste pendente ou apenas previsto), nomes da legenda da Figura 1 alinhados à tabela e nota sobre a quantidade de fios jumper. |
 | 14/12/2026 | 0.35 | Arthur Augusto Proença Gonçalves | Card #312. Revisão da Seção 2: figuras citadas na montagem, diferenças em relação ao esquema elétrico, tensão e função da tela OLED e mensagens do GPS conforme o firmware v04. |
 | 15/12/2026 | 0.36 | Arthur Augusto Proença Gonçalves | Card #314. Revisão da Seção 4: separação entre configuração obrigatória e opcional, campos opcionais do servidor, códigos de recusa MQTT e mensagens do servidor conforme o código atual. |
+| 16/12/2026 | 0.37 | Kaylan Alexandre de Paula Sathler | Card #346. Revisão do feedback do manual: configuração única do kit (placa ESP32 DevKit ESP-32U e cabo USB) no começo da Seção 1.1; Tabela 1 separada em montagem demonstrada por USB e itens previstos, sem renumerar itens; contagem pendente dos jumpers também na Tabela 4; registro da montagem feita por quem desenvolveu o protótipo, com a revisão por pessoa de fora do projeto pendente. |
 
 ---
 
