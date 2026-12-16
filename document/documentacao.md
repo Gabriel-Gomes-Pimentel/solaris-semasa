@@ -918,10 +918,10 @@ No CT20, o Monitor Serial registrou a ausência do LCD (`LCD nao encontrado em 0
 
 #### Diagrama de blocos
 
-A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os sensores AHT10 e GPS NEO-6M enviam suas medições ao ESP32, que classifica o nível de conforto e o mostra no LCD 16×2, no OLED SSD1306 e nos LEDs. Pela rede Wi-Fi, o ESP32 publica as leituras no broker MQTT, e a plataforma as entrega ao dashboard da gestão do SEMASA e ao app de quem usa o refúgio. As linhas cheias indicam ligações com fio, e as tracejadas, ligações sem fio ou pela rede.
+A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os sensores AHT10 e GPS NEO-6M enviam suas medições ao ESP32, que classifica o nível de conforto e o mostra no LCD 16×2, no OLED SSD1306 e nos LEDs. Pela rede Wi-Fi, o ESP32 publica as leituras no broker MQTT, e a plataforma as entrega ao dashboard da gestão do SEMASA e ao app de quem usa o refúgio. As linhas cheias indicam ligações com fio, e as tracejadas, ligações sem fio ou pela rede. A figura não desenha o botão de envio nem o retorno da confirmação do servidor ao ESP32; esses dois elementos estão na Figura 13 e na Tabela 20, da Seção 3.3.6, e as duas ligações também aparecem na Tabela 13.
 
-<p align="center">Figura 12 – Diagrama de blocos da arquitetura da solução, com o dispositivo, a rede e as interfaces</p>
-<p align="center"><img src="assets/arquitetura/diagrama-blocos-solucao.png" alt="Diagrama de blocos com o ESP32 ligado por fio aos sensores AHT10 e GPS NEO-6M, ao LCD 16x2, ao OLED SSD1306 e aos três LEDs; por Wi-Fi e MQTT ao broker, que alimenta a plataforma, e a plataforma ao dashboard e ao app" width="70%"></p>
+<p align="center">Figura 12 – Diagrama de blocos da arquitetura da Sprint 3, sem o botão de envio e o retorno da confirmação (ver Figura 13)</p>
+<p align="center"><img src="assets/arquitetura/diagrama-blocos-solucao.png" alt="Diagrama de blocos da arquitetura da Sprint 3, sem o botão de envio e o retorno da confirmação (ver Figura 13)" width="70%"></p>
 <p align="center">Fonte: Autoria própria, com base na montagem da Seção 3.4.2.</p>
 
 #### Microcontrolador e sensores
@@ -998,7 +998,7 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 #### Ligações entre os elementos
 
-&emsp;A Tabela 13 reúne cada ligação do diagrama da Figura 12, com o meio, o protocolo, os pinos ou o endereço e o que trafega por ela. As ligações com fio entre o ESP32, os sensores, os displays e os LEDs estão montadas no protótipo físico, e os pinos seguem a Tabela 29 da Seção 3.4.2. A publicação por Wi-Fi e MQTT está implementada e foi registrada nos CT23 e CT24; o CT25 permanece parcial e o CT30 passou. A integração do dashboard com leituras reais ainda não tem evidência de ponta a ponta.
+&emsp;A Tabela 13 reúne cada ligação do diagrama da Figura 12 e as duas que a figura não desenha, a do botão de envio e a do retorno da confirmação, com o meio, o protocolo, os pinos ou o endereço e o que trafega por ela. As ligações com fio entre o ESP32, os sensores, os displays e os LEDs estão montadas no protótipo físico, e os pinos seguem a Tabela 29 da Seção 3.4.2. A publicação por Wi-Fi e MQTT está implementada e foi registrada nos CT23 e CT24; o CT25 permanece parcial e o CT30 passou. A integração do dashboard com leituras reais ainda não tem evidência de ponta a ponta.
 
 <p align="center">Tabela 13 – Ligações entre os elementos da arquitetura</p>
 
@@ -1009,13 +1009,14 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 | ESP32 → LCD 16×2 | Com fio | I2C, no mesmo barramento do AHT10 | GPIO 22 e GPIO 23; endereço 0x27 ou 0x3F | Temperatura, umidade e nível de conforto |
 | ESP32 → OLED SSD1306 | Com fio | I2C, em um segundo barramento | GPIO 16 (SDA) e GPIO 17 (SCL); endereço 0x3C ou 0x3D | Temperatura, umidade, nível de conforto e falha do sensor |
 | ESP32 → LEDs | Com fio | GPIO, saída digital, com resistor em série | GPIO 4 (verde), GPIO 2 (amarelo) e GPIO 15 (vermelho) | Nível aceso ou apagado; amarelo piscando na falha do sensor |
+| Botão de envio → ESP32 | Com fio | Entrada digital | GPIO 27 | Pedido de envio imediato da leitura |
 | ESP32 → broker MQTT | Sem fio | Wi-Fi 802.11 b/g/n, 2,4 GHz, e MQTT 3.1.1 | Rede Wi-Fi configurada; tópico `solaris/dispositivos/<id>/leituras` | Mensagem JSON com identificador, temperatura, umidade, data e hora da coleta e estado operacional; identificador e chave na conexão |
 | Broker/servidor local → ESP32 | Sem fio | MQTT 3.1.1 | Assinatura restrita a `solaris/dispositivos/<id>/confirmacao` | JSON com a situação (`registrada` ou `duplicada`) e `coletada_em`; quando reconhece a confirmação, o firmware registra a mensagem no Serial e mostra `SRV:OK` no OLED por 60 s. A recepção na placa foi registrada no Serial em 30/11, com a versão sprint-04_esp32_v04, que não mostra o `SRV:OK` |
 | Broker MQTT/servidor local → banco | Pela rede | MQTT no recebimento e HTTPS na gravação no Supabase | Servidor local na porta MQTT 1883, sem TLS no teste; variáveis de ambiente do servidor | Leituras validadas, associadas ao device e ao horário de coleta |
 | Banco → dashboard | Pela rede | HTTPS pela API do Supabase | URL e chave pública configuradas no `.env` do dashboard | Última leitura, histórico, status dos devices e cadastros |
 | Banco → app | Pela rede | HTTPS pela API do Supabase | URL e chave pública configuradas no `.env` do app | Nível de conforto, temperatura, umidade e horário da leitura de cada refúgio |
 
-<p align="center">Fonte: Autoria própria, com base na Figura 12, na Tabela 29 e nos requisitos RF008 a RF019 e RNF06.</p>
+<p align="center">Fonte: Autoria própria, com base na Figura 12, nas Tabelas 19, 29 e 31 e nos requisitos RF008 a RF019 e RNF06.</p>
 
 &emsp;A alimentação do dispositivo vem de uma entrada USB de 5 V no ESP32. O pino 3V3 do ESP32 alimenta o AHT10 e o GPS com 3,3 V, o pino 5V alimenta o LCD, e todos os módulos compartilham o mesmo GND (Tabela 29).
 
