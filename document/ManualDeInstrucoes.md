@@ -185,6 +185,8 @@ Para enviar as leituras, o dispositivo precisa de uma rede Wi-Fi e de acesso a u
 
 Antes de começar a montagem, separe os materiais e as ferramentas desta seção e leia os cuidados de segurança. A montagem demonstrada usa duas protoboards de tamanho completo unidas, placas cheias de furos em que as peças são encaixadas e ligadas sem solda.
 
+**Revisão prática da montagem.** A montagem do kit seguindo este manual foi feita por quem desenvolveu o protótipo, sem consultar outras pessoas, e nenhuma informação precisou ser perguntada ao grupo (registro de 16/12/2026). Como essa pessoa já conhecia a montagem, o resultado não mostra o que ainda falta para quem nunca viu o dispositivo. A revisão por uma pessoa de fora do projeto continua pendente.
+
 ### 2.1. Materiais
 
 A **Tabela 4** lista os materiais usados para montar o dispositivo, com a quantidade e a função de cada um na montagem. Os números são os mesmos da **Tabela 1** da Seção 1.1, em que estão as especificações de cada peça. Os itens 1 a 15 aparecem na **Figura 1**, os itens 16 a 19, na **Figura 2**, o item 21, na **Figura 3**, e o botão de envio (item 20), na **Figura 4**. Os itens foram separados em duas partes: a do circuito que lê, mostra e envia as informações, e a da alimentação por tomada e bateria, que aparece no esquema elétrico e ainda não foi testada.
