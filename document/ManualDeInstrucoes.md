@@ -50,6 +50,7 @@
 | 15/12/2026 | 0.36 | Arthur Augusto Proença Gonçalves | Card #314. Revisão da Seção 4: separação entre configuração obrigatória e opcional, campos opcionais do servidor, códigos de recusa MQTT e mensagens do servidor conforme o código atual. |
 | 15/12/2026 | 0.37 | Arthur Augusto Proença Gonçalves | Card #315. Revisão da Seção 5: diferença entre falha de sensor e perda de comunicação, regras dos avisos automáticos, envio pelo botão sem conexão, códigos de recusa MQTT, alerta de bateria e exportação do histórico. |
 | 16/12/2026 | 0.38 | Arthur Augusto Proença Gonçalves | Card #316. Revisão da Seção 6: itens da bancada conferidos com a Tabela 1, passo a passo de desmontagem com todas as peças e diferença entre prazo documentado, envelhecimento documentado e prazo desconhecido. |
+| 16/12/2026 | 0.39 | Arthur Augusto Proença Gonçalves | Card #317. Conferência de figuras, tabelas, links e histórico: citação das Figuras 6 a 12 nos passos da montagem, posição e legenda da Figura 6 e correção de três remissões. |
 
 ---
 
@@ -69,7 +70,7 @@ A configuração reproduzida na bancada usa alimentação pelo cabo USB. O kit d
 ![Figura 1 - Componentes do kit do dispositivo, numerados de 1 a 15](assets/prototipo-fisico/fotos/figura-1-componentes-do-kit.jpeg)
 *Fonte: Autoria própria (2026), com fotografia do protótipo físico e marcações numéricas.*
 
-Os números de 1 a 15 da Tabela 1 são os mesmos da Figura 1. Os itens 16 a 19 aparecem no esquema elétrico, mas não na fotografia; a **Figura 2** mostra ilustrações genéricas desses componentes. Na **Figura 3**, aparece o sensor de presença (item 21) encaixado na protoboard. A **Figura 4** mostra o botão de envio (item 20). A coluna "Na lista de materiais" indica como cada item aparece na configuração planejada da Seção 3.1.7.
+Os números de 1 a 15 da Tabela 1 são os mesmos da Figura 1. Os itens 16 a 19 aparecem no esquema elétrico, mas não na fotografia; a **Figura 2** mostra ilustrações genéricas desses componentes. Na **Figura 3**, aparece o sensor de presença (item 21) encaixado na protoboard. A **Figura 4** mostra o botão de envio (item 20). A coluna "Na lista de materiais" indica como cada item aparece na configuração planejada da Seção 3.1.7 da [documentação do projeto](documentacao.md).
 
 A coluna "Especificações" traz, quando se aplicam, três informações de cada peça:
 
@@ -223,7 +224,7 @@ O encaixe na protoboard não exige solda. Separe:
 1. **Desligue toda a energia** antes de mexer nas ligações: tire o cabo USB, tire o cabo da tomada, desligue a chave ON-OFF e retire as baterias, quando a montagem tiver esses itens.
 2. **Não mexa nas ligações da rede elétrica nem das baterias** sem a orientação de uma pessoa habilitada.
 3. **Monte sobre uma mesa limpa, seca e que não conduza eletricidade**, como uma mesa de madeira, sem líquidos e sem pedaços de metal por perto.
-4. **Confira a tensão das peças principais antes de ligar** (a tensão é a força da energia elétrica, medida em volts, V): o sensor AHT10, a tela OLED e o módulo GPS usam **3,3 V**, e a tela LCD usa **5 V** (Tabela 5 e Figura 5). Todas as peças compartilham o **GND**, que é o ponto de retorno da energia. Ligar uma peça na tensão errada pode danificá-la.
+4. **Confira a tensão das peças principais antes de ligar** (a tensão é a força da energia elétrica, medida em volts, V): o sensor AHT10, a tela OLED e o módulo GPS usam **3,3 V**, e a tela LCD usa **5 V** (Figura 5). Todas as peças compartilham o **GND**, que é o ponto de retorno da energia. Ligar uma peça na tensão errada pode danificá-la.
 5. **Não ligue um LED sem o resistor** de 220 Ω, porque ele pode queimar.
 6. **Segure as placas pelas bordas** e não force os encaixes, para não entortar os pinos.
 7. **Mantenha os terminais das baterias longe de objetos de metal** e não use uma bateria amassada, furada, estufada ou vazando.
@@ -278,15 +279,17 @@ O [esquema elétrico v4](assets/prototipo-fisico/esquemas/esquema_eletrico_compl
 4. Encaixe a placa ESP32 (item 1) na protoboard (item 8), deixando livres furos ao lado das duas fileiras de pinos.
 
 5. Rosqueie a antena Wi-Fi (item 15) no conector de antena da placa, sem forçar.
-![Figura 6 - Montagem da placa, da antena e das linhas de terra e 3V3, passos 4 a 6A](assets/prototipo-fisico/fotos/passos-04-06a-placa-e-antena.jpg)
-
-*Figura 6: Placa ESP32, antena Wi-Fi e as linhas de terra e de 3V3 da protoboard, correspondentes aos passos 4 a 5.*
 **Energia comum**
 
 6. Ligue um pino **GND** da placa à linha de terra da protoboard (a linha marcada com o sinal de menos). Todos os GND das próximas peças vão para essa linha.
 
 **Passo 6A.** Ligue o pino **3V3** da placa a outra linha da protoboard (a marcada com o sinal de mais). Será a **linha de 3V3**: cinco fios vão para ela (sensor AHT10, tela OLED, os dois botões e o módulo GPS), e a fileira do próprio pino não comporta tantos. **Nunca ligue essa linha ao pino 5V nem à linha de terra.**
 
+A **Figura 6** mostra a placa, a antena e as duas linhas da protoboard.
+
+![Figura 6 - Montagem da placa, da antena e das linhas de terra e 3V3, passos 4 a 6A](assets/prototipo-fisico/fotos/passos-04-06a-placa-e-antena.jpg)
+
+*Figura 6: Placa ESP32, antena Wi-Fi e as linhas de terra e de 3V3 da protoboard, correspondentes aos passos 4 a 6A.*
 
 **Sensor de temperatura e umidade (item 2)**
 
@@ -301,7 +304,7 @@ O [esquema elétrico v4](assets/prototipo-fisico/esquemas/esquema_eletrico_compl
 12. Ligue o **VCC** da tela LCD ao pino **5V** da placa.
 13. Ligue o **GND** da tela LCD à linha de terra.
 14. Ligue o **SDA** da tela LCD ao **GPIO 22**, o mesmo do sensor. Use um furo da mesma fileira do fio do passo 10.
-15. Ligue o **SCL** da tela LCD ao **GPIO 23**, o mesmo do sensor. Use um furo da mesma fileira do fio do passo 11.
+15. Ligue o **SCL** da tela LCD ao **GPIO 23**, o mesmo do sensor. Use um furo da mesma fileira do fio do passo 11. A **Figura 7** mostra o sensor e o LCD ligados.
 
 ![Figura 7 - Sensor AHT10 e tela LCD ligados ao barramento I²C, passos 7 a 15](assets/prototipo-fisico/fotos/passos-07-15-sensor-e-lcd.jpg)
 
@@ -320,7 +323,7 @@ O [esquema elétrico v4](assets/prototipo-fisico/esquemas/esquema_eletrico_compl
 16. Ligue o **VDD** (ou VCC) da tela OLED à **linha de 3V3** (passo 6A).
 17. Ligue o **GND** da tela OLED à linha de terra.
 18. Ligue o **SDA** da tela OLED ao **GPIO 16**.
-19. Ligue o **SCK** (ou SCL) da tela OLED ao **GPIO 17**.
+19. Ligue o **SCK** (ou SCL) da tela OLED ao **GPIO 17**. A **Figura 8** mostra a tela ligada.
 
 ![Figura 8 - Tela OLED ligada aos GPIO 16 e 17, passos 16 a 19](assets/prototipo-fisico/fotos/passos-16-19-tela-oled.jpg)
 
@@ -336,7 +339,7 @@ Cada LED tem duas pernas: a **mais longa** é a positiva e a mais curta vai para
 23. Ligue um resistor de 220 Ω entre o **GPIO 2** e a perna mais longa do LED **amarelo**.
 24. Ligue a perna mais curta do LED amarelo à linha de terra.
 25. Ligue um resistor de 220 Ω entre o **GPIO 15** e a perna mais longa do LED **vermelho**.
-26. Ligue a perna mais curta do LED vermelho à linha de terra.
+26. Ligue a perna mais curta do LED vermelho à linha de terra. A **Figura 9** mostra as três luzes ligadas.
 
 ![Figura 9 - Três LEDs com resistores de 220 Ω, passos 20 a 26](assets/prototipo-fisico/fotos/passos-20-26-luzes-de-aviso.jpg)
 
@@ -350,7 +353,7 @@ Os botões são ligados à **linha de 3V3** (passo 6A). **Nunca ligue um botão 
 28. Ligue um lado do botão de **envio** à **linha de 3V3** (passo 6A).
 29. Ligue o outro lado do botão de **envio** ao **GPIO 27**.
 30. Ligue um lado do botão de **reinício** à **linha de 3V3** (passo 6A).
-31. Ligue o outro lado do botão de **reinício** ao **GPIO 14**.
+31. Ligue o outro lado do botão de **reinício** ao **GPIO 14**. A **Figura 10** mostra os dois botões ligados.
 
 ![Figura 10 - Botões de envio e de reinício, passos 27 a 31](assets/prototipo-fisico/fotos/passos-27-31-botoes.jpg)
 
@@ -362,7 +365,7 @@ Os botões são ligados à **linha de 3V3** (passo 6A). **Nunca ligue um botão 
 33. Ligue o **GND** do módulo GPS à linha de terra.
 34. Ligue o **TX** do módulo GPS ao **GPIO 19**.
 35. Ligue o **RX** do módulo GPS ao **GPIO 18**.
-36. Confira se a antena de cerâmica está presa ao módulo GPS.
+36. Confira se a antena de cerâmica está presa ao módulo GPS. A **Figura 11** mostra o módulo ligado.
 
 ![Figura 11 - Módulo GPS ligado à placa, passos 32 a 36](assets/prototipo-fisico/fotos/passos-32-36-gps.jpg)
 
@@ -375,7 +378,7 @@ Os botões são ligados à **linha de 3V3** (passo 6A). **Nunca ligue um botão 
 
 **Fim da montagem**
 
-39. Compare cada ligação com os passos acima, uma por uma, antes de ligar o cabo USB (item 10). A conferência completa e o primeiro teste estão na Seção 2.5.
+39. Compare cada ligação com os passos acima, uma por uma, antes de ligar o cabo USB (item 10). A conferência completa e o primeiro teste estão na Seção 2.5. A **Figura 12** mostra a montagem completa.
 
 ![Figura 12 - Montagem completa da bancada, passo 39](assets/prototipo-fisico/fotos/passo-39-montagem-completa.jpg)
 
@@ -701,7 +704,7 @@ O dispositivo do Solaris **não cria uma rede Wi-Fi própria** nem tem página d
 
 * **Obrigatório para o dispositivo enviar leituras:** servidor do Solaris ligado, dispositivo cadastrado no painel, chave gerada, arquivo `mqtt_config.h` preenchido e conexão confirmada (Seção 4.1, Passos 1 a 4). Esse caminho foi testado com a placa, em rede local e sem conexão segura.
 * **Opcional e ainda não demonstrado com a placa:** conexão segura (TLS, porta 8883) e servidor hospedado fora da rede local.
-* **Opcional e testado em parte:** alerta de manutenção por e-mail e por notificação no celular, que só liga o canal que estiver configurado (Passo 1, item 3). O registro do teste está na Seção 3.4.4 da documentação (CT42).
+* **Opcional e testado em parte:** alerta de manutenção por e-mail e por notificação no celular, que só liga o canal que estiver configurado (Passo 1, item 3). O registro do teste está na Seção 3.4.4 da documentação.
 
 ### 4.1. Rede Wi-Fi e servidor (broker MQTT)
 
