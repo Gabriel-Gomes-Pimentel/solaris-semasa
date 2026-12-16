@@ -34,7 +34,7 @@
 | 05/12/2026 | #274, #109 | Registro das versões da compilação de conferência na visão de tecnologia, separado da gravação original da v04. |
 | 05/12/2026 | #274, #109 | Alinhamento dos CT36 a CT42 com a RTM e revisão das evidências de recuperação do RC-90 e do alerta de manutenção. |
 | 05/12/2026 | #274, #109 | Reavaliação dos CT36 a CT42 com a leitura do banco, o código do painel e os limites das evidências existentes. |
-| 04/12/2026 | #274, #109 | Identificação da versão do diagnóstico na Figura 26 e dos dados simulados da Figura 38. |
+| 04/12/2026 | #274, #109 | Identificação da versão do diagnóstico na Figura 26 e dos dados simulados da Figura 40. |
 | 04/12/2026 | #274, #109 | Inclusão do vídeo adicional do CT27, com os limites do que a gravação permite confirmar. |
 | 04/12/2026 | #274, #109 | Atualização do vídeo do CT25 e distinção entre a gravação atual e o trecho anterior do Monitor Serial. |
 | 04/12/2026 | #274, #109 | Conferência da Figura 13, da rastreabilidade e dos exemplos MQTT da v04 com os registros de teste. |
@@ -2067,6 +2067,20 @@ sequenceDiagram
   <sup>Fonte: Autoria própria (2026).</sup>
 </div>
 
+&emsp;As Figuras 35 e 36 mostram o protótipo físico na versão final do programa. A Figura 35 é a montagem de bancada ligada, com o programa v04. A Figura 36 é o case de MDF em montagem, em 15/12/2026, e será substituída pela foto do case finalizado.
+
+<div align="center">
+  <sub>Figura 35 – Montagem de bancada ligada, com o programa v04: LCD com `T:24.3C U:60%` e `CONFORTAVEL`, OLED só com o rosto sorrindo e LED verde aceso.</sub><br>
+  <img src="assets/prototipo-fisico/fotos/prototipo-fisico-confortavel-v04.jpg" width="80%" alt="Montagem de bancada com o LCD mostrando T:24.3C U:60% e CONFORTAVEL, o OLED com rosto sorrindo e o LED verde aceso"><br>
+  <sup>Fonte: Registro dos autores (2026).</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 36 – Case de MDF em montagem (15/12/2026), ainda não finalizado.</sub><br>
+  <img src="assets/prototipo-fisico/case/case-em-montagem-vista-angulada.jpg" width="40%" alt="Case de MDF em montagem, visto em ângulo, com as aberturas da frente e do topo"><br>
+  <sup>Fonte: Registro dos autores (2026).</sup>
+</div>
+
 #### Diagramas de sequência das situações de uso finais
 
 &emsp;Os três diagramas a seguir mostram as situações de uso do protótipo final e seguem o código do firmware v04 (`src/firmware/versoes/sprint-04_esp32_v04`) e do servidor (`src/servidor`). A v04 recebeu em 15/12/2026 uma salvaguarda de presença (sem eco do sensor por 30 s, as telas ligam; o ECHO passou a `INPUT_PULLDOWN`). Ela não muda o envio, a confirmação nem o alerta, e por isso não aparece nos diagramas. As evidências de 30/11 e 02/12 não registram se a placa já tinha essa alteração. Cada caminho de falha aparece em um fragmento `alt`. O Diagrama 1 mostra o envio da leitura e a confirmação do servidor. O Diagrama 2 mostra como o dashboard e o app exibem o estado de um refúgio. O Diagrama 3 mostra o alerta de manutenção. Os diagramas descrevem o comportamento do código, e não o resultado de um ensaio: o resultado de cada caso está nas Seções 3.4.3 e 3.4.4, e o que depende de ensaio ainda não feito está na Tabela 36.
@@ -2191,13 +2205,13 @@ O dashboard tem oito telas, todas desenhadas no Figma (Seção "Telas do dashboa
 7. **Manutenção**: lista de chamados, incluindo falha do AHT10 informada pelo dispositivo e ausência de mensagens recentes, com prioridade e exportação em CSV (RF019 e RN17).
 8. **Perfil e configurações**: nome, e-mail institucional e troca de senha, só com os dados previstos na LGPD (RF014 e RN12).
 
-A Figura 35 mostra o acesso ao painel (login, erro, sessão expirada e acesso negado) e a visão geral. A Figura 36 mostra a tela inicial do app, e a Figura 37, o detalhe do refúgio no app. A Figura 38 reúne mockups com dados simulados para o detalhe do refúgio, o histórico, os dispositivos e o cadastro. O diagnóstico por componentes ilustrado no detalhe não representa a ficha atual, que informa o estado do AHT10 e separa a comunicação com o painel.
+A Figura 37 mostra o acesso ao painel (login, erro, sessão expirada e acesso negado) e a visão geral. A Figura 38 mostra a tela inicial do app, e a Figura 39, o detalhe do refúgio no app. A Figura 40 reúne mockups com dados simulados para o detalhe do refúgio, o histórico, os dispositivos e o cadastro. O diagnóstico por componentes ilustrado no detalhe não representa a ficha atual, que informa o estado do AHT10 e separa a comunicação com o painel.
 
 #### Telas do app
 
-O app é um site pensado primeiro para o celular, que também pode ser instalado (Seção "Decisões" de `src/README.md`). Ele tem a tela inicial de refúgios, com mapa e lista ordenada pela distância, filtros "Funcionando agora" e de tipo, e a escolha de bairro para quem não compartilha a localização. Ao abrir, o app pergunta se pode usar a localização do aparelho; quem nega escolhe o bairro. A Figura 36 mostra essa tela.
+O app é um site pensado primeiro para o celular, que também pode ser instalado (Seção "Decisões" de `src/README.md`). Ele tem a tela inicial de refúgios, com mapa e lista ordenada pela distância, filtros "Funcionando agora" e de tipo, e a escolha de bairro para quem não compartilha a localização. Ao abrir, o app pergunta se pode usar a localização do aparelho; quem nega escolhe o bairro. A Figura 38 mostra essa tela.
 
-A tela de detalhe do refúgio mostra o nome, o tipo, o bairro e a distância; o nível de conforto, sempre com cor, palavra e ícone, com a temperatura, a umidade e a hora da leitura; a orientação curta do nível (RN04); o aviso "Não é alerta oficial. Alertas: Defesa Civil." (RN06); e o funcionamento. Nos casos em que não há leitura atual (sem comunicação, leitura com mais de 3 horas (limite adotado no protótipo, ainda a confirmar com o SEMASA), falha de sensor ou sem internet), a tela não mostra nível nem temperatura e explica o motivo (RN05, RN11, RN17 e RN20). A Figura 37 mostra esses estados.
+A tela de detalhe do refúgio mostra o nome, o tipo, o bairro e a distância; o nível de conforto, sempre com cor, palavra e ícone, com a temperatura, a umidade e a hora da leitura; a orientação curta do nível (RN04); o aviso "Não é alerta oficial. Alertas: Defesa Civil." (RN06); e o funcionamento. Nos casos em que não há leitura atual (sem comunicação, leitura com mais de 3 horas (limite adotado no protótipo, ainda a confirmar com o SEMASA), falha de sensor ou sem internet), a tela não mostra nível nem temperatura e explica o motivo (RN05, RN11, RN17 e RN20). A Figura 39 mostra esses estados.
 
 #### Fluxos e links dos protótipos navegáveis
 
@@ -2228,25 +2242,25 @@ Ficaram pendentes ou fora do escopo, conforme a seção "Fora dos protótipos" d
 O código dos protótipos e os casos de teste foram escritos com apoio do assistente de IA Claude (Anthropic). O resultado foi conferido pelo grupo: as regras foram checadas contra os requisitos e os testes foram executados, com os logs registrados.
 
 <div align="center">
-  <sub>Figura 35 – Dashboard: acesso (login, erro de credencial, sessão expirada e acesso negado) e visão geral dos refúgios.</sub><br>
+  <sub>Figura 37 – Dashboard: acesso (login, erro de credencial, sessão expirada e acesso negado) e visão geral dos refúgios.</sub><br>
   <img src="../assets/design/dashboard-acesso-visao-geral.png" width="100%" alt="Telas de acesso do dashboard (login, erro, sessão expirada e acesso negado) e a visão geral dos refúgios"><br>
   <sup>Fonte: Autoria própria (2026).</sup>
 </div>
 
 <div align="center">
-  <sub>Figura 36 – App: mapa e lista de refúgios próximos, ordenados pela distância, com os filtros.</sub><br>
+  <sub>Figura 38 – App: mapa e lista de refúgios próximos, ordenados pela distância, com os filtros.</sub><br>
   <img src="../assets/design/app-mapa-lista.png" width="100%" alt="Tela do app com mapa e lista de refúgios próximos, com o nível de conforto e os filtros"><br>
   <sup>Fonte: Autoria própria (2026).</sup>
 </div>
 
 <div align="center">
-  <sub>Figura 37 – App: detalhe do refúgio nos níveis confortável, atenção e grave, e nos estados sem dado atual.</sub><br>
+  <sub>Figura 39 – App: detalhe do refúgio nos níveis confortável, atenção e grave, e nos estados sem dado atual.</sub><br>
   <img src="../assets/design/app-detalhe-estados.png" width="100%" alt="Telas de detalhe do refúgio do app nos três níveis e nos estados sem dado atual, sem nível"><br>
   <sup>Fonte: Autoria própria (2026).</sup>
 </div>
 
 <div align="center">
-  <sub>Figura 38 – Mockups do dashboard com dados simulados: detalhe do refúgio, histórico, dispositivos e cadastro. O diagnóstico ilustrado não corresponde à ficha atual do dispositivo.</sub><br>
+  <sub>Figura 40 – Mockups do dashboard com dados simulados: detalhe do refúgio, histórico, dispositivos e cadastro. O diagnóstico ilustrado não corresponde à ficha atual do dispositivo.</sub><br>
   <img src="../assets/design/dashboard-detalhe-historico-cadastro.png" width="100%" alt="Telas do dashboard com o detalhe do refúgio, o histórico em gráficos, os dispositivos e o cadastro"><br>
   <sup>Fonte: Autoria própria (2026).</sup>
 </div>
@@ -2452,9 +2466,9 @@ WORLD METEOROLOGICAL ORGANIZATION. **Guide to Instruments and Methods of Observa
 
 O Artefato de Física é um relatório técnico-experimental sobre a carga de um capacitor em um circuito RC, nome dado a um circuito formado por resistores (R) e capacitores (C) ligados a uma fonte de tensão contínua. O grupo projeta, monta e mede o circuito e depois compara a tensão medida no capacitor com o modelo teórico (INSTITUTO DE TECNOLOGIA E LIDERANÇA, 2025).
 
-O circuito estudado aparece na Figura 39. Uma fonte de 5 V, que no experimento é a saída de 5 V do microcontrolador, alimenta dois resistores, *R*<sub>1</sub> e *R*<sub>2</sub>, ligados em paralelo. Em uma ligação em paralelo, os terminais dos dois resistores estão presos aos mesmos dois pontos do circuito, e por isso os dois ficam sob a mesma tensão. Esse conjunto está em série com o capacitor *C*, o que significa que toda a corrente que passa pelos resistores chega também ao capacitor. A tensão entre os terminais do capacitor, chamada de *V*<sub>C</sub>, é a grandeza medida ao longo do tempo.
+O circuito estudado aparece na Figura 41. Uma fonte de 5 V, que no experimento é a saída de 5 V do microcontrolador, alimenta dois resistores, *R*<sub>1</sub> e *R*<sub>2</sub>, ligados em paralelo. Em uma ligação em paralelo, os terminais dos dois resistores estão presos aos mesmos dois pontos do circuito, e por isso os dois ficam sob a mesma tensão. Esse conjunto está em série com o capacitor *C*, o que significa que toda a corrente que passa pelos resistores chega também ao capacitor. A tensão entre os terminais do capacitor, chamada de *V*<sub>C</sub>, é a grandeza medida ao longo do tempo.
 
-<p align="center">Figura 39 – Circuito RC estudado, com os resistores R1 e R2 em paralelo e em série com o capacitor C</p>
+<p align="center">Figura 41 – Circuito RC estudado, com os resistores R1 e R2 em paralelo e em série com o capacitor C</p>
 <p align="center"><img src="assets/anexos/circuito-rc-esquema.svg" alt="Esquema elétrico com uma fonte de 5 V ligada a dois resistores em paralelo, R1 e R2, que estão em série com um capacitor C; a tensão VC é medida nos terminais do capacitor" width="70%"></p>
 <p align="center">Fonte: Autoria própria, com base em Instituto de Tecnologia e Liderança (2025).</p>
 
@@ -2468,7 +2482,7 @@ Para o capacitor, os dois resistores em paralelo funcionam como um único resist
 R_{eq} = \left(\frac{1}{R_1} + \frac{1}{R_2}\right)^{-1} = \frac{R_1 \, R_2}{R_1 + R_2}
 ```
 
-O valor de *R*<sub>eq</sub> é sempre menor que o da menor das duas resistências, porque a corrente tem dois caminhos para passar. Com essa troca, o circuito da Figura 39 passa a ter uma fonte, um resistor *R*<sub>eq</sub> e um capacitor em série, que é o circuito RC série dos livros de física.
+O valor de *R*<sub>eq</sub> é sempre menor que o da menor das duas resistências, porque a corrente tem dois caminhos para passar. Com essa troca, o circuito da Figura 41 passa a ter uma fonte, um resistor *R*<sub>eq</sub> e um capacitor em série, que é o circuito RC série dos livros de física.
 
 No instante em que o circuito é fechado, o capacitor está descarregado e *V*<sub>C</sub> vale zero. Toda a tensão da fonte fica sobre o resistor, e a corrente começa no seu valor máximo, *I*<sub>0</sub> = *V*<sub>0</sub> / *R*<sub>eq</sub>. À medida que a carga se acumula, *V*<sub>C</sub> sobe e sobra menos tensão para o resistor, o que reduz a corrente. Com menos corrente, a carga chega mais devagar, e *V*<sub>C</sub> cresce cada vez mais lentamente. A tensão no capacitor se aproxima da tensão da fonte sem ultrapassá-la, e a corrente tende a zero (LING; SANNY; MOEBS, 2016).
 
@@ -2501,9 +2515,9 @@ Cada símbolo da equação tem um significado físico e uma unidade no Sistema I
 
 <p align="center">Fonte: Autoria própria, com base em Ling, Sanny e Moebs (2016) e Instituto de Tecnologia e Liderança (2025).</p>
 
-A curva de *V*<sub>C</sub>(*t*) é uma exponencial que sobe rápido no início e se achata perto da tensão da fonte (Figura 40). Para que a mesma curva valha para qualquer circuito RC, o tempo aparece em múltiplos de τ e a tensão em porcentagem de *V*<sub>0</sub>.
+A curva de *V*<sub>C</sub>(*t*) é uma exponencial que sobe rápido no início e se achata perto da tensão da fonte (Figura 42). Para que a mesma curva valha para qualquer circuito RC, o tempo aparece em múltiplos de τ e a tensão em porcentagem de *V*<sub>0</sub>.
 
-<p align="center">Figura 40 – Tensão no capacitor durante a carga, em porcentagem da tensão da fonte, em função do tempo medido em múltiplos de τ</p>
+<p align="center">Figura 42 – Tensão no capacitor durante a carga, em porcentagem da tensão da fonte, em função do tempo medido em múltiplos de τ</p>
 <p align="center"><img src="assets/anexos/circuito-rc-curva-carga.svg" alt="Curva exponencial crescente que parte de 0% e se aproxima de 100% da tensão da fonte, com pontos marcados em 63,2% em τ, 86,5% em 2τ, 95,0% em 3τ, 98,2% em 4τ e 99,3% em 5τ, e uma reta tracejada tangente à curva na origem que chega a 100% em τ" width="70%"></p>
 <p align="center">Fonte: Autoria própria, com base em Ling, Sanny e Moebs (2016).</p>
 
@@ -2515,7 +2529,7 @@ Fisicamente, τ indica quanto tempo a carga leva. Em *t* = τ, o expoente da equ
 
 O valor de τ também diz se a carga é rápida ou lenta. Um resistor maior limita a corrente e faz a carga chegar mais devagar ao capacitor, e um capacitor maior precisa de mais carga para chegar à mesma tensão. Por isso, quanto maior τ, mais lenta é a carga, e dobrar *R*<sub>eq</sub> ou *C* dobra o tempo necessário para atingir qualquer porcentagem da tensão final.
 
-A inclinação da curva no início traz outra leitura de τ. Em *t* = 0, a corrente é *I*<sub>0</sub> = *V*<sub>0</sub> / *R*<sub>eq</sub> (LING; SANNY; MOEBS, 2016), e a tensão no capacitor sobe a uma taxa de *I*<sub>0</sub> / *C* = *V*<sub>0</sub> / τ. Se essa taxa inicial se mantivesse, o capacitor chegaria à tensão da fonte exatamente em *t* = τ (reta tracejada da Figura 40). A subida, porém, desacelera, e em τ a tensão está em 63,2%.
+A inclinação da curva no início traz outra leitura de τ. Em *t* = 0, a corrente é *I*<sub>0</sub> = *V*<sub>0</sub> / *R*<sub>eq</sub> (LING; SANNY; MOEBS, 2016), e a tensão no capacitor sobe a uma taxa de *I*<sub>0</sub> / *C* = *V*<sub>0</sub> / τ. Se essa taxa inicial se mantivesse, o capacitor chegaria à tensão da fonte exatamente em *t* = τ (reta tracejada da Figura 42). A subida, porém, desacelera, e em τ a tensão está em 63,2%.
 
 A cada novo intervalo de τ, a diferença que ainda falta para a tensão da fonte cai para cerca de 36,8% (e<sup>−1</sup> ≈ 0,368) do que faltava antes, e a tensão passa de 63,2% em τ para 99,3% em 5τ (Tabela 38).
 
@@ -2655,13 +2669,13 @@ O enunciado não informa a tolerância dos componentes. Por isso, a constante de
 
 O circuito RC foi montado em uma protoboard com uma ESP32, um capacitor eletrolítico de 2200 µF e os resistores *R*<sub>1</sub> de 82 kΩ e *R*<sub>2</sub> de 39 kΩ. Os dois resistores compartilham os mesmos nós e, portanto, estão ligados em paralelo. Um lado dessa associação recebe a alimentação nominal de 5 V da ESP32, enquanto o outro se conecta ao terminal positivo do capacitor. O terminal negativo do capacitor retorna ao GND da placa. Essa disposição corresponde aos valores usados no cálculo da Seção 6.2.
 
-A montagem foi realizada com a alimentação desligada. Antes de energizar o circuito, o grupo conferiu a identificação dos resistores, a polaridade indicada no capacitor e as ligações de alimentação e retorno. A Figura 41 apresenta a vista superior, na qual aparecem a ESP32, o capacitor, os dois resistores e os fios de conexão. A Figura 42 mostra a montagem pela lateral e permite observar com mais clareza a inserção dos terminais na protoboard.
+A montagem foi realizada com a alimentação desligada. Antes de energizar o circuito, o grupo conferiu a identificação dos resistores, a polaridade indicada no capacitor e as ligações de alimentação e retorno. A Figura 43 apresenta a vista superior, na qual aparecem a ESP32, o capacitor, os dois resistores e os fios de conexão. A Figura 44 mostra a montagem pela lateral e permite observar com mais clareza a inserção dos terminais na protoboard.
 
-<p align="center">Figura 41 – Vista superior da montagem do circuito RC na protoboard</p>
+<p align="center">Figura 43 – Vista superior da montagem do circuito RC na protoboard</p>
 <p align="center"><img src="assets/circuito-rc/montagem-rc-vista-superior.jpeg" alt="Vista superior da protoboard com ESP32, capacitor eletrolítico, dois resistores em paralelo e fios de conexão" width="70%"></p>
 <p align="center">Fonte: Autoria própria.</p>
 
-<p align="center">Figura 42 – Vista lateral das ligações do circuito RC</p>
+<p align="center">Figura 44 – Vista lateral das ligações do circuito RC</p>
 <p align="center"><img src="assets/circuito-rc/montagem-rc-vista-lateral.jpeg" alt="Vista lateral da protoboard mostrando a ESP32, o capacitor eletrolítico e os dois resistores conectados" width="70%"></p>
 <p align="center">Fonte: Autoria própria.</p>
 
@@ -2736,9 +2750,9 @@ A conferência entre a Tabela 42 e o arquivo CSV não encontrou diferenças nos 
 
 A coleta de 16 de novembro de 2026 registrou 50 pares de tempo e tensão durante uma única carga do capacitor, com o circuito do projeto (*R*<sub>1</sub> de 82 kΩ, *R*<sub>2</sub> de 39 kΩ e capacitor de 2200 µF) alimentado pela saída de 5 V da ESP32. A tensão foi lida em um multímetro Minipa ET-1002, com resolução de 0,01 V, e o tempo em um cronômetro de celular. Os 50 pares estão em [dados-carga-rc.csv](outros/circuito-rc/dados-carga-rc.csv), e as condições da coleta em [registro-coleta-carga.md](outros/circuito-rc/registro-coleta-carga.md). A distribuição segue a recomendação do enunciado, com 20 leituras no primeiro minuto, 20 entre 1 e 3 min e 10 entre 3 e 5 min (INSTITUTO DE TECNOLOGIA E LIDERANÇA, 2025).
 
-Cada leitura aparece como um ponto isolado, sem linha entre os pontos, em um gráfico de dispersão com o tempo em segundos no eixo horizontal e a tensão no capacitor em volts no eixo vertical (Figura 43). A curva teórica fica para a análise comparativa, para que as medidas possam ser vistas sem a influência do modelo. O gráfico foi gerado pelo script [gera_grafico_experimental.py](outros/circuito-rc/gera_grafico_experimental.py) a partir do arquivo de dados, e por isso pode ser refeito se a série for corrigida.
+Cada leitura aparece como um ponto isolado, sem linha entre os pontos, em um gráfico de dispersão com o tempo em segundos no eixo horizontal e a tensão no capacitor em volts no eixo vertical (Figura 45). A curva teórica fica para a análise comparativa, para que as medidas possam ser vistas sem a influência do modelo. O gráfico foi gerado pelo script [gera_grafico_experimental.py](outros/circuito-rc/gera_grafico_experimental.py) a partir do arquivo de dados, e por isso pode ser refeito se a série for corrigida.
 
-<p align="center">Figura 43 – Tensão medida no capacitor em função do tempo durante a carga do circuito RC, com os 50 pontos da coleta</p>
+<p align="center">Figura 45 – Tensão medida no capacitor em função do tempo durante a carga do circuito RC, com os 50 pontos da coleta</p>
 <p align="center"><img src="assets/anexos/circuito-rc-grafico-experimental.svg" alt="Gráfico de dispersão com 50 pontos azuis: a tensão no capacitor sobe rápido de 0,28 V aos 2,76 s para 2,80 V perto de 60 s e depois cresce cada vez mais devagar até 4,31 V aos 295 s" width="70%"></p>
 <p align="center">Fonte: Autoria própria, com os dados da coleta de 16 de novembro de 2026.</p>
 
@@ -2754,9 +2768,9 @@ A curva teórica usa a equação da tensão no capacitor da Seção 6.1.1 com os
 V_C(t) = 5 \left(1 - e^{-t/58{,}1}\right)
 ```
 
-A curva aparece como uma linha contínua no mesmo gráfico dos 50 pontos medidos da Seção 6.5, com os mesmos eixos e a mesma escala (Figura 44). Ela foi calculada em 601 instantes entre 0 e 300 s pelo script [gera_grafico_comparativo.py](outros/circuito-rc/gera_grafico_comparativo.py), que usa os mesmos dados e os mesmos valores de *R*<sub>1</sub>, *R*<sub>2</sub> e *C*.
+A curva aparece como uma linha contínua no mesmo gráfico dos 50 pontos medidos da Seção 6.5, com os mesmos eixos e a mesma escala (Figura 46). Ela foi calculada em 601 instantes entre 0 e 300 s pelo script [gera_grafico_comparativo.py](outros/circuito-rc/gera_grafico_comparativo.py), que usa os mesmos dados e os mesmos valores de *R*<sub>1</sub>, *R*<sub>2</sub> e *C*.
 
-<p align="center">Figura 44 – Tensão no capacitor durante a carga do circuito RC, com os 50 pontos medidos e a curva teórica de 5 V e τ de 58,1 s</p>
+<p align="center">Figura 46 – Tensão no capacitor durante a carga do circuito RC, com os 50 pontos medidos e a curva teórica de 5 V e τ de 58,1 s</p>
 <p align="center"><img src="assets/anexos/circuito-rc-grafico-comparativo.svg" alt="Gráfico com 50 pontos azuis medidos e uma linha laranja da curva teórica; no início os pontos ficam sobre a curva, e depois ficam abaixo dela, chegando a 4,31 V aos 295 s enquanto a curva chega a 4,97 V" width="70%"></p>
 <p align="center">Fonte: Autoria própria, com os dados da coleta de 16 de novembro de 2026 e a equação de Ling, Sanny e Moebs (2016).</p>
 
@@ -2808,7 +2822,7 @@ Ao usar 4,31 V, a última tensão registrada, a tensão-alvo passa a ser 2,75 V.
 
 <p align="center">Fonte: Autoria própria, com os dados da coleta de 16 de novembro de 2026.</p>
 
-Quando os 5 V nominais são usados como referência final, a constante de tempo experimental fica 32,2% acima dos 58,1 s calculados para o circuito. Quando a comparação considera o último valor observado, o resultado fica 0,1% abaixo do valor teórico. A segunda estimativa mostra que a velocidade relativa de carga acompanhou de perto a previsão do projeto, mas não elimina a diferença de tensão absoluta mostrada na Figura 44. Como o ensaio não mediu separadamente a tensão efetiva da fonte nem confirmou que 4,31 V era o valor de equilíbrio do circuito, os dados não permitem atribuir toda a diferença apenas à constante de tempo ou apenas à tensão final.
+Quando os 5 V nominais são usados como referência final, a constante de tempo experimental fica 32,2% acima dos 58,1 s calculados para o circuito. Quando a comparação considera o último valor observado, o resultado fica 0,1% abaixo do valor teórico. A segunda estimativa mostra que a velocidade relativa de carga acompanhou de perto a previsão do projeto, mas não elimina a diferença de tensão absoluta mostrada na Figura 46. Como o ensaio não mediu separadamente a tensão efetiva da fonte nem confirmou que 4,31 V era o valor de equilíbrio do circuito, os dados não permitem atribuir toda a diferença apenas à constante de tempo ou apenas à tensão final.
 
 O valor próximo de 4,35 V não pode ser explicado por uma causa única com as medições disponíveis. A saída usada foi identificada apenas pelo valor nominal de 5 V, sem uma medição simultânea da tensão realmente aplicada ao conjunto de resistores e capacitor. Se a tensão disponível no circuito estivesse abaixo de 5 V, a curva se aproximaria desse valor menor mesmo com a constante de tempo próxima da prevista. A coleta também não chegou a um patamar comprovadamente estável, porque terminou enquanto a tensão ainda aumentava. Portanto, 4,35 V descreve a aproximação observada no período do ensaio, e não uma tensão final confirmada para a fonte ou para o capacitor.
 
