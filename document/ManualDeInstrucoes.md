@@ -1092,6 +1092,24 @@ A **Figura 19** mostra a tela Refúgios em lista, e a **Figura 20**, a tela Hist
 ![Figura 20 - Histórico de um refúgio com gráfico por hora, resumo do período e lista de ocorrências](assets/dashboard/dashboard-historico.jpg)
 *Fonte: Registro dos autores (2026).*
 
+No teste de 16/12/2026, o refúgio de teste **RC-90** foi acompanhado ao mesmo tempo no painel, no aplicativo e no protótipo. As **Figuras 21 a 23** mostram o painel com o dispositivo em **Confortável**, em **Grave** e em **Sem comunicação**, e a **Figura 24**, o aplicativo em Confortável e em Grave. O LCD e o painel podem mostrar valores um pouco diferentes: o LCD lê o sensor a cada 2 s, e o painel mostra a última leitura publicada, enviada a cada 30 s.
+
+*Figura 21: Painel (Visão geral) e protótipo às 18:06, com o RC-90 em 24,5 °C, nível Confortável e última leitura às 18:05. No protótipo, o LCD mostra `T:24.5C U:68%` e `CONFORTAVEL`, o LED verde está aceso e o OLED mostra o rosto sorrindo.*
+![Figura 21 - Painel com o RC-90 em Confortável ao lado do protótipo com o LCD em CONFORTAVEL e o LED verde aceso](outros/evidencias/prototipo-fisico/teste-16-12-confortavel-painel-e-prototipo.jpg)
+*Fonte: Autoria própria (2026), foto de 16/12/2026.*
+
+*Figura 22: Painel e protótipo às 18:08, com o sensor aquecido. O painel mostra 34,1 °C no nível Grave (última leitura publicada, às 18:08), e o LCD mostra a leitura atual, `T:37.9C U:46%` e `GRAVE`, com o LED vermelho aceso e o OLED mostrando o rosto triste.*
+![Figura 22 - Painel com o RC-90 em Grave ao lado do protótipo com o LCD em GRAVE, o LED vermelho aceso e o OLED com o rosto triste](outros/evidencias/prototipo-fisico/teste-16-12-grave-painel-e-prototipo.jpg)
+*Fonte: Autoria própria (2026), foto de 16/12/2026.*
+
+*Figura 23: Painel às 18:04, com o protótipo desligado da energia (o cabo USB aparece solto) e o LCD apagado. O RC-90 aparece como Sem comunicação, com a última leitura às 17:54, há 9 min, marcada como desatualizada.*
+![Figura 23 - Painel com o RC-90 em Sem comunicação ao lado do protótipo desligado](outros/evidencias/prototipo-fisico/teste-16-12-sem-comunicacao-painel-e-prototipo.jpg)
+*Fonte: Autoria própria (2026), foto de 16/12/2026.*
+
+*Figura 24: Aplicativo com o RC-90 em Confortável (24,5 °C, umidade de 68%, às 18:06) e em Grave (37,6 °C, umidade de 45%, às 18:08). Prints do celular, sem a barra de status.*
+![Figura 24 - Telas do aplicativo com o RC-90 em Confortável e em Grave](outros/evidencias/prototipo-fisico/teste-16-12-app-confortavel-e-grave.jpg)
+*Fonte: Autoria própria (2026), prints de 16/12/2026.*
+
 O dashboard **não é alerta oficial**: toda tela com nível de calor traz o aviso "Não é alerta oficial. Alertas: Defesa Civil."
 
 ### 5.7. Alertas do sistema e o que fazer
@@ -1116,10 +1134,10 @@ O sistema avisa de duas formas: **no próprio dashboard**, com selos, faixas ver
 
 *Fonte: Autoria própria (2026), com base no código do dashboard e no registro do alerta de manutenção.*
 
-A **Figura 21** é um mockup com dados simulados. Ela ajuda a localizar o aviso e o chamado de manutenção, mas a tabela de componentes desenhada ali não representa o diagnóstico atual. Para consultar esse diagnóstico no painel, abra **Dispositivos**, selecione o aparelho e veja a tabela **Diagnóstico** na ficha do dispositivo. Ela mostra o estado informado pelo AHT10 e se o painel está recebendo mensagens.
+A **Figura 25** é um mockup com dados simulados. Ela ajuda a localizar o aviso e o chamado de manutenção, mas a tabela de componentes desenhada ali não representa o diagnóstico atual. Para consultar esse diagnóstico no painel, abra **Dispositivos**, selecione o aparelho e veja a tabela **Diagnóstico** na ficha do dispositivo. Ela mostra o estado informado pelo AHT10 e se o painel está recebendo mensagens.
 
-*Figura 21: Mockup do detalhe de um refúgio com dados simulados, aviso de falha e chamado de manutenção. A tabela de componentes desenhada na imagem não representa a ficha atual; a tabela Diagnóstico fica na ficha do dispositivo.*
-![Figura 21 - Detalhe de refúgio com faixa vermelha de falha de sensor, chamado de manutenção e dados do dispositivo](assets/dashboard/dashboard-detalhe-falha-de-sensor.jpg)
+*Figura 25: Mockup do detalhe de um refúgio com dados simulados, aviso de falha e chamado de manutenção. A tabela de componentes desenhada na imagem não representa a ficha atual; a tabela Diagnóstico fica na ficha do dispositivo.*
+![Figura 25 - Detalhe de refúgio com faixa vermelha de falha de sensor, chamado de manutenção e dados do dispositivo](assets/dashboard/dashboard-detalhe-falha-de-sensor.jpg)
 *Fonte: Registro dos autores (2026).*
 
 **Aviso por e-mail e por notificação no celular.** Quando os canais estão configurados, o servidor envia um aviso de manutenção por e-mail e por push ao detectar a entrada nos estados **sem comunicação** ou **falha de sensor**. O aviso informa o refúgio, o motivo e o horário. O servidor confere os dispositivos a cada 15 segundos e avisa **quando o estado muda**: se o dispositivo já estava com problema quando o servidor foi ligado, não sai aviso, e o problema só aparece no painel. O mesmo problema no mesmo dispositivo não gera um novo aviso em menos de 10 minutos. O chamado é encerrado sozinho quando o dispositivo volta a operar. No [registro do teste do alerta automático](outros/evidencias/alerta/teste-alerta-automatico-2026-12-02.md), o servidor abriu e encerrou chamados e os serviços aceitaram envios automáticos pelos dois canais. O registro aponta atraso em uma notificação no navegador. Ao receber um aviso, ou se suspeitar de falha, confira o chamado na tela **Manutenção** do dashboard.
