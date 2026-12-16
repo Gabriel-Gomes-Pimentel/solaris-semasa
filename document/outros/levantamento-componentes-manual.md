@@ -1,5 +1,7 @@
 # Levantamento dos componentes para o manual de instruções (Artefato 9, card #163)
 
+> **Nota de 16/12/2026:** este levantamento registra o estado de 18/11/2026 e não foi reescrito. Desde então, a alimentação do protótipo mudou: não existe fonte de 12 V (era do primeiro protótipo); a rede usa uma fonte de 5 V WHZ Led de 2 A; a bateria são duas células 18650 em série (cerca de 8 V) com suporte de 2 células e um módulo step-down LM2596 no lugar do transistor T8L05; o diodo é o 1N4007; e o módulo carregador JL-1P saiu da BOM. As menções abaixo a 12 V, T8L05, diodo zener e JL-1P descrevem o estado antigo. O estado atual está no Manual (Tabela 1) e na BOM (Seção 3.1.7 da documentação).
+
 Base da Seção 1.1 do manual (`TemplateManual.md`): o que o dispositivo usa, em que quantidade, e onde a BOM, o esquema elétrico, o firmware e o protótipo físico **não concordam**. A Seção 1.1 do manual (card #166) deve sair daqui.
 
 **Fontes conferidas** (18/11/2026):

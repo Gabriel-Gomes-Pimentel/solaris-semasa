@@ -1,5 +1,7 @@
 # Levantamento das tecnologias e das ligações do protótipo
 
+> **Nota de 16/12/2026:** este levantamento registra o estado de 18/11/2026 e não foi reescrito. Desde então, a alimentação do protótipo mudou: não existe fonte de 12 V (era do primeiro protótipo); a rede usa uma fonte de 5 V WHZ Led de 2 A; a bateria são duas células 18650 em série (cerca de 8 V) com suporte de 2 células e um módulo step-down LM2596 no lugar do transistor T8L05; o diodo é o 1N4007; e o módulo carregador JL-1P saiu da BOM. As menções abaixo a 12 V, T8L05, diodo zener e JL-1P descrevem o estado antigo. O estado atual está no Manual (Tabela 1) e na BOM (Seção 3.1.7 da documentação).
+
 Este levantamento sustenta a Seção 3.3.6 da documentação, que apresenta a arquitetura do protótipo na visão de tecnologia. Ele reúne os componentes usados, a função de cada um, as versões de software, as ligações e as divergências entre as fontes do projeto. Cada informação indica o arquivo, a seção ou a referência de onde saiu. Os dados foram lidos em 24 nov. 2026, na versão da dev de 20 nov. 2026.
 
 As fontes internas são a BOM (Seção 3.1.7), a arquitetura da solução (Seção 3.3.5), as Seções 3.4.2 e 3.4.3 da documentação, o Manual de Instruções, o firmware sprint-03_esp32_v03, o servidor em src/servidor e as interfaces em src/web. O documento levantamento-componentes-manual.md, de 18 nov. 2026, serviu de ponto de partida. Quando ele diverge de uma fonte posterior, vale a posterior, e a diferença aparece na Seção 5.
