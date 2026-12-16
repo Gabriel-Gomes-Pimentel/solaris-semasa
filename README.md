@@ -16,7 +16,6 @@
 - <a href="https://www.linkedin.com/in/gabriel-gomes-pimentel/">Gabriel Gomes Pimentel</a>
 - <a href="https://www.linkedin.com/in/kaylan-alexandre/">Kaylan Alexandre de Paula Sathler</a>
 - <a href="https://www.linkedin.com/in/marianamoussa/">Mariana Pires de Carvalho Moussa</a>
-- <a href="https://www.linkedin.com/in/nicolasdely/">Nicolas Brosse Dely</a>
 - <a href="https://www.linkedin.com/in/vito-bertolai-b88260206/">Vito Giuliano Martins Pinheiro</a>
 - <a href="https://www.linkedin.com/in/william-maia-95785b323/">William Junior dos Santos Maia</a>
 
@@ -38,7 +37,7 @@ Santo André enfrenta ondas de calor cada vez mais frequentes e intensas, que am
 
 O Solaris é um dispositivo instalado em cada refúgio que mede de forma contínua a temperatura e a umidade do ar e as traduz em um nível de conforto térmico: confortável, atenção ou grave. A informação chega a dois públicos. No próprio refúgio, a população vê a condição do ambiente por uma sinalização simples, com display e LEDs, sem precisar de celular ou cadastro. Em um painel em nuvem, o SEMASA acompanha cada ponto, forma o histórico de cada refúgio e identifica os dispositivos com falha ou sem comunicação para a manutenção. Um aplicativo opcional da população complementa a sinalização: tudo funciona sem ele, e ele existe para orientar quem quiser achar o refúgio mais próximo.
 
-A solução respeita os limites definidos pelo parceiro: não coleta dados pessoais, não aciona a reposição de água e não substitui os alertas oficiais da Defesa Civil. Na Sprint 1, o grupo trabalhou no contexto de negócio, nas personas, nos requisitos e no protótipo inicial no simulador Wokwi, com ESP32, sensor de temperatura e umidade, display, LEDs e buzzer. Na Sprint 2, desenvolveu os protótipos web do painel de gestão (dashboard) e do aplicativo da população, com dados simulados, o instalador Android de teste, os casos de teste e a atualização dos requisitos, das regras e da política de privacidade. A documentação completa está em [document/documentacao.md](document/documentacao.md).
+A solução respeita os limites definidos pelo parceiro: não coleta dados pessoais, não aciona a reposição de água e não substitui os alertas oficiais da Defesa Civil. No protótipo atual, um ESP32 mede o ambiente com o sensor AHT10 e mostra o nível em um display LCD, em um display OLED e em três LEDs, que acendem quando o sensor ultrassônico percebe alguém por perto. As leituras seguem por MQTT ao servidor do Solaris, que as guarda no banco de dados. O painel mostra essas leituras e avisa a manutenção por e-mail e notificação push quando um dispositivo para de enviar dados ou tem falha no sensor. O histórico de lançamentos, mais abaixo, resume o que cada sprint acrescentou, e a documentação completa está em [document/documentacao.md](document/documentacao.md).
 
 <b>Link para o vídeo demonstrativo:</b> será adicionado na entrega final do projeto (Sprint 5).
 
@@ -104,6 +103,18 @@ O [Manual de Instruções](document/ManualDeInstrucoes.md) explica como montar o
 
 ## 🗃 Histórico de lançamentos
 
+* 0.4.0 - 05/12/2026 (Sprint 4)
+    * Protótipo físico online com o firmware sprint-04_esp32_v04: sensor AHT10, sensor ultrassônico HC-SR04, que acende as telas e os LEDs quando alguém se aproxima, display LCD 16x2, display OLED, três LEDs de nível, botão de envio imediato, botão de reinício e GPS NEO-6M, com a situação mostrada no Monitor Serial.
+    * Servidor e broker MQTT do grupo, com a confirmação de cada leitura para a placa, e aviso de manutenção por e-mail e notificação push quando um dispositivo fica sem comunicação ou com falha no sensor.
+    * Dashboard com as leituras reais do protótipo, novo visual, relatório com exportação em CSV, gestão de usuários e endereço no cadastro. App com a identidade do Solaris, tema escuro e instalador Android 1.1.
+    * Manual de Instruções com componentes, montagem, instalação do firmware, configuração da rede e do broker e operação.
+    * Documentação: arquitetura do protótipo (Seção 3.3.6), novas User Stories, atualização dos requisitos, das regras de negócio, dos requisitos não funcionais e da matriz de rastreabilidade e casos de teste do protótipo online em diagramas de sequência UML (Seção 3.4.4).
+* 0.3.0 - 20/11/2026 (Sprint 3)
+    * Firmware sprint-03_esp32_v03 com Wi-Fi, horário obtido pela rede e envio das leituras por MQTT ao servidor do Solaris, que só aceita a chave emitida pelo SEMASA. O dispositivo recebe a confirmação de cada leitura, e o botão envia a leitura na hora.
+    * Banco de dados PostgreSQL no Supabase, com esquema, visões, regras de acesso, dados iniciais e testes. O app e o dashboard passaram a ler o banco a cada 10 s.
+    * Primeira versão do Manual de Instruções.
+    * Documentação: arquitetura da solução (Seção 3.3.5), revisão dos requisitos funcionais, das regras de negócio, dos requisitos não funcionais e da matriz de rastreabilidade, casos de uso e de teste do protótipo com MQTT e I2C (Seção 3.4.3), lista de materiais com o AHT10, o OLED e a bateria 18650 e análise experimental de um circuito RC (Seção 6.1).
+    * Nova organização das pastas e dos arquivos de imagem do repositório.
 * 0.2.0 - 06/11/2026 (Sprint 2)
     * Protótipos web com dados simulados: o <b>dashboard</b> do SEMASA (login e perfis, visão geral, refúgios com mapa e mapa de calor, histórico em gráficos, dispositivos, manutenção, cadastro e perfil) e o <b>app da população</b> (refúgios por proximidade, localização só no aparelho ou escolha do bairro, detalhe com nível de conforto e orientações, estados sem conexão e telas Sobre, Instalar e Compartilhar).
     * Instalador Android de teste do app (.apk, gerado com o Capacitor), em versão de depuração e sem assinatura de release.

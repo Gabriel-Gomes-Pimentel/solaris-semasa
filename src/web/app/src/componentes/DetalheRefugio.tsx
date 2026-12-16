@@ -21,6 +21,8 @@ interface PropsDetalhe {
   /** Todos os refúgios, para o mapa de calor (só os com leitura atual entram). */
   todos: ItemRefugio[];
   agora: string;
+  /** Instante real, para pôr a data na leitura que não é de hoje. */
+  hoje?: string;
   semConexao: boolean;
   atualizacao: EstadoAtualizacao;
   /** O refúgio mudou na última releitura. */
@@ -68,9 +70,9 @@ function Icone({ situacao, nivel }: { situacao: SituacaoDetalhe; nivel: string |
   );
 }
 
-export function DetalheRefugio({ item, todos, agora, semConexao, atualizacao, mudou, aoVoltar }: PropsDetalhe) {
+export function DetalheRefugio({ item, todos, agora, hoje, semConexao, atualizacao, mudou, aoVoltar }: PropsDetalhe) {
   const { refugio, distanciaKm } = item;
-  const detalhe = montarDetalhe(item, semConexao, agora);
+  const detalhe = montarDetalhe(item, semConexao, agora, hoje);
   const tom = detalhe.nivel ?? "sem-nivel";
   const titulo = useRef<HTMLHeadingElement>(null);
   // Ao abrir, o foco vai para o nome do refúgio: o leitor de tela começa por ele e o teclado segue dali.

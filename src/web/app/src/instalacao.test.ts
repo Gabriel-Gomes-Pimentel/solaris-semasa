@@ -4,6 +4,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { ARQUIVO_DO_APK, MENSAGEM_DE_COMPARTILHAR, URL_DO_SITE, VERSAO_DO_APP, estaInstalado } from "./instalacao.ts";
+import gradle from "../android/app/build.gradle?raw";
 
 describe("instalação e compartilhamento (card #77)", () => {
   it("no navegador (sem o Capacitor) o app não é tratado como instalado", () => {
@@ -26,5 +27,9 @@ describe("instalação e compartilhamento (card #77)", () => {
   it("a mensagem de compartilhar não cita localização nem dado pessoal", () => {
     expect(MENSAGEM_DE_COMPARTILHAR).not.toMatch(/\d/);
     expect(MENSAGEM_DE_COMPARTILHAR.toLowerCase()).not.toContain("localiza");
+  });
+
+  it("a versão mostrada nas telas é a do APK (versionName do Android)", () => {
+    expect(gradle).toContain(`versionName "${VERSAO_DO_APP}"`);
   });
 });

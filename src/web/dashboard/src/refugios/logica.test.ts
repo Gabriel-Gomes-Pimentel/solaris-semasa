@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { AGORA, refugios } from "@solaris/compartilhado";
-import { SEM_FILTROS, dataHoraDe, filtrar, haQuanto, precisamDeAtencao, temFiltro, todasAsLinhas, ultimaLeituraValida, ESCALA, montarLinha, posicaoNaEscala, resumirAgora, umidadeQueExplica } from "./logica.ts";
+import { SEM_FILTROS, dataHoraDe, filtrar, haQuanto, horaDaLeitura, precisamDeAtencao, temFiltro, todasAsLinhas, ultimaLeituraValida, ESCALA, montarLinha, posicaoNaEscala, resumirAgora, umidadeQueExplica } from "./logica.ts";
 
 const linhas = todasAsLinhas();
 const ids = (l: typeof linhas) => l.map((x) => x.refugio.id);
@@ -112,4 +112,10 @@ describe("topo e escala da visão geral (card #276)", () => {
   it("temperatura fora da escala fica na ponta", () => {
     expect([posicaoNaEscala(ESCALA.de - 5), posicaoNaEscala(30), posicaoNaEscala(ESCALA.ate + 5)]).toEqual([0, 50, 100]);
   });
+});
+
+it("a hora de uma leitura de outro dia leva a data (dia de Brasília)", () => {
+  expect(horaDaLeitura("2026-10-29T13:02:00-03:00", AGORA)).toBe("13:02");
+  expect(horaDaLeitura("2026-10-28T13:02:00-03:00", AGORA)).toBe("28/10 13:02");
+  expect(horaDaLeitura("2026-10-29T23:00:00Z", "2026-10-30T01:00:00Z")).toBe("20:00");
 });

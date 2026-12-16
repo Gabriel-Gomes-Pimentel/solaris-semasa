@@ -495,6 +495,13 @@ body .painel-texto-rotulo-pequeno {
   white-space: nowrap;
 }
 
+/* Alvo de toque de pelo menos 24 px (WCAG 2.2, 2.5.8): sem isso o link da linha tem só 17 px no celular. */
+.tabela td .link-linha,
+.link-fonte {
+  display: inline-block;
+  padding-block: 4px;
+}
+
 .botao,
 .segmento,
 .segmento-botao {
