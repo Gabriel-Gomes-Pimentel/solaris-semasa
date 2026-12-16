@@ -39,8 +39,8 @@ Bibliotecas instaladas na máquina: Adafruit AHTX0 2.0.6, Adafruit BusIO 1.17.4,
 | `sprint-02_esp32_v02` | Compilou | 316.608 bytes (24%) |
 | `sprint-03_esp32_v03` | Compilou | 463.193 bytes (35%) |
 | `sprint-04_esp32_v04` | Compilou (de novo depois da mudança de 15/12, abaixo) | 466.393 bytes (35%) |
-| `sprint-01_wokwi_v01` | **Não compilou sem a biblioteca do sensor:** `DHTesp.h: No such file or directory` | |
+| `sprint-01_wokwi_v01` | **Não compilou sem a biblioteca do sensor:** `DHTesp.h: No such file or directory`. Compilou em 16/12 depois de instalar a "DHT sensor library for ESPx" 1.19.0 | 309.859 bytes (23%) |
 
 Em 15/12/2026 a `dev` recebeu uma alteração no `sprint-04_esp32_v04.ino` (commit `85740c9`): uma salvaguarda que liga as telas se o sensor de presença não der nenhum eco em 30 s, e o pino ECHO passou a `INPUT_PULLDOWN`. Recompilei a v04 na `dev` atualizada, sem o `mqtt_config.h`: sem erro, 466.393 bytes de programa (35%) e 34.032 bytes de memória dinâmica (10%). Não gravei na placa.
 
-Sem o `mqtt_config.h`, a v03 e a v04 usam valores vazios e compilam, mas ficam com o MQTT desligado. A v01 foi feita para o simulador Wokwi e usa a biblioteca `DHTesp` ("DHT sensor library for ESPx"), que não é instalada para as outras versões. Não instalei a biblioteca para esta conferência. Com ela, o !231 (cartão #327) registra que a v01 compila, com 309.879 bytes (23%); essa verificação é da autora do !231, e não foi repetida aqui.
+Sem o `mqtt_config.h`, a v03 e a v04 usam valores vazios e compilam, mas ficam com o MQTT desligado. A v01 foi feita para o simulador Wokwi e usa a biblioteca `DHTesp` ("DHT sensor library for ESPx"), que não é instalada para as outras versões. Na primeira conferência não instalei a biblioteca. Em 16/12/2026 instalei a "DHT sensor library for ESPx" 1.19.0 (`arduino-cli lib install`) e a v01 compilou sem erro: 309.859 bytes de programa (23%) e 23.880 bytes de memória dinâmica (7%). O !231 (cartão #327) registra 309.879 bytes. Também compilei a v05 do !219 (William), sem erro: 466.205 bytes (35%). Não gravei nenhuma na placa.
