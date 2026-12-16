@@ -27,6 +27,13 @@ export function primeiroDia(): string {
   return new Date(Math.min(...todas.map((l) => Date.parse(l.coletada_em))) - FUSO_MS).toISOString().slice(0, 10);
 }
 
+/** Dia da leitura mais recente de qualquer refúgio (AAAA-MM-DD); sem nenhuma leitura, o dia do "agora". */
+export function ultimoDiaComDados(): string {
+  const todas = Object.values(historico).flat();
+  if (!todas.length) return ultimoDia();
+  return new Date(Math.max(...todas.map((l) => Date.parse(l.coletada_em))) - FUSO_MS).toISOString().slice(0, 10);
+}
+
 /** Último dia com dados: o dia do "agora" simulado. */
 export function ultimoDia(agora = AGORA): string {
   return new Date(Date.parse(agora) - FUSO_MS).toISOString().slice(0, 10);

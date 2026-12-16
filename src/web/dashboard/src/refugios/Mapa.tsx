@@ -6,9 +6,9 @@
  */
 import L from "leaflet";
 import { useEffect, useRef, useState } from "react";
-import { LEGENDA_CALOR, formatarNumero, horaDe, pontosDeCalor, ROTULO_NIVEL, ROTULO_STATUS } from "@solaris/compartilhado";
+import { LEGENDA_CALOR, formatarNumero, pontosDeCalor, ROTULO_NIVEL, ROTULO_STATUS } from "@solaris/compartilhado";
 import { camadaDeCalor } from "@solaris/compartilhado/calor-leaflet";
-import { precisamDeAtencao, type LinhaRefugio } from "./logica.ts";
+import { precisamDeAtencao, type LinhaRefugio, horaDaLeitura } from "./logica.ts";
 import { DESENHO_DO_NIVEL, SeloNivel, SeloStatus } from "./Selos.tsx";
 import { PARTE_URBANA, criarMapaDeSantoAndre } from "./santoAndre.ts";
 import { useTemaEscuro } from "../tema.ts";
@@ -23,9 +23,9 @@ function resumoDe(l: LinhaRefugio): string {
 }
 
 function motivoDeAtencao(l: LinhaRefugio): string {
-  const hora = l.refugio.leitura ? horaDe(l.refugio.leitura.coletada_em) : "—";
+  const hora = l.refugio.leitura ? horaDaLeitura(l.refugio.leitura.coletada_em) : "—";
   if (l.status === "sem_comunicacao") return `Sem comunicação desde ${hora}`;
-  if (l.status === "falha_sensor") return `Falha de sensor informada às ${hora}`;
+  if (l.status === "falha_sensor") return `Falha de sensor informada ${hora.includes("/") ? "em" : "às"} ${hora}`;
   const u = l.refugio.leitura?.umidade_pct;
   return `${l.nivel ? ROTULO_NIVEL[l.nivel] : ""} · ${formatarNumero(l.refugio.leitura!.temperatura_c!)} °C · umidade ${u == null ? "—" : formatarNumero(u)}%`;
 }
@@ -174,7 +174,7 @@ export function Mapa({ linhas, modo }: Props) {
               {l?.umidade_pct != null ? `umidade ${formatarNumero(l.umidade_pct, 0)}%` : ""}
             </p>
           )}
-          <p className="painel-texto-tabela apoio">Última leitura {l ? horaDe(l.coletada_em) : "—"}{selecionada.desatualizada ? " (desatualizada)" : ""}</p>
+          <p className="painel-texto-tabela apoio">Última leitura {l ? horaDaLeitura(l.coletada_em) : "—"}{selecionada.desatualizada ? " (desatualizada)" : ""}</p>
           <a className="botao botao-primario painel-texto-corpo-forte" href={`#/refugios/${selecionada.refugio.id}`}>
             Ver detalhes do refúgio
           </a>

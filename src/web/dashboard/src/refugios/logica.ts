@@ -165,6 +165,12 @@ export function dataHoraDe(iso: string): string {
   return `${dois(d.getUTCDate())}/${dois(d.getUTCMonth() + 1)} ${dois(d.getUTCHours())}:${dois(d.getUTCMinutes())}`;
 }
 
+/** Hora de uma leitura; se não for do dia de `agora`, leva a data junto ("04/12 09:34"). */
+export function horaDaLeitura(iso: string, agora = AGORA): string {
+  const completa = dataHoraDe(iso);
+  return completa.slice(0, 5) === dataHoraDe(agora).slice(0, 5) ? completa.slice(6) : completa;
+}
+
 /** "há 2 min", "há 1 h 33 min" ou "há 20 s". */
 export function haQuanto(iso: string, agora = AGORA): string {
   const s = Math.max(0, Math.round((Date.parse(agora) - Date.parse(iso)) / 1000));
