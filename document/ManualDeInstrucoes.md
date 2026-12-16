@@ -1108,7 +1108,7 @@ Antes de tudo, **desligue o cabo USB** se for mexer em algum fio. A **Tabela 11*
 
 ## 6. Como Descartar Este Dispositivo
 
-> **Estado:** esta seção vale para o protótipo final, com alimentação pela tomada e por baterias, como previsto para a Sprint 5. A bancada da Sprint 4 é alimentada só pelo cabo USB e não usa os itens 11 a 14, 16 a 19 e 21, que a Tabela 1 marca como previstos: ao desmontá-la, siga apenas as linhas da Tabela 12 das peças que estão montadas.
+> **Estado:** esta seção vale para o protótipo final, com alimentação pela tomada e por baterias, como previsto para a Sprint 5. A bancada da Sprint 4 é alimentada só pelo cabo USB e não usa os itens 11 a 14 e 16 a 19, que a Tabela 1 marca como previstos: ao desmontá-la, siga apenas as linhas da Tabela 12 das peças que estão montadas.
 
 O dispositivo combina componentes eletrônicos, duas baterias e cabos. O gabinete fica fora deste inventário até haver registro de uma unidade incorporada ao MVP. Esses itens não devem ser colocados juntos no lixo comum, pois precisam de formas de descarte diferentes. Alguns também podem provocar acidentes ou liberar substâncias prejudiciais ao ambiente quando são danificados ou encaminhados ao local errado. As orientações desta seção ajudam a preparar o equipamento, separar seus materiais e escolher o encaminhamento adequado para cada parte.
 
