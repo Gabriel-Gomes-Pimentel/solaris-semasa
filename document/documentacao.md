@@ -21,6 +21,7 @@
 
 | Data | Referência | Alteração |
 |---|---|---|
+| 16/12/2026 | #296 | Revisão da Seção 3.3.7: registro do CT12 no RNF01 da Tabela 26 e casos físicos sem registro preservado nas Tabelas 25 e 26. |
 | 15/12/2026 | #295 | Registro do ponto da avaliação da arquitetura da Sprint 4 na Tabela 23 da Seção 3.3.7, com a origem de cada ponto e o ajuste feito. |
 | 14/12/2026 | #294 | Limites conhecidos da arquitetura final, como a ligação MQTT sem cifra, e mudanças pendentes por requisito não funcional na Seção 3.3.7. |
 | 14/12/2026 | #294 | Requisitos não funcionais por decisão da arquitetura final na Seção 3.3.7 (Tabela 26), com a renumeração das tabelas seguintes. |
