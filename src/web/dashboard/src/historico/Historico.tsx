@@ -4,7 +4,7 @@
  * O período mostrado fica escrito na tela. Os dados são o histórico simulado (RN10 e RF017).
  */
 import { useState, type CSSProperties } from "react";
-import { AGORA, LIMITES, formatarNumero, refugios } from "@solaris/compartilhado";
+import { LIMITES, formatarNumero, refugios } from "@solaris/compartilhado";
 import { AvisoOficial, SeloNivel } from "../refugios/Selos.tsx";
 import { GraficoHistorico } from "./GraficoHistorico.tsx";
 import { ORIGEM_DOS_DADOS } from "../dados/banco.ts";
@@ -22,6 +22,7 @@ import {
   resumir,
   rotuloDeData,
   ultimoDia,
+  ultimoDiaComDados,
   type Medida,
   type Periodo,
 } from "./logica.ts";
@@ -131,8 +132,8 @@ function HistoricoDosRefugios({ refugioInicial }: { refugioInicial: string | nul
         {!janela
           ? "Escolha uma data inicial que não seja depois da data final."
           : primeira && ultima
-            ? `Mostrando ${dataCompleta(Date.parse(primeira.coletada_em))} a ${dataCompleta(Date.parse(ultima.coletada_em))} · ${leituras.length} leituras · ${refugio.nome}. Há dados de ${dataCompleta(Date.parse(`${primeiroDia()}T12:00:00-03:00`))} a ${dataCompleta(Date.parse(AGORA))}.`
-            : `Nenhuma leitura de ${refugio.nome} neste período. Há dados de ${dataCompleta(Date.parse(`${primeiroDia()}T12:00:00-03:00`))} a ${dataCompleta(Date.parse(AGORA))}.`}
+            ? `Mostrando ${dataCompleta(Date.parse(primeira.coletada_em))} a ${dataCompleta(Date.parse(ultima.coletada_em))} · ${leituras.length} leituras · ${refugio.nome}. Há dados de ${dataCompleta(Date.parse(`${primeiroDia()}T12:00:00-03:00`))} a ${dataCompleta(Date.parse(`${ultimoDiaComDados()}T12:00:00-03:00`))}.`
+            : `Nenhuma leitura de ${refugio.nome} neste período. Há dados de ${dataCompleta(Date.parse(`${primeiroDia()}T12:00:00-03:00`))} a ${dataCompleta(Date.parse(`${ultimoDiaComDados()}T12:00:00-03:00`))}.`}
       </p>
 
       {falha ? (
