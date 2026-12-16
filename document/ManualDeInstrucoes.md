@@ -61,7 +61,7 @@ Esta seção identifica os componentes visíveis no protótipo físico, os itens
 
 O Solaris mede a temperatura e a umidade do ar em um refúgio climático, diz se o ambiente está confortável, em atenção ou grave, e mostra isso no próprio dispositivo (telas e luzes) e, pela internet, no painel da prefeitura e no aplicativo da população. Na versão v04 do programa, as telas e as luzes só ligam quando alguém chega perto, percebido pelo sensor de presença (item 21).
 
-A configuração reproduzida na bancada usa alimentação pelo cabo USB. O kit dessa configuração é formado pela placa ESP32 DevKit com módulo ESP-32U, AHT10, GPS em caráter experimental, LCD 16×2, OLED, três LEDs, três resistores de 220 Ω, duas protoboards de tamanho completo, cerca de vinte jumpers, cabo micro-USB e antena Wi-Fi. A versão v04 também documenta dois botões, de envio e de reinício, testados em 30/11, conforme os registros da Seção 3.4.3 da documentação. O sensor de presença HC-SR04 aparece encaixado na foto de um teste de bancada (Figura 3), mas a função de detecção de presença ainda não foi demonstrada em teste. A fonte ligada à rede, as baterias, o comutador e os componentes associados à alimentação alternativa continuam separados como proposta ainda não validada.
+A configuração reproduzida na bancada usa alimentação pelo cabo USB. O kit dessa configuração é formado pela placa ESP32 DevKit com módulo ESP-32U, AHT10, GPS em caráter experimental, LCD 16×2, OLED, sensor de presença HC-SR04, três LEDs, três resistores de 220 Ω, duas protoboards de tamanho completo, cerca de vinte jumpers, cabo micro-USB e antena Wi-Fi. A versão v04 também documenta dois botões, de envio e de reinício, testados em 30/11, conforme os registros da Seção 3.4.3 da documentação. O sensor de presença HC-SR04 está ligado na montagem de bancada (confirmação da equipe em 16/12/2026) e aparece nas Figuras 3 e 18, mas o teste da detecção de presença ainda não tem registro. A fonte ligada à rede, as baterias, o comutador e os componentes associados à alimentação alternativa continuam separados como proposta ainda não validada.
 
 > ⚠️ **Aviso de segurança.** A configuração demonstrada usa somente o cabo USB. A entrada de 220 V e as baterias de lítio pertencem à configuração prevista no esquema e ainda não foram testadas. Não conecte nem manuseie essa parte sem validação prévia e supervisão de uma pessoa habilitada. Antes de qualquer intervenção na configuração demonstrada, desconecte o cabo USB. Esta lista descreve as peças para você reconhecê-las, e não é instrução para abrir, ligar ou modificar a parte elétrica.
 
@@ -107,7 +107,7 @@ A coluna "Situação" separa o que está montado do que é apenas previsto:
 | **18** | Baterias de lítio 18650 | 2 | **Previsto; pendente** | Fonte alternativa representada no esquema elétrico; o funcionamento do dispositivo alimentado por bateria ainda não foi testado. | Samsung ICR18650-22P. **Tensão:** cerca de 3,6 V cada (4,2 V quando carregada); as duas juntas dão de 7,2 V a 8,4 V, os "8 V" do esquema. **Capacidade:** cerca de 2150 mAh cada. As duas estão ligadas em série, como indica o esquema de 8 V. | A BOM prevê uma célula 18650 no módulo carregador JL-1P |
 | **19** | Chave ON-OFF de alavanca | 1 | **Previsto; pendente** | Liga e desliga o dispositivo. | Chave de alavanca de 2 posições. No esquema, fica entre a saída de 5 V do módulo X801 (item 12) e a placa. **Valores máximos:** 6 A e 125 V, impressos na chave. | SEM-207 (chave geral ON-OFF) |
 | **20** | Botões momentâneos: envio e reinício | 2 | **Instalado** | O botão de **envio** pede o envio imediato da leitura por MQTT, sem esperar os 30 s do envio periódico, respeitando o intervalo mínimo de 3 s entre publicações. O botão de **reinício** reinicia a placa. | **Interface:** entradas digitais no GPIO 27 (envio) e no GPIO 14 (reinício), que aceitam até 3,3 V. No firmware v04, cada botão fica entre o seu GPIO e o 3,3 V (3V3), com o resistor interno de pull-down: apertado, ele leva 3,3 V ao pino. Toques de menos de 50 ms são ignorados (debounce por software). Programa sprint-04_esp32_v04. A Figura 4 mostra o botão de envio montado na protoboard. | PRT-108 |
-| **21** | Sensor de presença HC-SR04 | 1 | **Previsto; pendente** | Mede a distância até o primeiro obstáculo à frente do dispositivo. O programa v04 usa a medida só para saber se alguém está perto: com alguém a até 1 m, liga as telas e as luzes; sem ninguém por perto por cerca de 5 s, desliga. Não conta nem identifica pessoas, e a medida não é enviada ao painel. O sensor aparece encaixado na Figura 3, num teste de bancada de 30/11/2026, mas não é ligado na montagem de bancada. Sua função de detecção de presença ainda não foi demonstrada em teste. No case de MDF, o sensor já está encaixado na frente (Seção 2.6). | **Tensão:** 5 V (consome cerca de 15 mA). **Interface:** dois pinos digitais: disparo (TRIG) no GPIO 25 e eco (ECHO) no GPIO 26. **Faixa de medição:** de 2 cm a 4 m, com som de 40 kHz, que o ouvido não escuta, e ângulo de cerca de 15° (a v04 usa 1 m para detectar presença e 1,2 m como limite para mantê-la). O eco sai em 5 V, e o GPIO 26 aceita no máximo 3,3 V. O esquema v4 desenha uma ligação direta, que não serve, porque o ECHO envia 5 V. A proteção prevista é um divisor de tensão com resistores de 1 kΩ e 2 kΩ, ainda não testado. Na montagem de bancada, o ECHO fica desconectado (Seção 2.4). | PRT-109 |
+| **21** | Sensor de presença HC-SR04 | 1 | **Instalado** | Mede a distância até o primeiro obstáculo à frente do dispositivo. O programa v04 usa a medida só para saber se alguém está perto: com alguém a até 1 m, liga as telas e as luzes; sem ninguém por perto por cerca de 5 s, desliga. Não conta nem identifica pessoas, e a medida não é enviada ao painel. O sensor está ligado na montagem de bancada (confirmação da equipe em 16/12/2026) e aparece nas Figuras 3 e 18. Sua função de detecção de presença ainda não tem teste registrado. No case de MDF, o sensor já está encaixado na frente (Seção 2.6). | **Tensão:** 5 V (consome cerca de 15 mA). **Interface:** dois pinos digitais: disparo (TRIG) no GPIO 25 e eco (ECHO) no GPIO 26. **Faixa de medição:** de 2 cm a 4 m, com som de 40 kHz, que o ouvido não escuta, e ângulo de cerca de 15° (a v04 usa 1 m para detectar presença e 1,2 m como limite para mantê-la). O eco sai em 5 V, e o GPIO 26 aceita no máximo 3,3 V. O esquema v4 desenha uma ligação direta, que não serve, porque o ECHO envia 5 V. A proteção prevista é um divisor de tensão com resistores de 1 kΩ e 2 kΩ, ainda sem teste registrado. | PRT-109 |
 
 *Fonte: Autoria própria (2026), com base no protótipo físico, no esquema elétrico atualizado, no firmware v04 e na lista de materiais da Seção 3.1.7 da documentação. Tensões e faixas de medição conferidas nas folhas de dados (datasheets) dos fabricantes: ESP32-WROOM-32U (ESPRESSIF, disponível em https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32d_esp32-wroom-32u_datasheet_en.pdf), AHT10 (ASAIR, 2019), módulo GPS NEO6MV2 (disponível em https://microcontroller-course.web.cern.ch/Project_Material/resources/NEO6MV2_GPS_Module_Datasheet.pdf), HC-SR04 (ELECFREAKS, disponível em https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf), WS78L05 (Wing Shing, disponível em https://www.qdatasheet.com/pdf-view/WS78L05-WingShing?vm=html) e ICR18650-22P (SAMSUNG SDI, [s. d.]a); acesso em: 3 dez. 2026.*
 
@@ -231,7 +231,7 @@ O encaixe na protoboard não exige solda. Separe:
 
 ### 2.4. Passo a passo da montagem física
 
-> **Estado:** montagem do circuito alimentado pelo cabo USB, com os dois botões do programa sprint-04_esp32_v04. O HC-SR04 (item 21) não faz parte da montagem de bancada (passos 37 e 38). O teste inicial está na Seção 2.5. A montagem de bancada está documentada nesta seção. A montagem definitiva no case de MDF está em andamento (Seção 2.6). A montagem da alimentação por tomada e bateria não faz parte deste passo a passo.
+> **Estado:** montagem do circuito alimentado pelo cabo USB, com os dois botões do programa sprint-04_esp32_v04. O HC-SR04 (item 21) é ligado nos passos 37 e 38. O teste inicial está na Seção 2.5. A montagem de bancada está documentada nesta seção. A montagem definitiva no case de MDF está em andamento (Seção 2.6). A montagem da alimentação por tomada e bateria não faz parte deste passo a passo.
 
 Siga os passos na ordem. Cada passo tem uma única ação. Os pinos são os usados pelo programa do dispositivo e estão escritos na placa com o número do **GPIO** (os pinos de entrada e saída da placa). Em cada ligação, use o fio jumper com as pontas que se encaixam na peça: **macho-macho** entre furos da protoboard e **macho-fêmea** quando um dos lados é um pino solto. As peças são as da **Tabela 4**, com o número do item entre parênteses.
 
@@ -265,7 +265,7 @@ O [esquema elétrico v4](assets/prototipo-fisico/esquemas/esquema_eletrico_compl
 
 * **Tela LCD:** o esquema a alimenta com 3,3 V, e a montagem usa o pino 5V (passo 12).
 * **Botões:** o esquema os liga a 5 V, o que pode danificar a placa; ligue-os à linha de 3V3 (passos 28 a 31).
-* **Sensor HC-SR04:** o esquema liga o ECHO direto na placa, mas o sensor fica fora da montagem de bancada (passos 37 e 38).
+* **Sensor HC-SR04:** o esquema liga o ECHO direto na placa, o que não serve: o ECHO sai com 5 V. Ligue-o pelo divisor de 1 kΩ e 2 kΩ (passo 38).
 
 **Antes de começar**
 
@@ -368,10 +368,10 @@ Os botões são ligados à **linha de 3V3** (passo 6A). **Nunca ligue um botão 
 
 *Figura 11: Módulo GPS com a antena de cerâmica presa, ligado aos GPIO 18 e 19, correspondentes aos passos 32 a 36.*
 
-**Sensor de presença HC-SR04 (item 21): não ligado nesta montagem**
+**Sensor de presença HC-SR04 (item 21)**
 
-37. O sensor HC-SR04 (item 21) não faz parte da montagem de bancada. Não ligue nenhum fio ao módulo, nem à placa nos GPIO 25 e 26.
-38. O sensor ainda não foi ligado: o teste de presença não foi feito e a proteção do sinal ECHO não foi confirmada. Até lá, use o procedimento da Seção 2.5 para o teste inicial, sem o sensor.
+37. Ligue o HC-SR04 (item 21): VCC no 5 V, GND no GND e TRIG no GPIO 25.
+38. Ligue o ECHO ao GPIO 26 pelo divisor de tensão previsto, com um resistor de 1 kΩ em série e um de 2 kΩ do GPIO 26 ao GND. Nunca ligue o ECHO direto: ele sai com 5 V e o GPIO 26 aceita no máximo 3,3 V.
 
 **Fim da montagem**
 
@@ -383,7 +383,7 @@ Os botões são ligados à **linha de 3V3** (passo 6A). **Nunca ligue um botão 
 
 ### 2.5. Verificação da montagem e teste inicial
 
-O teste inicial abaixo usa o Monitor Serial e o aviso de falha, com o HC-SR04 fora do circuito. As telas e os LEDs de nível dependem da presença. O teste de presença ainda não foi feito e não faz parte deste teste inicial.
+O teste inicial abaixo usa o Monitor Serial e o aviso de falha, com o HC-SR04 ligado. As telas e os LEDs de nível dependem da presença. O teste de presença ainda não tem registro e não faz parte deste teste inicial.
 
 #### 2.5.1. Conferência da montagem
 
@@ -438,7 +438,7 @@ Faça a conferência com o **cabo USB desconectado**. Marque cada item depois de
 
 - [ ] Não há fio solto, nem duas pontas de metal encostando uma na outra.
 - [ ] Não há nenhuma fonte de energia ligada ao circuito, nem o cabo USB.
-- [ ] Com o módulo HC-SR04 desconectado, apenas o **GPIO 26 do ESP32** fica ligado temporariamente à linha de terra (passo 1 da Seção 2.5.2).
+- [ ] O HC-SR04 está ligado conforme os passos 37 e 38, com o ECHO pelo divisor de tensão.
 
 #### 2.5.2. Teste inicial
 
@@ -446,7 +446,7 @@ O programa **v04** precisa estar gravado na placa antes do teste. Para gravar o 
 
 **Como ligar**
 
-1. Com o USB desligado e o módulo HC-SR04 desconectado, ligue apenas o **GPIO 26 do ESP32** à linha de terra com um fio temporário. Isso evita que a entrada sem ligação capte ruído e ligue as telas. Remova o fio após o teste, com a alimentação desligada. Mantenha o módulo desconectado: o teste de presença ainda não foi feito.
+1. Com o USB desligado, confira o HC-SR04 ligado conforme os passos 37 e 38, com o ECHO pelo divisor de tensão.
 2. Ligue o cabo USB na placa e no computador.
 3. No computador, abra o **Monitor Serial** (a janela do programa de gravação que mostra as mensagens da placa) na velocidade de **115200 baud**.
 4. Espere cerca de 10 segundos e compare o que aparece com o resultado esperado.
@@ -455,8 +455,8 @@ O programa **v04** precisa estar gravado na placa antes do teste. Para gravar o 
 
 * **Monitor Serial, ao ligar:** aparecem, nesta ordem, a mensagem de que o LCD foi encontrado (em `0x27` ou `0x3F`), `AHT10 inicializado em 0x38.`, a de que o OLED foi encontrado (em `0x3C` ou `0x3D`), `Monitor climatico iniciado.`, `GPS UART2 configurada: RX GPIO 19 <- TX do modulo; TX GPIO 18 -> RX do modulo; 9600 baud, 8N1.`, `Sensor ultrassonico: TRIG GPIO 25, ECHO GPIO 26`, `Entrada booleana no GPIO 27` e `Botao de reset no GPIO 14`. Se a placa foi gravada sem os dados de rede, também aparece `MQTT desativado`, o que é normal neste teste. Se as mensagens do início passarem antes de o Monitor Serial abrir, aperte o botão de reinício.
 * **Monitor Serial, durante o uso:** a cada 2 segundos aparece uma linha com `Temperatura`, `Umidade` e `Estado`. O estado é `CONFORTAVEL` com temperatura abaixo de 29 °C e umidade a partir de 40%, `ATENCAO` com temperatura a partir de 29 °C ou umidade abaixo de 40%, sem condição grave, e `GRAVE` com temperatura a partir de 32 °C ou umidade abaixo de 30%.
-* **Sensor de presença:** sem o HC-SR04 ligado, aparecem blocos `ULTRASSOM` com `Sem eco detectado`. Isso é esperado. Cerca de 30 segundos depois de ligar, sem nenhum eco, aparece também `Sem eco do sensor de presenca: displays ligados por padrao.`
-* **Telas e luzes:** sem o HC-SR04, o LCD, o OLED e os LEDs de nível ficam apagados nos primeiros 30 segundos. Depois disso, o programa entende que o sensor não está ligado, acende as telas e as luzes de nível e as mantém ligadas. Isso é esperado e não indica erro na montagem.
+* **Sensor de presença:** com o HC-SR04 ligado, aparecem blocos `ULTRASSOM` com a distância medida. Se aparecer `Sem eco detectado` por cerca de 30 segundos, seguido de `Sem eco do sensor de presenca: displays ligados por padrao.`, confira as ligações do sensor (passos 37 e 38).
+* **Telas e luzes:** ficam apagadas até alguém chegar a até 1 metro do sensor. Elas apagam cerca de 5 segundos depois que a pessoa se afasta.
 * **GPS:** a cada 2 segundos aparece também um bloco `GPS`. Em ambiente fechado, ele pode mostrar `Fix GPS: ainda sem posicao valida; aguarde visao aberta do ceu.` Isso não impede o restante do teste. Uma posição válida ainda não foi demonstrada nos testes do protótipo.
 
 Não aqueça nem molhe o sensor para forçar os outros estados.
@@ -470,7 +470,7 @@ Não aqueça nem molhe o sensor para forçar os outros estados.
 
 1. Desligue o cabo USB.
 2. Retire somente o sensor AHT10 da protoboard, sem tirar os fios que a tela LCD também usa.
-3. Ligue o cabo USB de novo. **Esperado:** o Monitor Serial mostra `Falha na leitura do AHT10.` a cada 2 segundos, e o LED amarelo pisca, mesmo sem o sensor de presença. Os outros LEDs ficam apagados.
+3. Ligue o cabo USB de novo. **Esperado:** o Monitor Serial mostra `Falha na leitura do AHT10.` a cada 2 segundos, e o LED amarelo pisca. Os outros LEDs ficam apagados.
 4. Desligue o cabo USB, encaixe o sensor no mesmo lugar e ligue de novo. **Esperado:** as linhas com `Temperatura` e `Umidade` voltam a aparecer, e o LED amarelo para de piscar.
 
 A montagem passa neste teste quando todos os itens da conferência estão marcados e o teste inicial, o dos botões e o de falha mostram o resultado esperado. As telas e os LEDs verde e vermelho ainda não são verificados por este teste.
@@ -480,7 +480,7 @@ A montagem passa neste teste quando todos os itens da conferência estão marcad
 **Desligue o cabo USB antes de mexer em qualquer fio.** Se uma peça aquecer, soltar cheiro ou fumaça, desligue o cabo e não volte a ligar até a causa ser encontrada.
 
 * **Nenhuma mensagem no Monitor Serial:** confira se o cabo USB está bem encaixado nas duas pontas, teste outra porta USB e confira a porta escolhida no computador.
-* **Telas apagadas:** é o esperado sem o sensor de presença. A ligação das telas é conferida pelas mensagens de que o LCD e o OLED foram encontrados.
+* **Telas apagadas:** é o esperado sem ninguém a até 1 metro do sensor. A ligação das telas é conferida pelas mensagens de que o LCD e o OLED foram encontrados.
 * **Mensagem `LCD nao encontrado`:** confira os fios de SDA e SCL (passos 14 e 15) e a energia da tela (passos 12 e 13).
 * **Mensagem `OLED nao encontrado`:** confira os passos 16 a 19 e veja se SDA e SCK não estão trocados.
 * **`Falha na leitura do AHT10.` com o sensor encaixado:** confira os passos 8 a 11 e se o sensor está bem encaixado.
@@ -522,7 +522,7 @@ O dispositivo vai ficar dentro de uma caixa, o **case**, feita de MDF, uma chapa
 
 *Figura 14: Frente do case de MDF em montagem (foto de 15/12/2026), com o LCD, o OLED, o sensor de presença e os dois botões encaixados. Os três furos dos LEDs estão acima do LCD. Fonte: registro dos autores (2026).*
 
-**O sensor de presença no case.** O sensor de presença continua no protótipo e fica na frente do case, nos dois furos de 16 mm. O sinal ECHO dele sai com 5 V, e o pino GPIO 26 da placa aceita no máximo 3,3 V (item 21 da Tabela 1). Antes de ligar o ECHO, a proteção desse sinal precisa ser confirmada. O teste de presença ainda não foi feito.
+**O sensor de presença no case.** O sensor de presença continua no protótipo e fica na frente do case, nos dois furos de 16 mm. O sinal ECHO dele sai com 5 V, e o pino GPIO 26 da placa aceita no máximo 3,3 V (item 21 da Tabela 1). O ECHO deve ir ao GPIO 26 pelo divisor de 1 kΩ e 2 kΩ (passo 38). O teste de presença ainda não tem registro.
 
 **Cuidados.** A montagem segue a Seção 2.3: com toda a energia desligada e sem fios soltos. Não feche o case com o dispositivo ligado. A entrada do cabo de tomada e a chave ON-OFF fazem parte do projeto, mas a alimentação pela tomada e por bateria ainda não foi testada: continue ligando o dispositivo só pelo cabo USB.
 
@@ -919,13 +919,13 @@ No dia a dia, o Solaris funciona sozinho: depois de ligado, ele mede o ar a cada
 * o programa **v04** está gravado na placa (a gravação é assunto da Seção 3);
 * o dispositivo está em um lugar seco, sem fios soltos e sem objetos de metal sobre o circuito.
 
-O programa v04 foi configurado para controlar as luzes de nível e as telas pelo *sensor de presença HC-SR04* (item 21). A ativação por presença ainda não foi testada. Se o sensor não estiver ligado, como na montagem de bancada, o programa liga as telas e as luzes depois de cerca de 30 segundos sem nenhum eco, e as mantém ligadas até o sensor registrar o primeiro eco.
+O programa v04 foi configurado para controlar as luzes de nível e as telas pelo *sensor de presença HC-SR04* (item 21). A ativação por presença ainda não tem teste registrado. Se o sensor não estiver ligado ou não responder, o programa liga as telas e as luzes depois de cerca de 30 segundos sem nenhum eco, e as mantém ligadas até o sensor registrar o primeiro eco.
 
 **Para ligar**
 
 1. Encaixe a ponta menor do cabo micro-USB na placa.
 2. Encaixe a outra ponta em uma porta USB de um computador.
-3. Fique na frente do sensor de presença, a até **1 metro** dele. Se o sensor não estiver ligado, como na montagem de bancada, espere cerca de **30 segundos**: as telas e as luzes ligam sozinhas.
+3. Fique na frente do sensor de presença, a até **1 metro** dele. Se o sensor estiver desligado ou sem resposta, espere cerca de **30 segundos**: as telas e as luzes ligam sozinhas.
 4. Pelo comportamento programado, as telas ligam quando o sensor registra três medições seguidas a até 1 metro. A luz de nível indica o estado ambiental conforme a Seção 5.2.
 
 **Luzes apagadas não significam que o ambiente está confortável.** Para ligar as telas e as luzes de nível, é preciso ter alguém a até 1 metro. Elas desligam cerca de 5 segundos depois que o sensor deixa de perceber alguém a até 1,2 metro. Mesmo apagado, o dispositivo continua medindo. A única luz que aparece sem ninguém por perto é a amarela piscando, que avisa de uma falha. Sem o sensor de presença ligado, as telas e as luzes ficam apagadas só nos primeiros 30 segundos.
