@@ -137,7 +137,7 @@ O servidor (`src/servidor`) recebe as leituras por MQTT, grava no banco e avisa 
 
 | Parte | Tecnologias |
 |---|---|
-| Dispositivo | ESP32 (C++ com Arduino), sensor AHT10, telas LCD 16×2 e OLED, GPS NEO-6M, sensor ultrassônico HC-SR04 (previsto, fora da montagem de bancada) |
+| Dispositivo | ESP32 (C++ com Arduino), sensor AHT10, telas LCD 16×2 e OLED, GPS NEO-6M, sensor de presença HC-SR04 (ultrassônico) |
 | Comunicação | Wi-Fi e MQTT (cliente PubSubClient no dispositivo, broker Aedes no servidor) |
 | Servidor | Node.js 20.19 ou mais novo, Aedes e supabase-js |
 | Banco | PostgreSQL no Supabase |
