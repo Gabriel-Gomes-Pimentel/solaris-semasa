@@ -451,11 +451,15 @@
 
 #### <a name="s3-1-6-9"></a>3.1.6.9 Com quem esses dados são compartilhados (parceiros, fornecedores, subcontratados)
 
-&emsp;Os dados pessoais dos servidores não são vendidos nem cedidos. Eles só passam pelo Supabase, o provedor de nuvem que hospeda a solução e o serviço de login do painel, como operador, que trata os dados segundo as instruções do SEMASA (BRASIL, 2018), ou são entregues por exigência legal ou ordem judicial. Os dados ambientais, que não são pessoais, podem ser compartilhados com a Defesa Civil e publicados para a população. O mapa do aplicativo carrega as imagens do OpenStreetMap, um serviço de terceiros: o pedido das imagens revela a esse serviço a área mostrada no mapa e o endereço IP de quem usa o aplicativo, mas não as coordenadas da pessoa, e esses dados ficam com o terceiro, fora do controle do SEMASA. Essa é uma limitação conhecida, e enquadrar o mapa só nos refúgios fica como alternativa a avaliar pelo grupo.
+&emsp;Os dados pessoais dos servidores não são vendidos nem cedidos. Eles só passam pelo Supabase, o provedor de nuvem que hospeda a solução e o serviço de login do painel, como operador, que trata os dados segundo as instruções do SEMASA (BRASIL, 2018), ou são entregues por exigência legal ou ordem judicial. Os dados ambientais, que não são pessoais, podem ser compartilhados com a Defesa Civil e publicados para a população. O mapa do aplicativo carrega as imagens do OpenStreetMap, um serviço de terceiros: o pedido das imagens revela a esse serviço a área mostrada no mapa e o endereço IP de quem usa o aplicativo, mas não as coordenadas da pessoa, e esses dados ficam com o terceiro, fora do controle do SEMASA. Essa é uma limitação conhecida, que pode ser reduzida limitando o mapa à área dos refúgios.
+
+&emsp;Enquanto a solução é um protótipo acadêmico, o projeto no Supabase e o servidor são administrados pela equipe do projeto, formada por estudantes do Inteli, e o painel é usado com contas criadas pela equipe para teste. Nessa fase, a equipe e o Inteli não recebem dados dos servidores do SEMASA. Na implantação, a administração do banco e do servidor passa ao SEMASA, que é o controlador, e a equipe deixa de ter acesso aos dados.
 
 #### <a name="s3-1-6-10"></a>3.1.6.10 Informações sobre medidas de segurança adotadas pela empresa
 
-&emsp;Como exige o art. 46 da LGPD (BRASIL, 2018), a solução adota senha armazenada com hash, acesso ao painel restrito a servidores cadastrados, chave própria para cada dispositivo enviar dados e registro de acessos para auditoria. A criptografia da comunicação entre dispositivo, servidor e painel fica prevista como requisito não funcional de segurança, a ser registrado na Seção 3.3.3.
+&emsp;Como exige o art. 46 da LGPD (BRASIL, 2018), a solução adota senha armazenada com hash, acesso ao painel restrito a servidores cadastrados, chave própria para cada dispositivo enviar dados e registro de acessos para auditoria. O painel e o aplicativo leem o banco por HTTPS, que cifra a comunicação. A ligação MQTT entre o dispositivo e o servidor ainda não é cifrada no protótipo, e o servidor já aceita a cifra (TLS) quando recebe os certificados, como descreve a Seção 3.3.6. Essa ligação leva apenas dados ambientais e a chave do dispositivo, e não dados pessoais.
+
+&emsp;Se ocorrer um incidente de segurança que possa trazer risco ou dano relevante aos titulares, como o acesso indevido às contas do painel, o SEMASA comunica a Autoridade Nacional de Proteção de Dados (ANPD) e os servidores afetados, como exige o art. 48 da LGPD (BRASIL, 2018). A comunicação informa quais dados foram atingidos, quem foi afetado, os riscos e as medidas tomadas para conter o incidente e reduzir os seus efeitos.
 
 #### <a name="s3-1-6-11"></a>3.1.6.11 Orientações sobre como a empresa/organização atende aos direitos dos usuários
 
@@ -468,8 +472,6 @@
 #### <a name="s3-1-6-13"></a>3.1.6.13 Informações de contato do Data Protection Officer (DPO) ou encarregado de proteção de dados da organização
 
 &emsp;A LGPD exige que o controlador indique um encarregado e divulgue publicamente a identidade e o contato dele (BRASIL, 2018). Hoje nem o portal do SEMASA nem o da Prefeitura apresentam um encarregado (SANTO ANDRÉ, [2026]; SEMASA, [s.d.]a). Até essa indicação, as solicitações seguem os canais da subseção 3.1.6.12, e a publicação do encarregado fica como recomendação do grupo ao SEMASA.
-
-&emsp;Como ganho, a política mostra ao SEMASA que a solução trata apenas os dados de acesso dos servidores ao painel, e nenhum dado da população, nem mesmo com o aplicativo, que mantém a posição só no aparelho, o que cumpre a restrição do TAPI. Ela também aponta a única pendência legal do parceiro: indicar e publicar o encarregado de dados.
 
 ### <a name="s3-1-7"></a>3.1.7. Bill of Material (BOM) (sprint 1)
 Esta BOM descreve a composição de uma unidade do Sistema de IoT Semasa. A estrutura segue as orientações para listas de materiais (MONTEIRO, 2026): produto final, subconjuntos intermediários e componentes, identificados por código, descrição, unidade, quantidade e especificações. Os níveis 0, 1 e 2 representam, respectivamente, o produto final, os subconjuntos e seus componentes.
