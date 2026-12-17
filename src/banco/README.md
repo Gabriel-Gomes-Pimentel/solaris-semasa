@@ -55,7 +55,7 @@ Quando chegarem leituras reais, **desligue** (no SQL Editor): `update configurac
 
 ## Login dos servidores (Supabase Auth)
 
-O login dos servidores do SEMASA fica com o **Supabase Auth** (decisão do #156): a senha é guardada em hash por ele, e a tabela `usuario` só liga a conta ao perfil (`auth_id`).
+O login dos servidores do SEMASA fica com o **Supabase Auth**: a senha é guardada em hash por ele, e a tabela `usuario` só liga a conta ao perfil (`auth_id`).
 
 1. **Desligue o cadastro aberto** no painel do Supabase (**Authentication → Sign In / Providers → desative "Allow new users to sign up"**; o nome do botão pode variar). Só a administração cria usuários (RN12). Com o cadastro aberto, qualquer pessoa com a chave pública criaria uma conta.
 2. **Estar logado não basta.** Quem lê o painel precisa ter uma linha **ativa** em `usuario`: as políticas das tabelas e as visões do dashboard exigem `perfil_atual() is not null`. Uma conta sem cadastro, ou de usuário inativo, lê zero linhas, não escreve nada e só vê a visão pública (que é dado público, como no app).
