@@ -35,7 +35,7 @@ A estrutura que o Inteli pede é: **`assets/` com os arquivos gerais do projeto*
 - **`src/` = só o `README.md` e uma pasta por tipo de código** (`web/`, `firmware/` e `banco/`). Tudo o que configura os protótipos web (`package.json`, `tsconfig.base.json`, o lockfile e o `.gitignore`) vai para `src/web/`.
 - **Menos pastas na raiz de cada uma:** `assets/` fica só com o logo e uma pasta, `document/assets/` com 3 pastas, e `src/` com 3.
 - **Nomes de arquivos não mudam**, só a pasta. Assim o histórico do Git e os nomes citados no texto continuam valendo.
-- **Fica onde está:** `README.md`, `document/documentacao.md`, `document/TemplateManual.md` (o manual novo entra ao lado dele), os levantamentos em `document/outros/` e `assets/inteli.png`.
+- **Fica onde está:** `README.md`, `document/documentacao.md`, o manual de instruções (document/ManualDeInstrucoes.md), os levantamentos em `document/outros/` e `assets/inteli.png`.
 
 ## 3. Estrutura proposta
 
@@ -49,7 +49,7 @@ A estrutura que o Inteli pede é: **`assets/` com os arquivos gerais do projeto*
 │       └── videos/                  (vídeos dos fluxos)
 ├── document/
 │   ├── documentacao.md
-│   ├── TemplateManual.md          (o manual de instruções entra ao lado)
+│   ├── ManualDeInstrucoes.md      manual de instruções do dispositivo
 │   ├── assets/                    arquivos da documentação, por seção
 │   │   ├── negocio/                 3.1: cinco forças, SWOT, matriz de riscos e VPCs
 │   │   ├── usuario/                 3.2: personas, jornadas, storyboard e modelo de persona
@@ -102,7 +102,7 @@ As pastas `assets/prototipos/` e `document/outros/evidencias-fisicas/` deixam de
 | `assets/prototipos/evidencias/app-sem-conexao.jpg` | `document/outros/evidencias/prototipo-web/app-sem-conexao.jpg` | `assets/prototipos/evidencias/casos-de-teste.md` |
 | `assets/prototipos/evidencias/casos-de-teste.md` | `document/outros/evidencias/prototipo-web/casos-de-teste.md` | `document/documentacao.md`, `document/outros/planejamento-rn-rtm.md`, `src/README.md`, `src/app/src/casos.test.ts` |
 | `assets/storyboard-dona-cida.png` | `document/assets/usuario/storyboard-dona-cida.png` | `document/documentacao.md` |
-| `assets/swot-semasa.png` | `document/assets/negocio/swot-semasa.png` | `document/documentacao.md` |
+| `assets/swot-semasa.png` | `document/assets/negocio/fofa-semasa.png` | `document/documentacao.md` |
 | `assets/template-persona.html` | `document/assets/usuario/template-persona.html` | ninguém |
 | `assets/template-persona.png` | `document/assets/usuario/template-persona.png` | ninguém |
 | `assets/vpc-municipe.png` | `document/assets/negocio/vpc-municipe.png` | `document/documentacao.md` |

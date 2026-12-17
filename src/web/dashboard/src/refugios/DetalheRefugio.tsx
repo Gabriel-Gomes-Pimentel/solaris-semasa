@@ -7,7 +7,7 @@ import { useState, type CSSProperties } from "react";
 import { AGORA, abertoAgora, chamadosDoDispositivo, formatarNumero, horaDe, refugios, textoFuncionamento, type Perfil } from "@solaris/compartilhado";
 import { Grafico } from "./Grafico.tsx";
 import { AvisoOficial, SeloNivel, SeloStatus } from "./Selos.tsx";
-import { dataHoraDe, haQuanto, leiturasDeHoje, montarLinha, ultimaLeituraValida } from "./logica.ts";
+import { dataHoraDe, haQuanto, leiturasDeHoje, montarLinha, ultimaLeituraValida, horaDaLeitura } from "./logica.ts";
 import { MODO_BANCO, ORIGEM_DOS_DADOS, excluirNoBanco } from "../dados/banco.ts";
 import { dataBr } from "../dispositivos/Dispositivos.tsx";
 
@@ -101,7 +101,7 @@ export function DetalheRefugio({ id, perfil }: { id: string; perfil: Perfil }) {
         <div className="cartao"><p className="painel-texto-rotulo-medio rotulo">Umidade do ar</p><p className="painel-texto-indicador">{atual && l?.umidade_pct != null ? `${formatarNumero(l.umidade_pct)}%` : "—"}</p></div>
         <div className="cartao">
           <p className="painel-texto-rotulo-medio rotulo">Última leitura válida</p>
-          <p className="painel-texto-indicador">{valida ? grau(valida.temperatura_c) : atual && l ? horaDe(l.coletada_em) : "—"}</p>
+          <p className="painel-texto-indicador">{valida ? grau(valida.temperatura_c) : atual && l ? horaDaLeitura(l.coletada_em) : "—"}</p>
           <p className="painel-texto-tabela apoio">
             {valida
               ? `${formatarNumero(valida.umidade_pct!)}% · ${dataHoraDe(valida.coletada_em)} · desatualizada`
@@ -146,7 +146,7 @@ export function DetalheRefugio({ id, perfil }: { id: string; perfil: Perfil }) {
           </div>
           <dl className="ficha painel-texto-tabela">
             <div><dt>Situação do cadastro</dt><dd>{SITUACAO[dispositivo.situacao]}</dd></div>
-            <div><dt>Última leitura</dt><dd>{l ? `${horaDe(l.coletada_em)} (${haQuanto(l.coletada_em)})${linha.desatualizada ? " · desatualizada" : ""}` : "—"}</dd></div>
+            <div><dt>Última leitura</dt><dd>{l ? `${horaDaLeitura(l.coletada_em)} (${haQuanto(l.coletada_em)})${linha.desatualizada ? " · desatualizada" : ""}` : "—"}</dd></div>
             <div><dt>Intervalo de envio</dt><dd>{dispositivo.intervalo_envio_s} s</dd></div>
             {dispositivo.sinal_wifi_dbm != null || status === "sem_comunicacao" ? <div><dt>Sinal Wi-Fi</dt><dd>{dispositivo.sinal_wifi_dbm != null ? `${dispositivo.sinal_wifi_dbm} dBm` : "Sem sinal"}</dd></div> : null}
             {dispositivo.bateria_pct != null ? <div><dt>Bateria</dt><dd>{`${dispositivo.bateria_pct}%`}</dd></div> : null}
