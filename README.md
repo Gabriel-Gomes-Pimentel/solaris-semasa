@@ -39,7 +39,9 @@ O Solaris é um dispositivo instalado em cada refúgio que mede de forma contín
 
 A solução respeita os limites definidos pelo parceiro: não coleta dados pessoais, não aciona a reposição de água e não substitui os alertas oficiais da Defesa Civil. No protótipo atual, um ESP32 mede o ambiente com o sensor AHT10 e mostra o nível em um display LCD, em um display OLED e em três LEDs, que acendem quando o sensor ultrassônico percebe alguém por perto. As leituras seguem por MQTT ao servidor do Solaris, que as guarda no banco de dados. O painel mostra essas leituras e avisa a manutenção por e-mail e notificação push quando um dispositivo para de enviar dados ou tem falha no sensor. O histórico de lançamentos, mais abaixo, resume o que cada sprint acrescentou, e a documentação completa está em [document/documentacao.md](document/documentacao.md).
 
-<b>Link para o vídeo demonstrativo:</b> será adicionado na entrega final do projeto (Sprint 5).
+<b>Link para o vídeo demonstrativo:</b> <a href="https://drive.google.com/file/d/1o9LwJmja-XkhLnHq3XgKK4eaM0lNWKAo/view?usp=sharing">vídeo do dispositivo e do painel do Solaris</a>
+
+O vídeo foi gravado em 17/12/2026 com o protótipo físico e o firmware sprint-05_esp32_v05, ligado ao refúgio de teste do painel. Ele mostra o dispositivo passando de confortável para atenção e grave, o alerta chegando ao painel e as telas de refúgios, ocorrências, dispositivos, relatório semanal, cadastro e usuários. Para provocar a mudança de nível, o sensor foi aquecido com a mão, e por isso as temperaturas do vídeo não representam um refúgio real. O GPS e o app da população não aparecem no vídeo.
 
 
 ## 📁 Estrutura de pastas
