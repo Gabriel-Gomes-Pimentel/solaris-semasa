@@ -353,11 +353,11 @@
 
 ### <a name="s3-1-5"></a>3.1.5. Matriz de Riscos (sprint 1)	
 
-&emsp;A Matriz de Riscos antecipa o que pode impedir o dispositivo de funcionar nos refúgios e define como o grupo vai responder. Para o SEMASA, ela mostra quais falhas ameaçam a medição contínua que a autarquia ainda não tem e quais oportunidades podem favorecer o projeto. A **Figura 5** posiciona onze ameaças (R1 a R11) e quatro oportunidades (OP1 a OP4) no template da turma, e as **Tabelas 1 e 2** justificam cada posição.
+&emsp;A Matriz de Riscos antecipa o que pode impedir o dispositivo de funcionar nos refúgios e define como o grupo vai responder. Para o SEMASA, ela mostra quais falhas ameaçam a medição contínua que a autarquia ainda não tem e quais oportunidades podem favorecer o projeto. A **Figura 5** posiciona treze ameaças (R1 a R13) e quatro oportunidades (OP1 a OP4) no template da turma, e as **Tabelas 1 e 2** justificam cada posição.
 
 <div align="center">
   <sub>Figura 5 – Matriz de Riscos do projeto</sub><br>
-  <img src="assets/negocio/matriz-riscos.png" width="100%" alt="Matriz de Riscos com as ameaças R1 a R11 e as oportunidades OP1 a OP4 posicionadas por probabilidade e impacto"><br>
+  <img src="assets/negocio/matriz-riscos.png" width="100%" alt="Matriz de Riscos com as ameaças R1 a R13 e as oportunidades OP1 a OP4 posicionadas por probabilidade e impacto"><br>
   <sup>Fonte: Autoria própria, no template da turma.</sup>
 </div>
 
@@ -365,7 +365,7 @@
 
 | # | Ameaça | Probabilidade | Impacto | Zona | Justificativa | Plano de resposta |
 |---|---|:---:|:---:|:---:|---|---|
-| R1 | Furto ou depredação do dispositivo | 70% | Muito alto | Vermelha | Santo André lidera o ABC em furto de cabos (DIÁRIO DO GRANDE ABC, 2025a), e as estações de coleta sofrem invasões noturnas (informação verbal)[^kickoff] | Mitigar: instalar em próprios públicos com servidor presente, como já faz a Defesa Civil, em invólucro fechado e fixado |
+| R1 | Furto ou depredação do dispositivo | 70% | Muito alto | Vermelha | Santo André lidera o ABC em furto de cabos (DIÁRIO DO GRANDE ABC, 2025a), e as estações de coleta sofrem invasões noturnas (informação verbal)[^kickoff] | Mitigar: instalar em próprios públicos com servidor presente, como já faz a Defesa Civil, em invólucro fechado e fixado. Em praças sem servidor por perto, o invólucro fixado passa a ser a principal proteção, e o risco continua alto |
 | R3 | Falta de energia no ponto externo | 70% | Alto | Vermelha | Refúgios em área aberta podem não ter tomada (informação verbal)[^kickoff] | Mitigar: priorizar área coberta com tomada e avaliar bateria com painel solar |
 | R5 | Leitura distorcida pelo sol | 70% | Alto | Vermelha | Sensor sem abrigo mede a radiação, e não a temperatura do ar (WORLD METEOROLOGICAL ORGANIZATION, 2024) | Mitigar: abrigo ventilado e calibração contra uma estação de referência |
 | R2 | Interrupção da série de temperatura e umidade | 50% | Muito alto | Vermelha | É o que o parceiro pediu para não parar; sem série não há indicador (informação verbal)[^kickoff] | Mitigar: guardar as leituras no dispositivo e avisar no painel quando o ponto parar de enviar |
@@ -376,10 +376,12 @@
 | R10 | Aumento de escopo | 70% | Moderado | Amarela | O kickoff trouxe pedidos novos, como jardim de chuva, integração com a Defesa Civil e refúgios noturnos (informação verbal)[^kickoff] | Aceitar: registrar como evolução fora do MVP, acordada com o parceiro |
 | R9 | Locais de instalação indefinidos | 50% | Moderado | Amarela | O SEMASA ainda vai enviar os parques e os três pontos com hidratação (informação verbal)[^kickoff] | Aceitar: projetar para área aberta e fechada e confirmar os locais na Sprint 2 |
 | R7 | Informação tomada como alerta oficial | 30% | Alto | Amarela | Alerta é atribuição da Defesa Civil e está fora do escopo (SEMASA, 2026a) | Evitar: aviso explícito na interface, remetendo à Defesa Civil |
+| R12 | Uso de rádio sem homologação da Anatel | 30% | Moderado | Amarela | A configuração base da BOM inclui um módulo LoRa de 915 MHz (Seção 3.1.7), e a Lei Geral de Telecomunicações proíbe usar no país equipamento emissor de radiofrequência sem certificação expedida ou aceita pela Anatel (ANATEL, 2020) | Evitar: comprar apenas módulos de rádio homologados pela Anatel e manter o LoRa fora de uso enquanto a comunicação for feita por Wi-Fi |
+| R13 | Choque elétrico ou curto-circuito na alimentação pela rede | 10% | Muito alto | Amarela | A configuração completa prevê uma fonte de 5 V ligada direto na tomada, em ponto público e ao ar livre (Seção 3.1.7) | Mitigar: usar fonte certificada, proteger a entrada com fusível, manter as ligações dentro do gabinete fechado e deixar a instalação elétrica a cargo de um eletricista do município |
 
 <div align="center"><sup>Fonte: Autoria própria.</sup></div>
 
-&emsp;Oito ameaças ficaram na zona vermelha, em três grupos. O ambiente físico do refúgio reúne o furto ou a depredação (R1), a falta de energia (R3), a leitura distorcida pelo sol (R5) e o superaquecimento do dispositivo (R11), que derrubam a medição no próprio ponto. A continuidade dos dados reúne a interrupção da série (R2), que é justamente o que o SEMASA pediu para não parar, e a perda de conectividade (R4). O uso pela população reúne a interface difícil (R6) e a coleta indevida de dado pessoal (R8), que afetam a confiança de quem usa o refúgio e a conformidade com o TAPI e a LGPD. As três ameaças da zona amarela (R10, R9 e R7) dependem mais de acordo com o parceiro do que de engenharia.
+&emsp;Oito ameaças ficaram na zona vermelha, em três grupos. O ambiente físico do refúgio reúne o furto ou a depredação (R1), a falta de energia (R3), a leitura distorcida pelo sol (R5) e o superaquecimento do dispositivo (R11), que derrubam a medição no próprio ponto. A continuidade dos dados reúne a interrupção da série (R2), que é justamente o que o SEMASA pediu para não parar, e a perda de conectividade (R4). O uso pela população reúne a interface difícil (R6) e a coleta indevida de dado pessoal (R8), que afetam a confiança de quem usa o refúgio e a conformidade com o TAPI e a LGPD. Três ameaças da zona amarela (R10, R9 e R7) dependem mais de acordo com o parceiro do que de engenharia. As outras duas (R12 e R13) vêm da evolução do hardware para a escala real e se resolvem na compra das peças e na instalação, com módulos homologados, fonte certificada e proteção elétrica.
 
 &emsp;As oportunidades são o inverso das ameaças: eventos que podem acontecer durante o projeto e favorecê-lo. A **Tabela 2** traz as quatro identificadas.
 
