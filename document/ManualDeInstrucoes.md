@@ -52,6 +52,7 @@
 | 16/12/2026 | 0.38 | Arthur Augusto Proença Gonçalves | Card #316. Revisão da Seção 6: itens da bancada conferidos com a Tabela 1, passo a passo de desmontagem com todas as peças e diferença entre prazo documentado, envelhecimento documentado e prazo desconhecido. |
 | 16/12/2026 | 0.39 | Arthur Augusto Proença Gonçalves | Card #317. Conferência de figuras, tabelas, links e histórico: citação das Figuras 6 a 12 nos passos da montagem, posição e legenda da Figura 6 e correção de três remissões. |
 | 16/12/2026 | 0.40 | Kaylan Alexandre de Paula Sathler | Revisão do feedback do manual: configuração única do kit (placa ESP32 DevKit ESP-32U e cabo USB) no começo da Seção 1.1; Tabela 1 separada em montagem demonstrada por USB e itens previstos, sem renumerar itens; contagem pendente dos jumpers também na Tabela 4; registro da montagem feita por quem desenvolveu o protótipo, com a revisão por pessoa de fora do projeto pendente. |
+| 17/12/2026 | 0.41 | Ana Alícia Medina Santos da Rocha Nunes | Card #350. Seção 5.2 e Seção 3.2: nota sobre a versão sprint-05_esp32_v05, que classifica o nível pelo índice de calor proposto na RN02 e ainda não foi testada na placa. |
 
 ---
 
@@ -652,7 +653,7 @@ O firmware fica no repositório do projeto, no GitLab do Inteli: `https://git.in
 
 Não mude o nome da pasta nem o do arquivo `.ino`: o Arduino IDE só abre o programa se os dois tiverem o mesmo nome.
 
-A v04 foi testada na placa em 30/11/2026, nos testes de bancada registrados na Seção 3.4.3 da documentação. A pasta `sprint-03_esp32_v03` tem a versão anterior, sem o sensor de presença (item 20 da Tabela 1) e com o botão ligado ao GND. Não use essa pasta com este manual.
+A v04 foi testada na placa em 30/11/2026, nos testes de bancada registrados na Seção 3.4.3 da documentação. A pasta `sprint-03_esp32_v03` tem a versão anterior, sem o sensor de presença (item 20 da Tabela 1) e com o botão ligado ao GND. Não use essa pasta com este manual. A pasta `sprint-05_esp32_v05` tem a mesma montagem e muda só o cálculo do nível, como explica a Seção 5.2.
 
 <a id="passo-2--criar-o-arquivo-de-configuração"></a>
 
@@ -975,6 +976,8 @@ O dispositivo tem três luzes (LEDs): **verde**, **amarela** e **vermelha**. O p
 | **Duas ou mais acesas ao mesmo tempo** | **Erro:** o programa não faz isso, então o problema está no circuito. | Desligue o cabo USB e avise a equipe responsável. |
 
 *Fonte: Autoria própria (2026), com base no firmware sprint-04_esp32_v04 e nas orientações por nível usadas no aplicativo.*
+
+Os limites da Tabela 6 são os da v04, que é a versão deste manual, e são os mesmos do painel e do aplicativo. A pasta `sprint-05_esp32_v05` traz uma versão que classifica o nível pelo índice de calor, proposto pelo grupo na regra RN02 da documentação e ainda a validar com o SEMASA. Ela junta temperatura e umidade numa só medida, com atenção a partir de 26,7 °C e grave a partir de 32,2 °C. Essa versão ainda não foi testada na placa, e por isso este manual continua usando a v04.
 
 As orientações para os três níveis são as mesmas do aplicativo. Elas ainda precisam ser validadas com o SEMASA e com a Secretaria de Saúde antes do uso em ambiente real e **não são um alerta oficial**. Quem passar mal deve procurar ajuda, qualquer que seja a cor da luz.
 

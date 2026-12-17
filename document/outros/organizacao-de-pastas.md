@@ -102,7 +102,7 @@ As pastas `assets/prototipos/` e `document/outros/evidencias-fisicas/` deixam de
 | `assets/prototipos/evidencias/app-sem-conexao.jpg` | `document/outros/evidencias/prototipo-web/app-sem-conexao.jpg` | `assets/prototipos/evidencias/casos-de-teste.md` |
 | `assets/prototipos/evidencias/casos-de-teste.md` | `document/outros/evidencias/prototipo-web/casos-de-teste.md` | `document/documentacao.md`, `document/outros/planejamento-rn-rtm.md`, `src/README.md`, `src/app/src/casos.test.ts` |
 | `assets/storyboard-dona-cida.png` | `document/assets/usuario/storyboard-dona-cida.png` | `document/documentacao.md` |
-| `assets/swot-semasa.png` | `document/assets/negocio/swot-semasa.png` | `document/documentacao.md` |
+| `assets/swot-semasa.png` | `document/assets/negocio/fofa-semasa.png` | `document/documentacao.md` |
 | `assets/template-persona.html` | `document/assets/usuario/template-persona.html` | ninguém |
 | `assets/template-persona.png` | `document/assets/usuario/template-persona.png` | ninguém |
 | `assets/vpc-municipe.png` | `document/assets/negocio/vpc-municipe.png` | `document/documentacao.md` |
