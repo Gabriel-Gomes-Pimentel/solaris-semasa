@@ -20,6 +20,7 @@
 
 | Data | Referência | Alteração |
 |---|---|---|
+| 17/12/2026 | Plano de remoção e renumeração dos CTs | Remoção dos CTs não executados ou sem registro (CT13 a CT16, CT18, CT21, CT22, CT26, CT28, CT29, CT33, CT34 e CT35), com a renumeração dos casos restantes e a atualização das citações e dos arquivos de evidência. Os CTs parciais (CT25, CT38 e CT42) foram mantidos. |
 | 16/12/2026 | Feedback do grupo sobre as personas | Tabelas 6 e 7 na Seção 3.2.1 (campos do template e desejos ligados ao RF018 e ao RF019), com a renumeração das tabelas seguintes; ajuste da justificativa da Dona Cida e das limitações das fichas. |
 | 16/12/2026 | #296 | Revisão da Seção 3.3.7: registro do CT12 no RNF01 da Tabela 26 e casos físicos sem registro preservado nas Tabelas 25 e 26. |
 | 15/12/2026 | #295 | Registro do ponto da avaliação da arquitetura da Sprint 4 na Tabela 23 da Seção 3.3.7, com a origem de cada ponto e o ajuste feito. |
@@ -484,7 +485,7 @@ O subtotal conhecido da configuração base é **R&#36;&nbsp;278,47**, já inclu
 
 Os botões presentes no Wokwi são controles de teste da simulação da Sprint 1 (Seção 3.4.1). Eles não foram incluídos na BOM por não integrarem a configuração física considerada nesta lista.
 
-O sensor de temperatura e umidade da configuração base passou a ser o AHT10, ligado por I²C, no lugar do DHT22 usado no Wokwi (Seção 3.4.1). O DHT22 saiu da BOM, e o código SEM-112 deixou de ser usado. O display OLED 0,96″ I²C 128×64, módulo GM009605 v4.3 com controlador SSD1306, entrou na BOM porque faz parte da montagem física da Seção 3.4.2. O resistor pull-up de 10 kΩ (SEM-104), previsto para o DHT22, também saiu da BOM. Na montagem física, o AHT10 está ligado direto ao barramento I²C, sem resistor externo (Tabelas 28 e 29), e respondeu nos casos CT11 e CT17 da Seção 3.4.2. Se o módulo AHT10 comprado para a PCB não trouxer pull-up nas linhas SDA e SCL, o resistor volta à lista.
+O sensor de temperatura e umidade da configuração base passou a ser o AHT10, ligado por I²C, no lugar do DHT22 usado no Wokwi (Seção 3.4.1). O DHT22 saiu da BOM, e o código SEM-112 deixou de ser usado. O display OLED 0,96″ I²C 128×64, módulo GM009605 v4.3 com controlador SSD1306, entrou na BOM porque faz parte da montagem física da Seção 3.4.2. O resistor pull-up de 10 kΩ (SEM-104), previsto para o DHT22, também saiu da BOM. Na montagem física, o AHT10 está ligado direto ao barramento I²C, sem resistor externo (Tabelas 28 e 29), e respondeu nos casos CT11 e CT13 da Seção 3.4.2. Se o módulo AHT10 comprado para a PCB não trouxer pull-up nas linhas SDA e SCL, o resistor volta à lista.
 
 O display TFT SPI de 2,8″ saiu da configuração base e passou para a Tabela 5 como expansão em avaliação (OPC-104). Ele seria uma alternativa ao OLED (SEM-116) da montagem física, e não um segundo display da mesma unidade, e depende da confirmação do controlador, da compatibilidade e da viabilidade de integração. Por isso, o seu custo não entra no subtotal base. No Wokwi foi usado um LCD I²C 20×4 por ser o modelo disponível no simulador. Ele permite demonstrar a interface durante os testes, mas não define o display da configuração física.
 
