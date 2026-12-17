@@ -53,6 +53,7 @@
 | 16/12/2026 | 0.39 | Arthur Augusto Proença Gonçalves | Card #317. Conferência de figuras, tabelas, links e histórico: citação das Figuras 6 a 12 nos passos da montagem, posição e legenda da Figura 6 e correção de três remissões. |
 | 16/12/2026 | 0.40 | Kaylan Alexandre de Paula Sathler | Revisão do feedback do manual: configuração única do kit (placa ESP32 DevKit ESP-32U e cabo USB) no começo da Seção 1.1; Tabela 1 separada em montagem demonstrada por USB e itens previstos, sem renumerar itens; contagem pendente dos jumpers também na Tabela 4; registro da montagem feita por quem desenvolveu o protótipo, com a revisão por pessoa de fora do projeto pendente. |
 | 17/12/2026 | 0.41 | Ana Alícia Medina Santos da Rocha Nunes | Card #350. Seção 5.2 e Seção 3.2: nota sobre a versão sprint-05_esp32_v05, que classifica o nível pelo índice de calor proposto na RN02 e ainda não foi testada na placa. |
+| 17/12/2026 | 0.42 | Vito Giuliano Martins Pinheiro | Fechamento da versão final: teste de bancada de 16/12 registrado no painel, no app e no protótipo (Figura 24, com os três estados do app); Seção 2.6 (case de MDF) com o sensor de presença; aviso para só ligar o ECHO ao GPIO 26 com o divisor de tensão conferido; alimentação alinhada ao esquema v4 (diodo 1N4007, fonte WHZ Led e duas baterias 18650 com step-down), receptáculo removido e itens da Tabela 1 renumerados. |
 
 ---
 
