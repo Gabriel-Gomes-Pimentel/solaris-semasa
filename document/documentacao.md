@@ -884,7 +884,7 @@ Um *device* é o registro do dispositivo físico dentro da plataforma, vinculado
 
 Os níveis e avisos do dispositivo (RF004 a RF006) são orientativos e não substituem os alertas oficiais da Defesa Civil. Os requisitos RF020 a RF025 tratam da água no ponto de hidratação, e o TAPI os coloca como funcionalidade complementar, sujeita a estudo de viabilidade. As restrições do TAPI que valem para todos os RF, como não tratar dados pessoais, não se apresentar como alerta oficial e não acionar reposição automática de água, estão nas regras de negócio da Seção 3.3.2. O protótipo atual publica periodicamente no tópico individual do device a cada 30 s; o botão pode antecipar um envio, respeitando o mínimo de 3 s entre publicações. O período de retenção e os tempos de consumo ainda precisam ser definidos.
 
-O firmware sprint-04_esp32_v04 lê o módulo GPS, mas só escreve a posição no Monitor Serial e não a envia ao servidor. Na Seção 3.3.6, o GPS aparece como um experimento fora da configuração principal, e por isso ele não ganhou RF. A posição de cada refúgio no mapa continua vindo do cadastro (RF011). Um RF para a posição medida pelo dispositivo só faz sentido quando o grupo decidir enviá-la na mensagem MQTT.
+O firmware sprint-05_esp32_v05 lê o módulo GPS, mas só escreve a posição no Monitor Serial e não a envia ao servidor. Na Seção 3.3.6, o GPS aparece como um experimento fora da configuração principal, e por isso ele não ganhou RF. A posição de cada refúgio no mapa continua vindo do cadastro (RF011). Um RF para a posição medida pelo dispositivo só faz sentido quando o grupo decidir enviá-la na mensagem MQTT.
 
 As User Stories criadas na Sprint 4 foram conferidas com estes RF. A US-14 usa os RF020 a RF025, a US-15 usa o RF008, o RF011 e o RF012, e a US-16 usa o RF003, o RF008, o RF018 e o RF034. A US-12, o aviso de manutenção no celular, usa o RF035, com o RF018 e o RF019, e a US-13, a exportação dos dados, usa o RF036, com o RF016 e o RF017. A US-17, sobre o descarte, é atendida pelo Manual de Instruções e não descreve uma função da solução, e por isso também não ganhou RF.
 
@@ -939,7 +939,7 @@ As regras descrevem o comportamento exigido da solução, e nem todo esse compor
 
 Na Sprint 4, os limites e os tempos das regras foram conferidos com o firmware sprint-04_esp32_v04 e com o código do servidor e dos protótipos web. As faixas da RN02 são as mesmas do firmware, com 29 °C e 32 °C para a temperatura e 40% e 30% para a umidade. O firmware publica a cada 30 s e aceita um envio pelo botão a cada 3 s, como pede a RN24, e o servidor recebe até 20 mensagens por minuto de cada dispositivo, o que corresponde a uma mensagem a cada 3 s. O prazo de duas vezes o intervalo de envio da RN05 e da RN11 é o mesmo usado pelo código dos protótipos web. A versão da Sprint 4 trouxe duas funções novas, e cada uma ganhou uma regra. A RN32 define quando a interface local liga e apaga com a presença (RF033), e a RN33 define o filtro do botão de reinício (RF034). Depois, o aviso de manutenção por e-mail e push entrou no servidor, e a RN34 registra quando ele é enviado e quando o chamado é encerrado (RF035). A RN03 e a RN19 passaram a citar a RN32, e a RN01 passou a usar o limite de 80 °C do firmware físico. Nenhuma regra existente mudou de número, e a RN15 continua reservada.
 
-Na Sprint 5, a RN02 passou a usar o índice de calor. A primeira versão classificava a temperatura e a umidade separadas, com *ou*, como pedido na avaliação da Sprint 3: grave com 32 °C ou mais ou umidade abaixo de 30%, e atenção com 29 °C ou mais ou umidade abaixo de 40%. Com isso, um dia ameno e seco, de 25 °C e 29% de umidade, saía como grave, e um dia abafado, de 30 °C e 95%, saía só como atenção, embora o calor úmido seja o mais perigoso, porque o suor deixa de refrescar o corpo. O índice de calor resolve os dois casos com uma medida única e com fonte: 25 °C e 29% ficam confortáveis, e 30 °C e 95% chegam a um índice de 42,4 °C, que é grave. A versão sprint-05_esp32_v05 do firmware já classifica pelo índice de calor, mas ainda não foi testada na placa. O firmware sprint-04_esp32_v04, que foi usado nos testes, o banco, os protótipos web e o Manual de Instruções seguem a primeira versão, e as seções de arquitetura e de resultados, assim como os casos de teste executados da Seção 3.4, descrevem essa versão. O banco e a web passam a usar o índice depois da validação com o SEMASA, e o CT-RN02 do [planejamento de testes](outros/planejamento-rn-rtm.md) já traz as fronteiras da regra nova.
+Na Sprint 5, a RN02 passou a usar o índice de calor. A primeira versão classificava a temperatura e a umidade separadas, com *ou*, como pedido na avaliação da Sprint 3: grave com 32 °C ou mais ou umidade abaixo de 30%, e atenção com 29 °C ou mais ou umidade abaixo de 40%. Com isso, um dia ameno e seco, de 25 °C e 29% de umidade, saía como grave, e um dia abafado, de 30 °C e 95%, saía só como atenção, embora o calor úmido seja o mais perigoso, porque o suor deixa de refrescar o corpo. O índice de calor resolve os dois casos com uma medida única e com fonte: 25 °C e 29% ficam confortáveis, e 30 °C e 95% chegam a um índice de 42,4 °C, que é grave. A versão sprint-05_esp32_v05 do firmware, que é a versão entregue e a do Manual de Instruções, classifica pelo índice de calor, e foi a usada no vídeo demonstrativo de 17/12/2026. O firmware sprint-04_esp32_v04, usado nos testes de 30/11/2026, segue a primeira versão, e os casos de teste executados da Seção 3.4 descrevem essa versão. O banco e os protótipos web ainda seguem a primeira versão e passam a usar o índice depois da validação com o SEMASA, por isso o nível do painel pode ser diferente do nível do dispositivo, e o CT-RN02 do [planejamento de testes](outros/planejamento-rn-rtm.md) já traz as fronteiras da regra nova.
 
 ### <a name="s3-3-3"></a>3.3.3. Requisitos Não Funcionais segundo a ISO/IEC 25010 (sprints 2 a 5)
 
@@ -1183,7 +1183,7 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 &emsp;A Figura 13 mostra a arquitetura do protótipo na visão de tecnologia. Cada bloco traz o nome usado na Tabela 16, o modelo ou a tecnologia e a função no sistema, e cada ligação indica o meio, o protocolo e, quando existe, o pino ou o endereço. As linhas cheias indicam ligação física ou fluxo interno do servidor. As tracejadas indicam comunicação sem fio ou pela rede. O bloco de contorno tracejado reúne a alimentação pela tomada e pela bateria, que está no esquema elétrico, mas ainda não foi testada.
 
-&emsp;A Figura 13 detalha a Figura 12 com os componentes e protocolos da v04. A API HTTP e o broker MQTT rodam no mesmo servidor. A figura separa os fluxos de telemetria, consulta ao banco, administração e alertas.
+&emsp;A Figura 13 detalha a Figura 12 com os componentes e protocolos da v05, que são os mesmos da v04. A API HTTP e o broker MQTT rodam no mesmo servidor. A figura separa os fluxos de telemetria, consulta ao banco, administração e alertas.
 
 <p align="center">Figura 13 – Diagrama de blocos da arquitetura do protótipo na visão de tecnologia</p>
 <p align="center"><img src="assets/arquitetura/diagrama-blocos-tecnologia.png" alt="Arquitetura v04: ESP32 com AHT10, HC-SR04, GPS experimental, dois botões, LCD, OLED e LEDs. O servidor reúne broker MQTT, API HTTP e alertas por e-mail e push. O dashboard e o app consultam o Supabase." width="100%"></p>
@@ -1191,13 +1191,13 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 #### Componentes do protótipo
 
-&emsp;A Tabela 16 reúne os componentes da Figura 13. Os dados de catálogo descrevem as peças. Os pinos, os tempos e as regras de operação descrevem a v04.
+&emsp;A Tabela 16 reúne os componentes da Figura 13. Os dados de catálogo descrevem as peças. Os pinos, os tempos e as regras de operação descrevem a v05, que mantém os pinos e os tempos da v04.
 
 <p align="center">Tabela 16 – Componentes do protótipo</p>
 
 | Componente | Descrição | Tipo |
 |---|---|---|
-| ESP32 DevKit, com módulo ESP-32U | Executa a v04. Lê o AHT10 a cada 2 s, classifica o conforto pela RN02, comanda as saídas, recebe os botões e mede a distância com o HC-SR04. Mantém a UART do GPS e publica a última leitura por MQTT, normalmente a cada 30 s. Chip Xtensa LX6 de 32 bits, até 240 MHz, com Wi-Fi de 2,4 GHz (ESPRESSIF SYSTEMS, 2026). | Microcontrolador |
+| ESP32 DevKit, com módulo ESP-32U | Executa a v05. Lê o AHT10 a cada 2 s, classifica o conforto pela RN02, com o índice de calor, comanda as saídas, recebe os botões e mede a distância com o HC-SR04. Mantém a UART do GPS e publica a última leitura por MQTT, normalmente a cada 30 s. Chip Xtensa LX6 de 32 bits, até 240 MHz, com Wi-Fi de 2,4 GHz (ESPRESSIF SYSTEMS, 2026). | Microcontrolador |
 | AHT10 | Mede a temperatura e a umidade relativa do ar, que são a entrada da classificação de conforto da RN02. O ESP32 lê as duas grandezas a cada 2 s. O sensor mede de −40 °C a +85 °C, com precisão típica de ±0,3 °C e resolução de 0,01 °C, e de 0% a 100% de umidade relativa, com precisão típica de ±2% e resolução de 0,024% (ASAIR, [s.d.]). A alimentação aceita vai de 1,8 V a 3,6 V (ASAIR, [s.d.]), e o protótipo usa 3,3 V. A comunicação é por I2C, no endereço fixo 0x38 (LINUX KERNEL ORGANIZATION, [s.d.]). Quando a leitura falha, o firmware indica a falha nas saídas e tenta reiniciar o sensor a cada 5 s. | Sensor |
 | GPS GY-GPS6MV2, com chip NEO-6M e antena | Recebe o sinal dos satélites e informa a latitude e a longitude do dispositivo ao ESP32. O chip tem receptor de 50 canais na frequência L1, atualiza a posição em até 5 Hz, tem precisão horizontal de 2,5 m e leva cerca de 32 s para obter a primeira posição em condições favoráveis (U-BLOX, 2010). A comunicação é por UART a 9600 baud, com mensagens de texto no padrão NMEA. O firmware aceita a posição quando ela é válida e tem menos de 5 s, e a mostra no Monitor Serial a cada 2 s. A posição não é publicada por MQTT, e a localização de cada refúgio vem do cadastro na plataforma (RF011). | Sensor em experimento |
 | LCD 16×2 com módulo I2C | Mostra a medição em texto para quem está no refúgio. A primeira linha traz a temperatura, com uma casa decimal, e a umidade, sem casa decimal, no formato T:28.6C U:52%. A segunda linha traz o nível por extenso, que pode ser CONFORTAVEL, ATENCAO, GRAVE ou FALHA SENSOR. Quando a leitura do AHT10 falha, a primeira linha mostra traços no lugar dos números. A tela tem 16 colunas e 2 linhas e é atualizada a cada 2 s. Ela divide com o AHT10 o barramento I2C dos pinos GPIO 22 e 23 e responde no endereço 0x27 ou 0x3F, conforme o módulo. | Display |
@@ -1238,10 +1238,10 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 |---|---|---|---|---|---|---|
 | AHT10 | Temperatura do ar | °C | −40 a +85 no sensor; −40 a +80 aceita pelo firmware | ±0,3 (típica) | A cada 2 s | LCD, classificação usada no OLED e nos LEDs, e MQTT |
 | AHT10 | Umidade relativa do ar | % | 0 a 100 | ±2 (típica) | A cada 2 s | LCD, classificação usada no OLED e nos LEDs, e MQTT |
-| HC-SR04 | Distância pelo eco | cm | 2 a 400 no sensor. A v04 espera o eco por até 7 ms, cerca de 120 cm | Até 3 mm, de catálogo (ELECFREAKS, [s.d.]) | A cada 100 ms | Controle local de presença. Sem envio por MQTT |
+| HC-SR04 | Distância pelo eco | cm | 2 a 400 no sensor. A v05 espera o eco por até 7 ms, cerca de 120 cm | Até 3 mm, de catálogo (ELECFREAKS, [s.d.]) | A cada 100 ms | Controle local de presença. Sem envio por MQTT |
 | GPS NEO-6M | Latitude e longitude | Graus decimais no Monitor Serial | Não se aplica | 2,5 m na horizontal | Leitura contínua da UART; situação informada a cada 2 s | Monitor Serial |
 
-<p align="center">Fonte: Autoria própria, com base em ASAIR ([s.d.]), U-BLOX (2010) e no firmware sprint-04_esp32_v04.</p>
+<p align="center">Fonte: Autoria própria, com base em ASAIR ([s.d.]), U-BLOX (2010) e no firmware sprint-05_esp32_v05.</p>
 
 &emsp;A temperatura e a umidade chegam às telas e ao broker, e só elas definem o nível de conforto. O GPS não participa da classificação, e por isso uma falha de posição não interrompe a informação mostrada a quem está no refúgio.
 
@@ -1257,7 +1257,7 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 #### Função do microcontrolador
 
-&emsp;O ESP32 inicia os barramentos, os sensores, os botões e as saídas da v04. Depois lê sensores, monitora presença, mantém as conexões e publica por MQTT quando há rede e horário sincronizado. A Tabela 18 resume os intervalos e os testes associados.
+&emsp;O ESP32 inicia os barramentos, os sensores, os botões e as saídas da v05. Depois lê sensores, monitora presença, mantém as conexões e publica por MQTT quando há rede e horário sincronizado. A Tabela 18 resume os intervalos e os testes associados.
 
 <p align="center">Tabela 18 – Intervalos definidos no firmware do ESP32</p>
 
@@ -1275,7 +1275,7 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 | Presença | 100 ms por medição | Três leituras até 100 cm ativam a interface. Sem leitura até 120 cm por 5 s, as saídas de conforto se apagam. O LED amarelo de falha tem prioridade | RF033 e CT-RN32, sem execução registrada |
 | Idade máxima da posição do GPS | 5 s | Uma posição mais antiga deixa de ser aceita | CT22, execução relatada sem coordenadas preservadas |
 
-<p align="center">Fonte: Autoria própria, com base nas constantes do firmware sprint-04_esp32_v04 e nos casos de teste das Seções 3.4.2 e 3.4.3.</p>
+<p align="center">Fonte: Autoria própria, com base nas constantes do firmware sprint-05_esp32_v05, iguais às da v04, e nos casos de teste das Seções 3.4.2 e 3.4.3.</p>
 
 &emsp;Os intervalos atendem aos dois usos do dispositivo. O ciclo de 2 s mantém as telas e os LEDs atualizados para quem está no refúgio. A publicação a cada 30 s gera duas leituras por minuto, e o botão pode antecipar no máximo uma publicação a cada 3 s, o que soma no máximo 20 mensagens por minuto, o limite do servidor. A medição e a exibição não dependem da rede. Sem Wi-Fi ou sem broker, o laço continua a ler o sensor e a atualizar as saídas conforme o estado de presença, comportamento que o CT30 registrou com o servidor desligado (Seção 3.4.3). Na repetição com a versão sprint-04_esp32_v04, em 30/11, cada tentativa de conexão a um servidor sem resposta parava o laço por cerca de 3 s, e a medição passou a uma a cada 5 s. A v04 passou a limitar essa espera a 1 s, e as medições ficaram a cada 2 a 3 s.
 
@@ -1285,7 +1285,7 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 &emsp;A publicação continua durante a falha do AHT10. A mensagem MQTT segue com a temperatura e a umidade nulas e com o estado operacional *falha_sensor*, para que a plataforma saiba que o dispositivo está ligado, mas sem medição. O CT32, executado em 30/11 com a versão sprint-04_esp32_v04, registrou esse envio e a leitura nula no banco (Seção 3.4.3).
 
-&emsp;O NEO-6M fornece mensagens NMEA pela UART. A v04 indica no Monitor Serial se há dados recentes e posição válida. Uma posição com mais de 5 s deixa de ser aceita. O GPS não entra na classificação nem na telemetria.
+&emsp;O NEO-6M fornece mensagens NMEA pela UART. A v05 indica no Monitor Serial se há dados recentes e posição válida. Uma posição com mais de 5 s deixa de ser aceita. O GPS não entra na classificação nem na telemetria.
 
 &emsp;O CT19 registrou ausência de dados úteis na UART com o monitoramento climático mantido. O grupo relata a execução de CT18 e CT22, mas não preservou as sentenças nem as coordenadas obtidas (Seção 3.4.2). Por isso, não há registro verificável de uma posição válida, e a localização de cada refúgio continua vindo do cadastro na plataforma (RF011).
 
@@ -1297,7 +1297,7 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 #### Displays e LEDs
 
-&emsp;O LCD 16×2 exibe texto por LiquidCrystal_I2C. O OLED SSD1306 desenha um rosto com Adafruit_SSD1306 e Adafruit_GFX. A Tabela 19 separa o comportamento da v04 das evidências registradas, inclusive as de versões anteriores.
+&emsp;O LCD 16×2 exibe texto por LiquidCrystal_I2C. O OLED SSD1306 desenha um rosto com Adafruit_SSD1306 e Adafruit_GFX. A Tabela 19 separa o comportamento da v05 das evidências registradas, inclusive as de versões anteriores.
 
 <p align="center">Tabela 19 – Conteúdo do LCD, do OLED e dos LEDs em cada nível e na falha do sensor</p>
 
@@ -1308,9 +1308,9 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 | Grave | Temperatura e umidade | GRAVE | Rosto triste | Vermelho aceso com presença | CT14 e CT15 com execução relatada, sem registros preservados |
 | Falha do sensor | T:--.-C U:--% | FALHA SENSOR | Rosto com olhos em X | Amarelo pisca a cada 400 ms | CT32 na v04 |
 
-<p align="center">Fonte: Autoria própria, com base no firmware v04 e nas Seções 3.4.2 a 3.4.4.</p>
+<p align="center">Fonte: Autoria própria, com base no firmware v05 e nas Seções 3.4.2 a 3.4.4.</p>
 
-&emsp;O Monitor Serial registra os botões e a confirmação do broker. Na v04, o OLED é reservado ao rosto de conforto ou falha.
+&emsp;O Monitor Serial registra os botões e a confirmação do broker. Na v05, o OLED é reservado ao rosto de conforto ou falha.
 
 &emsp;As telas e os LEDs funcionam de forma independente. O firmware procura cada tela no barramento I2C a cada 5 s e continua a medir, a acender os LEDs e a publicar quando uma delas falta, como registrou o CT20 com o LCD desconectado (Seção 3.4.2). Já a falha de um LED não é percebida pelo firmware, que só comanda a saída e não mede a corrente do LED. O CT21, que abre o circuito de cada LED para conferir as outras saídas, ainda não foi executado.
 
@@ -1377,7 +1377,7 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 | Dashboard e API do servidor | Pela rede | HTTP pelo proxy do Vite no ambiente local. HTTPS por proxy na implantação | Rota /api/usuarios e porta HTTP do servidor | Cadastro, alteração e exclusão das contas de acesso ao painel |
 | Alerta para Resend e ntfy | Pela internet | Requisições HTTPS aos serviços configurados | Resend para e-mail e ntfy para push | Aviso de manutenção com o dispositivo e o motivo |
 
-<p align="center">Fonte: Autoria própria, com base na Figura 13, no firmware sprint-04_esp32_v04 e no código de src/servidor e de src/web.</p>
+<p align="center">Fonte: Autoria própria, com base na Figura 13, no firmware sprint-05_esp32_v05 e no código de src/servidor e de src/web.</p>
 
 &emsp;As ligações com fio usam três formas de comunicação. O I2C usa dois fios, um de dados, chamado SDA, e um de relógio, chamado SCL, que marca o ritmo da troca. O ESP32 comanda a conversa e chama cada componente por um endereço de 7 bits, e só o componente chamado responde. Por isso, o AHT10, no endereço 0x38, e o LCD, no 0x27 ou no 0x3F, dividem o mesmo par de fios. O ESP32 tem duas interfaces I2C, que trabalham no modo padrão, de 100 kbit/s, ou no modo rápido, de 400 kbit/s (ESPRESSIF SYSTEMS, 2026). O firmware usa as duas no modo padrão, uma para o AHT10 e o LCD e outra para o OLED, e procura cada tela nos dois endereços possíveis, porque o endereço muda conforme o módulo.
 
@@ -1493,13 +1493,13 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 <p align="center">Figura 14 – Diagrama de blocos da arquitetura final da solução</p>
 <p align="center"><img src="assets/arquitetura/diagrama-blocos-final.png" alt="Arquitetura final: no refúgio, o ESP32 recebe o AHT10, o HC-SR04, o GPS experimental e os botões, mostra o nível no LCD, no OLED e nos LEDs e troca leitura e confirmação por MQTT com o servidor do Solaris. O servidor grava no Supabase e alimenta o alerta de manutenção por e-mail e push. O dashboard e o app consultam o Supabase." width="70%"></p>
-<p align="center">Fonte: Autoria própria, com base no firmware sprint-04_esp32_v04, no código de src/servidor e de src/web e na Figura 13.</p>
+<p align="center">Fonte: Autoria própria, com base no firmware sprint-05_esp32_v05, no código de src/servidor e de src/web e na Figura 13.</p>
 
 &emsp;No dispositivo, a interface local funciona sem a rede, porque o ESP32 classifica e mostra o nível antes de publicar a leitura. Na rede, o servidor é a única entrada das leituras: ele confere a chave de cada dispositivo, grava a leitura no banco e devolve a confirmação. O dashboard e o app leem o mesmo banco, e o alerta de manutenção também parte dele, o que permite ao SEMASA acompanhar a leitura e a falha de cada refúgio em um único lugar.
 
 #### Blocos da arquitetura final
 
-&emsp;Os blocos da Figura 14 são os mesmos do protótipo descrito na Seção 3.3.6. Nenhum componente entrou ou saiu da montagem depois da versão sprint-04_esp32_v04 do firmware, que continua em uso. As mudanças da arquitetura final estão em dois pontos, que são o pino de recepção do GPS no firmware e a separação, no dashboard, entre a falha do sensor e a perda de comunicação. Os parágrafos a seguir descrevem cada bloco pela função, pela tecnologia e pela mudança em relação à Seção 3.3.6.
+&emsp;Os blocos da Figura 14 são os mesmos do protótipo descrito na Seção 3.3.6. Nenhum componente entrou ou saiu da montagem depois da versão sprint-04_esp32_v04 do firmware. A sprint-05_esp32_v05, que é a versão entregue, usa a mesma montagem e muda só o cálculo do nível, que passa a usar o índice de calor da RN02. As mudanças da arquitetura final estão em dois pontos, que são o pino de recepção do GPS no firmware e a separação, no dashboard, entre a falha do sensor e a perda de comunicação. Os parágrafos a seguir descrevem cada bloco pela função, pela tecnologia e pela mudança em relação à Seção 3.3.6.
 
 &emsp;O dispositivo tem quatro entradas. O AHT10 mede a temperatura e a umidade do ar por I2C a cada 2 s e é a única base do nível de conforto da RN02. O HC-SR04 mede a distância a cada 100 ms e liga as telas e os LEDs de nível quando há uma pessoa a até 1 m, sem participar da classificação nem do envio. O GPS NEO-6M continua como experimento, com o bloco tracejado, porque o protótipo ainda não obteve uma posição válida, e a localização de cada refúgio vem do cadastro na plataforma (RF011). Em 04/12/2026, o firmware passou a receber os dados do GPS no GPIO 19, valor que a Tabela 21 já indicava, no lugar do GPIO 21 usado até então. Os botões de envio e de reinício são entradas digitais. O primeiro antecipa a publicação, com no mínimo 3 s entre dois envios, e o segundo reinicia o ESP32 no local.
 
@@ -1540,7 +1540,7 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 | Supabase para o app | Pela internet | HTTPS, sem login | Refúgios e leituras disponíveis |
 | Dashboard para a API do servidor | Pela rede | HTTP no ambiente local e HTTPS na implantação | Cadastro, alteração e exclusão das contas de acesso ao painel |
 
-<p align="center">Fonte: Autoria própria, com base na Figura 14, na Tabela 21, no firmware sprint-04_esp32_v04 e no código de src/servidor e de src/web.</p>
+<p align="center">Fonte: Autoria própria, com base na Figura 14, na Tabela 21, no firmware sprint-05_esp32_v05 e no código de src/servidor e de src/web.</p>
 
 &emsp;Só a ligação entre o ESP32 e o servidor depende da rede Wi-Fi do refúgio. As ligações com fio ficam dentro do dispositivo, e as que passam pela internet usam HTTPS, que cifra os dados. A ligação MQTT do protótipo ainda usa a porta 1883, sem TLS, e por isso a chave do dispositivo passa sem proteção pela rede Wi-Fi, limitação descrita na Seção 3.3.6. Para o SEMASA, essa separação indica onde procurar a causa quando uma leitura não chega ao dashboard. Se as telas do dispositivo também param, a causa está no dispositivo. Se só o envio falha, a causa provável é a rede do refúgio. Se vários refúgios ficam sem leitura ao mesmo tempo, a causa provável está no servidor ou no banco.
 
@@ -1608,7 +1608,7 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 | RNF07, manutenibilidade | No firmware, a rede, o broker e a chave ficam no arquivo mqtt_config.h, fora do Git. No servidor, o broker, a API, o alerta, a validação da leitura e o acesso ao banco ficam em arquivos separados. | Nada até esta etapa. | Sem resultado. O ciclo de leitura, o intervalo de envio e as faixas da RN02 continuam no arquivo do firmware, junto com o sensor, os botões e os displays. |
 | RNF08, portabilidade | O mesmo firmware serve a qualquer refúgio, com o identificador, a chave, a rede e o broker no mqtt_config.h. A localização vem do cadastro no painel (RF011), e a chave nova é gerada no dashboard. A alimentação pela tomada e pela bateria está prevista na Figura 14. | Nada até esta etapa. | Sem resultado. Faltam a instalação de um segundo dispositivo seguindo o manual e o uso das duas fontes de alimentação, a tomada e a bateria. |
 
-<p align="center">Fonte: Autoria própria, com base na Figura 14, na Seção 3.3.3, no firmware sprint-04_esp32_v04 e no código de src/servidor e de src/banco.</p>
+<p align="center">Fonte: Autoria própria, com base na Figura 14, na Seção 3.3.3, no firmware sprint-05_esp32_v05 e no código de src/servidor e de src/banco.</p>
 
 &emsp;Nenhum dos oito RNF aparece como atendido na Tabela 28, porque nenhum teve todos os critérios da Seção 3.3.3 executados. Cinco têm resultado parcial e três ainda não têm resultado medido. Em relação à Tabela 14, três decisões passaram a sustentar requisitos não funcionais. O alerta de manutenção leva ao RNF04 o aviso à gestão quando um refúgio para de enviar leituras. O Supabase leva ao RNF05 a chave guardada só como resumo e o acesso por perfil. O limite de tentativas e de mensagens do servidor também entra no RNF05, porque reduz o efeito de uma chave testada repetidas vezes ou de um dispositivo que envia mensagens demais.
 
@@ -2267,7 +2267,7 @@ sequenceDiagram
 
 #### Diagramas de sequência das situações de uso finais
 
-&emsp;Os três diagramas a seguir mostram as situações de uso do protótipo final e seguem o código do firmware v04 (`src/firmware/versoes/sprint-04_esp32_v04`) e do servidor (`src/servidor`). A v04 recebeu em 15/12/2026 uma salvaguarda de presença (sem eco do sensor por 30 s, as telas ligam; o ECHO passou a `INPUT_PULLDOWN`). Ela não muda o envio, a confirmação nem o alerta, e por isso não aparece nos diagramas. As evidências de 30/11 e 02/12 não registram se a placa já tinha essa alteração. Cada caminho de falha aparece em um fragmento `alt`. O Diagrama 1 mostra o envio da leitura e a confirmação do servidor. O Diagrama 2 mostra como o dashboard e o app exibem o estado de um refúgio. O Diagrama 3 mostra o alerta de manutenção. Os diagramas descrevem o comportamento do código, e não o resultado de um ensaio: o resultado de cada caso está nas Seções 3.4.3 e 3.4.4, e o que depende de ensaio ainda não feito está na Tabela 39.
+&emsp;Os três diagramas a seguir mostram as situações de uso do protótipo final e seguem o código do firmware v05 (`src/firmware/versoes/sprint-05_esp32_v05`), que tem o mesmo envio, a mesma confirmação e o mesmo alerta da v04, e do servidor (`src/servidor`). A v04 recebeu em 15/12/2026 uma salvaguarda de presença (sem eco do sensor por 30 s, as telas ligam; o ECHO passou a `INPUT_PULLDOWN`). Ela não muda o envio, a confirmação nem o alerta, e por isso não aparece nos diagramas. As evidências de 30/11 e 02/12 não registram se a placa já tinha essa alteração. Cada caminho de falha aparece em um fragmento `alt`. O Diagrama 1 mostra o envio da leitura e a confirmação do servidor. O Diagrama 2 mostra como o dashboard e o app exibem o estado de um refúgio. O Diagrama 3 mostra o alerta de manutenção. Os diagramas descrevem o comportamento do código, e não o resultado de um ensaio: o resultado de cada caso está nas Seções 3.4.3 e 3.4.4, e o que depende de ensaio ainda não feito está na Tabela 39.
 
 &emsp;**Diagrama 1 – Envio da leitura e confirmação do servidor.** A placa conecta com o identificador do dispositivo e a chave emitida pelo SEMASA, e publica a leitura a cada 30 s ou quando o botão do GPIO 27 pede o envio imediato. A publicação usa QoS 0, e o firmware não reenvia nem guarda fila: se o servidor está fora do ar ou recusa a leitura, ela se perde. Só quando o banco grava, o servidor publica a confirmação em `solaris/dispositivos/<id>/confirmacao`.
 
@@ -2309,7 +2309,7 @@ sequenceDiagram
     end
 ```
 
-&emsp;A v04 aceita qualquer confirmação com "registrada" ou "duplicada", sem conferir a qual leitura ela se refere, e o OLED não mostra a confirmação. Esses dois pontos estão pendentes na Tabela 39.
+&emsp;A v05, como a v04, aceita qualquer confirmação com "registrada" ou "duplicada", sem conferir a qual leitura ela se refere, e o OLED não mostra a confirmação. Esses dois pontos estão pendentes na Tabela 39.
 
 &emsp;**Diagrama 2 – Estado do refúgio no dashboard e no app.** O painel e o app leem as mesmas leituras do banco e decidem o que mostrar pela idade e pelo estado da última leitura. Um dispositivo fica sem comunicação depois de 2 intervalos de envio sem mensagem (2 min no RC-90), e nesse caso o nível não é calculado. Na falha de sensor, a leitura chega sem valores, e o histórico mostra uma lacuna.
 
