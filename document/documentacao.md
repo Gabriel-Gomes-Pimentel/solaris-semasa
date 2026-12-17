@@ -489,7 +489,7 @@ Os componentes que não integram a configuração base, as expansões ainda em a
 
 <div align="center"><sup>Fonte: Elaborado pelos autores (2026), com base nas fontes de preço indicadas na tabela.</sup></div>
 
-Os itens PRT são os da montagem de bancada e do case que a BOM base não traz, com os números da Tabela 1 do Manual de Instruções (Seção 1.1). O total deles, **R&#36;&nbsp;205,01**, não está somado ao subtotal base nem aos totais dos opcionais.
+Os itens PRT são os da montagem de bancada e do case que a BOM base não traz, com os números da Tabela 1 do Manual de Instruções (Seção 1.1). O total deles, **R&#36;&nbsp;206,36**, soma os 12 itens da tabela e não está somado ao subtotal base nem aos totais dos opcionais.
 
 O gabinete tem duas alternativas, que não se somam. A configuração base soma a caixa Patola com espaçadores e parafusos (SEM-301 a SEM-303, R&#36;&nbsp;44,81), referência para a escala real: **R&#36;&nbsp;278,47**. O protótipo usa o case de MDF com abraçadeiras (SEM-304 e SEM-305, R&#36;&nbsp;11,10) no lugar delas: **R&#36;&nbsp;244,76**.
 
