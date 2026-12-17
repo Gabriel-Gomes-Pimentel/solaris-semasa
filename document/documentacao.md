@@ -42,17 +42,73 @@
 
 ## Sumário
 
-[1. Introdução](#c1)
-
-[2. Metodologia](#c2)
-
-[3. Desenvolvimento e Resultados](#c3)
-
-[4. Conclusões e Recomendações](#c4)
-
-[5. Referências](#c5)
-
-[6. Anexos](#c6)
+- [1. Introdução](#c1)
+  - [1.1. Objetivos](#s1-1)
+  - [1.2. Proposta da solução](#s1-2)
+  - [1.3. Justificativa](#s1-3)
+- [2. Metodologia](#c2)
+- [3. Desenvolvimento e Resultados](#c3)
+  - [3.1. Domínio de Fundamentos de Negócio](#s3-1)
+    - [3.1.1. Contexto da Indústria](#s3-1-1)
+    - [3.1.2. Análise SWOT](#s3-1-2)
+    - [3.1.3. Descrição da Solução a ser Desenvolvida](#s3-1-3)
+      - [3.1.3.1. Qual é o problema a ser resolvido](#s3-1-3-1)
+      - [3.1.3.2. Qual a solução proposta (visão de negócios)](#s3-1-3-2)
+      - [3.1.3.3. Como a solução proposta deverá ser utilizada](#s3-1-3-3)
+      - [3.1.3.4. Quais os benefícios trazidos pela solução proposta](#s3-1-3-4)
+      - [3.1.3.5. Qual será o critério de sucesso e qual medida será utilizada para o avaliar](#s3-1-3-5)
+    - [3.1.4. Value Proposition Canvas](#s3-1-4)
+    - [3.1.5. Matriz de Riscos](#s3-1-5)
+    - [3.1.6. Política de Privacidade de acordo com a LGPD](#s3-1-6)
+      - [3.1.6.1. Informações gerais sobre a empresa / organização](#s3-1-6-1)
+      - [3.1.6.2. Informações sobre o tratamento de dados](#s3-1-6-2)
+      - [3.1.6.3. Quais são os dados coletados](#s3-1-6-3)
+      - [3.1.6.4. Onde os dados são coletados](#s3-1-6-4)
+      - [3.1.6.5. Para quais finalidades os dados serão utilizadas](#s3-1-6-5)
+      - [3.1.6.6. Onde os dados ficam armazenados](#s3-1-6-6)
+      - [3.1.6.7. Qual o período de armazenamento dos dados (retenção)](#s3-1-6-7)
+      - [3.1.6.8. Uso de cookies e/ou tecnologias semelhantes](#s3-1-6-8)
+      - [3.1.6.9. Com quem esses dados são compartilhados (parceiros, fornecedores, subcontratados)](#s3-1-6-9)
+      - [3.1.6.10. Informações sobre medidas de segurança adotadas pela empresa](#s3-1-6-10)
+      - [3.1.6.11. Orientações sobre como a empresa/organização atende aos direitos dos usuários](#s3-1-6-11)
+      - [3.1.6.12. Informações sobre como o titular de dados pode solicitar e exercer os seus direitos](#s3-1-6-12)
+      - [3.1.6.13. Informações de contato do Data Protection Officer (DPO) ou encarregado de proteção de dados da organização](#s3-1-6-13)
+    - [3.1.7. Bill of Material (BOM)](#s3-1-7)
+  - [3.2. Domínio de Fundamentos de Experiência de Usuário](#s3-2)
+    - [3.2.1. Personas](#s3-2-1)
+    - [3.2.2. Jornada do Usuário e Storyboard](#s3-2-2)
+  - [3.3. Solução Técnica](#s3-3)
+    - [3.3.1. Requisitos Funcionais](#s3-3-1)
+    - [3.3.2. Regras de Negócio](#s3-3-2)
+    - [3.3.3. Requisitos Não Funcionais segundo a ISO/IEC 25010](#s3-3-3)
+    - [3.3.4. Matriz de Rastreabilidade (RTM)](#s3-3-4)
+    - [3.3.5. Arquitetura da Solução](#s3-3-5)
+    - [3.3.6. Arquitetura do Protótipo](#s3-3-6)
+    - [3.3.7. Arquitetura Refinada da Solução](#s3-3-7)
+  - [3.4. Resultados](#s3-4)
+    - [3.4.1. Protótipo Inicial do Projeto usando o Simulador Wokwi](#s3-4-1)
+    - [3.4.2. Protótipo Físico do Projeto (offline)](#s3-4-2)
+    - [3.4.3. Protótipo do Projeto com MQTT e I2C](#s3-4-3)
+    - [3.4.4. Protótipo Físico do Projeto (online)](#s3-4-4)
+    - [3.4.5. Protótipo Final do Projeto](#s3-4-5)
+    - [3.4.6. Protótipos digitais do dashboard e do app](#s3-4-6)
+- [4. Conclusões e Recomendações](#c4)
+- [5. Referências](#c5)
+- [6. Anexos](#c6)
+  - [6.1. Análise experimental de um circuito RC](#s6-1)
+    - [6.1.1. Fundamentação teórica](#s6-1-1)
+    - [6.1.2. Constante de tempo e seu significado físico](#s6-1-2)
+  - [6.2. Projeto e cálculo do circuito](#s6-2)
+    - [6.2.1. Resistência equivalente e constante de tempo desejada](#s6-2-1)
+    - [6.2.2. Cálculo do valor de R2](#s6-2-2)
+    - [6.2.3. Escolha do R2 entre os valores disponíveis](#s6-2-3)
+    - [6.2.4. Constante de tempo teórica do circuito](#s6-2-4)
+  - [6.3. Montagem do protótipo](#s6-3)
+  - [6.4. Coleta de dados experimentais](#s6-4)
+  - [6.5. Gráfico experimental](#s6-5)
+  - [6.6. Análise comparativa](#s6-6)
+  - [6.7. Interpretação e conclusão](#s6-7)
+  - [6.8. Vídeo demonstrativo](#s6-8)
 
 <br>
 
@@ -73,7 +129,7 @@
 
 &emsp;A estratégia do município é ampliar Pontos de Sombra, pontos de hidratação e outros espaços que funcionem como refúgios climáticos, mas a efetividade deles depende de identificar, comunicar e acompanhar as condições de cada local (SEMASA, 2026a). A Defesa Civil já aciona as "Hidro Estações" por limites de temperatura a partir de seus dados meteorológicos, e os alertas oficiais seguem com ela (DEFESA CIVIL DE SANTO ANDRÉ, 2025).
 
-## 1.1 Objetivos
+## <a name="s1-1"></a>1.1 Objetivos
 
 &emsp;Os objetivos descritos nesta seção são os do SEMASA na estratégia municipal de enfrentamento ao calor extremo, que o município desenvolve no programa Santo André pelo Clima, com a participação do SEMASA e da Secretaria de Meio Ambiente e Mudanças Climáticas (SEMASA, 2026a). Essa estratégia combina ações que vão do mapeamento dos espaços com potencial para funcionar como refúgios climáticos à arborização urbana, à infraestrutura verde e à participação social (SEMASA, 2026c). O objetivo geral e os objetivos específicos a seguir expressam o que o parceiro pretende alcançar com essa estratégia, e não os meios técnicos para chegar lá.
 
@@ -89,7 +145,7 @@
 - Acompanhar as condições de cada refúgio climático, para apoiar a gestão e a manutenção desses espaços (SEMASA, 2026a);
 - Avaliar os refúgios climáticos ao longo do tempo e reunir subsídios para expandir e aperfeiçoar a estratégia municipal de enfrentamento ao calor extremo (SEMASA, 2026a).
 
-## 1.2 Proposta da solução
+## <a name="s1-2"></a>1.2 Proposta da solução
 
 &emsp;A proposta do grupo é um dispositivo instalado em Pontos de Sombra e em outros espaços que funcionam como refúgios climáticos, que mede de forma contínua a temperatura e a umidade do ar no próprio local e as traduz em informação de conforto térmico. Essa informação chega a dois públicos. No refúgio, quem está ali vê a condição do ambiente naquele momento por meio de uma sinalização simples no próprio dispositivo, sem precisar de celular ou de cadastro. Um aplicativo opcional da população complementa a sinalização: tudo funciona sem ele, e ele existe apenas para orientar quem quiser encontrar o refúgio mais próximo e ver como ele está. Em um painel em nuvem (dashboard), o SEMASA acompanha cada ponto, forma o histórico de cada refúgio e usa esses dados na gestão e na avaliação dos espaços (SEMASA, 2026a).
 
@@ -99,7 +155,7 @@
 
 &emsp;A proposta também tem limites definidos pelo TAPI: não identifica nem acompanha pessoas e não coleta dados pessoais, não aciona a reposição de água, não oferece localização em ambientes internos e não emite alertas oficiais, que continuam sob responsabilidade da Defesa Civil (SEMASA, 2026a).
 
-## 1.3 Justificativa
+## <a name="s1-3"></a>1.3 Justificativa
 
 &emsp;A solução se justifica por uma lacuna que a análise SWOT (Seção 3.1.2) apontou. O SEMASA conta com estrutura e dados para enfrentar o calor extremo, mas não tem informação sobre o que acontece dentro de cada refúgio climático e, por isso, não consegue comprovar que esses espaços cumprem o seu papel (informação verbal)[^kickoff]. Medir as condições no próprio refúgio ajuda a preencher essa lacuna, e o ganho é diferente para cada público. Para a população usuária, o que muda é a decisão de permanecer ou seguir: no verão e nas ondas de calor, quando crescem os riscos de exaustão térmica e desidratação, saber se o refúgio oferece conforto térmico ajuda a reduzir a exposição justamente de quem está mais vulnerável (SEMASA, 2026a). Para o SEMASA, o que muda é a base das decisões: definir onde manter, qualificar ou abrir refúgios passa a contar com evidência de cada ponto, o que subsidia a expansão e o aperfeiçoamento da estratégia municipal de enfrentamento ao calor extremo (SEMASA, 2026a).
 
@@ -131,9 +187,9 @@
 
 # <a name="c3"></a>3. Desenvolvimento e Resultados 
 
-## 3.1. Domínio de Fundamentos de Negócio
+## <a name="s3-1"></a>3.1. Domínio de Fundamentos de Negócio
 
-### 3.1.1. Contexto da Indústria (sprint 1)	
+### <a name="s3-1-1"></a>3.1.1. Contexto da Indústria (sprint 1)	
 
 &emsp;O SEMASA atua no setor de adaptação climática urbana e gestão ambiental municipal, em que os principais players são cidades que já protegem a população do calor e fornecedores de tecnologia de monitoramento. Barcelona mantém uma rede de refúgios climáticos com mais de 500 espaços no verão de 2026, quase cem a mais que no ano anterior, e 99,2% dos moradores têm um refúgio a até dez minutos a pé de casa. Mais de 75% são espaços fechados, como bibliotecas, centros cívicos e instalações esportivas, e há mais de 60 micro-refúgios em farmácias e lojas (AJUNTAMENT DE BARCELONA, 2026), com entrada gratuita e mapa e lista para consulta (AJUNTAMENT DE BARCELONA, [s.d.]). Belo Horizonte implantou duas unidades-piloto de Refúgios Climáticos no hipercentro, com no mínimo seis estruturas cada, entre elas pontos de hidratação, resfriamento por aspersão ou névoa, sombreamento e áreas de descanso, escolhidas por vulnerabilidade às ondas de calor, circulação de pessoas e exposição a ilhas de calor (BELO HORIZONTE, 2025). O Rio de Janeiro opera, pelo Centro de Operações e Resiliência, um sistema de cinco Níveis de Calor, que combina temperatura e duração e, nos níveis mais altos, indica ou abre equipamentos públicos como pontos de resfriamento (COR RIO, [s.d.]). No lado da tecnologia, a Libelium oferece a municípios plataformas de sensores ambientais, com até seis sensores por nó, entre eles temperatura, umidade e pressão atmosférica (LIBELIUM, 2015). O que o SEMASA se propõe a fazer difere dessas referências: nas páginas oficiais consultadas, Barcelona e Belo Horizonte descrevem a rede e a localização dos refúgios, o Rio descreve alertas para a cidade inteira, e nenhuma delas descreve medir e informar as condições ambientais de cada ponto, que é o foco do Termo de Abertura do Projeto (TAPI) (SEMASA, 2026a).
 
@@ -179,7 +235,7 @@
 
 &emsp;Em conjunto, a análise mostra um ambiente de baixa rivalidade e de cliente com muito poder de decisão. Para a solução, isso significa que o ponto mais importante é atender às necessidades e às restrições definidas pelo SEMASA, e não competir por mercado. O diferencial está em medir e informar as condições de cada refúgio, algo que as redes e os alertas existentes não descrevem, e a solução deve se posicionar como complemento dos dados da Defesa Civil e da Rede Cidadã, sem emitir alerta oficial. Para reduzir a pressão de fornecedores e de novos entrantes, convém manter a documentação técnica e a lista de materiais em dia, de modo que o município possa manter e evoluir a solução sem depender de um único fornecedor.
 
-### 3.1.2. Análise SWOT (sprint 1)	
+### <a name="s3-1-2"></a>3.1.2. Análise SWOT (sprint 1)	
 
 &emsp;A análise SWOT organiza o que favorece e o que limita o SEMASA no enfrentamento do calor extremo. Para o parceiro, ela mostra em que a solução pode se apoiar e qual lacuna precisa preencher. A **Figura 2** resume a análise: forças e fraquezas são internas à autarquia; oportunidades e ameaças, externas.
 
@@ -199,19 +255,19 @@
 
 [^kickoff]: Informação fornecida pela equipe do SEMASA na reunião de kickoff do projeto com o Inteli, em São Paulo, em outubro de 2026.
 
-### 3.1.3. Descrição da Solução a ser Desenvolvida (sprint 1)	
+### <a name="s3-1-3"></a>3.1.3. Descrição da Solução a ser Desenvolvida (sprint 1)	
 
-#### 3.1.3.1 Qual é o problema a ser resolvido
+#### <a name="s3-1-3-1"></a>3.1.3.1 Qual é o problema a ser resolvido
 
 &emsp;O problema a ser resolvido não é a falta de refúgios, mas a falta de informação sobre eles. O município amplia Pontos de Sombra, pontos de hidratação e outros espaços para proteger a população do calor extremo, e a efetividade desses espaços depende de identificar, comunicar e acompanhar as condições de cada um (SEMASA, 2026a). Hoje isso não acontece. Quem procura um refúgio não sabe se o ambiente oferece conforto térmico naquele momento. A gestão do SEMASA não tem dados contínuos nem histórico de cada ponto para mantê-lo e avaliá-lo. E o município não consegue comprovar que cada refúgio cumpre o seu papel, o que dificulta decidir onde ampliar a rede (informação verbal)[^kickoff]. As estações da Defesa Civil medem a cidade, e não o microclima de cada refúgio (Seção 3.1.2), e o risco é maior no verão e nas ondas de calor, quando atinge sobretudo idosos, crianças e trabalhadores externos (SEMASA, 2026a).
 
-#### 3.1.3.2 Qual a solução proposta (visão de negócios)
+#### <a name="s3-1-3-2"></a>3.1.3.2 Qual a solução proposta (visão de negócios)
 
 &emsp;Do ponto de vista de negócios, a solução é um sistema de IoT que o SEMASA instala em cada refúgio e opera por um painel em nuvem. Cada unidade mede a temperatura e a umidade do ar no local, informa o nível de conforto térmico a quem está ali e envia as leituras ao painel, onde a gestão forma o histórico de cada refúgio. O MVP é o protótipo funcional que mede, comunica o conforto e transmite os dados ao painel, como a Proposta descreve (Seção 1.2). Os demais entregáveis do TAPI são o painel com o histórico de cada refúgio, o acompanhamento da situação dos pontos, o estudo de viabilidade do monitoramento da água e a documentação técnica do protótipo (SEMASA, 2026a).
 
 &emsp;O custo cresce com o número de refúgios, porque cada um recebe uma unidade. Na lista de materiais (Seção 3.1.7), a configuração base soma R$ 315,79 por unidade nos itens cotados entre 22 de outubro e 15 de dezembro de 2026, a placa de circuito, a fiação e a célula de lítio 18650 ainda aguardam cotação, e frete e montagem não estão incluídos. Como referência ilustrativa, dez refúgios somariam R$ 3.157,90 só nesses itens, e esses valores seguem a revisão da lista de materiais. No modelo do setor público, a compra e a instalação seriam financiadas pelo município, pelo Plano Plurianual e pela Lei Orçamentária Anual (SANTO ANDRÉ, [s.d.]), ou com apoio de outras esferas, como o Fundo Clima do BNDES, que financia sistemas municipais de gestão, monitoramento e operação urbana (BNDES, [s.d.]). A fonte de recursos deste projeto ainda não está definida e deve ser confirmada com o SEMASA. A solução não substitui as estações nem os alertas da Defesa Civil: ela completa essas fontes com um dado que elas não têm, a condição de cada refúgio (Seção 3.1.1).
 
-#### 3.1.3.3 Como a solução proposta deverá ser utilizada
+#### <a name="s3-1-3-3"></a>3.1.3.3 Como a solução proposta deverá ser utilizada
 
 &emsp;O **Quadro 2** descreve o uso da solução, da instalação à manutenção, com o que cada público faz e com os requisitos da Seção 3.3 que sustentam cada etapa. Das etapas, as de medição e de uso no refúgio (2 e 3) já estão no protótipo do simulador, as de envio e de acompanhamento (4 e 5) estão planejadas para as próximas sprints, e a de manutenção e água (6) é evolução.
 
@@ -230,7 +286,7 @@
   <sup>Fonte: Autoria própria, com base no TAPI (SEMASA, 2026a) e nas Seções 3.3.1 e 3.3.2.</sup>
 </div>
 
-#### 3.1.3.4 Quais os benefícios trazidos pela solução proposta
+#### <a name="s3-1-3-4"></a>3.1.3.4 Quais os benefícios trazidos pela solução proposta
 
 &emsp;Os benefícios para cada público estão detalhados na Justificativa (Seção 1.3). O **Quadro 3** liga cada um aos objetivos específicos da Seção 1.1 e diz se ele chega com o MVP ou com a evolução da solução.
 
@@ -249,7 +305,7 @@
   <sup>Fonte: Autoria própria, com base nas Seções 1.1, 1.2 e 1.3.</sup>
 </div>
 
-#### 3.1.3.5 Qual será o critério de sucesso e qual medida será utilizada para o avaliar
+#### <a name="s3-1-3-5"></a>3.1.3.5 Qual será o critério de sucesso e qual medida será utilizada para o avaliar
 
 &emsp;O critério de sucesso é que cada refúgio com a solução instalada passe a ter informação confiável, no local e no painel, e que o SEMASA consiga usá-la para avaliar o refúgio. O **Quadro 4** traduz esse critério em medidas verificáveis e diz como cada uma será obtida. Os valores que não vêm de uma fonte do projeto são propostas do grupo e estão marcados como "a validar" com o SEMASA.
 
@@ -270,7 +326,7 @@
 
 &emsp;Para o MVP, a solução é bem-sucedida se os critérios de classificação, de falha e de restrições forem cumpridos nos testes, e se os critérios de chegada dos dados, de entendimento pela população e de avaliação pela gestão forem confirmados com o SEMASA. A evolução da solução acrescenta novas medidas, como os dispositivos com falha identificados no painel e a água monitorada nos pontos de hidratação.
 	
-### 3.1.4. Value Proposition Canvas (sprint 1)	
+### <a name="s3-1-4"></a>3.1.4. Value Proposition Canvas (sprint 1)	
 
 &emsp;O Value Proposition Canvas foi aplicado à solução em desenvolvimento, o dispositivo instalado no refúgio com sua interface local e o painel em nuvem, e não ao SEMASA em geral. Foram feitos dois canvas, porque o TAPI define dois grupos com tarefas e dores diferentes: os munícipes e usuários dos espaços públicos, entre eles pedestres, idosos, crianças e trabalhadores externos, e o SEMASA e a gestão municipal, com as equipes de manutenção (SEMASA, 2026a). As **Figuras 3 e 4** apresentam os canvas, e os códigos de cada campo ligam as dores aos aliviadores (A1 responde a D1) e os ganhos aos criadores de ganho (C1 gera G1). Os campos foram conferidos com as personas da Seção 3.2.1, que descrevem esses usuários em detalhe.
 
@@ -294,7 +350,7 @@
 
 &emsp;Os canvas respeitam as restrições do TAPI: não prometem alerta oficial, que continua com a Defesa Civil, nem identificação ou monitoramento de pessoas, dado pessoal, reposição automática de água ou localização em ambientes internos (SEMASA, 2026a). Dentro desses limites, o valor da solução está em dois lados que se complementam: a população passa a ter, no próprio refúgio, uma informação simples sobre o conforto do local, e o SEMASA passa a ter dados contínuos e histórico por refúgio para decidir onde manter, avaliar e expandir a sua rede.
 
-### 3.1.5. Matriz de Riscos (sprint 1)	
+### <a name="s3-1-5"></a>3.1.5. Matriz de Riscos (sprint 1)	
 
 &emsp;A Matriz de Riscos antecipa o que pode impedir o dispositivo de funcionar nos refúgios e define como o grupo vai responder. Para o SEMASA, ela mostra quais falhas ameaçam a medição contínua que a autarquia ainda não tem e quais oportunidades podem favorecer o projeto. A **Figura 5** posiciona onze ameaças (R1 a R11) e quatro oportunidades (OP1 a OP4) no template da turma, e as **Tabelas 1 e 2** justificam cada posição.
 
@@ -341,19 +397,19 @@
 
 &emsp;Como ganho, a matriz mostrou que as ameaças mais graves vêm do ambiente físico do refúgio (R1, R3, R5 e R11), da continuidade dos dados (R2 e R4) e do uso pela população (R6 e R8). Isso orienta as próximas sprints: instalar onde há servidor e tomada, proteger o sensor e o invólucro do sol, guardar as leituras quando a internet cair e manter a interface simples e sem dado pessoal. Do lado positivo, testar em um refúgio real (OP1) e validar as leituras com a Defesa Civil (OP2) são as oportunidades a buscar primeiro, porque fortalecem o protótipo antes de qualquer expansão (OP3 e OP4).
 
-### 3.1.6. Política de Privacidade de acordo com a LGPD (sprint 1)	
+### <a name="s3-1-6"></a>3.1.6. Política de Privacidade de acordo com a LGPD (sprint 1)	
 
 &emsp;A Política de Privacidade informa aos servidores do SEMASA e à população quais dados a solução trata, para quê e como eles são protegidos, como exige a LGPD do poder público (BRASIL, 2018). Para o parceiro, ela mostra que o monitoramento dos refúgios cumpre a restrição do TAPI de não identificar usuários (SEMASA, 2026a).
 
-#### 3.1.6.1 Informações gerais sobre a empresa / organização
+#### <a name="s3-1-6-1"></a>3.1.6.1 Informações gerais sobre a empresa / organização
 
 &emsp;O controlador dos dados é o Serviço Municipal de Saneamento Ambiental de Santo André (SEMASA), autarquia vinculada à administração municipal, com sede na Avenida José Caballero, 143, Centro, Santo André (SP), CEP 09040-210 (SEMASA, [s.d.]a). A política vale para a solução de monitoramento dos refúgios climáticos: o dispositivo instalado em cada refúgio, o painel de gestão usado pelos servidores e o aplicativo opcional da população.
 
-#### 3.1.6.2 Informações sobre o tratamento de dados
+#### <a name="s3-1-6-2"></a>3.1.6.2 Informações sobre o tratamento de dados
 
 &emsp;Como ente público, o SEMASA trata os dados para executar a política de enfrentamento ao calor extremo, com base no art. 7º, inciso III, e no art. 23 da LGPD, sem depender de consentimento (BRASIL, 2018). O tratamento segue os princípios da finalidade e da necessidade do art. 6º da mesma lei: só se tratam os dados indispensáveis ao controle de acesso ao painel, e o dispositivo não coleta dado pessoal. O aplicativo da população também não envia dado ao SEMASA: a posição que ele usa fica só no aparelho de quem o usa.
 
-#### 3.1.6.3 Quais são os dados coletados
+#### <a name="s3-1-6-3"></a>3.1.6.3 Quais são os dados coletados
 
 &emsp;A solução foi desenhada para não coletar dado pessoal no dispositivo nem no aplicativo da população, como pede o TAPI (SEMASA, 2026a). A **Tabela 3** mapeia os dados de cada parte da solução. Os únicos dados pessoais, ou seja, informações ligadas a uma pessoa identificada ou identificável (BRASIL, 2018), ficam no painel de gestão: o login dos servidores do SEMASA, o cookie de sessão e os registros de acesso, que incluem o endereço IP, um dado que o servidor registra sozinho e que o usuário não informa. A solução não coleta a localização das pessoas que usam o refúgio (RN18). Nenhum dado da população é coletado pelo SEMASA nem pela solução: os únicos dados coletados são os dos servidores do SEMASA no painel de gestão, que pede e-mail e senha. A única parte fora do controle do SEMASA é o mapa do aplicativo, que pede as imagens ao OpenStreetMap, um serviço de terceiros: ele recebe o endereço IP e a área mostrada no mapa, nunca as coordenadas da pessoa (3.1.6.9). A sinalização no próprio dispositivo não coleta dado. O aplicativo da população é opcional: tudo funciona sem ele, e ele existe para orientar quem quiser achar o refúgio mais próximo. Para ordenar os refúgios por distância, ele pode usar a posição do aparelho, mas só depois de a pessoa permitir, uma única vez por tentativa e com precisão baixa, e essa posição fica apenas na memória do aplicativo: o SEMASA não a recebe, não a guarda e não a registra (RN25). Quem não quiser compartilhar a localização escolhe o bairro em uma lista, e o bairro também fica só na memória do aplicativo (RN26).
 
@@ -370,49 +426,49 @@
 
 &emsp;Com esse mapa, a política se limita aos dados de acesso dos servidores ao painel, sob controle do SEMASA. A posição e o bairro do aplicativo ficam no aparelho da pessoa e não chegam ao SEMASA. O mapa do aplicativo é a única parte que fala com um terceiro, o OpenStreetMap, que recebe o endereço IP e a área mostrada, nunca as coordenadas da pessoa. As subseções seguintes partem da **Tabela 3**.
 
-#### 3.1.6.4 Onde os dados são coletados 
+#### <a name="s3-1-6-4"></a>3.1.6.4 Onde os dados são coletados 
 
 &emsp;Os dados ambientais são coletados pelos sensores do dispositivo, no próprio refúgio. Os dados pessoais têm duas origens: o cadastro dos servidores, feito pelo SEMASA, e o acesso de cada servidor ao painel, que gera o cookie de sessão e os registros de acesso (**Tabela 3**). O SEMASA não coleta dado da população que usa o refúgio: no aplicativo, a posição e o bairro são lidos ou escolhidos no próprio aparelho, depois de a pessoa permitir ou escolher, e não são enviados.
 
-#### 3.1.6.5 Para quais finalidades os dados serão utilizadas
+#### <a name="s3-1-6-5"></a>3.1.6.5 Para quais finalidades os dados serão utilizadas
 
 &emsp;Os dados ambientais servem para informar o conforto térmico no refúgio, formar o histórico de cada ponto e medir a efetividade dos refúgios. Os dados dos servidores servem apenas para controlar o acesso ao painel e auditar o seu uso. A posição e o bairro do aplicativo servem apenas para ordenar os refúgios por distância, no aparelho de quem os usa. Nenhum dado é usado para publicidade, venda ou criação de perfil de pessoas.
 
-#### 3.1.6.6 Onde os dados ficam armazenados 
+#### <a name="s3-1-6-6"></a>3.1.6.6 Onde os dados ficam armazenados 
 
 &emsp;Os dados ficam em um banco de dados PostgreSQL hospedado no **Supabase**, um provedor de nuvem, sob controle do SEMASA e com acesso restrito aos servidores cadastrados. O Supabase é o provedor do MVP, e o projeto está hospedado na região us-east-2 (Ohio, Estados Unidos). Por isso, os dados dos servidores (nome, e-mail institucional, senha em hash e registros de acesso) passam por **transferência internacional de dados** (art. 33 da LGPD). Os dados ambientais dos refúgios, que não são pessoais, ficam no mesmo servidor. A base legal da transferência e as garantias exigidas (por exemplo, cláusulas contratuais padrão, conforme a regulamentação da ANPD) serão definidas com o SEMASA, e a hospedagem definitiva e a região serão confirmadas na arquitetura da solução (Seção 3.3.5), podendo migrar para uma região no Brasil. A posição e o bairro do aplicativo não ficam nesse servidor: ficam só na memória do aplicativo, no aparelho da pessoa.
 
-#### 3.1.6.7 Qual o período de armazenamento dos dados (retenção)
+#### <a name="s3-1-6-7"></a>3.1.6.7 Qual o período de armazenamento dos dados (retenção)
 
 &emsp;Cada tipo de dado tem um prazo próprio (**Tabela 3**): o histórico ambiental, que não é dado pessoal, é mantido enquanto durar o programa; o cadastro do servidor, enquanto durar o vínculo; o cookie de sessão, até o fim da sessão; e os registros de acesso, por 6 meses, prazo usado como referência a partir do Marco Civil da Internet (BRASIL, 2014). Ao fim desses prazos, os dados pessoais são eliminados, como determina o art. 16 da LGPD (BRASIL, 2018). A posição e o bairro do aplicativo não têm prazo de retenção, porque não são guardados: somem quando a pessoa fecha o aplicativo.
 
-#### 3.1.6.8 Uso de cookies e/ou tecnologias semelhantes
+#### <a name="s3-1-6-8"></a>3.1.6.8 Uso de cookies e/ou tecnologias semelhantes
 
 &emsp;A sinalização no próprio dispositivo não usa cookies, e o aplicativo da população também não usa cookies nem grava dado da pessoa no navegador ou no aparelho: a única coisa que ele guarda no aparelho é a última lista de refúgios recebida (dado público e ambiental, sem a posição), para mostrar o último dado, como não confirmado, quando falta conexão. O painel de gestão não usa cookie: o token da sessão do servidor fica no armazenamento temporário da aba do navegador (`sessionStorage`), estritamente necessário para manter o servidor autenticado, próprio da solução e apagado ao fechar a aba, na classificação do guia da ANPD (AUTORIDADE NACIONAL DE PROTEÇÃO DE DADOS, 2022). Não há cookies de publicidade, de análise de navegação ou de terceiros.
 
-#### 3.1.6.9 Com quem esses dados são compartilhados (parceiros, fornecedores, subcontratados)
+#### <a name="s3-1-6-9"></a>3.1.6.9 Com quem esses dados são compartilhados (parceiros, fornecedores, subcontratados)
 
 &emsp;Os dados pessoais dos servidores não são vendidos nem cedidos. Eles só passam pelo Supabase, o provedor de nuvem que hospeda a solução e o serviço de login do painel, como operador, que trata os dados segundo as instruções do SEMASA (BRASIL, 2018), ou são entregues por exigência legal ou ordem judicial. Os dados ambientais, que não são pessoais, podem ser compartilhados com a Defesa Civil e publicados para a população. O mapa do aplicativo carrega as imagens do OpenStreetMap, um serviço de terceiros: o pedido das imagens revela a esse serviço a área mostrada no mapa e o endereço IP de quem usa o aplicativo, mas não as coordenadas da pessoa, e esses dados ficam com o terceiro, fora do controle do SEMASA. Essa é uma limitação conhecida, e enquadrar o mapa só nos refúgios fica como alternativa a avaliar pelo grupo.
 
-#### 3.1.6.10 Informações sobre medidas de segurança adotadas pela empresa
+#### <a name="s3-1-6-10"></a>3.1.6.10 Informações sobre medidas de segurança adotadas pela empresa
 
 &emsp;Como exige o art. 46 da LGPD (BRASIL, 2018), a solução adota senha armazenada com hash, acesso ao painel restrito a servidores cadastrados, chave própria para cada dispositivo enviar dados e registro de acessos para auditoria. A criptografia da comunicação entre dispositivo, servidor e painel fica prevista como requisito não funcional de segurança, a ser registrado na Seção 3.3.3.
 
-#### 3.1.6.11 Orientações sobre como a empresa/organização atende aos direitos dos usuários
+#### <a name="s3-1-6-11"></a>3.1.6.11 Orientações sobre como a empresa/organização atende aos direitos dos usuários
 
 &emsp;O SEMASA garante aos titulares, que aqui são os servidores cadastrados no painel, os direitos do art. 18 da LGPD: confirmação de que há tratamento, acesso aos dados, correção, anonimização, bloqueio ou eliminação de dados desnecessários ou excessivos, portabilidade e informação sobre com quem os dados são compartilhados (BRASIL, 2018). Os direitos ligados ao consentimento, como a revogação, não se aplicam, porque o tratamento se baseia na execução de política pública, e não no consentimento. Como o SEMASA não recebe nem guarda dado de quem usa o refúgio ou o aplicativo, não há dado dela a consultar ou corrigir.
 
-#### 3.1.6.12 Informações sobre como o titular de dados pode solicitar e exercer os seus direitos
+#### <a name="s3-1-6-12"></a>3.1.6.12 Informações sobre como o titular de dados pode solicitar e exercer os seus direitos
 
 &emsp;O titular faz a solicitação pelos canais de atendimento da Prefeitura de Santo André: o e-mail psanotifica@santoandre.sp.gov.br, o telefone 156 ou 0800 019 19 44 e a Ouvidoria da Cidade (SANTO ANDRÉ, [2026]). O pedido deve identificar o servidor e o direito que ele quer exercer.
 
-#### 3.1.6.13 Informações de contato do Data Protection Officer (DPO) ou encarregado de proteção de dados da organização
+#### <a name="s3-1-6-13"></a>3.1.6.13 Informações de contato do Data Protection Officer (DPO) ou encarregado de proteção de dados da organização
 
 &emsp;A LGPD exige que o controlador indique um encarregado e divulgue publicamente a identidade e o contato dele (BRASIL, 2018). Hoje nem o portal do SEMASA nem o da Prefeitura apresentam um encarregado (SANTO ANDRÉ, [2026]; SEMASA, [s.d.]a). Até essa indicação, as solicitações seguem os canais da subseção 3.1.6.12, e a publicação do encarregado fica como recomendação do grupo ao SEMASA.
 
 &emsp;Como ganho, a política mostra ao SEMASA que a solução trata apenas os dados de acesso dos servidores ao painel, e nenhum dado da população, nem mesmo com o aplicativo, que mantém a posição só no aparelho, o que cumpre a restrição do TAPI. Ela também aponta a única pendência legal do parceiro: indicar e publicar o encarregado de dados.
 
-### 3.1.7. Bill of Material (BOM) (sprint 1)
+### <a name="s3-1-7"></a>3.1.7. Bill of Material (BOM) (sprint 1)
 Esta BOM descreve a composição de uma unidade do Sistema de IoT Semasa. A estrutura segue as orientações para listas de materiais (MONTEIRO, 2026): produto final, subconjuntos intermediários e componentes, identificados por código, descrição, unidade, quantidade e especificações. Os níveis 0, 1 e 2 representam, respectivamente, o produto final, os subconjuntos e seus componentes.
 
 A **Tabela 4**, da configuração base, apresenta as quantidades necessárias para montar **uma unidade** do produto final. Linhas de subconjuntos organizam a hierarquia; os custos consolidados consideram apenas os componentes da configuração base e não somam novamente os níveis-pai. Preços e fontes foram consultados em 22/10/2026, exceto o do display OLED, consultado em 11/11/2026, os do suporte 18650, da chave KDC1101 e do módulo JL-1P, consultados em 17/11/2026, e o do sensor AHT10, consultado em 15/12/2026; frete e mão de obra de montagem não estão incluídos.
@@ -481,9 +537,9 @@ Os componentes que não integram a configuração base e as expansões ainda em 
 Os quatro itens opcionais — BME280, GNSS, YF-S201 e TFT de 2,8″ — somam **R&#36;&nbsp;222,03**. Se os quatro forem somados à base, a referência de custo passa a **R&#36;&nbsp;537,82**. Esse valor é um teto, porque conta o TFT junto com o OLED; se o TFT substituir o OLED (R&#36;&nbsp;25,00), a referência fica em **R&#36;&nbsp;512,82**. Esse cenário não integra o subtotal da configuração base.
 
 A fonte bivolt de 12 V alimenta um conversor LM2596 ajustado para 5 V; o módulo carregador JL-1P carrega a bateria de lítio 18650 e fornece 5 V a partir dela, com a ligação ainda por confirmar. A referência S-360-60 do desenho precisa ser confirmada quanto a modelo, tensão e corrente antes da compra. Confirmar também a separação elétrica entre rede e baixa tensão, o pinout da ESP32-S3, a autonomia da bateria e o encaixe dos componentes. Recortes e furos são operações de fabricação e não entram na BOM.
-## 3.2. Domínio de Fundamentos de Experiência de Usuário 
+## <a name="s3-2"></a>3.2. Domínio de Fundamentos de Experiência de Usuário 
 
-### 3.2.1. Personas (sprint 1)	
+### <a name="s3-2-1"></a>3.2.1. Personas (sprint 1)	
 
 &emsp;As personas representam os três perfis que usam a solução no dia a dia. Dona Cida procura o Ponto de Sombra durante uma onda de calor e lê a interface local do dispositivo; Alice Nunes acompanha os dados dos pontos no painel em nuvem do SEMASA; e Willy Moussa recebe os avisos de manutenção e de reabastecimento. As **Figuras 6, 7 e 8** apresentam as fichas. Nas fichas, os estados "bom", "atenção" e "perigo" da Dona Cida correspondem aos níveis confortável, atenção e grave do RF004. O aviso no celular do Willy e a exportação de dados da Alice não têm requisito funcional na Sprint 1: são desejos dos usuários, que o painel pode atender na evolução com o status e o destaque dos dispositivos (RF018 e RF019).
 
@@ -509,7 +565,7 @@ A fonte bivolt de 12 V alimenta um conversor LM2596 ajustado para 5 V; o módulo
   <sup>Fonte: Autoria própria, com base em SEMASA (2026a, 2026b); imagem gerada com ChatGPT e editada no Canva.</sup>
 </div>
 
-### 3.2.2. Jornada do Usuário e Storyboard (sprint 2)	
+### <a name="s3-2-2"></a>3.2.2. Jornada do Usuário e Storyboard (sprint 2)	
 
 #### Jornada atual da Dona Cida
 
@@ -667,9 +723,9 @@ Depois de uma validação com munícipes, a equipe deverá comparar o que as pes
 
 &emsp;Como ganho, o SEMASA pode seguir cada fase, quadro e figura até a persona e o requisito de origem e saber quais partes tiveram apoio de IA e o que a revisão do grupo corrigiu.
 
-## 3.3. Solução Técnica	
+## <a name="s3-3"></a>3.3. Solução Técnica	
 
-### 3.3.1. Requisitos Funcionais (sprint 1, refinar e atualizar até sprint 5)
+### <a name="s3-3-1"></a>3.3.1. Requisitos Funcionais (sprint 1, refinar e atualizar até sprint 5)
 
 Os requisitos funcionais (RF) descrevem o que a solução deve fazer para monitorar o conforto térmico dos refúgios climáticos do SEMASA. Eles foram definidos a partir do Termo de Abertura do Projeto (TAPI), dos itens cobrados no artefato (coleta via sensor, formatação para MQTT, conexão WiFi, chave de identificação de usuário e acesso ao dashboard, definição de devices na plataforma e representação gráfica dos dados) e do protótipo simulado no Wokwi (Seção 3.4.1). Os RF estão numerados em sequência (RF001, RF002…) e agrupados em cinco partes da solução, que são o dispositivo no refúgio, a transmissão e os devices, o dashboard em nuvem, o ponto de hidratação e o aplicativo da população. Cada RF declara uma capacidade da solução. As condições e os critérios de decisão, como quando uma leitura é inválida ou está desatualizada e as faixas de conforto térmico, são regras de negócio e ficam na Seção 3.3.2. Valores ainda não definidos aparecem nos RF como parâmetros configuráveis, e o RF descreve o resultado esperado para o valor configurado. Na Sprint 4, a descrição e o status de cada RF foram conferidos com o firmware sprint-04_esp32_v04, com o código do servidor e com os casos de teste da Seção 3.4.
 
@@ -748,7 +804,7 @@ As User Stories criadas na Sprint 4 foram conferidas com estes RF. A US-14 usa o
 
 Na Sprint 2, os RF deixaram de trazer critérios de qualidade, que passaram a ser medidos pelos requisitos não funcionais da Seção 3.3.3. O tempo do ciclo de leitura (2 s no protótipo) e a frequência com que o broker recebe as mensagens saíram do RF001 e do RF010 e ficam para o requisito de eficiência de desempenho. A continuidade das leituras e da exibição local durante a queda do Wi-Fi saiu do RF008 e fica para o requisito de confiabilidade, junto com a RN20. A leitura do nível de conforto sem interação de quem está no refúgio saiu do RF005 e fica para o requisito de usabilidade. Esses critérios correspondem ao RNF03, ao RNF04 e ao RNF02 da Seção 3.3.3, respectivamente. O RF007 e a RN15, que tratavam do aviso sonoro do nível grave, foram retirados, porque o nível é comunicado pelo display e pelo LED (RF005), e a montagem física da Seção 3.4.2 não tem buzzer. Os identificadores ficaram reservados para não alterar a numeração dos demais requisitos e regras. O status de cada RF considera o firmware e os resultados documentados, sem confundir implementação com teste concluído. No protótipo físico, o CT11 confirma a leitura e a exibição local (RF001, RF002 e RF005), e o CT17 confirma a indicação de falha do sensor (RF003). A classificação do RF004 está completa no Wokwi, onde os CT01 a CT06 cobrem os três níveis; no protótipo físico, o CT11 cobre o nível confortável e o CT12 registra parcialmente a transição para atenção, enquanto a execução dos CT13 a CT16 foi relatada pelo grupo, sem registros preservados. Os firmwares da Sprint 3 e da Sprint 4 usam 29 °C como limite de atenção, conforme a RN02. Nos protótipos web, o cadastro com coordenadas (RF011) passou nos CT-D10 e CT-D11, o acesso por login (RF014) nos CT-D01 a CT-D05, a última leitura e a marca de desatualizada (RF015) no CT-D06, o histórico por período (RF016) no CT-D08 e o status dos devices com o destaque para manutenção (RF018 e RF019) nos CT-D06 e CT-D07. Para comunicação, o firmware implementa Wi-Fi com reconexão (RF008), formatação (RF009 e RF013) e publicação MQTT a cada 30 s (RF010). O CT23 passou para conexão com credencial válida, e o CT24 passou para publicação e registro no servidor; o CT25 segue parcial por limitações do enquadramento, e o CT30 passou para retomada após indisponibilidade do servidor. O CT31, de credencial inválida, e o CT32, de publicação da falha do sensor, foram executados em 30/11 com a versão sprint-04_esp32_v04: o servidor recusou a chave inválida, com a conferência visual das telas pendente, e a falha foi publicada e gravada. O CT29, de indisponibilidade do Wi-Fi, permanece pendente. O CT28, que consulta diretamente a leitura no banco, também está pendente. A leitura inválida do RF003 vale para a falha simulada nos CT09 e CT10 e para a leitura inválida do AHT10 no firmware físico. As orientações do RF006 ainda não aparecem no display e seguem planejadas. O RF033 ainda não tem caso de teste, e por isso o status dele aponta só o código. O RF034 passou no teste dos botões de 30/11, registrado junto com o resultado do CT27 na Seção 3.4.3.
 
-### 3.3.2. Regras de Negócio (sprint 1, refinar até sprint 5)
+### <a name="s3-3-2"></a>3.3.2. Regras de Negócio (sprint 1, refinar até sprint 5)
 
 As regras propostas a seguir traduzem as diretrizes do TAPI para o tratamento das leituras ambientais, a operação do dispositivo, a transmissão e o armazenamento dos dados, a visualização no dashboard e a comunicação local com os usuários do refúgio climático. Para permitir a verificação nesta etapa, as faixas de conforto adotam provisoriamente os mesmos parâmetros demonstrativos do protótipo Wokwi descrito na Seção 3.4.1. Esses valores não constituem critério clínico ou alerta meteorológico oficial e deverão ser validados com o SEMASA e com a Secretaria de Saúde antes do uso em ambiente real.
 
@@ -797,7 +853,7 @@ As regras descrevem o comportamento exigido da solução, e nem todo esse compor
 
 Na Sprint 4, os limites e os tempos das regras foram conferidos com o firmware sprint-04_esp32_v04 e com o código do servidor e dos protótipos web. As faixas da RN02 são as mesmas do firmware, com 29 °C e 32 °C para a temperatura e 40% e 30% para a umidade. O firmware publica a cada 30 s e aceita um envio pelo botão a cada 3 s, como pede a RN24, e o servidor recebe até 20 mensagens por minuto de cada dispositivo, o que corresponde a uma mensagem a cada 3 s. O prazo de duas vezes o intervalo de envio da RN05 e da RN11 é o mesmo usado pelo código dos protótipos web. A versão da Sprint 4 trouxe duas funções novas, e cada uma ganhou uma regra. A RN32 define quando a interface local liga e apaga com a presença (RF033), e a RN33 define o filtro do botão de reinício (RF034). Depois, o aviso de manutenção por e-mail e push entrou no servidor, e a RN34 registra quando ele é enviado e quando o chamado é encerrado (RF035). A RN03 e a RN19 passaram a citar a RN32, e a RN01 passou a usar o limite de 80 °C do firmware físico. Nenhuma regra existente mudou de número, e a RN15 continua reservada.
 
-### 3.3.3. Requisitos Não Funcionais segundo a ISO/IEC 25010 (sprints 2 a 5)
+### <a name="s3-3-3"></a>3.3.3. Requisitos Não Funcionais segundo a ISO/IEC 25010 (sprints 2 a 5)
 
 Os requisitos não funcionais (RNF) descrevem como a solução deve funcionar, e não o que ela faz. Eles tratam de qualidades como acerto, rapidez, facilidade de uso e segurança. A organização segue as oito características de qualidade de produto da ISO/IEC 25010:2011, norma internacional que define o que observar na qualidade de um sistema (INTERNATIONAL ORGANIZATION FOR STANDARDIZATION, 2011). Cada RNF pertence a uma característica, traz uma métrica ou um critério de teste que permite dizer se ele foi atendido e uma justificativa ligada ao Termo de Abertura do Projeto (TAPI), às regras de negócio da Seção 3.3.2 ou às personas da Seção 3.2.1.
 
@@ -827,7 +883,7 @@ As oito características da ISO/IEC 25010:2011 têm um requisito cada uma, do RN
 
 As faixas provisórias da RN02, as metas de tempo, disponibilidade e usabilidade dos RNF e as funções complementares ainda precisam de validação com o SEMASA antes de serem tratadas como parâmetros definitivos. A RTM distingue a simulação da Sprint 1, a montagem offline da Sprint 2 e as integrações posteriores; uma evidência de uma variante não comprova automaticamente a outra. O GPS permanece experimental, sem RF de posicionamento ou diagnóstico aprovado, e os CT18, CT19 e CT22 verificam apenas o que está descrito para a montagem. A exportação em JSON do RNF06 continua sem implementação e sem teste, embora a exportação em CSV do dashboard tenha sido criada depois para outra finalidade. A lista de materiais da Seção 3.1.7 é uma configuração prevista e não deve ser confundida com a montagem alimentada por USB da Seção 3.4.2.
 
-### 3.3.4. Matriz de Rastreabilidade (RTM) (sprints 1 a 5)
+### <a name="s3-3-4"></a>3.3.4. Matriz de Rastreabilidade (RTM) (sprints 1 a 5)
 
 A matriz relaciona as personas da Seção 3.2.1 aos requisitos funcionais, às regras de negócio e aos casos especificados no [planejamento de testes](outros/planejamento-rn-rtm.md). Os casos CT-RN verificam diretamente cada regra de negócio, enquanto os casos CT-RF complementam os comportamentos funcionais que não são totalmente cobertos por uma RN isolada. No protótipo Wokwi, CT01, CT03, CT07 e CT09 têm capturas nas Figuras 17 a 20; CT02, CT04, CT05, CT06, CT08 e CT10 têm resultados registrados no Monitor Serial na Seção 3.4.1. CT07 e CT08 documentam a versão da Sprint 1, que ainda incluía aviso sonoro. Os CTs físicos CT11–CT22 complementam o rastreamento na Sprint 2; CT23–CT35 descrevem a integração MQTT e suas condições de falha na Sprint 3; CT36–CT38 registram a integração das leituras físicas com o dashboard; e CT41–CT42 registram a confirmação de publicação e o alerta de dispositivo sem comunicação. Há evidências de execução física para CT11, CT12, CT17, CT19 e CT20 na Seção 3.4.2; CT13–CT16, CT18 e CT21–CT22 têm execução relatada pelo grupo, mas sem registros preservados. A matriz também mantém visível a lacuna de rastreabilidade do GPS, que está no escopo, mas ainda não tem RF específico para posição ou diagnóstico do receptor. A matriz identifica as evidências disponíveis: CT23, CT24, CT27, CT30 e CT32 passaram; CT31 passou para a recusa da chave, com a conferência visual das telas pendente; e CT25 passou parcialmente. A chegada da confirmação ao ESP32 foi registrada no Monitor Serial em 30/11, com a versão sprint-04_esp32_v04. Na Seção 3.4.4, o CT36 passou com amostras distintas no LCD e na captura do dashboard, sem Monitor Serial. O CT37 passou com limitação: as capturas confirmam a ausência e a retomada da comunicação, mas o instante do religamento não foi registrado. O CT38 ficou parcial porque a atualização sem recarga manual foi relatada, mas não demonstrada. Os CT39 e CT40 passaram nos ensaios dos botões. O CT41 passou com confirmações registradas. O CT42 ficou parcial: há evidência do chamado e do aceite do envio, e a entrega ao celular foi relatada pelo executor, sem captura. Os demais casos continuam conforme os status registrados nas respectivas tabelas. Os requisitos não funcionais da Seção 3.3.3 aparecem em uma segunda tabela, cada um com o caso CT-RNF que verifica sua métrica. Os requisitos do aplicativo (RF026 a RF032) e os do dashboard já presentes no protótipo web (RF011, RF014, RF015, RF016, RF018 e RF019) têm como evidência os casos automatizados CT-A e CT-D, descritos em [casos-de-teste.md](outros/evidencias/prototipo-web/casos-de-teste.md). O RF007 e a RN15, retirados na Sprint 2 junto com o aviso sonoro, não aparecem na matriz, e o caso CT-RN15 também saiu do planejamento de testes. Na Sprint 4, a matriz ganhou o RF033 a RF036, ligados às RN32 a RN34 e aos casos CT-RN32 a CT-RN34 do planejamento de testes, e as linhas do dashboard passaram a citar as leituras do protótipo físico exibidas em 02/12. As novas User Stories, da US-12 à US-17, estão ligadas aos seus requisitos no [índice das novas User Stories](outros/indice-novas-user-stories.md).
 
@@ -911,7 +967,7 @@ CT18, CT19 e CT22 também avaliam o estado do GPS: CT18 trata da ausência de fi
 
 No CT20, o Monitor Serial registrou a ausência do LCD (`LCD nao encontrado em 0x27 ou 0x3F.`), enquanto o OLED e os LEDs continuaram funcionando. O firmware verifica a presença do módulo no barramento I2C a cada 5 s; a verificação não comprova o funcionamento de um display conectado.
 
-### 3.3.5. Arquitetura da Solução (sprint 3)
+### <a name="s3-3-5"></a>3.3.5. Arquitetura da Solução (sprint 3)
 
 &emsp;A arquitetura mostra ao SEMASA como o Solaris leva a medição de cada refúgio climático até quem decide e até a população, e quais partes ficam no dispositivo instalado no local e quais ficam na rede e na plataforma. Com ela, o SEMASA sabe onde verificar quando uma leitura não aparece, quais componentes podem ser trocados sem refazer o resto e quais requisitos cada parte atende. Esta seção apresenta o diagrama de blocos, a descrição do microcontrolador e dos sensores, dos displays e dos LEDs e do broker, da plataforma, do dashboard e do app, a relação de cada bloco com os requisitos funcionais e não funcionais e as ligações entre os elementos. O protótipo físico mede e exibe as condições localmente e publica leituras por Wi-Fi e MQTT no servidor local; o servidor valida o device e grava as mensagens no banco. O dashboard e o app têm modo de consulta ao banco e modo com dados simulados. Os CT36–CT38 da Seção 3.4.4 demonstram leituras físicas no dashboard; não há evidência correspondente para o app.
 
@@ -1026,7 +1082,7 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 &emsp;Separar o dispositivo da rede e da plataforma traz três ganhos ao SEMASA. O primeiro é que o refúgio continua informando o nível de conforto no local mesmo sem Wi-Fi, porque a medição, a classificação e as saídas ficam no ESP32. O segundo é que cada bloco tem uma função e liga a requisitos conhecidos (Tabelas 11 e 12), o que permite achar o ponto a verificar quando uma função falha e trocar um componente, como o sensor ou o display, sem alterar o restante. O terceiro é que fica claro o estágio atual: o dispositivo publica no servidor local, que registra as leituras no banco, e o dashboard e o app possuem modo de consulta ao banco, além do modo com dados simulados (Seção 3.4.6). A evidência de leitura real aparecendo nas interfaces ainda precisa ser registrada.
 
-### 3.3.6. Arquitetura do Protótipo(sprint 4)	
+### <a name="s3-3-6"></a>3.3.6. Arquitetura do Protótipo(sprint 4)	
 
 &emsp;Esta seção descreve o protótipo do Solaris pelo ponto de vista de tecnologia do RM-ODP, apresentado na metodologia. Esse ponto de vista trata da escolha das tecnologias que implementam o sistema (INTERNATIONAL TELECOMMUNICATION UNION, 1997, seção 6.2.2). Segundo a norma, a especificação de tecnologia descreve a implementação como uma configuração de objetos de tecnologia, que são os componentes de hardware e de software, lista os padrões usados e identifica os pontos do sistema real em que um teste pode observar o comportamento (INTERNATIONAL TELECOMMUNICATION UNION, 1997, seção 8.6). No protótipo, os objetos de tecnologia são a placa, os sensores, as telas, os LEDs, as bibliotecas do firmware, o broker, o banco e as interfaces. Os padrões são protocolos como I2C, UART, Wi-Fi e MQTT. Os pontos de observação são o Monitor Serial, as telas, os LEDs e o terminal do servidor, que os casos de teste da Seção 3.4 usam para registrar cada resultado.
 
@@ -1314,7 +1370,7 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 &emsp;O texto desta seção, a Figura 13 e as Tabelas 14, 19 e 22 descrevem o mesmo conjunto de componentes, com o GPS como experimento e a alimentação pela tomada e pela bateria como prevista e não testada. O vídeo de explicação da arquitetura deve seguir essa mesma configuração e as mesmas limitações.
 
-### 3.3.7. Arquitetura Refinada da Solução (sprint 5)	
+### <a name="s3-3-7"></a>3.3.7. Arquitetura Refinada da Solução (sprint 5)	
 
 &emsp;Esta seção apresenta a arquitetura final do Solaris, revisada depois dos testes do protótipo físico e das avaliações das Sprints 3 e 4. Para o SEMASA, ela é a referência para instalar o dispositivo em um refúgio climático, ligá-lo à plataforma e saber qual parte verificar quando uma leitura não chega ao dashboard ou ao app. A revisão parte das Seções 3.3.5 e 3.3.6 e mantém os nomes dos blocos usados nelas, para que as três seções possam ser lidas em conjunto.
 
@@ -1472,9 +1528,9 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 &emsp;Além dos testes, cinco RNF dependem de mudança no código ou na implantação. O RNF05 depende do TLS no firmware e da gravação dos acessos, o RNF06 depende da exportação do histórico em JSON e o RNF07 depende de separar a leitura do sensor e os parâmetros do restante do firmware. O RNF04 e o RNF08 dependem também da implantação, porque o servidor do Solaris ainda não está hospedado e o banco ainda não tem perfil de produção nem cópia de segurança definidos. Para o SEMASA, esses itens formam a lista do que resolver antes de instalar o Solaris em um refúgio, e os demais critérios da Seção 3.3.3 dependem só da execução dos testes previstos.
 
 
-## 3.4. Resultados	
+## <a name="s3-4"></a>3.4. Resultados	
 
-### 3.4.1. Protótipo Inicial do Projeto usando o Simulador Wokwi (sprint 1)
+### <a name="s3-4-1"></a>3.4.1. Protótipo Inicial do Projeto usando o Simulador Wokwi (sprint 1)
 
 Esta seção registra o protótipo executado na Sprint 1, que ainda tinha buzzer e botão de silenciar. O aviso sonoro foi retirado da solução na Sprint 2 (Seção 3.3.1), mas o circuito, os casos de teste e as figuras abaixo foram mantidos como estavam, porque documentam o que foi testado naquela versão. O mesmo vale para o esquema da Figura 16.
 
@@ -1565,7 +1621,7 @@ Além das quatro capturas, os casos restantes foram executados no mesmo projeto 
 
 Nesta versão, o código comanda LEDs, buzzer e LCD, mas não mede eletricamente o retorno desses componentes. Portanto, os casos verificam as saídas observáveis no simulador e o comportamento seguro quando a entrada do sensor falha; a detecção automática de LED, buzzer ou LCD desconectado não faz parte do protótipo atual.
 
-### 3.4.2. Protótipo Físico do Projeto (offline) (sprint 2)	
+### <a name="s3-4-2"></a>3.4.2. Protótipo Físico do Projeto (offline) (sprint 2)	
 
 #### Componentes e pinagem da montagem
 
@@ -1681,7 +1737,7 @@ As Figuras 21 e 22 documentam a montagem energizada e desligada. As execuções 
 
 Os resultados com registro estão ligados aos casos correspondentes na matriz de rastreabilidade da Seção 3.3.4. Para CT13 a CT16, CT18, CT21 e CT22, faltam os valores medidos e os registros das saídas físicas. Para documentar essas execuções, o material deve mostrar a leitura de entrada, as saídas visíveis e a versão do firmware, preservando os identificadores dos casos na matriz. Fotografias e gravações devem permitir conferir a montagem e, quando aplicável, LCD, OLED, LEDs e Monitor Serial.
 
-### 3.4.3. Protótipo do Projeto com MQTT e I2C (sprint 3)	
+### <a name="s3-4-3"></a>3.4.3. Protótipo do Projeto com MQTT e I2C (sprint 3)	
 
 &emsp;Esta seção descreve os casos de uso e de teste previstos para o protótipo físico com comunicação MQTT e displays por I2C. O firmware da Sprint 3 acrescenta conexão Wi-Fi, horário obtido pela rede (NTP), publicação das leituras no servidor do Solaris, assinatura do tópico de confirmação do próprio dispositivo e um botão no GPIO 27. Ao ser pressionado, o botão pede o envio da leitura sem esperar os 30 s do envio periódico; o firmware respeita pelo menos 3 s entre publicações. Quando recebe uma confirmação, o callback registra a mensagem no Serial e o OLED mostra `SRV:OK` por 60 s. A recepção da confirmação foi registrada no Monitor Serial em 30/11, com a versão sprint-04_esp32_v04; a indicação no OLED, da Sprint 3, não foi observada na placa. Os casos descrevem a configuração necessária, a ação de quem opera o dispositivo e a resposta esperada. A numeração dos casos de teste continua a partir do CT23, após o CT22 registrado na Tabela 30.
 
@@ -1759,7 +1815,7 @@ O [trecho do Monitor Serial](outros/evidencias/prototipo-fisico/ct25-serial.txt)
 
 **Resultado do CT24.** Na execução limpa, o Serial publicou oito vezes em `solaris/dispositivos/RC-90/leituras`, entre 20:21:39 e 20:25:09 (horário local), com `estado_operacional` igual a `em_operacao`. O servidor registrou oito leituras do RC-90, entre 20:21:40 e 20:25:09. **Passou.** Evidências: vídeo `CT-24.mp4`, Serial (`ct24-serial.txt`) e log do servidor (`ct23-ct24-servidor.txt`). Ressalva: na publicação das 20:23:09, o Monitor Serial não exibe a chave de abertura `{`; o servidor recebeu e registrou a leitura normalmente.
 
-### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)
+### <a name="s3-4-4"></a>3.4.4. Protótipo Físico do Projeto (online) (sprint 4)
 
 &emsp;Esta seção registra a integração do protótipo físico com o servidor e o dashboard usando leituras reais do dispositivo RC-90. Os casos CT36 a CT38 verificam a leitura física no painel, a indicação de ausência de comunicação e a atualização automática do dashboard; foram executados em 02/12/2026 e têm registros e capturas na pasta de evidências. O CT36 confirma no banco a amostra exibida na captura do painel e compara separadamente a foto do LCD com a amostra das 10:27. O Monitor Serial não estava disponível. Os CT39 e CT40 documentam, respectivamente, o reinício pelo botão do GPIO 14 e os pedidos repetidos de envio pelo GPIO 27; ambos foram executados em 30/11/2026, com evidências próprias. Os CT41 e CT42 tratam da leitura confirmada ao dispositivo e do alerta de dispositivo sem comunicação.
 
@@ -2030,12 +2086,12 @@ sequenceDiagram
 
 &emsp;Os limites permanecem: a notificação push pode atrasar no navegador, e o alerta só dispara enquanto o computador do servidor está acordado, sem avisar depois o que mudou enquanto ele esteve desligado. O dispositivo não reenvia as leituras feitas com o servidor fora do ar, que se perdem; o servidor ainda roda em um computador da rede local, sem TLS; e as capturas do painel foram feitas em uma janela estreita. Um novo ensaio deve mostrar Monitor Serial e telas no mesmo intervalo da falha e da retomada para registrar visualmente o comportamento local e a recuperação da plataforma.
 
-### 3.4.5. Protótipo Final do Projeto (sprint 5)	
+### <a name="s3-4-5"></a>3.4.5. Protótipo Final do Projeto (sprint 5)	
 
 _Registre as situações de uso do sistema revisadas utilizando a modelagem UML para descrever os fluxos de teste. <br>
 Também inclua figuras da versão final do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo._
 
-### 3.4.6. Protótipos digitais do dashboard e do app (sprint 2)
+### <a name="s3-4-6"></a>3.4.6. Protótipos digitais do dashboard e do app (sprint 2)
 
 Esta seção descreve os dois protótipos digitais da solução: o painel de gestão, usado pelo SEMASA, e o aplicativo da população. Os dois foram desenhados no Figma e implementados como aplicações web. O código oferece modo com dados simulados e modo de consulta ao Supabase, configurado por variáveis de ambiente. Eles complementam o protótipo físico das Seções 3.4.1 a 3.4.5: o painel mostra as leituras e o app mostra à população o que o refúgio informa no local. A consulta a dados reais depende da configuração do banco. Os CT36–CT38 da Seção 3.4.4 registram leituras físicas no dashboard; ainda não há evidência de leitura física exibida no app. Nenhum dado pessoal de quem usa os refúgios é coletado ou exibido (RN18 e RN21).
 
@@ -2318,7 +2374,7 @@ WORLD METEOROLOGICAL ORGANIZATION. **Guide to Instruments and Methods of Observa
 
 ## <a name="c6"></a>6. Anexos
 
-### 6.1. Análise experimental de um circuito RC
+### <a name="s6-1"></a>6.1. Análise experimental de um circuito RC
 
 O Artefato de Física é um relatório técnico-experimental sobre a carga de um capacitor em um circuito RC, nome dado a um circuito formado por resistores (R) e capacitores (C) ligados a uma fonte de tensão contínua. O grupo projeta, monta e mede o circuito e depois compara a tensão medida no capacitor com o modelo teórico (INSTITUTO DE TECNOLOGIA E LIDERANÇA, 2025).
 
@@ -2328,7 +2384,7 @@ O circuito estudado aparece na Figura 34. Uma fonte de 5 V, que no experimento �
 <p align="center"><img src="assets/anexos/circuito-rc-esquema.svg" alt="Esquema elétrico com uma fonte de 5 V ligada a dois resistores em paralelo, R1 e R2, que estão em série com um capacitor C; a tensão VC é medida nos terminais do capacitor" width="70%"></p>
 <p align="center">Fonte: Autoria própria, com base em Instituto de Tecnologia e Liderança (2025).</p>
 
-#### 6.1.1. Fundamentação teórica
+#### <a name="s6-1-1"></a>6.1.1. Fundamentação teórica
 
 Um capacitor é um componente formado por duas placas condutoras separadas por um material isolante. Ligado a uma fonte, ele acumula carga elétrica nas placas e guarda energia no campo elétrico entre elas. A tensão entre as placas é proporcional à carga acumulada, segundo a relação *C* = *q* / *V*<sub>C</sub>, em que *q* é a carga e *C* é a capacitância, medida em farads (F) (LING; SANNY; MOEBS, 2016).
 
@@ -2377,7 +2433,7 @@ A curva de *V*<sub>C</sub>(*t*) é uma exponencial que sobe rápido no início e
 <p align="center"><img src="assets/anexos/circuito-rc-curva-carga.svg" alt="Curva exponencial crescente que parte de 0% e se aproxima de 100% da tensão da fonte, com pontos marcados em 63,2% em τ, 86,5% em 2τ, 95,0% em 3τ, 98,2% em 4τ e 99,3% em 5τ, e uma reta tracejada tangente à curva na origem que chega a 100% em τ" width="70%"></p>
 <p align="center">Fonte: Autoria própria, com base em Ling, Sanny e Moebs (2016).</p>
 
-#### 6.1.2. Constante de tempo e seu significado físico
+#### <a name="s6-1-2"></a>6.1.2. Constante de tempo e seu significado físico
 
 A constante de tempo τ (letra grega tau) é o produto da resistência equivalente pela capacitância, τ = *R*<sub>eq</sub> · *C* (LING; SANNY; MOEBS, 2016). A unidade é o segundo. O ohm equivale a volt por ampère, e o farad equivale a coulomb por volt. Multiplicando os dois, sobra coulomb por ampère, que é o segundo, já que um ampère é um coulomb por segundo.
 
@@ -2407,7 +2463,7 @@ A propriedade dos 63,2% também permite estimar τ a partir das medidas. Na curv
 
 A equação de *V*<sub>C</sub>(*t*) parte de algumas hipóteses. A fonte mantém *V*<sub>0</sub> constante durante toda a carga, os resistores e o capacitor têm os valores nominais, e o capacitor está totalmente descarregado no início. Na montagem real, a tolerância dos componentes, a resistência interna da fonte e uma carga residual no capacitor podem afastar as medidas desse modelo.
 
-### 6.2. Projeto e cálculo do circuito
+### <a name="s6-2"></a>6.2. Projeto e cálculo do circuito
 
 O projeto do circuito segue as condições do enunciado do Artefato de Física (INSTITUTO DE TECNOLOGIA E LIDERANÇA, 2025). O capacitor é de 2200 µF, o resistor *R*<sub>1</sub> é o valor atribuído a cada grupo, e a constante de tempo τ do circuito deve ficar em torno de 60 s, com margem de erro de 10 s para mais ou para menos. Ao grupo 3, a Tabela 1 do enunciado atribui *R*<sub>1</sub> = 82 kΩ. Falta definir o resistor *R*<sub>2</sub>, que deve ser um dos quatro valores da Tabela 2 do enunciado e o mais próximo do valor calculado (Tabela 38).
 
@@ -2423,7 +2479,7 @@ O projeto do circuito segue as condições do enunciado do Artefato de Física (
 
 <p align="center">Fonte: Autoria própria, com base em Instituto de Tecnologia e Liderança (2025).</p>
 
-#### 6.2.1. Resistência equivalente e constante de tempo desejada
+#### <a name="s6-2-1"></a>6.2.1. Resistência equivalente e constante de tempo desejada
 
 Na fundamentação teórica (Seção 6.1.1), os dois resistores em paralelo foram reduzidos a um único resistor, de resistência equivalente *R*<sub>eq</sub>, e a constante de tempo é o produto dessa resistência pela capacitância (LING; SANNY; MOEBS, 2016).
 
@@ -2441,7 +2497,7 @@ A margem de 10 s do enunciado permite uma faixa de resistência equivalente. Com
 
 Dois resistores em paralelo têm resistência equivalente menor que a de qualquer um deles (LING; SANNY; MOEBS, 2016). Por isso, *R*<sub>2</sub> precisa ser maior que 27,3 kΩ, e o *R*<sub>1</sub> de 82 kΩ já está acima desse valor.
 
-#### 6.2.2. Cálculo do valor de R2
+#### <a name="s6-2-2"></a>6.2.2. Cálculo do valor de R2
 
 Para chegar ao *R*<sub>2</sub> necessário, a expressão da resistência equivalente é resolvida para *R*<sub>2</sub>. O primeiro passo é multiplicar os dois lados por *R*<sub>1</sub> + *R*<sub>2</sub>, e o segundo é reunir os termos com *R*<sub>2</sub> de um mesmo lado.
 
@@ -2465,7 +2521,7 @@ O mesmo resultado sai pela soma dos inversos. Como 1/*R*<sub>eq</sub> = 1/*R*<su
 
 O enunciado aceita τ entre 50 s e 70 s, e as resistências equivalentes dessa faixa (22,7 kΩ e 31,8 kΩ) levam, pela mesma expressão, a valores de *R*<sub>2</sub> entre cerca de 31,4 kΩ e 52,0 kΩ. Qualquer resistor dessa faixa mantém o circuito dentro da margem do enunciado, e o valor de 40,9 kΩ leva a τ = 60 s.
 
-#### 6.2.3. Escolha do R2 entre os valores disponíveis
+#### <a name="s6-2-3"></a>6.2.3. Escolha do R2 entre os valores disponíveis
 
 O enunciado pede o resistor da Tabela 2 que mais se aproxima do valor calculado, de 40,9 kΩ (INSTITUTO DE TECNOLOGIA E LIDERANÇA, 2025). Para cada candidato, a Tabela 39 mostra a diferença para o valor calculado, a resistência equivalente com *R*<sub>1</sub> = 82 kΩ e a constante de tempo resultante, obtida de τ = *R*<sub>eq</sub> · *C* com *C* = 2,2 × 10<sup>−3</sup> F.
 
@@ -2482,7 +2538,7 @@ O enunciado pede o resistor da Tabela 2 que mais se aproxima do valor calculado,
 
 Os quatro valores mantêm τ dentro da margem do enunciado, e a escolha depende apenas da proximidade com o valor calculado. O resistor de 39 kΩ é o mais próximo, com diferença de 1,9 kΩ, seguido pelo de 43 kΩ, com 2,1 kΩ. O grupo seleciona, portanto, *R*<sub>2</sub> = 39 kΩ.
 
-#### 6.2.4. Constante de tempo teórica do circuito
+#### <a name="s6-2-4"></a>6.2.4. Constante de tempo teórica do circuito
 
 Com os componentes selecionados para o projeto, *R*<sub>1</sub> = 82 kΩ, *R*<sub>2</sub> = 39 kΩ e *C* = 2200 µF, a resistência equivalente é a seguinte.
 
@@ -2521,7 +2577,7 @@ V_C(t) = 5 \left(1 - e^{-t/58{,}1}\right)
 
 O enunciado não informa a tolerância dos componentes. Por isso, a constante de tempo do circuito montado pode diferir de 58,1 s, e esse valor serve de referência para a comparação com os dados experimentais. Se a montagem usar componentes com valores diferentes dos selecionados, a resistência equivalente e a constante de tempo devem ser recalculadas com os valores montados antes dessa comparação.
 
-### 6.3. Montagem do protótipo
+### <a name="s6-3"></a>6.3. Montagem do protótipo
 
 O circuito RC foi montado em uma protoboard com uma ESP32, um capacitor eletrolítico de 2200 µF e os resistores *R*<sub>1</sub> de 82 kΩ e *R*<sub>2</sub> de 39 kΩ. Os dois resistores compartilham os mesmos nós e, portanto, estão ligados em paralelo. Um lado dessa associação recebe a alimentação nominal de 5 V da ESP32, enquanto o outro se conecta ao terminal positivo do capacitor. O terminal negativo do capacitor retorna ao GND da placa. Essa disposição corresponde aos valores usados no cálculo da Seção 6.2.
 
@@ -2537,7 +2593,7 @@ A montagem foi realizada com a alimentação desligada. Antes de energizar o cir
 
 O grupo aguardou a descarga do capacitor antes de iniciar o ensaio. Em seguida, a tensão residual foi conferida com o multímetro e estava em 0,08 V, valor próximo de 0 V. Somente depois dessa leitura o circuito foi energizado e a coleta começou, com as pontas do instrumento posicionadas nos terminais do capacitor. Em uma nova repetição, a alimentação deve ser desligada, o capacitor deve ser descarregado e a tensão deve ser confirmada novamente próxima de 0 V antes de reiniciar o circuito. Não se deve curto-circuitar diretamente os terminais do capacitor.
 
-### 6.4. Coleta de dados experimentais
+### <a name="s6-4"></a>6.4. Coleta de dados experimentais
 
 A coleta ocorreu em 16 de novembro de 2026 durante uma única carga contínua do capacitor. O tempo foi acompanhado em um cronômetro de celular, e a tensão foi lida em um multímetro Minipa ET-1002 na faixa de tensão contínua, com resolução visual de 0,01 V. Antes da energização, o grupo aguardou a descarga e conferiu a tensão residual de 0,08 V. Essa leitura descreve a condição inicial e não integra os cinquenta pares da série, que começam aos 2,76 s.
 
@@ -2602,7 +2658,7 @@ A Tabela 41 preserva os tempos efetivamente exibidos no cronômetro e as tensõe
 
 A conferência entre a Tabela 41 e o arquivo CSV não encontrou diferenças nos cinquenta pares. Os tempos crescem sem duplicações e as tensões aumentam durante toda a carga. A coluna de observações do arquivo permaneceu vazia porque nenhuma ocorrência foi associada às leituras selecionadas; ainda assim, nenhum ponto foi retirado da série. A primeira leitura não representa o instante zero, e a tensão da fonte não foi medida separadamente durante o ensaio. Essas condições devem ser mantidas na interpretação do gráfico e na comparação com a curva teórica.
 
-### 6.5. Gráfico experimental
+### <a name="s6-5"></a>6.5. Gráfico experimental
 
 A coleta de 16 de novembro de 2026 registrou 50 pares de tempo e tensão durante uma única carga do capacitor, com o circuito do projeto (*R*<sub>1</sub> de 82 kΩ, *R*<sub>2</sub> de 39 kΩ e capacitor de 2200 µF) alimentado pela saída de 5 V da ESP32. A tensão foi lida em um multímetro Minipa ET-1002, com resolução de 0,01 V, e o tempo em um cronômetro de celular. Os 50 pares estão em [dados-carga-rc.csv](outros/circuito-rc/dados-carga-rc.csv), e as condições da coleta em [registro-coleta-carga.md](outros/circuito-rc/registro-coleta-carga.md). A distribuição segue a recomendação do enunciado, com 20 leituras no primeiro minuto, 20 entre 1 e 3 min e 10 entre 3 e 5 min (INSTITUTO DE TECNOLOGIA E LIDERANÇA, 2025).
 
@@ -2616,7 +2672,7 @@ Os pontos sobem rápido no primeiro minuto, de 0,28 V aos 2,76 s para 2,80 V aos
 
 Duas condições da série precisam ser consideradas na comparação com o modelo. A primeira leitura foi feita aos 2,76 s, e não no instante em que a alimentação foi ligada. A última leitura, de 4,31 V aos 295,27 s, fica abaixo dos 5 V nominais da saída da ESP32, e a tensão da fonte não foi medida durante a coleta. Por isso, a tensão final de referência da comparação segue o critério definido antes da coleta em [metodo-interpretacao.md](outros/circuito-rc/metodo-interpretacao.md).
 
-### 6.6. Análise comparativa
+### <a name="s6-6"></a>6.6. Análise comparativa
 
 A curva teórica usa a equação da tensão no capacitor da Seção 6.1.1 com os valores do projeto da Seção 6.2.4. A tensão final é a tensão nominal de 5 V da saída da ESP32 que alimentou o circuito na coleta, e a constante de tempo é a calculada com os componentes selecionados, *R*<sub>1</sub> = 82 kΩ, *R*<sub>2</sub> = 39 kΩ e *C* = 2200 µF.
 
@@ -2647,7 +2703,7 @@ Nos primeiros segundos, os pontos ficam praticamente sobre a curva. A primeira l
 
 As duas curvas têm a mesma forma, com subida rápida no início e aproximação cada vez mais lenta de um valor final. O que muda é esse valor final. A curva teórica se aproxima de 5 V, enquanto os pontos medidos se aproximam de um valor perto de 4,3 V, já que a tensão sobe só 0,18 V nos dez últimos pontos. Por isso, a diferença entre medida e teoria deixa de crescer no fim da coleta. As possíveis causas dessa diferença, como a tensão real da fonte, a tolerância dos componentes e o início da cronometragem, ainda não foram verificadas e ficam para a interpretação dos resultados, que segue o método definido antes da coleta em [metodo-interpretacao.md](outros/circuito-rc/metodo-interpretacao.md).
 
-### 6.7. Interpretação e conclusão
+### <a name="s6-7"></a>6.7. Interpretação e conclusão
 
 Os dados experimentais apresentam o comportamento esperado para a carga de um capacitor: a tensão cresce rapidamente no início e depois se aproxima de um valor final de forma cada vez mais lenta. A alimentação utilizada foi a saída nominal de 5 V da ESP32. Já o valor de 0,08 V medido antes do ensaio corresponde à tensão residual no capacitor após a descarga e não à tensão da fonte. Essa distinção é necessária para interpretar corretamente a condição inicial da coleta.
 
@@ -2686,7 +2742,7 @@ Outras possíveis fontes de diferença incluem a tolerância dos resistores e do
 
 O experimento sustenta o comportamento exponencial previsto para o circuito RC e mostra boa concordância entre a constante de tempo teórica e a estimativa normalizada pelo valor final observado. Entretanto, a tensão medida permaneceu abaixo da curva calculada com 5 V. Assim, a montagem e a coleta confirmam a forma e a escala temporal esperadas para a carga do capacitor, enquanto a diferença na tensão final deve permanecer registrada como limitação do ensaio.
 
-### 6.8. Vídeo demonstrativo
+### <a name="s6-8"></a>6.8. Vídeo demonstrativo
 
 O vídeo demonstrativo reúne o projeto e o cálculo do circuito, a montagem na protoboard, o procedimento de coleta, os pontos experimentais, os gráficos, a comparação com o modelo teórico e a interpretação dos resultados. A gravação tem 4 min 29 s, apresenta a narração sincronizada com as evidências do ensaio e está disponível para leitura por integrantes do domínio institucional do Inteli.
 
