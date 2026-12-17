@@ -268,7 +268,7 @@ O [esquema elétrico v4](assets/prototipo-fisico/esquemas/esquema_eletrico_compl
 
 * **Tela LCD:** o esquema a alimenta com 3,3 V, e a montagem usa o pino 5V (passo 12).
 * **Botões:** o esquema os liga a 5 V, o que pode danificar a placa; ligue-os à linha de 3V3 (passos 28 a 31).
-* **Sensor HC-SR04:** o esquema liga o ECHO direto na placa, o que não serve: o ECHO sai com 5 V. Ligue-o pelo divisor de 1 kΩ e 2 kΩ (passo 38).
+* **Sensor HC-SR04:** o esquema liga o ECHO direto na placa, o que não serve: o ECHO sai com 5 V. Ligue-o só pelo divisor de 1 kΩ e 2 kΩ (passo 38). A montagem real desse divisor ainda não foi confirmada: **sem ela conferida, não conecte o ECHO**.
 
 **Antes de começar**
 
@@ -376,7 +376,7 @@ Os botões são ligados à **linha de 3V3** (passo 6A). **Nunca ligue um botão 
 **Sensor de presença HC-SR04 (item 20)**
 
 37. Ligue o HC-SR04 (item 20): VCC no 5 V, GND no GND e TRIG no GPIO 25.
-38. Ligue o ECHO ao GPIO 26 pelo divisor de tensão previsto, com um resistor de 1 kΩ em série e um de 2 kΩ do GPIO 26 ao GND. Nunca ligue o ECHO direto: ele sai com 5 V e o GPIO 26 aceita no máximo 3,3 V.
+38. **Atenção: a montagem real do divisor de tensão ainda não foi confirmada. Enquanto ela não estiver montada e conferida, não conecte o ECHO ao GPIO 26: deixe o fio do ECHO desligado.** Sem o ECHO, o sensor fica sem uso e a v04 liga as telas depois de 30 s sem eco. Com o divisor montado e conferido, ligue o ECHO ao GPIO 26 por um resistor de 1 kΩ em série e um de 2 kΩ do GPIO 26 ao GND. Nunca ligue o ECHO direto: ele sai com 5 V e o GPIO 26 aceita no máximo 3,3 V.
 
 **Fim da montagem**
 
@@ -443,7 +443,7 @@ Faça a conferência com o **cabo USB desconectado**. Marque cada item depois de
 
 - [ ] Não há fio solto, nem duas pontas de metal encostando uma na outra.
 - [ ] Não há nenhuma fonte de energia ligada ao circuito, nem o cabo USB.
-- [ ] O HC-SR04 está ligado conforme os passos 37 e 38, com o ECHO pelo divisor de tensão.
+- [ ] O HC-SR04 está ligado conforme os passos 37 e 38. O ECHO só está ligado se o divisor de tensão estiver montado e conferido; caso contrário, o fio do ECHO está desligado.
 
 #### 2.5.2. Teste inicial
 
@@ -451,7 +451,7 @@ O programa **v04** precisa estar gravado na placa antes do teste. Para gravar o 
 
 **Como ligar**
 
-1. Com o USB desligado, confira o HC-SR04 ligado conforme os passos 37 e 38, com o ECHO pelo divisor de tensão.
+1. Com o USB desligado, confira o HC-SR04 ligado conforme os passos 37 e 38. O ECHO só pode estar ligado pelo divisor de tensão, já montado e conferido; sem o divisor, o fio do ECHO deve estar desligado.
 2. Ligue o cabo USB na placa e no computador.
 3. No computador, abra o **Monitor Serial** (a janela do programa de gravação que mostra as mensagens da placa) na velocidade de **115200 baud**.
 4. Espere cerca de 10 segundos e compare o que aparece com o resultado esperado.
@@ -529,7 +529,7 @@ O dispositivo vai ficar dentro de uma caixa, o **case**, feita de MDF, uma chapa
 
 *Figura 14: Frente do case de MDF em montagem (foto de 15/12/2026), com o LCD, o OLED, o sensor de presença e os dois botões encaixados. Os três furos dos LEDs estão acima do LCD. Fonte: registro dos autores (2026).*
 
-**O sensor de presença no case.** O sensor de presença continua no protótipo e fica na frente do case, nos dois furos de 16 mm. O sinal ECHO dele sai com 5 V, e o pino GPIO 26 da placa aceita no máximo 3,3 V (item 20 da Tabela 1). O ECHO deve ir ao GPIO 26 pelo divisor de 1 kΩ e 2 kΩ (passo 38). O teste de presença ainda não tem registro.
+**O sensor de presença no case.** O sensor de presença continua no protótipo e fica na frente do case, nos dois furos de 16 mm. O sinal ECHO dele sai com 5 V, e o pino GPIO 26 da placa aceita no máximo 3,3 V (item 20 da Tabela 1). O ECHO só deve ir ao GPIO 26 pelo divisor de 1 kΩ e 2 kΩ (passo 38), e a montagem real desse divisor ainda não foi confirmada: sem ela conferida, o ECHO fica desconectado. O teste de presença ainda não tem registro.
 
 **Cuidados.** A montagem segue a Seção 2.3: com toda a energia desligada e sem fios soltos. Não feche o case com o dispositivo ligado. A entrada do cabo de tomada e a chave ON-OFF fazem parte do projeto, mas a alimentação pela tomada e por bateria ainda não foi testada: continue ligando o dispositivo só pelo cabo USB.
 
