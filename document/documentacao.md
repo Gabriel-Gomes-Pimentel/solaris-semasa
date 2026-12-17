@@ -1210,7 +1210,7 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 <p align="center">Fonte: Autoria própria, com base no firmware, no código de src/servidor e de src/web, na Seção 3.4.2, no Manual de Instruções e nas referências citadas.</p>
 
-&emsp;Na **gravação original** usada nos ensaios, o CT32 registra Adafruit AHTX0 2.0.6. O roteiro indica Arduino IDE 2, o pacote esp32 da Espressif e a placa ESP32 Dev Module. A versão completa do IDE, a versão do pacote esp32 e as versões das outras bibliotecas dessa gravação não foram registradas.
+&emsp;Na **gravação original** usada nos ensaios, o CT22 registra Adafruit AHTX0 2.0.6. O roteiro indica Arduino IDE 2, o pacote esp32 da Espressif e a placa ESP32 Dev Module. A versão completa do IDE, a versão do pacote esp32 e as versões das outras bibliotecas dessa gravação não foram registradas.
 
 &emsp;**Compilação de conferência.** Em 04/12/2026, a v04 compilou para ESP32 Dev Module (esp32:esp32:esp32) com Arduino CLI 1.4.1 e pacote esp32 3.3.11. A conferência usou Adafruit AHTX0 2.0.6, Adafruit BusIO 1.17.4, Adafruit Unified Sensor 1.1.15, Adafruit GFX Library 1.13.0, Adafruit SSD1306 2.5.17, LiquidCrystal I2C 1.1.2, TinyGPSPlus 1.0.3 e PubSubClient 2.8. A LiquidCrystal I2C declarou suporte a AVR e emitiu um aviso durante a compilação para ESP32. Esta conferência foi apenas de compilação. O passo de instalação das bibliotecas consta na Seção 3.1 do [Manual de Instruções](ManualDeInstrucoes.md).
 
@@ -1218,7 +1218,7 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 &emsp;O AHT10 tem dois limites que importam para o uso em refúgios. A faixa normal de umidade vai de 0% a 80%, e a exposição prolongada acima dela pode causar desvio temporário na leitura (ASAIR, [s.d.]). O manual do sensor também restringe o trabalho a temperaturas entre −40 °C e +80 °C (ASAIR, [s.d.]), que é a faixa usada pelo firmware para aceitar uma leitura.
 
-&emsp;O GPS montado é experimental. A configuração principal do protótipo usa o AHT10, o ESP32, o LCD, o OLED, os três LEDs, os dois botões e o cabo micro-USB. O HC-SR04 integra a v04 para controle da interface por presença, com teste físico pendente. A parte online inclui Wi-Fi, broker MQTT, API HTTP, Supabase, dashboard, app e alertas de manutenção. O cadastro da plataforma fornece a localização de cada refúgio (RF011). Quando o GPS tem posição válida, o firmware só a mostra no Monitor Serial. O CT19 registrou a ausência de dados úteis na UART com monitoramento climático mantido, e o grupo relata a execução de CT18 e CT22, mas não preservou as leituras e saídas correspondentes. A precisão de 2,5 m da Tabela 16 é um valor de catálogo, ainda não medido no protótipo. A Figura 13 identifica o bloco do GPS como experimento. Ele só passa à configuração principal se o grupo e o SEMASA decidirem usar a posição medida, por exemplo para conferir o local cadastrado, e se CT18 e CT22 tiverem resultados verificáveis.
+&emsp;O GPS montado é experimental. A configuração principal do protótipo usa o AHT10, o ESP32, o LCD, o OLED, os três LEDs, os dois botões e o cabo micro-USB. O HC-SR04 integra a v04 para controle da interface por presença, com teste físico pendente. A parte online inclui Wi-Fi, broker MQTT, API HTTP, Supabase, dashboard, app e alertas de manutenção. O cadastro da plataforma fornece a localização de cada refúgio (RF011). Quando o GPS tem posição válida, o firmware só a mostra no Monitor Serial. O CT14 registrou a ausência de dados úteis na UART com monitoramento climático mantido. A precisão de 2,5 m da Tabela 16 é um valor de catálogo, ainda não medido no protótipo. A Figura 13 identifica o bloco do GPS como experimento. Ele só passa à configuração principal se o grupo e o SEMASA decidirem usar a posição medida, por exemplo para conferir o local cadastrado, e se houver resultados verificáveis de posição medida.
 
 &emsp;A Tabela 17 resume a informação coletada por sensor, com a unidade, a faixa, a precisão, o intervalo de coleta e o destino de cada dado.
 
@@ -1237,13 +1237,13 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 &emsp;O LCD mostra os valores e o nível em texto. O OLED exibe apenas o rosto. O firmware verifica a presença das telas no barramento I2C e continua a medir e publicar quando uma delas falta.
 
-&emsp;A Figura 4 do Manual de Instruções mostra o botão de envio. Os CT39 e CT40 registram o reinício e o envio pelos botões na v04.
+&emsp;A Figura 4 do Manual de Instruções mostra o botão de envio. Os CT26 e CT27 registram o reinício e o envio pelos botões na v04.
 
 &emsp;A solução não tem atuador. Um atuador age sobre o ambiente, como um ventilador ou uma válvula, e nenhum componente do protótipo altera a temperatura ou a umidade do refúgio. Os LEDs, o LCD e o OLED são saídas do ESP32, mas apenas apresentam informação às pessoas. Por isso, os LEDs estão classificados como sinalização visual, e as telas, como displays. O buzzer, que dava o aviso sonoro, existiu só na simulação da Sprint 1 (Seção 3.4.1) e saiu da solução na Sprint 2, junto com o RF007.
 
 &emsp;A Tabela 16 segue a montagem registrada no Manual de Instruções, e não a BOM da Seção 3.1.7, porque as duas descrevem configurações diferentes. O LCD 16×2, a protoboard, os fios jumper, o cabo USB e a antena não constam da BOM. Já a fonte de 5 V (SEM-201), o módulo step-down LM2596 (SEM-109), e a placa de circuito impresso (SEM-101) estão na BOM, mas não fazem parte da montagem. O módulo LoRa SX1276 (SEM-114) também fica fora da tabela, porque não tem montagem nem código.
 
-&emsp;O dashboard e o app consultam o banco quando o endereço e a chave pública do Supabase estão configurados. Sem essa configuração, usam dados simulados. Os CT36 a CT38 registram leituras físicas e mudanças de estado no dashboard. A exibição de leitura física no app ainda não foi demonstrada.
+&emsp;O dashboard e o app consultam o banco quando o endereço e a chave pública do Supabase estão configurados. Sem essa configuração, usam dados simulados. Os CT23 a CT25 registram leituras físicas e mudanças de estado no dashboard. A exibição de leitura física no app ainda não foi demonstrada.
 
 #### Função do microcontrolador
 
@@ -1253,31 +1253,31 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 | Tarefa | Intervalo | O que acontece | Caso de teste |
 |---|---|---|---|
-| Ciclo de leitura | 2 s | Lê o AHT10, classifica o nível pela RN02, escreve a leitura e a situação do GPS no Monitor Serial e atualiza o LCD e o OLED | CT11 e CT17, executados |
-| Sinalização da falha do sensor | 400 ms | O LED amarelo acende e apaga enquanto a leitura do AHT10 é inválida | CT17, executado |
-| Nova tentativa com o AHT10 | 5 s | Reinicia o sensor enquanto ele não responde | CT17, executado |
-| Presença das telas | 5 s | Procura o LCD e o OLED nos barramentos I2C | CT20, executado |
-| Publicação periódica | 30 s | Publica a última leitura por MQTT, com o broker conectado e o horário sincronizado | CT24, executado |
-| Envio pelo botão | Mínimo de 3 s entre envios | Antecipa a publicação depois que o botão é pressionado | CT27, executado com a v04 |
-| Filtro do botão | 50 ms | Aceita a mudança do botão só depois de uma leitura estável | CT27, executado com a v04 |
-| Reconexão ao Wi-Fi | 10 s | Tenta de novo a rede configurada | CT29, pendente |
-| Reconexão ao broker | 5 s | Tenta de novo a conexão MQTT | CT30, executado |
+| Ciclo de leitura | 2 s | Lê o AHT10, classifica o nível pela RN02, escreve a leitura e a situação do GPS no Monitor Serial e atualiza o LCD e o OLED | CT11 e CT13, executados |
+| Sinalização da falha do sensor | 400 ms | O LED amarelo acende e apaga enquanto a leitura do AHT10 é inválida | CT13, executado |
+| Nova tentativa com o AHT10 | 5 s | Reinicia o sensor enquanto ele não responde | CT13, executado |
+| Presença das telas | 5 s | Procura o LCD e o OLED nos barramentos I2C | CT15, executado |
+| Publicação periódica | 30 s | Publica a última leitura por MQTT, com o broker conectado e o horário sincronizado | CT17, executado |
+| Envio pelo botão | Mínimo de 3 s entre envios | Antecipa a publicação depois que o botão é pressionado | CT19, executado com a v04 |
+| Filtro do botão | 50 ms | Aceita a mudança do botão só depois de uma leitura estável | CT19, executado com a v04 |
+| Reconexão ao Wi-Fi | 10 s | Tenta de novo a rede configurada | sem teste registrado |
+| Reconexão ao broker | 5 s | Tenta de novo a conexão MQTT | CT20, executado |
 | Presença | 100 ms por medição | Três leituras até 100 cm ativam a interface. Sem leitura até 120 cm por 5 s, as saídas de conforto se apagam. O LED amarelo de falha tem prioridade | RF033 e CT-RN32, sem execução registrada |
-| Idade máxima da posição do GPS | 5 s | Uma posição mais antiga deixa de ser aceita | CT22, execução relatada sem coordenadas preservadas |
+| Idade máxima da posição do GPS | 5 s | Uma posição mais antiga deixa de ser aceita | sem teste registrado |
 
 <p align="center">Fonte: Autoria própria, com base nas constantes do firmware sprint-04_esp32_v04 e nos casos de teste das Seções 3.4.2 e 3.4.3.</p>
 
-&emsp;Os intervalos atendem aos dois usos do dispositivo. O ciclo de 2 s mantém as telas e os LEDs atualizados para quem está no refúgio. A publicação a cada 30 s gera duas leituras por minuto, e o botão pode antecipar no máximo uma publicação a cada 3 s, o que soma no máximo 20 mensagens por minuto, o limite do servidor. A medição e a exibição não dependem da rede. Sem Wi-Fi ou sem broker, o laço continua a ler o sensor e a atualizar as saídas conforme o estado de presença, comportamento que o CT30 registrou com o servidor desligado (Seção 3.4.3). Na repetição com a versão sprint-04_esp32_v04, em 30/11, cada tentativa de conexão a um servidor sem resposta parava o laço por cerca de 3 s, e a medição passou a uma a cada 5 s. A v04 passou a limitar essa espera a 1 s, e as medições ficaram a cada 2 a 3 s.
+&emsp;Os intervalos atendem aos dois usos do dispositivo. O ciclo de 2 s mantém as telas e os LEDs atualizados para quem está no refúgio. A publicação a cada 30 s gera duas leituras por minuto, e o botão pode antecipar no máximo uma publicação a cada 3 s, o que soma no máximo 20 mensagens por minuto, o limite do servidor. A medição e a exibição não dependem da rede. Sem Wi-Fi ou sem broker, o laço continua a ler o sensor e a atualizar as saídas conforme o estado de presença, comportamento que o CT20 registrou com o servidor desligado (Seção 3.4.3). Na repetição com a versão sprint-04_esp32_v04, em 30/11, cada tentativa de conexão a um servidor sem resposta parava o laço por cerca de 3 s, e a medição passou a uma a cada 5 s. A v04 passou a limitar essa espera a 1 s, e as medições ficaram a cada 2 a 3 s.
 
 #### Função dos sensores
 
-&emsp;O AHT10 é a fonte do nível de conforto. Na falha, o firmware tenta reiniciar o sensor a cada 5 s. O LED amarelo pisca mesmo sem presença. Com as telas ativas, o LCD mostra FALHA SENSOR e o OLED mostra um rosto com olhos em X (CT32).
+&emsp;O AHT10 é a fonte do nível de conforto. Na falha, o firmware tenta reiniciar o sensor a cada 5 s. O LED amarelo pisca mesmo sem presença. Com as telas ativas, o LCD mostra FALHA SENSOR e o OLED mostra um rosto com olhos em X (CT22).
 
-&emsp;A publicação continua durante a falha do AHT10. A mensagem MQTT segue com a temperatura e a umidade nulas e com o estado operacional *falha_sensor*, para que a plataforma saiba que o dispositivo está ligado, mas sem medição. O CT32, executado em 30/11 com a versão sprint-04_esp32_v04, registrou esse envio e a leitura nula no banco (Seção 3.4.3).
+&emsp;A publicação continua durante a falha do AHT10. A mensagem MQTT segue com a temperatura e a umidade nulas e com o estado operacional *falha_sensor*, para que a plataforma saiba que o dispositivo está ligado, mas sem medição. O CT22, executado em 30/11 com a versão sprint-04_esp32_v04, registrou esse envio e a leitura nula no banco (Seção 3.4.3).
 
 &emsp;O NEO-6M fornece mensagens NMEA pela UART. A v04 indica no Monitor Serial se há dados recentes e posição válida. Uma posição com mais de 5 s deixa de ser aceita. O GPS não entra na classificação nem na telemetria.
 
-&emsp;O CT19 registrou ausência de dados úteis na UART com o monitoramento climático mantido. O grupo relata a execução de CT18 e CT22, mas não preservou as sentenças nem as coordenadas obtidas (Seção 3.4.2). Por isso, não há registro verificável de uma posição válida, e a localização de cada refúgio continua vindo do cadastro na plataforma (RF011).
+&emsp;O CT14 registrou ausência de dados úteis na UART com o monitoramento climático mantido. Por isso, não há registro verificável de uma posição válida, e a localização de cada refúgio continua vindo do cadastro na plataforma (RF011).
 
 &emsp;Em 27 nov. 2026, o repositório recebeu a versão sprint-04_esp32_v04 do firmware, que acrescenta um sensor ultrassônico HC-SR04 nos pinos GPIO 25, de disparo, e GPIO 26, de eco. O sensor mede a distância até o primeiro obstáculo pelo tempo de ida e volta de um pulso de ultrassom de 40 kHz, de 2 cm a 4 m, com precisão de até 3 mm e ângulo de medição de 15°, e é alimentado com 5 V. O fabricante recomenda pelo menos 60 ms entre duas medições (ELECFREAKS, [s.d.]).
 
@@ -1293,18 +1293,18 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 | Situação | LCD, primeira linha | LCD, segunda linha | OLED | LEDs | Caso de teste |
 |---|---|---|---|---|---|
-| Confortável | Temperatura e umidade | CONFORTAVEL | Rosto sorrindo | Verde aceso com presença | Figura 24, CT36 na v04 |
+| Confortável | Temperatura e umidade | CONFORTAVEL | Rosto sorrindo | Verde aceso com presença | Figura 24, CT23 na v04 |
 | Atenção | Temperatura e umidade | ATENCAO | Rosto de boca reta | Amarelo aceso com presença | CT12, versão anterior, OLED e LED |
-| Grave | Temperatura e umidade | GRAVE | Rosto triste | Vermelho aceso com presença | CT14 e CT15 com execução relatada, sem registros preservados |
-| Falha do sensor | T:--.-C U:--% | FALHA SENSOR | Rosto com olhos em X | Amarelo pisca a cada 400 ms | CT32 na v04 |
+| Grave | Temperatura e umidade | GRAVE | Rosto triste | Vermelho aceso com presença | sem teste registrado |
+| Falha do sensor | T:--.-C U:--% | FALHA SENSOR | Rosto com olhos em X | Amarelo pisca a cada 400 ms | CT22 na v04 |
 
 <p align="center">Fonte: Autoria própria, com base no firmware v04 e nas Seções 3.4.2 a 3.4.4.</p>
 
 &emsp;O Monitor Serial registra os botões e a confirmação do broker. Na v04, o OLED é reservado ao rosto de conforto ou falha.
 
-&emsp;As telas e os LEDs funcionam de forma independente. O firmware procura cada tela no barramento I2C a cada 5 s e continua a medir, a acender os LEDs e a publicar quando uma delas falta, como registrou o CT20 com o LCD desconectado (Seção 3.4.2). Já a falha de um LED não é percebida pelo firmware, que só comanda a saída e não mede a corrente do LED. O CT21, que abre o circuito de cada LED para conferir as outras saídas, ainda não foi executado.
+&emsp;As telas e os LEDs funcionam de forma independente. O firmware procura cada tela no barramento I2C a cada 5 s e continua a medir, a acender os LEDs e a publicar quando uma delas falta, como registrou o CT15 com o LCD desconectado (Seção 3.4.2). Já a falha de um LED não é percebida pelo firmware, que só comanda a saída e não mede a corrente do LED.
 
-&emsp;Na v04, displays e LEDs de conforto dependem da presença. O LED amarelo de falha continua piscando sem presença. O CT32 registrou as saídas de falha com o circuito em funcionamento. A detecção de presença precisa de teste próprio.
+&emsp;Na v04, displays e LEDs de conforto dependem da presença. O LED amarelo de falha continua piscando sem presença. O CT22 registrou as saídas de falha com o circuito em funcionamento. A detecção de presença precisa de teste próprio.
 
 &emsp;Hoje, a interface local informa a condição, mas não diz o que a pessoa deve fazer com ela. O LCD mostra o nome do nível, o OLED mostra o rosto e os LEDs mostram a cor, e quem não conhece a escala precisa decidir sozinho se fica, se procura água ou se pede ajuda. A RN04 pede que, nos níveis de atenção e grave, a interface local apresente orientações sobre sombra, hidratação e redução da exposição ao calor, e o RF006, que trata disso no display, continua planejado. O app já mostra uma orientação curta por nível, guardada no pacote compartilhado de src/web, com os textos "Pode ficar aqui.", "Beba água. Fique na sombra." e "Fique em local fresco. Passou mal? Ligue 192." (RN30).
 
@@ -1321,7 +1321,7 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 <p align="center">Fonte: Autoria própria, com base na RN04, na RN06, na RN30, no arquivo src/web/compartilhado/src/regras.ts e na Tabela 19.</p>
 
-&emsp;A proposta não muda o OLED nem os LEDs, que continuam a mostrar o nível pelo rosto e pela cor. Assim, a cor nunca é o único sinal, porque o nome do nível, o rosto e a orientação aparecem juntos. Quando o firmware passar a mostrar a orientação, o CT12, do nível de atenção, e o CT14 e o CT15, do nível grave, precisam registrar também o texto da segunda linha do LCD.
+&emsp;A proposta não muda o OLED nem os LEDs, que continuam a mostrar o nível pelo rosto e pela cor. Assim, a cor nunca é o único sinal, porque o nome do nível, o rosto e a orientação aparecem juntos. Quando o firmware passar a mostrar a orientação, o CT12, do nível de atenção, e os casos do nível grave precisam registrar também o texto da segunda linha do LCD.
 
 #### Broker MQTT
 
@@ -1331,7 +1331,7 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 &emsp;Cada mensagem é conferida antes de ser gravada. O broker aceita até 20 mensagens por minuto de cada dispositivo, com até 512 bytes cada uma. O conteúdo precisa ser um JSON com exatamente os cinco campos do contrato, com o mesmo identificador da conexão e com a data e a hora da coleta acompanhadas do fuso. No estado *em_operacao*, a temperatura precisa estar entre −40 °C e 80 °C e a umidade, entre 0% e 100%, e, no estado *falha_sensor*, os dois valores precisam ser nulos. Uma mensagem fora dessas regras é recusada, e a conexão é fechada. A mensagem aceita é gravada no Supabase, que confere a chave de novo, e o broker responde no tópico de confirmação se a leitura foi registrada ou se já existia, caso em que ela é tratada como duplicada e não é gravada outra vez.
 
-&emsp;O servidor só funciona sem TLS, a camada que cifra a comunicação, quando isso é pedido de forma explícita na configuração, porque sem ela a chave do dispositivo trafega sem proteção. Com os certificados configurados, o MQTT usa a porta 8883 com TLS, e, sem eles, a porta 1883, que foi a usada nos testes na rede local. O CT23 registrou a conexão com credencial válida, e o CT24, oito publicações recebidas e registradas pelo servidor (Seção 3.4.3). A recusa de credencial inválida (CT31) e a publicação da falha do sensor (CT32) foram registradas em 30/11, e a consulta da leitura no banco (CT28) ainda não foi executada.
+&emsp;O servidor só funciona sem TLS, a camada que cifra a comunicação, quando isso é pedido de forma explícita na configuração, porque sem ela a chave do dispositivo trafega sem proteção. Com os certificados configurados, o MQTT usa a porta 8883 com TLS, e, sem eles, a porta 1883, que foi a usada nos testes na rede local. O CT16 registrou a conexão com credencial válida, e o CT17, oito publicações recebidas e registradas pelo servidor (Seção 3.4.3). A recusa de credencial inválida (CT21) e a publicação da falha do sensor (CT22) foram registradas em 30/11, e a consulta direta da leitura no banco ainda não foi executada.
 
 #### Dashboard e app
 
@@ -1339,7 +1339,7 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 &emsp;O dashboard exige login, feito pelo Supabase Auth, o serviço de autenticação do Supabase, que também permite limitar o acesso a cada linha do banco por regras chamadas Row Level Security (SUPABASE, [s.d.]a). O banco do Solaris usa essas regras nas tabelas de refúgios, dispositivos, chaves e leituras. Depois do login, o dashboard mostra os refúgios, a última leitura com data e hora, o histórico, os dispositivos e a manutenção. Cada dispositivo aparece como online, sem comunicação ou com falha de sensor. Ele passa a sem comunicação quando fica mais de duas vezes o intervalo de envio cadastrado sem mandar mensagem, e a leitura desse período deixa de ser mostrada como condição atual (RN05). O cadastro usa 60 s como intervalo padrão, enquanto o firmware publica a cada 30 s, e, com o valor padrão, o dashboard só marca o dispositivo como sem comunicação depois de 2 min sem mensagem. O app não pede login, só consulta o banco e mostra o refúgio mais próximo com o nível de conforto.
 
-&emsp;Cada tela do dashboard informa a origem dos números, com Dados do banco ou Dados simulados. O CT24 registra o caminho do ESP32 até o banco. Os CT36 a CT38 registram leituras físicas no dashboard e a indicação de ausência de comunicação. A exibição de uma leitura física no app continua sem evidência.
+&emsp;Cada tela do dashboard informa a origem dos números, com Dados do banco ou Dados simulados. O CT17 registra o caminho do ESP32 até o banco. Os CT23 a CT25 registram leituras físicas no dashboard e a indicação de ausência de comunicação. A exibição de uma leitura física no app continua sem evidência.
 
 #### Ligações e protocolos
 
@@ -1389,29 +1389,29 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 | Retenção no broker | Desligada | Desligada |
 | Origem do exemplo | Publicação do dispositivo, registrada em 30/11 no Monitor Serial | Confirmação da mesma leitura, registrada no mesmo Monitor Serial |
 
-<p align="center">Fonte: Autoria própria, com base no <a href="outros/evidencias/prototipo-fisico/e2e-v04-sucesso-ct30-serial.txt">Monitor Serial do RC-90</a> vinculado ao CT41, no firmware sprint-04_esp32_v04 e no arquivo src/servidor/mqtt.mjs.</p>
+<p align="center">Fonte: Autoria própria, com base no <a href="outros/evidencias/prototipo-fisico/e2e-v04-sucesso-ct20-serial.txt">Monitor Serial do RC-90</a> vinculado ao CT28, no firmware sprint-04_esp32_v04 e no arquivo src/servidor/mqtt.mjs.</p>
 
-&emsp;A mensagem enviada é um JSON com cinco campos, que são o identificador do dispositivo, a temperatura em graus Celsius e a umidade relativa em porcentagem, com duas casas decimais, a data e a hora da coleta com o fuso e o estado operacional. O exemplo tem 133 bytes, abaixo do espaço de 256 bytes que o firmware reserva para a mensagem e do limite de 512 bytes do broker. Na falha do AHT10, a mensagem mantém o formato. O [Monitor Serial do CT32](outros/evidencias/prototipo-fisico/ct32-v04-repeticao-serial.txt) registrou em 30/11 a temperatura e a umidade nulas e o estado `falha_sensor`: `{"id":"RC-90","temperatura_c":null,"umidade_pct":null,"coletada_em":"2026-11-30T11:20:27-03:00","estado_operacional":"falha_sensor"}`.
+&emsp;A mensagem enviada é um JSON com cinco campos, que são o identificador do dispositivo, a temperatura em graus Celsius e a umidade relativa em porcentagem, com duas casas decimais, a data e a hora da coleta com o fuso e o estado operacional. O exemplo tem 133 bytes, abaixo do espaço de 256 bytes que o firmware reserva para a mensagem e do limite de 512 bytes do broker. Na falha do AHT10, a mensagem mantém o formato. O [Monitor Serial do CT22](outros/evidencias/prototipo-fisico/ct22-v04-repeticao-serial.txt) registrou em 30/11 a temperatura e a umidade nulas e o estado `falha_sensor`: `{"id":"RC-90","temperatura_c":null,"umidade_pct":null,"coletada_em":"2026-11-30T11:20:27-03:00","estado_operacional":"falha_sensor"}`.
 
 &emsp;As duas mensagens usam o QoS 0, o nível de entrega mais simples do MQTT. Nele, a mensagem chega no máximo uma vez, quem recebe não responde e quem envia não tenta de novo (OASIS, 2014). A biblioteca PubSubClient só publica nesse nível (O’LEARY, [s.d.]), e por isso o dispositivo só sabe que a leitura chegou ao banco pela mensagem de confirmação, que o servidor publica depois de gravar. As duas mensagens também saem com a retenção desligada, e o broker não guarda a última mensagem para quem assinar o tópico depois (OASIS, 2014). O broker recusa uma publicação com retenção ligada.
 
-&emsp;A conexão usa um keep alive de 30 s. O ESP32 precisa mandar algum pacote ao broker dentro desse intervalo, e o broker encerra a conexão quando passa uma vez e meia esse tempo, 45 s, sem receber nada (OASIS, 2014). Quando a rede cai, o firmware tenta voltar ao Wi-Fi a cada 10 s e ao broker a cada 5 s, e, na volta, assina de novo o tópico de confirmação. Nesse período, a medição continua e as saídas locais seguem a regra de presença e indicação de falha. As leituras que deixaram de ser publicadas se perdem, porque o firmware guarda só a última leitura e não mantém uma fila de envio. O mesmo acontece quando o broker não consegue gravar no banco, porque ele fecha a conexão e o firmware não reenvia a mensagem recusada. O CT30 registrou a continuidade da informação local com o servidor desligado, e o CT29, da queda do Wi-Fi, ainda não foi executado (Seção 3.4.3). Na v04, o laço ainda para por cerca de 1 s a cada tentativa de conexão a um broker sem resposta.
+&emsp;A conexão usa um keep alive de 30 s. O ESP32 precisa mandar algum pacote ao broker dentro desse intervalo, e o broker encerra a conexão quando passa uma vez e meia esse tempo, 45 s, sem receber nada (OASIS, 2014). Quando a rede cai, o firmware tenta voltar ao Wi-Fi a cada 10 s e ao broker a cada 5 s, e, na volta, assina de novo o tópico de confirmação. Nesse período, a medição continua e as saídas locais seguem a regra de presença e indicação de falha. As leituras que deixaram de ser publicadas se perdem, porque o firmware guarda só a última leitura e não mantém uma fila de envio. O mesmo acontece quando o broker não consegue gravar no banco, porque ele fecha a conexão e o firmware não reenvia a mensagem recusada. O CT20 registrou a continuidade da informação local com o servidor desligado, e a queda do Wi-Fi ainda não foi testada (Seção 3.4.3). Na v04, o laço ainda para por cerca de 1 s a cada tentativa de conexão a um broker sem resposta.
 
 &emsp;A segurança da ligação MQTT no protótipo depende do identificador e da chave enviados na conexão e das regras de tópico descritas na parte Broker MQTT. O firmware abre a conexão com a classe WiFiClient, que não cifra os dados, e por isso não consegue se ligar à porta 8883, que exige TLS, e usa a porta 1883. Nesse modo, a chave do dispositivo e as leituras passam sem proteção pela rede Wi-Fi, e outro equipamento da mesma rede pode lê-las. O broker já aceita TLS na porta 8883 quando tem os certificados, mas o firmware ainda não tem uma versão com cifra, e o uso com TLS ainda não foi testado. A chave e a senha da rede ficam em um arquivo de configuração que o repositório não guarda. Já as ligações do broker com o Supabase e do Supabase com o dashboard e o app usam HTTPS, que cifra a comunicação pela internet.
 
 #### Interação completa, do botão ao dashboard
 
-&emsp;A Tabela 23 reúne evidências de execuções diferentes. O CT27 registrou o acionamento e a publicação antecipada. Os CT36 a CT38 registraram leitura e atualização no dashboard.
+&emsp;A Tabela 23 reúne evidências de execuções diferentes. O CT19 registrou o acionamento e a publicação antecipada. Os CT23 a CT25 registraram leitura e atualização no dashboard.
 
 <p align="center">Tabela 23 – Interação do botão de envio ao dashboard</p>
 
 | Passo | Quem age | O que acontece | Onde se observa | Evidência |
 |---|---|---|---|---|
-| 1 | Pessoa no refúgio | Pressiona o botão de envio. O firmware confirma nível alto no GPIO 27 após 50 ms estáveis | Monitor Serial | CT27 e CT40 |
-| 2 | ESP32 | Solicita publicação antecipada e respeita o intervalo mínimo de 3 s | Monitor Serial | CT27 e CT40 |
-| 3 | ESP32 e broker | O ESP32 publica o JSON no tópico de leituras. O servidor valida e grava no Supabase | Serial, servidor e banco | CT27 e CT41 |
-| 4 | Broker e ESP32 | A confirmação volta pelo tópico do dispositivo | Monitor Serial | CT27 e CT41 |
-| 5 | Dashboard | Consulta o Supabase e atualiza a ficha e o histórico | Painel no modo banco | CT36 a CT38 |
+| 1 | Pessoa no refúgio | Pressiona o botão de envio. O firmware confirma nível alto no GPIO 27 após 50 ms estáveis | Monitor Serial | CT19 e CT27 |
+| 2 | ESP32 | Solicita publicação antecipada e respeita o intervalo mínimo de 3 s | Monitor Serial | CT19 e CT27 |
+| 3 | ESP32 e broker | O ESP32 publica o JSON no tópico de leituras. O servidor valida e grava no Supabase | Serial, servidor e banco | CT19 e CT28 |
+| 4 | Broker e ESP32 | A confirmação volta pelo tópico do dispositivo | Monitor Serial | CT19 e CT28 |
+| 5 | Dashboard | Consulta o Supabase e atualiza a ficha e o histórico | Painel no modo banco | CT23 a CT25 |
 
 <p align="center">Fonte: Autoria própria, com base nas Seções 3.4.3 e 3.4.4.</p>
 
@@ -1424,28 +1424,28 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 | Função | Bloco responsável | Depende de | Situação |
 |---|---|---|---|
 | Medir a temperatura e a umidade | AHT10 | ESP32, que pede a leitura a cada 2 s | Demonstrada no CT11 |
-| Validar a leitura e classificar o nível | ESP32 | AHT10 e faixas da RN02 | Confortável demonstrado no CT11 e atenção no CT12; grave relatado no CT14 e no CT15, sem registros preservados |
-| Mostrar valores no LCD e o nível no LCD e no OLED | LCD e OLED | ESP32 | Demonstrada no CT11 e, na falha do sensor, no CT17 |
-| Sinalizar o nível pela cor | LEDs | ESP32 | Verde no CT11, amarelo no CT12 e pisca da falha no CT17 |
+| Validar a leitura e classificar o nível | ESP32 | AHT10 e faixas da RN02 | Confortável demonstrado no CT11 e atenção no CT12; grave sem registro preservado |
+| Mostrar valores no LCD e o nível no LCD e no OLED | LCD e OLED | ESP32 | Demonstrada no CT11 e, na falha do sensor, no CT13 |
+| Sinalizar o nível pela cor | LEDs | ESP32 | Verde no CT11, amarelo no CT12 e pisca da falha no CT13 |
 | Orientar a pessoa | LCD, pela proposta da Tabela 20 | ESP32 e validação dos textos com o SEMASA | Proposta, fora do firmware |
-| Pedir o envio imediato | Botão de envio | ESP32 e broker | Demonstrado no CT27 e no CT40 |
-| Reiniciar no local | Botão de reinício | ESP32, Wi-Fi e broker | Demonstrado no CT39 |
+| Pedir o envio imediato | Botão de envio | ESP32 e broker | Demonstrado no CT19 e no CT27 |
+| Reiniciar no local | Botão de reinício | ESP32, Wi-Fi e broker | Demonstrado no CT26 |
 | Ativar interface por presença | HC-SR04 e ESP32 | Proteção do ECHO a confirmar | Implementado. RF033 sem teste registrado |
-| Informar a posição | GPS NEO-6M, como experimento | ESP32 | Sem posição válida registrada; CT19 documenta a falta de dados, e CT18 e CT22 têm execução relatada sem coordenadas preservadas |
-| Dar a data e a hora da leitura | ESP32 | Rede Wi-Fi e servidores NTP | Demonstrada no CT24 |
-| Publicar a leitura | ESP32 | Rede Wi-Fi e broker | Demonstrada no CT24 |
-| Identificar o dispositivo e recusar chave inválida | Broker MQTT | Supabase | Demonstrada no CT23 e no CT31 |
-| Validar e gravar a leitura | Broker MQTT | Supabase | Demonstrada na v04 no CT41. CT28 segue pendente no formato originalmente previsto |
-| Confirmar o registro ao dispositivo | Broker MQTT | ESP32, que assina o tópico de confirmação | Recepção registrada no Monitor Serial com a v04 (CT41) |
-| Enviar alerta de manutenção | Servidor | Supabase, Resend e ntfy | CT42 registra abertura e encerramento de chamados, aceitação dos avisos pelos dois serviços e as limitações da entrega de push |
-| Mostrar a última leitura e o histórico à gestão | Dashboard | Supabase e login | Demonstrada nos CT-D06 e CT-D08 do protótipo web e nos CT36 e CT38 com dados físicos (Seção 3.4.4) |
-| Mostrar o status do dispositivo e a manutenção | Dashboard | Supabase e intervalo de envio cadastrado | Demonstrada nos CT-D06 e CT-D07 do protótipo web e no CT37 com o RC-90 físico (Seção 3.4.4) |
+| Informar a posição | GPS NEO-6M, como experimento | ESP32 | Sem posição válida registrada; CT14 documenta a falta de dados |
+| Dar a data e a hora da leitura | ESP32 | Rede Wi-Fi e servidores NTP | Demonstrada no CT17 |
+| Publicar a leitura | ESP32 | Rede Wi-Fi e broker | Demonstrada no CT17 |
+| Identificar o dispositivo e recusar chave inválida | Broker MQTT | Supabase | Demonstrada no CT16 e no CT21 |
+| Validar e gravar a leitura | Broker MQTT | Supabase | Demonstrada na v04 no CT28. A consulta no formato originalmente previsto não foi executada |
+| Confirmar o registro ao dispositivo | Broker MQTT | ESP32, que assina o tópico de confirmação | Recepção registrada no Monitor Serial com a v04 (CT28) |
+| Enviar alerta de manutenção | Servidor | Supabase, Resend e ntfy | CT29 registra abertura e encerramento de chamados, aceitação dos avisos pelos dois serviços e as limitações da entrega de push |
+| Mostrar a última leitura e o histórico à gestão | Dashboard | Supabase e login | Demonstrada nos CT-D06 e CT-D08 do protótipo web e nos CT23 e CT25 com dados físicos (Seção 3.4.4) |
+| Mostrar o status do dispositivo e a manutenção | Dashboard | Supabase e intervalo de envio cadastrado | Demonstrada nos CT-D06 e CT-D07 do protótipo web e no CT24 com o RC-90 físico (Seção 3.4.4) |
 | Mostrar à população o refúgio mais próximo e a condição | App | Supabase | Demonstrada nos casos CT-A04 a CT-A09 do protótipo web, sem leitura do protótipo físico |
-| Levar uma leitura física até as telas | Broker, Supabase, dashboard e app em conjunto | Todos os blocos da rede | Dashboard demonstrado nos CT36–CT38; exibição da leitura física no app ainda sem evidência |
+| Levar uma leitura física até as telas | Broker, Supabase, dashboard e app em conjunto | Todos os blocos da rede | Dashboard demonstrado nos CT23–CT25; exibição da leitura física no app ainda sem evidência |
 
 <p align="center">Fonte: Autoria própria, com base na Figura 13, nas Tabelas 16, 19 e 23 e nos casos de teste das Seções 3.4.2 a 3.4.4.</p>
 
-&emsp;A tabela mostra onde a cadeia está completa e onde ainda falta prova. No dispositivo, a medição, a classificação, a exibição e a publicação têm evidência, e a orientação e a posição GPS válida seguem sem demonstração. Na rede, a leitura física chega ao broker e ao banco. O dashboard mostra leituras físicas nos CT36–CT38; a integração de ponta a ponta com o app ainda precisa ser demonstrada.
+&emsp;A tabela mostra onde a cadeia está completa e onde ainda falta prova. No dispositivo, a medição, a classificação, a exibição e a publicação têm evidência, e a orientação e a posição GPS válida seguem sem demonstração. Na rede, a leitura física chega ao broker e ao banco. O dashboard mostra leituras físicas nos CT23–CT25; a integração de ponta a ponta com o app ainda precisa ser demonstrada.
 
 &emsp;O texto desta seção, a Figura 13 e as Tabelas 16, 21 e 24 descrevem o mesmo conjunto de componentes, com o GPS como experimento e a alimentação pela tomada e pela bateria como prevista e não testada. O vídeo de explicação da arquitetura deve seguir essa mesma configuração e as mesmas limitações.
 
@@ -1465,7 +1465,7 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 | Sprint 3, grupo | Percorrer uma interação completa, da ação do usuário à tela | A interação foi descrita em cinco passos, do aperto do botão de envio até a atualização da ficha no dashboard, cada passo com o caso de teste que o registra | Seção 3.3.6, Tabela 23 |
 | Sprint 3, grupo | Definir como a interface local orienta a pessoa | Foi proposta uma orientação por nível de conforto, separada do que o firmware já mostra. A orientação continua fora do firmware, até a validação dos textos com o SEMASA | Seção 3.3.6, Tabelas 20 e 24 |
 | Sprint 3, grupo | Esclarecer o papel do GPS | O GPS aparece como experimento. Ele não entra na classificação nem na telemetria, e a posição de cada refúgio vem do cadastro na plataforma (RF011) | Seção 3.3.6, Figura 13, Tabela 24 e texto sobre a função dos sensores |
-| Sprint 3, grupo | Deixar explícito o que as interfaces web já usam de leitura física | O dashboard mostra leituras do protótipo físico nos CT36 a CT38. O app usa os dados da plataforma, sem leitura do protótipo físico registrada | Seção 3.3.6, Tabela 24 |
+| Sprint 3, grupo | Deixar explícito o que as interfaces web já usam de leitura física | O dashboard mostra leituras do protótipo físico nos CT23 a CT25. O app usa os dados da plataforma, sem leitura do protótipo físico registrada | Seção 3.3.6, Tabela 24 |
 | Sprint 3, grupo | Dar a cada função um responsável e manter texto, vídeo e diagrama coerentes | Cada função recebeu um bloco responsável, a dependência e a situação. O texto, a Figura 13 e as tabelas descrevem os mesmos componentes e as mesmas limitações | Seção 3.3.6, Tabela 24 |
 | Sprint 3, individual | Mostrar o GPS na arquitetura | O receptor GPS NEO-6M está no diagrama de blocos e na tabela de componentes | Seção 3.3.5, Figura 12, e Seção 3.3.6, Tabela 16 |
 | Sprint 3, individual | Escrever a condição da RN02 com *ou* e citar o RNF03 como requisito de tempo de resposta | A RN02 define o nível grave pela temperatura maior ou igual a 32 °C ou pela umidade abaixo de 30%. O RNF03 aparece como o requisito de comportamento temporal, com o nível no display em até 3 s | Seção 3.3.2, RN02, e Seção 3.3.5, Tabela 14 |
@@ -1495,7 +1495,7 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 &emsp;A alimentação usada em todos os testes é o cabo USB de 5 V, que também grava o firmware e leva as mensagens do Monitor Serial. A alimentação pela tomada e pela bateria aparece tracejada porque segue o esquema elétrico da Seção 3.3.6 e ainda não tem teste registrado. Ela continua na arquitetura final como a configuração prevista para o dispositivo funcionar no refúgio sem um computador ligado a ele.
 
-&emsp;O ESP32 concentra o processamento do dispositivo. Ele lê o AHT10 a cada 2 s, classifica o nível pelas faixas da RN02, controla as saídas conforme a presença, indica a falha do sensor e publica a última leitura a cada 30 s ou pelo botão de envio. A classificação acontece no próprio dispositivo, antes do envio, e por isso a interface local continua a funcionar quando a rede ou o servidor param, como registrou o CT30.
+&emsp;O ESP32 concentra o processamento do dispositivo. Ele lê o AHT10 a cada 2 s, classifica o nível pelas faixas da RN02, controla as saídas conforme a presença, indica a falha do sensor e publica a última leitura a cada 30 s ou pelo botão de envio. A classificação acontece no próprio dispositivo, antes do envio, e por isso a interface local continua a funcionar quando a rede ou o servidor param, como registrou o CT20.
 
 &emsp;A interface local tem três saídas. O LCD 16×2 mostra a temperatura, a umidade e o nome do nível, o OLED mostra o rosto do nível e os LEDs verde, amarelo e vermelho repetem o nível pela cor. Na falha do AHT10, o LCD mostra FALHA SENSOR, o OLED mostra um rosto com olhos em X e o LED amarelo pisca a cada 400 ms. A orientação por nível proposta na Tabela 20 ainda não está no firmware e, por isso, não aparece na Figura 14.
 
@@ -1542,24 +1542,24 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 | Requisito funcional | Bloco responsável na Figura 14 | Evidência registrada na RTM |
 |---|---|---|
-| RF001 Medir temperatura | AHT10, lido pelo ESP32 | Wokwi CT01 e CT09; físico CT11 e CT12, com CT14 e CT16 sem registro preservado; continuidade da leitura no CT19, com CT18 e CT22 sem registro preservado; dashboard CT36 e CT38 |
-| RF002 Medir umidade relativa | AHT10, lido pelo ESP32 | Wokwi CT01 e CT09; físico CT11, com CT13, CT15 e CT16 sem registro preservado; continuidade da leitura no CT19, com CT18 e CT22 sem registro preservado; dashboard CT36 e CT38 |
-| RF003 Detectar falha de leitura do sensor | AHT10, ESP32, LCD, OLED e LEDs | Wokwi CT09 e CT10; físico CT17 e CT32 |
-| RF004 Classificar o conforto térmico | ESP32 | Wokwi CT01 a CT06; físico CT11, no nível confortável, e CT12, no de atenção, com limitação de enquadramento; CT13 a CT16 sem registro preservado |
-| RF005 Exibir as leituras e o nível no local | ESP32, LCD, OLED e LEDs | Wokwi CT01 a CT06, CT09 e CT10; físico CT11, CT12, CT17, CT19 e CT20 |
+| RF001 Medir temperatura | AHT10, lido pelo ESP32 | Wokwi CT01 e CT09; físico CT11 e CT12; continuidade da leitura no CT14; dashboard CT23 e CT25 |
+| RF002 Medir umidade relativa | AHT10, lido pelo ESP32 | Wokwi CT01 e CT09; físico CT11; continuidade da leitura no CT14; dashboard CT23 e CT25 |
+| RF003 Detectar falha de leitura do sensor | AHT10, ESP32, LCD, OLED e LEDs | Wokwi CT09 e CT10; físico CT13 e CT22 |
+| RF004 Classificar o conforto térmico | ESP32 | Wokwi CT01 a CT06; físico CT11, no nível confortável, e CT12, no de atenção, com limitação de enquadramento |
+| RF005 Exibir as leituras e o nível no local | ESP32, LCD, OLED e LEDs | Wokwi CT01 a CT06, CT09 e CT10; físico CT11, CT12, CT13, CT14 e CT15 |
 | RF006 Exibir orientações sobre o calor | LCD, pela proposta da Tabela 20 | Sem evidência, porque a orientação ainda não está no firmware |
-| RF008 Conectar à rede Wi-Fi | ESP32 | CT23; CT29 pendente |
-| RF009 Formatar as leituras para MQTT | ESP32 | CT24 e CT41 |
-| RF010 Publicar as leituras no broker | ESP32, botão de envio e servidor do Solaris | CT24, CT27, CT30, CT36, CT40 e CT41; CT25 parcial |
+| RF008 Conectar à rede Wi-Fi | ESP32 | CT16 |
+| RF009 Formatar as leituras para MQTT | ESP32 | CT17 e CT28 |
+| RF010 Publicar as leituras no broker | ESP32, botão de envio e servidor do Solaris | CT17, CT19, CT20, CT23, CT27 e CT28; CT18 parcial |
 | RF011 Cadastrar devices na plataforma | Dashboard e Supabase | Protótipo web CT-D10 e CT-D11 |
-| RF012 Identificar o device por chave | ESP32, servidor do Solaris, Supabase e dashboard | CT23, CT31 e CT41; casos do banco de 02/12 |
-| RF013 Informar o estado operacional do device | ESP32 | CT24 e CT32 |
+| RF012 Identificar o device por chave | ESP32, servidor do Solaris, Supabase e dashboard | CT16, CT21 e CT28; casos do banco de 02/12 |
+| RF013 Informar o estado operacional do device | ESP32 | CT17 e CT22 |
 | RF014 Controlar o acesso por chave de usuário | Dashboard e Supabase | Protótipo web CT-D01 a CT-D05; casos do banco de 02/12 |
-| RF015 Exibir a última leitura por refúgio | Dashboard | CT36 e CT37; CT38 parcial; protótipo web CT-D06 |
-| RF016 Exibir o histórico em gráficos | Dashboard | CT38 parcial; protótipo web CT-D08 |
-| RF017 Armazenar o histórico de leituras | Servidor do Solaris e Supabase | CT24, CT36 e CT41; CT28 pendente |
-| RF018 Indicar o status de cada device | Dashboard | CT37 e CT42; protótipo web CT-D06 e CT-D07 |
-| RF019 Sinalizar a necessidade de manutenção | Dashboard e alerta de manutenção | CT37 e CT42; protótipo web CT-D07 |
+| RF015 Exibir a última leitura por refúgio | Dashboard | CT23 e CT24; CT25 parcial; protótipo web CT-D06 |
+| RF016 Exibir o histórico em gráficos | Dashboard | CT25 parcial; protótipo web CT-D08 |
+| RF017 Armazenar o histórico de leituras | Servidor do Solaris e Supabase | CT17, CT23 e CT28 |
+| RF018 Indicar o status de cada device | Dashboard | CT24 e CT29; protótipo web CT-D06 e CT-D07 |
+| RF019 Sinalizar a necessidade de manutenção | Dashboard e alerta de manutenção | CT24 e CT29; protótipo web CT-D07 |
 | RF020 a RF025 Ponto de hidratação | Nenhum bloco da Figura 14 | Sem evidência, porque os requisitos estão planejados |
 | RF026 Listar os refúgios por proximidade | App | Protótipo web CT-A01, CT-A02 e CT-A10 |
 | RF027 Usar a localização só no aparelho | App | Protótipo web CT-A10 e CT-A11; teste automático de privacidade |
@@ -1569,15 +1569,15 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 | RF031 Exibir orientações no aplicativo | App | Teste automático dos textos de cada nível |
 | RF032 Indicar quando não há dado atual | App | Protótipo web CT-A07 e CT-A08 |
 | RF033 Ligar a interface local pela presença | HC-SR04 e ESP32 | Sem execução registrada |
-| RF034 Reiniciar o dispositivo no local | Botão de reinício e ESP32 | CT27 e CT39 |
-| RF035 Avisar a manutenção fora do painel | Alerta de manutenção e e-mail e push | CT42 parcial |
+| RF034 Reiniciar o dispositivo no local | Botão de reinício e ESP32 | CT19 e CT26 |
+| RF035 Avisar a manutenção fora do painel | Alerta de manutenção e e-mail e push | CT29 parcial |
 | RF036 Exportar o histórico de leituras | Dashboard | Teste automático da montagem do arquivo CSV; sem caso com leitura física |
 
 <p align="center">Fonte: Autoria própria, com base na Figura 14 e nas Seções 3.3.1 e 3.3.4.</p>
 
 &emsp;Dos 35 requisitos ativos, 29 têm um bloco responsável na Figura 14. Todo bloco atende a pelo menos um requisito, exceto o GPS NEO-6M, mantido como experimento, e os dois blocos de alimentação, que sustentam os demais. Em relação à Tabela 13, quatro blocos novos passaram a responder por requisitos. O HC-SR04 atende o RF033, que liga as telas e os LEDs quando há uma pessoa diante do dispositivo. Os botões atendem o envio imediato do RF010 e o reinício no local do RF034. O alerta de manutenção, com o e-mail e o push, atende o RF035 e completa o RF019, porque o chamado que ele abre é o que a tela Manutenção do dashboard mostra. O Supabase, que a Tabela 13 reunia no bloco Plataforma, guarda o cadastro do RF011, a chave do RF012, o login do RF014 e o histórico do RF017.
 
-&emsp;Alguns requisitos têm bloco, mas ainda não têm evidência completa. O RF001, o RF002 e o RF004 dependem dos casos de fronteira do protótipo físico, do CT13 ao CT16, que não têm leitura nem imagem preservada para conferência. O RF006 depende de o firmware passar a mostrar a orientação da Tabela 20, depois que o SEMASA validar os textos, como pede a RN04. O RF033 está no firmware e não tem execução registrada. O RF008 espera o CT29, da queda do Wi-Fi, o RF017 espera o CT28, de consulta direta ao banco, e o RF035 tem o CT42 parcial, sem captura da entrega no celular. O RF036 só tem o teste automático da montagem do arquivo. Os requisitos do app, do RF026 ao RF032, foram verificados no protótipo web, e a exibição de uma leitura do protótipo físico no app continua sem demonstração.
+&emsp;Alguns requisitos têm bloco, mas ainda não têm evidência completa. O RF001, o RF002 e o RF004 dependem dos casos de fronteira do protótipo físico, que não têm leitura nem imagem preservada para conferência. O RF006 depende de o firmware passar a mostrar a orientação da Tabela 20, depois que o SEMASA validar os textos, como pede a RN04. O RF033 está no firmware e não tem execução registrada. O RF008 não tem teste da queda do Wi-Fi, o RF017 não tem consulta direta ao banco, e o RF035 tem o CT29 parcial, sem captura da entrega no celular. O RF036 só tem o teste automático da montagem do arquivo. Os requisitos do app, do RF026 ao RF032, foram verificados no protótipo web, e a exibição de uma leitura do protótipo físico no app continua sem demonstração.
 
 &emsp;Os requisitos RF020 a RF025, do ponto de hidratação, continuam sem bloco na Figura 14. O TAPI os coloca como funcionalidade complementar, sujeita a estudo de viabilidade (SEMASA, 2026a), e o sensor de vazão YF-S201 que eles pedem está previsto como expansão na BOM (Seção 3.1.7). Se a viabilidade for confirmada, o RF020 a RF023 passam a depender de um bloco de sensor ligado ao ESP32, e o RF024 e o RF025 usam o servidor, o Supabase e o dashboard que já estão na arquitetura final. Para o SEMASA, a Tabela 27 serve de lista de conferência antes da instalação em um refúgio: os requisitos com evidência do protótipo físico podem ser verificados no local, e os demais precisam do teste indicado antes de serem tratados como atendidos.
 
@@ -1589,12 +1589,12 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 | RNF | Decisão da arquitetura final | Resultado medido | Situação |
 |---|---|---|---|
-| RNF01, correção funcional | O ESP32 aplica as faixas da RN02 a cada leitura do AHT10 e não exibe nível quando a leitura é inválida, sem depender da rede, do servidor nem do Supabase. | Níveis corretos nos casos CT01 a CT06 e nenhum nível na falha do sensor (CT09), no Wokwi. Nível confortável (CT11), transição relatada para atenção com limitação de enquadramento (CT12) e nenhum nível na falha do AHT10 (CT17), no protótipo físico. O relato do CT17 descreve uma classificação confortável após uma leitura acima do início da faixa de atenção da RN02 atual, com valores exatos não confirmados e versão do firmware não identificada. | Parcial. Faltam as leituras de fronteira do CT-RN02 com a versão do firmware identificada, o CT12 com a leitura e as saídas no mesmo registro e registros verificáveis dos casos CT13 a CT16 no protótipo físico. |
+| RNF01, correção funcional | O ESP32 aplica as faixas da RN02 a cada leitura do AHT10 e não exibe nível quando a leitura é inválida, sem depender da rede, do servidor nem do Supabase. | Níveis corretos nos casos CT01 a CT06 e nenhum nível na falha do sensor (CT09), no Wokwi. Nível confortável (CT11), transição relatada para atenção com limitação de enquadramento (CT12) e nenhum nível na falha do AHT10 (CT13), no protótipo físico. O relato do CT13 descreve uma classificação confortável após uma leitura acima do início da faixa de atenção da RN02 atual, com valores exatos não confirmados e versão do firmware não identificada. | Parcial. Faltam as leituras de fronteira do CT-RN02 com a versão do firmware identificada, o CT12 com a leitura e as saídas no mesmo registro. |
 | RNF02, usabilidade | O nível aparece em três saídas ligadas ao ESP32: a cor dos LEDs, o nome do nível no LCD 16×2 e o rosto do nível no OLED. O HC-SR04 liga essas saídas quando há uma pessoa a até 1 m, sem que ela toque no dispositivo. | Nada até esta etapa. | Sem resultado. Falta o teste com cinco pessoas nos três níveis, no protótipo físico. |
 | RNF03, eficiência de desempenho | O ESP32 classifica e atualiza o LCD, o OLED e os LEDs no ciclo de 2 s, antes de publicar, e a tela local não espera a rede. Até o painel, a leitura passa pela ligação MQTT com o servidor do Solaris, pela gravação no Supabase e pela ligação HTTPS com o dashboard. O ESP32 só publica depois de acertar o relógio por NTP. | Seis leituras do protótipo físico recebidas pelo servidor até 1 s depois da coleta e uma leitura física exibida no dashboard com a hora do banco, em 02/12. | Parcial. Faltam o tempo local de até 3 s nos casos CT01 a CT06 e o tempo de até 30 s até o painel, medido em 20 envios seguidos. |
-| RNF04, confiabilidade | A medição e a exibição ficam no dispositivo, e a rede só serve ao envio. O ESP32 tenta reconectar o Wi-Fi a cada 10 s e o MQTT a cada 5 s e tenta reiniciar o AHT10 a cada 5 s enquanto ele falha. O alerta de manutenção avisa a gestão quando um dispositivo para de enviar leituras. | Volta das leituras depois da falha do AHT10 (CT17 e, com a versão da Sprint 4, CT32), no protótipo físico. Volta das publicações em até 35 s depois do reinício pelo botão, em 30/11. | Parcial. Faltam o teste de 72 h, os 30 min sem Wi-Fi (CT29) e os três cortes de energia. |
-| RNF05, segurança | A chave de cada dispositivo vai na conexão MQTT, e o servidor do Solaris a confere no Supabase, onde ela fica só como resumo criptográfico. O servidor recusa um endereço IP depois de 10 falhas de autenticação em 5 min e recusa as mensagens de um dispositivo acima de 20 por minuto. O dashboard exige login pelo Supabase Auth, o acesso por perfil fica na Row Level Security e as ligações pela internet usam HTTPS. Nenhum bloco do dispositivo lê dado de quem usa o refúgio. | Recusa de três conexões com chave inválida (CT31). No banco, nos casos de 02/12, chave do device guardada só como hash, hash fora do alcance do perfil de consulta, registro de acessos fora do alcance do app e nenhuma coluna de chave nas visões do dashboard. | Parcial. Faltam os cinco testes completos, e a ligação MQTT ainda não é cifrada. |
-| RNF06, compatibilidade | A ligação entre o ESP32 e o servidor do Solaris usa MQTT 3.1.1, com um tópico de leitura e um de confirmação por dispositivo, e a leitura é um JSON de cinco campos. O servidor valida a mensagem antes de gravá-la no Supabase, que o dashboard e o app consultam. | O CT24 registra a publicação e o recebimento pelo servidor de uma leitura em operação, e o CT32, de uma leitura em falha do sensor. A confirmação do servidor foi recebida na placa em 30/11. | Parcial. Faltam a leitura independente dos dois estados e a exportação do histórico em JSON. A exportação em CSV do RF036 não atende ao critério. |
+| RNF04, confiabilidade | A medição e a exibição ficam no dispositivo, e a rede só serve ao envio. O ESP32 tenta reconectar o Wi-Fi a cada 10 s e o MQTT a cada 5 s e tenta reiniciar o AHT10 a cada 5 s enquanto ele falha. O alerta de manutenção avisa a gestão quando um dispositivo para de enviar leituras. | Volta das leituras depois da falha do AHT10 (CT13 e, com a versão da Sprint 4, CT22), no protótipo físico. Volta das publicações em até 35 s depois do reinício pelo botão, em 30/11. | Parcial. Faltam o teste de 72 h, os 30 min sem Wi-Fi e os três cortes de energia. |
+| RNF05, segurança | A chave de cada dispositivo vai na conexão MQTT, e o servidor do Solaris a confere no Supabase, onde ela fica só como resumo criptográfico. O servidor recusa um endereço IP depois de 10 falhas de autenticação em 5 min e recusa as mensagens de um dispositivo acima de 20 por minuto. O dashboard exige login pelo Supabase Auth, o acesso por perfil fica na Row Level Security e as ligações pela internet usam HTTPS. Nenhum bloco do dispositivo lê dado de quem usa o refúgio. | Recusa de três conexões com chave inválida (CT21). No banco, nos casos de 02/12, chave do device guardada só como hash, hash fora do alcance do perfil de consulta, registro de acessos fora do alcance do app e nenhuma coluna de chave nas visões do dashboard. | Parcial. Faltam os cinco testes completos, e a ligação MQTT ainda não é cifrada. |
+| RNF06, compatibilidade | A ligação entre o ESP32 e o servidor do Solaris usa MQTT 3.1.1, com um tópico de leitura e um de confirmação por dispositivo, e a leitura é um JSON de cinco campos. O servidor valida a mensagem antes de gravá-la no Supabase, que o dashboard e o app consultam. | O CT17 registra a publicação e o recebimento pelo servidor de uma leitura em operação, e o CT22, de uma leitura em falha do sensor. A confirmação do servidor foi recebida na placa em 30/11. | Parcial. Faltam a leitura independente dos dois estados e a exportação do histórico em JSON. A exportação em CSV do RF036 não atende ao critério. |
 | RNF07, manutenibilidade | No firmware, a rede, o broker e a chave ficam no arquivo mqtt_config.h, fora do Git. No servidor, o broker, a API, o alerta, a validação da leitura e o acesso ao banco ficam em arquivos separados. | Nada até esta etapa. | Sem resultado. O ciclo de leitura, o intervalo de envio e as faixas da RN02 continuam no arquivo do firmware, junto com o sensor, os botões e os displays. |
 | RNF08, portabilidade | O mesmo firmware serve a qualquer refúgio, com o identificador, a chave, a rede e o broker no mqtt_config.h. A localização vem do cadastro no painel (RF011), e a chave nova é gerada no dashboard. A alimentação pela tomada e pela bateria está prevista na Figura 14. | Nada até esta etapa. | Sem resultado. Faltam a instalação de um segundo dispositivo seguindo o manual e o uso das duas fontes de alimentação, a tomada e a bateria. |
 
