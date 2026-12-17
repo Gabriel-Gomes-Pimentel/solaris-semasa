@@ -39,7 +39,9 @@ O Solaris é um dispositivo instalado em cada refúgio que mede de forma contín
 
 A solução respeita os limites definidos pelo parceiro: não coleta dados pessoais, não aciona a reposição de água e não substitui os alertas oficiais da Defesa Civil. No protótipo atual, um ESP32 mede o ambiente com o sensor AHT10 e mostra o nível em um display LCD, em um display OLED e em três LEDs, que acendem quando o sensor ultrassônico percebe alguém por perto. As leituras seguem por MQTT ao servidor do Solaris, que as guarda no banco de dados. O painel mostra essas leituras e avisa a manutenção por e-mail e notificação push quando um dispositivo para de enviar dados ou tem falha no sensor. O histórico de lançamentos, mais abaixo, resume o que cada sprint acrescentou, e a documentação completa está em [document/documentacao.md](document/documentacao.md).
 
-<b>Link para o vídeo demonstrativo:</b> será adicionado na entrega final do projeto (Sprint 5).
+<b>Link para o vídeo demonstrativo:</b> <a href="https://drive.google.com/file/d/1o9LwJmja-XkhLnHq3XgKK4eaM0lNWKAo/view?usp=sharing">vídeo do dispositivo e do painel do Solaris</a>
+
+O vídeo foi gravado em 17/12/2026 com o protótipo físico e o firmware sprint-05_esp32_v05, ligado ao refúgio de teste do painel. Ele mostra o dispositivo passando de confortável para atenção e grave, o alerta chegando ao painel e as telas de refúgios, ocorrências, dispositivos, relatório semanal, cadastro e usuários. Para provocar a mudança de nível, o sensor foi aquecido com a mão, e por isso as temperaturas do vídeo não representam um refúgio real. O GPS e o app da população não aparecem no vídeo.
 
 
 ## 📁 Estrutura de pastas
@@ -71,7 +73,7 @@ Visão geral do que há na raiz do projeto:
 ├── src/
 │   ├── README.md              guia dos protótipos: como rodar, instalar o app, regras e testes
 │   ├── firmware/
-│   │   └── versoes/             código do dispositivo, uma pasta por versão (sprint-01_wokwi_v01 a sprint-04_esp32_v04)
+│   │   └── versoes/             código do dispositivo, uma pasta por versão (sprint-01_wokwi_v01 a sprint-05_esp32_v05)
 │   ├── servidor/              servidor do Solaris: broker MQTT, gravação das leituras e aviso de manutenção
 │   ├── banco/                 banco de dados PostgreSQL no Supabase: scripts SQL, migrações, testes e README próprio
 │   └── web/                   protótipos web: app/, dashboard/ e compartilhado/ (e os arquivos do npm)
@@ -103,7 +105,7 @@ O [Manual de Instruções](document/ManualDeInstrucoes.md) explica como montar o
 
 ### Firmware do dispositivo (ESP32)
 
-O firmware fica em `src/firmware/versoes/`, uma pasta por versão. A versão entregue é a `sprint-04_esp32_v04`. Para compilar e gravar:
+O firmware fica em `src/firmware/versoes/`, uma pasta por versão. A versão entregue é a `sprint-05_esp32_v05`, que tem a mesma montagem da v04 e calcula o nível pelo índice de calor da RN02. Para compilar e gravar:
 
 1. Instale o **Arduino IDE 2** (ou o `arduino-cli`).
 2. Instale o pacote de placas **esp32**, da Espressif Systems (testado com a **3.3.12**), e escolha a placa **ESP32 Dev Module** (`esp32:esp32:esp32`).
@@ -124,7 +126,7 @@ O firmware fica em `src/firmware/versoes/`, uma pasta por versão. A versão ent
 Com o `arduino-cli`, a verificação é:
 
 ```bash
-arduino-cli compile --fqbn esp32:esp32:esp32 src/firmware/versoes/sprint-04_esp32_v04
+arduino-cli compile --fqbn esp32:esp32:esp32 src/firmware/versoes/sprint-05_esp32_v05
 ```
 
 As outras versões compilam do mesmo jeito, com as mesmas bibliotecas (a v02 não usa a PubSubClient). A `sprint-01_wokwi_v01` é do simulador Wokwi: ela lê um sensor DHT22 e pede a biblioteca "DHT sensor library for ESPx" (versão testada 1.19.0, de beegee_tokyo), que fornece o `DHTesp.h`, além da LiquidCrystal I2C. O passo a passo com figuras (instalação do IDE, driver USB e gravação) está na Seção 3 do [Manual de Instruções](document/ManualDeInstrucoes.md).
@@ -150,6 +152,9 @@ O servidor (`src/servidor`) recebe as leituras por MQTT, grava no banco e avisa 
 
 ## 🗃 Histórico de lançamentos
 
+* 0.5.0 - 17/12/2026 (Sprint 5)
+    * Firmware sprint-05_esp32_v05, com a mesma montagem da v04 e o nível de conforto calculado pelo índice de calor do NWS: atenção a partir de 80 °F (26,7 °C) e grave a partir de 90 °F (32,2 °C).
+    * Vídeo demonstrativo do dispositivo e do painel, com o link no início deste README.
 * 0.4.0 - 05/12/2026 (Sprint 4)
     * Protótipo físico online com o firmware sprint-04_esp32_v04: sensor AHT10, sensor ultrassônico HC-SR04, que acende as telas e os LEDs quando alguém se aproxima, display LCD 16x2, display OLED, três LEDs de nível, botão de envio imediato, botão de reinício e GPS NEO-6M, com a situação mostrada no Monitor Serial.
     * Servidor e broker MQTT do grupo, com a confirmação de cada leitura para a placa, e aviso de manutenção por e-mail e notificação push quando um dispositivo fica sem comunicação ou com falha no sensor.
