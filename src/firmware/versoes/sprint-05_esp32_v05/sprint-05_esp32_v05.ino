@@ -78,6 +78,9 @@
 #define INTERVALO_LEITURA_ULTRASSOM_MS 100
 #define INTERVALO_IMPRESSAO_ULTRASSOM_MS 1500
 #define TIMEOUT_ECO_ULTRASSOM_US 7000UL
+// Salvaguarda: sem nenhum eco por este tempo desde a partida, assume sensor ausente e liga as telas.
+// shortcut: não distingue ECHO desconectado de caminho livre à frente; por isso só vale enquanto nenhum eco chegar. Ao primeiro eco, a presença volta a valer.
+#define TEMPO_SEM_ECO_PARA_AUSENTE_MS 30000UL
 #define AMOSTRAS_PARA_DETECTAR_PRESENCA 3
 #define TEMPO_DEBOUNCE_BOTAO_MS 50
 
@@ -142,8 +145,7 @@ class BotaoComDebounce {
     unsigned long instanteMudancaMs = 0;
 
   public:
-    // Configura o pino com pull-down interno, coerente com o botão ativo em HIGH,
-    // e registra o estado inicial.
+    // Configura o pino com pull-up interno e registra o estado inicial.
     // Parâmetro: numeroPino, o GPIO onde o botão está ligado.
     void iniciar(uint8_t numeroPino) {
       pino = numeroPino;
@@ -197,6 +199,9 @@ uint8_t leiturasConsecutivasParaLigar = 0;
 unsigned long instanteUltimaPresencaValidaMs = 0;
 unsigned long instanteUltimaLeituraUltrassomMs = 0;
 unsigned long instanteUltimaImpressaoUltrassomMs = 0;
+unsigned long instanteInicioSensorMs = 0;
+bool ecoJaRecebido = false;
+bool modoSemSensorDePresenca = false;
 
 uint8_t enderecoI2CDoLCD = 0;
 uint8_t enderecoI2CDoOLED = 0;
@@ -791,6 +796,9 @@ void atualizarPresencaEEstadoDasTelas() {
 
   instanteUltimaLeituraUltrassomMs = millis();
   const float distanciaCm = medirDistanciaUltrassomCm();
+  if (isfinite(distanciaCm)) {
+    ecoJaRecebido = true;
+  }
   if (millis() - instanteUltimaImpressaoUltrassomMs >= INTERVALO_IMPRESSAO_ULTRASSOM_MS) {
     instanteUltimaImpressaoUltrassomMs = millis();
     Serial.println();
@@ -812,6 +820,17 @@ void atualizarPresencaEEstadoDasTelas() {
     Serial.print("Displays: ");
     Serial.println(telasLigadasPorPresenca ? "LIGADOS" : "DESLIGADOS");
     Serial.println("-----------------------------");
+  }
+
+  // Salvaguarda: sem eco algum por TEMPO_SEM_ECO_PARA_AUSENTE_MS, as telas ligam e ficam ligadas até o primeiro eco.
+  if (!ecoJaRecebido && !modoSemSensorDePresenca &&
+      millis() - instanteInicioSensorMs >= TEMPO_SEM_ECO_PARA_AUSENTE_MS) {
+    modoSemSensorDePresenca = true;
+    definirTelasLigadas(true);
+    Serial.println("Sem eco do sensor de presenca: displays ligados por padrao.");
+  }
+  if (modoSemSensorDePresenca && !ecoJaRecebido) {
+    return;
   }
 
   if (!telasLigadasPorPresenca) {
@@ -1127,8 +1146,10 @@ void executarCicloDeLeitura() {
 // Configura TRIG como saída e ECHO como entrada do sensor ultrassônico.
 void iniciarSensorUltrassonico() {
   pinMode(PIN_ULTRASSOM_TRIG, OUTPUT);
-  pinMode(PIN_ULTRASSOM_ECHO, INPUT);
+  // INPUT_PULLDOWN: com o ECHO desconectado, a linha fica em LOW e não gera pulsos falsos.
+  pinMode(PIN_ULTRASSOM_ECHO, INPUT_PULLDOWN);
   digitalWrite(PIN_ULTRASSOM_TRIG, LOW);
+  instanteInicioSensorMs = millis();
   instanteUltimaLeituraUltrassomMs = millis() - INTERVALO_LEITURA_ULTRASSOM_MS;
   instanteUltimaImpressaoUltrassomMs = millis() - INTERVALO_IMPRESSAO_ULTRASSOM_MS;
 }
