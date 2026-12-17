@@ -1,4 +1,4 @@
-# Execução do zero seguindo o README (card #303)
+# Execução do zero seguindo o README
 
 Conferência de que uma pessoa de fora consegue rodar o projeto só com o README, numa cópia nova do repositório. Feita em 15/12/2026 por Vito Giuliano Martins Pinheiro, no Windows 11, com Node.js 24.13.0, npm 11.12.1, Arduino CLI 1.5.1 e pacote esp32 3.3.12.
 
@@ -28,7 +28,7 @@ Resultado: 239 pacotes instalados em 12 s, sem erro. O npm avisou de 4 vulnerabi
 
 Diferença para o README: os servidores foram iniciados chamando o Vite direto, com `--open false` (para não abrir outra janela), em vez de `npm run dashboard` e `npm run app`. O script do README roda o mesmo Vite no mesmo pacote. Não rodei `npm test`, `npm run tipos` nem `npm run build` na cópia nova.
 
-Em 16/12/2026, com a `dev` mesclada nesta branch, rodei os três em `src/web/compartilhado`, `src/web/dashboard` e `src/web/app`, mas **numa cópia que reaproveita o `node_modules` já instalado, e não numa instalação nova**: checagem de tipos sem erro; 72 testes no compartilhado, 143 no dashboard e 39 no app passaram; o build do dashboard (4,2 s) e do app (1,2 s) terminou sem erro. Ficam de fora o `npm run testar` do banco e os scripts que usam o `.env`, porque falam com o banco real.
+Em 16/12/2026, com o código atualizado, rodei os três em `src/web/compartilhado`, `src/web/dashboard` e `src/web/app`, mas **numa cópia que reaproveita o `node_modules` já instalado, e não numa instalação nova**: checagem de tipos sem erro; 72 testes no compartilhado, 143 no dashboard e 39 no app passaram; o build do dashboard (4,2 s) e do app (1,2 s) terminou sem erro. Ficam de fora o `npm run testar` do banco e os scripts que usam o `.env`, porque falam com o banco real.
 
 ## 3. Firmware, sem o `mqtt_config.h`
 
@@ -45,7 +45,7 @@ Bibliotecas instaladas na máquina: Adafruit AHTX0 2.0.6, Adafruit BusIO 1.17.4,
 | `sprint-04_esp32_v04` | Compilou (de novo depois da mudança de 15/12, abaixo) | 466.393 bytes (35%) |
 | `sprint-01_wokwi_v01` | **Não compilou sem a biblioteca do sensor:** `DHTesp.h: No such file or directory`. Compilou em 16/12 depois de instalar a "DHT sensor library for ESPx" 1.19.0 | 309.859 bytes (23%) |
 
-Em 15/12/2026 a `dev` recebeu uma alteração no `sprint-04_esp32_v04.ino` (commit `85740c9`): uma salvaguarda que liga as telas se o sensor de presença não der nenhum eco em 30 s, e o pino ECHO passou a `INPUT_PULLDOWN`. Recompilei a v04 na `dev` atualizada, sem o `mqtt_config.h`: sem erro, 466.393 bytes de programa (35%) e 34.032 bytes de memória dinâmica (10%). Não gravei na placa.
+Em 15/12/2026 houve uma alteração no `sprint-04_esp32_v04.ino` (commit `85740c9`): uma salvaguarda que liga as telas se o sensor de presença não der nenhum eco em 30 s, e o pino ECHO passou a `INPUT_PULLDOWN`. Recompilei a v04 atualizada, sem o `mqtt_config.h`: sem erro, 466.393 bytes de programa (35%) e 34.032 bytes de memória dinâmica (10%). Não gravei na placa.
 
 Sem o `mqtt_config.h`, a v03 e a v04 usam valores vazios e compilam, mas ficam com o MQTT desligado. A v01 foi feita para o simulador Wokwi e usa a biblioteca `DHTesp` ("DHT sensor library for ESPx"), que não é instalada para as outras versões. Na primeira conferência não instalei a biblioteca. Em 16/12/2026 instalei a "DHT sensor library for ESPx" 1.19.0 (`arduino-cli lib install`) e a v01 compilou sem erro: 309.859 bytes de programa (23%) e 23.880 bytes de memória dinâmica (7%). Também compilei a v05, sem erro: 466.205 bytes (35%). Não gravei nenhuma na placa.
 
