@@ -34,7 +34,7 @@
 | 05/12/2026 | #274, #109 | Registro das versões da compilação de conferência na visão de tecnologia, separado da gravação original da v04. |
 | 05/12/2026 | #274, #109 | Alinhamento dos CT36 a CT42 com a RTM e revisão das evidências de recuperação do RC-90 e do alerta de manutenção. |
 | 05/12/2026 | #274, #109 | Reavaliação dos CT36 a CT42 com a leitura do banco, o código do painel e os limites das evidências existentes. |
-| 04/12/2026 | #274, #109 | Identificação da versão do diagnóstico na Figura 26 e dos dados simulados da Figura 33. |
+| 04/12/2026 | #274, #109 | Identificação da versão do diagnóstico na Figura 26 e dos dados simulados da Figura 40. |
 | 04/12/2026 | #274, #109 | Inclusão do vídeo adicional do CT27, com os limites do que a gravação permite confirmar. |
 | 04/12/2026 | #274, #109 | Atualização do vídeo do CT25 e distinção entre a gravação atual e o trecho anterior do Monitor Serial. |
 | 04/12/2026 | #274, #109 | Conferência da Figura 13, da rastreabilidade e dos exemplos MQTT da v04 com os registros de teste. |
@@ -766,7 +766,7 @@ Os requisitos RF014 a RF019, o RF035 e o RF036 tratam do dashboard em nuvem e da
 | RF017 | Armazenar o histórico de leituras | A plataforma deve armazenar cada leitura recebida, associada ao device e à data e hora da coleta, e mantê-la disponível para consulta durante o período de retenção configurado. Uma leitura dentro desse período deve aparecer no histórico do refúgio no dashboard. | Alta | Implementado no servidor/banco; CT24 confirma registros no servidor e CT28 de consulta direta ao banco pendente |
 | RF018 | Indicar o status de cada device | O dashboard deve exibir o status de cada device, que pode ser online, sem comunicação ou com falha de sensor. O critério de cada status segue a Seção 3.3.2. | Média | Implementado no protótipo web. O CT37 confirma a interrupção e a retomada no dashboard, sem registro do instante do religamento. |
 | RF019 | Sinalizar a necessidade de manutenção | O dashboard deve destacar os devices com falha de sensor ou sem comunicação, para que a equipe de manutenção saiba quais pontos verificar. | Média | Implementado (protótipo web) |
-| RF035 | Avisar a manutenção fora do painel | A plataforma deve abrir um chamado de manutenção e avisar a equipe por e-mail e por notificação no celular quando um dispositivo ativo passar a sem comunicação ou a com falha de sensor, com o refúgio, o motivo e o horário. O critério de cada aviso segue a Seção 3.3.2. | Média | Implementado no servidor. O CT42 ficou parcial: abertura e encerramento do chamado e aceite dos canais estão registrados. A entrega ao celular foi relatada pelo executor e segue sem captura. A falha do AHT10 foi exercitada no mesmo ensaio, conforme o registro #256. |
+| RF035 | Avisar a manutenção fora do painel | A plataforma deve abrir um chamado de manutenção e avisar a equipe por e-mail e por notificação no celular quando um dispositivo ativo passar a sem comunicação ou a com falha de sensor, com o refúgio, o motivo e o horário. O critério de cada aviso segue a Seção 3.3.2. | Média | Implementado no servidor. O CT42 ficou parcial: abertura e encerramento do chamado e aceite dos canais estão registrados. A entrega ao celular foi relatada pelo executor e segue sem captura. A falha do AHT10 foi exercitada no mesmo ensaio, conforme o registro do ensaio. |
 | RF036 | Exportar o histórico de leituras | O dashboard deve permitir baixar em um arquivo CSV o histórico de leituras de um refúgio no período escolhido, com a data, a hora, a temperatura, a umidade e o estado do sensor de cada leitura. | Baixa | Implementado (protótipo web), com teste automático da montagem do arquivo; nenhum caso de teste executado com leituras do protótipo físico |
 
 Os requisitos RF020 a RF025 tratam do ponto de hidratação, uma funcionalidade complementar.
@@ -885,7 +885,7 @@ As faixas provisórias da RN02, as metas de tempo, disponibilidade e usabilidade
 
 ### <a name="s3-3-4"></a>3.3.4. Matriz de Rastreabilidade (RTM) (sprints 1 a 5)
 
-A matriz relaciona as personas da Seção 3.2.1 aos requisitos funcionais, às regras de negócio e aos casos especificados no [planejamento de testes](outros/planejamento-rn-rtm.md). Os casos CT-RN verificam diretamente cada regra de negócio, enquanto os casos CT-RF complementam os comportamentos funcionais que não são totalmente cobertos por uma RN isolada. No protótipo Wokwi, CT01, CT03, CT07 e CT09 têm capturas nas Figuras 17 a 20; CT02, CT04, CT05, CT06, CT08 e CT10 têm resultados registrados no Monitor Serial na Seção 3.4.1. CT07 e CT08 documentam a versão da Sprint 1, que ainda incluía aviso sonoro. Os CTs físicos CT11–CT22 complementam o rastreamento na Sprint 2; CT23–CT35 descrevem a integração MQTT e suas condições de falha na Sprint 3; CT36–CT38 registram a integração das leituras físicas com o dashboard; e CT41–CT42 registram a confirmação de publicação e o alerta de dispositivo sem comunicação. Há evidências de execução física para CT11, CT12, CT17, CT19 e CT20 na Seção 3.4.2; CT13–CT16, CT18 e CT21–CT22 têm execução relatada pelo grupo, mas sem registros preservados. A matriz também mantém visível a lacuna de rastreabilidade do GPS, que está no escopo, mas ainda não tem RF específico para posição ou diagnóstico do receptor. A matriz identifica as evidências disponíveis: CT23, CT24, CT27, CT30 e CT32 passaram; CT31 passou para a recusa da chave, com a conferência visual das telas pendente; e CT25 passou parcialmente. A chegada da confirmação ao ESP32 foi registrada no Monitor Serial em 30/11, com a versão sprint-04_esp32_v04. Na Seção 3.4.4, o CT36 passou com amostras distintas no LCD e na captura do dashboard, sem Monitor Serial. O CT37 passou com limitação: as capturas confirmam a ausência e a retomada da comunicação, mas o instante do religamento não foi registrado. O CT38 ficou parcial porque a atualização sem recarga manual foi relatada, mas não demonstrada. Os CT39 e CT40 passaram nos ensaios dos botões. O CT41 passou com confirmações registradas. O CT42 ficou parcial: há evidência do chamado e do aceite do envio, e a entrega ao celular foi relatada pelo executor, sem captura. Os demais casos continuam conforme os status registrados nas respectivas tabelas. Os requisitos não funcionais da Seção 3.3.3 aparecem em uma segunda tabela, cada um com o caso CT-RNF que verifica sua métrica. Os requisitos do aplicativo (RF026 a RF032) e os do dashboard já presentes no protótipo web (RF011, RF014, RF015, RF016, RF018 e RF019) têm como evidência os casos automatizados CT-A e CT-D, descritos em [casos-de-teste.md](outros/evidencias/prototipo-web/casos-de-teste.md). O RF007 e a RN15, retirados na Sprint 2 junto com o aviso sonoro, não aparecem na matriz, e o caso CT-RN15 também saiu do planejamento de testes. Na Sprint 4, a matriz ganhou o RF033 a RF036, ligados às RN32 a RN34 e aos casos CT-RN32 a CT-RN34 do planejamento de testes, e as linhas do dashboard passaram a citar as leituras do protótipo físico exibidas em 02/12. As novas User Stories, da US-12 à US-17, estão ligadas aos seus requisitos no [índice das novas User Stories](outros/indice-novas-user-stories.md).
+A matriz relaciona as personas da Seção 3.2.1 aos requisitos funcionais, às regras de negócio e aos casos especificados no [planejamento de testes](outros/planejamento-rn-rtm.md). Os casos CT-RN verificam diretamente cada regra de negócio, enquanto os casos CT-RF complementam os comportamentos funcionais que não são totalmente cobertos por uma RN isolada. No protótipo Wokwi, CT01, CT03, CT07 e CT09 têm capturas nas Figuras 17 a 20; CT02, CT04, CT05, CT06, CT08 e CT10 têm resultados registrados no Monitor Serial na Seção 3.4.1. CT07 e CT08 documentam a versão da Sprint 1, que ainda incluía aviso sonoro. Os CTs físicos CT11–CT22 complementam o rastreamento na Sprint 2; CT23–CT35 descrevem a integração MQTT e suas condições de falha na Sprint 3; CT36–CT38 registram a integração das leituras físicas com o dashboard; e CT41–CT42 registram a confirmação de publicação e o alerta de dispositivo sem comunicação. Há evidências de execução física para CT11, CT12, CT17, CT19 e CT20 na Seção 3.4.2; CT13–CT16, CT18 e CT21–CT22 têm execução relatada pelo grupo, mas sem registros preservados. A matriz também mantém visível a lacuna de rastreabilidade do GPS, que está no escopo, mas ainda não tem RF específico para posição ou diagnóstico do receptor. A matriz identifica as evidências disponíveis: CT23, CT24, CT27, CT30 e CT32 passaram; CT31 passou para a recusa da chave, com a conferência visual das telas pendente; e CT25 passou parcialmente. A chegada da confirmação ao ESP32 foi registrada no Monitor Serial em 30/11, com a versão sprint-04_esp32_v04. Na Seção 3.4.4, o CT36 passou em 02/12 com amostras distintas no LCD e na captura do dashboard, sem Monitor Serial, e em 16/12 com o Serial, o servidor, o LCD, o painel e o app no mesmo ensaio. O CT37 passou: em 16/12, a ausência de comunicação e a retomada foram registradas com os horários do Serial e do servidor. O CT38 ficou parcial porque a atualização sem recarga manual foi relatada, mas não demonstrada. Os CT39 e CT40 passaram nos ensaios dos botões. O CT41 passou com confirmações registradas. O CT42 ficou parcial: há evidência do chamado e do aceite do envio, e a entrega ao celular foi relatada pelo executor, sem captura. Os demais casos continuam conforme os status registrados nas respectivas tabelas. Os requisitos não funcionais da Seção 3.3.3 aparecem em uma segunda tabela, cada um com o caso CT-RNF que verifica sua métrica. Os requisitos do aplicativo (RF026 a RF032) e os do dashboard já presentes no protótipo web (RF011, RF014, RF015, RF016, RF018 e RF019) têm como evidência os casos automatizados CT-A e CT-D, descritos em [casos-de-teste.md](outros/evidencias/prototipo-web/casos-de-teste.md). O RF007 e a RN15, retirados na Sprint 2 junto com o aviso sonoro, não aparecem na matriz, e o caso CT-RN15 também saiu do planejamento de testes. Na Sprint 4, a matriz ganhou o RF033 a RF036, ligados às RN32 a RN34 e aos casos CT-RN32 a CT-RN34 do planejamento de testes, e as linhas do dashboard passaram a citar as leituras do protótipo físico exibidas em 02/12. As novas User Stories, da US-12 à US-17, estão ligadas aos seus requisitos no [índice das novas User Stories](outros/indice-novas-user-stories.md).
 
 | Persona | RF | RN aplicável | Caso de Teste | Evidência ou status da evidência |
 |---------|----|-------------|---------------|---------------------------------|
@@ -897,13 +897,13 @@ A matriz relaciona as personas da Seção 3.2.1 aos requisitos funcionais, às r
 | Dona Cida | RF006 | RN04, RN06 e RN21 | CT-RN04, CT-RN06 e CT-RN21 | Planejada. O display do protótipo físico ainda não exibe orientações, e a orientação no aplicativo é tratada no RF031. Sem evidência disponível. |
 | Dona Cida e Willy Moussa | RF008 | RN20 | CT-RN20 e CT23; CT29 | Firmware implementa conexão e reconexão; CT23 passou com credencial válida. CT29, queda do Wi-Fi, pendente. |
 | Willy Moussa e Alice Nunes | RF009 | RN08, RN09, RN16 e RN18 | CT-RN08, CT-RN09, CT-RN16 e CT-RN18; CT24 e CT41 | Firmware formata a mensagem MQTT; CT24 passou com oito publicações registradas no servidor. No CT41, três publicações foram gravadas e confirmadas (Seção 3.4.4). |
-| Willy Moussa e Alice Nunes | RF010 | RN20, RN24 e RN33 | CT-RN20, CT-RN24, CT-RN33 e CT-RF010; CT24, CT25, CT27, CT30, CT36, CT40 e CT41 | CT24 e CT30 passaram; CT25 permanece parcial por limitações do enquadramento; CT27, envio antecipado solicitado pelo botão, passou em 30/11 com a versão sprint-04_esp32_v04. No CT36, a captura do dashboard corresponde à leitura do banco das 10:37:30 e a foto do LCD registra uma amostra anterior, das 10:27. Não há registro no Monitor Serial. CT40 registra os apertos repetidos e o intervalo mínimo de 3 s entre envios. CT41 registra a publicação periódica gravada e confirmada à placa (Seção 3.4.4). |
+| Willy Moussa e Alice Nunes | RF010 | RN20, RN24 e RN33 | CT-RN20, CT-RN24, CT-RN33 e CT-RF010; CT24, CT25, CT27, CT30, CT36, CT40 e CT41 | CT24 e CT30 passaram; CT25 permanece parcial por limitações do enquadramento; CT27, envio antecipado solicitado pelo botão, passou em 30/11 com a versão sprint-04_esp32_v04. No CT36, em 02/12, a captura do dashboard corresponde à leitura do banco das 10:37:30 e a foto do LCD registra uma amostra anterior, das 10:27; em 16/12, a leitura das 18:06:27 coincide no Serial, no servidor, no app e no LCD. Não há registro no Monitor Serial. CT40 registra os apertos repetidos e o intervalo mínimo de 3 s entre envios. CT41 registra a publicação periódica gravada e confirmada à placa (Seção 3.4.4). |
 | Alice Nunes e Willy Moussa | RF011 | RN07, RN12 e RN29 | CT-RN07, CT-RN12 e CT-RN29 | Planejada para a Sprint 3 na plataforma. Protótipo web: cadastro com coordenadas em CT-D10 e CT-D11 ([casos de teste](outros/evidencias/prototipo-web/casos-de-teste.md)). |
 | Alice Nunes e Willy Moussa | RF012 | RN07, RN16 e RN21 | CT-RN07, CT-RN16 e CT-RN21; CT23, CT31 e CT41 | Servidor local valida as credenciais; CT23 passou com credencial válida, e CT31 passou para a recusa de credencial inválida, com a conferência visual das telas pendente. Os casos do banco de 02/12 conferem que a chave é guardada só como hash. No CT41, a credencial do RC-90 foi aceita antes das publicações. |
 | Willy Moussa e Alice Nunes | RF013 | RN08, RN09, RN11 e RN17 | CT-RN08, CT-RN09, CT-RN11 e CT-RN17; CT24 e CT32 | CT24 passou para operação normal, e CT32, para a publicação da falha do sensor. |
 | Alice Nunes | RF014 | RN12 e RN21 | CT-RN12 e CT-RN21 | Os casos do banco de 02/12 conferem as permissões dos perfis de consulta e de administração ([casos do banco](outros/evidencias/banco/casos-de-teste.md)). Protótipo web: login, recusa de credencial e sessão expirada em CT-D01 a CT-D05 ([casos de teste](outros/evidencias/prototipo-web/casos-de-teste.md)). |
 | Alice Nunes | RF015 | RN05, RN17, RN20 e RN24 | CT-RN05, CT-RN17, CT-RN20 e CT-RN24; CT36–CT38 | Em 02/12, uma leitura do RC-90 apareceu no dashboard com a mesma data e hora do banco, e a marca de desatualizada foi conferida com a placa desligada ([registro das leituras reais](outros/evidencias/prototipo-fisico/dashboard-257-leituras-reais.md)). O CT36 mostra uma leitura física atual no dashboard. O CT37 mostra leitura desatualizada durante a interrupção e leitura atual depois da retomada. O CT38 confirma mudanças nos valores, com atualização sem recarga relatada pelo executor. Protótipo web: última leitura e marca de desatualizada em CT-D06 ([casos de teste](outros/evidencias/prototipo-web/casos-de-teste.md)). Evidências dos CT36–CT38 na Seção 3.4.4. |
-| Alice Nunes | RF016 | RN10 | CT-RN10 e CT-RF016; CT38 | Em 02/12, o histórico do dashboard mostrou as leituras do dia do RC-90 ([registro das leituras reais](outros/evidencias/prototipo-fisico/dashboard-257-leituras-reais.md)). O CT38 mostra leituras físicas no histórico do RC-90. A atualização sem recarga foi relatada pelo executor. Evidência na Seção 3.4.4. Protótipo web: histórico por período em CT-D08 ([casos de teste](outros/evidencias/prototipo-web/casos-de-teste.md)). |
+| Alice Nunes | RF016 | RN10 | CT-RN10 e CT-RF016; CT38 | Em 02/12, o histórico do dashboard mostrou as leituras do dia do RC-90 ([registro das leituras reais](outros/evidencias/prototipo-fisico/dashboard-257-leituras-reais.md)). O CT38 mostra leituras físicas no histórico do RC-90. A atualização sem recarga foi relatada pelo executor e vista na apresentação ao SEMASA, sem captura. Evidência na Seção 3.4.4. Protótipo web: histórico por período em CT-D08 ([casos de teste](outros/evidencias/prototipo-web/casos-de-teste.md)). |
 | Alice Nunes | RF017 | RN10, RN16 e RN20 | CT-RN10, CT-RN16 e CT-RN20; CT24, CT28, CT36 e CT41 | O servidor local registra as mensagens no banco; CT24 passou para recebimento no servidor. CT36 confirma a leitura no banco e sua exibição no dashboard. A consulta direta ao banco prevista no CT28 permanece pendente, embora as leituras dos testes de 30/11 e 02/12 tenham sido conferidas no banco. No CT41, o banco guardou as três leituras com os valores do Monitor Serial. |
 | Alice Nunes e Willy Moussa | RF018 | RN05, RN11, RN17 e RN24 | CT-RN05, CT-RN11, CT-RN17 e CT-RN24; CT37 e CT42 | O CT37 confirma perda de comunicação às 13:02 e retomada no dashboard às 13:04, sem registro do instante do religamento (Seção 3.4.4). Os CT-D06 e CT-D07 cobrem os estados sem comunicação e falha de sensor no protótipo web. O CT42 registra também a abertura do chamado e o aceite dos canais de aviso. |
 | Willy Moussa e Alice Nunes | RF019 | RN11, RN17 e RN34 | CT-RN11, CT-RN17 e CT-RN34; CT37 e CT42 | Em 02/12, a tela Manutenção mostrou o chamado automático do RC-90 sem comunicação e o retirou depois do encerramento ([registro do alerta](outros/evidencias/alerta/teste-alerta-automatico-2026-12-02.md)). CT37 registra o destaque de sem comunicação com o RC-90 desligado; evidência na Seção 3.4.4. No CT42, o chamado apareceu na tela Manutenção com prioridade alta e saiu depois da volta. Protótipo web: destaque dos devices com problema em CT-D07 ([casos de teste](outros/evidencias/prototipo-web/casos-de-teste.md)).
@@ -955,9 +955,9 @@ Cada CT físico pode ser rastreado de volta aos requisitos que ele verifica. CT1
 | CT20 | RF005 | Não se aplica | Vídeo [CT20](assets/prototipo-fisico/videos/CT-20.mp4): LCD desconectado da placa; OLED e LEDs funcionando; Serial exibe `LCD nao encontrado em 0x27 ou 0x3F.`. |
 | CT21 | RF005 | Não se aplica | Execução e resultado esperado relatados pelo grupo; sem leituras ou imagens preservadas para conferência. |
 | CT22 | RF001, RF002, RF004 e RF005 para a continuidade do monitoramento; GPS sem RF específico | Não se aplica | Execução e resultado esperado relatados pelo grupo; sem coordenadas ou imagens preservadas para conferência. RF de localização a formalizar. |
-| CT36 | RF001, RF002, RF009, RF010, RF015 e RF017 | RN01, RN05 e RN24 | Passou com limitação: o banco confirma 24,7 °C e 66,3% às 10:37:30, mostrados na captura do painel como 10:37; a foto do LCD é de outra leitura, às 10:27. Monitor Serial indisponível. Seção 3.4.4, registro e capturas do card #257. |
-| CT37 | RF015, RF018 e RF019 | RN05, RN11 e RN24 | Passou com limitação: as capturas do mesmo ensaio mostram sem comunicação às 13:02 e retomada de leitura às 13:04. O instante do religamento não foi registrado. Seção 3.4.4 e evidências dos cards #256 e #257. |
-| CT38 | RF001, RF002, RF015 e RF016 | RN01, RN03 e RN24 | Parcial: o banco e as capturas comprovam leituras variáveis e histórico, mas não demonstram que a tela se atualizou sem recarga manual. Seção 3.4.4, registro e capturas do card #257. |
+| CT36 | RF001, RF002, RF009, RF010, RF015 e RF017 | RN01, RN05 e RN24 | Passou: em 16/12 a publicação das 18:06:27 (24,5 °C e 68%) aparece no Monitor Serial, no log do servidor, no app e no LCD, ao lado do painel. Em 02/12, o banco confirmou 24,7 °C e 66,3% às 10:37:30, sem Serial e com o LCD de outra leitura. Seções 3.4.4 e 3.4.5. |
+| CT37 | RF015, RF018 e RF019 | RN05, RN11 e RN24 | Passou: em 16/12, com o USB desligado, o painel mostrou Sem comunicação às 18:04 (última leitura às 17:54), e a placa voltou a conectar às 18:05:57 e a publicar às 18:06:27, com Serial e log do servidor. Seções 3.4.4 e 3.4.5. |
+| CT38 | RF001, RF002, RF015 e RF016 | RN01, RN03 e RN24 | Parcial: o banco e as capturas comprovam leituras variáveis e histórico, mas não demonstram, em captura, que a tela se atualizou sem recarga manual. A atualização foi vista na apresentação ao SEMASA. Seção 3.4.4, registro e capturas do ensaio. |
 | CT39 | RF034 | RN33 | Passou: o botão do GPIO 14 reiniciou o ESP32 uma vez por acionamento, inclusive quando segurado; a placa reconectou ao Wi-Fi e ao broker e voltou a publicar. Seção 3.4.4 e registro dos botões de 30/11. |
 | CT40 | RF010 | RN24 e RN33 | Passou: dois apertos rápidos geraram duas publicações separadas por pelo menos 3 s; manter o botão pressionado gerou uma publicação. Seção 3.4.4 e registro dos botões de 30/11. |
 | CT41 | RF009, RF010, RF012 e RF017 | RN08 e RN24 | Passou em 30/11: três publicações gravadas no banco e confirmadas à placa. [Registro](outros/evidencias/prototipo-fisico/ponta-a-ponta-v04.md) e Seção 3.4.4. |
@@ -1116,7 +1116,7 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 | LEDs de 5 mm verde, amarelo e vermelho | Repetem o nível em cores. O verde acende no nível confortável, o amarelo no de atenção e o vermelho no grave. Quando a leitura do AHT10 falha, o amarelo pisca a cada 400 ms. Cada LED é ligado a uma saída digital do ESP32, nos pinos GPIO 4 (verde), 2 (amarelo) e 15 (vermelho). | Sinalização visual |
 | Resistores de 220 Ω | Limitam a corrente de cada LED, com um resistor em série por LED, para proteger o LED e a saída do ESP32. | Componente passivo |
 | Botões de envio e reinício | Entradas digitais, acionadas com 3,3 V, com pull-down interno e filtro de 50 ms. O GPIO 27 solicita publicação antecipada, com mínimo de 3 s entre envios. O GPIO 14 reinicia o ESP32. | Entradas digitais |
-| HC-SR04 | Mede distância pelo tempo do eco para controlar a interface local (RF033 e RN32). TRIG no GPIO 25. ECHO previsto no GPIO 26. A proteção do sinal de 5 V precisa de confirmação em bancada. | Sensor digital |
+| HC-SR04 | Mede distância pelo tempo do eco para controlar a interface local (RF033 e RN32). TRIG no GPIO 25. ECHO no GPIO 26. A proteção do sinal de 5 V precisa de confirmação em bancada. | Sensor digital |
 | Cabo micro-USB | Alimenta a placa com 5 V a partir do computador, grava o firmware e leva as mensagens do Monitor Serial, a 115200 baud. É a alimentação usada nos testes registrados. | Alimentação e comunicação serial |
 | Alimentação pela tomada e pela bateria | Arranjo previsto com fonte de 5 V, conector DC, duas células 18650, regulador de 5 V, diodo, X801 e chave ON-OFF. A comutação e a identificação da fonte e do diodo precisam de conferência. Os ensaios documentados usam USB. | Alimentação prevista |
 | Protoboard e fios jumper | Sustentam e ligam os componentes sem solda. São cerca de 20 fios, dos tipos macho-macho e macho-fêmea. | Montagem |
@@ -1273,7 +1273,7 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 | AHT10 e ESP32 | Com fio | I2C a 100 kHz, com o ESP32 no comando da troca | GPIO 22 (SDA) e GPIO 23 (SCL), endereço 0x38 | O pedido de medição, do ESP32 para o sensor, e a temperatura e a umidade, do sensor para o ESP32, a cada 2 s |
 | GPS NEO-6M para o ESP32 | Com fio | UART a 9600 baud, com 8 bits de dados, sem paridade e com 1 bit de parada | Saída do módulo no GPIO 19, que recebe no ESP32, e entrada do módulo no GPIO 18, que transmite no ESP32 | Mensagens de texto NMEA com a posição e a situação do receptor, lidas de forma contínua |
 | Botões de envio e reinício para o ESP32 | Com fio | Entrada digital com pull-down interno | GPIO 27 e 14. Botões acionados com 3,3 V | Nível alto quando pressionado, estável por 50 ms |
-| HC-SR04 e ESP32 | Com fio | Pulso digital de disparo e retorno do eco | TRIG no GPIO 25. ECHO previsto no GPIO 26, com proteção a confirmar | O firmware mede a duração do eco e estima a distância |
+| HC-SR04 e ESP32 | Com fio | Pulso digital de disparo e retorno do eco | TRIG no GPIO 25. ECHO no GPIO 26, com proteção a confirmar | O firmware mede a duração do eco e estima a distância |
 | Cabo micro-USB e ESP32 | Com fio | USB, com a comunicação serial do Monitor Serial a 115200 baud | Conector micro-USB da placa | 5 V do computador, a gravação do firmware e as mensagens do Monitor Serial |
 | ESP32 para o LCD 16×2 | Com fio | I2C a 100 kHz, no mesmo barramento do AHT10 | GPIO 22 e GPIO 23, endereço 0x27 ou 0x3F | Os caracteres das duas linhas da tela, a cada 2 s |
 | ESP32 para o OLED SSD1306 | Com fio | I2C a 100 kHz, no segundo barramento do ESP32 | GPIO 16 (SDA) e GPIO 17 (SCL), endereço 0x3C ou 0x3D | A imagem inteira da tela, a cada 2 s |
@@ -1294,7 +1294,7 @@ A Figura 12 apresenta a arquitetura da solução em blocos. No dispositivo, os s
 
 &emsp;A UART liga dois equipamentos por dois fios, um para cada sentido, sem fio de relógio, e por isso os dois lados precisam combinar a mesma velocidade e o mesmo formato. O ESP32 tem três interfaces UART (ESPRESSIF SYSTEMS, 2026). O firmware usa a UART2 para o GPS, a 9600 baud, com 8 bits de dados, sem bit de paridade e com 1 bit de parada, e a UART0 para o Monitor Serial, a 115200 baud, pelo cabo USB. No GPS, o fio de saída do módulo vai ao pino de entrada do ESP32, e o contrário. Só o sentido do GPS para o ESP32 carrega dados, porque o firmware não envia comandos ao módulo.
 
-&emsp;Os dois botões são lidos em nível alto quando pressionados. Os LEDs também são acionados em nível alto. O firmware envia um pulso de 10 µs no TRIG e mede o tempo do eco. A ligação física do ECHO depende de confirmação da proteção de nível.
+&emsp;Os dois botões são lidos em nível alto quando pressionados. Os LEDs também são acionados em nível alto. O firmware envia um pulso de 10 µs no TRIG e mede o tempo do eco. O sensor está ligado na bancada (confirmação da equipe em 16/12/2026), e a proteção de nível do ECHO ainda precisa de confirmação.
 
 &emsp;Na parte sem fio, o ESP32 entra na rede Wi-Fi como cliente de um ponto de acesso e não cria uma rede própria. Depois de conectado, pede a data e a hora aos servidores pool.ntp.org e time.google.com, com o fuso de Brasília, e só publica depois que o relógio está acertado, porque cada leitura leva a data e a hora da coleta. Em seguida, abre uma conexão TCP com o broker e usa o MQTT 3.1.1. Nesse protocolo, quem envia publica a mensagem em um tópico, que é um nome de canal, e o broker a entrega a quem assinou esse tópico (OASIS, 2014). O ESP32 publica no tópico de leituras e assina o tópico de confirmação, e os dois levam o identificador do próprio dispositivo. A Tabela 20 mostra uma mensagem de cada sentido.
 
@@ -1841,13 +1841,13 @@ O [trecho do Monitor Serial](outros/evidencias/prototipo-fisico/ct25-serial.txt)
 
 | CT | Configuração do ambiente | Ação do usuário | Resposta esperada do sistema | RF e RN | Resultado observado e evidência |
 |---|---|---|---|---|---|
-| CT36 | Configuração da Tabela 33, com o ESP32 conectado ao broker e o dashboard no modo banco. | Manter o protótipo publicando e consultar no dashboard a leitura mais recente do RC-90; comparar o horário com o banco e os valores com o LCD. | A leitura física deve ser gravada e exibida no dashboard com seu horário, estado atual e valores compatíveis com o LCD após arredondamento. O histórico deve incluir a leitura. | RF001, RF002, RF009, RF010, RF015 e RF017; RN01, RN05 e RN24. | **Passou com limitação:** a consulta somente de leitura ao banco encontrou 24,7 °C e 66,3% coletados e recebidos às 10:37:30 de 02/12. A Figura 25 mostra esses valores e “10:37” no cartão. No código, esse horário do cartão vem de `coletada_em`, formatado até o minuto; o cabeçalho “Atualizado às” usa `AGORA`, obtido do banco, e não indica recebimento nem horário de captura. A foto do LCD mostra outra amostra: 24,3 °C e 60% às 10:27, compatível com a leitura do banco desse horário, mas não é comparação simultânea com a captura das 10:37. O Monitor Serial não estava disponível. Evidência: [registro do teste](outros/evidencias/prototipo-fisico/dashboard-257-leituras-reais.md), [LCD da placa](outros/evidencias/prototipo-fisico/dashboard-257-lcd-da-placa.jpg), [detalhe do refúgio](outros/evidencias/prototipo-fisico/dashboard-257-detalhe-do-refugio.jpg) e consulta ao banco em 05/12/2026. |
-| CT37 | Configuração da Tabela 33, com o RC-90 online e uma leitura recente registrada. | Desligar a placa após a última publicação, aguardar cerca de 2 min e consultar o status do dispositivo e a última leitura no dashboard; depois religar a placa. | Sem novas mensagens, o dashboard deve indicar ausência de comunicação e marcar a última leitura como desatualizada, sem apresentá-la como atual. Depois de uma nova publicação, o estado deve voltar a online e a leitura deve voltar a ser atual. | RF015, RF018 e RF019; RN05, RN11 e RN24. | **Passou com limitação:** em 02/12, a ficha do RC-90 às 13:02 mostra ausência de comunicação e indica a última leitura das 13:00 como antiga. A [ficha após a retomada](outros/evidencias/prototipo-fisico/dashboard-257-dispositivo-rc90-online.jpg) mostra leitura recente às 13:04 e o [painel às 13:05](outros/evidencias/prototipo-fisico/dashboard-257-grafico-de-hoje.jpg) já mostra leitura atual. O [histórico do card #257](#vinculo-ct37-e-ct42) vincula essas capturas ao desligamento usado no #256. O instante em que a placa foi religada não foi registrado. |
-| CT38 | Configuração da Tabela 33, com o AHT10 enviando leituras periódicas e o dashboard aberto na ficha ou no histórico do RC-90. | Aproximar a mão do sensor para alterar a condição ao redor e acompanhar o painel por 10 min, sem recarregar manualmente a página. | As novas leituras devem chegar ao banco e atualizar automaticamente os valores e o horário no dashboard; o histórico deve refletir as novas amostras sem unir intervalos longos sem dados como se houvesse medição contínua. | RF001, RF002, RF015 e RF016; RN01, RN03 e RN24. | **Parcial:** a consulta ao banco confirma leituras variáveis no período, inclusive 24,7 °C e 66,3% às 10:37:30, e as capturas mostram valores e histórico. O registro relata mudança no painel sem recarga, mas as imagens estáticas não demonstram a sequência de atualização nem excluem recarga manual. A resposta à mão próxima do sensor também é uma observação do executor, não isolada pelas evidências disponíveis. Evidência: [registro do teste](outros/evidencias/prototipo-fisico/dashboard-257-leituras-reais.md), [gráfico do histórico](outros/evidencias/prototipo-fisico/dashboard-257-historico-grafico.jpg), [gráfico de hoje](outros/evidencias/prototipo-fisico/dashboard-257-grafico-de-hoje.jpg) e consulta ao banco. |
+| CT36 | Configuração da Tabela 33, com o ESP32 conectado ao broker e o dashboard no modo banco. | Manter o protótipo publicando e consultar no dashboard a leitura mais recente do RC-90; comparar o horário com o banco e os valores com o LCD. | A leitura física deve ser gravada e exibida no dashboard com seu horário, estado atual e valores compatíveis com o LCD após arredondamento. O histórico deve incluir a leitura. | RF001, RF002, RF009, RF010, RF015 e RF017; RN01, RN05 e RN24. | **Passou:** a consulta somente de leitura ao banco encontrou 24,7 °C e 66,3% coletados e recebidos às 10:37:30 de 02/12. A Figura 25 mostra esses valores e “10:37” no cartão. No código, esse horário do cartão vem de `coletada_em`, formatado até o minuto; o cabeçalho “Atualizado às” usa `AGORA`, obtido do banco, e não indica recebimento nem horário de captura. A foto do LCD mostra outra amostra: 24,3 °C e 60% às 10:27, compatível com a leitura do banco desse horário, mas não é comparação simultânea com a captura das 10:37. O Monitor Serial não estava disponível. Evidência: [registro do teste](outros/evidencias/prototipo-fisico/dashboard-257-leituras-reais.md), [LCD da placa](outros/evidencias/prototipo-fisico/dashboard-257-lcd-da-placa.jpg), [detalhe do refúgio](outros/evidencias/prototipo-fisico/dashboard-257-detalhe-do-refugio.jpg) e consulta ao banco em 05/12/2026. Em 16/12/2026 o ensaio foi repetido com o Monitor Serial, o servidor, o painel, o app e o LCD ao mesmo tempo: a publicação das 18:06:27 (24,53 °C e 67,66%) aparece no Serial, com a confirmação do servidor, e no app como 24,5 °C e 68% às 18:06; o painel mostrou Confortável com a última leitura às 18:05, e a foto do protótipo mostra o LCD em 24,5 °C e 68% ao lado do painel. Evidência: [foto](<outros/evidencias/prototipo-fisico/teste-16-12-confortavel-painel-e-prototipo.jpg>), [Monitor Serial](outros/evidencias/prototipo-fisico/teste-16-12-serial.txt) e [log do servidor](outros/evidencias/prototipo-fisico/teste-16-12-servidor.txt). |
+| CT37 | Configuração da Tabela 33, com o RC-90 online e uma leitura recente registrada. | Desligar a placa após a última publicação, aguardar cerca de 2 min e consultar o status do dispositivo e a última leitura no dashboard; depois religar a placa. | Sem novas mensagens, o dashboard deve indicar ausência de comunicação e marcar a última leitura como desatualizada, sem apresentá-la como atual. Depois de uma nova publicação, o estado deve voltar a online e a leitura deve voltar a ser atual. | RF015, RF018 e RF019; RN05, RN11 e RN24. | **Passou:** em 02/12, a ficha do RC-90 às 13:02 mostra ausência de comunicação e indica a última leitura das 13:00 como antiga. A [ficha após a retomada](outros/evidencias/prototipo-fisico/dashboard-257-dispositivo-rc90-online.jpg) mostra leitura recente às 13:04 e o [painel às 13:05](outros/evidencias/prototipo-fisico/dashboard-257-grafico-de-hoje.jpg) já mostra leitura atual. O [histórico do ensaio](#vinculo-ct37-e-ct42) vincula essas capturas ao desligamento usado no ensaio. O instante em que a placa foi religada não foi registrado em 02/12. Em 16/12/2026, com o cabo USB desligado, o painel mostrou Sem comunicação às 18:04, com a última leitura às 17:54 (o servidor registra a última leitura às 17:54:30). A placa religada conectou ao broker às 18:05:57, depois de 7 tentativas com código -2, e voltou a publicar às 18:06:27. O app, com a placa desligada, mostra Sem dado recente e a última leitura às 18:12. Evidência: [foto do painel](<outros/evidencias/prototipo-fisico/teste-16-12-sem-comunicacao-painel-e-prototipo.jpg>), [app](<outros/evidencias/prototipo-fisico/teste-16-12-app-confortavel-grave-e-sem-dado.jpg>), [Monitor Serial](outros/evidencias/prototipo-fisico/teste-16-12-serial.txt) e [log do servidor](outros/evidencias/prototipo-fisico/teste-16-12-servidor.txt). |
+| CT38 | Configuração da Tabela 33, com o AHT10 enviando leituras periódicas e o dashboard aberto na ficha ou no histórico do RC-90. | Aproximar a mão do sensor para alterar a condição ao redor e acompanhar o painel por 10 min, sem recarregar manualmente a página. | As novas leituras devem chegar ao banco e atualizar automaticamente os valores e o horário no dashboard; o histórico deve refletir as novas amostras sem unir intervalos longos sem dados como se houvesse medição contínua. | RF001, RF002, RF015 e RF016; RN01, RN03 e RN24. | **Parcial:** a consulta ao banco confirma leituras variáveis no período, inclusive 24,7 °C e 66,3% às 10:37:30, e as capturas mostram valores e histórico. O registro relata mudança no painel sem recarga, mas as imagens estáticas não demonstram a sequência de atualização nem excluem recarga manual. A atualização sem recarregar a página também foi vista na apresentação ao SEMASA, sem captura. A resposta à mão próxima do sensor também é uma observação do executor, não isolada pelas evidências disponíveis. Em 16/12/2026, as leituras subiram de 24,5 °C (18:06) até um pico de 38,9 °C às 18:08:45: o painel mostrou 34,1 °C em Grave, o LCD 37,9 °C e o app 37,6 °C, cada um com o horário da sua leitura. As imagens ainda não provam que a tela se atualizou sem recarga manual. Evidência: [foto em Grave](<outros/evidencias/prototipo-fisico/teste-16-12-grave-painel-e-prototipo.jpg>), [app](outros/evidencias/prototipo-fisico/teste-16-12-app-confortavel-grave-e-sem-dado.jpg) e [Monitor Serial](outros/evidencias/prototipo-fisico/teste-16-12-serial.txt). Evidência de 02/12: [registro do teste](outros/evidencias/prototipo-fisico/dashboard-257-leituras-reais.md), [gráfico do histórico](outros/evidencias/prototipo-fisico/dashboard-257-historico-grafico.jpg), [gráfico de hoje](outros/evidencias/prototipo-fisico/dashboard-257-grafico-de-hoje.jpg) e consulta ao banco. |
 
 #### Diagramas de sequência UML
 
-&emsp;Os diagramas representam o fluxo esperado. No primeiro, o CT36 comprova a exibição de uma leitura do banco e o CT38 confirma a variação dos valores. A atualização sem recarga manual é relato do executor. O segundo mostra como o painel deve sinalizar a interrupção e apresentar uma nova leitura quando a placa voltar. As notas marcam o que foi observado.
+&emsp;Os diagramas representam o fluxo esperado. No primeiro, o CT36 comprova a exibição de uma leitura do banco e o CT38 confirma a variação dos valores. A atualização sem recarga manual é relato do executor e foi vista na apresentação ao SEMASA. O segundo mostra como o painel deve sinalizar a interrupção e apresentar uma nova leitura quando a placa voltar. As notas marcam o que foi observado.
 
 ```mermaid
 sequenceDiagram
@@ -1866,7 +1866,7 @@ sequenceDiagram
         Banco-->>Dashboard: Leitura recente e histórico
         Dashboard-->>Operador: Exibe valores, horário e status
     end
-    Note over Dashboard: CT36 tem captura da amostra atual. CT38 não registra a sequência sem recarga.
+    Note over Dashboard: CT36 tem captura da amostra atual. CT38 não tem captura da sequência sem recarga, vista na apresentação ao SEMASA.
 ```
 
 ```mermaid
@@ -2088,8 +2088,166 @@ sequenceDiagram
 
 ### <a name="s3-4-5"></a>3.4.5. Protótipo Final do Projeto (sprint 5)	
 
-_Registre as situações de uso do sistema revisadas utilizando a modelagem UML para descrever os fluxos de teste. <br>
-Também inclua figuras da versão final do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo._
+&emsp;Esta seção apresenta o protótipo na versão final. Ela começa pelos pontos que os professores levantaram sobre o protótipo nas Sprints 3 e 4, para mostrar o que já foi respondido e o que ainda falta. A Tabela 36 traz cada ponto, a entrega em que ele foi feito, a situação em 15/12/2026 e onde está a resposta. "Atendido" quer dizer que há registro; "parcial", que o registro cobre só uma parte; e "pendente", que ainda não há registro. Os pontos que dependem de nova montagem ou de novo ensaio na placa não foram atendidos na Sprint 5, porque a montagem final estava sendo soldada e não houve tempo para ajustar e testar. Cada um traz o motivo e a melhoria futura, que alimenta as recomendações da Seção 5.
+
+<p align="center">Tabela 36 – Pontos dos professores sobre o protótipo e situação de cada um</p>
+
+| Ponto levantado | Origem | Situação | Resposta ou o que falta |
+|---|---|---|---|
+| Implementar o filtro físico do botão e documentar a montagem | Sprint 3 | Pendente | A montagem final não tem filtro físico nos botões, e não houve tempo para acrescentá-lo. O firmware faz só o filtro por software de 50 ms (RN33). Melhoria futura: filtro RC no pino de cada botão, com teste e registro da montagem. |
+| Mostrar a confirmação saindo do servidor, chegando ao ESP32 e mudando o display | Sprint 3 | Parcial | O CT41 registra a confirmação chegando à placa, pelo Monitor Serial (Seção 3.4.4), e o Diagrama 1 mostra o fluxo. Na v04, o OLED não mostra a confirmação, e a indicação no display não entra na versão entregue, por falta de tempo para gravar e testar na placa. Melhoria futura: mostrar no OLED que o servidor gravou a última leitura. |
+| Não aceitar confirmação antiga, incompleta ou inadequada como sucesso de uma nova leitura | Sprint 3 | Pendente | A v04 aceita qualquer mensagem com "registrada" ou "duplicada", sem conferir a qual leitura ela se refere (Diagrama 1), e isso não foi corrigido na Sprint 5, pelo mesmo motivo. Melhoria futura: aceitar a confirmação só com o mesmo horário da leitura enviada, que o servidor já devolve. |
+| Completar os testes de interface, perda de comunicação e recuperação, com a condição provocada e a resposta observada | Sprint 3 | Parcial | CT30 (servidor desligado) passou. CT37 (dispositivo sem comunicação) passou em 16/12, com Serial e log do servidor, e o CT42 (chamado e avisos) está parcial (Seção 3.4.4). O Diagrama 3 mostra o chamado e os avisos, e o Diagrama 2, como o painel sinaliza a perda de comunicação. |
+| Verificar se a leitura gravada é a enviada e mostrar o resultado na interface | Sprint 3 | Atendido | O CT41 registra três publicações gravadas e confirmadas, e o CT36, em 16/12, a mesma leitura no Monitor Serial, no log do servidor, no painel e no app. A conferência no banco, em 16/12, também bateu com a leitura enviada (Seção 3.4.4). |
+| Manter a documentação e os resultados separando o que foi implementado, testado e o que está pendente | Sprint 3 | Atendido | Tabelas de casos de teste com o resultado de cada um (Seções 3.4.3 e 3.4.4) e Matriz de Rastreabilidade (Seção 3.3.4). |
+| Capturar o Monitor Serial e as telas no mesmo ensaio | Sprint 4 | Atendido | Em 16/12/2026 o Monitor Serial, o log do servidor, o LCD, o OLED, o painel e o app foram registrados no mesmo ensaio, em Confortável, Grave e Sem comunicação ([Serial](outros/evidencias/prototipo-fisico/teste-16-12-serial.txt), [servidor](outros/evidencias/prototipo-fisico/teste-16-12-servidor.txt) e fotos). A atualização do painel sem recarregar a página foi vista na apresentação ao SEMASA, e não tem registro em captura. |
+| Provocar a indisponibilidade do servidor e mostrar o que se perde e o que se recupera | Sprint 4 | Pendente | O CT30 mostra o dispositivo seguindo sozinho com o servidor desligado e conectando quando ele volta, mas não a lacuna no banco e no painel, e não houve novo ensaio na Sprint 5. Sem fila no dispositivo, as leituras feitas com o servidor fora do ar se perdem (Diagrama 1). Melhoria futura: derrubar o servidor com o dispositivo publicando e registrar o que se perde e o que volta. |
+
+<p align="center">Fonte: Autoria própria (2026), com base nas devolutivas dos professores às Sprints 3 e 4.</p>
+
+&emsp;As Figuras 30 a 34 mostram o dashboard e o app na versão final, com os dados do banco, em 15/12/2026. O refúgio de teste (RC-90) aparece sem comunicação porque o dispositivo não envia leitura desde 04/12/2026, e por isso o painel não mostra nível. Por esse motivo a tela de Manutenção não tem chamado aberto: o servidor abre o chamado automático só quando vê o status mudar enquanto está ligado. O chamado aberto e encerrado está nas Figuras 28 e 29 (CT42).
+
+<div align="center">
+  <sub>Figura 30 – Dashboard, visão geral dos refúgios, com o refúgio de teste sem comunicação.</sub><br>
+  <img src="assets/dashboard/dashboard-final-visao-geral.jpg" width="100%" alt="Visão geral do dashboard com o refúgio de teste sem comunicação"><br>
+  <sup>Fonte: Autoria própria (2026).</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 31 – Dashboard, detalhe do refúgio de teste: sem nível, aviso de sem comunicação e última leitura válida com a data.</sub><br>
+  <img src="assets/dashboard/dashboard-final-detalhe-refugio.jpg" width="100%" alt="Detalhe do refúgio de teste no dashboard, sem nível e com a última leitura válida de 04/12"><br>
+  <sup>Fonte: Autoria própria (2026).</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 32 – Dashboard, histórico de 30 dias, com a lacuna da falha de sensor.</sub><br>
+  <img src="assets/dashboard/dashboard-final-historico.jpg" width="100%" alt="Histórico de 30 dias do refúgio de teste no dashboard, com o aviso da falha de sensor"><br>
+  <sup>Fonte: Autoria própria (2026).</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 33 – App, lista de refúgios próximos, com o refúgio sem comunicação e a data da última leitura.</sub><br>
+  <img src="assets/app/app-final-lista-de-refugios.jpg" width="35%" alt="Tela do app com o mapa e a lista de refúgios, com o refúgio de teste sem comunicação"><br>
+  <sup>Fonte: Autoria própria (2026).</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 34 – App, detalhe do refúgio sem dado recente, com a data da última leitura.</sub><br>
+  <img src="assets/app/app-final-detalhe-refugio.jpg" width="35%" alt="Detalhe do refúgio no app, sem dado recente e sem nível"><br>
+  <sup>Fonte: Autoria própria (2026).</sup>
+</div>
+
+&emsp;As Figuras 35 e 36 mostram o protótipo físico na versão final do programa. A Figura 35 é a montagem de bancada ligada, com o programa v04. A Figura 36 é o case de MDF em montagem, em 15/12/2026: é o registro disponível até a entrega, e o case finalizado não está documentado aqui.
+
+<div align="center">
+  <sub>Figura 35 – Montagem de bancada ligada, com o programa v04: LCD com `T:24.3C U:60%` e `CONFORTAVEL`, OLED só com o rosto sorrindo e LED verde aceso.</sub><br>
+  <img src="assets/prototipo-fisico/fotos/prototipo-fisico-confortavel-v04.jpg" width="80%" alt="Montagem de bancada com o LCD mostrando T:24.3C U:60% e CONFORTAVEL, o OLED com rosto sorrindo e o LED verde aceso"><br>
+  <sup>Fonte: Registro dos autores (2026).</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 36 – Case de MDF em montagem (15/12/2026), ainda não finalizado.</sub><br>
+  <img src="assets/prototipo-fisico/case/case-em-montagem-vista-angulada.jpg" width="40%" alt="Case de MDF em montagem, visto em ângulo, com as aberturas da frente e do topo"><br>
+  <sup>Fonte: Registro dos autores (2026).</sup>
+</div>
+
+#### Diagramas de sequência das situações de uso finais
+
+&emsp;Os três diagramas a seguir mostram as situações de uso do protótipo final e seguem o código do firmware v04 (`src/firmware/versoes/sprint-04_esp32_v04`) e do servidor (`src/servidor`). A v04 recebeu em 15/12/2026 uma salvaguarda de presença (sem eco do sensor por 30 s, as telas ligam; o ECHO passou a `INPUT_PULLDOWN`). Ela não muda o envio, a confirmação nem o alerta, e por isso não aparece nos diagramas. As evidências de 30/11 e 02/12 não registram se a placa já tinha essa alteração. Cada caminho de falha aparece em um fragmento `alt`. O Diagrama 1 mostra o envio da leitura e a confirmação do servidor. O Diagrama 2 mostra como o dashboard e o app exibem o estado de um refúgio. O Diagrama 3 mostra o alerta de manutenção. Os diagramas descrevem o comportamento do código, e não o resultado de um ensaio: o resultado de cada caso está nas Seções 3.4.3 e 3.4.4, e o que depende de ensaio ainda não feito está na Tabela 36.
+
+&emsp;**Diagrama 1 – Envio da leitura e confirmação do servidor.** A placa conecta com o identificador do dispositivo e a chave emitida pelo SEMASA, e publica a leitura a cada 30 s ou quando o botão do GPIO 27 pede o envio imediato. A publicação usa QoS 0, e o firmware não reenvia nem guarda fila: se o servidor está fora do ar ou recusa a leitura, ela se perde. Só quando o banco grava, o servidor publica a confirmação em `solaris/dispositivos/<id>/confirmacao`.
+
+```mermaid
+sequenceDiagram
+    participant ESP32
+    participant Broker as Broker MQTT
+    participant Servidor as Servidor Solaris
+    participant Banco as Banco de dados
+    ESP32->>Broker: Conecta com o identificador e a chave
+    Broker->>Banco: Confere a chave do dispositivo
+    alt Chave inválida, revogada ou dispositivo inativo
+        Broker-->>ESP32: Recusa a conexão
+        Note over ESP32: Tenta de novo a cada 5 s
+    else Chave válida
+        Broker-->>ESP32: Aceita a conexão
+        ESP32->>Broker: Assina o próprio tópico de confirmação
+    end
+    alt Passaram 30 s ou o botão do GPIO 27 foi pressionado
+        ESP32->>Broker: Publica a leitura no próprio tópico, QoS 0
+        Broker->>Servidor: Confere tópico, tamanho, limite de mensagens e campos
+        alt Mensagem fora do permitido ou inválida
+            Servidor-->>ESP32: Fecha a conexão, sem confirmação
+            Note over ESP32: Reconecta em 5 s, a leitura não é reenviada
+        else Mensagem válida
+            Servidor->>Banco: Registra a leitura com a chave da conexão
+            alt O banco grava
+                Banco-->>Servidor: Registrada ou duplicada
+                Servidor-->>ESP32: Confirmação com a situação e o horário da leitura
+            else O banco recusa a leitura, por exemplo data fora do aceitável
+                Banco-->>Servidor: Recusa
+                Note over Servidor,ESP32: Descarta e anota no log, sem publicar confirmação
+            else O banco ou a chave falham
+                Banco-->>Servidor: Falha
+                Servidor-->>ESP32: Fecha a conexão, sem confirmação
+                Note over ESP32: Reconecta em 5 s, a leitura não é reenviada
+            end
+        end
+    end
+```
+
+&emsp;A v04 aceita qualquer confirmação com "registrada" ou "duplicada", sem conferir a qual leitura ela se refere, e o OLED não mostra a confirmação. Esses dois pontos estão pendentes na Tabela 36.
+
+&emsp;**Diagrama 2 – Estado do refúgio no dashboard e no app.** O painel e o app leem as mesmas leituras do banco e decidem o que mostrar pela idade e pelo estado da última leitura. Um dispositivo fica sem comunicação depois de 2 intervalos de envio sem mensagem (2 min no RC-90), e nesse caso o nível não é calculado. Na falha de sensor, a leitura chega sem valores, e o histórico mostra uma lacuna.
+
+```mermaid
+sequenceDiagram
+    actor Pessoa as Gestor ou população
+    participant Tela as Dashboard ou app
+    participant Banco as Banco de dados
+    Pessoa->>Tela: Abre o painel ou o app
+    Tela->>Banco: Pede a última leitura de cada refúgio
+    Banco-->>Tela: Leitura, estado do dispositivo e horário
+    alt Leitura recente e em operação
+        Tela-->>Pessoa: Nível de conforto, temperatura, umidade e horário
+    else Estado de falha de sensor
+        Tela-->>Pessoa: Sem nível, aviso de falha de sensor e lacuna no histórico
+    else Sem mensagem há 2 intervalos de envio
+        Tela-->>Pessoa: Sem comunicação, sem nível e última leitura marcada como desatualizada
+    end
+```
+
+&emsp;**Diagrama 3 – Alerta de manutenção.** O servidor confere o status dos dispositivos a cada 15 s. A primeira conferência só registra como cada um está, e só a mudança para sem comunicação ou falha de sensor gera chamado e aviso. Por isso, um dispositivo que já estava com problema quando o servidor subiu, ou que ficou assim com o servidor desligado, não gera chamado novo. O mesmo aviso não se repete em 10 minutos, e a falha de um canal não impede o outro.
+
+```mermaid
+sequenceDiagram
+    participant Vigia as Servidor Solaris
+    participant Banco as Banco de dados
+    participant Email as E-mail (Resend)
+    participant Push as Push (ntfy)
+    actor Equipe as Equipe de manutenção
+    loop A cada 15 s
+        Vigia->>Banco: Consulta o status dos dispositivos
+        Banco-->>Vigia: Online, sem comunicação ou falha de sensor
+        alt Primeira conferência desde que o servidor subiu
+            Note over Vigia: Só registra o status de cada dispositivo
+        else O dispositivo ativo mudou para sem comunicação ou falha de sensor
+            Vigia->>Banco: Abre o chamado automático, se não houver outro igual aberto
+            alt Mesmo problema avisado há menos de 10 min
+                Note over Vigia: Não repete o aviso
+            else Aviso novo
+                par Os dois canais ao mesmo tempo
+                    Vigia->>Email: Envia o aviso
+                and
+                    Vigia->>Push: Envia o aviso
+                end
+                Email-->>Equipe: Mensagem, se o serviço aceitar
+                Push-->>Equipe: Notificação, se o serviço aceitar
+            end
+        else O dispositivo voltou a ficar online
+            Vigia->>Banco: Encerra o chamado automático
+        end
+    end
+```
 
 ### <a name="s3-4-6"></a>3.4.6. Protótipos digitais do dashboard e do app (sprint 2)
 
@@ -2117,13 +2275,13 @@ O dashboard tem oito telas, todas desenhadas no Figma (Seção "Telas do dashboa
 7. **Manutenção**: lista de chamados, incluindo falha do AHT10 informada pelo dispositivo e ausência de mensagens recentes, com prioridade e exportação em CSV (RF019 e RN17).
 8. **Perfil e configurações**: nome, e-mail institucional e troca de senha, só com os dados previstos na LGPD (RF014 e RN12).
 
-A Figura 30 mostra o acesso ao painel (login, erro, sessão expirada e acesso negado) e a visão geral. A Figura 31 mostra a tela inicial do app, e a Figura 32, o detalhe do refúgio no app. A Figura 33 reúne mockups com dados simulados para o detalhe do refúgio, o histórico, os dispositivos e o cadastro. O diagnóstico por componentes ilustrado no detalhe não representa a ficha atual, que informa o estado do AHT10 e separa a comunicação com o painel.
+A Figura 37 mostra o acesso ao painel (login, erro, sessão expirada e acesso negado) e a visão geral. A Figura 38 mostra a tela inicial do app, e a Figura 39, o detalhe do refúgio no app. A Figura 40 reúne mockups com dados simulados para o detalhe do refúgio, o histórico, os dispositivos e o cadastro. O diagnóstico por componentes ilustrado no detalhe não representa a ficha atual, que informa o estado do AHT10 e separa a comunicação com o painel.
 
 #### Telas do app
 
-O app é um site pensado primeiro para o celular, que também pode ser instalado (Seção "Decisões" de `src/README.md`). Ele tem a tela inicial de refúgios, com mapa e lista ordenada pela distância, filtros "Funcionando agora" e de tipo, e a escolha de bairro para quem não compartilha a localização. Ao abrir, o app pergunta se pode usar a localização do aparelho; quem nega escolhe o bairro. A Figura 31 mostra essa tela.
+O app é um site pensado primeiro para o celular, que também pode ser instalado (Seção "Decisões" de `src/README.md`). Ele tem a tela inicial de refúgios, com mapa e lista ordenada pela distância, filtros "Funcionando agora" e de tipo, e a escolha de bairro para quem não compartilha a localização. Ao abrir, o app pergunta se pode usar a localização do aparelho; quem nega escolhe o bairro. A Figura 38 mostra essa tela.
 
-A tela de detalhe do refúgio mostra o nome, o tipo, o bairro e a distância; o nível de conforto, sempre com cor, palavra e ícone, com a temperatura, a umidade e a hora da leitura; a orientação curta do nível (RN04); o aviso "Não é alerta oficial. Alertas: Defesa Civil." (RN06); e o funcionamento. Nos casos em que não há leitura atual (sem comunicação, leitura com mais de 3 horas (limite adotado no protótipo, ainda a confirmar com o SEMASA), falha de sensor ou sem internet), a tela não mostra nível nem temperatura e explica o motivo (RN05, RN11, RN17 e RN20). A Figura 32 mostra esses estados.
+A tela de detalhe do refúgio mostra o nome, o tipo, o bairro e a distância; o nível de conforto, sempre com cor, palavra e ícone, com a temperatura, a umidade e a hora da leitura; a orientação curta do nível (RN04); o aviso "Não é alerta oficial. Alertas: Defesa Civil." (RN06); e o funcionamento. Nos casos em que não há leitura atual (sem comunicação, leitura com mais de 3 horas (limite adotado no protótipo, ainda a confirmar com o SEMASA), falha de sensor ou sem internet), a tela não mostra nível nem temperatura e explica o motivo (RN05, RN11, RN17 e RN20). A Figura 39 mostra esses estados.
 
 #### Fluxos e links dos protótipos navegáveis
 
@@ -2154,25 +2312,25 @@ Ficaram pendentes ou fora do escopo, conforme a seção "Fora dos protótipos" d
 O código dos protótipos e os casos de teste foram escritos com apoio do assistente de IA Claude (Anthropic). O resultado foi conferido pelo grupo: as regras foram checadas contra os requisitos e os testes foram executados, com os logs registrados.
 
 <div align="center">
-  <sub>Figura 30 – Dashboard: acesso (login, erro de credencial, sessão expirada e acesso negado) e visão geral dos refúgios.</sub><br>
+  <sub>Figura 37 – Dashboard: acesso (login, erro de credencial, sessão expirada e acesso negado) e visão geral dos refúgios.</sub><br>
   <img src="../assets/design/dashboard-acesso-visao-geral.png" width="100%" alt="Telas de acesso do dashboard (login, erro, sessão expirada e acesso negado) e a visão geral dos refúgios"><br>
   <sup>Fonte: Autoria própria (2026).</sup>
 </div>
 
 <div align="center">
-  <sub>Figura 31 – App: mapa e lista de refúgios próximos, ordenados pela distância, com os filtros.</sub><br>
+  <sub>Figura 38 – App: mapa e lista de refúgios próximos, ordenados pela distância, com os filtros.</sub><br>
   <img src="../assets/design/app-mapa-lista.png" width="100%" alt="Tela do app com mapa e lista de refúgios próximos, com o nível de conforto e os filtros"><br>
   <sup>Fonte: Autoria própria (2026).</sup>
 </div>
 
 <div align="center">
-  <sub>Figura 32 – App: detalhe do refúgio nos níveis confortável, atenção e grave, e nos estados sem dado atual.</sub><br>
+  <sub>Figura 39 – App: detalhe do refúgio nos níveis confortável, atenção e grave, e nos estados sem dado atual.</sub><br>
   <img src="../assets/design/app-detalhe-estados.png" width="100%" alt="Telas de detalhe do refúgio do app nos três níveis e nos estados sem dado atual, sem nível"><br>
   <sup>Fonte: Autoria própria (2026).</sup>
 </div>
 
 <div align="center">
-  <sub>Figura 33 – Mockups do dashboard com dados simulados: detalhe do refúgio, histórico, dispositivos e cadastro. O diagnóstico ilustrado não corresponde à ficha atual do dispositivo.</sub><br>
+  <sub>Figura 40 – Mockups do dashboard com dados simulados: detalhe do refúgio, histórico, dispositivos e cadastro. O diagnóstico ilustrado não corresponde à ficha atual do dispositivo.</sub><br>
   <img src="../assets/design/dashboard-detalhe-historico-cadastro.png" width="100%" alt="Telas do dashboard com o detalhe do refúgio, o histórico em gráficos, os dispositivos e o cadastro"><br>
   <sup>Fonte: Autoria própria (2026).</sup>
 </div>
@@ -2180,7 +2338,7 @@ O código dos protótipos e os casos de teste foram escritos com apoio do assist
 
 ## <a name="c4"></a>4. Conclusões e Recomendações
 
-&emsp;Os ensaios de bancada com o RC-90 registraram a leitura do AHT10 no Supabase e no dashboard por MQTT. No CT36, a consulta ao banco confirma a leitura mostrada na captura, mas a foto do LCD é de uma amostra anterior e o Monitor Serial não estava disponível. O CT37 mostra ausência de comunicação às 13:02 e leitura recente às 13:04 na ficha do dispositivo, sem comprovação do instante do religamento. O CT38 comprova leituras variáveis no banco, mas não a atualização do dashboard sem recarga manual. Os CT39 e CT40 registraram o reinício e o envio pelos botões. O CT41 registrou a confirmação de gravação na placa. No CT42, logs e capturas comprovam o chamado e o aceite dos serviços de aviso, mas não há captura da entrega das notificações ao celular (Seção 3.4.4).
+&emsp;Os ensaios de bancada com o RC-90 registraram a leitura do AHT10 no Supabase e no dashboard por MQTT. No CT36, a consulta ao banco confirma a leitura mostrada na captura, mas a foto do LCD é de uma amostra anterior e o Monitor Serial não estava disponível. O CT37 mostra ausência de comunicação às 13:02 e leitura recente às 13:04 na ficha do dispositivo, sem comprovação do instante do religamento. O CT38 comprova leituras variáveis no banco, mas não, em captura, a atualização do dashboard sem recarga manual, que foi vista na apresentação ao SEMASA. Os CT39 e CT40 registraram o reinício e o envio pelos botões. O CT41 registrou a confirmação de gravação na placa. No CT42, logs e capturas comprovam o chamado e o aceite dos serviços de aviso, mas não há captura da entrega das notificações ao celular (Seção 3.4.4).
 
 &emsp;O servidor rodou em rede local de teste. A conexão MQTT com TLS não foi demonstrada com a placa. O CT30 registrou perda de leituras enquanto o servidor estava indisponível, pois o firmware não mantém fila. O GPS segue sem posição válida demonstrada. O teste de presença do RF033 continua pendente. A v04 usa o AHT10 por I2C e o HC-SR04 por pulsos digitais. A implementação e o teste de um sensor analógico continuam pendentes. A alimentação pela tomada e pela bateria e a instalação no refúgio também não foram validadas.
 
@@ -2378,9 +2536,9 @@ WORLD METEOROLOGICAL ORGANIZATION. **Guide to Instruments and Methods of Observa
 
 O Artefato de Física é um relatório técnico-experimental sobre a carga de um capacitor em um circuito RC, nome dado a um circuito formado por resistores (R) e capacitores (C) ligados a uma fonte de tensão contínua. O grupo projeta, monta e mede o circuito e depois compara a tensão medida no capacitor com o modelo teórico (INSTITUTO DE TECNOLOGIA E LIDERANÇA, 2025).
 
-O circuito estudado aparece na Figura 34. Uma fonte de 5 V, que no experimento é a saída de 5 V do microcontrolador, alimenta dois resistores, *R*<sub>1</sub> e *R*<sub>2</sub>, ligados em paralelo. Em uma ligação em paralelo, os terminais dos dois resistores estão presos aos mesmos dois pontos do circuito, e por isso os dois ficam sob a mesma tensão. Esse conjunto está em série com o capacitor *C*, o que significa que toda a corrente que passa pelos resistores chega também ao capacitor. A tensão entre os terminais do capacitor, chamada de *V*<sub>C</sub>, é a grandeza medida ao longo do tempo.
+O circuito estudado aparece na Figura 41. Uma fonte de 5 V, que no experimento é a saída de 5 V do microcontrolador, alimenta dois resistores, *R*<sub>1</sub> e *R*<sub>2</sub>, ligados em paralelo. Em uma ligação em paralelo, os terminais dos dois resistores estão presos aos mesmos dois pontos do circuito, e por isso os dois ficam sob a mesma tensão. Esse conjunto está em série com o capacitor *C*, o que significa que toda a corrente que passa pelos resistores chega também ao capacitor. A tensão entre os terminais do capacitor, chamada de *V*<sub>C</sub>, é a grandeza medida ao longo do tempo.
 
-<p align="center">Figura 34 – Circuito RC estudado, com os resistores R1 e R2 em paralelo e em série com o capacitor C</p>
+<p align="center">Figura 41 – Circuito RC estudado, com os resistores R1 e R2 em paralelo e em série com o capacitor C</p>
 <p align="center"><img src="assets/anexos/circuito-rc-esquema.svg" alt="Esquema elétrico com uma fonte de 5 V ligada a dois resistores em paralelo, R1 e R2, que estão em série com um capacitor C; a tensão VC é medida nos terminais do capacitor" width="70%"></p>
 <p align="center">Fonte: Autoria própria, com base em Instituto de Tecnologia e Liderança (2025).</p>
 
@@ -2394,7 +2552,7 @@ Para o capacitor, os dois resistores em paralelo funcionam como um único resist
 R_{eq} = \left(\frac{1}{R_1} + \frac{1}{R_2}\right)^{-1} = \frac{R_1 \, R_2}{R_1 + R_2}
 ```
 
-O valor de *R*<sub>eq</sub> é sempre menor que o da menor das duas resistências, porque a corrente tem dois caminhos para passar. Com essa troca, o circuito da Figura 34 passa a ter uma fonte, um resistor *R*<sub>eq</sub> e um capacitor em série, que é o circuito RC série dos livros de física.
+O valor de *R*<sub>eq</sub> é sempre menor que o da menor das duas resistências, porque a corrente tem dois caminhos para passar. Com essa troca, o circuito da Figura 41 passa a ter uma fonte, um resistor *R*<sub>eq</sub> e um capacitor em série, que é o circuito RC série dos livros de física.
 
 No instante em que o circuito é fechado, o capacitor está descarregado e *V*<sub>C</sub> vale zero. Toda a tensão da fonte fica sobre o resistor, e a corrente começa no seu valor máximo, *I*<sub>0</sub> = *V*<sub>0</sub> / *R*<sub>eq</sub>. À medida que a carga se acumula, *V*<sub>C</sub> sobe e sobra menos tensão para o resistor, o que reduz a corrente. Com menos corrente, a carga chega mais devagar, e *V*<sub>C</sub> cresce cada vez mais lentamente. A tensão no capacitor se aproxima da tensão da fonte sem ultrapassá-la, e a corrente tende a zero (LING; SANNY; MOEBS, 2016).
 
@@ -2410,9 +2568,9 @@ Essa é uma equação diferencial, isto é, uma equação que liga a carga à su
 V_C(t) = V_0 \left(1 - e^{-t/\tau}\right), \qquad \tau = R_{eq} \, C
 ```
 
-Cada símbolo da equação tem um significado físico e uma unidade no Sistema Internacional (Tabela 36).
+Cada símbolo da equação tem um significado físico e uma unidade no Sistema Internacional (Tabela 37).
 
-<p align="center">Tabela 36 – Símbolos da equação da tensão no capacitor durante a carga</p>
+<p align="center">Tabela 37 – Símbolos da equação da tensão no capacitor durante a carga</p>
 
 | Símbolo | Significado | Unidade no SI |
 |---|---|---|
@@ -2427,9 +2585,9 @@ Cada símbolo da equação tem um significado físico e uma unidade no Sistema I
 
 <p align="center">Fonte: Autoria própria, com base em Ling, Sanny e Moebs (2016) e Instituto de Tecnologia e Liderança (2025).</p>
 
-A curva de *V*<sub>C</sub>(*t*) é uma exponencial que sobe rápido no início e se achata perto da tensão da fonte (Figura 35). Para que a mesma curva valha para qualquer circuito RC, o tempo aparece em múltiplos de τ e a tensão em porcentagem de *V*<sub>0</sub>.
+A curva de *V*<sub>C</sub>(*t*) é uma exponencial que sobe rápido no início e se achata perto da tensão da fonte (Figura 42). Para que a mesma curva valha para qualquer circuito RC, o tempo aparece em múltiplos de τ e a tensão em porcentagem de *V*<sub>0</sub>.
 
-<p align="center">Figura 35 – Tensão no capacitor durante a carga, em porcentagem da tensão da fonte, em função do tempo medido em múltiplos de τ</p>
+<p align="center">Figura 42 – Tensão no capacitor durante a carga, em porcentagem da tensão da fonte, em função do tempo medido em múltiplos de τ</p>
 <p align="center"><img src="assets/anexos/circuito-rc-curva-carga.svg" alt="Curva exponencial crescente que parte de 0% e se aproxima de 100% da tensão da fonte, com pontos marcados em 63,2% em τ, 86,5% em 2τ, 95,0% em 3τ, 98,2% em 4τ e 99,3% em 5τ, e uma reta tracejada tangente à curva na origem que chega a 100% em τ" width="70%"></p>
 <p align="center">Fonte: Autoria própria, com base em Ling, Sanny e Moebs (2016).</p>
 
@@ -2441,11 +2599,11 @@ Fisicamente, τ indica quanto tempo a carga leva. Em *t* = τ, o expoente da equ
 
 O valor de τ também diz se a carga é rápida ou lenta. Um resistor maior limita a corrente e faz a carga chegar mais devagar ao capacitor, e um capacitor maior precisa de mais carga para chegar à mesma tensão. Por isso, quanto maior τ, mais lenta é a carga, e dobrar *R*<sub>eq</sub> ou *C* dobra o tempo necessário para atingir qualquer porcentagem da tensão final.
 
-A inclinação da curva no início traz outra leitura de τ. Em *t* = 0, a corrente é *I*<sub>0</sub> = *V*<sub>0</sub> / *R*<sub>eq</sub> (LING; SANNY; MOEBS, 2016), e a tensão no capacitor sobe a uma taxa de *I*<sub>0</sub> / *C* = *V*<sub>0</sub> / τ. Se essa taxa inicial se mantivesse, o capacitor chegaria à tensão da fonte exatamente em *t* = τ (reta tracejada da Figura 35). A subida, porém, desacelera, e em τ a tensão está em 63,2%.
+A inclinação da curva no início traz outra leitura de τ. Em *t* = 0, a corrente é *I*<sub>0</sub> = *V*<sub>0</sub> / *R*<sub>eq</sub> (LING; SANNY; MOEBS, 2016), e a tensão no capacitor sobe a uma taxa de *I*<sub>0</sub> / *C* = *V*<sub>0</sub> / τ. Se essa taxa inicial se mantivesse, o capacitor chegaria à tensão da fonte exatamente em *t* = τ (reta tracejada da Figura 42). A subida, porém, desacelera, e em τ a tensão está em 63,2%.
 
-A cada novo intervalo de τ, a diferença que ainda falta para a tensão da fonte cai para cerca de 36,8% (e<sup>−1</sup> ≈ 0,368) do que faltava antes, e a tensão passa de 63,2% em τ para 99,3% em 5τ (Tabela 37).
+A cada novo intervalo de τ, a diferença que ainda falta para a tensão da fonte cai para cerca de 36,8% (e<sup>−1</sup> ≈ 0,368) do que faltava antes, e a tensão passa de 63,2% em τ para 99,3% em 5τ (Tabela 38).
 
-<p align="center">Tabela 37 – Tensão no capacitor em múltiplos da constante de tempo</p>
+<p align="center">Tabela 38 – Tensão no capacitor em múltiplos da constante de tempo</p>
 
 | Tempo | Fração de *V*<sub>0</sub>, 1 − e<sup>−*t*/τ</sup> | *V*<sub>C</sub> com *V*<sub>0</sub> = 5 V |
 |---|---|---|
@@ -2465,9 +2623,9 @@ A equação de *V*<sub>C</sub>(*t*) parte de algumas hipóteses. A fonte mantém
 
 ### <a name="s6-2"></a>6.2. Projeto e cálculo do circuito
 
-O projeto do circuito segue as condições do enunciado do Artefato de Física (INSTITUTO DE TECNOLOGIA E LIDERANÇA, 2025). O capacitor é de 2200 µF, o resistor *R*<sub>1</sub> é o valor atribuído a cada grupo, e a constante de tempo τ do circuito deve ficar em torno de 60 s, com margem de erro de 10 s para mais ou para menos. Ao grupo 3, a Tabela 1 do enunciado atribui *R*<sub>1</sub> = 82 kΩ. Falta definir o resistor *R*<sub>2</sub>, que deve ser um dos quatro valores da Tabela 2 do enunciado e o mais próximo do valor calculado (Tabela 38).
+O projeto do circuito segue as condições do enunciado do Artefato de Física (INSTITUTO DE TECNOLOGIA E LIDERANÇA, 2025). O capacitor é de 2200 µF, o resistor *R*<sub>1</sub> é o valor atribuído a cada grupo, e a constante de tempo τ do circuito deve ficar em torno de 60 s, com margem de erro de 10 s para mais ou para menos. Ao grupo 3, a Tabela 1 do enunciado atribui *R*<sub>1</sub> = 82 kΩ. Falta definir o resistor *R*<sub>2</sub>, que deve ser um dos quatro valores da Tabela 2 do enunciado e o mais próximo do valor calculado (Tabela 39).
 
-<p align="center">Tabela 38 – Dados de partida do projeto do circuito RC</p>
+<p align="center">Tabela 39 – Dados de partida do projeto do circuito RC</p>
 
 | Grandeza | Valor | Origem |
 |---|---|---|
@@ -2523,9 +2681,9 @@ O enunciado aceita τ entre 50 s e 70 s, e as resistências equivalentes dessa f
 
 #### <a name="s6-2-3"></a>6.2.3. Escolha do R2 entre os valores disponíveis
 
-O enunciado pede o resistor da Tabela 2 que mais se aproxima do valor calculado, de 40,9 kΩ (INSTITUTO DE TECNOLOGIA E LIDERANÇA, 2025). Para cada candidato, a Tabela 39 mostra a diferença para o valor calculado, a resistência equivalente com *R*<sub>1</sub> = 82 kΩ e a constante de tempo resultante, obtida de τ = *R*<sub>eq</sub> · *C* com *C* = 2,2 × 10<sup>−3</sup> F.
+O enunciado pede o resistor da Tabela 2 que mais se aproxima do valor calculado, de 40,9 kΩ (INSTITUTO DE TECNOLOGIA E LIDERANÇA, 2025). Para cada candidato, a Tabela 40 mostra a diferença para o valor calculado, a resistência equivalente com *R*<sub>1</sub> = 82 kΩ e a constante de tempo resultante, obtida de τ = *R*<sub>eq</sub> · *C* com *C* = 2,2 × 10<sup>−3</sup> F.
 
-<p align="center">Tabela 39 – Comparação dos valores disponíveis de R2 com o valor calculado</p>
+<p align="center">Tabela 40 – Comparação dos valores disponíveis de R2 com o valor calculado</p>
 
 | *R*<sub>2</sub> | Diferença para 40,9 kΩ | *R*<sub>eq</sub> | τ | Diferença para 60 s | Dentro de 50 s a 70 s |
 |---|---|---|---|---|---|
@@ -2552,9 +2710,9 @@ Com ela, a constante de tempo teórica do circuito fica assim. A unidade sai em 
 \tau = R_{eq} \, C = 26\,430 \ \Omega \times 2{,}2 \times 10^{-3} \ \text{F} \approx 58{,}1 \ \text{s}
 ```
 
-Esse valor está 1,9 s abaixo dos 60 s do enunciado, uma diferença de 3,1%, e dentro da faixa de 50 s a 70 s (Tabela 40). Como *R*<sub>1</sub> e *R*<sub>2</sub> têm dois algarismos significativos, o resultado vale cerca de 58 s, e o terceiro algarismo é mantido para que os cálculos seguintes não acumulem arredondamento.
+Esse valor está 1,9 s abaixo dos 60 s do enunciado, uma diferença de 3,1%, e dentro da faixa de 50 s a 70 s (Tabela 41). Como *R*<sub>1</sub> e *R*<sub>2</sub> têm dois algarismos significativos, o resultado vale cerca de 58 s, e o terceiro algarismo é mantido para que os cálculos seguintes não acumulem arredondamento.
 
-<p align="center">Tabela 40 – Valores teóricos do circuito projetado</p>
+<p align="center">Tabela 41 – Valores teóricos do circuito projetado</p>
 
 | Grandeza | Valor |
 |---|---|
@@ -2581,13 +2739,13 @@ O enunciado não informa a tolerância dos componentes. Por isso, a constante de
 
 O circuito RC foi montado em uma protoboard com uma ESP32, um capacitor eletrolítico de 2200 µF e os resistores *R*<sub>1</sub> de 82 kΩ e *R*<sub>2</sub> de 39 kΩ. Os dois resistores compartilham os mesmos nós e, portanto, estão ligados em paralelo. Um lado dessa associação recebe a alimentação nominal de 5 V da ESP32, enquanto o outro se conecta ao terminal positivo do capacitor. O terminal negativo do capacitor retorna ao GND da placa. Essa disposição corresponde aos valores usados no cálculo da Seção 6.2.
 
-A montagem foi realizada com a alimentação desligada. Antes de energizar o circuito, o grupo conferiu a identificação dos resistores, a polaridade indicada no capacitor e as ligações de alimentação e retorno. A Figura 36 apresenta a vista superior, na qual aparecem a ESP32, o capacitor, os dois resistores e os fios de conexão. A Figura 37 mostra a montagem pela lateral e permite observar com mais clareza a inserção dos terminais na protoboard.
+A montagem foi realizada com a alimentação desligada. Antes de energizar o circuito, o grupo conferiu a identificação dos resistores, a polaridade indicada no capacitor e as ligações de alimentação e retorno. A Figura 43 apresenta a vista superior, na qual aparecem a ESP32, o capacitor, os dois resistores e os fios de conexão. A Figura 44 mostra a montagem pela lateral e permite observar com mais clareza a inserção dos terminais na protoboard.
 
-<p align="center">Figura 36 – Vista superior da montagem do circuito RC na protoboard</p>
+<p align="center">Figura 43 – Vista superior da montagem do circuito RC na protoboard</p>
 <p align="center"><img src="assets/circuito-rc/montagem-rc-vista-superior.jpeg" alt="Vista superior da protoboard com ESP32, capacitor eletrolítico, dois resistores em paralelo e fios de conexão" width="70%"></p>
 <p align="center">Fonte: Autoria própria.</p>
 
-<p align="center">Figura 37 – Vista lateral das ligações do circuito RC</p>
+<p align="center">Figura 44 – Vista lateral das ligações do circuito RC</p>
 <p align="center"><img src="assets/circuito-rc/montagem-rc-vista-lateral.jpeg" alt="Vista lateral da protoboard mostrando a ESP32, o capacitor eletrolítico e os dois resistores conectados" width="70%"></p>
 <p align="center">Fonte: Autoria própria.</p>
 
@@ -2597,9 +2755,9 @@ O grupo aguardou a descarga do capacitor antes de iniciar o ensaio. Em seguida, 
 
 A coleta ocorreu em 16 de novembro de 2026 durante uma única carga contínua do capacitor. O tempo foi acompanhado em um cronômetro de celular, e a tensão foi lida em um multímetro Minipa ET-1002 na faixa de tensão contínua, com resolução visual de 0,01 V. Antes da energização, o grupo aguardou a descarga e conferiu a tensão residual de 0,08 V. Essa leitura descreve a condição inicial e não integra os cinquenta pares da série, que começam aos 2,76 s.
 
-A Tabela 41 preserva os tempos efetivamente exibidos no cronômetro e as tensões observadas no multímetro. Foram selecionadas vinte leituras no primeiro minuto, vinte entre um e três minutos e dez entre três e cinco minutos, de modo a concentrar mais pontos no trecho em que a tensão muda mais rapidamente. Nenhuma linha foi interpolada, suavizada ou substituída por um valor teórico. O arquivo [dados-carga-rc.csv](outros/circuito-rc/dados-carga-rc.csv) conserva a mesma série em formato próprio para a geração dos gráficos.
+A Tabela 42 preserva os tempos efetivamente exibidos no cronômetro e as tensões observadas no multímetro. Foram selecionadas vinte leituras no primeiro minuto, vinte entre um e três minutos e dez entre três e cinco minutos, de modo a concentrar mais pontos no trecho em que a tensão muda mais rapidamente. Nenhuma linha foi interpolada, suavizada ou substituída por um valor teórico. O arquivo [dados-carga-rc.csv](outros/circuito-rc/dados-carga-rc.csv) conserva a mesma série em formato próprio para a geração dos gráficos.
 
-<p align="center">Tabela 41 – Tensão experimental do capacitor durante a carga do circuito RC</p>
+<p align="center">Tabela 42 – Tensão experimental do capacitor durante a carga do circuito RC</p>
 
 | N.º | Tempo real (s) | Tensão no capacitor (V) |
 |---:|---:|---:|
@@ -2656,15 +2814,15 @@ A Tabela 41 preserva os tempos efetivamente exibidos no cronômetro e as tensõe
 
 <p align="center">Fonte: Autoria própria, a partir das leituras do ensaio de 16 de novembro de 2026.</p>
 
-A conferência entre a Tabela 41 e o arquivo CSV não encontrou diferenças nos cinquenta pares. Os tempos crescem sem duplicações e as tensões aumentam durante toda a carga. A coluna de observações do arquivo permaneceu vazia porque nenhuma ocorrência foi associada às leituras selecionadas; ainda assim, nenhum ponto foi retirado da série. A primeira leitura não representa o instante zero, e a tensão da fonte não foi medida separadamente durante o ensaio. Essas condições devem ser mantidas na interpretação do gráfico e na comparação com a curva teórica.
+A conferência entre a Tabela 42 e o arquivo CSV não encontrou diferenças nos cinquenta pares. Os tempos crescem sem duplicações e as tensões aumentam durante toda a carga. A coluna de observações do arquivo permaneceu vazia porque nenhuma ocorrência foi associada às leituras selecionadas; ainda assim, nenhum ponto foi retirado da série. A primeira leitura não representa o instante zero, e a tensão da fonte não foi medida separadamente durante o ensaio. Essas condições devem ser mantidas na interpretação do gráfico e na comparação com a curva teórica.
 
 ### <a name="s6-5"></a>6.5. Gráfico experimental
 
 A coleta de 16 de novembro de 2026 registrou 50 pares de tempo e tensão durante uma única carga do capacitor, com o circuito do projeto (*R*<sub>1</sub> de 82 kΩ, *R*<sub>2</sub> de 39 kΩ e capacitor de 2200 µF) alimentado pela saída de 5 V da ESP32. A tensão foi lida em um multímetro Minipa ET-1002, com resolução de 0,01 V, e o tempo em um cronômetro de celular. Os 50 pares estão em [dados-carga-rc.csv](outros/circuito-rc/dados-carga-rc.csv), e as condições da coleta em [registro-coleta-carga.md](outros/circuito-rc/registro-coleta-carga.md). A distribuição segue a recomendação do enunciado, com 20 leituras no primeiro minuto, 20 entre 1 e 3 min e 10 entre 3 e 5 min (INSTITUTO DE TECNOLOGIA E LIDERANÇA, 2025).
 
-Cada leitura aparece como um ponto isolado, sem linha entre os pontos, em um gráfico de dispersão com o tempo em segundos no eixo horizontal e a tensão no capacitor em volts no eixo vertical (Figura 38). A curva teórica fica para a análise comparativa, para que as medidas possam ser vistas sem a influência do modelo. O gráfico foi gerado pelo script [gera_grafico_experimental.py](outros/circuito-rc/gera_grafico_experimental.py) a partir do arquivo de dados, e por isso pode ser refeito se a série for corrigida.
+Cada leitura aparece como um ponto isolado, sem linha entre os pontos, em um gráfico de dispersão com o tempo em segundos no eixo horizontal e a tensão no capacitor em volts no eixo vertical (Figura 45). A curva teórica fica para a análise comparativa, para que as medidas possam ser vistas sem a influência do modelo. O gráfico foi gerado pelo script [gera_grafico_experimental.py](outros/circuito-rc/gera_grafico_experimental.py) a partir do arquivo de dados, e por isso pode ser refeito se a série for corrigida.
 
-<p align="center">Figura 38 – Tensão medida no capacitor em função do tempo durante a carga do circuito RC, com os 50 pontos da coleta</p>
+<p align="center">Figura 45 – Tensão medida no capacitor em função do tempo durante a carga do circuito RC, com os 50 pontos da coleta</p>
 <p align="center"><img src="assets/anexos/circuito-rc-grafico-experimental.svg" alt="Gráfico de dispersão com 50 pontos azuis: a tensão no capacitor sobe rápido de 0,28 V aos 2,76 s para 2,80 V perto de 60 s e depois cresce cada vez mais devagar até 4,31 V aos 295 s" width="70%"></p>
 <p align="center">Fonte: Autoria própria, com os dados da coleta de 16 de novembro de 2026.</p>
 
@@ -2680,15 +2838,15 @@ A curva teórica usa a equação da tensão no capacitor da Seção 6.1.1 com os
 V_C(t) = 5 \left(1 - e^{-t/58{,}1}\right)
 ```
 
-A curva aparece como uma linha contínua no mesmo gráfico dos 50 pontos medidos da Seção 6.5, com os mesmos eixos e a mesma escala (Figura 39). Ela foi calculada em 601 instantes entre 0 e 300 s pelo script [gera_grafico_comparativo.py](outros/circuito-rc/gera_grafico_comparativo.py), que usa os mesmos dados e os mesmos valores de *R*<sub>1</sub>, *R*<sub>2</sub> e *C*.
+A curva aparece como uma linha contínua no mesmo gráfico dos 50 pontos medidos da Seção 6.5, com os mesmos eixos e a mesma escala (Figura 46). Ela foi calculada em 601 instantes entre 0 e 300 s pelo script [gera_grafico_comparativo.py](outros/circuito-rc/gera_grafico_comparativo.py), que usa os mesmos dados e os mesmos valores de *R*<sub>1</sub>, *R*<sub>2</sub> e *C*.
 
-<p align="center">Figura 39 – Tensão no capacitor durante a carga do circuito RC, com os 50 pontos medidos e a curva teórica de 5 V e τ de 58,1 s</p>
+<p align="center">Figura 46 – Tensão no capacitor durante a carga do circuito RC, com os 50 pontos medidos e a curva teórica de 5 V e τ de 58,1 s</p>
 <p align="center"><img src="assets/anexos/circuito-rc-grafico-comparativo.svg" alt="Gráfico com 50 pontos azuis medidos e uma linha laranja da curva teórica; no início os pontos ficam sobre a curva, e depois ficam abaixo dela, chegando a 4,31 V aos 295 s enquanto a curva chega a 4,97 V" width="70%"></p>
 <p align="center">Fonte: Autoria própria, com os dados da coleta de 16 de novembro de 2026 e a equação de Ling, Sanny e Moebs (2016).</p>
 
-Nos primeiros segundos, os pontos ficam praticamente sobre a curva. A primeira leitura, de 0,28 V aos 2,76 s, fica 0,05 V acima do valor teórico, e as leituras até os 15 s ficam no máximo 0,12 V abaixo dele. A partir daí, todos os pontos ficam abaixo da curva, e a diferença cresce ao longo da carga. Ela chega a 0,41 V perto de 60 s e ao valor máximo de 0,69 V aos 178,27 s, e fica em 0,66 V na última leitura (Tabela 42).
+Nos primeiros segundos, os pontos ficam praticamente sobre a curva. A primeira leitura, de 0,28 V aos 2,76 s, fica 0,05 V acima do valor teórico, e as leituras até os 15 s ficam no máximo 0,12 V abaixo dele. A partir daí, todos os pontos ficam abaixo da curva, e a diferença cresce ao longo da carga. Ela chega a 0,41 V perto de 60 s e ao valor máximo de 0,69 V aos 178,27 s, e fica em 0,66 V na última leitura (Tabela 43).
 
-<p align="center">Tabela 42 – Tensão medida e tensão teórica em instantes da coleta</p>
+<p align="center">Tabela 43 – Tensão medida e tensão teórica em instantes da coleta</p>
 
 | Tempo (s) | Tensão medida (V) | Tensão teórica (V) | Diferença, medida menos teórica (V) |
 |---:|---:|---:|---:|
@@ -2725,7 +2883,7 @@ Ao usar 4,31 V, a última tensão registrada, a tensão-alvo passa a ser 2,75 V.
 \tau_{exp,4{,}31V} = 56{,}78 + \frac{2{,}753 - 2{,}72}{2{,}80 - 2{,}72}\left(59{,}78 - 56{,}78\right) \approx 58{,}0 \ \text{s}
 ```
 
-<p align="center">Tabela 43 – Estimativas da constante de tempo experimental</p>
+<p align="center">Tabela 44 – Estimativas da constante de tempo experimental</p>
 
 | Referência para a tensão final | Tensão-alvo | Leituras usadas na interpolação | τ experimental | Diferença para 58,1 s | Diferença percentual |
 |---|---:|---|---:|---:|---:|
@@ -2734,7 +2892,7 @@ Ao usar 4,31 V, a última tensão registrada, a tensão-alvo passa a ser 2,75 V.
 
 <p align="center">Fonte: Autoria própria, com os dados da coleta de 16 de novembro de 2026.</p>
 
-Quando os 5 V nominais são usados como referência final, a constante de tempo experimental fica 32,2% acima dos 58,1 s calculados para o circuito. Quando a comparação considera o último valor observado, o resultado fica 0,1% abaixo do valor teórico. A segunda estimativa mostra que a velocidade relativa de carga acompanhou de perto a previsão do projeto, mas não elimina a diferença de tensão absoluta mostrada na Figura 39. Como o ensaio não mediu separadamente a tensão efetiva da fonte nem confirmou que 4,31 V era o valor de equilíbrio do circuito, os dados não permitem atribuir toda a diferença apenas à constante de tempo ou apenas à tensão final.
+Quando os 5 V nominais são usados como referência final, a constante de tempo experimental fica 32,2% acima dos 58,1 s calculados para o circuito. Quando a comparação considera o último valor observado, o resultado fica 0,1% abaixo do valor teórico. A segunda estimativa mostra que a velocidade relativa de carga acompanhou de perto a previsão do projeto, mas não elimina a diferença de tensão absoluta mostrada na Figura 46. Como o ensaio não mediu separadamente a tensão efetiva da fonte nem confirmou que 4,31 V era o valor de equilíbrio do circuito, os dados não permitem atribuir toda a diferença apenas à constante de tempo ou apenas à tensão final.
 
 O valor próximo de 4,35 V não pode ser explicado por uma causa única com as medições disponíveis. A saída usada foi identificada apenas pelo valor nominal de 5 V, sem uma medição simultânea da tensão realmente aplicada ao conjunto de resistores e capacitor. Se a tensão disponível no circuito estivesse abaixo de 5 V, a curva se aproximaria desse valor menor mesmo com a constante de tempo próxima da prevista. A coleta também não chegou a um patamar comprovadamente estável, porque terminou enquanto a tensão ainda aumentava. Portanto, 4,35 V descreve a aproximação observada no período do ensaio, e não uma tensão final confirmada para a fonte ou para o capacitor.
 
