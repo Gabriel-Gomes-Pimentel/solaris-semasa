@@ -1092,7 +1092,7 @@ A **Figura 19** mostra a tela Refúgios em lista, e a **Figura 20**, a tela Hist
 ![Figura 20 - Histórico de um refúgio com gráfico por hora, resumo do período e lista de ocorrências](assets/dashboard/dashboard-historico.jpg)
 *Fonte: Registro dos autores (2026).*
 
-No teste de 16/12/2026, o refúgio de teste **RC-90** foi acompanhado ao mesmo tempo no painel, no aplicativo e no protótipo. As **Figuras 21 a 23** mostram o painel com o dispositivo em **Confortável**, em **Grave** e em **Sem comunicação**, e a **Figura 24**, o aplicativo em Confortável e em Grave. O LCD e o painel podem mostrar valores um pouco diferentes: o LCD lê o sensor a cada 2 s, e o painel mostra a última leitura publicada, enviada a cada 30 s.
+No teste de 16/12/2026, o refúgio de teste **RC-90** foi acompanhado ao mesmo tempo no painel, no aplicativo e no protótipo. As **Figuras 21 a 23** mostram o painel com o dispositivo em **Confortável**, em **Grave** e em **Sem comunicação**, e a **Figura 24**, o aplicativo em Confortável, em Grave e em Sem dado recente. O LCD e o painel podem mostrar valores um pouco diferentes: o LCD lê o sensor a cada 2 s, e o painel mostra a última leitura publicada, enviada a cada 30 s.
 
 *Figura 21: Painel (Visão geral) e protótipo às 18:06, com o RC-90 em 24,5 °C, nível Confortável e última leitura às 18:05. No protótipo, o LCD mostra `T:24.5C U:68%` e `CONFORTAVEL`, o LED verde está aceso e o OLED mostra o rosto sorrindo.*
 ![Figura 21 - Painel com o RC-90 em Confortável ao lado do protótipo com o LCD em CONFORTAVEL e o LED verde aceso](outros/evidencias/prototipo-fisico/teste-16-12-confortavel-painel-e-prototipo.jpg)
@@ -1106,8 +1106,8 @@ No teste de 16/12/2026, o refúgio de teste **RC-90** foi acompanhado ao mesmo t
 ![Figura 23 - Painel com o RC-90 em Sem comunicação ao lado do protótipo desligado](outros/evidencias/prototipo-fisico/teste-16-12-sem-comunicacao-painel-e-prototipo.jpg)
 *Fonte: Autoria própria (2026), foto de 16/12/2026.*
 
-*Figura 24: Aplicativo com o RC-90 em Confortável (24,5 °C, umidade de 68%, às 18:06) e em Grave (37,6 °C, umidade de 45%, às 18:08). Prints do celular, sem a barra de status.*
-![Figura 24 - Telas do aplicativo com o RC-90 em Confortável e em Grave](outros/evidencias/prototipo-fisico/teste-16-12-app-confortavel-e-grave.jpg)
+*Figura 24: Aplicativo com o RC-90 em Confortável (24,5 °C, umidade de 68%, às 18:06), em Grave (37,6 °C, umidade de 45%, às 18:08) e em Sem dado recente (última leitura às 18:12, com a placa desligada; o aplicativo não mostra nível). Prints do celular, sem a barra de status.*
+![Figura 24 - Telas do aplicativo com o RC-90 em Confortável, em Grave e em Sem dado recente](outros/evidencias/prototipo-fisico/teste-16-12-app-confortavel-grave-e-sem-dado.jpg)
 *Fonte: Autoria própria (2026), prints de 16/12/2026.*
 
 O dashboard **não é alerta oficial**: toda tela com nível de calor traz o aviso "Não é alerta oficial. Alertas: Defesa Civil."
