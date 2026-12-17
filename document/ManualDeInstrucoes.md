@@ -498,7 +498,7 @@ A montagem passa neste teste quando todos os itens da conferência estão marcad
 
 ### 2.6. Case de MDF (em montagem)
 
-O dispositivo vai ficar dentro de uma caixa, o **case**, feita de MDF, uma chapa de madeira prensada. Hoje o case está **em montagem**, junto com a soldagem da placa. Esta seção traz o projeto de corte, um resumo de como o case é montado e duas fotos dele ainda em montagem (Figuras 13 e 14). Ela **não** traz fotos de cada passo nem do case pronto, que só fica finalizado em 16/12/2026. O arquivo de corte mostra as peças e as aberturas, mas não comprova que a placa e os módulos cabem. Isso só será conferido com o case montado.
+O dispositivo vai ficar dentro de uma caixa, o **case**, feita de MDF, uma chapa de madeira prensada. Hoje o case está **em montagem**, junto com a soldagem da placa. Esta seção traz o projeto de corte, um resumo de como o case é montado e duas fotos dele ainda em montagem (Figuras 13 e 14). Ela **não** traz fotos de cada passo nem do case pronto: o furo do cabo e essas fotos serão feitos e enviados pelo William, em outro MR, e **não fazem parte deste**. O arquivo de corte mostra as peças e as aberturas, mas não comprova que a placa e os módulos cabem. Isso só será conferido com o case montado.
 
 **O arquivo de corte.** O desenho está em [solaris_corte_e_gravacao.dxf](assets/prototipo-fisico/case/solaris_corte_e_gravacao.dxf), em milímetros, e uma [imagem do desenho](assets/prototipo-fisico/case/solaris_corte_e_gravacao-visualizacao.png) mostra todas as peças. As linhas da camada de **corte** separam as peças e abrem os furos. As linhas da camada de **gravação** desenham o logo do Inteli na frente e o nome "Solaris" na traseira, sem cortar a chapa. As peças que formam as paredes têm **dentes de encaixe** de 3 mm de profundidade nas bordas, que entram nos vãos da peça vizinha.
 
@@ -508,7 +508,7 @@ O dispositivo vai ficar dentro de uma caixa, o **case**, feita de MDF, uma chapa
 * **Topo (170 × 80 mm).** Tem uma abertura quadrada de 25,1 mm para a antena de cerâmica do GPS e, ao lado dela, um furo de 6,8 mm para o conector da antena Wi-Fi.
 * **Lateral do sensor de temperatura e umidade (80 × 180 mm).** Tem uma abertura de 10,6 × 15,3 mm para o AHT10.
 * **Lateral da chave ON-OFF (80 × 180 mm).** Tem uma abertura de 13,1 × 8,1 mm para a alavanca da chave ON-OFF (item 18 da Tabela 1), que liga e desliga o dispositivo. Essa chave faz parte da alimentação por tomada e por bateria, que ainda não foi testada (Seção 5.1).
-* **Traseira (170 × 180 mm).** Fica na face oposta à do LCD. Tem o nome "Solaris" gravado e uma abertura de 75,8 × 40,6 mm, ligada ao compartimento das baterias. Vai ganhar também um furo para a entrada do cabo de tomada, que **ainda não está no arquivo de corte**.
+* **Traseira (170 × 180 mm).** Fica na face oposta à do LCD. Tem o nome "Solaris" gravado e uma abertura de 75,8 × 40,6 mm, ligada ao compartimento das baterias. Vai ganhar também um furo para a entrada do cabo de tomada, que **ainda não está no arquivo de corte**; o William vai fazê-lo e atualizar o arquivo, fora deste MR.
 * **Base (170 × 80 mm).** Não tem abertura.
 * **Compartimento das baterias.** Cinco peças lisas, sem dentes (duas de 20 × 40,6 mm, duas de 75,8 × 20 mm e uma de 75,8 × 40,6 mm), formam uma caixinha de 75,8 × 40,6 × 20 mm atrás da abertura da traseira. A alimentação por bateria ainda não foi testada (Seção 5.1), então esse compartimento não deve ser usado.
 
@@ -519,7 +519,7 @@ O dispositivo vai ficar dentro de uma caixa, o **case**, feita de MDF, uma chapa
 3. Prenda cada componente no seu lugar de encaixe, nas aberturas da frente, do topo e das laterais descritas acima.
 4. O que sobrar, como fios e módulos sem encaixe próprio, é preso por dentro com abraçadeiras de nylon (enforca-gato) ou de outra forma, conforme o espaço.
 
-**Resultado esperado.** O case fica fechado, com o circuito preso por dentro, o LCD, o OLED, o sensor de presença e os botões encaixados na frente, os três LEDs nos furos acima do LCD e a antena Wi-Fi e o GPS no topo. Os passos de montagem com foto de cada etapa dependem do case finalizado (Figuras 13 e 14 mostram o case ainda em montagem).
+**Resultado esperado.** O case fica fechado, com o circuito preso por dentro, o LCD, o OLED, o sensor de presença e os botões encaixados na frente, os três LEDs nos furos acima do LCD e a antena Wi-Fi e o GPS no topo. Os passos de montagem com foto de cada etapa dependem do case finalizado, que o William fotografa e envia em outro MR (Figuras 13 e 14 mostram o case ainda em montagem).
 
 ![Figura 13 - Case de MDF em montagem, visto de frente e de lado, com a antena Wi-Fi no topo](assets/prototipo-fisico/case/case-em-montagem-vista-angulada.jpg)
 
@@ -537,7 +537,8 @@ O dispositivo vai ficar dentro de uma caixa, o **case**, feita de MDF, uma chapa
 
 * **Fato (vem do arquivo de corte ou das fotos de 15/12/2026):** as medidas das peças e das aberturas; o logo e os furos da frente, o GPS e a antena no topo; o sensor de presença ligado na bancada.
 * **Hipótese (ainda não conferida):** que a placa e os módulos cabem dentro do case; que o divisor de 1 kΩ e 2 kΩ protege o GPIO 26 (o valor é o do projeto, sem medição); a quantidade de chapas de MDF por case.
-* **Pendência (falta fazer ou registrar):** o furo do cabo de tomada no arquivo de corte; as fotos de cada etapa e do case pronto; o teste de presença; os testes de alimentação por tomada e por bateria; o teste contra água e poeira.
+* **Pendência deste MR (falta fazer ou registrar):** o teste de presença; os testes de alimentação por tomada e por bateria; o teste contra água e poeira.
+* **Pendência com o William, fora deste MR:** o furo do cabo de tomada no arquivo de corte e as fotos de cada etapa e do case pronto.
 
 ---
 
