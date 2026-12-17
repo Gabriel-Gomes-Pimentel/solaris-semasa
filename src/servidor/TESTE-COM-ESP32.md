@@ -1,6 +1,6 @@
 # Testar o servidor com o ESP32, passo a passo
 
-Objetivo: a leitura do AHT10 sair do ESP32 (com o **firmware do protótipo**, `src/firmware/versoes/sprint-03_esp32_v03`), passar pelo servidor (que só aceita a chave emitida pelo SEMASA) e aparecer na tabela `leitura` do banco. É um teste **local, sem TLS**, na sua rede.
+Objetivo: a leitura do AHT10 sair do ESP32 (com o **firmware do protótipo**, `src/firmware/versoes/sprint-05_esp32_v05`), passar pelo servidor (que só aceita a chave emitida pelo SEMASA) e aparecer na tabela `leitura` do banco. É um teste **local, sem TLS**, na sua rede.
 
 ```
 ESP32 + AHT10 ──Wi-Fi──► servidor (seu computador, porta 1883) ──► Supabase (tabela leitura) ──► dashboard e app
@@ -9,7 +9,7 @@ ESP32 + AHT10 ──Wi-Fi──► servidor (seu computador, porta 1883) ──�
 ## 0. O que você precisa
 
 - O ESP32 do protótipo (a placa ESP32 DevKit com o AHT10 nos GPIOs 22 e 23, como na Tabela 13 da documentação) e um cabo USB.
-- Um computador com Node 20.19 ou mais novo e o repositório atualizado na `dev`.
+- Um computador com Node 20.19 ou mais novo e o repositório atualizado na `main`.
 - O `src/banco/.env` preenchido (o mesmo dos cards de banco): dele saem a URL e a chave secreta do Supabase.
 - **O computador e o ESP32 na mesma rede Wi-Fi.** Atenção: redes de escola e de empresa costumam **isolar** os aparelhos entre si, e o ESP não alcança o computador. Se for o caso, use o **roteador de casa ou o ponto de acesso do celular**. A rede tem de ser de **2,4 GHz** (o ESP32 não usa 5 GHz).
 - Arduino IDE 2, com o pacote de placas **esp32** (Espressif) e as bibliotecas **PubSubClient** (Nick O'Leary) e **Adafruit AHTX0** (instale também a Adafruit BusIO, se pedir).
@@ -105,7 +105,7 @@ from leitura where dispositivo_id = 'RC-90' order by coletada_em desc limit 10;
 
 ## 7. Gravar o firmware no ESP32
 
-Use o **firmware do protótipo**, `src/firmware/versoes/sprint-03_esp32_v03/` (depois do merge do #172, que já publica no contrato do servidor: tópico `solaris/dispositivos/<id>/leituras` e o campo `id`).
+Use o **firmware do protótipo**, `src/firmware/versoes/sprint-05_esp32_v05/` (a versão entregue, que publica no contrato do servidor: tópico `solaris/dispositivos/<id>/leituras` e o campo `id`).
 
 1. Na pasta do firmware, copie `mqtt_config.example.h` para `mqtt_config.h` (o Git ignora esse arquivo, então a senha e a chave não vão para o repositório) e preencha:
    - `WIFI_SSID` e `WIFI_PASSWORD`: a rede (veja o aviso sobre redes que isolam aparelhos, na seção 0);
@@ -188,7 +188,7 @@ Pare o servidor (Ctrl+C). Se a chave foi colada em algum arquivo, apague e **rot
 
 ## Resultado do teste real (17/11/2026)
 
-Feito com o ESP32 DevKit do protótipo e o AHT10, com o firmware `sprint-03_esp32_v03` ajustado ao contrato do servidor, contra o servidor `src/servidor` e o banco real (Supabase):
+Feito com o ESP32 DevKit do protótipo e o AHT10, com o firmware `sprint-03_esp32_v03` (versão anterior à entregue, com o mesmo contrato do servidor), contra o servidor `src/servidor` e o banco real (Supabase):
 
 - O ESP conectou com o id `RC-90` e a chave gerada no painel, e publicou **a cada 30 s exatos**. No banco, a consulta do passo 6 devolveu as leituras de 18:19:14 a 18:23:44 (UTC), todas `em_operacao`, com temperatura entre 23,3 e 23,5 °C e umidade entre 56,4 e 61,9 %, iguais ao que o Monitor Serial mostrava.
 - O banco guarda uma casa decimal (o firmware manda duas).

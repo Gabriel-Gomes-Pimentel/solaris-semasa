@@ -191,7 +191,7 @@ Para enviar as leituras, o dispositivo precisa de uma rede Wi-Fi e de acesso a u
 
 ## 2. Guia de Montagem
 
-> **Estado:** materiais, ferramentas e cuidados escritos na Sprint 4; o passo a passo, a verificação, o teste inicial, o esquema de ligação, a tabela de pinos e as fotos de cada grupo de passos estão nesta seção. A montagem de bancada está documentada nesta seção; a montagem definitiva no case de MDF está em andamento: o projeto de corte está na Seção 2.6, e as fotos da montagem entram quando ela terminar.
+> **Estado:** materiais, ferramentas e cuidados escritos no lançamento 0.4.0; o passo a passo, a verificação, o teste inicial, o esquema de ligação, a tabela de pinos e as fotos de cada grupo de passos estão nesta seção. A montagem de bancada está documentada nesta seção; a montagem definitiva no case de MDF está em andamento: o projeto de corte está na Seção 2.6, e as fotos da montagem entram quando ela terminar.
 
 Antes de começar a montagem, separe os materiais e as ferramentas desta seção e leia os cuidados de segurança. A montagem demonstrada usa duas protoboards de tamanho completo unidas, placas cheias de furos em que as peças são encaixadas e ligadas sem solda.
 
@@ -649,7 +649,7 @@ Esta parte grava o programa na placa ESP32 e confere, pelo computador, se ele co
 O firmware fica no repositório do projeto, no GitLab do Inteli: `https://git.inteli.edu.br/graduacao/2026-2b/t28/g03`. A SEMASA recebe o repositório completo, com todas as versões do firmware. Use a pasta `src/firmware/versoes/sprint-05_esp32_v05/`, que é a versão descrita neste manual.
 
 1. Abra o endereço do repositório no navegador. Se o GitLab pedir usuário e senha, peça o arquivo `.zip` do repositório à equipe e siga do item 3.
-2. Para usar a versão entregue, selecione **main** e clique em **Code > Download source code > zip**. Se a v05 ainda estiver em integração e a pasta do passo 4 não aparecer, use um ZIP da v05 fornecido pela equipe ou baixe o ZIP de **dev** para testar. Em qualquer ZIP, confira a pasta indicada no passo 4.
+2. Para usar a versão entregue, selecione **main** e clique em **Code > Download source code > zip**. Confira a pasta indicada no passo 4.
 3. Abra a pasta de downloads e extraia o arquivo `.zip` (botão direito > **Extrair tudo**).
 4. Dentro da pasta extraída, abra `src/firmware/versoes/sprint-05_esp32_v05/`. Ela tem dois arquivos:
    * `sprint-05_esp32_v05.ino`: o programa;
@@ -1188,7 +1188,7 @@ Antes de tudo, **desligue o cabo USB** se for mexer em algum fio. A **Tabela 11*
 
 ## 6. Como Descartar Este Dispositivo
 
-> **Estado:** esta seção vale para o protótipo final, com alimentação pela tomada e por baterias, como previsto no projeto, embora a alimentação por tomada e bateria ainda não tenha sido testada. A bancada da Sprint 4 é alimentada só pelo cabo USB e não usa os itens 11 a 14 e 16 a 18, que a Tabela 1 marca como previstos: ao desmontá-la, siga apenas as linhas da Tabela 12 das peças que estão montadas.
+> **Estado:** esta seção vale para o protótipo final, com alimentação pela tomada e por baterias, como previsto no projeto, embora a alimentação por tomada e bateria ainda não tenha sido testada. A bancada do lançamento 0.4.0 é alimentada só pelo cabo USB e não usa os itens 11 a 14 e 16 a 18, que a Tabela 1 marca como previstos: ao desmontá-la, siga apenas as linhas da Tabela 12 das peças que estão montadas.
 
 O dispositivo combina componentes eletrônicos, duas baterias e cabos. O case de MDF (Seção 2.6) ainda está em montagem e fica fora deste inventário até a unidade montada ser registrada; a orientação de descarte dele ainda não foi levantada pelo grupo. Esses itens não devem ser colocados juntos no lixo comum, pois precisam de formas de descarte diferentes. Alguns também podem provocar acidentes ou liberar substâncias prejudiciais ao ambiente quando são danificados ou encaminhados ao local errado. As orientações desta seção ajudam a preparar o equipamento, separar seus materiais e escolher o encaminhamento adequado para cada parte.
 

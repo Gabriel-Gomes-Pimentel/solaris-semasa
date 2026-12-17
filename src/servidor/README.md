@@ -36,7 +36,7 @@ Com falha de sensor: `"temperatura_c":null,"umidade_pct":null,"estado_operaciona
 
 A chave é gerada na tela **Dispositivos → detalhe → Rotacionar chave** (administração). Ela aparece **uma única vez**, para copiar e gravar no dispositivo; no banco fica só o hash.
 
-**Firmware:** o do protótipo (`src/firmware/versoes/sprint-03_esp32_v03`) já publica nesse contrato (tópico `solaris/dispositivos/<id>/leituras`, campo `id`, usuário e senha MQTT = id e chave). A configuração fica no `mqtt_config.h` (copie o `mqtt_config.example.h`; o Git ignora o arquivo). Foi testado com o ESP32 do protótipo: leituras a cada 30 s gravadas no banco (resultado em `TESTE-COM-ESP32.md`). Para a produção, trocar `WiFiClient` por `WiFiClientSecure`, conferindo o certificado do servidor, na porta 8883.
+**Firmware:** o do protótipo (`src/firmware/versoes/sprint-05_esp32_v05`, a versão entregue) publica nesse contrato (tópico `solaris/dispositivos/<id>/leituras`, campo `id`, usuário e senha MQTT = id e chave). A configuração fica no `mqtt_config.h` (copie o `mqtt_config.example.h`; o Git ignora o arquivo). O teste de publicação foi feito com a v03, que usa o mesmo contrato, no ESP32 do protótipo: leituras a cada 30 s gravadas no banco (resultado em `TESTE-COM-ESP32.md`). Para a produção, trocar `WiFiClient` por `WiFiClientSecure`, conferindo o certificado do servidor, na porta 8883.
 
 ## Como rodar
 

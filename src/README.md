@@ -116,7 +116,7 @@ cd android
 ./gradlew assembleDebug                # no Windows: gradlew.bat assembleDebug
 ```
 
-O arquivo sai em `src/web/app/android/app/build/outputs/apk/debug/app-debug.apk` (cerca de 5 MB). Para a página "Instalar" baixá-lo, ele precisa estar no mesmo site com o nome `solaris.apk` (por exemplo, em `src/web/app/public/`); isso só será possível quando o site for publicado, na Sprint 5. Até lá, o download é pelo Drive (seção 2.1). O `.apk` **não é versionado** no Git.
+O arquivo sai em `src/web/app/android/app/build/outputs/apk/debug/app-debug.apk` (cerca de 5 MB). Para a página "Instalar" baixá-lo, ele precisa estar no mesmo site com o nome `solaris.apk` (por exemplo, em `src/web/app/public/`); isso só será possível quando o site for publicado, no lançamento 0.5.0. Até lá, o download é pelo Drive (seção 2.1). O `.apk` **não é versionado** no Git.
 
 - **Detecção do app instalado:** `estaInstalado()` (em `src/web/app/src/instalacao.ts`) usa `Capacitor.isNativePlatform()`. Para ver no navegador as telas do app instalado, gere o build com `VITE_APP_INSTALADO=1`.
 - **Assinatura para distribuir:** o `.apk` de debug só serve para testar. Para distribuir é preciso um de **release**, assinado com uma chave do grupo: gerar o *keystore* com `keytool -genkeypair -v -keystore solaris.jks -alias solaris -keyalg RSA -keysize 2048 -validity 10000`, configurar o `signingConfigs` em `android/app/build.gradle` com a senha em variável de ambiente e rodar `./gradlew assembleRelease`. **O keystore e as senhas nunca vão para o Git**; sem a chave não há como atualizar o app instalado.
@@ -221,7 +221,7 @@ Em `src/web/compartilhado/src/regras.ts`. Todas recebem o instante atual como pa
 - **Fonte única:** `src/web/compartilhado/src/tokens.ts`, com os nomes do Figma. O `tokens.css` (uma variável por token e uma classe por estilo de texto) é **gerado** por `npm run tokens`: não o edite à mão (o teste falha se estiver diferente).
 - **Nomes:** `--painel-cor-grave`, `--painel-espaco-4` (dashboard); `--app-cor-conf`, `--app-esp-4`, `--app-alvo-toque` (app). Classes de texto: `.painel-texto-corpo`, `.app-texto-titulo`.
 - **As fontes do código diferem das do Figma:** o app usa Atkinson Hyperlegible Next (feita para leitura difícil, como ao sol). O Figma tem DM Sans, Fraunces e Bricolage Grotesque. No app, tamanhos, alturas de linha, cores e medidas são os do Figma.
-- **O dashboard tem visual próprio, feito direto no código** (card #276), sem passar pelo Figma: mantém as cores dos tokens `--painel-*` e, em `dashboard/src/tema.css`, muda formas (cantos tirados da folha da logo), fontes (Fraunces nos títulos e no nome, Bricolage Grotesque no resto) e movimento. A logo em vetor, que se forma na abertura e nas telas, está em `dashboard/src/marca/`. As animações seguem o "reduzir movimento" do sistema; nesse caso o menu oferece um botão para ligá-las naquele navegador. O tema escuro fica em `dashboard/src/escuro.css` e a impressão sai sempre clara. Um teste confere o contraste dos dois temas. Capturas de antes e depois em [`redesenho/`](../document/outros/evidencias/prototipo-web/redesenho/).
+- **O dashboard tem visual próprio, feito direto no código**, sem passar pelo Figma: mantém as cores dos tokens `--painel-*` e, em `dashboard/src/tema.css`, muda formas (cantos tirados da folha da logo), fontes (Fraunces nos títulos e no nome, Bricolage Grotesque no resto) e movimento. A logo em vetor, que se forma na abertura e nas telas, está em `dashboard/src/marca/`. As animações seguem o "reduzir movimento" do sistema; nesse caso o menu oferece um botão para ligá-las naquele navegador. O tema escuro fica em `dashboard/src/escuro.css` e a impressão sai sempre clara. Um teste confere o contraste dos dois temas. Capturas de antes e depois em [`redesenho/`](../document/outros/evidencias/prototipo-web/redesenho/).
 - O app e o dashboard têm estilos visuais próprios: os nomes dos níveis e dos status são iguais, os valores de cor não.
 
 ### 4.4 Banco de dados
@@ -262,8 +262,8 @@ Depois, desligue o "Allow new users to sign up" no painel do Supabase e **ligue 
 
 | | Situação |
 |---|---|
-| Dashboard (visão geral, refúgios, histórico, relatório, dispositivos, manutenção, cadastro, usuários) | Ligado ao banco (#160) |
-| App (lista, mapa e detalhe) | Ligado ao banco, só leitura, sem a posição na requisição (#161) |
+| Dashboard (visão geral, refúgios, histórico, relatório, dispositivos, manutenção, cadastro, usuários) | Ligado ao banco |
+| App (lista, mapa e detalhe) | Ligado ao banco, só leitura, sem a posição na requisição |
 | Recebimento das leituras por MQTT | Feito no servidor `src/servidor` (broker que confere a chave de cada dispositivo no banco), **ainda não hospedado** e não testado com um ESP32 de verdade |
 | Entrega da chave do dispositivo | O dashboard a mostra **uma única vez**, ao gerar, com botão de copiar |
 | `registro_acesso` e a limpeza dos 6 meses | **Falta**: nada preenche a tabela |
