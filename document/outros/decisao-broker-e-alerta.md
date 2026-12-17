@@ -14,8 +14,8 @@ Este documento registra duas decisões da Sprint 4 para o protótipo físico onl
 
 - O enunciado do protótipo online pede comunicação com um broker usando MQTT, sem indicar qual.
 - Cada dispositivo se identifica com a própria chave, conferida na conexão e a cada mensagem (RF012). O broker da sala não pede usuário nem senha.
-- O dispositivo foi programado para continuar medindo e mostrando o nível sem rede e sem broker, e reconectar sem reiniciar (RN19 e RN20). Sem o broker, isso foi testado no CT30; sem a rede, o CT29 está pendente.
-- O caminho já tem testes: 33 testes do servidor passando na `dev` em 27/11/2026, e os casos CT23, CT24 e CT30 registrados na Seção 3.4.3.
+- O dispositivo foi programado para continuar medindo e mostrando o nível sem rede e sem broker, e reconectar sem reiniciar (RN19 e RN20). Sem o broker, isso foi testado no CT20.
+- O caminho já tem testes: 33 testes do servidor passando na `dev` em 27/11/2026, e os casos CT16, CT17 e CT20 registrados na Seção 3.4.3.
 - A arquitetura do protótipo (Seção 3.3.6 e `levantamento-arquitetura-prototipo.md`) já descreve esse broker.
 
 ### Limites que continuam

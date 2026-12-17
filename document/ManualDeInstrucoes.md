@@ -4,7 +4,8 @@
 <br><br>
 **Parceiro de Negócio:** Serviço Municipal de Saneamento Ambiental de Santo André (SEMASA)<br>
 **Grupo:** Ampareli <br>
-**Instituição:** Inteli - Instituto de Tecnologia e Liderança
+**Instituição:** Inteli - Instituto de Tecnologia e Liderança<br>
+**Versão em PDF:** [ManualDeInstrucoes.pdf](ManualDeInstrucoes.pdf) ([cópia no Google Drive](https://drive.google.com/file/d/12nCjutMAfBeUMUHQV4rioERbgagfBq-c/view?usp=drivesdk))
 <br><br>
 ---
 
@@ -52,7 +53,9 @@
 | 16/12/2026 | 0.38 | Arthur Augusto Proença Gonçalves | Card #316. Revisão da Seção 6: itens da bancada conferidos com a Tabela 1, passo a passo de desmontagem com todas as peças e diferença entre prazo documentado, envelhecimento documentado e prazo desconhecido. |
 | 16/12/2026 | 0.39 | Arthur Augusto Proença Gonçalves | Card #317. Conferência de figuras, tabelas, links e histórico: citação das Figuras 6 a 12 nos passos da montagem, posição e legenda da Figura 6 e correção de três remissões. |
 | 16/12/2026 | 0.40 | Kaylan Alexandre de Paula Sathler | Revisão do feedback do manual: configuração única do kit (placa ESP32 DevKit ESP-32U e cabo USB) no começo da Seção 1.1; Tabela 1 separada em montagem demonstrada por USB e itens previstos, sem renumerar itens; contagem pendente dos jumpers também na Tabela 4; registro da montagem feita por quem desenvolveu o protótipo, com a revisão por pessoa de fora do projeto pendente. |
-| 17/12/2026 | 0.41 | Ana Alícia Medina Santos da Rocha Nunes | Card #350. Seção 5.2 e Seção 3.2: nota sobre a versão sprint-05_esp32_v05, que classifica o nível pelo índice de calor proposto na RN02 e ainda não foi testada na placa. |
+| 17/12/2026 | 0.41 | Ana Alícia Medina Santos da Rocha Nunes | Seção 5.2 e Seção 3.2: nota sobre a versão sprint-05_esp32_v05, que classifica o nível pelo índice de calor proposto na RN02 e ainda não foi testada na placa. |
+| 17/12/2026 | 0.42 | Vito Giuliano Martins Pinheiro | Fechamento da versão final: teste de bancada de 16/12 registrado no painel, no app e no protótipo (Figura 24, com os três estados do app); Seção 2.6 (case de MDF) com o sensor de presença; aviso para só ligar o ECHO ao GPIO 26 com o divisor de tensão conferido; alimentação alinhada ao esquema v4 (diodo 1N4007, fonte WHZ Led e duas baterias 18650 com step-down), receptáculo removido e itens da Tabela 1 renumerados. |
+| 17/12/2026 | 0.43 | Vito Giuliano Martins Pinheiro | Versão em PDF do manual, gerada a partir deste arquivo no padrão do template do Módulo 4 (capa, controle do documento, índice e Seções 1 a 7), em `document/ManualDeInstrucoes.pdf`. |
 
 ---
 
@@ -126,7 +129,7 @@ As linhas da Tabela 1 estão em dois grupos. O primeiro, "Montagem demonstrada p
 *Fonte: Autoria própria (2026).*
 
 *Figura 3: Sensor de presença HC-SR04 (item 20), a peça com dois cilindros de metal na parte de baixo, à direita, da protoboard. A foto foi tirada em 30/11/2026, num teste de bancada com o programa v04. Nesse teste, o sensor de temperatura foi desligado de propósito: por isso as telas mostram falha e o LED amarelo pisca.*
-![Figura 3 - Montagem na protoboard com o sensor de presença HC-SR04 encaixado na parte de baixo, à direita](assets/prototipo-fisico/fotos/ct32-v04-falha-do-sensor.jpg)
+![Figura 3 - Montagem na protoboard com o sensor de presença HC-SR04 encaixado na parte de baixo, à direita](assets/prototipo-fisico/fotos/ct22-v04-falha-do-sensor.jpg)
 *Fonte: Autoria própria (2026), registro do teste de bancada de 30/11/2026.*
 
 *Figura 4: Botão momentâneo (item 19), ligado ao GPIO 27, montado na protoboard.*
@@ -1060,7 +1063,7 @@ Na linha 1 do LCD, o `T` é a temperatura do ar em graus Celsius, com uma casa d
 Na versão v04, a tela OLED mostra **somente o rosto**, e as telas não mostram a conexão, a hora, a posição do GPS nem o estado dos botões. A cor da luz e o rosto da tela OLED indicam o mesmo nível, e o nome está escrito na linha 2 do LCD.
 
 *Figura 17: Dispositivo com a versão v04 do programa na falha do sensor (teste de 30/11/2026). O LCD mostra `T:--.-C U:--%` e `FALHA SENSOR`, a tela OLED mostra o rosto com os olhos em X, e o LED amarelo aparece aceso no instante da foto, porque pisca na falha.*
-![Figura 17 - Montagem com o LCD mostrando FALHA SENSOR, o OLED com o rosto de olhos em X e o LED amarelo aceso](assets/prototipo-fisico/fotos/ct32-v04-falha-do-sensor.jpg)
+![Figura 17 - Montagem com o LCD mostrando FALHA SENSOR, o OLED com o rosto de olhos em X e o LED amarelo aceso](assets/prototipo-fisico/fotos/ct22-v04-falha-do-sensor.jpg)
 *Fonte: Registro dos autores (2026).*
 
 *Figura 18: Dispositivo em nível confortável com o programa v04. O LCD mostra `T:24.3C U:60%` e `CONFORTAVEL`, o LED verde está aceso e a tela OLED mostra só o rosto sorrindo.*
