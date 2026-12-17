@@ -27,8 +27,7 @@
 #define UMID_CUIDADO         30.0
 #define INTERVALO_LEITURA  2000
 
-LiquidCrystal_I2C lcd(ENDERECO_LCD, COLUNAS_LCD, LINHAS_LCD);
-
+// Botão com debounce de 30 ms: atualizar() devolve true só quando o botão é pressionado.
 class Botao {
   private:
     uint8_t pino;
@@ -61,11 +60,145 @@ class Botao {
     }
 };
 
+// Display LCD 20x4: reescreve só a linha que mudou.
+class DisplayLCD {
+  private:
+    LiquidCrystal_I2C lcd;
+    String linhasAtuais[LINHAS_LCD] = {"", "", "", ""};
+
+    void escreverLinha(uint8_t linha, String texto) {
+      if (texto.length() > COLUNAS_LCD) {
+        texto = texto.substring(0, COLUNAS_LCD);
+      }
+
+      while (texto.length() < COLUNAS_LCD) {
+        texto += " ";
+      }
+
+      if (texto != linhasAtuais[linha]) {
+        lcd.setCursor(0, linha);
+        lcd.print(texto);
+        linhasAtuais[linha] = texto;
+      }
+    }
+
+  public:
+    DisplayLCD() : lcd(ENDERECO_LCD, COLUNAS_LCD, LINHAS_LCD) {}
+
+    void iniciar() {
+      Wire.begin(PIN_LCD_SDA, PIN_LCD_SCL);
+      lcd.init();
+      lcd.backlight();
+      lcd.clear();
+
+      lcd.setCursor(0, 0);
+      lcd.print("MONITOR DO REFUGIO");
+      lcd.setCursor(0, 1);
+      lcd.print("LCD 20x4 iniciado");
+    }
+
+    void mostrar(String linhaTemperatura, String linhaUmidade, String linhaEstado) {
+      escreverLinha(0, "MONITOR DO REFUGIO");
+      escreverLinha(1, linhaTemperatura);
+      escreverLinha(2, linhaUmidade);
+      escreverLinha(3, linhaEstado);
+    }
+};
+
+// Alarme sonoro do buzzer: guarda se o tom está ligado.
+class AlarmeSonoro {
+  private:
+    static const unsigned int FREQUENCIA_HZ = 2000;
+    uint8_t pino;
+    bool ligado = false;
+
+  public:
+    void iniciar(uint8_t numeroPino) {
+      pino = numeroPino;
+      pinMode(pino, OUTPUT);
+    }
+
+    void ligar() {
+      if (!ligado) {
+        tone(pino, FREQUENCIA_HZ);
+        ligado = true;
+      }
+    }
+
+    void desligar() {
+      noTone(pino);
+      ligado = false;
+    }
+
+    bool estaLigado() const {
+      return ligado;
+    }
+};
+
+// LEDs verde, amarelo e vermelho; o amarelo também pisca na falha.
+class SinalizadorLeds {
+  private:
+    bool amareloAceso = false;
+    unsigned long ultimaPiscada = 0;
+
+  public:
+    void iniciar() {
+      pinMode(PIN_LED_VERDE, OUTPUT);
+      pinMode(PIN_LED_AMARELO, OUTPUT);
+      pinMode(PIN_LED_VERMELHO, OUTPUT);
+    }
+
+    void apagar() {
+      digitalWrite(PIN_LED_VERDE, LOW);
+      digitalWrite(PIN_LED_AMARELO, LOW);
+      digitalWrite(PIN_LED_VERMELHO, LOW);
+    }
+
+    void acenderVerde() {
+      digitalWrite(PIN_LED_VERDE, HIGH);
+    }
+
+    void acenderAmarelo() {
+      digitalWrite(PIN_LED_AMARELO, HIGH);
+    }
+
+    void acenderVermelho() {
+      digitalWrite(PIN_LED_VERMELHO, HIGH);
+    }
+
+    void piscarAmarelo() {
+      if (millis() - ultimaPiscada >= 300) {
+        ultimaPiscada = millis();
+        amareloAceso = !amareloAceso;
+      }
+
+      digitalWrite(PIN_LED_AMARELO, amareloAceso);
+    }
+
+    void testar() {
+      digitalWrite(PIN_LED_VERDE, HIGH);
+      delay(250);
+      digitalWrite(PIN_LED_VERDE, LOW);
+
+      digitalWrite(PIN_LED_AMARELO, HIGH);
+      delay(250);
+      digitalWrite(PIN_LED_AMARELO, LOW);
+
+      digitalWrite(PIN_LED_VERMELHO, HIGH);
+      delay(250);
+      digitalWrite(PIN_LED_VERMELHO, LOW);
+    }
+};
+
+// Lê o sensor, decide o estado e comanda os componentes de saída.
 class MonitorClima {
   private:
     DHTesp sensor;
     Botao botaoSilenciar;
     Botao botaoFalha;
+    DisplayLCD display;
+    AlarmeSonoro alarme;
+    SinalizadorLeds leds;
 
     float temperatura = NAN;
     float umidade = NAN;
@@ -74,13 +207,8 @@ class MonitorClima {
     bool falhaSimulada = false;
     bool silenciadoNoCiclo = false;
     bool cicloCuidadoAnterior = false;
-    bool buzzerLigado = false;
-    bool estadoLedAmarelo = false;
 
     unsigned long ultimaLeitura = 0;
-    unsigned long ultimaPiscada = 0;
-
-    String linhasLCD[LINHAS_LCD] = {"", "", "", ""};
 
     bool falhaAtiva() const {
       return falhaSimulada || !leituraValida;
@@ -96,12 +224,6 @@ class MonitorClima {
              (temperatura >= TEMP_ATENCAO || umidade < UMID_ATENCAO);
     }
 
-    void apagarLeds() {
-      digitalWrite(PIN_LED_VERDE, LOW);
-      digitalWrite(PIN_LED_AMARELO, LOW);
-      digitalWrite(PIN_LED_VERMELHO, LOW);
-    }
-
     void lerSensor() {
       TempAndHumidity dados = sensor.getTempAndHumidity();
 
@@ -113,22 +235,6 @@ class MonitorClima {
         isfinite(umidade) &&
         umidade >= 0.0 &&
         umidade <= 100.0;
-    }
-
-    void escreverLinhaLCD(uint8_t linha, String texto) {
-      if (texto.length() > COLUNAS_LCD) {
-        texto = texto.substring(0, COLUNAS_LCD);
-      }
-
-      while (texto.length() < COLUNAS_LCD) {
-        texto += " ";
-      }
-
-      if (texto != linhasLCD[linha]) {
-        lcd.setCursor(0, linha);
-        lcd.print(texto);
-        linhasLCD[linha] = texto;
-      }
     }
 
     void atualizarLCD() {
@@ -162,10 +268,7 @@ class MonitorClima {
         linhaEstado = "CONFORTAVEL";
       }
 
-      escreverLinhaLCD(0, "MONITOR DO REFUGIO");
-      escreverLinhaLCD(1, String(linhaTemperatura));
-      escreverLinhaLCD(2, String(linhaUmidade));
-      escreverLinhaLCD(3, linhaEstado);
+      display.mostrar(String(linhaTemperatura), String(linhaUmidade), linhaEstado);
     }
 
     void imprimirLeituraSerial() {
@@ -206,8 +309,7 @@ class MonitorClima {
       if (botaoSilenciar.atualizar()) {
         if (estadoCuidado()) {
           silenciadoNoCiclo = true;
-          noTone(PIN_BUZZER);
-          buzzerLigado = false;
+          alarme.desligar();
           Serial.println("Alarme de cuidado silenciado ate o fim deste ciclo.");
         } else {
           Serial.println("Sem alarme de cuidado ativo para silenciar.");
@@ -229,7 +331,7 @@ class MonitorClima {
       bool falha = falhaAtiva();
       bool cuidado = estadoCuidado();
 
-      apagarLeds();
+      leds.apagar();
 
       if (cuidado && !cicloCuidadoAnterior) {
         silenciadoNoCiclo = false;
@@ -238,58 +340,34 @@ class MonitorClima {
 
       if (!cuidado && cicloCuidadoAnterior) {
         silenciadoNoCiclo = false;
-        noTone(PIN_BUZZER);
-        buzzerLigado = false;
+        alarme.desligar();
         Serial.println("Ciclo de cuidado encerrado.");
       }
 
       cicloCuidadoAnterior = cuidado;
 
       if (falha) {
-        if (millis() - ultimaPiscada >= 300) {
-          ultimaPiscada = millis();
-          estadoLedAmarelo = !estadoLedAmarelo;
-        }
-
-        digitalWrite(PIN_LED_AMARELO, estadoLedAmarelo);
-        noTone(PIN_BUZZER);
-        buzzerLigado = false;
+        leds.piscarAmarelo();
+        alarme.desligar();
       } else if (cuidado) {
-        digitalWrite(PIN_LED_VERMELHO, HIGH);
+        leds.acenderVermelho();
 
-        if (!silenciadoNoCiclo && !buzzerLigado) {
-          tone(PIN_BUZZER, 2000);
-          buzzerLigado = true;
-        } else if (silenciadoNoCiclo && buzzerLigado) {
-          noTone(PIN_BUZZER);
-          buzzerLigado = false;
+        if (!silenciadoNoCiclo) {
+          alarme.ligar();
+        } else if (alarme.estaLigado()) {
+          alarme.desligar();
         }
       } else {
-        noTone(PIN_BUZZER);
-        buzzerLigado = false;
+        alarme.desligar();
 
         if (estadoAtencao()) {
-          digitalWrite(PIN_LED_AMARELO, HIGH);
+          leds.acenderAmarelo();
         } else {
-          digitalWrite(PIN_LED_VERDE, HIGH);
+          leds.acenderVerde();
         }
       }
 
       atualizarLCD();
-    }
-
-    void testarSaidas() {
-      digitalWrite(PIN_LED_VERDE, HIGH);
-      delay(250);
-      digitalWrite(PIN_LED_VERDE, LOW);
-
-      digitalWrite(PIN_LED_AMARELO, HIGH);
-      delay(250);
-      digitalWrite(PIN_LED_AMARELO, LOW);
-
-      digitalWrite(PIN_LED_VERMELHO, HIGH);
-      delay(250);
-      digitalWrite(PIN_LED_VERMELHO, LOW);
     }
 
   public:
@@ -297,26 +375,16 @@ class MonitorClima {
       Serial.begin(115200);
       Serial.println("Monitor do refugio iniciado.");
 
-      pinMode(PIN_LED_VERDE, OUTPUT);
-      pinMode(PIN_LED_AMARELO, OUTPUT);
-      pinMode(PIN_LED_VERMELHO, OUTPUT);
-      pinMode(PIN_BUZZER, OUTPUT);
+      leds.iniciar();
+      alarme.iniciar(PIN_BUZZER);
 
       botaoSilenciar.iniciar(PIN_BOTAO_SILENCIAR);
       botaoFalha.iniciar(PIN_BOTAO_FALHA);
 
-      Wire.begin(PIN_LCD_SDA, PIN_LCD_SCL);
-      lcd.init();
-      lcd.backlight();
-      lcd.clear();
-
-      lcd.setCursor(0, 0);
-      lcd.print("MONITOR DO REFUGIO");
-      lcd.setCursor(0, 1);
-      lcd.print("LCD 20x4 iniciado");
+      display.iniciar();
 
       sensor.setup(PIN_DHT, DHTesp::DHT22);
-      testarSaidas();
+      leds.testar();
 
       ultimaLeitura = millis() - INTERVALO_LEITURA;
     }

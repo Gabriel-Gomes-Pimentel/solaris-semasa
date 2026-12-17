@@ -1,5 +1,5 @@
-Trecho do Monitor Serial (115200 baud) do CT25: ambiente em condição confortável, com o ESP32 publicando. Firmware sprint-03_esp32_v03, rede de 2,4 GHz do celular.
-Horário local (America/Sao_Paulo, UTC-3). A comparação com o LCD, o OLED e o LED está no vídeo CT-25.mp4.
+Trecho do Monitor Serial (115200 baud) do CT18: ambiente em condição confortável, com o ESP32 publicando. Firmware sprint-03_esp32_v03, rede de 2,4 GHz do celular.
+Horário local (America/Sao_Paulo, UTC-3). A comparação com o LCD, o OLED e o LED está no vídeo CT-18.mp4.
 Linhas copiadas sem alteração. A primeira parte mostra a leitura local imediatamente antes da publicação das 21:32:27, que traz os mesmos valores; em seguida, as demais publicações da gravação.
 
 21:32:25.942 -> Temperatura: 25.71 C | Umidade: 54.03 % | Estado: CONFORTAVEL

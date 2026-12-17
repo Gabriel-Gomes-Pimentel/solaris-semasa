@@ -5,7 +5,7 @@
 import { useState, type CSSProperties } from "react";
 import { AGORA, horaDe } from "@solaris/compartilhado";
 import { SeloStatus } from "../refugios/Selos.tsx";
-import { dataHoraDe, haQuanto } from "../refugios/logica.ts";
+import { dataHoraDe, haQuanto, horaDaLeitura } from "../refugios/logica.ts";
 import { LIMITE_BATERIA_BAIXA, contar, falhaDesde, filtrarDispositivos, todasAsLinhasDeDispositivos, type FiltroDispositivos, type LinhaDispositivo } from "./logica.ts";
 import { ORIGEM_DOS_DADOS } from "../dados/banco.ts";
 
@@ -60,7 +60,7 @@ export function Dispositivos() {
 
       <section className="indicadores revela" style={indice(1)} aria-label="Resumo dos dispositivos">
         <div className="cartao"><p className="painel-texto-rotulo-medio rotulo">Online</p><p className="painel-texto-indicador">{c.online} de {c.total}</p><p className="painel-texto-tabela apoio">Enviaram dados nos últimos 2 min</p></div>
-        <div className="cartao"><p className="painel-texto-rotulo-medio rotulo">Falha de sensor</p><p className={`painel-texto-indicador${c.falhaSensor ? " texto-grave" : ""}`}>{c.falhaSensor}</p><p className="painel-texto-tabela apoio">{falha ? `${falha.refugio.nome}, desde ${falhaDesde(falha.refugio.id) ? horaDe(falhaDesde(falha.refugio.id)!) : "—"}` : "Nenhum"}</p></div>
+        <div className="cartao"><p className="painel-texto-rotulo-medio rotulo">Falha de sensor</p><p className={`painel-texto-indicador${c.falhaSensor ? " texto-grave" : ""}`}>{c.falhaSensor}</p><p className="painel-texto-tabela apoio">{falha ? `${falha.refugio.nome}, desde ${falhaDesde(falha.refugio.id) ? horaDaLeitura(falhaDesde(falha.refugio.id)!) : "—"}` : "Nenhum"}</p></div>
         <div className="cartao"><p className="painel-texto-rotulo-medio rotulo">Sem comunicação</p><p className={`painel-texto-indicador${c.semComunicacao ? " texto-grave" : ""}`}>{c.semComunicacao}</p><p className="painel-texto-tabela apoio">{nomes(todas.filter((l) => l.status === "sem_comunicacao" && !l.emManutencao))}</p></div>
         {comBateria ? <div className="cartao"><p className="painel-texto-rotulo-medio rotulo">Bateria baixa</p><p className={`painel-texto-indicador${c.bateriaBaixa ? " texto-atencao" : ""}`}>{c.bateriaBaixa}</p><p className="painel-texto-tabela apoio">{baixa ? `${baixa.refugio.nome} com ${baixa.dispositivo.bateria_pct}%. Trocar até ${dataBr(baixa.dispositivo.proxima_manutencao)}.` : "Nenhum"}</p></div> : null}
       </section>
@@ -94,7 +94,7 @@ export function Dispositivos() {
                   <td>{l.dispositivo.id}</td>
                   <td><SeloDoDispositivo l={l} /></td>
                   <td>
-                    {l.leitura ? horaDe(l.leitura.coletada_em) : "Sem leitura"}
+                    {l.leitura ? horaDaLeitura(l.leitura.coletada_em) : "Sem leitura"}
                     <span className="sublinha">{l.leitura ? `${haQuanto(l.leitura.coletada_em)}${l.desatualizada ? " · desatualizada" : ""}` : "Aguardando a primeira"}</span>
                   </td>
                   {comBateria ? <td><Bateria pct={l.dispositivo.bateria_pct} /></td> : null}

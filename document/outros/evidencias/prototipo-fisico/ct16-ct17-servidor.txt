@@ -1,4 +1,4 @@
-Trecho do log do servidor do Solaris (src/servidor) durante o CT23 e o CT24, na execução limpa.
+Trecho do log do servidor do Solaris (src/servidor) durante o CT16 e o CT17, na execução limpa.
 Horário em UTC (sufixo Z): 23:21:11Z = 20:21:11 no horário local do Monitor Serial (3 h de diferença).
 Linhas copiadas do terminal do servidor, sem alteração, de 23:21:11Z até 23:25:09Z.
 

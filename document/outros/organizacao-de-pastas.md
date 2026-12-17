@@ -21,7 +21,7 @@ A estrutura que o Inteli pede é: **`assets/` com os arquivos gerais do projeto*
 2. **Documentos dentro de `assets/`.** `especificacoes.md`, `checklist-consistencia.md` e `casos-de-teste.md` (com logs) ficam em `assets/prototipos/`.
 3. **Evidências em dois lugares.** As do protótipo web estão em `assets/prototipos/evidencias/`, e as do protótipo físico em `document/outros/evidencias-fisicas/`.
 4. **Raiz de `assets/` sem agrupamento.** 16 arquivos de assuntos diferentes lado a lado. A `documentacao.md` mistura dois estilos de caminho (`../assets/...` e `assets/...`).
-5. **Dois vídeos fora do Git LFS.** O `.gitattributes` manda os `.mp4` para o LFS, mas `assets/CT-17.mp4` (8,9 MB) e `assets/CT11_CT-19.mp4` (4,6 MB) foram commitados como arquivo comum. Por isso aparecem como modificados em `git status`.
+5. **Dois vídeos fora do Git LFS.** O `.gitattributes` manda os `.mp4` para o LFS, mas `assets/CT-17.mp4` (8,9 MB) e `assets/CT11_CT-19.mp4` (4,6 MB) foram commitados como arquivo comum (hoje `CT-13.mp4` e `CT11_CT-14.mp4`). Por isso aparecem como modificados em `git status`.
 6. **Arquivos sem nenhuma citação:** `assets/prototipos/dashboard-teclado-foco.png`, `assets/template-persona.html` e `assets/template-persona.png`. Também `assets/prototipos/evidencias/app-localizacao.jpg`, cuja linha na tabela "Conferidos à mão" de `casos-de-teste.md` sumiu (seção 7).
 7. **Três `placeholder.md`** do modelo do curso (`src/`, `src/firmware/` e `document/outros/`), com o texto "Apague este arquivo ao final do projeto".
 8. **`src/` na raiz com três pacotes soltos:** `app/`, `dashboard/` e `compartilhado/` (os três do protótipo web, que formam um só conjunto de código), ao lado de `firmware/`. O banco de dados (cards #155 a #157) precisará de mais uma pasta.
@@ -35,7 +35,7 @@ A estrutura que o Inteli pede é: **`assets/` com os arquivos gerais do projeto*
 - **`src/` = só o `README.md` e uma pasta por tipo de código** (`web/`, `firmware/` e `banco/`). Tudo o que configura os protótipos web (`package.json`, `tsconfig.base.json`, o lockfile e o `.gitignore`) vai para `src/web/`.
 - **Menos pastas na raiz de cada uma:** `assets/` fica só com o logo e uma pasta, `document/assets/` com 3 pastas, e `src/` com 3.
 - **Nomes de arquivos não mudam**, só a pasta. Assim o histórico do Git e os nomes citados no texto continuam valendo.
-- **Fica onde está:** `README.md`, `document/documentacao.md`, `document/TemplateManual.md` (o manual novo entra ao lado dele), os levantamentos em `document/outros/` e `assets/inteli.png`.
+- **Fica onde está:** `README.md`, `document/documentacao.md`, o manual de instruções (document/ManualDeInstrucoes.md) e o PDF dele (document/ManualDeInstrucoes.pdf, com uma cópia no [Google Drive](https://drive.google.com/file/d/12nCjutMAfBeUMUHQV4rioERbgagfBq-c/view?usp=drivesdk)), os levantamentos em `document/outros/` e `assets/inteli.png`.
 
 ## 3. Estrutura proposta
 
@@ -49,7 +49,8 @@ A estrutura que o Inteli pede é: **`assets/` com os arquivos gerais do projeto*
 │       └── videos/                  (vídeos dos fluxos)
 ├── document/
 │   ├── documentacao.md
-│   ├── TemplateManual.md          (o manual de instruções entra ao lado)
+│   ├── ManualDeInstrucoes.md      manual de instruções do dispositivo
+│   ├── ManualDeInstrucoes.pdf     manual de instruções no padrão do template do Módulo 4
 │   ├── assets/                    arquivos da documentação, por seção
 │   │   ├── negocio/                 3.1: cinco forças, SWOT, matriz de riscos e VPCs
 │   │   ├── usuario/                 3.2: personas, jornadas, storyboard e modelo de persona
@@ -79,8 +80,8 @@ As pastas `assets/prototipos/` e `document/outros/evidencias-fisicas/` deixam de
 
 | Arquivo atual | Destino | Citado por |
 |---|---|---|
-| `assets/CT-17.mp4` | `document/assets/prototipo-fisico/videos/CT-17.mp4` | `document/documentacao.md`, `document/outros/evidencias-fisicas/evidencias-fisicas.md` |
-| `assets/CT11_CT-19.mp4` | `document/assets/prototipo-fisico/videos/CT11_CT-19.mp4` | `document/documentacao.md`, `document/outros/evidencias-fisicas/evidencias-fisicas.md` |
+| `assets/CT-17.mp4` | `document/assets/prototipo-fisico/videos/CT-17.mp4` (hoje `CT-13.mp4`) | `document/documentacao.md`, `document/outros/evidencias-fisicas/evidencias-fisicas.md` |
+| `assets/CT11_CT-19.mp4` | `document/assets/prototipo-fisico/videos/CT11_CT-19.mp4` (hoje `CT11_CT-14.mp4`) | `document/documentacao.md`, `document/outros/evidencias-fisicas/evidencias-fisicas.md` |
 | `assets/cinco-forcas-semasa.png` | `document/assets/negocio/cinco-forcas-semasa.png` | `document/documentacao.md` |
 | `assets/jornada-atual-dona-cida.png` | `document/assets/usuario/jornada-atual-dona-cida.png` | `document/documentacao.md` |
 | `assets/jornada-futura-dona-cida.png` | `document/assets/usuario/jornada-futura-dona-cida.png` | `document/documentacao.md` |
@@ -102,7 +103,7 @@ As pastas `assets/prototipos/` e `document/outros/evidencias-fisicas/` deixam de
 | `assets/prototipos/evidencias/app-sem-conexao.jpg` | `document/outros/evidencias/prototipo-web/app-sem-conexao.jpg` | `assets/prototipos/evidencias/casos-de-teste.md` |
 | `assets/prototipos/evidencias/casos-de-teste.md` | `document/outros/evidencias/prototipo-web/casos-de-teste.md` | `document/documentacao.md`, `document/outros/planejamento-rn-rtm.md`, `src/README.md`, `src/app/src/casos.test.ts` |
 | `assets/storyboard-dona-cida.png` | `document/assets/usuario/storyboard-dona-cida.png` | `document/documentacao.md` |
-| `assets/swot-semasa.png` | `document/assets/negocio/swot-semasa.png` | `document/documentacao.md` |
+| `assets/swot-semasa.png` | `document/assets/negocio/fofa-semasa.png` | `document/documentacao.md` |
 | `assets/template-persona.html` | `document/assets/usuario/template-persona.html` | ninguém |
 | `assets/template-persona.png` | `document/assets/usuario/template-persona.png` | ninguém |
 | `assets/vpc-municipe.png` | `document/assets/negocio/vpc-municipe.png` | `document/documentacao.md` |
@@ -146,7 +147,7 @@ Depois de mover, o card #154 precisa rodar `npm install` (em `src/web`), `npm te
 
 ## 6. Cuidados
 
-1. **Vídeos em LFS.** Ao mover `CT-17.mp4` e `CT11_CT-19.mp4`, o ideal é commitá-los de novo já como ponteiros do LFS. O arquivo comum de 13 MB continua no histórico (só reescrever o histórico o tiraria, e não é recomendado).
+1. **Vídeos em LFS.** Ao mover `CT-17.mp4` e `CT11_CT-19.mp4` (hoje `CT-13.mp4` e `CT11_CT-14.mp4`), o ideal é commitá-los de novo já como ponteiros do LFS. O arquivo comum de 13 MB continua no histórico (só reescrever o histórico o tiraria, e não é recomendado).
 2. **Conflito com MRs.** Nenhum MR está aberto agora. O card #154 deve ser feito em uma única janela, avisando o grupo para não abrir MR que mexa em `assets/`, `document/` ou `src/` até o merge.
 3. **Dependências dos outros cards.** O banco (#157) e o manual (#164) usam as pastas novas (`src/banco/` e `document/assets/prototipo-fisico/`). Por isso a reorganização vem antes deles, no mesmo dia (09/11).
 
