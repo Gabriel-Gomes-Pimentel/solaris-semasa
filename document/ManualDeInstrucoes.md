@@ -127,7 +127,7 @@ As linhas da Tabela 1 estão em dois grupos. O primeiro, "Montagem demonstrada p
 *Fonte: Autoria própria (2026).*
 
 *Figura 3: Sensor de presença HC-SR04 (item 20), a peça com dois cilindros de metal na parte de baixo, à direita, da protoboard. A foto foi tirada em 30/11/2026, num teste de bancada com o programa v04. Nesse teste, o sensor de temperatura foi desligado de propósito: por isso as telas mostram falha e o LED amarelo pisca.*
-![Figura 3 - Montagem na protoboard com o sensor de presença HC-SR04 encaixado na parte de baixo, à direita](assets/prototipo-fisico/fotos/ct32-v04-falha-do-sensor.jpg)
+![Figura 3 - Montagem na protoboard com o sensor de presença HC-SR04 encaixado na parte de baixo, à direita](assets/prototipo-fisico/fotos/ct22-v04-falha-do-sensor.jpg)
 *Fonte: Autoria própria (2026), registro do teste de bancada de 30/11/2026.*
 
 *Figura 4: Botão momentâneo (item 19), ligado ao GPIO 27, montado na protoboard.*
@@ -1061,7 +1061,7 @@ Na linha 1 do LCD, o `T` é a temperatura do ar em graus Celsius, com uma casa d
 Na versão v04, a tela OLED mostra **somente o rosto**, e as telas não mostram a conexão, a hora, a posição do GPS nem o estado dos botões. A cor da luz e o rosto da tela OLED indicam o mesmo nível, e o nome está escrito na linha 2 do LCD.
 
 *Figura 17: Dispositivo com a versão v04 do programa na falha do sensor (teste de 30/11/2026). O LCD mostra `T:--.-C U:--%` e `FALHA SENSOR`, a tela OLED mostra o rosto com os olhos em X, e o LED amarelo aparece aceso no instante da foto, porque pisca na falha.*
-![Figura 17 - Montagem com o LCD mostrando FALHA SENSOR, o OLED com o rosto de olhos em X e o LED amarelo aceso](assets/prototipo-fisico/fotos/ct32-v04-falha-do-sensor.jpg)
+![Figura 17 - Montagem com o LCD mostrando FALHA SENSOR, o OLED com o rosto de olhos em X e o LED amarelo aceso](assets/prototipo-fisico/fotos/ct22-v04-falha-do-sensor.jpg)
 *Fonte: Registro dos autores (2026).*
 
 *Figura 18: Dispositivo em nível confortável com o programa v04. O LCD mostra `T:24.3C U:60%` e `CONFORTAVEL`, o LED verde está aceso e a tela OLED mostra só o rosto sorrindo.*

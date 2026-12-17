@@ -1,7 +1,7 @@
-Linhas de publicação MQTT do Monitor Serial (115200 baud) no CT24, na mesma execução limpa do CT23, sem reinício nem queda de energia (3 min 30 s entre a primeira e a última publicação).
+Linhas de publicação MQTT do Monitor Serial (115200 baud) no CT17, na mesma execução limpa do CT16, sem reinício nem queda de energia (3 min 30 s entre a primeira e a última publicação).
 Horário local (America/Sao_Paulo, UTC-3). O servidor registra em UTC: 20:21:39 local = 23:21:39Z.
 Só as linhas "MQTT publicado" foram copiadas, sem alteração; as leituras locais a cada 2 s e as linhas do GPS foram omitidas.
-A linha de 20:23:09 aparece sem a chave de abertura "{" no Serial; o servidor registrou a leitura das 23:23:09Z normalmente (ver ct23-ct24-servidor.txt), então a falha é só na exibição do Monitor Serial.
+A linha de 20:23:09 aparece sem a chave de abertura "{" no Serial; o servidor registrou a leitura das 23:23:09Z normalmente (ver ct16-ct17-servidor.txt), então a falha é só na exibição do Monitor Serial.
 
 20:21:39.003 -> MQTT publicado em solaris/dispositivos/RC-90/leituras: {"id":"RC-90","temperatura_c":23.37,"umidade_pct":58.88,"coletada_em":"2026-11-18T20:21:39-03:00","estado_operacional":"em_operacao"}
 20:22:09.034 -> MQTT publicado em solaris/dispositivos/RC-90/leituras: {"id":"RC-90","temperatura_c":23.36,"umidade_pct":58.90,"coletada_em":"2026-11-18T20:22:09-03:00","estado_operacional":"em_operacao"}
