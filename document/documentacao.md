@@ -353,11 +353,11 @@
 
 ### <a name="s3-1-5"></a>3.1.5. Matriz de Riscos (sprint 1)	
 
-&emsp;A Matriz de Riscos antecipa o que pode impedir o dispositivo de funcionar nos refúgios e define como o grupo vai responder. Para o SEMASA, ela mostra quais falhas ameaçam a medição contínua que a autarquia ainda não tem e quais oportunidades podem favorecer o projeto. A **Figura 5** posiciona as ameaças R1 a R11 e as quatro oportunidades (OP1 a OP4) no template da turma, e as **Tabelas 1 e 2** justificam cada posição. As ameaças R12 a R14 (alimentação de 220 V, bateria e buzzer) aparecem apenas na **Tabela 1** nesta versão, sem posição na figura.
+&emsp;A Matriz de Riscos antecipa o que pode impedir o dispositivo de funcionar nos refúgios e define como o grupo vai responder. Para o SEMASA, ela mostra quais falhas ameaçam a medição contínua que a autarquia ainda não tem e quais oportunidades podem favorecer o projeto. A **Figura 5** posiciona catorze ameaças (R1 a R14) e quatro oportunidades (OP1 a OP4) no template da turma, e as **Tabelas 1 e 2** justificam cada posição.
 
 <div align="center">
   <sub>Figura 5 – Matriz de Riscos do projeto</sub><br>
-  <img src="assets/negocio/matriz-riscos.png" width="100%" alt="Matriz de Riscos com as ameaças R1 a R11 e as oportunidades OP1 a OP4 posicionadas por probabilidade e impacto"><br>
+  <img src="assets/negocio/matriz-riscos.png" width="100%" alt="Matriz de Riscos com as ameaças R1 a R14 e as oportunidades OP1 a OP4 posicionadas por probabilidade e impacto"><br>
   <sup>Fonte: Autoria própria, no template da turma.</sup>
 </div>
 
