@@ -1,6 +1,6 @@
 # Execução do zero seguindo o README
 
-Conferência de que uma pessoa de fora consegue rodar o projeto só com o README, numa cópia nova do repositório. Feita em 15/12/2026 por Vito Giuliano Martins Pinheiro, no Windows 11, com Node.js 24.13.0, npm 11.12.1, Arduino CLI 1.5.1 e pacote esp32 3.3.12.
+Registro da execução do projeto só com o README, numa cópia nova do repositório, feita pelo autor do README e não por uma pessoa de fora (a execução independente está pendente, Seção 4). Feita em 15/12/2026 por Vito Giuliano Martins Pinheiro, no Windows 11, com Node.js 24.13.0, npm 11.12.1, Arduino CLI 1.5.1 e pacote esp32 3.3.12.
 
 ## 1. Cópia nova
 
