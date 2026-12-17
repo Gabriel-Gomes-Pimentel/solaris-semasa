@@ -35,7 +35,7 @@ A estrutura que o Inteli pede é: **`assets/` com os arquivos gerais do projeto*
 - **`src/` = só o `README.md` e uma pasta por tipo de código** (`web/`, `firmware/` e `banco/`). Tudo o que configura os protótipos web (`package.json`, `tsconfig.base.json`, o lockfile e o `.gitignore`) vai para `src/web/`.
 - **Menos pastas na raiz de cada uma:** `assets/` fica só com o logo e uma pasta, `document/assets/` com 3 pastas, e `src/` com 3.
 - **Nomes de arquivos não mudam**, só a pasta. Assim o histórico do Git e os nomes citados no texto continuam valendo.
-- **Fica onde está:** `README.md`, `document/documentacao.md`, o manual de instruções (document/ManualDeInstrucoes.md) e o PDF dele (document/ManualDeInstrucoes.pdf), os levantamentos em `document/outros/` e `assets/inteli.png`.
+- **Fica onde está:** `README.md`, `document/documentacao.md`, o manual de instruções (document/ManualDeInstrucoes.md) e o PDF dele (document/ManualDeInstrucoes.pdf, com uma cópia no [Google Drive](https://drive.google.com/file/d/12nCjutMAfBeUMUHQV4rioERbgagfBq-c/view?usp=drivesdk)), os levantamentos em `document/outros/` e `assets/inteli.png`.
 
 ## 3. Estrutura proposta
 

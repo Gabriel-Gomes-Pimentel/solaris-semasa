@@ -5,7 +5,7 @@
 **Parceiro de Negócio:** Serviço Municipal de Saneamento Ambiental de Santo André (SEMASA)<br>
 **Grupo:** Ampareli <br>
 **Instituição:** Inteli - Instituto de Tecnologia e Liderança<br>
-**Versão em PDF:** [ManualDeInstrucoes.pdf](ManualDeInstrucoes.pdf)
+**Versão em PDF:** [ManualDeInstrucoes.pdf](ManualDeInstrucoes.pdf) ([cópia no Google Drive](https://drive.google.com/file/d/12nCjutMAfBeUMUHQV4rioERbgagfBq-c/view?usp=drivesdk))
 <br><br>
 ---
 

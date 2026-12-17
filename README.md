@@ -80,7 +80,7 @@ Visão geral do que há na raiz do projeto:
 
 - <i>assets</i>: os arquivos gerais do projeto: o logo e, em <i>design</i>, as exportações das telas do Figma, os ícones e os vídeos dos fluxos.
 
-- <i>document</i>: os documentos do projeto. A <i>documentacao.md</i> é o documento principal, e o <i>ManualDeInstrucoes.md</i> explica como montar, instalar, configurar, operar e descartar o dispositivo (também em PDF, no <i>ManualDeInstrucoes.pdf</i>). A pasta <i>assets</i> guarda as figuras dos dois documentos organizadas por assunto, e a pasta <i>outros</i> reúne os documentos complementares, as especificações de design e as evidências dos testes.
+- <i>document</i>: os documentos do projeto. A <i>documentacao.md</i> é o documento principal, e o <i>ManualDeInstrucoes.md</i> explica como montar, instalar, configurar, operar e descartar o dispositivo (também em PDF, no <i>ManualDeInstrucoes.pdf</i>, com uma cópia no <a href="https://drive.google.com/file/d/12nCjutMAfBeUMUHQV4rioERbgagfBq-c/view?usp=drivesdk">Google Drive</a>). A pasta <i>assets</i> guarda as figuras dos dois documentos organizadas por assunto, e a pasta <i>outros</i> reúne os documentos complementares, as especificações de design e as evidências dos testes.
 
 - <i>src</i>: todo o código fonte, separado pelas partes da arquitetura: <i>firmware</i> do dispositivo, <i>servidor</i> que recebe as leituras por MQTT, <i>banco</i> de dados e <i>web</i> (os dois protótipos web com o pacote que eles compartilham). O guia está em [src/README.md](src/README.md).
 
@@ -99,7 +99,7 @@ npm run app          # http://localhost:5174
 
 O passo a passo, as contas de demonstração do dashboard e o [instalador Android de teste do app](src/README.md#21-baixar-o-app-para-android) (versão de depuração, sem assinatura de release) estão em [src/README.md](src/README.md). O protótipo inicial do dispositivo roda no simulador Wokwi (Seção 3.4.1 da documentação).
 
-O [Manual de Instruções](document/ManualDeInstrucoes.md) explica como montar o dispositivo, gravar o firmware, configurar a rede e o servidor, operar o Solaris e descartar o dispositivo. Há também a [versão em PDF](document/ManualDeInstrucoes.pdf), no padrão do template do Módulo 4.
+O [Manual de Instruções](document/ManualDeInstrucoes.md) explica como montar o dispositivo, gravar o firmware, configurar a rede e o servidor, operar o Solaris e descartar o dispositivo. Há também a [versão em PDF](document/ManualDeInstrucoes.pdf), no padrão do template do Módulo 4 (cópia no [Google Drive](https://drive.google.com/file/d/12nCjutMAfBeUMUHQV4rioERbgagfBq-c/view?usp=drivesdk)).
 
 ### Firmware do dispositivo (ESP32)
 
