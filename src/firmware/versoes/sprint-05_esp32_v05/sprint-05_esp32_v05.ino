@@ -84,11 +84,9 @@
 #define AMOSTRAS_PARA_DETECTAR_PRESENCA 3
 #define TEMPO_DEBOUNCE_BOTAO_MS 50
 
-// Limites climáticos (RN02), pelo índice de calor do Serviço Nacional de Meteorologia dos EUA (NWS),
-// em graus Fahrenheit: 80 °F = 26,7 °C (atenção) e 90 °F = 32,2 °C (grave).
+// Faixas do indice de calor adotadas pelo projeto, em Fahrenheit: 80 F inicia atencao; 90 F inicia grave.
 #define INDICE_ATENCAO_F 80.0
 #define INDICE_GRAVE_F 90.0
-
 // Faixa em que a leitura do AHT10 é considerada válida
 #define TEMPERATURA_MINIMA_VALIDA_C -40.0
 #define TEMPERATURA_MAXIMA_VALIDA_C 80.0
@@ -144,7 +142,7 @@ class BotaoComDebounce {
     unsigned long instanteMudancaMs = 0;
 
   public:
-    // Configura o pino com pull-up interno e registra o estado inicial.
+    // Configura o pino com pull-down interno e registra o estado inicial.
     // Parâmetro: numeroPino, o GPIO onde o botão está ligado.
     void iniciar(uint8_t numeroPino) {
       pino = numeroPino;
@@ -670,28 +668,51 @@ void lerSensor() {
     umidadePct <= UMIDADE_MAXIMA_VALIDA_PCT;
 }
 
-// Índice de calor do NWS (equação de Rothfusz), em °F, a partir da temperatura em °C e da umidade em %.
-// A tabela do NWS começa em 80 °F; abaixo disso a função devolve a própria temperatura do ar.
-float indiceDeCalorF(float tempC, float umidade) {
-  float t = tempC * 9.0 / 5.0 + 32.0;
-  if (t < 80.0) {
-    return t;
+// Calcula o indice de calor do NWS, em Fahrenheit, a partir da temperatura em Celsius e da umidade relativa.
+// Primeiro aplica a aproximacao simples de Steadman; a regressao de Rothfusz e seus ajustes
+// sao usados quando essa aproximacao chega a 80 F, conforme a orientacao do NWS.
+float indiceDeCalorF(float temperaturaEntradaC, float umidadeEntradaPct) {
+  const float temperaturaF = temperaturaEntradaC * 9.0f / 5.0f + 32.0f;
+  const float umidade = umidadeEntradaPct;
+
+  float aproximacaoF = 0.5f * (
+    temperaturaF + 61.0f + (temperaturaF - 68.0f) * 1.2f + umidade * 0.094f
+  );
+  aproximacaoF = 0.5f * (aproximacaoF + temperaturaF);
+
+  if (aproximacaoF < 80.0f) {
+    return aproximacaoF;
   }
-  float r = umidade;
-  return -42.379 + 2.04901523 * t + 10.14333127 * r - 0.22475541 * t * r
-         - 0.00683783 * t * t - 0.05481717 * r * r + 0.00122874 * t * t * r
-         + 0.00085282 * t * r * r - 0.00000199 * t * t * r * r;
+
+  float indiceF = -42.379f + 2.04901523f * temperaturaF + 10.14333127f * umidade
+    - 0.22475541f * temperaturaF * umidade
+    - 0.00683783f * temperaturaF * temperaturaF
+    - 0.05481717f * umidade * umidade
+    + 0.00122874f * temperaturaF * temperaturaF * umidade
+    + 0.00085282f * temperaturaF * umidade * umidade
+    - 0.00000199f * temperaturaF * temperaturaF * umidade * umidade;
+
+  if (umidade < 13.0f && temperaturaF >= 80.0f && temperaturaF <= 112.0f) {
+    const float fatorRaiz = (17.0f - fabsf(temperaturaF - 95.0f)) / 17.0f;
+    if (fatorRaiz > 0.0f) {
+      indiceF -= ((13.0f - umidade) / 4.0f) * sqrtf(fatorRaiz);
+    }
+  } else if (umidade > 85.0f && temperaturaF >= 80.0f && temperaturaF <= 87.0f) {
+    indiceF += ((umidade - 85.0f) / 10.0f) * ((87.0f - temperaturaF) / 5.0f);
+  }
+
+  return indiceF;
 }
 
-// Classifica a leitura atual em CONFORTAVEL, ATENCAO, GRAVE ou FALHA_SENSOR
-// pelo índice de calor. Sem parâmetros e sem retorno; atualiza estadoClimaAtual.
-// A comparação é feita em °F para não haver erro de arredondamento nas fronteiras.
+// Classifica a leitura valida pelo indice de calor do NWS. Uma leitura invalida
+// continua indicada como falha do sensor, sem aplicar a classificacao ambiental.
 void classificarEstadoClimatico() {
   if (!leituraValida) {
     estadoClimaAtual = FALHA_SENSOR;
     return;
   }
-  float indiceF = indiceDeCalorF(temperaturaC, umidadePct);
+
+  const float indiceF = indiceDeCalorF(temperaturaC, umidadePct);
   if (indiceF >= INDICE_GRAVE_F) {
     estadoClimaAtual = GRAVE;
   } else if (indiceF >= INDICE_ATENCAO_F) {

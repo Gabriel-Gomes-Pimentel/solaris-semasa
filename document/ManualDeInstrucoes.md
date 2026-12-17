@@ -56,6 +56,7 @@
 | 17/12/2026 | 0.41 | Ana Alícia Medina Santos da Rocha Nunes | Seção 5.2 e Seção 3.2: nota sobre a versão sprint-05_esp32_v05, que classifica o nível pelo índice de calor proposto na RN02 e ainda não foi testada na placa. |
 | 17/12/2026 | 0.42 | Vito Giuliano Martins Pinheiro | Fechamento da versão final: teste de bancada de 16/12 registrado no painel, no app e no protótipo (Figura 24, com os três estados do app); Seção 2.6 (case de MDF) com o sensor de presença; aviso para só ligar o ECHO ao GPIO 26 com o divisor de tensão conferido; alimentação alinhada ao esquema v4 (diodo 1N4007, fonte WHZ Led e duas baterias 18650 com step-down), receptáculo removido e itens da Tabela 1 renumerados. |
 | 17/12/2026 | 0.43 | Vito Giuliano Martins Pinheiro | Versão em PDF do manual, gerada a partir deste arquivo no padrão do template do Módulo 4 (capa, controle do documento, índice e Seções 1 a 7), em `document/ManualDeInstrucoes.pdf`. |
+| 17/12/2026 | 0.44 | William Junior dos Santos Maia | Especificação de que os limites de 26,7 °C e 32,2 °C da v05 se aplicam ao índice de calor, e não à temperatura do ar. |
 
 ---
 
@@ -980,7 +981,7 @@ O dispositivo tem três luzes (LEDs): **verde**, **amarela** e **vermelha**. O p
 
 *Fonte: Autoria própria (2026), com base no firmware sprint-05_esp32_v05 e nas orientações por nível usadas no aplicativo.*
 
-O índice de calor do Serviço Nacional de Meteorologia dos Estados Unidos (NWS) junta a temperatura e a umidade do ar numa só medida da sensação de calor no corpo. Com o ar úmido, o índice fica acima da temperatura do termômetro, e por isso o nível pode mudar antes de o visor mostrar 26,7 °C. Os limites seguem a regra RN02 da documentação, proposta pelo grupo e ainda a validar com o SEMASA. O painel e o aplicativo ainda classificam pelas faixas da versão anterior, com atenção a partir de 29 °C ou umidade abaixo de 40% e grave a partir de 32 °C ou umidade abaixo de 30%. Por isso, o nível mostrado no painel pode ser diferente do nível mostrado no dispositivo.
+Este manual descreve a classificação da v05 pelo índice de calor definido na RN02, proposta pelo grupo e ainda pendente de validação com o SEMASA. O índice do Serviço Nacional de Meteorologia dos Estados Unidos (NWS) combina a temperatura e a umidade do ar numa medida da sensação de calor. Os limites são aplicados ao índice calculado, não diretamente à temperatura do ar: atenção a partir de 26,7 °C e grave a partir de 32,2 °C. Como o painel e o aplicativo ainda usam as faixas da versão anterior, o nível exibido neles pode ser diferente do nível mostrado no dispositivo. A conferência das fronteiras do índice continua pendente.
 
 As orientações para os três níveis são as mesmas do aplicativo. Elas ainda precisam ser validadas com o SEMASA e com a Secretaria de Saúde antes do uso em ambiente real e **não são um alerta oficial**. Quem passar mal deve procurar ajuda, qualquer que seja a cor da luz.
 
