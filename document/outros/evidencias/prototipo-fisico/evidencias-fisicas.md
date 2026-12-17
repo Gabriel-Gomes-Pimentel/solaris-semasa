@@ -1,6 +1,6 @@
 # Evidências complementares do protótipo físico (Seção 3.4.2)
 
-Este arquivo reúne duas fotos complementares da montagem e consolida o estado dos casos CT11 a CT22 com a documentação da Seção 3.4.2. Os registros audiovisuais dos CTs executados estão na pasta de materiais do protótipo físico. As figuras abaixo têm numeração local e não substituem as Figuras 21 e 22 da documentação principal.
+Este arquivo reúne duas fotos complementares da montagem e consolida o estado dos casos CT11 a CT15 com a documentação da Seção 3.4.2. Os registros audiovisuais dos CTs executados estão na pasta de materiais do protótipo físico. As figuras abaixo têm numeração local e não substituem as Figuras 21 e 22 da documentação principal.
 
 ## 1. Montagem
 
@@ -16,7 +16,7 @@ Este arquivo reúne duas fotos complementares da montagem e consolida o estado d
   <sup>Fonte: Registro dos autores (2026).</sup>
 </div>
 
-A Figura 1 é uma foto distinta da montagem energizada registrada em 06/11 na Figura 21 da documentação principal. A Figura 2 é um registro pontual: o LCD indica falha do sensor, mas o OLED ainda exibe conforto. Portanto, ela documenta uma divergência visual entre saídas e, isoladamente, não comprova o procedimento completo nem a recuperação do CT17.
+A Figura 1 é uma foto distinta da montagem energizada registrada em 06/11 na Figura 21 da documentação principal. A Figura 2 é um registro pontual: o LCD indica falha do sensor, mas o OLED ainda exibe conforto. Portanto, ela documenta uma divergência visual entre saídas e, isoladamente, não comprova o procedimento completo nem a recuperação do CT13.
 
 ### Convenção de cores dos fios
 
@@ -54,19 +54,8 @@ Os estados abaixo acompanham a Seção 3.4.2 da `dev`: “Executado” significa
 
 | CT | Estado | Evidência | Resultado observado ou pendência |
 |----|--------|-----------|----------------------------------|
-| CT11 | Executado | [Vídeo dos CT11 e CT19](../../../assets/prototipo-fisico/videos/CT11_CT-19.mp4) e Figura 1 | Displays indicam valores próximos de 23,1 °C e 52% UR e `CONFORTAVEL`, com LED verde aceso. Em momento próximo, o Serial registra cerca de 23,06 °C e 51,67% UR. A gravação alterna entre montagem e Serial, sem mostrar todas as saídas no mesmo quadro. A foto complementar registra 23,9 °C e 52%. |
+| CT11 | Executado | [Vídeo dos CT11 e CT14](../../../assets/prototipo-fisico/videos/CT11_CT-14.mp4) e Figura 1 | Displays indicam valores próximos de 23,1 °C e 52% UR e `CONFORTAVEL`, com LED verde aceso. Em momento próximo, o Serial registra cerca de 23,06 °C e 51,67% UR. A gravação alterna entre montagem e Serial, sem mostrar todas as saídas no mesmo quadro. A foto complementar registra 23,9 °C e 52%. |
 | CT12 | Executado | [Vídeo do CT12](../../../assets/prototipo-fisico/videos/CT-12.mp4) | O registro descreve o OLED com 29,0 °C em CONFORTAVEL e, depois, 29,1 °C em ATENCAO, com o LED amarelo aceso. A gravação não identifica a versão do firmware, não mostra o valor sem arredondamento e não permite confirmar o limite exato de 29,0 °C. Os outros dois LEDs parecem apagados, mas suas cores não são identificáveis com segurança. O LCD, a umidade e o Serial não aparecem no registro. |
-| CT13 | Execução relatada pelo grupo | — | O grupo relata que observou a atenção por umidade abaixo de 40%, sem condição grave. Leituras e saídas não foram preservadas. |
-| CT14 | Execução relatada pelo grupo | — | O grupo relata que observou o estado grave por temperatura a partir de 32 °C. Leituras e saídas não foram preservadas. |
-| CT15 | Execução relatada pelo grupo | — | O grupo relata que observou o estado grave por umidade abaixo de 30%. Leituras e saídas não foram preservadas. |
-| CT16 | Execução relatada pelo grupo | — | O grupo relata que observou as transições das faixas. As leituras e as saídas do ensaio não foram preservadas. |
-| CT17 | Executado | [Vídeo do CT17](../../../assets/prototipo-fisico/videos/CT-17.mp4); Figura 2 é complementar | O registro descreve a falha do AHT10 sinalizada no OLED e pelo LED amarelo e, após reconexão e reinicialização do sensor, o retorno das leituras no Serial. Também relata uma leitura acima do início da faixa de atenção classificada como CONFORTAVEL, em desacordo com a RN02 atual. Os valores exatos não foram confirmados nesta revisão, e o vídeo não identifica a versão executada. A foto da Figura 2, por si só, mostra divergência entre LCD e OLED e não comprova a recuperação. |
-| CT18 | Execução relatada pelo grupo | — | O grupo relata que observou sentenças do GPS sem posição válida. O conteúdo recebido não foi preservado; a indicação de ausência de dados nas fotos não comprova esse cenário. |
-| CT19 | Executado | [Vídeo dos CT11 e CT19](../../../assets/prototipo-fisico/videos/CT11_CT-19.mp4) | Serial informa `GPS sem dados UART. Caracteres recebidos: 1`, enquanto temperatura, umidade e estado climático continuam sendo atualizados. O registro não deve ser confundido com CT18, que exige sentenças recebidas sem fix. |
-| CT20 | Executado | [Vídeo do CT20](../../../assets/prototipo-fisico/videos/CT-20.mp4) | LCD desconectado da placa; OLED e LEDs funcionando; Serial exibe `LCD nao encontrado em 0x27 ou 0x3F.`. A checagem do firmware detecta a ausência do módulo, não o funcionamento de um display conectado. |
-| CT21 | Execução relatada pelo grupo | — | O grupo relata que interrompeu o circuito de cada LED e observou as demais saídas. As observações não foram preservadas. |
-| CT22 | Execução relatada pelo grupo | — | O grupo relata que obteve uma posição GPS válida com atualização climática mantida. As coordenadas e as saídas não foram preservadas. |
-
-### Registros ainda necessários
-
-O grupo informou que executou CT13–CT16, CT18 e CT21–CT22 e obteve os resultados esperados, mas não preservou registros que permitam conferir as leituras e as saídas. Para documentar esses casos, são necessários valores e imagens efetivamente obtidos: sentenças recebidas sem posição válida no CT18 e coordenadas de uma posição válida no CT22. A foto estática da Figura 2 não demonstra a recuperação do sensor; esse resultado aparece no vídeo do CT17.
+| CT13 | Executado | [Vídeo do CT13](../../../assets/prototipo-fisico/videos/CT-13.mp4); Figura 2 é complementar | O registro descreve a falha do AHT10 sinalizada no OLED e pelo LED amarelo e, após reconexão e reinicialização do sensor, o retorno das leituras no Serial. Também relata uma leitura acima do início da faixa de atenção classificada como CONFORTAVEL, em desacordo com a RN02 atual. Os valores exatos não foram confirmados nesta revisão, e o vídeo não identifica a versão executada. A foto da Figura 2, por si só, mostra divergência entre LCD e OLED e não comprova a recuperação. |
+| CT14 | Executado | [Vídeo dos CT11 e CT14](../../../assets/prototipo-fisico/videos/CT11_CT-14.mp4) | Serial informa `GPS sem dados UART. Caracteres recebidos: 1`, enquanto temperatura, umidade e estado climático continuam sendo atualizados. O registro não deve ser confundido com CT18, que exige sentenças recebidas sem fix. |
+| CT15 | Executado | [Vídeo do CT15](../../../assets/prototipo-fisico/videos/CT-15.mp4) | LCD desconectado da placa; OLED e LEDs funcionando; Serial exibe `LCD nao encontrado em 0x27 ou 0x3F.`. A checagem do firmware detecta a ausência do módulo, não o funcionamento de um display conectado. |

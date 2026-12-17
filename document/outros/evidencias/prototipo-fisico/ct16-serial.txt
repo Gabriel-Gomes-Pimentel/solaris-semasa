@@ -1,4 +1,4 @@
-Trecho do Monitor Serial (115200 baud) do CT23: partida do ESP32 com o firmware sprint-03_esp32_v03, na rede de 2,4 GHz do celular. Execução limpa (sem reinício).
+Trecho do Monitor Serial (115200 baud) do CT16: partida do ESP32 com o firmware sprint-03_esp32_v03, na rede de 2,4 GHz do celular. Execução limpa (sem reinício).
 Horário local (America/Sao_Paulo, UTC-3). O servidor registra em UTC: 20:21:11 local = 23:21:11Z.
 Trecho copiado sem alteração, do início da partida até a primeira leitura depois da conexão ao broker.
 Nesta execução a linha "Conectando ao broker MQTT" aparece antes de "Wi-Fi conectado": o laço do firmware chama a função do Wi-Fi e depois a do broker, e o Wi-Fi pode conectar entre as duas chamadas.
