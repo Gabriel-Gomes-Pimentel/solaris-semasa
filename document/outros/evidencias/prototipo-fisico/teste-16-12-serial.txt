@@ -1,0 +1,3683 @@
+18:05:18 
+18:05:19 --------- ULTRASSOM ---------
+18:05:19 Distancia: Sem eco detectado
+18:05:19 Displays: LIGADOS
+18:05:19 -----------------------------
+18:05:19 Temperatura: 24.49 C | Umidade: 67.58 % | Estado: CONFORTAVEL
+18:05:19 ========== GPS ==========
+18:05:19 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:05:19 UART: sem dados recentes; ultimo byte ha 69444 ms.
+18:05:19 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:05:19 Satelites: aguardando sentenca GPS valida.
+18:05:19 HDOP (valor da biblioteca): indisponivel.
+18:05:19 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:05:19 =========================
+18:05:19 Nenhuma pessoa a ate 1 m: displays desligados.
+18:05:20 
+18:05:20 --------- ULTRASSOM ---------
+18:05:20 Distancia: 106.8 cm
+18:05:20 Faixa: histerese (mantem o estado atual)
+18:05:20 Displays: DESLIGADOS
+18:05:20 -----------------------------
+18:05:21 Conectando ao broker MQTT <IP-do-computador>:1884
+18:05:22 Falha MQTT, codigo: -2
+18:05:22 
+18:05:22 --------- ULTRASSOM ---------
+18:05:22 Distancia: Sem eco detectado
+18:05:22 Displays: DESLIGADOS
+18:05:22 -----------------------------
+18:05:22 Temperatura: 24.50 C | Umidade: 67.53 % | Estado: CONFORTAVEL
+18:05:22 ========== GPS ==========
+18:05:22 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:05:22 UART: sem dados recentes; ultimo byte ha 72446 ms.
+18:05:22 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:05:22 Satelites: aguardando sentenca GPS valida.
+18:05:22 HDOP (valor da biblioteca): indisponivel.
+18:05:22 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:05:22 =========================
+18:05:24 
+18:05:24 --------- ULTRASSOM ---------
+18:05:24 Distancia: Sem eco detectado
+18:05:24 Displays: DESLIGADOS
+18:05:24 -----------------------------
+18:05:24 Temperatura: 24.49 C | Umidade: 67.56 % | Estado: CONFORTAVEL
+18:05:24 ========== GPS ==========
+18:05:24 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:05:24 UART: sem dados recentes; ultimo byte ha 74445 ms.
+18:05:24 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:05:24 Satelites: aguardando sentenca GPS valida.
+18:05:24 HDOP (valor da biblioteca): indisponivel.
+18:05:24 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:05:24 =========================
+18:05:24 Presenca detectada a ate 1 m: displays ligados.
+18:05:25 
+18:05:25 --------- ULTRASSOM ---------
+18:05:25 Distancia: 99.4 cm
+18:05:25 Faixa: ate 1 metro
+18:05:25 Displays: LIGADOS
+18:05:25 -----------------------------
+18:05:26 Conectando ao broker MQTT <IP-do-computador>:1884
+18:05:27 Falha MQTT, codigo: -2
+18:05:27 
+18:05:27 --------- ULTRASSOM ---------
+18:05:27 Distancia: 101.6 cm
+18:05:27 Faixa: histerese (mantem o estado atual)
+18:05:27 Displays: LIGADOS
+18:05:27 -----------------------------
+18:05:27 Temperatura: 24.50 C | Umidade: 67.49 % | Estado: CONFORTAVEL
+18:05:27 ========== GPS ==========
+18:05:27 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:05:27 UART: sem dados recentes; ultimo byte ha 77456 ms.
+18:05:27 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:05:27 Satelites: aguardando sentenca GPS valida.
+18:05:27 HDOP (valor da biblioteca): indisponivel.
+18:05:27 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:05:27 =========================
+18:05:28 
+18:05:28 --------- ULTRASSOM ---------
+18:05:28 Distancia: 97.8 cm
+18:05:28 Faixa: ate 1 metro
+18:05:28 Displays: LIGADOS
+18:05:28 -----------------------------
+18:05:29 Temperatura: 24.50 C | Umidade: 67.47 % | Estado: CONFORTAVEL
+18:05:29 ========== GPS ==========
+18:05:29 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:05:29 UART: sem dados recentes; ultimo byte ha 79455 ms.
+18:05:29 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:05:29 Satelites: aguardando sentenca GPS valida.
+18:05:29 HDOP (valor da biblioteca): indisponivel.
+18:05:29 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:05:29 =========================
+18:05:30 
+18:05:30 --------- ULTRASSOM ---------
+18:05:30 Distancia: 99.5 cm
+18:05:30 Faixa: ate 1 metro
+18:05:30 Displays: LIGADOS
+18:05:30 -----------------------------
+18:05:31 Nenhuma pessoa a ate 1 m: displays desligados.
+18:05:31 Conectando ao broker MQTT <IP-do-computador>:1884
+18:05:32 Falha MQTT, codigo: -2
+18:05:32 
+18:05:32 --------- ULTRASSOM ---------
+18:05:32 Distancia: Sem eco detectado
+18:05:32 Displays: DESLIGADOS
+18:05:32 -----------------------------
+18:05:32 Temperatura: 24.49 C | Umidade: 67.39 % | Estado: CONFORTAVEL
+18:05:32 ========== GPS ==========
+18:05:32 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:05:32 UART: sem dados recentes; ultimo byte ha 82447 ms.
+18:05:32 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:05:32 Satelites: aguardando sentenca GPS valida.
+18:05:32 HDOP (valor da biblioteca): indisponivel.
+18:05:32 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:05:32 =========================
+18:05:34 
+18:05:34 --------- ULTRASSOM ---------
+18:05:34 Distancia: Sem eco detectado
+18:05:34 Displays: DESLIGADOS
+18:05:34 -----------------------------
+18:05:34 Temperatura: 24.51 C | Umidade: 67.41 % | Estado: CONFORTAVEL
+18:05:34 ========== GPS ==========
+18:05:34 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:05:34 UART: sem dados recentes; ultimo byte ha 84446 ms.
+18:05:34 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:05:34 Satelites: aguardando sentenca GPS valida.
+18:05:34 HDOP (valor da biblioteca): indisponivel.
+18:05:34 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:05:34 =========================
+18:05:35 
+18:05:35 --------- ULTRASSOM ---------
+18:05:35 Distancia: 102.9 cm
+18:05:35 Faixa: histerese (mantem o estado atual)
+18:05:35 Displays: DESLIGADOS
+18:05:35 -----------------------------
+18:05:36 Conectando ao broker MQTT <IP-do-computador>:1884
+18:05:37 Falha MQTT, codigo: -2
+18:05:37 
+18:05:37 --------- ULTRASSOM ---------
+18:05:37 Distancia: 106.8 cm
+18:05:37 Faixa: histerese (mantem o estado atual)
+18:05:37 Displays: DESLIGADOS
+18:05:37 -----------------------------
+18:05:37 Temperatura: 24.51 C | Umidade: 67.36 % | Estado: CONFORTAVEL
+18:05:37 ========== GPS ==========
+18:05:37 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:05:37 UART: sem dados recentes; ultimo byte ha 87456 ms.
+18:05:37 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:05:37 Satelites: aguardando sentenca GPS valida.
+18:05:37 HDOP (valor da biblioteca): indisponivel.
+18:05:37 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:05:37 =========================
+18:05:37 Presenca detectada a ate 1 m: displays ligados.
+18:05:38 
+18:05:38 --------- ULTRASSOM ---------
+18:05:38 Distancia: 5.8 cm
+18:05:38 Faixa: ate 1 metro
+18:05:38 Displays: LIGADOS
+18:05:38 -----------------------------
+18:05:39 Temperatura: 24.51 C | Umidade: 67.33 % | Estado: CONFORTAVEL
+18:05:39 ========== GPS ==========
+18:05:39 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:05:39 UART: sem dados recentes; ultimo byte ha 89455 ms.
+18:05:39 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:05:39 Satelites: aguardando sentenca GPS valida.
+18:05:39 HDOP (valor da biblioteca): indisponivel.
+18:05:39 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:05:39 =========================
+18:05:40 
+18:05:40 --------- ULTRASSOM ---------
+18:05:40 Distancia: 106.7 cm
+18:05:40 Faixa: histerese (mantem o estado atual)
+18:05:40 Displays: LIGADOS
+18:05:40 -----------------------------
+18:05:41 Conectando ao broker MQTT <IP-do-computador>:1884
+18:05:42 Falha MQTT, codigo: -2
+18:05:42 
+18:05:42 --------- ULTRASSOM ---------
+18:05:42 Distancia: 99.8 cm
+18:05:42 Faixa: ate 1 metro
+18:05:42 Displays: LIGADOS
+18:05:42 -----------------------------
+18:05:42 Temperatura: 24.50 C | Umidade: 67.36 % | Estado: CONFORTAVEL
+18:05:42 ========== GPS ==========
+18:05:42 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:05:42 UART: sem dados recentes; ultimo byte ha 92445 ms.
+18:05:42 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:05:42 Satelites: aguardando sentenca GPS valida.
+18:05:42 HDOP (valor da biblioteca): indisponivel.
+18:05:42 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:05:42 =========================
+18:05:43 Nenhuma pessoa a ate 1 m: displays desligados.
+18:05:43 
+18:05:43 --------- ULTRASSOM ---------
+18:05:43 Distancia: Sem eco detectado
+18:05:43 Displays: DESLIGADOS
+18:05:43 -----------------------------
+18:05:44 Temperatura: 24.49 C | Umidade: 67.32 % | Estado: CONFORTAVEL
+18:05:44 ========== GPS ==========
+18:05:44 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:05:44 UART: sem dados recentes; ultimo byte ha 94444 ms.
+18:05:44 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:05:44 Satelites: aguardando sentenca GPS valida.
+18:05:44 HDOP (valor da biblioteca): indisponivel.
+18:05:44 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:05:44 =========================
+18:05:44 Presenca detectada a ate 1 m: displays ligados.
+18:05:45 
+18:05:45 --------- ULTRASSOM ---------
+18:05:45 Distancia: Sem eco detectado
+18:05:45 Displays: LIGADOS
+18:05:45 -----------------------------
+18:05:46 Conectando ao broker MQTT <IP-do-computador>:1884
+18:05:47 Falha MQTT, codigo: -2
+18:05:47 
+18:05:47 --------- ULTRASSOM ---------
+18:05:47 Distancia: 98.2 cm
+18:05:47 Faixa: ate 1 metro
+18:05:47 Displays: LIGADOS
+18:05:47 -----------------------------
+18:05:47 Temperatura: 24.50 C | Umidade: 67.26 % | Estado: CONFORTAVEL
+18:05:47 ========== GPS ==========
+18:05:47 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:05:47 UART: sem dados recentes; ultimo byte ha 97446 ms.
+18:05:47 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:05:47 Satelites: aguardando sentenca GPS valida.
+18:05:47 HDOP (valor da biblioteca): indisponivel.
+18:05:47 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:05:47 =========================
+18:05:49 
+18:05:49 --------- ULTRASSOM ---------
+18:05:49 Distancia: 31.1 cm
+18:05:49 Faixa: ate 1 metro
+18:05:49 Displays: LIGADOS
+18:05:49 -----------------------------
+18:05:49 Temperatura: 24.50 C | Umidade: 67.27 % | Estado: CONFORTAVEL
+18:05:49 ========== GPS ==========
+18:05:49 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:05:49 UART: sem dados recentes; ultimo byte ha 99445 ms.
+18:05:49 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:05:49 Satelites: aguardando sentenca GPS valida.
+18:05:49 HDOP (valor da biblioteca): indisponivel.
+18:05:49 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:05:49 =========================
+18:05:50 
+18:05:50 --------- ULTRASSOM ---------
+18:05:50 Distancia: 109.8 cm
+18:05:50 Faixa: histerese (mantem o estado atual)
+18:05:50 Displays: LIGADOS
+18:05:50 -----------------------------
+18:05:50 Nenhuma pessoa a ate 1 m: displays desligados.
+18:05:51 Conectando ao broker MQTT <IP-do-computador>:1884
+18:05:52 Falha MQTT, codigo: -2
+18:05:52 
+18:05:52 --------- ULTRASSOM ---------
+18:05:52 Distancia: Sem eco detectado
+18:05:52 Displays: DESLIGADOS
+18:05:52 -----------------------------
+18:05:52 Temperatura: 24.50 C | Umidade: 67.29 % | Estado: CONFORTAVEL
+18:05:52 ========== GPS ==========
+18:05:52 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:05:52 UART: sem dados recentes; ultimo byte ha 102446 ms.
+18:05:52 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:05:52 Satelites: aguardando sentenca GPS valida.
+18:05:52 HDOP (valor da biblioteca): indisponivel.
+18:05:52 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:05:52 =========================
+18:05:53 Presenca detectada a ate 1 m: displays ligados.
+18:05:53 
+18:05:53 --------- ULTRASSOM ---------
+18:05:53 Distancia: Sem eco detectado
+18:05:54 Displays: LIGADOS
+18:05:54 -----------------------------
+18:05:54 Temperatura: 24.51 C | Umidade: 67.31 % | Estado: CONFORTAVEL
+18:05:54 ========== GPS ==========
+18:05:54 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:05:54 UART: sem dados recentes; ultimo byte ha 104445 ms.
+18:05:54 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:05:54 Satelites: aguardando sentenca GPS valida.
+18:05:54 HDOP (valor da biblioteca): indisponivel.
+18:05:54 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:05:54 =========================
+18:05:55 
+18:05:55 --------- ULTRASSOM ---------
+18:05:55 Distancia: Sem eco detectado
+18:05:55 Displays: LIGADOS
+18:05:55 -----------------------------
+18:05:56 Conectando ao broker MQTT <IP-do-computador>:1884
+18:05:57 Conectado ao broker MQTT.
+18:05:57 Assinando solaris/dispositivos/RC-90/confirmacao
+18:05:57 
+18:05:57 --------- ULTRASSOM ---------
+18:05:57 Distancia: 99.0 cm
+18:05:57 Faixa: ate 1 metro
+18:05:57 Displays: LIGADOS
+18:05:57 -----------------------------
+18:05:57 MQTT publicado em solaris/dispositivos/RC-90/leituras: {"id":"RC-90","temperatura_c":24.51,"umidade_pct":67.31,"coletada_em":"2026-12-16T18:05:57-03:00","estado_operacional":"em_operacao"}
+18:05:57 Temperatura: 24.51 C | Umidade: 67.30 % | Estado: CONFORTAVEL
+18:05:57 ========== GPS ==========
+18:05:57 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:05:57 UART: sem dados recentes; ultimo byte ha 107733 ms.
+18:05:57 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:05:57 Satelites: aguardando sentenca GPS valida.
+18:05:57 HDOP (valor da biblioteca): indisponivel.
+18:05:57 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:05:57 =========================
+18:05:58 MQTT recebido em solaris/dispositivos/RC-90/confirmacao: {"situacao":"registrada","coletada_em":"2026-12-16T18:05:57-03:00"}
+18:05:59 Nenhuma pessoa a ate 1 m: displays desligados.
+18:05:59 
+18:05:59 --------- ULTRASSOM ---------
+18:05:59 Distancia: 102.0 cm
+18:05:59 Faixa: histerese (mantem o estado atual)
+18:05:59 Displays: DESLIGADOS
+18:05:59 -----------------------------
+18:05:59 Temperatura: 24.51 C | Umidade: 67.29 % | Estado: CONFORTAVEL
+18:05:59 ========== GPS ==========
+18:05:59 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:05:59 UART: sem dados recentes; ultimo byte ha 109733 ms.
+18:05:59 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:05:59 Satelites: aguardando sentenca GPS valida.
+18:05:59 HDOP (valor da biblioteca): indisponivel.
+18:05:59 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:05:59 =========================
+18:06:00 
+18:06:00 --------- ULTRASSOM ---------
+18:06:00 Distancia: 105.9 cm
+18:06:00 Faixa: histerese (mantem o estado atual)
+18:06:00 Displays: DESLIGADOS
+18:06:00 -----------------------------
+18:06:01 Temperatura: 24.50 C | Umidade: 67.32 % | Estado: CONFORTAVEL
+18:06:01 ========== GPS ==========
+18:06:01 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:06:01 UART: sem dados recentes; ultimo byte ha 111733 ms.
+18:06:01 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:06:01 Satelites: aguardando sentenca GPS valida.
+18:06:01 HDOP (valor da biblioteca): indisponivel.
+18:06:01 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:06:01 =========================
+18:06:02 
+18:06:02 --------- ULTRASSOM ---------
+18:06:02 Distancia: 99.5 cm
+18:06:02 Faixa: ate 1 metro
+18:06:02 Displays: DESLIGADOS
+18:06:02 -----------------------------
+18:06:03 
+18:06:03 --------- ULTRASSOM ---------
+18:06:03 Distancia: 99.8 cm
+18:06:03 Faixa: ate 1 metro
+18:06:03 Displays: DESLIGADOS
+18:06:03 -----------------------------
+18:06:03 Temperatura: 24.52 C | Umidade: 67.30 % | Estado: CONFORTAVEL
+18:06:03 ========== GPS ==========
+18:06:03 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:06:03 UART: sem dados recentes; ultimo byte ha 113733 ms.
+18:06:03 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:06:03 Satelites: aguardando sentenca GPS valida.
+18:06:03 HDOP (valor da biblioteca): indisponivel.
+18:06:03 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:06:03 =========================
+18:06:05 
+18:06:05 --------- ULTRASSOM ---------
+18:06:05 Distancia: 100.3 cm
+18:06:05 Faixa: histerese (mantem o estado atual)
+18:06:05 Displays: DESLIGADOS
+18:06:05 -----------------------------
+18:06:05 Temperatura: 24.49 C | Umidade: 67.37 % | Estado: CONFORTAVEL
+18:06:05 ========== GPS ==========
+18:06:05 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:06:05 UART: sem dados recentes; ultimo byte ha 115733 ms.
+18:06:05 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:06:05 Satelites: aguardando sentenca GPS valida.
+18:06:05 HDOP (valor da biblioteca): indisponivel.
+18:06:05 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:06:05 =========================
+18:06:06 
+18:06:06 --------- ULTRASSOM ---------
+18:06:06 Distancia: 110.2 cm
+18:06:06 Faixa: histerese (mantem o estado atual)
+18:06:06 Displays: DESLIGADOS
+18:06:06 -----------------------------
+18:06:07 Temperatura: 24.49 C | Umidade: 67.49 % | Estado: CONFORTAVEL
+18:06:07 ========== GPS ==========
+18:06:07 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:06:07 UART: sem dados recentes; ultimo byte ha 117733 ms.
+18:06:07 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:06:07 Satelites: aguardando sentenca GPS valida.
+18:06:07 HDOP (valor da biblioteca): indisponivel.
+18:06:07 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:06:07 =========================
+18:06:08 
+18:06:08 --------- ULTRASSOM ---------
+18:06:08 Distancia: Sem eco detectado
+18:06:08 Displays: DESLIGADOS
+18:06:08 -----------------------------
+18:06:09 Temperatura: 24.49 C | Umidade: 67.50 % | Estado: CONFORTAVEL
+18:06:09 ========== GPS ==========
+18:06:09 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:06:09 UART: sem dados recentes; ultimo byte ha 119733 ms.
+18:06:09 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:06:09 Satelites: aguardando sentenca GPS valida.
+18:06:09 HDOP (valor da biblioteca): indisponivel.
+18:06:09 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:06:09 =========================
+18:06:09 
+18:06:09 --------- ULTRASSOM ---------
+18:06:09 Distancia: 99.1 cm
+18:06:09 Faixa: ate 1 metro
+18:06:09 Displays: DESLIGADOS
+18:06:09 -----------------------------
+18:06:10 Presenca detectada a ate 1 m: displays ligados.
+18:06:11 
+18:06:11 --------- ULTRASSOM ---------
+18:06:11 Distancia: 108.6 cm
+18:06:11 Faixa: histerese (mantem o estado atual)
+18:06:11 Displays: LIGADOS
+18:06:11 -----------------------------
+18:06:11 Temperatura: 24.50 C | Umidade: 67.55 % | Estado: CONFORTAVEL
+18:06:11 ========== GPS ==========
+18:06:11 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:06:11 UART: sem dados recentes; ultimo byte ha 121733 ms.
+18:06:11 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:06:11 Satelites: aguardando sentenca GPS valida.
+18:06:11 HDOP (valor da biblioteca): indisponivel.
+18:06:11 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:06:11 =========================
+18:06:12 
+18:06:12 --------- ULTRASSOM ---------
+18:06:12 Distancia: Sem eco detectado
+18:06:12 Displays: LIGADOS
+18:06:12 -----------------------------
+18:06:13 Temperatura: 24.52 C | Umidade: 67.82 % | Estado: CONFORTAVEL
+18:06:13 ========== GPS ==========
+18:06:13 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:06:13 UART: sem dados recentes; ultimo byte ha 123733 ms.
+18:06:13 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:06:13 Satelites: aguardando sentenca GPS valida.
+18:06:13 HDOP (valor da biblioteca): indisponivel.
+18:06:13 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:06:13 =========================
+18:06:14 
+18:06:14 --------- ULTRASSOM ---------
+18:06:14 Distancia: Sem eco detectado
+18:06:14 Displays: LIGADOS
+18:06:14 -----------------------------
+18:06:15 Temperatura: 24.51 C | Umidade: 67.79 % | Estado: CONFORTAVEL
+18:06:15 ========== GPS ==========
+18:06:15 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:06:15 UART: sem dados recentes; ultimo byte ha 125733 ms.
+18:06:15 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:06:15 Satelites: aguardando sentenca GPS valida.
+18:06:15 HDOP (valor da biblioteca): indisponivel.
+18:06:15 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:06:15 =========================
+18:06:16 
+18:06:16 --------- ULTRASSOM ---------
+18:06:16 Distancia: Sem eco detectado
+18:06:16 Displays: LIGADOS
+18:06:16 -----------------------------
+18:06:16 Nenhuma pessoa a ate 1 m: displays desligados.
+18:06:17 
+18:06:17 --------- ULTRASSOM ---------
+18:06:17 Distancia: 98.4 cm
+18:06:17 Faixa: ate 1 metro
+18:06:17 Displays: DESLIGADOS
+18:06:17 -----------------------------
+18:06:17 Temperatura: 24.51 C | Umidade: 67.76 % | Estado: CONFORTAVEL
+18:06:17 ========== GPS ==========
+18:06:17 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:06:17 UART: sem dados recentes; ultimo byte ha 127733 ms.
+18:06:17 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:06:17 Satelites: aguardando sentenca GPS valida.
+18:06:17 HDOP (valor da biblioteca): indisponivel.
+18:06:17 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:06:17 =========================
+18:06:19 
+18:06:19 --------- ULTRASSOM ---------
+18:06:19 Distancia: Sem eco detectado
+18:06:19 Displays: DESLIGADOS
+18:06:19 -----------------------------
+18:06:19 Temperatura: 24.55 C | Umidade: 67.75 % | Estado: CONFORTAVEL
+18:06:19 ========== GPS ==========
+18:06:19 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:06:19 UART: sem dados recentes; ultimo byte ha 129733 ms.
+18:06:19 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:06:19 Satelites: aguardando sentenca GPS valida.
+18:06:19 HDOP (valor da biblioteca): indisponivel.
+18:06:19 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:06:19 =========================
+18:06:20 
+18:06:20 --------- ULTRASSOM ---------
+18:06:20 Distancia: Sem eco detectado
+18:06:20 Displays: DESLIGADOS
+18:06:20 -----------------------------
+18:06:21 Temperatura: 24.55 C | Umidade: 67.77 % | Estado: CONFORTAVEL
+18:06:21 ========== GPS ==========
+18:06:21 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:06:21 UART: sem dados recentes; ultimo byte ha 131733 ms.
+18:06:21 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:06:21 Satelites: aguardando sentenca GPS valida.
+18:06:21 HDOP (valor da biblioteca): indisponivel.
+18:06:21 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:06:21 =========================
+18:06:22 
+18:06:22 --------- ULTRASSOM ---------
+18:06:22 Distancia: Sem eco detectado
+18:06:22 Displays: DESLIGADOS
+18:06:22 -----------------------------
+18:06:23 Presenca detectada a ate 1 m: displays ligados.
+18:06:23 
+18:06:23 --------- ULTRASSOM ---------
+18:06:23 Distancia: Sem eco detectado
+18:06:23 Displays: LIGADOS
+18:06:23 -----------------------------
+18:06:23 Temperatura: 24.53 C | Umidade: 67.70 % | Estado: CONFORTAVEL
+18:06:23 ========== GPS ==========
+18:06:23 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:06:23 UART: sem dados recentes; ultimo byte ha 133733 ms.
+18:06:23 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:06:23 Satelites: aguardando sentenca GPS valida.
+18:06:23 HDOP (valor da biblioteca): indisponivel.
+18:06:23 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:06:23 =========================
+18:06:25 
+18:06:25 --------- ULTRASSOM ---------
+18:06:25 Distancia: Sem eco detectado
+18:06:25 Displays: LIGADOS
+18:06:25 -----------------------------
+18:06:25 Temperatura: 24.53 C | Umidade: 67.66 % | Estado: CONFORTAVEL
+18:06:25 ========== GPS ==========
+18:06:25 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:06:25 UART: sem dados recentes; ultimo byte ha 135733 ms.
+18:06:25 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:06:25 Satelites: aguardando sentenca GPS valida.
+18:06:25 HDOP (valor da biblioteca): indisponivel.
+18:06:25 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:06:25 =========================
+18:06:26 
+18:06:26 --------- ULTRASSOM ---------
+18:06:26 Distancia: Sem eco detectado
+18:06:26 Displays: LIGADOS
+18:06:26 -----------------------------
+18:06:27 MQTT publicado em solaris/dispositivos/RC-90/leituras: {"id":"RC-90","temperatura_c":24.53,"umidade_pct":67.66,"coletada_em":"2026-12-16T18:06:27-03:00","estado_operacional":"em_operacao"}
+18:06:27 Temperatura: 24.55 C | Umidade: 67.77 % | Estado: CONFORTAVEL
+18:06:27 ========== GPS ==========
+18:06:27 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:06:27 UART: sem dados recentes; ultimo byte ha 137733 ms.
+18:06:27 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:06:27 Satelites: aguardando sentenca GPS valida.
+18:06:27 HDOP (valor da biblioteca): indisponivel.
+18:06:27 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:06:27 =========================
+18:06:28 
+18:06:28 --------- ULTRASSOM ---------
+18:06:28 Distancia: 23.5 cm
+18:06:28 Faixa: ate 1 metro
+18:06:28 Displays: LIGADOS
+18:06:28 -----------------------------
+18:06:28 MQTT recebido em solaris/dispositivos/RC-90/confirmacao: {"situacao":"registrada","coletada_em":"2026-12-16T18:06:27-03:00"}
+18:06:28 Nenhuma pessoa a ate 1 m: displays desligados.
+18:06:29 Temperatura: 24.55 C | Umidade: 67.76 % | Estado: CONFORTAVEL
+18:06:29 ========== GPS ==========
+18:06:29 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:06:29 UART: sem dados recentes; ultimo byte ha 139733 ms.
+18:06:29 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:06:29 Satelites: aguardando sentenca GPS valida.
+18:06:29 HDOP (valor da biblioteca): indisponivel.
+18:06:29 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:06:29 =========================
+18:06:29 
+18:06:29 --------- ULTRASSOM ---------
+18:06:29 Distancia: Sem eco detectado
+18:06:29 Displays: DESLIGADOS
+18:06:29 -----------------------------
+18:06:31 Presenca detectada a ate 1 m: displays ligados.
+18:06:31 
+18:06:31 --------- ULTRASSOM ---------
+18:06:31 Distancia: Sem eco detectado
+18:06:31 Displays: LIGADOS
+18:06:31 -----------------------------
+18:06:31 Temperatura: 24.54 C | Umidade: 67.65 % | Estado: CONFORTAVEL
+18:06:31 ========== GPS ==========
+18:06:31 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:06:31 UART: sem dados recentes; ultimo byte ha 141733 ms.
+18:06:31 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:06:31 Satelites: aguardando sentenca GPS valida.
+18:06:31 HDOP (valor da biblioteca): indisponivel.
+18:06:31 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:06:31 =========================
+18:06:32 
+18:06:32 --------- ULTRASSOM ---------
+18:06:32 Distancia: Sem eco detectado
+18:06:32 Displays: LIGADOS
+18:06:32 -----------------------------
+18:06:33 Temperatura: 24.54 C | Umidade: 67.69 % | Estado: CONFORTAVEL
+18:06:33 ========== GPS ==========
+18:06:33 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:06:33 UART: sem dados recentes; ultimo byte ha 143733 ms.
+18:06:33 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:06:33 Satelites: aguardando sentenca GPS valida.
+18:06:33 HDOP (valor da biblioteca): indisponivel.
+18:06:33 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:06:33 =========================
+18:06:34 
+18:06:34 --------- ULTRASSOM ---------
+18:06:34 Distancia: Sem eco detectado
+18:06:34 Displays: LIGADOS
+18:06:34 -----------------------------
+18:06:35 Temperatura: 24.55 C | Umidade: 67.62 % | Estado: CONFORTAVEL
+18:06:35 ========== GPS ==========
+18:06:35 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:06:35 UART: sem dados recentes; ultimo byte ha 145733 ms.
+18:06:35 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:06:35 Satelites: aguardando sentenca GPS valida.
+18:06:35 HDOP (valor da biblioteca): indisponivel.
+18:06:35 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:06:35 =========================
+18:06:36 
+18:06:36 --------- ULTRASSOM ---------
+18:06:36 Distancia: Sem eco detectado
+18:06:36 Displays: LIGADOS
+18:06:36 -----------------------------
+18:06:36 Nenhuma pessoa a ate 1 m: displays desligados.
+18:06:37 
+18:06:37 --------- ULTRASSOM ---------
+18:06:37 Distancia: Sem eco detectado
+18:06:37 Displays: DESLIGADOS
+18:06:37 -----------------------------
+18:06:37 Temperatura: 24.55 C | Umidade: 67.68 % | Estado: CONFORTAVEL
+18:06:37 ========== GPS ==========
+18:06:37 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:06:37 UART: sem dados recentes; ultimo byte ha 147733 ms.
+18:06:37 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:06:37 Satelites: aguardando sentenca GPS valida.
+18:06:37 HDOP (valor da biblioteca): indisponivel.
+18:06:37 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:06:37 =========================
+18:06:39 
+18:06:39 --------- ULTRASSOM ---------
+18:06:39 Distancia: Sem eco detectado
+18:06:39 Displays: DESLIGADOS
+18:06:39 -----------------------------
+18:06:39 Temperatura: 24.58 C | Umidade: 67.68 % | Estado: CONFORTAVEL
+18:06:39 ========== GPS ==========
+18:06:39 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:06:39 UART: sem dados recentes; ultimo byte ha 149733 ms.
+18:06:39 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:06:39 Satelites: aguardando sentenca GPS valida.
+18:06:39 HDOP (valor da biblioteca): indisponivel.
+18:06:39 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:06:39 =========================
+18:06:40 
+18:06:40 --------- ULTRASSOM ---------
+18:06:40 Distancia: Sem eco detectado
+18:06:40 Displays: DESLIGADOS
+18:06:40 -----------------------------
+18:06:41 Temperatura: 24.57 C | Umidade: 67.69 % | Estado: CONFORTAVEL
+18:06:41 ========== GPS ==========
+18:06:41 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:06:41 UART: sem dados recentes; ultimo byte ha 151733 ms.
+18:06:41 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:06:41 Satelites: aguardando sentenca GPS valida.
+18:06:41 HDOP (valor da biblioteca): indisponivel.
+18:06:41 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:06:41 =========================
+18:06:42 
+18:06:42 --------- ULTRASSOM ---------
+18:06:42 Distancia: Sem eco detectado
+18:06:42 Displays: DESLIGADOS
+18:06:42 -----------------------------
+18:06:43 
+18:06:43 --------- ULTRASSOM ---------
+18:06:43 Distancia: Sem eco detectado
+18:06:43 Displays: DESLIGADOS
+18:06:43 -----------------------------
+18:06:43 Temperatura: 24.59 C | Umidade: 67.68 % | Estado: CONFORTAVEL
+18:06:43 ========== GPS ==========
+18:06:43 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:06:43 UART: sem dados recentes; ultimo byte ha 153733 ms.
+18:06:43 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:06:43 Satelites: aguardando sentenca GPS valida.
+18:06:43 HDOP (valor da biblioteca): indisponivel.
+18:06:43 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:06:43 =========================
+18:06:45 
+18:06:45 --------- ULTRASSOM ---------
+18:06:45 Distancia: Sem eco detectado
+18:06:45 Displays: DESLIGADOS
+18:06:45 -----------------------------
+18:06:45 Temperatura: 24.57 C | Umidade: 67.68 % | Estado: CONFORTAVEL
+18:06:45 ========== GPS ==========
+18:06:45 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:06:45 UART: sem dados recentes; ultimo byte ha 155733 ms.
+18:06:45 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:06:45 Satelites: aguardando sentenca GPS valida.
+18:06:45 HDOP (valor da biblioteca): indisponivel.
+18:06:45 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:06:45 =========================
+18:06:46 
+18:06:46 --------- ULTRASSOM ---------
+18:06:46 Distancia: Sem eco detectado
+18:06:46 Displays: DESLIGADOS
+18:06:46 -----------------------------
+18:06:47 Temperatura: 24.57 C | Umidade: 67.68 % | Estado: CONFORTAVEL
+18:06:47 ========== GPS ==========
+18:06:47 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:06:47 UART: sem dados recentes; ultimo byte ha 157733 ms.
+18:06:47 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:06:47 Satelites: aguardando sentenca GPS valida.
+18:06:47 HDOP (valor da biblioteca): indisponivel.
+18:06:47 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:06:47 =========================
+18:06:48 
+18:06:48 --------- ULTRASSOM ---------
+18:06:48 Distancia: Sem eco detectado
+18:06:48 Displays: DESLIGADOS
+18:06:48 -----------------------------
+18:06:49 
+18:06:49 --------- ULTRASSOM ---------
+18:06:49 Distancia: Sem eco detectado
+18:06:49 Displays: DESLIGADOS
+18:06:49 -----------------------------
+18:06:49 Temperatura: 24.58 C | Umidade: 67.67 % | Estado: CONFORTAVEL
+18:06:49 ========== GPS ==========
+18:06:49 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:06:49 UART: sem dados recentes; ultimo byte ha 159733 ms.
+18:06:49 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:06:49 Satelites: aguardando sentenca GPS valida.
+18:06:49 HDOP (valor da biblioteca): indisponivel.
+18:06:49 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:06:49 =========================
+18:06:51 
+18:06:51 --------- ULTRASSOM ---------
+18:06:51 Distancia: Sem eco detectado
+18:06:51 Displays: DESLIGADOS
+18:06:51 -----------------------------
+18:06:51 Temperatura: 24.57 C | Umidade: 67.68 % | Estado: CONFORTAVEL
+18:06:51 ========== GPS ==========
+18:06:51 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:06:51 UART: sem dados recentes; ultimo byte ha 161733 ms.
+18:06:51 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:06:51 Satelites: aguardando sentenca GPS valida.
+18:06:51 HDOP (valor da biblioteca): indisponivel.
+18:06:51 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:06:51 =========================
+18:06:52 
+18:06:52 --------- ULTRASSOM ---------
+18:06:52 Distancia: Sem eco detectado
+18:06:52 Displays: DESLIGADOS
+18:06:52 -----------------------------
+18:06:53 Temperatura: 24.59 C | Umidade: 67.65 % | Estado: CONFORTAVEL
+18:06:53 ========== GPS ==========
+18:06:53 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:06:53 UART: sem dados recentes; ultimo byte ha 163733 ms.
+18:06:53 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:06:53 Satelites: aguardando sentenca GPS valida.
+18:06:53 HDOP (valor da biblioteca): indisponivel.
+18:06:53 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:06:53 =========================
+18:06:54 
+18:06:54 --------- ULTRASSOM ---------
+18:06:54 Distancia: Sem eco detectado
+18:06:54 Displays: DESLIGADOS
+18:06:54 -----------------------------
+18:06:55 
+18:06:55 --------- ULTRASSOM ---------
+18:06:55 Distancia: Sem eco detectado
+18:06:55 Displays: DESLIGADOS
+18:06:55 -----------------------------
+18:06:55 Temperatura: 24.60 C | Umidade: 67.74 % | Estado: CONFORTAVEL
+18:06:55 ========== GPS ==========
+18:06:55 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:06:55 UART: sem dados recentes; ultimo byte ha 165733 ms.
+18:06:55 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:06:55 Satelites: aguardando sentenca GPS valida.
+18:06:55 HDOP (valor da biblioteca): indisponivel.
+18:06:55 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:06:55 =========================
+18:06:57 
+18:06:57 --------- ULTRASSOM ---------
+18:06:57 Distancia: Sem eco detectado
+18:06:57 Displays: DESLIGADOS
+18:06:57 -----------------------------
+18:06:57 MQTT publicado em solaris/dispositivos/RC-90/leituras: {"id":"RC-90","temperatura_c":24.60,"umidade_pct":67.74,"coletada_em":"2026-12-16T18:06:57-03:00","estado_operacional":"em_operacao"}
+18:06:57 Temperatura: 24.61 C | Umidade: 67.75 % | Estado: CONFORTAVEL
+18:06:57 ========== GPS ==========
+18:06:57 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:06:57 UART: sem dados recentes; ultimo byte ha 167733 ms.
+18:06:57 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:06:57 Satelites: aguardando sentenca GPS valida.
+18:06:57 HDOP (valor da biblioteca): indisponivel.
+18:06:57 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:06:57 =========================
+18:06:58 MQTT recebido em solaris/dispositivos/RC-90/confirmacao: {"situacao":"registrada","coletada_em":"2026-12-16T18:06:57-03:00"}
+18:06:58 
+18:06:58 --------- ULTRASSOM ---------
+18:06:58 Distancia: Sem eco detectado
+18:06:58 Displays: DESLIGADOS
+18:06:58 -----------------------------
+18:06:59 Temperatura: 24.60 C | Umidade: 67.76 % | Estado: CONFORTAVEL
+18:06:59 ========== GPS ==========
+18:06:59 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:06:59 UART: sem dados recentes; ultimo byte ha 169736 ms.
+18:06:59 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:06:59 Satelites: aguardando sentenca GPS valida.
+18:06:59 HDOP (valor da biblioteca): indisponivel.
+18:06:59 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:06:59 =========================
+18:07:00 
+18:07:00 --------- ULTRASSOM ---------
+18:07:00 Distancia: Sem eco detectado
+18:07:00 Displays: DESLIGADOS
+18:07:00 -----------------------------
+18:07:00 Presenca detectada a ate 1 m: displays ligados.
+18:07:01 
+18:07:01 --------- ULTRASSOM ---------
+18:07:01 Distancia: Sem eco detectado
+18:07:01 Displays: LIGADOS
+18:07:01 -----------------------------
+18:07:01 Temperatura: 24.59 C | Umidade: 67.76 % | Estado: CONFORTAVEL
+18:07:01 ========== GPS ==========
+18:07:01 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:07:01 UART: sem dados recentes; ultimo byte ha 171737 ms.
+18:07:01 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:07:01 Satelites: aguardando sentenca GPS valida.
+18:07:01 HDOP (valor da biblioteca): indisponivel.
+18:07:01 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:07:01 =========================
+18:07:03 
+18:07:03 --------- ULTRASSOM ---------
+18:07:03 Distancia: Sem eco detectado
+18:07:03 Displays: LIGADOS
+18:07:03 -----------------------------
+18:07:03 Temperatura: 24.60 C | Umidade: 67.82 % | Estado: CONFORTAVEL
+18:07:03 ========== GPS ==========
+18:07:03 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:07:03 UART: sem dados recentes; ultimo byte ha 173736 ms.
+18:07:03 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:07:03 Satelites: aguardando sentenca GPS valida.
+18:07:03 HDOP (valor da biblioteca): indisponivel.
+18:07:03 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:07:03 =========================
+18:07:04 
+18:07:04 --------- ULTRASSOM ---------
+18:07:04 Distancia: Sem eco detectado
+18:07:04 Displays: LIGADOS
+18:07:04 -----------------------------
+18:07:05 Temperatura: 24.61 C | Umidade: 67.99 % | Estado: CONFORTAVEL
+18:07:05 ========== GPS ==========
+18:07:05 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:07:05 UART: sem dados recentes; ultimo byte ha 175736 ms.
+18:07:05 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:07:05 Satelites: aguardando sentenca GPS valida.
+18:07:05 HDOP (valor da biblioteca): indisponivel.
+18:07:05 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:07:05 =========================
+18:07:06 
+18:07:06 --------- ULTRASSOM ---------
+18:07:06 Distancia: Sem eco detectado
+18:07:06 Displays: LIGADOS
+18:07:06 -----------------------------
+18:07:06 Nenhuma pessoa a ate 1 m: displays desligados.
+18:07:07 Temperatura: 24.61 C | Umidade: 68.17 % | Estado: CONFORTAVEL
+18:07:07 ========== GPS ==========
+18:07:07 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:07:07 UART: sem dados recentes; ultimo byte ha 177736 ms.
+18:07:07 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:07:07 Satelites: aguardando sentenca GPS valida.
+18:07:07 HDOP (valor da biblioteca): indisponivel.
+18:07:07 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:07:07 =========================
+18:07:07 
+18:07:07 --------- ULTRASSOM ---------
+18:07:07 Distancia: Sem eco detectado
+18:07:07 Displays: DESLIGADOS
+18:07:07 -----------------------------
+18:07:09 
+18:07:09 --------- ULTRASSOM ---------
+18:07:09 Distancia: Sem eco detectado
+18:07:09 Displays: DESLIGADOS
+18:07:09 -----------------------------
+18:07:09 Temperatura: 24.62 C | Umidade: 68.32 % | Estado: CONFORTAVEL
+18:07:09 ========== GPS ==========
+18:07:09 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:07:09 UART: sem dados recentes; ultimo byte ha 179736 ms.
+18:07:09 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:07:09 Satelites: aguardando sentenca GPS valida.
+18:07:09 HDOP (valor da biblioteca): indisponivel.
+18:07:09 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:07:09 =========================
+18:07:10 
+18:07:10 --------- ULTRASSOM ---------
+18:07:10 Distancia: Sem eco detectado
+18:07:10 Displays: DESLIGADOS
+18:07:10 -----------------------------
+18:07:11 Temperatura: 24.63 C | Umidade: 68.28 % | Estado: CONFORTAVEL
+18:07:11 ========== GPS ==========
+18:07:11 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:07:11 UART: sem dados recentes; ultimo byte ha 181736 ms.
+18:07:11 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:07:11 Satelites: aguardando sentenca GPS valida.
+18:07:11 HDOP (valor da biblioteca): indisponivel.
+18:07:11 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:07:11 =========================
+18:07:12 
+18:07:12 --------- ULTRASSOM ---------
+18:07:12 Distancia: Sem eco detectado
+18:07:12 Displays: DESLIGADOS
+18:07:12 -----------------------------
+18:07:13 Temperatura: 24.64 C | Umidade: 68.28 % | Estado: CONFORTAVEL
+18:07:13 ========== GPS ==========
+18:07:13 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:07:13 UART: sem dados recentes; ultimo byte ha 183736 ms.
+18:07:13 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:07:13 Satelites: aguardando sentenca GPS valida.
+18:07:13 HDOP (valor da biblioteca): indisponivel.
+18:07:13 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:07:13 =========================
+18:07:13 
+18:07:13 --------- ULTRASSOM ---------
+18:07:13 Distancia: Sem eco detectado
+18:07:13 Displays: DESLIGADOS
+18:07:13 -----------------------------
+18:07:15 
+18:07:15 --------- ULTRASSOM ---------
+18:07:15 Distancia: Sem eco detectado
+18:07:15 Displays: DESLIGADOS
+18:07:15 -----------------------------
+18:07:15 Temperatura: 24.64 C | Umidade: 68.22 % | Estado: CONFORTAVEL
+18:07:15 ========== GPS ==========
+18:07:15 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:07:15 UART: sem dados recentes; ultimo byte ha 185736 ms.
+18:07:15 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:07:15 Satelites: aguardando sentenca GPS valida.
+18:07:15 HDOP (valor da biblioteca): indisponivel.
+18:07:15 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:07:15 =========================
+18:07:16 
+18:07:16 --------- ULTRASSOM ---------
+18:07:16 Distancia: Sem eco detectado
+18:07:16 Displays: DESLIGADOS
+18:07:16 -----------------------------
+18:07:17 Temperatura: 24.63 C | Umidade: 68.07 % | Estado: CONFORTAVEL
+18:07:17 ========== GPS ==========
+18:07:17 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:07:17 UART: sem dados recentes; ultimo byte ha 187736 ms.
+18:07:17 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:07:17 Satelites: aguardando sentenca GPS valida.
+18:07:17 HDOP (valor da biblioteca): indisponivel.
+18:07:17 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:07:17 =========================
+18:07:18 
+18:07:18 --------- ULTRASSOM ---------
+18:07:18 Distancia: Sem eco detectado
+18:07:18 Displays: DESLIGADOS
+18:07:18 -----------------------------
+18:07:19 Temperatura: 24.64 C | Umidade: 67.95 % | Estado: CONFORTAVEL
+18:07:19 ========== GPS ==========
+18:07:19 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:07:19 UART: sem dados recentes; ultimo byte ha 189736 ms.
+18:07:19 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:07:19 Satelites: aguardando sentenca GPS valida.
+18:07:19 HDOP (valor da biblioteca): indisponivel.
+18:07:19 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:07:19 =========================
+18:07:19 
+18:07:19 --------- ULTRASSOM ---------
+18:07:19 Distancia: Sem eco detectado
+18:07:19 Displays: DESLIGADOS
+18:07:19 -----------------------------
+18:07:21 
+18:07:21 --------- ULTRASSOM ---------
+18:07:21 Distancia: Sem eco detectado
+18:07:21 Displays: DESLIGADOS
+18:07:21 -----------------------------
+18:07:21 Temperatura: 24.63 C | Umidade: 67.93 % | Estado: CONFORTAVEL
+18:07:21 ========== GPS ==========
+18:07:21 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:07:21 UART: sem dados recentes; ultimo byte ha 191736 ms.
+18:07:21 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:07:21 Satelites: aguardando sentenca GPS valida.
+18:07:21 HDOP (valor da biblioteca): indisponivel.
+18:07:21 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:07:21 =========================
+18:07:22 
+18:07:22 --------- ULTRASSOM ---------
+18:07:22 Distancia: Sem eco detectado
+18:07:22 Displays: DESLIGADOS
+18:07:22 -----------------------------
+18:07:23 Temperatura: 24.64 C | Umidade: 67.89 % | Estado: CONFORTAVEL
+18:07:23 ========== GPS ==========
+18:07:23 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:07:23 UART: sem dados recentes; ultimo byte ha 193736 ms.
+18:07:23 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:07:23 Satelites: aguardando sentenca GPS valida.
+18:07:23 HDOP (valor da biblioteca): indisponivel.
+18:07:23 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:07:23 =========================
+18:07:24 
+18:07:24 --------- ULTRASSOM ---------
+18:07:24 Distancia: Sem eco detectado
+18:07:24 Displays: DESLIGADOS
+18:07:24 -----------------------------
+18:07:25 Temperatura: 24.64 C | Umidade: 67.87 % | Estado: CONFORTAVEL
+18:07:25 ========== GPS ==========
+18:07:25 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:07:25 UART: sem dados recentes; ultimo byte ha 195736 ms.
+18:07:25 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:07:25 Satelites: aguardando sentenca GPS valida.
+18:07:25 HDOP (valor da biblioteca): indisponivel.
+18:07:25 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:07:25 =========================
+18:07:25 
+18:07:25 --------- ULTRASSOM ---------
+18:07:25 Distancia: Sem eco detectado
+18:07:25 Displays: DESLIGADOS
+18:07:25 -----------------------------
+18:07:27 
+18:07:27 --------- ULTRASSOM ---------
+18:07:27 Distancia: Sem eco detectado
+18:07:27 Displays: DESLIGADOS
+18:07:27 -----------------------------
+18:07:27 MQTT publicado em solaris/dispositivos/RC-90/leituras: {"id":"RC-90","temperatura_c":24.64,"umidade_pct":67.87,"coletada_em":"2026-12-16T18:07:27-03:00","estado_operacional":"em_operacao"}
+18:07:27 Temperatura: 24.66 C | Umidade: 67.87 % | Estado: CONFORTAVEL
+18:07:27 ========== GPS ==========
+18:07:27 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:07:27 UART: sem dados recentes; ultimo byte ha 197739 ms.
+18:07:27 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:07:27 Satelites: aguardando sentenca GPS valida.
+18:07:27 HDOP (valor da biblioteca): indisponivel.
+18:07:27 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:07:27 =========================
+18:07:28 MQTT recebido em solaris/dispositivos/RC-90/confirmacao: {"situacao":"registrada","coletada_em":"2026-12-16T18:07:27-03:00"}
+18:07:28 
+18:07:28 --------- ULTRASSOM ---------
+18:07:28 Distancia: Sem eco detectado
+18:07:28 Displays: DESLIGADOS
+18:07:28 -----------------------------
+18:07:29 Temperatura: 24.64 C | Umidade: 67.91 % | Estado: CONFORTAVEL
+18:07:29 ========== GPS ==========
+18:07:29 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:07:29 UART: sem dados recentes; ultimo byte ha 199738 ms.
+18:07:29 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:07:29 Satelites: aguardando sentenca GPS valida.
+18:07:29 HDOP (valor da biblioteca): indisponivel.
+18:07:29 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:07:29 =========================
+18:07:30 
+18:07:30 --------- ULTRASSOM ---------
+18:07:30 Distancia: Sem eco detectado
+18:07:30 Displays: DESLIGADOS
+18:07:30 -----------------------------
+18:07:31 Temperatura: 24.65 C | Umidade: 67.92 % | Estado: CONFORTAVEL
+18:07:31 ========== GPS ==========
+18:07:31 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:07:31 UART: sem dados recentes; ultimo byte ha 201738 ms.
+18:07:31 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:07:31 Satelites: aguardando sentenca GPS valida.
+18:07:31 HDOP (valor da biblioteca): indisponivel.
+18:07:31 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:07:31 =========================
+18:07:31 
+18:07:31 --------- ULTRASSOM ---------
+18:07:31 Distancia: Sem eco detectado
+18:07:31 Displays: DESLIGADOS
+18:07:31 -----------------------------
+18:07:33 
+18:07:33 --------- ULTRASSOM ---------
+18:07:33 Distancia: Sem eco detectado
+18:07:33 Displays: DESLIGADOS
+18:07:33 -----------------------------
+18:07:33 Temperatura: 24.67 C | Umidade: 67.93 % | Estado: CONFORTAVEL
+18:07:33 ========== GPS ==========
+18:07:33 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:07:33 UART: sem dados recentes; ultimo byte ha 203738 ms.
+18:07:33 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:07:33 Satelites: aguardando sentenca GPS valida.
+18:07:33 HDOP (valor da biblioteca): indisponivel.
+18:07:33 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:07:33 =========================
+18:07:34 
+18:07:34 --------- ULTRASSOM ---------
+18:07:34 Distancia: Sem eco detectado
+18:07:34 Displays: DESLIGADOS
+18:07:34 -----------------------------
+18:07:35 Temperatura: 24.65 C | Umidade: 67.95 % | Estado: CONFORTAVEL
+18:07:35 ========== GPS ==========
+18:07:35 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:07:35 UART: sem dados recentes; ultimo byte ha 205738 ms.
+18:07:35 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:07:35 Satelites: aguardando sentenca GPS valida.
+18:07:35 HDOP (valor da biblioteca): indisponivel.
+18:07:35 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:07:35 =========================
+18:07:36 
+18:07:36 --------- ULTRASSOM ---------
+18:07:36 Distancia: Sem eco detectado
+18:07:36 Displays: DESLIGADOS
+18:07:36 -----------------------------
+18:07:37 Temperatura: 24.66 C | Umidade: 67.90 % | Estado: CONFORTAVEL
+18:07:37 ========== GPS ==========
+18:07:37 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:07:37 UART: sem dados recentes; ultimo byte ha 207738 ms.
+18:07:37 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:07:37 Satelites: aguardando sentenca GPS valida.
+18:07:37 HDOP (valor da biblioteca): indisponivel.
+18:07:37 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:07:37 =========================
+18:07:37 
+18:07:37 --------- ULTRASSOM ---------
+18:07:37 Distancia: Sem eco detectado
+18:07:37 Displays: DESLIGADOS
+18:07:37 -----------------------------
+18:07:39 
+18:07:39 --------- ULTRASSOM ---------
+18:07:39 Distancia: Sem eco detectado
+18:07:39 Displays: DESLIGADOS
+18:07:39 -----------------------------
+18:07:39 Temperatura: 24.70 C | Umidade: 67.96 % | Estado: CONFORTAVEL
+18:07:39 ========== GPS ==========
+18:07:39 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:07:39 UART: sem dados recentes; ultimo byte ha 209738 ms.
+18:07:39 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:07:39 Satelites: aguardando sentenca GPS valida.
+18:07:39 HDOP (valor da biblioteca): indisponivel.
+18:07:39 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:07:39 =========================
+18:07:40 
+18:07:40 --------- ULTRASSOM ---------
+18:07:40 Distancia: Sem eco detectado
+18:07:40 Displays: DESLIGADOS
+18:07:40 -----------------------------
+18:07:41 Presenca detectada a ate 1 m: displays ligados.
+18:07:41 Temperatura: 24.88 C | Umidade: 68.39 % | Estado: CONFORTAVEL
+18:07:41 ========== GPS ==========
+18:07:41 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:07:41 UART: sem dados recentes; ultimo byte ha 211738 ms.
+18:07:41 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:07:41 Satelites: aguardando sentenca GPS valida.
+18:07:41 HDOP (valor da biblioteca): indisponivel.
+18:07:41 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:07:41 =========================
+18:07:42 
+18:07:42 --------- ULTRASSOM ---------
+18:07:42 Distancia: 4.8 cm
+18:07:42 Faixa: ate 1 metro
+18:07:42 Displays: LIGADOS
+18:07:42 -----------------------------
+18:07:43 Temperatura: 25.11 C | Umidade: 68.84 % | Estado: CONFORTAVEL
+18:07:43 ========== GPS ==========
+18:07:43 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:07:43 UART: sem dados recentes; ultimo byte ha 213738 ms.
+18:07:43 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:07:43 Satelites: aguardando sentenca GPS valida.
+18:07:43 HDOP (valor da biblioteca): indisponivel.
+18:07:43 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:07:43 =========================
+18:07:43 
+18:07:43 --------- ULTRASSOM ---------
+18:07:43 Distancia: Sem eco detectado
+18:07:43 Displays: LIGADOS
+18:07:43 -----------------------------
+18:07:45 
+18:07:45 --------- ULTRASSOM ---------
+18:07:45 Distancia: 3.7 cm
+18:07:45 Faixa: ate 1 metro
+18:07:45 Displays: LIGADOS
+18:07:45 -----------------------------
+18:07:45 Temperatura: 25.44 C | Umidade: 69.29 % | Estado: CONFORTAVEL
+18:07:45 ========== GPS ==========
+18:07:45 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:07:45 UART: sem dados recentes; ultimo byte ha 215738 ms.
+18:07:45 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:07:45 Satelites: aguardando sentenca GPS valida.
+18:07:45 HDOP (valor da biblioteca): indisponivel.
+18:07:45 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:07:45 =========================
+18:07:47 
+18:07:47 --------- ULTRASSOM ---------
+18:07:47 Distancia: 7.4 cm
+18:07:47 Faixa: ate 1 metro
+18:07:47 Displays: LIGADOS
+18:07:47 -----------------------------
+18:07:47 Nenhuma pessoa a ate 1 m: displays desligados.
+18:07:47 Temperatura: 26.03 C | Umidade: 69.52 % | Estado: CONFORTAVEL
+18:07:47 ========== GPS ==========
+18:07:47 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:07:47 UART: sem dados recentes; ultimo byte ha 217738 ms.
+18:07:47 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:07:47 Satelites: aguardando sentenca GPS valida.
+18:07:47 HDOP (valor da biblioteca): indisponivel.
+18:07:47 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:07:47 =========================
+18:07:48 Presenca detectada a ate 1 m: displays ligados.
+18:07:48 
+18:07:48 --------- ULTRASSOM ---------
+18:07:48 Distancia: 4.6 cm
+18:07:48 Faixa: ate 1 metro
+18:07:48 Displays: LIGADOS
+18:07:48 -----------------------------
+18:07:49 Temperatura: 26.58 C | Umidade: 68.43 % | Estado: CONFORTAVEL
+18:07:49 ========== GPS ==========
+18:07:49 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:07:49 UART: sem dados recentes; ultimo byte ha 219738 ms.
+18:07:49 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:07:49 Satelites: aguardando sentenca GPS valida.
+18:07:49 HDOP (valor da biblioteca): indisponivel.
+18:07:49 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:07:49 =========================
+18:07:50 
+18:07:50 --------- ULTRASSOM ---------
+18:07:50 Distancia: Sem eco detectado
+18:07:50 Displays: LIGADOS
+18:07:50 -----------------------------
+18:07:51 
+18:07:51 --------- ULTRASSOM ---------
+18:07:51 Distancia: Sem eco detectado
+18:07:51 Displays: LIGADOS
+18:07:51 -----------------------------
+18:07:51 Temperatura: 27.37 C | Umidade: 68.07 % | Estado: CONFORTAVEL
+18:07:51 ========== GPS ==========
+18:07:51 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:07:51 UART: sem dados recentes; ultimo byte ha 221738 ms.
+18:07:51 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:07:51 Satelites: aguardando sentenca GPS valida.
+18:07:51 HDOP (valor da biblioteca): indisponivel.
+18:07:51 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:07:51 =========================
+18:07:53 
+18:07:53 --------- ULTRASSOM ---------
+18:07:53 Distancia: Sem eco detectado
+18:07:53 Displays: LIGADOS
+18:07:53 -----------------------------
+18:07:53 Temperatura: 28.67 C | Umidade: 67.78 % | Estado: CONFORTAVEL
+18:07:53 ========== GPS ==========
+18:07:53 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:07:53 UART: sem dados recentes; ultimo byte ha 223738 ms.
+18:07:53 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:07:53 Satelites: aguardando sentenca GPS valida.
+18:07:53 HDOP (valor da biblioteca): indisponivel.
+18:07:53 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:07:53 =========================
+18:07:54 Nenhuma pessoa a ate 1 m: displays desligados.
+18:07:54 
+18:07:54 --------- ULTRASSOM ---------
+18:07:54 Distancia: Sem eco detectado
+18:07:54 Displays: DESLIGADOS
+18:07:54 -----------------------------
+18:07:55 Presenca detectada a ate 1 m: displays ligados.
+18:07:55 Temperatura: 29.64 C | Umidade: 64.79 % | Estado: ATENCAO
+18:07:55 ========== GPS ==========
+18:07:55 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:07:55 UART: sem dados recentes; ultimo byte ha 225738 ms.
+18:07:55 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:07:55 Satelites: aguardando sentenca GPS valida.
+18:07:55 HDOP (valor da biblioteca): indisponivel.
+18:07:55 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:07:55 =========================
+18:07:56 
+18:07:56 --------- ULTRASSOM ---------
+18:07:56 Distancia: 3.2 cm
+18:07:56 Faixa: ate 1 metro
+18:07:56 Displays: LIGADOS
+18:07:56 -----------------------------
+18:07:57 MQTT publicado em solaris/dispositivos/RC-90/leituras: {"id":"RC-90","temperatura_c":29.64,"umidade_pct":64.79,"coletada_em":"2026-12-16T18:07:57-03:00","estado_operacional":"em_operacao"}
+18:07:57 Temperatura: 30.55 C | Umidade: 62.78 % | Estado: ATENCAO
+18:07:57 ========== GPS ==========
+18:07:57 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:07:57 UART: sem dados recentes; ultimo byte ha 227738 ms.
+18:07:57 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:07:57 Satelites: aguardando sentenca GPS valida.
+18:07:57 HDOP (valor da biblioteca): indisponivel.
+18:07:57 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:07:57 =========================
+18:07:57 
+18:07:57 --------- ULTRASSOM ---------
+18:07:57 Distancia: 5.6 cm
+18:07:57 Faixa: ate 1 metro
+18:07:57 Displays: LIGADOS
+18:07:57 -----------------------------
+18:07:58 MQTT recebido em solaris/dispositivos/RC-90/confirmacao: {"situacao":"registrada","coletada_em":"2026-12-16T18:07:57-03:00"}
+18:07:59 
+18:07:59 --------- ULTRASSOM ---------
+18:07:59 Distancia: 7.1 cm
+18:07:59 Faixa: ate 1 metro
+18:07:59 Displays: LIGADOS
+18:07:59 -----------------------------
+18:07:59 Temperatura: 31.70 C | Umidade: 60.37 % | Estado: ATENCAO
+18:07:59 ========== GPS ==========
+18:07:59 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:07:59 UART: sem dados recentes; ultimo byte ha 229738 ms.
+18:07:59 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:07:59 Satelites: aguardando sentenca GPS valida.
+18:07:59 HDOP (valor da biblioteca): indisponivel.
+18:07:59 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:07:59 =========================
+18:08:01 
+18:08:01 --------- ULTRASSOM ---------
+18:08:01 Distancia: 7.3 cm
+18:08:01 Faixa: ate 1 metro
+18:08:01 Displays: LIGADOS
+18:08:01 -----------------------------
+18:08:01 Nenhuma pessoa a ate 1 m: displays desligados.
+18:08:01 Temperatura: 32.17 C | Umidade: 57.24 % | Estado: GRAVE
+18:08:01 ========== GPS ==========
+18:08:01 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:08:01 UART: sem dados recentes; ultimo byte ha 231738 ms.
+18:08:01 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:08:01 Satelites: aguardando sentenca GPS valida.
+18:08:01 HDOP (valor da biblioteca): indisponivel.
+18:08:01 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:08:01 =========================
+18:08:02 
+18:08:02 --------- ULTRASSOM ---------
+18:08:02 Distancia: 6.2 cm
+18:08:02 Faixa: ate 1 metro
+18:08:02 Displays: DESLIGADOS
+18:08:02 -----------------------------
+18:08:03 Presenca detectada a ate 1 m: displays ligados.
+18:08:03 Temperatura: 32.43 C | Umidade: 56.03 % | Estado: GRAVE
+18:08:03 ========== GPS ==========
+18:08:03 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:08:03 UART: sem dados recentes; ultimo byte ha 233738 ms.
+18:08:03 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:08:03 Satelites: aguardando sentenca GPS valida.
+18:08:03 HDOP (valor da biblioteca): indisponivel.
+18:08:03 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:08:03 =========================
+18:08:04 
+18:08:04 --------- ULTRASSOM ---------
+18:08:04 Distancia: Sem eco detectado
+18:08:04 Displays: LIGADOS
+18:08:04 -----------------------------
+18:08:05 
+18:08:05 --------- ULTRASSOM ---------
+18:08:05 Distancia: Sem eco detectado
+18:08:05 Displays: LIGADOS
+18:08:05 -----------------------------
+18:08:05 Temperatura: 32.96 C | Umidade: 54.82 % | Estado: GRAVE
+18:08:05 ========== GPS ==========
+18:08:05 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:08:05 UART: sem dados recentes; ultimo byte ha 235738 ms.
+18:08:05 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:08:05 Satelites: aguardando sentenca GPS valida.
+18:08:05 HDOP (valor da biblioteca): indisponivel.
+18:08:05 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:08:05 =========================
+18:08:07 
+18:08:07 --------- ULTRASSOM ---------
+18:08:07 Distancia: Sem eco detectado
+18:08:07 Displays: LIGADOS
+18:08:07 -----------------------------
+18:08:07 Temperatura: 32.95 C | Umidade: 53.20 % | Estado: GRAVE
+18:08:07 ========== GPS ==========
+18:08:07 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:08:07 UART: sem dados recentes; ultimo byte ha 237738 ms.
+18:08:07 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:08:07 Satelites: aguardando sentenca GPS valida.
+18:08:07 HDOP (valor da biblioteca): indisponivel.
+18:08:07 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:08:07 =========================
+18:08:08 
+18:08:08 --------- ULTRASSOM ---------
+18:08:08 Distancia: 12.8 cm
+18:08:08 Faixa: ate 1 metro
+18:08:08 Displays: LIGADOS
+18:08:08 -----------------------------
+18:08:09 Nenhuma pessoa a ate 1 m: displays desligados.
+18:08:09 Temperatura: 33.02 C | Umidade: 52.42 % | Estado: GRAVE
+18:08:09 ========== GPS ==========
+18:08:09 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:08:09 UART: sem dados recentes; ultimo byte ha 239738 ms.
+18:08:09 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:08:09 Satelites: aguardando sentenca GPS valida.
+18:08:09 HDOP (valor da biblioteca): indisponivel.
+18:08:09 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:08:09 =========================
+18:08:10 Presenca detectada a ate 1 m: displays ligados.
+18:08:10 
+18:08:10 --------- ULTRASSOM ---------
+18:08:10 Distancia: 4.7 cm
+18:08:10 Faixa: ate 1 metro
+18:08:10 Displays: LIGADOS
+18:08:10 -----------------------------
+18:08:11 Temperatura: 33.21 C | Umidade: 52.09 % | Estado: GRAVE
+18:08:11 ========== GPS ==========
+18:08:11 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:08:11 UART: sem dados recentes; ultimo byte ha 241738 ms.
+18:08:11 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:08:11 Satelites: aguardando sentenca GPS valida.
+18:08:11 HDOP (valor da biblioteca): indisponivel.
+18:08:11 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:08:11 =========================
+18:08:12 
+18:08:12 --------- ULTRASSOM ---------
+18:08:12 Distancia: 8.9 cm
+18:08:12 Faixa: ate 1 metro
+18:08:12 Displays: LIGADOS
+18:08:12 -----------------------------
+18:08:13 
+18:08:13 --------- ULTRASSOM ---------
+18:08:13 Distancia: 12.6 cm
+18:08:13 Faixa: ate 1 metro
+18:08:13 Displays: LIGADOS
+18:08:13 -----------------------------
+18:08:13 Temperatura: 33.06 C | Umidade: 51.61 % | Estado: GRAVE
+18:08:13 ========== GPS ==========
+18:08:13 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:08:13 UART: sem dados recentes; ultimo byte ha 243738 ms.
+18:08:13 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:08:13 Satelites: aguardando sentenca GPS valida.
+18:08:13 HDOP (valor da biblioteca): indisponivel.
+18:08:13 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:08:13 =========================
+18:08:15 
+18:08:15 --------- ULTRASSOM ---------
+18:08:15 Distancia: Sem eco detectado
+18:08:15 Displays: LIGADOS
+18:08:15 -----------------------------
+18:08:15 Temperatura: 33.02 C | Umidade: 51.19 % | Estado: GRAVE
+18:08:15 ========== GPS ==========
+18:08:15 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:08:15 UART: sem dados recentes; ultimo byte ha 245738 ms.
+18:08:15 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:08:15 Satelites: aguardando sentenca GPS valida.
+18:08:15 HDOP (valor da biblioteca): indisponivel.
+18:08:15 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:08:15 =========================
+18:08:16 Nenhuma pessoa a ate 1 m: displays desligados.
+18:08:16 
+18:08:16 --------- ULTRASSOM ---------
+18:08:16 Distancia: Sem eco detectado
+18:08:16 Displays: DESLIGADOS
+18:08:16 -----------------------------
+18:08:17 Temperatura: 33.35 C | Umidade: 51.35 % | Estado: GRAVE
+18:08:17 ========== GPS ==========
+18:08:17 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:08:17 UART: sem dados recentes; ultimo byte ha 247738 ms.
+18:08:17 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:08:17 Satelites: aguardando sentenca GPS valida.
+18:08:17 HDOP (valor da biblioteca): indisponivel.
+18:08:17 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:08:17 =========================
+18:08:18 
+18:08:18 --------- ULTRASSOM ---------
+18:08:18 Distancia: Sem eco detectado
+18:08:18 Displays: DESLIGADOS
+18:08:18 -----------------------------
+18:08:19 
+18:08:19 --------- ULTRASSOM ---------
+18:08:19 Distancia: Sem eco detectado
+18:08:19 Displays: DESLIGADOS
+18:08:19 -----------------------------
+18:08:19 Temperatura: 33.77 C | Umidade: 51.10 % | Estado: GRAVE
+18:08:19 ========== GPS ==========
+18:08:19 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:08:19 UART: sem dados recentes; ultimo byte ha 249738 ms.
+18:08:19 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:08:19 Satelites: aguardando sentenca GPS valida.
+18:08:19 HDOP (valor da biblioteca): indisponivel.
+18:08:19 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:08:19 =========================
+18:08:21 
+18:08:21 --------- ULTRASSOM ---------
+18:08:21 Distancia: Sem eco detectado
+18:08:21 Displays: DESLIGADOS
+18:08:21 -----------------------------
+18:08:21 Temperatura: 34.04 C | Umidade: 50.11 % | Estado: GRAVE
+18:08:21 ========== GPS ==========
+18:08:21 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:08:21 UART: sem dados recentes; ultimo byte ha 251738 ms.
+18:08:21 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:08:21 Satelites: aguardando sentenca GPS valida.
+18:08:21 HDOP (valor da biblioteca): indisponivel.
+18:08:21 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:08:21 =========================
+18:08:22 Presenca detectada a ate 1 m: displays ligados.
+18:08:22 
+18:08:22 --------- ULTRASSOM ---------
+18:08:22 Distancia: Sem eco detectado
+18:08:22 Displays: LIGADOS
+18:08:22 -----------------------------
+18:08:23 Temperatura: 34.00 C | Umidade: 49.80 % | Estado: GRAVE
+18:08:23 ========== GPS ==========
+18:08:23 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:08:23 UART: sem dados recentes; ultimo byte ha 253738 ms.
+18:08:23 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:08:23 Satelites: aguardando sentenca GPS valida.
+18:08:23 HDOP (valor da biblioteca): indisponivel.
+18:08:23 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:08:23 =========================
+18:08:24 
+18:08:24 --------- ULTRASSOM ---------
+18:08:24 Distancia: Sem eco detectado
+18:08:24 Displays: LIGADOS
+18:08:24 -----------------------------
+18:08:25 Temperatura: 34.14 C | Umidade: 49.21 % | Estado: GRAVE
+18:08:25 ========== GPS ==========
+18:08:25 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:08:25 UART: sem dados recentes; ultimo byte ha 255738 ms.
+18:08:25 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:08:25 Satelites: aguardando sentenca GPS valida.
+18:08:25 HDOP (valor da biblioteca): indisponivel.
+18:08:25 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:08:25 =========================
+18:08:25 
+18:08:25 --------- ULTRASSOM ---------
+18:08:25 Distancia: Sem eco detectado
+18:08:25 Displays: LIGADOS
+18:08:25 -----------------------------
+18:08:27 
+18:08:27 --------- ULTRASSOM ---------
+18:08:27 Distancia: Sem eco detectado
+18:08:27 Displays: LIGADOS
+18:08:27 -----------------------------
+18:08:27 MQTT publicado em solaris/dispositivos/RC-90/leituras: {"id":"RC-90","temperatura_c":34.14,"umidade_pct":49.21,"coletada_em":"2026-12-16T18:08:27-03:00","estado_operacional":"em_operacao"}
+18:08:27 Temperatura: 34.12 C | Umidade: 48.48 % | Estado: GRAVE
+18:08:27 ========== GPS ==========
+18:08:27 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:08:27 UART: sem dados recentes; ultimo byte ha 257738 ms.
+18:08:27 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:08:27 Satelites: aguardando sentenca GPS valida.
+18:08:27 HDOP (valor da biblioteca): indisponivel.
+18:08:27 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:08:27 =========================
+18:08:28 MQTT recebido em solaris/dispositivos/RC-90/confirmacao: {"situacao":"registrada","coletada_em":"2026-12-16T18:08:27-03:00"}
+18:08:28 Nenhuma pessoa a ate 1 m: displays desligados.
+18:08:28 
+18:08:28 --------- ULTRASSOM ---------
+18:08:28 Distancia: Sem eco detectado
+18:08:28 Displays: DESLIGADOS
+18:08:28 -----------------------------
+18:08:29 Temperatura: 34.10 C | Umidade: 48.23 % | Estado: GRAVE
+18:08:29 ========== GPS ==========
+18:08:29 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:08:29 UART: sem dados recentes; ultimo byte ha 259738 ms.
+18:08:29 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:08:29 Satelites: aguardando sentenca GPS valida.
+18:08:29 HDOP (valor da biblioteca): indisponivel.
+18:08:29 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:08:29 =========================
+18:08:30 
+18:08:30 --------- ULTRASSOM ---------
+18:08:30 Distancia: Sem eco detectado
+18:08:30 Displays: DESLIGADOS
+18:08:30 -----------------------------
+18:08:31 Temperatura: 34.19 C | Umidade: 48.61 % | Estado: GRAVE
+18:08:31 ========== GPS ==========
+18:08:31 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:08:31 UART: sem dados recentes; ultimo byte ha 261738 ms.
+18:08:31 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:08:31 Satelites: aguardando sentenca GPS valida.
+18:08:31 HDOP (valor da biblioteca): indisponivel.
+18:08:31 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:08:31 =========================
+18:08:31 
+18:08:31 --------- ULTRASSOM ---------
+18:08:31 Distancia: Sem eco detectado
+18:08:31 Displays: DESLIGADOS
+18:08:31 -----------------------------
+18:08:33 Presenca detectada a ate 1 m: displays ligados.
+18:08:33 
+18:08:33 --------- ULTRASSOM ---------
+18:08:33 Distancia: Sem eco detectado
+18:08:33 Displays: LIGADOS
+18:08:33 -----------------------------
+18:08:33 Temperatura: 34.69 C | Umidade: 50.23 % | Estado: GRAVE
+18:08:33 ========== GPS ==========
+18:08:33 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:08:33 UART: sem dados recentes; ultimo byte ha 263738 ms.
+18:08:33 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:08:33 Satelites: aguardando sentenca GPS valida.
+18:08:33 HDOP (valor da biblioteca): indisponivel.
+18:08:33 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:08:33 =========================
+18:08:35 
+18:08:35 --------- ULTRASSOM ---------
+18:08:35 Distancia: 3.4 cm
+18:08:35 Faixa: ate 1 metro
+18:08:35 Displays: LIGADOS
+18:08:35 -----------------------------
+18:08:35 Temperatura: 35.61 C | Umidade: 52.09 % | Estado: GRAVE
+18:08:35 ========== GPS ==========
+18:08:35 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:08:35 UART: sem dados recentes; ultimo byte ha 265738 ms.
+18:08:35 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:08:35 Satelites: aguardando sentenca GPS valida.
+18:08:35 HDOP (valor da biblioteca): indisponivel.
+18:08:35 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:08:35 =========================
+18:08:36 
+18:08:36 --------- ULTRASSOM ---------
+18:08:36 Distancia: 4.8 cm
+18:08:36 Faixa: ate 1 metro
+18:08:36 Displays: LIGADOS
+18:08:36 -----------------------------
+18:08:37 Temperatura: 36.76 C | Umidade: 51.14 % | Estado: GRAVE
+18:08:37 ========== GPS ==========
+18:08:37 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:08:37 UART: sem dados recentes; ultimo byte ha 267738 ms.
+18:08:37 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:08:37 Satelites: aguardando sentenca GPS valida.
+18:08:37 HDOP (valor da biblioteca): indisponivel.
+18:08:37 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:08:37 =========================
+18:08:37 
+18:08:37 --------- ULTRASSOM ---------
+18:08:37 Distancia: 3.5 cm
+18:08:37 Faixa: ate 1 metro
+18:08:37 Displays: LIGADOS
+18:08:37 -----------------------------
+18:08:39 Nenhuma pessoa a ate 1 m: displays desligados.
+18:08:39 
+18:08:39 --------- ULTRASSOM ---------
+18:08:39 Distancia: Sem eco detectado
+18:08:39 Displays: DESLIGADOS
+18:08:39 -----------------------------
+18:08:39 Temperatura: 37.43 C | Umidade: 48.26 % | Estado: GRAVE
+18:08:39 ========== GPS ==========
+18:08:39 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:08:39 UART: sem dados recentes; ultimo byte ha 269738 ms.
+18:08:39 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:08:39 Satelites: aguardando sentenca GPS valida.
+18:08:39 HDOP (valor da biblioteca): indisponivel.
+18:08:39 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:08:39 =========================
+18:08:40 Presenca detectada a ate 1 m: displays ligados.
+18:08:41 
+18:08:41 --------- ULTRASSOM ---------
+18:08:41 Distancia: Sem eco detectado
+18:08:41 Displays: LIGADOS
+18:08:41 -----------------------------
+18:08:41 Temperatura: 37.88 C | Umidade: 46.38 % | Estado: GRAVE
+18:08:41 ========== GPS ==========
+18:08:41 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:08:41 UART: sem dados recentes; ultimo byte ha 271738 ms.
+18:08:41 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:08:41 Satelites: aguardando sentenca GPS valida.
+18:08:41 HDOP (valor da biblioteca): indisponivel.
+18:08:41 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:08:41 =========================
+18:08:42 
+18:08:42 --------- ULTRASSOM ---------
+18:08:42 Distancia: Sem eco detectado
+18:08:42 Displays: LIGADOS
+18:08:42 -----------------------------
+18:08:43 Temperatura: 38.63 C | Umidade: 45.99 % | Estado: GRAVE
+18:08:43 ========== GPS ==========
+18:08:43 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:08:43 UART: sem dados recentes; ultimo byte ha 273738 ms.
+18:08:43 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:08:43 Satelites: aguardando sentenca GPS valida.
+18:08:43 HDOP (valor da biblioteca): indisponivel.
+18:08:43 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:08:43 =========================
+18:08:44 
+18:08:44 --------- ULTRASSOM ---------
+18:08:44 Distancia: Sem eco detectado
+18:08:44 Displays: LIGADOS
+18:08:44 -----------------------------
+18:08:45 
+18:08:45 --------- ULTRASSOM ---------
+18:08:45 Distancia: Sem eco detectado
+18:08:45 Displays: LIGADOS
+18:08:45 -----------------------------
+18:08:45 Temperatura: 38.92 C | Umidade: 44.43 % | Estado: GRAVE
+18:08:45 ========== GPS ==========
+18:08:45 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:08:45 UART: sem dados recentes; ultimo byte ha 275738 ms.
+18:08:45 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:08:45 Satelites: aguardando sentenca GPS valida.
+18:08:45 HDOP (valor da biblioteca): indisponivel.
+18:08:45 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:08:45 =========================
+18:08:46 Nenhuma pessoa a ate 1 m: displays desligados.
+18:08:47 
+18:08:47 --------- ULTRASSOM ---------
+18:08:47 Distancia: Sem eco detectado
+18:08:47 Displays: DESLIGADOS
+18:08:47 -----------------------------
+18:08:47 Temperatura: 38.53 C | Umidade: 45.83 % | Estado: GRAVE
+18:08:47 ========== GPS ==========
+18:08:47 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:08:47 UART: sem dados recentes; ultimo byte ha 277738 ms.
+18:08:47 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:08:47 Satelites: aguardando sentenca GPS valida.
+18:08:47 HDOP (valor da biblioteca): indisponivel.
+18:08:47 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:08:47 =========================
+18:08:48 
+18:08:48 --------- ULTRASSOM ---------
+18:08:48 Distancia: Sem eco detectado
+18:08:48 Displays: DESLIGADOS
+18:08:48 -----------------------------
+18:08:49 Temperatura: 38.16 C | Umidade: 44.66 % | Estado: GRAVE
+18:08:49 ========== GPS ==========
+18:08:49 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:08:49 UART: sem dados recentes; ultimo byte ha 279738 ms.
+18:08:49 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:08:49 Satelites: aguardando sentenca GPS valida.
+18:08:49 HDOP (valor da biblioteca): indisponivel.
+18:08:49 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:08:49 =========================
+18:08:50 
+18:08:50 --------- ULTRASSOM ---------
+18:08:50 Distancia: Sem eco detectado
+18:08:50 Displays: DESLIGADOS
+18:08:50 -----------------------------
+18:08:51 
+18:08:51 --------- ULTRASSOM ---------
+18:08:51 Distancia: Sem eco detectado
+18:08:51 Displays: DESLIGADOS
+18:08:51 -----------------------------
+18:08:51 Temperatura: 37.92 C | Umidade: 44.61 % | Estado: GRAVE
+18:08:51 ========== GPS ==========
+18:08:51 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:08:51 UART: sem dados recentes; ultimo byte ha 281738 ms.
+18:08:51 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:08:51 Satelites: aguardando sentenca GPS valida.
+18:08:51 HDOP (valor da biblioteca): indisponivel.
+18:08:51 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:08:51 =========================
+18:08:52 Presenca detectada a ate 1 m: displays ligados.
+18:08:53 
+18:08:53 --------- ULTRASSOM ---------
+18:08:53 Distancia: Sem eco detectado
+18:08:53 Displays: LIGADOS
+18:08:53 -----------------------------
+18:08:53 Temperatura: 37.74 C | Umidade: 43.76 % | Estado: GRAVE
+18:08:53 ========== GPS ==========
+18:08:53 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:08:53 UART: sem dados recentes; ultimo byte ha 283738 ms.
+18:08:53 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:08:53 Satelites: aguardando sentenca GPS valida.
+18:08:53 HDOP (valor da biblioteca): indisponivel.
+18:08:53 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:08:53 =========================
+18:08:54 
+18:08:54 --------- ULTRASSOM ---------
+18:08:54 Distancia: Sem eco detectado
+18:08:54 Displays: LIGADOS
+18:08:54 -----------------------------
+18:08:55 Temperatura: 37.63 C | Umidade: 44.58 % | Estado: GRAVE
+18:08:55 ========== GPS ==========
+18:08:55 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:08:55 UART: sem dados recentes; ultimo byte ha 285738 ms.
+18:08:55 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:08:55 Satelites: aguardando sentenca GPS valida.
+18:08:55 HDOP (valor da biblioteca): indisponivel.
+18:08:55 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:08:55 =========================
+18:08:56 
+18:08:56 --------- ULTRASSOM ---------
+18:08:56 Distancia: Sem eco detectado
+18:08:56 Displays: LIGADOS
+18:08:56 -----------------------------
+18:08:57 MQTT publicado em solaris/dispositivos/RC-90/leituras: {"id":"RC-90","temperatura_c":37.63,"umidade_pct":44.58,"coletada_em":"2026-12-16T18:08:57-03:00","estado_operacional":"em_operacao"}
+18:08:57 Temperatura: 37.56 C | Umidade: 44.41 % | Estado: GRAVE
+18:08:57 ========== GPS ==========
+18:08:57 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:08:57 UART: sem dados recentes; ultimo byte ha 287738 ms.
+18:08:57 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:08:57 Satelites: aguardando sentenca GPS valida.
+18:08:57 HDOP (valor da biblioteca): indisponivel.
+18:08:57 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:08:57 =========================
+18:08:57 
+18:08:57 --------- ULTRASSOM ---------
+18:08:57 Distancia: Sem eco detectado
+18:08:57 Displays: LIGADOS
+18:08:57 -----------------------------
+18:08:58 Nenhuma pessoa a ate 1 m: displays desligados.
+18:08:58 MQTT recebido em solaris/dispositivos/RC-90/confirmacao: {"situacao":"registrada","coletada_em":"2026-12-16T18:08:57-03:00"}
+18:08:59 
+18:08:59 --------- ULTRASSOM ---------
+18:08:59 Distancia: Sem eco detectado
+18:08:59 Displays: DESLIGADOS
+18:08:59 -----------------------------
+18:08:59 Temperatura: 37.47 C | Umidade: 44.22 % | Estado: GRAVE
+18:08:59 ========== GPS ==========
+18:08:59 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:08:59 UART: sem dados recentes; ultimo byte ha 289738 ms.
+18:08:59 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:08:59 Satelites: aguardando sentenca GPS valida.
+18:08:59 HDOP (valor da biblioteca): indisponivel.
+18:08:59 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:08:59 =========================
+18:09:00 
+18:09:00 --------- ULTRASSOM ---------
+18:09:00 Distancia: Sem eco detectado
+18:09:00 Displays: DESLIGADOS
+18:09:00 -----------------------------
+18:09:01 Temperatura: 37.38 C | Umidade: 43.65 % | Estado: GRAVE
+18:09:01 ========== GPS ==========
+18:09:01 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:09:01 UART: sem dados recentes; ultimo byte ha 291738 ms.
+18:09:01 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:09:01 Satelites: aguardando sentenca GPS valida.
+18:09:01 HDOP (valor da biblioteca): indisponivel.
+18:09:01 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:09:01 =========================
+18:09:02 
+18:09:02 --------- ULTRASSOM ---------
+18:09:02 Distancia: Sem eco detectado
+18:09:02 Displays: DESLIGADOS
+18:09:02 -----------------------------
+18:09:03 Temperatura: 37.27 C | Umidade: 43.42 % | Estado: GRAVE
+18:09:03 ========== GPS ==========
+18:09:03 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:09:03 UART: sem dados recentes; ultimo byte ha 293738 ms.
+18:09:03 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:09:03 Satelites: aguardando sentenca GPS valida.
+18:09:03 HDOP (valor da biblioteca): indisponivel.
+18:09:03 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:09:03 =========================
+18:09:03 
+18:09:03 --------- ULTRASSOM ---------
+18:09:03 Distancia: Sem eco detectado
+18:09:03 Displays: DESLIGADOS
+18:09:03 -----------------------------
+18:09:05 
+18:09:05 --------- ULTRASSOM ---------
+18:09:05 Distancia: Sem eco detectado
+18:09:05 Displays: DESLIGADOS
+18:09:05 -----------------------------
+18:09:05 Temperatura: 37.16 C | Umidade: 43.42 % | Estado: GRAVE
+18:09:05 ========== GPS ==========
+18:09:05 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:09:05 UART: sem dados recentes; ultimo byte ha 295738 ms.
+18:09:05 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:09:05 Satelites: aguardando sentenca GPS valida.
+18:09:05 HDOP (valor da biblioteca): indisponivel.
+18:09:05 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:09:05 =========================
+18:09:06 
+18:09:06 --------- ULTRASSOM ---------
+18:09:06 Distancia: Sem eco detectado
+18:09:06 Displays: DESLIGADOS
+18:09:06 -----------------------------
+18:09:07 Temperatura: 37.19 C | Umidade: 43.79 % | Estado: GRAVE
+18:09:07 ========== GPS ==========
+18:09:07 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:09:07 UART: sem dados recentes; ultimo byte ha 297738 ms.
+18:09:07 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:09:07 Satelites: aguardando sentenca GPS valida.
+18:09:07 HDOP (valor da biblioteca): indisponivel.
+18:09:07 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:09:07 =========================
+18:09:08 
+18:09:08 --------- ULTRASSOM ---------
+18:09:08 Distancia: Sem eco detectado
+18:09:08 Displays: DESLIGADOS
+18:09:08 -----------------------------
+18:09:09 Temperatura: 37.27 C | Umidade: 44.01 % | Estado: GRAVE
+18:09:09 ========== GPS ==========
+18:09:09 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:09:09 UART: sem dados recentes; ultimo byte ha 299738 ms.
+18:09:09 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:09:09 Satelites: aguardando sentenca GPS valida.
+18:09:09 HDOP (valor da biblioteca): indisponivel.
+18:09:09 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:09:09 =========================
+18:09:09 
+18:09:09 --------- ULTRASSOM ---------
+18:09:09 Distancia: Sem eco detectado
+18:09:09 Displays: DESLIGADOS
+18:09:09 -----------------------------
+18:09:11 
+18:09:11 --------- ULTRASSOM ---------
+18:09:11 Distancia: Sem eco detectado
+18:09:11 Displays: DESLIGADOS
+18:09:11 -----------------------------
+18:09:11 Temperatura: 37.32 C | Umidade: 43.80 % | Estado: GRAVE
+18:09:11 ========== GPS ==========
+18:09:11 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:09:11 UART: sem dados recentes; ultimo byte ha 301738 ms.
+18:09:11 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:09:11 Satelites: aguardando sentenca GPS valida.
+18:09:11 HDOP (valor da biblioteca): indisponivel.
+18:09:11 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:09:11 =========================
+18:09:12 
+18:09:12 --------- ULTRASSOM ---------
+18:09:12 Distancia: Sem eco detectado
+18:09:12 Displays: DESLIGADOS
+18:09:12 -----------------------------
+18:09:13 Temperatura: 37.38 C | Umidade: 43.54 % | Estado: GRAVE
+18:09:13 ========== GPS ==========
+18:09:13 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:09:13 UART: sem dados recentes; ultimo byte ha 303738 ms.
+18:09:13 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:09:13 Satelites: aguardando sentenca GPS valida.
+18:09:13 HDOP (valor da biblioteca): indisponivel.
+18:09:13 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:09:13 =========================
+18:09:14 
+18:09:14 --------- ULTRASSOM ---------
+18:09:14 Distancia: Sem eco detectado
+18:09:14 Displays: DESLIGADOS
+18:09:14 -----------------------------
+18:09:15 Temperatura: 37.48 C | Umidade: 44.03 % | Estado: GRAVE
+18:09:15 ========== GPS ==========
+18:09:15 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:09:15 UART: sem dados recentes; ultimo byte ha 305738 ms.
+18:09:15 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:09:15 Satelites: aguardando sentenca GPS valida.
+18:09:15 HDOP (valor da biblioteca): indisponivel.
+18:09:15 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:09:15 =========================
+18:09:15 
+18:09:15 --------- ULTRASSOM ---------
+18:09:15 Distancia: Sem eco detectado
+18:09:15 Displays: DESLIGADOS
+18:09:15 -----------------------------
+18:09:17 
+18:09:17 --------- ULTRASSOM ---------
+18:09:17 Distancia: Sem eco detectado
+18:09:17 Displays: DESLIGADOS
+18:09:17 -----------------------------
+18:09:17 Temperatura: 37.37 C | Umidade: 43.58 % | Estado: GRAVE
+18:09:17 ========== GPS ==========
+18:09:17 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:09:17 UART: sem dados recentes; ultimo byte ha 307738 ms.
+18:09:17 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:09:17 Satelites: aguardando sentenca GPS valida.
+18:09:17 HDOP (valor da biblioteca): indisponivel.
+18:09:17 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:09:17 =========================
+18:09:18 
+18:09:18 --------- ULTRASSOM ---------
+18:09:18 Distancia: Sem eco detectado
+18:09:18 Displays: DESLIGADOS
+18:09:18 -----------------------------
+18:09:19 Temperatura: 37.22 C | Umidade: 43.26 % | Estado: GRAVE
+18:09:19 ========== GPS ==========
+18:09:19 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:09:19 UART: sem dados recentes; ultimo byte ha 309738 ms.
+18:09:19 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:09:19 Satelites: aguardando sentenca GPS valida.
+18:09:19 HDOP (valor da biblioteca): indisponivel.
+18:09:19 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:09:19 =========================
+18:09:20 
+18:09:20 --------- ULTRASSOM ---------
+18:09:20 Distancia: Sem eco detectado
+18:09:20 Displays: DESLIGADOS
+18:09:20 -----------------------------
+18:09:21 Temperatura: 37.07 C | Umidade: 43.19 % | Estado: GRAVE
+18:09:21 ========== GPS ==========
+18:09:21 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:09:21 UART: sem dados recentes; ultimo byte ha 311738 ms.
+18:09:21 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:09:21 Satelites: aguardando sentenca GPS valida.
+18:09:21 HDOP (valor da biblioteca): indisponivel.
+18:09:21 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:09:21 =========================
+18:09:21 
+18:09:21 --------- ULTRASSOM ---------
+18:09:21 Distancia: Sem eco detectado
+18:09:21 Displays: DESLIGADOS
+18:09:21 -----------------------------
+18:09:23 
+18:09:23 --------- ULTRASSOM ---------
+18:09:23 Distancia: Sem eco detectado
+18:09:23 Displays: DESLIGADOS
+18:09:23 -----------------------------
+18:09:23 Temperatura: 36.95 C | Umidade: 43.22 % | Estado: GRAVE
+18:09:23 ========== GPS ==========
+18:09:23 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:09:23 UART: sem dados recentes; ultimo byte ha 313738 ms.
+18:09:23 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:09:23 Satelites: aguardando sentenca GPS valida.
+18:09:23 HDOP (valor da biblioteca): indisponivel.
+18:09:23 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:09:23 =========================
+18:09:24 
+18:09:24 --------- ULTRASSOM ---------
+18:09:24 Distancia: Sem eco detectado
+18:09:24 Displays: DESLIGADOS
+18:09:24 -----------------------------
+18:09:25 Temperatura: 36.78 C | Umidade: 43.00 % | Estado: GRAVE
+18:09:25 ========== GPS ==========
+18:09:25 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:09:25 UART: sem dados recentes; ultimo byte ha 315738 ms.
+18:09:25 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:09:25 Satelites: aguardando sentenca GPS valida.
+18:09:25 HDOP (valor da biblioteca): indisponivel.
+18:09:25 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:09:25 =========================
+18:09:26 
+18:09:26 --------- ULTRASSOM ---------
+18:09:26 Distancia: Sem eco detectado
+18:09:26 Displays: DESLIGADOS
+18:09:26 -----------------------------
+18:09:27 MQTT publicado em solaris/dispositivos/RC-90/leituras: {"id":"RC-90","temperatura_c":36.78,"umidade_pct":43.00,"coletada_em":"2026-12-16T18:09:27-03:00","estado_operacional":"em_operacao"}
+18:09:27 Temperatura: 36.66 C | Umidade: 43.07 % | Estado: GRAVE
+18:09:27 ========== GPS ==========
+18:09:27 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:09:27 UART: sem dados recentes; ultimo byte ha 317744 ms.
+18:09:27 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:09:27 Satelites: aguardando sentenca GPS valida.
+18:09:27 HDOP (valor da biblioteca): indisponivel.
+18:09:27 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:09:27 =========================
+18:09:27 
+18:09:27 --------- ULTRASSOM ---------
+18:09:27 Distancia: Sem eco detectado
+18:09:27 Displays: DESLIGADOS
+18:09:27 -----------------------------
+18:09:28 MQTT recebido em solaris/dispositivos/RC-90/confirmacao: {"situacao":"registrada","coletada_em":"2026-12-16T18:09:27-03:00"}
+18:09:29 
+18:09:29 --------- ULTRASSOM ---------
+18:09:29 Distancia: Sem eco detectado
+18:09:29 Displays: DESLIGADOS
+18:09:29 -----------------------------
+18:09:29 Temperatura: 36.51 C | Umidade: 42.99 % | Estado: GRAVE
+18:09:29 ========== GPS ==========
+18:09:29 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:09:29 UART: sem dados recentes; ultimo byte ha 319743 ms.
+18:09:29 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:09:29 Satelites: aguardando sentenca GPS valida.
+18:09:29 HDOP (valor da biblioteca): indisponivel.
+18:09:29 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:09:29 =========================
+18:09:31 Presenca detectada a ate 1 m: displays ligados.
+18:09:31 
+18:09:31 --------- ULTRASSOM ---------
+18:09:31 Distancia: Sem eco detectado
+18:09:31 Displays: LIGADOS
+18:09:31 -----------------------------
+18:09:31 Temperatura: 36.40 C | Umidade: 43.14 % | Estado: GRAVE
+18:09:31 ========== GPS ==========
+18:09:31 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:09:31 UART: sem dados recentes; ultimo byte ha 321743 ms.
+18:09:31 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:09:31 Satelites: aguardando sentenca GPS valida.
+18:09:31 HDOP (valor da biblioteca): indisponivel.
+18:09:31 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:09:31 =========================
+18:09:32 
+18:09:32 --------- ULTRASSOM ---------
+18:09:32 Distancia: Sem eco detectado
+18:09:32 Displays: LIGADOS
+18:09:32 -----------------------------
+18:09:33 Temperatura: 36.25 C | Umidade: 43.35 % | Estado: GRAVE
+18:09:33 ========== GPS ==========
+18:09:33 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:09:33 UART: sem dados recentes; ultimo byte ha 323743 ms.
+18:09:33 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:09:33 Satelites: aguardando sentenca GPS valida.
+18:09:33 HDOP (valor da biblioteca): indisponivel.
+18:09:33 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:09:33 =========================
+18:09:34 
+18:09:34 --------- ULTRASSOM ---------
+18:09:34 Distancia: Sem eco detectado
+18:09:34 Displays: LIGADOS
+18:09:34 -----------------------------
+18:09:35 
+18:09:35 --------- ULTRASSOM ---------
+18:09:35 Distancia: Sem eco detectado
+18:09:35 Displays: LIGADOS
+18:09:35 -----------------------------
+18:09:35 Temperatura: 36.15 C | Umidade: 43.52 % | Estado: GRAVE
+18:09:35 ========== GPS ==========
+18:09:35 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:09:35 UART: sem dados recentes; ultimo byte ha 325743 ms.
+18:09:35 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:09:35 Satelites: aguardando sentenca GPS valida.
+18:09:35 HDOP (valor da biblioteca): indisponivel.
+18:09:35 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:09:35 =========================
+18:09:36 Nenhuma pessoa a ate 1 m: displays desligados.
+18:09:37 
+18:09:37 --------- ULTRASSOM ---------
+18:09:37 Distancia: Sem eco detectado
+18:09:37 Displays: DESLIGADOS
+18:09:37 -----------------------------
+18:09:37 Temperatura: 36.04 C | Umidade: 43.65 % | Estado: GRAVE
+18:09:37 ========== GPS ==========
+18:09:37 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:09:37 UART: sem dados recentes; ultimo byte ha 327743 ms.
+18:09:37 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:09:37 Satelites: aguardando sentenca GPS valida.
+18:09:37 HDOP (valor da biblioteca): indisponivel.
+18:09:37 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:09:37 =========================
+18:09:38 
+18:09:38 --------- ULTRASSOM ---------
+18:09:38 Distancia: Sem eco detectado
+18:09:38 Displays: DESLIGADOS
+18:09:38 -----------------------------
+18:09:39 Temperatura: 35.91 C | Umidade: 43.76 % | Estado: GRAVE
+18:09:39 ========== GPS ==========
+18:09:39 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:09:39 UART: sem dados recentes; ultimo byte ha 329743 ms.
+18:09:39 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:09:39 Satelites: aguardando sentenca GPS valida.
+18:09:39 HDOP (valor da biblioteca): indisponivel.
+18:09:39 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:09:39 =========================
+18:09:40 
+18:09:40 --------- ULTRASSOM ---------
+18:09:40 Distancia: Sem eco detectado
+18:09:40 Displays: DESLIGADOS
+18:09:40 -----------------------------
+18:09:41 
+18:09:41 --------- ULTRASSOM ---------
+18:09:41 Distancia: Sem eco detectado
+18:09:41 Displays: DESLIGADOS
+18:09:41 -----------------------------
+18:09:41 Temperatura: 35.78 C | Umidade: 43.85 % | Estado: GRAVE
+18:09:41 ========== GPS ==========
+18:09:41 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:09:41 UART: sem dados recentes; ultimo byte ha 331743 ms.
+18:09:41 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:09:41 Satelites: aguardando sentenca GPS valida.
+18:09:41 HDOP (valor da biblioteca): indisponivel.
+18:09:41 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:09:41 =========================
+18:09:43 
+18:09:43 --------- ULTRASSOM ---------
+18:09:43 Distancia: Sem eco detectado
+18:09:43 Displays: DESLIGADOS
+18:09:43 -----------------------------
+18:09:43 Temperatura: 35.67 C | Umidade: 43.90 % | Estado: GRAVE
+18:09:43 ========== GPS ==========
+18:09:43 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:09:43 UART: sem dados recentes; ultimo byte ha 333744 ms.
+18:09:43 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:09:43 Satelites: aguardando sentenca GPS valida.
+18:09:43 HDOP (valor da biblioteca): indisponivel.
+18:09:43 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:09:43 =========================
+18:09:44 
+18:09:44 --------- ULTRASSOM ---------
+18:09:44 Distancia: Sem eco detectado
+18:09:44 Displays: DESLIGADOS
+18:09:44 -----------------------------
+18:09:45 Temperatura: 35.53 C | Umidade: 43.87 % | Estado: GRAVE
+18:09:45 ========== GPS ==========
+18:09:45 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:09:45 UART: sem dados recentes; ultimo byte ha 335743 ms.
+18:09:45 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:09:45 Satelites: aguardando sentenca GPS valida.
+18:09:45 HDOP (valor da biblioteca): indisponivel.
+18:09:45 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:09:45 =========================
+18:09:46 
+18:09:46 --------- ULTRASSOM ---------
+18:09:46 Distancia: Sem eco detectado
+18:09:46 Displays: DESLIGADOS
+18:09:46 -----------------------------
+18:09:47 
+18:09:47 --------- ULTRASSOM ---------
+18:09:47 Distancia: Sem eco detectado
+18:09:47 Displays: DESLIGADOS
+18:09:47 -----------------------------
+18:09:47 Temperatura: 35.44 C | Umidade: 44.04 % | Estado: GRAVE
+18:09:47 ========== GPS ==========
+18:09:47 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:09:47 UART: sem dados recentes; ultimo byte ha 337743 ms.
+18:09:47 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:09:47 Satelites: aguardando sentenca GPS valida.
+18:09:47 HDOP (valor da biblioteca): indisponivel.
+18:09:47 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:09:47 =========================
+18:09:49 
+18:09:49 --------- ULTRASSOM ---------
+18:09:49 Distancia: Sem eco detectado
+18:09:49 Displays: DESLIGADOS
+18:09:49 -----------------------------
+18:09:49 Temperatura: 35.31 C | Umidade: 44.19 % | Estado: GRAVE
+18:09:49 ========== GPS ==========
+18:09:49 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:09:49 UART: sem dados recentes; ultimo byte ha 339743 ms.
+18:09:49 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:09:49 Satelites: aguardando sentenca GPS valida.
+18:09:49 HDOP (valor da biblioteca): indisponivel.
+18:09:49 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:09:49 =========================
+18:09:50 
+18:09:50 --------- ULTRASSOM ---------
+18:09:50 Distancia: Sem eco detectado
+18:09:50 Displays: DESLIGADOS
+18:09:50 -----------------------------
+18:09:51 Temperatura: 35.22 C | Umidade: 44.34 % | Estado: GRAVE
+18:09:51 ========== GPS ==========
+18:09:51 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:09:51 UART: sem dados recentes; ultimo byte ha 341743 ms.
+18:09:51 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:09:51 Satelites: aguardando sentenca GPS valida.
+18:09:51 HDOP (valor da biblioteca): indisponivel.
+18:09:51 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:09:51 =========================
+18:09:52 
+18:09:52 --------- ULTRASSOM ---------
+18:09:52 Distancia: Sem eco detectado
+18:09:52 Displays: DESLIGADOS
+18:09:52 -----------------------------
+18:09:53 
+18:09:53 --------- ULTRASSOM ---------
+18:09:53 Distancia: Sem eco detectado
+18:09:53 Displays: DESLIGADOS
+18:09:53 -----------------------------
+18:09:53 Temperatura: 35.10 C | Umidade: 44.50 % | Estado: GRAVE
+18:09:53 ========== GPS ==========
+18:09:53 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:09:53 UART: sem dados recentes; ultimo byte ha 343743 ms.
+18:09:53 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:09:53 Satelites: aguardando sentenca GPS valida.
+18:09:53 HDOP (valor da biblioteca): indisponivel.
+18:09:53 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:09:53 =========================
+18:09:55 
+18:09:55 --------- ULTRASSOM ---------
+18:09:55 Distancia: Sem eco detectado
+18:09:55 Displays: DESLIGADOS
+18:09:55 -----------------------------
+18:09:55 Temperatura: 34.98 C | Umidade: 44.64 % | Estado: GRAVE
+18:09:55 ========== GPS ==========
+18:09:55 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:09:55 UART: sem dados recentes; ultimo byte ha 345743 ms.
+18:09:55 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:09:55 Satelites: aguardando sentenca GPS valida.
+18:09:55 HDOP (valor da biblioteca): indisponivel.
+18:09:55 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:09:55 =========================
+18:09:56 
+18:09:56 --------- ULTRASSOM ---------
+18:09:56 Distancia: Sem eco detectado
+18:09:56 Displays: DESLIGADOS
+18:09:56 -----------------------------
+18:09:57 MQTT publicado em solaris/dispositivos/RC-90/leituras: {"id":"RC-90","temperatura_c":34.98,"umidade_pct":44.64,"coletada_em":"2026-12-16T18:09:57-03:00","estado_operacional":"em_operacao"}
+18:09:57 Temperatura: 34.84 C | Umidade: 44.79 % | Estado: GRAVE
+18:09:57 ========== GPS ==========
+18:09:57 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:09:57 UART: sem dados recentes; ultimo byte ha 347750 ms.
+18:09:57 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:09:57 Satelites: aguardando sentenca GPS valida.
+18:09:57 HDOP (valor da biblioteca): indisponivel.
+18:09:57 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:09:57 =========================
+18:09:58 
+18:09:58 --------- ULTRASSOM ---------
+18:09:58 Distancia: Sem eco detectado
+18:09:58 Displays: DESLIGADOS
+18:09:58 -----------------------------
+18:09:58 MQTT recebido em solaris/dispositivos/RC-90/confirmacao: {"situacao":"registrada","coletada_em":"2026-12-16T18:09:57-03:00"}
+18:09:59 
+18:09:59 --------- ULTRASSOM ---------
+18:09:59 Distancia: Sem eco detectado
+18:09:59 Displays: DESLIGADOS
+18:09:59 -----------------------------
+18:09:59 Temperatura: 34.74 C | Umidade: 44.92 % | Estado: GRAVE
+18:09:59 ========== GPS ==========
+18:09:59 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:09:59 UART: sem dados recentes; ultimo byte ha 349749 ms.
+18:09:59 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:09:59 Satelites: aguardando sentenca GPS valida.
+18:09:59 HDOP (valor da biblioteca): indisponivel.
+18:09:59 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:09:59 =========================
+18:10:01 
+18:10:01 --------- ULTRASSOM ---------
+18:10:01 Distancia: Sem eco detectado
+18:10:01 Displays: DESLIGADOS
+18:10:01 -----------------------------
+18:10:01 Temperatura: 34.63 C | Umidade: 45.05 % | Estado: GRAVE
+18:10:01 ========== GPS ==========
+18:10:01 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:10:01 UART: sem dados recentes; ultimo byte ha 351749 ms.
+18:10:01 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:10:01 Satelites: aguardando sentenca GPS valida.
+18:10:01 HDOP (valor da biblioteca): indisponivel.
+18:10:01 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:10:01 =========================
+18:10:02 
+18:10:02 --------- ULTRASSOM ---------
+18:10:02 Distancia: Sem eco detectado
+18:10:02 Displays: DESLIGADOS
+18:10:02 -----------------------------
+18:10:03 Temperatura: 34.52 C | Umidade: 45.19 % | Estado: GRAVE
+18:10:03 ========== GPS ==========
+18:10:03 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:10:03 UART: sem dados recentes; ultimo byte ha 353749 ms.
+18:10:03 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:10:03 Satelites: aguardando sentenca GPS valida.
+18:10:03 HDOP (valor da biblioteca): indisponivel.
+18:10:03 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:10:03 =========================
+18:10:04 
+18:10:04 --------- ULTRASSOM ---------
+18:10:04 Distancia: Sem eco detectado
+18:10:04 Displays: DESLIGADOS
+18:10:04 -----------------------------
+18:10:05 
+18:10:05 --------- ULTRASSOM ---------
+18:10:05 Distancia: Sem eco detectado
+18:10:05 Displays: DESLIGADOS
+18:10:05 -----------------------------
+18:10:05 Temperatura: 34.43 C | Umidade: 45.34 % | Estado: GRAVE
+18:10:05 ========== GPS ==========
+18:10:05 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:10:05 UART: sem dados recentes; ultimo byte ha 355749 ms.
+18:10:05 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:10:05 Satelites: aguardando sentenca GPS valida.
+18:10:05 HDOP (valor da biblioteca): indisponivel.
+18:10:05 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:10:05 =========================
+18:10:07 
+18:10:07 --------- ULTRASSOM ---------
+18:10:07 Distancia: Sem eco detectado
+18:10:07 Displays: DESLIGADOS
+18:10:07 -----------------------------
+18:10:07 Temperatura: 34.32 C | Umidade: 45.46 % | Estado: GRAVE
+18:10:07 ========== GPS ==========
+18:10:07 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:10:07 UART: sem dados recentes; ultimo byte ha 357749 ms.
+18:10:07 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:10:07 Satelites: aguardando sentenca GPS valida.
+18:10:07 HDOP (valor da biblioteca): indisponivel.
+18:10:07 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:10:07 =========================
+18:10:08 
+18:10:08 --------- ULTRASSOM ---------
+18:10:08 Distancia: Sem eco detectado
+18:10:08 Displays: DESLIGADOS
+18:10:08 -----------------------------
+18:10:09 Temperatura: 34.21 C | Umidade: 45.64 % | Estado: GRAVE
+18:10:09 ========== GPS ==========
+18:10:09 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:10:09 UART: sem dados recentes; ultimo byte ha 359749 ms.
+18:10:09 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:10:09 Satelites: aguardando sentenca GPS valida.
+18:10:09 HDOP (valor da biblioteca): indisponivel.
+18:10:09 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:10:09 =========================
+18:10:10 
+18:10:10 --------- ULTRASSOM ---------
+18:10:10 Distancia: Sem eco detectado
+18:10:10 Displays: DESLIGADOS
+18:10:10 -----------------------------
+18:10:11 
+18:10:11 --------- ULTRASSOM ---------
+18:10:11 Distancia: Sem eco detectado
+18:10:11 Displays: DESLIGADOS
+18:10:11 -----------------------------
+18:10:11 Temperatura: 34.11 C | Umidade: 45.85 % | Estado: GRAVE
+18:10:11 ========== GPS ==========
+18:10:11 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:10:11 UART: sem dados recentes; ultimo byte ha 361749 ms.
+18:10:11 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:10:11 Satelites: aguardando sentenca GPS valida.
+18:10:11 HDOP (valor da biblioteca): indisponivel.
+18:10:11 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:10:11 =========================
+18:10:13 
+18:10:13 --------- ULTRASSOM ---------
+18:10:13 Distancia: Sem eco detectado
+18:10:13 Displays: DESLIGADOS
+18:10:13 -----------------------------
+18:10:13 Temperatura: 34.00 C | Umidade: 45.94 % | Estado: GRAVE
+18:10:13 ========== GPS ==========
+18:10:13 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:10:13 UART: sem dados recentes; ultimo byte ha 363749 ms.
+18:10:13 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:10:13 Satelites: aguardando sentenca GPS valida.
+18:10:13 HDOP (valor da biblioteca): indisponivel.
+18:10:13 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:10:13 =========================
+18:10:14 
+18:10:14 --------- ULTRASSOM ---------
+18:10:14 Distancia: Sem eco detectado
+18:10:14 Displays: DESLIGADOS
+18:10:14 -----------------------------
+18:10:15 Temperatura: 33.89 C | Umidade: 46.07 % | Estado: GRAVE
+18:10:15 ========== GPS ==========
+18:10:15 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:10:15 UART: sem dados recentes; ultimo byte ha 365749 ms.
+18:10:15 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:10:15 Satelites: aguardando sentenca GPS valida.
+18:10:15 HDOP (valor da biblioteca): indisponivel.
+18:10:15 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:10:15 =========================
+18:10:16 
+18:10:16 --------- ULTRASSOM ---------
+18:10:16 Distancia: Sem eco detectado
+18:10:16 Displays: DESLIGADOS
+18:10:16 -----------------------------
+18:10:17 
+18:10:17 --------- ULTRASSOM ---------
+18:10:17 Distancia: Sem eco detectado
+18:10:17 Displays: DESLIGADOS
+18:10:17 -----------------------------
+18:10:17 Temperatura: 33.80 C | Umidade: 46.21 % | Estado: GRAVE
+18:10:17 ========== GPS ==========
+18:10:17 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:10:17 UART: sem dados recentes; ultimo byte ha 367749 ms.
+18:10:17 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:10:17 Satelites: aguardando sentenca GPS valida.
+18:10:17 HDOP (valor da biblioteca): indisponivel.
+18:10:17 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:10:17 =========================
+18:10:19 
+18:10:19 --------- ULTRASSOM ---------
+18:10:19 Distancia: Sem eco detectado
+18:10:19 Displays: DESLIGADOS
+18:10:19 -----------------------------
+18:10:19 Temperatura: 33.69 C | Umidade: 46.32 % | Estado: GRAVE
+18:10:19 ========== GPS ==========
+18:10:19 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:10:19 UART: sem dados recentes; ultimo byte ha 369749 ms.
+18:10:19 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:10:19 Satelites: aguardando sentenca GPS valida.
+18:10:19 HDOP (valor da biblioteca): indisponivel.
+18:10:19 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:10:19 =========================
+18:10:20 
+18:10:20 --------- ULTRASSOM ---------
+18:10:20 Distancia: Sem eco detectado
+18:10:20 Displays: DESLIGADOS
+18:10:20 -----------------------------
+18:10:21 Temperatura: 33.59 C | Umidade: 46.41 % | Estado: GRAVE
+18:10:21 ========== GPS ==========
+18:10:21 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:10:21 UART: sem dados recentes; ultimo byte ha 371749 ms.
+18:10:21 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:10:21 Satelites: aguardando sentenca GPS valida.
+18:10:21 HDOP (valor da biblioteca): indisponivel.
+18:10:21 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:10:21 =========================
+18:10:22 
+18:10:22 --------- ULTRASSOM ---------
+18:10:22 Distancia: Sem eco detectado
+18:10:22 Displays: DESLIGADOS
+18:10:22 -----------------------------
+18:10:23 
+18:10:23 --------- ULTRASSOM ---------
+18:10:23 Distancia: Sem eco detectado
+18:10:23 Displays: DESLIGADOS
+18:10:23 -----------------------------
+18:10:23 Temperatura: 33.49 C | Umidade: 46.50 % | Estado: GRAVE
+18:10:23 ========== GPS ==========
+18:10:23 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:10:23 UART: sem dados recentes; ultimo byte ha 373749 ms.
+18:10:23 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:10:23 Satelites: aguardando sentenca GPS valida.
+18:10:23 HDOP (valor da biblioteca): indisponivel.
+18:10:23 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:10:23 =========================
+18:10:25 
+18:10:25 --------- ULTRASSOM ---------
+18:10:25 Distancia: Sem eco detectado
+18:10:25 Displays: DESLIGADOS
+18:10:25 -----------------------------
+18:10:25 Temperatura: 33.41 C | Umidade: 46.60 % | Estado: GRAVE
+18:10:25 ========== GPS ==========
+18:10:25 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:10:25 UART: sem dados recentes; ultimo byte ha 375749 ms.
+18:10:25 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:10:25 Satelites: aguardando sentenca GPS valida.
+18:10:25 HDOP (valor da biblioteca): indisponivel.
+18:10:25 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:10:25 =========================
+18:10:26 
+18:10:26 --------- ULTRASSOM ---------
+18:10:26 Distancia: Sem eco detectado
+18:10:26 Displays: DESLIGADOS
+18:10:26 -----------------------------
+18:10:27 MQTT publicado em solaris/dispositivos/RC-90/leituras: {"id":"RC-90","temperatura_c":33.41,"umidade_pct":46.60,"coletada_em":"2026-12-16T18:10:27-03:00","estado_operacional":"em_operacao"}
+18:10:27 Temperatura: 33.30 C | Umidade: 46.70 % | Estado: GRAVE
+18:10:27 ========== GPS ==========
+18:10:27 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:10:27 UART: sem dados recentes; ultimo byte ha 377756 ms.
+18:10:27 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:10:27 Satelites: aguardando sentenca GPS valida.
+18:10:27 HDOP (valor da biblioteca): indisponivel.
+18:10:27 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:10:27 =========================
+18:10:28 
+18:10:28 --------- ULTRASSOM ---------
+18:10:28 Distancia: Sem eco detectado
+18:10:28 Displays: DESLIGADOS
+18:10:28 -----------------------------
+18:10:28 MQTT recebido em solaris/dispositivos/RC-90/confirmacao: {"situacao":"registrada","coletada_em":"2026-12-16T18:10:27-03:00"}
+18:10:29 
+18:10:29 --------- ULTRASSOM ---------
+18:10:29 Distancia: Sem eco detectado
+18:10:29 Displays: DESLIGADOS
+18:10:29 -----------------------------
+18:10:29 Temperatura: 33.22 C | Umidade: 46.98 % | Estado: GRAVE
+18:10:29 ========== GPS ==========
+18:10:29 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:10:29 UART: sem dados recentes; ultimo byte ha 379755 ms.
+18:10:29 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:10:29 Satelites: aguardando sentenca GPS valida.
+18:10:29 HDOP (valor da biblioteca): indisponivel.
+18:10:29 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:10:29 =========================
+18:10:31 
+18:10:31 --------- ULTRASSOM ---------
+18:10:31 Distancia: Sem eco detectado
+18:10:31 Displays: DESLIGADOS
+18:10:31 -----------------------------
+18:10:31 Temperatura: 33.11 C | Umidade: 47.20 % | Estado: GRAVE
+18:10:31 ========== GPS ==========
+18:10:31 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:10:31 UART: sem dados recentes; ultimo byte ha 381755 ms.
+18:10:31 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:10:31 Satelites: aguardando sentenca GPS valida.
+18:10:31 HDOP (valor da biblioteca): indisponivel.
+18:10:31 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:10:31 =========================
+18:10:32 
+18:10:32 --------- ULTRASSOM ---------
+18:10:32 Distancia: Sem eco detectado
+18:10:32 Displays: DESLIGADOS
+18:10:32 -----------------------------
+18:10:33 Temperatura: 33.02 C | Umidade: 47.38 % | Estado: GRAVE
+18:10:33 ========== GPS ==========
+18:10:33 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:10:33 UART: sem dados recentes; ultimo byte ha 383755 ms.
+18:10:33 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:10:33 Satelites: aguardando sentenca GPS valida.
+18:10:33 HDOP (valor da biblioteca): indisponivel.
+18:10:33 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:10:33 =========================
+18:10:34 
+18:10:34 --------- ULTRASSOM ---------
+18:10:34 Distancia: Sem eco detectado
+18:10:34 Displays: DESLIGADOS
+18:10:34 -----------------------------
+18:10:35 
+18:10:35 --------- ULTRASSOM ---------
+18:10:35 Distancia: Sem eco detectado
+18:10:35 Displays: DESLIGADOS
+18:10:35 -----------------------------
+18:10:35 Temperatura: 32.94 C | Umidade: 47.55 % | Estado: GRAVE
+18:10:35 ========== GPS ==========
+18:10:35 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:10:35 UART: sem dados recentes; ultimo byte ha 385755 ms.
+18:10:35 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:10:35 Satelites: aguardando sentenca GPS valida.
+18:10:35 HDOP (valor da biblioteca): indisponivel.
+18:10:35 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:10:35 =========================
+18:10:37 
+18:10:37 --------- ULTRASSOM ---------
+18:10:37 Distancia: Sem eco detectado
+18:10:37 Displays: DESLIGADOS
+18:10:37 -----------------------------
+18:10:37 Temperatura: 32.83 C | Umidade: 47.66 % | Estado: GRAVE
+18:10:37 ========== GPS ==========
+18:10:37 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:10:37 UART: sem dados recentes; ultimo byte ha 387755 ms.
+18:10:37 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:10:37 Satelites: aguardando sentenca GPS valida.
+18:10:37 HDOP (valor da biblioteca): indisponivel.
+18:10:37 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:10:37 =========================
+18:10:38 
+18:10:38 --------- ULTRASSOM ---------
+18:10:38 Distancia: Sem eco detectado
+18:10:38 Displays: DESLIGADOS
+18:10:38 -----------------------------
+18:10:39 Temperatura: 32.74 C | Umidade: 47.91 % | Estado: GRAVE
+18:10:39 ========== GPS ==========
+18:10:39 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:10:39 UART: sem dados recentes; ultimo byte ha 389755 ms.
+18:10:39 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:10:39 Satelites: aguardando sentenca GPS valida.
+18:10:39 HDOP (valor da biblioteca): indisponivel.
+18:10:39 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:10:39 =========================
+18:10:40 
+18:10:40 --------- ULTRASSOM ---------
+18:10:40 Distancia: Sem eco detectado
+18:10:40 Displays: DESLIGADOS
+18:10:40 -----------------------------
+18:10:41 
+18:10:41 --------- ULTRASSOM ---------
+18:10:41 Distancia: Sem eco detectado
+18:10:41 Displays: DESLIGADOS
+18:10:41 -----------------------------
+18:10:41 Temperatura: 32.65 C | Umidade: 48.01 % | Estado: GRAVE
+18:10:41 ========== GPS ==========
+18:10:41 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:10:41 UART: sem dados recentes; ultimo byte ha 391755 ms.
+18:10:41 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:10:41 Satelites: aguardando sentenca GPS valida.
+18:10:41 HDOP (valor da biblioteca): indisponivel.
+18:10:41 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:10:41 =========================
+18:10:43 
+18:10:43 --------- ULTRASSOM ---------
+18:10:43 Distancia: Sem eco detectado
+18:10:43 Displays: DESLIGADOS
+18:10:43 -----------------------------
+18:10:43 Temperatura: 32.57 C | Umidade: 48.15 % | Estado: GRAVE
+18:10:43 ========== GPS ==========
+18:10:43 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:10:43 UART: sem dados recentes; ultimo byte ha 393755 ms.
+18:10:43 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:10:43 Satelites: aguardando sentenca GPS valida.
+18:10:43 HDOP (valor da biblioteca): indisponivel.
+18:10:43 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:10:43 =========================
+18:10:44 
+18:10:44 --------- ULTRASSOM ---------
+18:10:44 Distancia: Sem eco detectado
+18:10:44 Displays: DESLIGADOS
+18:10:44 -----------------------------
+18:10:45 Temperatura: 32.47 C | Umidade: 48.32 % | Estado: GRAVE
+18:10:45 ========== GPS ==========
+18:10:45 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:10:45 UART: sem dados recentes; ultimo byte ha 395755 ms.
+18:10:45 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:10:45 Satelites: aguardando sentenca GPS valida.
+18:10:45 HDOP (valor da biblioteca): indisponivel.
+18:10:45 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:10:45 =========================
+18:10:46 
+18:10:46 --------- ULTRASSOM ---------
+18:10:46 Distancia: Sem eco detectado
+18:10:46 Displays: DESLIGADOS
+18:10:46 -----------------------------
+18:10:47 
+18:10:47 --------- ULTRASSOM ---------
+18:10:47 Distancia: Sem eco detectado
+18:10:47 Displays: DESLIGADOS
+18:10:47 -----------------------------
+18:10:47 Temperatura: 32.37 C | Umidade: 48.41 % | Estado: GRAVE
+18:10:47 ========== GPS ==========
+18:10:47 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:10:47 UART: sem dados recentes; ultimo byte ha 397755 ms.
+18:10:47 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:10:47 Satelites: aguardando sentenca GPS valida.
+18:10:47 HDOP (valor da biblioteca): indisponivel.
+18:10:47 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:10:47 =========================
+18:10:49 
+18:10:49 --------- ULTRASSOM ---------
+18:10:49 Distancia: Sem eco detectado
+18:10:49 Displays: DESLIGADOS
+18:10:49 -----------------------------
+18:10:49 Presenca detectada a ate 1 m: displays ligados.
+18:10:49 Temperatura: 32.29 C | Umidade: 48.59 % | Estado: GRAVE
+18:10:49 ========== GPS ==========
+18:10:49 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:10:49 UART: sem dados recentes; ultimo byte ha 399755 ms.
+18:10:49 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:10:49 Satelites: aguardando sentenca GPS valida.
+18:10:49 HDOP (valor da biblioteca): indisponivel.
+18:10:49 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:10:49 =========================
+18:10:50 
+18:10:50 --------- ULTRASSOM ---------
+18:10:50 Distancia: Sem eco detectado
+18:10:50 Displays: LIGADOS
+18:10:50 -----------------------------
+18:10:51 Temperatura: 32.19 C | Umidade: 48.84 % | Estado: GRAVE
+18:10:51 ========== GPS ==========
+18:10:51 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:10:51 UART: sem dados recentes; ultimo byte ha 401755 ms.
+18:10:51 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:10:51 Satelites: aguardando sentenca GPS valida.
+18:10:51 HDOP (valor da biblioteca): indisponivel.
+18:10:51 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:10:51 =========================
+18:10:52 
+18:10:52 --------- ULTRASSOM ---------
+18:10:52 Distancia: Sem eco detectado
+18:10:52 Displays: LIGADOS
+18:10:52 -----------------------------
+18:10:53 
+18:10:53 --------- ULTRASSOM ---------
+18:10:53 Distancia: Sem eco detectado
+18:10:53 Displays: LIGADOS
+18:10:53 -----------------------------
+18:10:53 Temperatura: 32.10 C | Umidade: 48.96 % | Estado: GRAVE
+18:10:53 ========== GPS ==========
+18:10:53 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:10:53 UART: sem dados recentes; ultimo byte ha 403755 ms.
+18:10:53 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:10:53 Satelites: aguardando sentenca GPS valida.
+18:10:53 HDOP (valor da biblioteca): indisponivel.
+18:10:53 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:10:53 =========================
+18:10:55 
+18:10:55 --------- ULTRASSOM ---------
+18:10:55 Distancia: Sem eco detectado
+18:10:55 Displays: LIGADOS
+18:10:55 -----------------------------
+18:10:55 Nenhuma pessoa a ate 1 m: displays desligados.
+18:10:55 Temperatura: 32.04 C | Umidade: 48.95 % | Estado: GRAVE
+18:10:55 ========== GPS ==========
+18:10:55 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:10:55 UART: sem dados recentes; ultimo byte ha 405755 ms.
+18:10:55 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:10:55 Satelites: aguardando sentenca GPS valida.
+18:10:55 HDOP (valor da biblioteca): indisponivel.
+18:10:55 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:10:55 =========================
+18:10:56 
+18:10:56 --------- ULTRASSOM ---------
+18:10:56 Distancia: Sem eco detectado
+18:10:56 Displays: DESLIGADOS
+18:10:56 -----------------------------
+18:10:57 MQTT publicado em solaris/dispositivos/RC-90/leituras: {"id":"RC-90","temperatura_c":32.04,"umidade_pct":48.95,"coletada_em":"2026-12-16T18:10:57-03:00","estado_operacional":"em_operacao"}
+18:10:57 Temperatura: 31.94 C | Umidade: 49.28 % | Estado: ATENCAO
+18:10:57 ========== GPS ==========
+18:10:57 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:10:57 UART: sem dados recentes; ultimo byte ha 407761 ms.
+18:10:57 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:10:57 Satelites: aguardando sentenca GPS valida.
+18:10:57 HDOP (valor da biblioteca): indisponivel.
+18:10:57 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:10:57 =========================
+18:10:58 
+18:10:58 --------- ULTRASSOM ---------
+18:10:58 Distancia: Sem eco detectado
+18:10:58 Displays: DESLIGADOS
+18:10:58 -----------------------------
+18:10:58 MQTT recebido em solaris/dispositivos/RC-90/confirmacao: {"situacao":"registrada","coletada_em":"2026-12-16T18:10:57-03:00"}
+18:10:59 
+18:10:59 --------- ULTRASSOM ---------
+18:10:59 Distancia: Sem eco detectado
+18:10:59 Displays: DESLIGADOS
+18:10:59 -----------------------------
+18:10:59 Temperatura: 31.85 C | Umidade: 49.48 % | Estado: ATENCAO
+18:10:59 ========== GPS ==========
+18:10:59 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:10:59 UART: sem dados recentes; ultimo byte ha 409760 ms.
+18:10:59 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:10:59 Satelites: aguardando sentenca GPS valida.
+18:10:59 HDOP (valor da biblioteca): indisponivel.
+18:10:59 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:10:59 =========================
+18:11:01 
+18:11:01 --------- ULTRASSOM ---------
+18:11:01 Distancia: Sem eco detectado
+18:11:01 Displays: DESLIGADOS
+18:11:01 -----------------------------
+18:11:01 Temperatura: 31.75 C | Umidade: 49.64 % | Estado: ATENCAO
+18:11:01 ========== GPS ==========
+18:11:01 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:11:01 UART: sem dados recentes; ultimo byte ha 411760 ms.
+18:11:01 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:11:01 Satelites: aguardando sentenca GPS valida.
+18:11:01 HDOP (valor da biblioteca): indisponivel.
+18:11:01 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:11:01 =========================
+18:11:02 
+18:11:02 --------- ULTRASSOM ---------
+18:11:02 Distancia: Sem eco detectado
+18:11:02 Displays: DESLIGADOS
+18:11:02 -----------------------------
+18:11:03 Temperatura: 31.65 C | Umidade: 49.74 % | Estado: ATENCAO
+18:11:03 ========== GPS ==========
+18:11:03 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:11:03 UART: sem dados recentes; ultimo byte ha 413760 ms.
+18:11:03 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:11:03 Satelites: aguardando sentenca GPS valida.
+18:11:03 HDOP (valor da biblioteca): indisponivel.
+18:11:03 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:11:03 =========================
+18:11:04 
+18:11:04 --------- ULTRASSOM ---------
+18:11:04 Distancia: Sem eco detectado
+18:11:04 Displays: DESLIGADOS
+18:11:04 -----------------------------
+18:11:05 Temperatura: 31.59 C | Umidade: 49.93 % | Estado: ATENCAO
+18:11:05 ========== GPS ==========
+18:11:05 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:11:05 UART: sem dados recentes; ultimo byte ha 415760 ms.
+18:11:05 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:11:05 Satelites: aguardando sentenca GPS valida.
+18:11:05 HDOP (valor da biblioteca): indisponivel.
+18:11:05 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:11:05 =========================
+18:11:05 
+18:11:05 --------- ULTRASSOM ---------
+18:11:05 Distancia: Sem eco detectado
+18:11:05 Displays: DESLIGADOS
+18:11:05 -----------------------------
+18:11:07 
+18:11:07 --------- ULTRASSOM ---------
+18:11:07 Distancia: Sem eco detectado
+18:11:07 Displays: DESLIGADOS
+18:11:07 -----------------------------
+18:11:07 Temperatura: 31.49 C | Umidade: 50.07 % | Estado: ATENCAO
+18:11:07 ========== GPS ==========
+18:11:07 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:11:07 UART: sem dados recentes; ultimo byte ha 417760 ms.
+18:11:07 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:11:07 Satelites: aguardando sentenca GPS valida.
+18:11:07 HDOP (valor da biblioteca): indisponivel.
+18:11:07 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:11:07 =========================
+18:11:08 
+18:11:08 --------- ULTRASSOM ---------
+18:11:08 Distancia: Sem eco detectado
+18:11:08 Displays: DESLIGADOS
+18:11:08 -----------------------------
+18:11:09 Temperatura: 31.43 C | Umidade: 50.23 % | Estado: ATENCAO
+18:11:09 ========== GPS ==========
+18:11:09 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:11:09 UART: sem dados recentes; ultimo byte ha 419760 ms.
+18:11:09 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:11:09 Satelites: aguardando sentenca GPS valida.
+18:11:09 HDOP (valor da biblioteca): indisponivel.
+18:11:09 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:11:09 =========================
+18:11:10 
+18:11:10 --------- ULTRASSOM ---------
+18:11:10 Distancia: Sem eco detectado
+18:11:10 Displays: DESLIGADOS
+18:11:10 -----------------------------
+18:11:11 Temperatura: 31.35 C | Umidade: 50.30 % | Estado: ATENCAO
+18:11:11 ========== GPS ==========
+18:11:11 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:11:11 UART: sem dados recentes; ultimo byte ha 421760 ms.
+18:11:11 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:11:11 Satelites: aguardando sentenca GPS valida.
+18:11:11 HDOP (valor da biblioteca): indisponivel.
+18:11:11 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:11:11 =========================
+18:11:11 
+18:11:11 --------- ULTRASSOM ---------
+18:11:11 Distancia: Sem eco detectado
+18:11:11 Displays: DESLIGADOS
+18:11:11 -----------------------------
+18:11:13 Presenca detectada a ate 1 m: displays ligados.
+18:11:13 
+18:11:13 --------- ULTRASSOM ---------
+18:11:13 Distancia: Sem eco detectado
+18:11:13 Displays: LIGADOS
+18:11:13 -----------------------------
+18:11:13 Temperatura: 31.27 C | Umidade: 50.29 % | Estado: ATENCAO
+18:11:13 ========== GPS ==========
+18:11:13 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:11:13 UART: sem dados recentes; ultimo byte ha 423760 ms.
+18:11:13 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:11:13 Satelites: aguardando sentenca GPS valida.
+18:11:13 HDOP (valor da biblioteca): indisponivel.
+18:11:13 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:11:13 =========================
+18:11:15 
+18:11:15 --------- ULTRASSOM ---------
+18:11:15 Distancia: Sem eco detectado
+18:11:15 Displays: LIGADOS
+18:11:15 -----------------------------
+18:11:15 Temperatura: 31.21 C | Umidade: 50.37 % | Estado: ATENCAO
+18:11:15 ========== GPS ==========
+18:11:15 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:11:15 UART: sem dados recentes; ultimo byte ha 425760 ms.
+18:11:15 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:11:15 Satelites: aguardando sentenca GPS valida.
+18:11:15 HDOP (valor da biblioteca): indisponivel.
+18:11:15 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:11:15 =========================
+18:11:16 
+18:11:16 --------- ULTRASSOM ---------
+18:11:16 Distancia: Sem eco detectado
+18:11:16 Displays: LIGADOS
+18:11:16 -----------------------------
+18:11:17 Temperatura: 31.16 C | Umidade: 50.47 % | Estado: ATENCAO
+18:11:17 ========== GPS ==========
+18:11:17 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:11:17 UART: sem dados recentes; ultimo byte ha 427760 ms.
+18:11:17 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:11:17 Satelites: aguardando sentenca GPS valida.
+18:11:17 HDOP (valor da biblioteca): indisponivel.
+18:11:17 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:11:17 =========================
+18:11:17 
+18:11:17 --------- ULTRASSOM ---------
+18:11:17 Distancia: Sem eco detectado
+18:11:18 Displays: LIGADOS
+18:11:18 -----------------------------
+18:11:19 Nenhuma pessoa a ate 1 m: displays desligados.
+18:11:19 
+18:11:19 --------- ULTRASSOM ---------
+18:11:19 Distancia: Sem eco detectado
+18:11:19 Displays: DESLIGADOS
+18:11:19 -----------------------------
+18:11:19 Temperatura: 31.09 C | Umidade: 50.67 % | Estado: ATENCAO
+18:11:19 ========== GPS ==========
+18:11:19 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:11:19 UART: sem dados recentes; ultimo byte ha 429760 ms.
+18:11:19 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:11:19 Satelites: aguardando sentenca GPS valida.
+18:11:19 HDOP (valor da biblioteca): indisponivel.
+18:11:19 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:11:19 =========================
+18:11:20 Presenca detectada a ate 1 m: displays ligados.
+18:11:20 
+18:11:20 --------- ULTRASSOM ---------
+18:11:20 Distancia: 25.3 cm
+18:11:20 Faixa: ate 1 metro
+18:11:20 Displays: LIGADOS
+18:11:20 -----------------------------
+18:11:21 Temperatura: 31.02 C | Umidade: 50.85 % | Estado: ATENCAO
+18:11:21 ========== GPS ==========
+18:11:21 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:11:21 UART: sem dados recentes; ultimo byte ha 431760 ms.
+18:11:21 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:11:21 Satelites: aguardando sentenca GPS valida.
+18:11:21 HDOP (valor da biblioteca): indisponivel.
+18:11:21 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:11:21 =========================
+18:11:22 
+18:11:22 --------- ULTRASSOM ---------
+18:11:22 Distancia: Sem eco detectado
+18:11:22 Displays: LIGADOS
+18:11:22 -----------------------------
+18:11:23 Temperatura: 30.96 C | Umidade: 50.83 % | Estado: ATENCAO
+18:11:23 ========== GPS ==========
+18:11:23 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:11:23 UART: sem dados recentes; ultimo byte ha 433760 ms.
+18:11:23 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:11:23 Satelites: aguardando sentenca GPS valida.
+18:11:23 HDOP (valor da biblioteca): indisponivel.
+18:11:23 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:11:23 =========================
+18:11:24 
+18:11:24 --------- ULTRASSOM ---------
+18:11:24 Distancia: Sem eco detectado
+18:11:24 Displays: LIGADOS
+18:11:24 -----------------------------
+18:11:25 Temperatura: 30.90 C | Umidade: 51.11 % | Estado: ATENCAO
+18:11:25 ========== GPS ==========
+18:11:25 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:11:25 UART: sem dados recentes; ultimo byte ha 435760 ms.
+18:11:25 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:11:25 Satelites: aguardando sentenca GPS valida.
+18:11:25 HDOP (valor da biblioteca): indisponivel.
+18:11:25 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:11:25 =========================
+18:11:25 
+18:11:25 --------- ULTRASSOM ---------
+18:11:25 Distancia: Sem eco detectado
+18:11:25 Displays: LIGADOS
+18:11:25 -----------------------------
+18:11:26 Nenhuma pessoa a ate 1 m: displays desligados.
+18:11:27 
+18:11:27 --------- ULTRASSOM ---------
+18:11:27 Distancia: Sem eco detectado
+18:11:27 Displays: DESLIGADOS
+18:11:27 -----------------------------
+18:11:27 MQTT publicado em solaris/dispositivos/RC-90/leituras: {"id":"RC-90","temperatura_c":30.90,"umidade_pct":51.11,"coletada_em":"2026-12-16T18:11:27-03:00","estado_operacional":"em_operacao"}
+18:11:27 Temperatura: 30.82 C | Umidade: 51.30 % | Estado: ATENCAO
+18:11:27 ========== GPS ==========
+18:11:27 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:11:27 UART: sem dados recentes; ultimo byte ha 437763 ms.
+18:11:27 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:11:27 Satelites: aguardando sentenca GPS valida.
+18:11:27 HDOP (valor da biblioteca): indisponivel.
+18:11:27 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:11:27 =========================
+18:11:28 Presenca detectada a ate 1 m: displays ligados.
+18:11:28 
+18:11:28 --------- ULTRASSOM ---------
+18:11:28 Distancia: 24.7 cm
+18:11:28 Faixa: ate 1 metro
+18:11:28 Displays: LIGADOS
+18:11:28 -----------------------------
+18:11:29 MQTT recebido em solaris/dispositivos/RC-90/confirmacao: {"situacao":"registrada","coletada_em":"2026-12-16T18:11:27-03:00"}
+18:11:29 Temperatura: 30.77 C | Umidade: 51.29 % | Estado: ATENCAO
+18:11:29 ========== GPS ==========
+18:11:29 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:11:29 UART: sem dados recentes; ultimo byte ha 439762 ms.
+18:11:29 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:11:29 Satelites: aguardando sentenca GPS valida.
+18:11:29 HDOP (valor da biblioteca): indisponivel.
+18:11:29 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:11:29 =========================
+18:11:30 
+18:11:30 --------- ULTRASSOM ---------
+18:11:30 Distancia: 26.6 cm
+18:11:30 Faixa: ate 1 metro
+18:11:30 Displays: LIGADOS
+18:11:30 -----------------------------
+18:11:31 Temperatura: 30.70 C | Umidade: 51.38 % | Estado: ATENCAO
+18:11:31 ========== GPS ==========
+18:11:31 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:11:31 UART: sem dados recentes; ultimo byte ha 441762 ms.
+18:11:31 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:11:31 Satelites: aguardando sentenca GPS valida.
+18:11:31 HDOP (valor da biblioteca): indisponivel.
+18:11:31 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:11:31 =========================
+18:11:32 
+18:11:32 --------- ULTRASSOM ---------
+18:11:32 Distancia: Sem eco detectado
+18:11:32 Displays: LIGADOS
+18:11:32 -----------------------------
+18:11:33 
+18:11:33 --------- ULTRASSOM ---------
+18:11:33 Distancia: 22.5 cm
+18:11:33 Faixa: ate 1 metro
+18:11:33 Displays: LIGADOS
+18:11:33 -----------------------------
+18:11:33 Temperatura: 30.64 C | Umidade: 51.71 % | Estado: ATENCAO
+18:11:33 ========== GPS ==========
+18:11:33 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:11:33 UART: sem dados recentes; ultimo byte ha 443762 ms.
+18:11:33 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:11:33 Satelites: aguardando sentenca GPS valida.
+18:11:33 HDOP (valor da biblioteca): indisponivel.
+18:11:33 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:11:33 =========================
+18:11:34 Nenhuma pessoa a ate 1 m: displays desligados.
+18:11:35 
+18:11:35 --------- ULTRASSOM ---------
+18:11:35 Distancia: Sem eco detectado
+18:11:35 Displays: DESLIGADOS
+18:11:35 -----------------------------
+18:11:35 Temperatura: 30.59 C | Umidade: 51.92 % | Estado: ATENCAO
+18:11:35 ========== GPS ==========
+18:11:35 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:11:35 UART: sem dados recentes; ultimo byte ha 445762 ms.
+18:11:35 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:11:35 Satelites: aguardando sentenca GPS valida.
+18:11:35 HDOP (valor da biblioteca): indisponivel.
+18:11:35 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:11:35 =========================
+18:11:36 Presenca detectada a ate 1 m: displays ligados.
+18:11:36 
+18:11:36 --------- ULTRASSOM ---------
+18:11:36 Distancia: Sem eco detectado
+18:11:36 Displays: LIGADOS
+18:11:36 -----------------------------
+18:11:37 Temperatura: 30.53 C | Umidade: 52.18 % | Estado: ATENCAO
+18:11:37 ========== GPS ==========
+18:11:37 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:11:37 UART: sem dados recentes; ultimo byte ha 447762 ms.
+18:11:37 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:11:37 Satelites: aguardando sentenca GPS valida.
+18:11:37 HDOP (valor da biblioteca): indisponivel.
+18:11:37 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:11:37 =========================
+18:11:38 
+18:11:38 --------- ULTRASSOM ---------
+18:11:38 Distancia: 21.6 cm
+18:11:38 Faixa: ate 1 metro
+18:11:38 Displays: LIGADOS
+18:11:38 -----------------------------
+18:11:39 
+18:11:39 --------- ULTRASSOM ---------
+18:11:39 Distancia: Sem eco detectado
+18:11:39 Displays: LIGADOS
+18:11:39 -----------------------------
+18:11:39 Temperatura: 30.45 C | Umidade: 52.44 % | Estado: ATENCAO
+18:11:39 ========== GPS ==========
+18:11:39 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:11:39 UART: sem dados recentes; ultimo byte ha 449762 ms.
+18:11:39 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:11:39 Satelites: aguardando sentenca GPS valida.
+18:11:39 HDOP (valor da biblioteca): indisponivel.
+18:11:39 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:11:39 =========================
+18:11:41 
+18:11:41 --------- ULTRASSOM ---------
+18:11:41 Distancia: Sem eco detectado
+18:11:41 Displays: LIGADOS
+18:11:41 -----------------------------
+18:11:41 Temperatura: 30.40 C | Umidade: 53.01 % | Estado: ATENCAO
+18:11:41 ========== GPS ==========
+18:11:41 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:11:41 UART: sem dados recentes; ultimo byte ha 451762 ms.
+18:11:41 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:11:41 Satelites: aguardando sentenca GPS valida.
+18:11:41 HDOP (valor da biblioteca): indisponivel.
+18:11:41 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:11:41 =========================
+18:11:42 Nenhuma pessoa a ate 1 m: displays desligados.
+18:11:42 
+18:11:42 --------- ULTRASSOM ---------
+18:11:42 Distancia: 110.1 cm
+18:11:42 Faixa: histerese (mantem o estado atual)
+18:11:42 Displays: DESLIGADOS
+18:11:42 -----------------------------
+18:11:43 Temperatura: 30.36 C | Umidade: 52.98 % | Estado: ATENCAO
+18:11:43 ========== GPS ==========
+18:11:43 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:11:43 UART: sem dados recentes; ultimo byte ha 453762 ms.
+18:11:43 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:11:43 Satelites: aguardando sentenca GPS valida.
+18:11:43 HDOP (valor da biblioteca): indisponivel.
+18:11:43 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:11:43 =========================
+18:11:44 
+18:11:44 --------- ULTRASSOM ---------
+18:11:44 Distancia: Sem eco detectado
+18:11:44 Displays: DESLIGADOS
+18:11:44 -----------------------------
+18:11:45 Temperatura: 30.28 C | Umidade: 53.20 % | Estado: ATENCAO
+18:11:45 ========== GPS ==========
+18:11:45 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:11:45 UART: sem dados recentes; ultimo byte ha 455762 ms.
+18:11:45 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:11:45 Satelites: aguardando sentenca GPS valida.
+18:11:45 HDOP (valor da biblioteca): indisponivel.
+18:11:45 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:11:45 =========================
+18:11:45 
+18:11:45 --------- ULTRASSOM ---------
+18:11:45 Distancia: Sem eco detectado
+18:11:45 Displays: DESLIGADOS
+18:11:45 -----------------------------
+18:11:47 
+18:11:47 --------- ULTRASSOM ---------
+18:11:47 Distancia: Sem eco detectado
+18:11:47 Displays: DESLIGADOS
+18:11:47 -----------------------------
+18:11:47 Temperatura: 30.23 C | Umidade: 53.05 % | Estado: ATENCAO
+18:11:47 ========== GPS ==========
+18:11:47 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:11:47 UART: sem dados recentes; ultimo byte ha 457762 ms.
+18:11:47 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:11:47 Satelites: aguardando sentenca GPS valida.
+18:11:47 HDOP (valor da biblioteca): indisponivel.
+18:11:47 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:11:47 =========================
+18:11:48 
+18:11:48 --------- ULTRASSOM ---------
+18:11:48 Distancia: Sem eco detectado
+18:11:48 Displays: DESLIGADOS
+18:11:48 -----------------------------
+18:11:49 Temperatura: 30.17 C | Umidade: 53.18 % | Estado: ATENCAO
+18:11:49 ========== GPS ==========
+18:11:49 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:11:49 UART: sem dados recentes; ultimo byte ha 459762 ms.
+18:11:49 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:11:49 Satelites: aguardando sentenca GPS valida.
+18:11:49 HDOP (valor da biblioteca): indisponivel.
+18:11:49 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:11:49 =========================
+18:11:50 
+18:11:50 --------- ULTRASSOM ---------
+18:11:50 Distancia: Sem eco detectado
+18:11:50 Displays: DESLIGADOS
+18:11:50 -----------------------------
+18:11:51 Temperatura: 30.13 C | Umidade: 53.19 % | Estado: ATENCAO
+18:11:51 ========== GPS ==========
+18:11:51 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:11:51 UART: sem dados recentes; ultimo byte ha 461762 ms.
+18:11:51 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:11:51 Satelites: aguardando sentenca GPS valida.
+18:11:51 HDOP (valor da biblioteca): indisponivel.
+18:11:51 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:11:51 =========================
+18:11:51 
+18:11:51 --------- ULTRASSOM ---------
+18:11:51 Distancia: Sem eco detectado
+18:11:51 Displays: DESLIGADOS
+18:11:51 -----------------------------
+18:11:53 
+18:11:53 --------- ULTRASSOM ---------
+18:11:53 Distancia: Sem eco detectado
+18:11:53 Displays: DESLIGADOS
+18:11:53 -----------------------------
+18:11:53 Temperatura: 30.06 C | Umidade: 53.53 % | Estado: ATENCAO
+18:11:53 ========== GPS ==========
+18:11:53 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:11:53 UART: sem dados recentes; ultimo byte ha 463762 ms.
+18:11:53 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:11:53 Satelites: aguardando sentenca GPS valida.
+18:11:53 HDOP (valor da biblioteca): indisponivel.
+18:11:53 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:11:53 =========================
+18:11:54 
+18:11:54 --------- ULTRASSOM ---------
+18:11:54 Distancia: Sem eco detectado
+18:11:54 Displays: DESLIGADOS
+18:11:54 -----------------------------
+18:11:55 Temperatura: 30.00 C | Umidade: 53.74 % | Estado: ATENCAO
+18:11:55 ========== GPS ==========
+18:11:55 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:11:55 UART: sem dados recentes; ultimo byte ha 465762 ms.
+18:11:55 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:11:55 Satelites: aguardando sentenca GPS valida.
+18:11:55 HDOP (valor da biblioteca): indisponivel.
+18:11:55 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:11:55 =========================
+18:11:56 
+18:11:56 --------- ULTRASSOM ---------
+18:11:56 Distancia: Sem eco detectado
+18:11:56 Displays: DESLIGADOS
+18:11:56 -----------------------------
+18:11:57 MQTT publicado em solaris/dispositivos/RC-90/leituras: {"id":"RC-90","temperatura_c":30.00,"umidade_pct":53.74,"coletada_em":"2026-12-16T18:11:57-03:00","estado_operacional":"em_operacao"}
+18:11:57 Temperatura: 29.95 C | Umidade: 53.81 % | Estado: ATENCAO
+18:11:57 ========== GPS ==========
+18:11:57 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:11:57 UART: sem dados recentes; ultimo byte ha 467768 ms.
+18:11:57 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:11:57 Satelites: aguardando sentenca GPS valida.
+18:11:57 HDOP (valor da biblioteca): indisponivel.
+18:11:57 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:11:57 =========================
+18:11:57 
+18:11:57 --------- ULTRASSOM ---------
+18:11:57 Distancia: Sem eco detectado
+18:11:57 Displays: DESLIGADOS
+18:11:57 -----------------------------
+18:11:58 MQTT recebido em solaris/dispositivos/RC-90/confirmacao: {"situacao":"registrada","coletada_em":"2026-12-16T18:11:57-03:00"}
+18:11:59 
+18:11:59 --------- ULTRASSOM ---------
+18:11:59 Distancia: Sem eco detectado
+18:11:59 Displays: DESLIGADOS
+18:11:59 -----------------------------
+18:11:59 Temperatura: 29.90 C | Umidade: 53.87 % | Estado: ATENCAO
+18:11:59 ========== GPS ==========
+18:11:59 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:11:59 UART: sem dados recentes; ultimo byte ha 469767 ms.
+18:11:59 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:11:59 Satelites: aguardando sentenca GPS valida.
+18:11:59 HDOP (valor da biblioteca): indisponivel.
+18:11:59 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:11:59 =========================
+18:12:00 
+18:12:00 --------- ULTRASSOM ---------
+18:12:00 Distancia: Sem eco detectado
+18:12:00 Displays: DESLIGADOS
+18:12:00 -----------------------------
+18:12:01 Temperatura: 29.85 C | Umidade: 53.98 % | Estado: ATENCAO
+18:12:01 ========== GPS ==========
+18:12:01 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:12:01 UART: sem dados recentes; ultimo byte ha 471767 ms.
+18:12:01 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:12:01 Satelites: aguardando sentenca GPS valida.
+18:12:01 HDOP (valor da biblioteca): indisponivel.
+18:12:01 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:12:01 =========================
+18:12:02 
+18:12:02 --------- ULTRASSOM ---------
+18:12:02 Distancia: Sem eco detectado
+18:12:02 Displays: DESLIGADOS
+18:12:02 -----------------------------
+18:12:03 Temperatura: 29.80 C | Umidade: 53.64 % | Estado: ATENCAO
+18:12:03 ========== GPS ==========
+18:12:03 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:12:03 UART: sem dados recentes; ultimo byte ha 473767 ms.
+18:12:03 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:12:03 Satelites: aguardando sentenca GPS valida.
+18:12:03 HDOP (valor da biblioteca): indisponivel.
+18:12:03 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:12:03 =========================
+18:12:03 
+18:12:03 --------- ULTRASSOM ---------
+18:12:03 Distancia: Sem eco detectado
+18:12:03 Displays: DESLIGADOS
+18:12:03 -----------------------------
+18:12:05 
+18:12:05 --------- ULTRASSOM ---------
+18:12:05 Distancia: Sem eco detectado
+18:12:05 Displays: DESLIGADOS
+18:12:05 -----------------------------
+18:12:05 Temperatura: 29.74 C | Umidade: 53.65 % | Estado: ATENCAO
+18:12:05 ========== GPS ==========
+18:12:05 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:12:05 UART: sem dados recentes; ultimo byte ha 475767 ms.
+18:12:05 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:12:05 Satelites: aguardando sentenca GPS valida.
+18:12:05 HDOP (valor da biblioteca): indisponivel.
+18:12:05 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:12:05 =========================
+18:12:06 
+18:12:06 --------- ULTRASSOM ---------
+18:12:06 Distancia: Sem eco detectado
+18:12:06 Displays: DESLIGADOS
+18:12:06 -----------------------------
+18:12:07 Temperatura: 29.68 C | Umidade: 53.83 % | Estado: ATENCAO
+18:12:07 ========== GPS ==========
+18:12:07 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:12:07 UART: sem dados recentes; ultimo byte ha 477767 ms.
+18:12:07 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:12:07 Satelites: aguardando sentenca GPS valida.
+18:12:07 HDOP (valor da biblioteca): indisponivel.
+18:12:07 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:12:07 =========================
+18:12:08 
+18:12:08 --------- ULTRASSOM ---------
+18:12:08 Distancia: Sem eco detectado
+18:12:08 Displays: DESLIGADOS
+18:12:08 -----------------------------
+18:12:09 Temperatura: 29.62 C | Umidade: 54.07 % | Estado: ATENCAO
+18:12:09 ========== GPS ==========
+18:12:09 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:12:09 UART: sem dados recentes; ultimo byte ha 479767 ms.
+18:12:09 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:12:09 Satelites: aguardando sentenca GPS valida.
+18:12:09 HDOP (valor da biblioteca): indisponivel.
+18:12:09 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:12:09 =========================
+18:12:09 
+18:12:09 --------- ULTRASSOM ---------
+18:12:09 Distancia: Sem eco detectado
+18:12:09 Displays: DESLIGADOS
+18:12:09 -----------------------------
+18:12:11 
+18:12:11 --------- ULTRASSOM ---------
+18:12:11 Distancia: Sem eco detectado
+18:12:11 Displays: DESLIGADOS
+18:12:11 -----------------------------
+18:12:11 Temperatura: 29.57 C | Umidade: 54.22 % | Estado: ATENCAO
+18:12:11 ========== GPS ==========
+18:12:11 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:12:11 UART: sem dados recentes; ultimo byte ha 481767 ms.
+18:12:11 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:12:11 Satelites: aguardando sentenca GPS valida.
+18:12:11 HDOP (valor da biblioteca): indisponivel.
+18:12:11 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:12:11 =========================
+18:12:12 
+18:12:12 --------- ULTRASSOM ---------
+18:12:12 Distancia: Sem eco detectado
+18:12:12 Displays: DESLIGADOS
+18:12:12 -----------------------------
+18:12:13 Temperatura: 29.53 C | Umidade: 54.10 % | Estado: ATENCAO
+18:12:13 ========== GPS ==========
+18:12:13 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:12:13 UART: sem dados recentes; ultimo byte ha 483767 ms.
+18:12:13 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:12:13 Satelites: aguardando sentenca GPS valida.
+18:12:13 HDOP (valor da biblioteca): indisponivel.
+18:12:13 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:12:13 =========================
+18:12:14 
+18:12:14 --------- ULTRASSOM ---------
+18:12:14 Distancia: Sem eco detectado
+18:12:14 Displays: DESLIGADOS
+18:12:14 -----------------------------
+18:12:15 Temperatura: 29.49 C | Umidade: 54.43 % | Estado: ATENCAO
+18:12:15 ========== GPS ==========
+18:12:15 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:12:15 UART: sem dados recentes; ultimo byte ha 485767 ms.
+18:12:15 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:12:15 Satelites: aguardando sentenca GPS valida.
+18:12:15 HDOP (valor da biblioteca): indisponivel.
+18:12:15 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:12:15 =========================
+18:12:15 
+18:12:15 --------- ULTRASSOM ---------
+18:12:15 Distancia: Sem eco detectado
+18:12:15 Displays: DESLIGADOS
+18:12:15 -----------------------------
+18:12:17 
+18:12:17 --------- ULTRASSOM ---------
+18:12:17 Distancia: Sem eco detectado
+18:12:17 Displays: DESLIGADOS
+18:12:17 -----------------------------
+18:12:17 Temperatura: 29.43 C | Umidade: 54.48 % | Estado: ATENCAO
+18:12:17 ========== GPS ==========
+18:12:17 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:12:17 UART: sem dados recentes; ultimo byte ha 487767 ms.
+18:12:17 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:12:17 Satelites: aguardando sentenca GPS valida.
+18:12:17 HDOP (valor da biblioteca): indisponivel.
+18:12:17 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:12:17 =========================
+18:12:18 
+18:12:18 --------- ULTRASSOM ---------
+18:12:18 Distancia: Sem eco detectado
+18:12:18 Displays: DESLIGADOS
+18:12:18 -----------------------------
+18:12:19 Temperatura: 29.41 C | Umidade: 54.61 % | Estado: ATENCAO
+18:12:19 ========== GPS ==========
+18:12:19 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:12:19 UART: sem dados recentes; ultimo byte ha 489767 ms.
+18:12:19 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:12:19 Satelites: aguardando sentenca GPS valida.
+18:12:19 HDOP (valor da biblioteca): indisponivel.
+18:12:19 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:12:19 =========================
+18:12:20 
+18:12:20 --------- ULTRASSOM ---------
+18:12:20 Distancia: Sem eco detectado
+18:12:20 Displays: DESLIGADOS
+18:12:20 -----------------------------
+18:12:21 Temperatura: 29.36 C | Umidade: 54.52 % | Estado: ATENCAO
+18:12:21 ========== GPS ==========
+18:12:21 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:12:21 UART: sem dados recentes; ultimo byte ha 491767 ms.
+18:12:21 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:12:21 Satelites: aguardando sentenca GPS valida.
+18:12:21 HDOP (valor da biblioteca): indisponivel.
+18:12:21 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:12:21 =========================
+18:12:21 
+18:12:21 --------- ULTRASSOM ---------
+18:12:21 Distancia: Sem eco detectado
+18:12:21 Displays: DESLIGADOS
+18:12:21 -----------------------------
+18:12:23 
+18:12:23 --------- ULTRASSOM ---------
+18:12:23 Distancia: Sem eco detectado
+18:12:23 Displays: DESLIGADOS
+18:12:23 -----------------------------
+18:12:23 Temperatura: 29.31 C | Umidade: 54.49 % | Estado: ATENCAO
+18:12:23 ========== GPS ==========
+18:12:23 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:12:23 UART: sem dados recentes; ultimo byte ha 493767 ms.
+18:12:23 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:12:23 Satelites: aguardando sentenca GPS valida.
+18:12:23 HDOP (valor da biblioteca): indisponivel.
+18:12:23 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:12:23 =========================
+18:12:24 
+18:12:24 --------- ULTRASSOM ---------
+18:12:24 Distancia: Sem eco detectado
+18:12:24 Displays: DESLIGADOS
+18:12:24 -----------------------------
+18:12:25 Temperatura: 29.25 C | Umidade: 54.56 % | Estado: ATENCAO
+18:12:25 ========== GPS ==========
+18:12:25 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:12:25 UART: sem dados recentes; ultimo byte ha 495767 ms.
+18:12:25 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:12:25 Satelites: aguardando sentenca GPS valida.
+18:12:25 HDOP (valor da biblioteca): indisponivel.
+18:12:25 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:12:25 =========================
+18:12:26 
+18:12:26 --------- ULTRASSOM ---------
+18:12:26 Distancia: Sem eco detectado
+18:12:26 Displays: DESLIGADOS
+18:12:26 -----------------------------
+18:12:26 Presenca detectada a ate 1 m: displays ligados.
+18:12:27 MQTT publicado em solaris/dispositivos/RC-90/leituras: {"id":"RC-90","temperatura_c":29.25,"umidade_pct":54.56,"coletada_em":"2026-12-16T18:12:27-03:00","estado_operacional":"em_operacao"}
+18:12:27 Temperatura: 29.21 C | Umidade: 54.71 % | Estado: ATENCAO
+18:12:27 ========== GPS ==========
+18:12:27 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:12:27 UART: sem dados recentes; ultimo byte ha 497774 ms.
+18:12:27 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:12:27 Satelites: aguardando sentenca GPS valida.
+18:12:27 HDOP (valor da biblioteca): indisponivel.
+18:12:27 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:12:27 =========================
+18:12:27 
+18:12:27 --------- ULTRASSOM ---------
+18:12:27 Distancia: Sem eco detectado
+18:12:27 Displays: LIGADOS
+18:12:27 -----------------------------
+18:12:28 MQTT recebido em solaris/dispositivos/RC-90/confirmacao: {"situacao":"registrada","coletada_em":"2026-12-16T18:12:27-03:00"}
+18:12:29 
+18:12:29 --------- ULTRASSOM ---------
+18:12:29 Distancia: Sem eco detectado
+18:12:29 Displays: LIGADOS
+18:12:29 -----------------------------
+18:12:29 Temperatura: 29.18 C | Umidade: 54.77 % | Estado: ATENCAO
+18:12:29 ========== GPS ==========
+18:12:29 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:12:29 UART: sem dados recentes; ultimo byte ha 499773 ms.
+18:12:29 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:12:29 Satelites: aguardando sentenca GPS valida.
+18:12:29 HDOP (valor da biblioteca): indisponivel.
+18:12:29 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:12:29 =========================
+18:12:31 
+18:12:31 --------- ULTRASSOM ---------
+18:12:31 Distancia: Sem eco detectado
+18:12:31 Displays: LIGADOS
+18:12:31 -----------------------------
+18:12:31 Temperatura: 29.13 C | Umidade: 54.93 % | Estado: ATENCAO
+18:12:31 ========== GPS ==========
+18:12:31 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:12:31 UART: sem dados recentes; ultimo byte ha 501773 ms.
+18:12:31 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:12:31 Satelites: aguardando sentenca GPS valida.
+18:12:31 HDOP (valor da biblioteca): indisponivel.
+18:12:31 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:12:31 =========================
+18:12:32 
+18:12:32 --------- ULTRASSOM ---------
+18:12:32 Distancia: Sem eco detectado
+18:12:32 Displays: LIGADOS
+18:12:32 -----------------------------
+18:12:32 Nenhuma pessoa a ate 1 m: displays desligados.
+18:12:33 Temperatura: 29.09 C | Umidade: 55.33 % | Estado: ATENCAO
+18:12:33 ========== GPS ==========
+18:12:33 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:12:33 UART: sem dados recentes; ultimo byte ha 503773 ms.
+18:12:33 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:12:33 Satelites: aguardando sentenca GPS valida.
+18:12:33 HDOP (valor da biblioteca): indisponivel.
+18:12:33 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:12:33 =========================
+18:12:34 
+18:12:34 --------- ULTRASSOM ---------
+18:12:34 Distancia: Sem eco detectado
+18:12:34 Displays: DESLIGADOS
+18:12:34 -----------------------------
+18:12:35 
+18:12:35 --------- ULTRASSOM ---------
+18:12:35 Distancia: Sem eco detectado
+18:12:35 Displays: DESLIGADOS
+18:12:35 -----------------------------
+18:12:35 Temperatura: 29.02 C | Umidade: 55.51 % | Estado: ATENCAO
+18:12:35 ========== GPS ==========
+18:12:35 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:12:35 UART: sem dados recentes; ultimo byte ha 505773 ms.
+18:12:35 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:12:35 Satelites: aguardando sentenca GPS valida.
+18:12:35 HDOP (valor da biblioteca): indisponivel.
+18:12:35 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:12:35 =========================
+18:12:37 
+18:12:37 --------- ULTRASSOM ---------
+18:12:37 Distancia: Sem eco detectado
+18:12:37 Displays: DESLIGADOS
+18:12:37 -----------------------------
+18:12:37 Temperatura: 29.00 C | Umidade: 55.63 % | Estado: CONFORTAVEL
+18:12:37 ========== GPS ==========
+18:12:37 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:12:37 UART: sem dados recentes; ultimo byte ha 507773 ms.
+18:12:37 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:12:37 Satelites: aguardando sentenca GPS valida.
+18:12:37 HDOP (valor da biblioteca): indisponivel.
+18:12:37 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:12:37 =========================
+18:12:38 
+18:12:38 --------- ULTRASSOM ---------
+18:12:38 Distancia: Sem eco detectado
+18:12:38 Displays: DESLIGADOS
+18:12:38 -----------------------------
+18:12:39 Temperatura: 28.96 C | Umidade: 55.59 % | Estado: CONFORTAVEL
+18:12:39 ========== GPS ==========
+18:12:39 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:12:39 UART: sem dados recentes; ultimo byte ha 509773 ms.
+18:12:39 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:12:39 Satelites: aguardando sentenca GPS valida.
+18:12:39 HDOP (valor da biblioteca): indisponivel.
+18:12:39 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:12:39 =========================
+18:12:40 
+18:12:40 --------- ULTRASSOM ---------
+18:12:40 Distancia: Sem eco detectado
+18:12:40 Displays: DESLIGADOS
+18:12:40 -----------------------------
+18:12:41 
+18:12:41 --------- ULTRASSOM ---------
+18:12:41 Distancia: Sem eco detectado
+18:12:41 Displays: DESLIGADOS
+18:12:41 -----------------------------
+18:12:41 Temperatura: 28.92 C | Umidade: 55.63 % | Estado: CONFORTAVEL
+18:12:41 ========== GPS ==========
+18:12:41 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:12:41 UART: sem dados recentes; ultimo byte ha 511773 ms.
+18:12:41 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:12:41 Satelites: aguardando sentenca GPS valida.
+18:12:41 HDOP (valor da biblioteca): indisponivel.
+18:12:41 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:12:41 =========================
+18:12:43 
+18:12:43 --------- ULTRASSOM ---------
+18:12:43 Distancia: Sem eco detectado
+18:12:43 Displays: DESLIGADOS
+18:12:43 -----------------------------
+18:12:43 Temperatura: 28.87 C | Umidade: 55.83 % | Estado: CONFORTAVEL
+18:12:43 ========== GPS ==========
+18:12:43 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:12:43 UART: sem dados recentes; ultimo byte ha 513773 ms.
+18:12:43 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:12:43 Satelites: aguardando sentenca GPS valida.
+18:12:43 HDOP (valor da biblioteca): indisponivel.
+18:12:43 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:12:43 =========================
+18:12:44 
+18:12:44 --------- ULTRASSOM ---------
+18:12:44 Distancia: 107.0 cm
+18:12:44 Faixa: histerese (mantem o estado atual)
+18:12:44 Displays: DESLIGADOS
+18:12:44 -----------------------------
+18:12:45 Temperatura: 28.80 C | Umidade: 56.29 % | Estado: CONFORTAVEL
+18:12:45 ========== GPS ==========
+18:12:45 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:12:45 UART: sem dados recentes; ultimo byte ha 515773 ms.
+18:12:45 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:12:45 Satelites: aguardando sentenca GPS valida.
+18:12:45 HDOP (valor da biblioteca): indisponivel.
+18:12:45 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:12:45 =========================
+18:12:46 
+18:12:46 --------- ULTRASSOM ---------
+18:12:46 Distancia: Sem eco detectado
+18:12:46 Displays: DESLIGADOS
+18:12:46 -----------------------------
+18:12:47 Temperatura: 28.77 C | Umidade: 56.28 % | Estado: CONFORTAVEL
+18:12:47 ========== GPS ==========
+18:12:47 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:12:47 UART: sem dados recentes; ultimo byte ha 517773 ms.
+18:12:47 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:12:47 Satelites: aguardando sentenca GPS valida.
+18:12:47 HDOP (valor da biblioteca): indisponivel.
+18:12:47 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:12:47 =========================
+18:12:47 
+18:12:47 --------- ULTRASSOM ---------
+18:12:47 Distancia: 102.9 cm
+18:12:47 Faixa: histerese (mantem o estado atual)
+18:12:47 Displays: DESLIGADOS
+18:12:47 -----------------------------
+18:12:49 
+18:12:49 --------- ULTRASSOM ---------
+18:12:49 Distancia: Sem eco detectado
+18:12:49 Displays: DESLIGADOS
+18:12:49 -----------------------------
+18:12:49 Temperatura: 28.75 C | Umidade: 56.24 % | Estado: CONFORTAVEL
+18:12:49 ========== GPS ==========
+18:12:49 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:12:49 UART: sem dados recentes; ultimo byte ha 519773 ms.
+18:12:49 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:12:49 Satelites: aguardando sentenca GPS valida.
+18:12:49 HDOP (valor da biblioteca): indisponivel.
+18:12:49 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:12:49 =========================
+18:12:50 Presenca detectada a ate 1 m: displays ligados.
+18:12:50 
+18:12:50 --------- ULTRASSOM ---------
+18:12:50 Distancia: 99.7 cm
+18:12:50 Faixa: ate 1 metro
+18:12:50 Displays: LIGADOS
+18:12:51 -----------------------------
+18:12:51 Temperatura: 28.69 C | Umidade: 56.16 % | Estado: CONFORTAVEL
+18:12:51 ========== GPS ==========
+18:12:51 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:12:51 UART: sem dados recentes; ultimo byte ha 521773 ms.
+18:12:51 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:12:51 Satelites: aguardando sentenca GPS valida.
+18:12:51 HDOP (valor da biblioteca): indisponivel.
+18:12:51 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:12:51 =========================
+18:12:52 
+18:12:52 --------- ULTRASSOM ---------
+18:12:52 Distancia: Sem eco detectado
+18:12:52 Displays: LIGADOS
+18:12:52 -----------------------------
+18:12:53 Temperatura: 28.66 C | Umidade: 56.32 % | Estado: CONFORTAVEL
+18:12:53 ========== GPS ==========
+18:12:53 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:12:53 UART: sem dados recentes; ultimo byte ha 523773 ms.
+18:12:53 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:12:53 Satelites: aguardando sentenca GPS valida.
+18:12:53 HDOP (valor da biblioteca): indisponivel.
+18:12:53 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:12:53 =========================
+18:12:54 
+18:12:54 --------- ULTRASSOM ---------
+18:12:54 Distancia: 108.0 cm
+18:12:54 Faixa: histerese (mantem o estado atual)
+18:12:54 Displays: LIGADOS
+18:12:54 -----------------------------
+18:12:55 
+18:12:55 --------- ULTRASSOM ---------
+18:12:55 Distancia: 107.5 cm
+18:12:55 Faixa: histerese (mantem o estado atual)
+18:12:55 Displays: LIGADOS
+18:12:55 -----------------------------
+18:12:55 Temperatura: 28.62 C | Umidade: 56.74 % | Estado: CONFORTAVEL
+18:12:55 ========== GPS ==========
+18:12:55 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:12:55 UART: sem dados recentes; ultimo byte ha 525773 ms.
+18:12:55 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:12:55 Satelites: aguardando sentenca GPS valida.
+18:12:55 HDOP (valor da biblioteca): indisponivel.
+18:12:55 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:12:55 =========================
+18:12:56 Nenhuma pessoa a ate 1 m: displays desligados.
+18:12:57 
+18:12:57 --------- ULTRASSOM ---------
+18:12:57 Distancia: Sem eco detectado
+18:12:57 Displays: DESLIGADOS
+18:12:57 -----------------------------
+18:12:57 MQTT publicado em solaris/dispositivos/RC-90/leituras: {"id":"RC-90","temperatura_c":28.62,"umidade_pct":56.74,"coletada_em":"2026-12-16T18:12:57-03:00","estado_operacional":"em_operacao"}
+18:12:57 Temperatura: 28.57 C | Umidade: 56.82 % | Estado: CONFORTAVEL
+18:12:57 ========== GPS ==========
+18:12:57 UART2: ESP32 RX GPIO 19 <- TX GPS | ESP32 TX GPIO 18 -> RX GPS | 9600 baud, 8N1
+18:12:57 UART: sem dados recentes; ultimo byte ha 527776 ms.
+18:12:57 Bytes recebidos: 1 | caracteres processados: 1 | checksum valido: 0 | checksum com erro: 0
+18:12:57 Satelites: aguardando sentenca GPS valida.
+18:12:57 HDOP (valor da biblioteca): indisponivel.
+18:12:57 Fix GPS: indisponivel porque a UART parou de receber dados.
+18:12:57 =========================
+18:12:58 MQTT recebido em solaris/dispositivos/RC-90/confirmacao: {"situacao":"registrada","coletada_em":"2026-12-16T18:12:57-03:00"}

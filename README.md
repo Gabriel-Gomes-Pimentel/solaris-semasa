@@ -100,6 +100,52 @@ O passo a passo, as contas de demonstração do dashboard e o [instalador Androi
 
 O [Manual de Instruções](document/ManualDeInstrucoes.md) explica como montar o dispositivo, gravar o firmware, configurar a rede e o servidor, operar o Solaris e descartar o dispositivo.
 
+### Firmware do dispositivo (ESP32)
+
+O firmware fica em `src/firmware/versoes/`, uma pasta por versão. A versão entregue é a `sprint-04_esp32_v04`. Para compilar e gravar:
+
+1. Instale o **Arduino IDE 2** (ou o `arduino-cli`).
+2. Instale o pacote de placas **esp32**, da Espressif Systems (testado com a **3.3.12**), e escolha a placa **ESP32 Dev Module** (`esp32:esp32:esp32`).
+3. Instale as bibliotecas abaixo pelo Gerenciador de Bibliotecas, com as versões testadas. `WiFi`, `Wire` e `time` já vêm com o pacote esp32.
+
+| Biblioteca | Autor | Versão testada |
+|---|---|---|
+| Adafruit AHTX0 (com Adafruit BusIO e Adafruit Unified Sensor) | Adafruit | 2.0.6 (BusIO 1.17.4, Unified Sensor 1.1.15) |
+| Adafruit SSD1306 | Adafruit | 2.5.17 |
+| Adafruit GFX Library | Adafruit | 1.13.0 |
+| LiquidCrystal I2C | Frank de Brabander | 1.1.2 |
+| TinyGPSPlus | Mikal Hart | 1.0.3 |
+| PubSubClient | Nick O'Leary | 2.8 |
+
+4. Para o dispositivo falar com o servidor, entre na pasta da versão, copie `mqtt_config.example.h` para `mqtt_config.h` e preencha a rede Wi-Fi, o endereço do servidor, o identificador (`RC-NN`) e a chave do dispositivo. O Git ignora o `mqtt_config.h`: **nunca** o envie ao repositório.
+5. Abra o `.ino`, clique em **Verificar** e depois em **Carregar**. Sem o `mqtt_config.h` o firmware também compila, mas fica sem MQTT (só lê o sensor e mostra nas telas).
+
+Com o `arduino-cli`, a verificação é:
+
+```bash
+arduino-cli compile --fqbn esp32:esp32:esp32 src/firmware/versoes/sprint-04_esp32_v04
+```
+
+As outras versões compilam do mesmo jeito, com as mesmas bibliotecas (a v02 não usa a PubSubClient). A `sprint-01_wokwi_v01` é do simulador Wokwi: ela lê um sensor DHT22 e pede a biblioteca "DHT sensor library for ESPx" (versão testada 1.19.0, de beegee_tokyo), que fornece o `DHTesp.h`, além da LiquidCrystal I2C. O passo a passo com figuras (instalação do IDE, driver USB e gravação) está na Seção 3 do [Manual de Instruções](document/ManualDeInstrucoes.md).
+
+### Servidor e banco
+
+O servidor (`src/servidor`) recebe as leituras por MQTT, grava no banco e avisa a manutenção, e o banco (`src/banco`) é um PostgreSQL no Supabase. Os dois precisam de um arquivo `.env` com os segredos do grupo, que não vai para o Git. Como configurar e subir cada um está em [src/servidor/README.md](src/servidor/README.md) e em [src/banco/README.md](src/banco/README.md). Sem isso, o dashboard e o app rodam com dados simulados, como acima.
+
+## 🧰 Tecnologias utilizadas
+
+| Parte | Tecnologias |
+|---|---|
+| Dispositivo | ESP32 (C++ com Arduino), sensor AHT10, telas LCD 16×2 e OLED, GPS NEO-6M, sensor de presença HC-SR04 (ultrassônico) |
+| Comunicação | Wi-Fi e MQTT (cliente PubSubClient no dispositivo, broker Aedes no servidor) |
+| Servidor | Node.js 20.19 ou mais novo, Aedes e supabase-js |
+| Banco | PostgreSQL no Supabase |
+| Avisos de manutenção | Resend (e-mail) e ntfy (push) |
+| Dashboard e app | TypeScript, React 18, Vite, Leaflet, MapLibre GL JS e Capacitor 7 (instalador Android); a lista completa está em [src/README.md](src/README.md#52-stack) |
+| Testes | Vitest (web) e `node --test` (servidor) |
+| Segurança das dependências | `npm audit --omit=dev` dá 0 avisos em produção; os 4 avisos do `npm install` vêm da ferramenta de build do Android (`@capacitor/cli`), e o tratamento está em [execucao-do-zero.md](document/outros/evidencias/publicacao/execucao-do-zero.md) |
+| Design | Figma |
+
 
 ## 🗃 Histórico de lançamentos
 

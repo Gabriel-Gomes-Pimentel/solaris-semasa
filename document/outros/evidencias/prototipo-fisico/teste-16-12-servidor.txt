@@ -1,0 +1,38 @@
+2026-12-16T20:43:35.793Z alerta desligado: nenhum canal configurado no .env
+2026-12-16T20:43:35.799Z MQTT na porta 1884
+2026-12-16T20:43:35.800Z API na porta 3000 (origens: http://localhost:5173)
+2026-12-16T20:45:31.852Z mqtt RC-90 conectou
+2026-12-16T20:45:59.919Z mqtt RC-90: leitura registrada
+2026-12-16T20:46:29.552Z mqtt RC-90: leitura registrada
+2026-12-16T20:46:59.692Z mqtt RC-90: leitura registrada
+2026-12-16T20:47:29.834Z mqtt RC-90: leitura registrada
+2026-12-16T20:48:00.026Z mqtt RC-90: leitura registrada
+2026-12-16T20:48:30.012Z mqtt RC-90: leitura registrada
+2026-12-16T20:48:59.884Z mqtt RC-90: leitura registrada
+2026-12-16T20:49:29.662Z mqtt RC-90: leitura registrada
+2026-12-16T20:49:59.624Z mqtt RC-90: leitura registrada
+2026-12-16T20:50:30.414Z mqtt RC-90: leitura registrada
+2026-12-16T20:51:00.086Z mqtt RC-90: leitura registrada
+2026-12-16T20:51:29.881Z mqtt RC-90: leitura registrada
+2026-12-16T20:51:59.663Z mqtt RC-90: leitura registrada
+2026-12-16T20:52:29.760Z mqtt RC-90: leitura registrada
+2026-12-16T20:52:59.676Z mqtt RC-90: leitura registrada
+2026-12-16T20:53:29.669Z mqtt RC-90: leitura registrada
+2026-12-16T20:53:59.773Z mqtt RC-90: leitura registrada
+2026-12-16T20:54:30.006Z mqtt RC-90: leitura registrada
+2026-12-16T21:05:57.402Z mqtt RC-90 conectou
+2026-12-16T21:05:57.915Z mqtt RC-90: leitura registrada
+2026-12-16T21:06:28.134Z mqtt RC-90: leitura registrada
+2026-12-16T21:06:57.933Z mqtt RC-90: leitura registrada
+2026-12-16T21:07:27.975Z mqtt RC-90: leitura registrada
+2026-12-16T21:07:58.359Z mqtt RC-90: leitura registrada
+2026-12-16T21:08:28.040Z mqtt RC-90: leitura registrada
+2026-12-16T21:08:58.160Z mqtt RC-90: leitura registrada
+2026-12-16T21:09:28.269Z mqtt RC-90: leitura registrada
+2026-12-16T21:09:58.408Z mqtt RC-90: leitura registrada
+2026-12-16T21:10:28.367Z mqtt RC-90: leitura registrada
+2026-12-16T21:10:58.295Z mqtt RC-90: leitura registrada
+2026-12-16T21:11:28.502Z mqtt RC-90: leitura registrada
+2026-12-16T21:11:58.412Z mqtt RC-90: leitura registrada
+2026-12-16T21:12:28.435Z mqtt RC-90: leitura registrada
+2026-12-16T21:12:57.934Z mqtt RC-90: leitura registrada

@@ -75,7 +75,7 @@ O instalador de teste fica no Google Drive do grupo: **[Baixar o Solaris 1.2 (.a
 
 O arquivo do Drive só é igual ao código do repositório até o código mudar; depois disso é preciso gerar e enviar de novo (seção 2.4).
 
-> **O site oficial do app ainda não existe:** o endereço só deve ser publicado na Sprint 5. Até lá, **o Drive é o único lugar de download** do instalador. A tela "Instalar" do app e o "Compartilhar" (link, mensagem e QR code) usam um endereço de exemplo (`solaris.exemplo.invalid`) que não abre: servem para mostrar o fluxo, não para distribuir.
+> **O site oficial do app não foi publicado no MVP:** ele depende da hospedagem definitiva, que fica para depois da entrega. Por isso, **o Drive é o único lugar de download** do instalador. A tela "Instalar" do app e o "Compartilhar" (link, mensagem e QR code) usam um endereço de exemplo (`solaris.exemplo.invalid`) que não abre: servem para mostrar o fluxo, não para distribuir.
 
 ### 2.2 Telas do app
 
@@ -98,7 +98,7 @@ O app instalado mostra a versão na tela Sobre. Divergências com o Figma: não 
 - A posição só é pedida **depois do "Permitir"** do app, lida uma vez, com precisão baixa, e arredondada para cerca de 100 m (`lerLocalizacao`). Falha, "Agora não" e navegador sem suporte levam à escolha do bairro, sem erro técnico.
 - A posição fica **só na memória da tela**: não é enviada, gravada, registrada em log nem colocada no endereço (RN18). Um teste varre o código do app e falha se ele usar armazenamento, envio de dados, `console` ou `watchPosition`, **menos** no arquivo `dados/banco.ts` (a leitura dos refúgios no banco, seção 4.4), que tem um teste próprio: só `GET`, sem corpo e sem citar posição. É uma trava contra regressão: não enxerga o que o Leaflet pede por dentro.
 - **O mapa não é 100% local:** o OpenStreetMap recebe o pedido das imagens da região em volta, então o servidor de mapas vê a área aproximada e o IP, mas não as coordenadas. Por isso as telas dizem "Sua posição não é enviada nem guardada" e não "nada sai do celular". O mesmo vale para o mapa do dashboard. Alternativa a avaliar: enquadrar o mapa só nos refúgios e desenhar o "Você" por cima.
-- O link compartilhado é só o do site (`URL_DO_SITE`, ou `VITE_URL_DO_SITE` no build); nenhuma posição vai junto. Como o site ainda não existe (previsto para a Sprint 5), hoje ele é um endereço de exemplo que não abre.
+- O link compartilhado é só o do site (`URL_DO_SITE`, ou `VITE_URL_DO_SITE` no build); nenhuma posição vai junto. Como o site não foi publicado no MVP, ele é um endereço de exemplo que não abre.
 
 ### 2.4 Gerar o instalador Android
 
@@ -226,7 +226,7 @@ Em `src/web/compartilhado/src/regras.ts`. Todas recebem o instante atual como pa
 
 ### 4.4 Banco de dados
 
-**Decisão:** PostgreSQL, hospedado no **Supabase (plano gratuito)** durante o MVP. A hospedagem definitiva fica para a Sprint 5. Os motivos, as alternativas, os riscos do plano gratuito e as regras de acesso estão em [`banco-e-acesso.md`](../document/outros/banco-e-acesso.md). Só o arquivo de acesso (`acesso.sql`) e o de operações (`operacoes.sql`) dependem do Supabase.
+**Decisão:** PostgreSQL, hospedado no **Supabase (plano gratuito)** durante o MVP. A hospedagem definitiva fica para depois da entrega do MVP. Os motivos, as alternativas, os riscos do plano gratuito e as regras de acesso estão em [`banco-e-acesso.md`](../document/outros/banco-e-acesso.md). Só o arquivo de acesso (`acesso.sql`) e o de operações (`operacoes.sql`) dependem do Supabase.
 
 **Modelo e dicionário de dados** (campo a campo, com tipo, obrigatoriedade, regra e a RN de origem: [`modelo-de-dados.md`](../document/outros/modelo-de-dados.md), seção 2):
 
@@ -375,5 +375,5 @@ Conferida nos dois protótipos com a fórmula de contraste do WCAG 2.1 (AA: 4,5:
 - **Dados:** os locais dos refúgios são fictícios (serão definidos pelo município). Sem o banco, o cadastro grava só na sessão do navegador e não chega ao app; com o banco, ele é gravado e o app o mostra.
 - **Offline:** sem o banco, o "último dado salvo" do app instalado é o dos dados simulados que vão dentro do arquivo. Com o banco, o app guarda no aparelho a última resposta (sem a posição) e a mostra como não confirmada. O `.apk` 1.2 (seção 2.1) foi gerado com o `.env` e usa o banco; sem esse arquivo, a compilação sai só com os dados simulados.
 - **A validar com o SEMASA:** os limites dos níveis, o texto de orientação do nível grave (cita o 192) e as 3 horas que separam "Sem comunicação" de "Sem dado recente" no app.
-- **Site oficial:** ainda não existe; o endereço só deve ser publicado na Sprint 5. Até lá, o link, o QR code e a mensagem do "Compartilhar" usam um endereço de exemplo que não abre, e a página "Instalar" não consegue entregar o `.apk` (o download é pelo Drive, seção 2.1).
+- **Site oficial:** não foi publicado no MVP; depende da hospedagem definitiva, que fica para depois da entrega. Por isso o link, o QR code e a mensagem do "Compartilhar" usam um endereço de exemplo que não abre, e a página "Instalar" não consegue entregar o `.apk` (o download é pelo Drive, seção 2.1).
 - **Para distribuir o app:** gerar o `.apk` de release (seção 2.4), publicar o site e definir o endereço real no build (`VITE_URL_DO_SITE`).
