@@ -142,7 +142,7 @@ class BotaoComDebounce {
     unsigned long instanteMudancaMs = 0;
 
   public:
-    // Configura o pino com pull-up interno e registra o estado inicial.
+    // Configura o pino com pull-down interno e registra o estado inicial.
     // Parâmetro: numeroPino, o GPIO onde o botão está ligado.
     void iniciar(uint8_t numeroPino) {
       pino = numeroPino;

@@ -56,6 +56,7 @@
 | 17/12/2026 | 0.41 | Ana Alícia Medina Santos da Rocha Nunes | Seção 5.2 e Seção 3.2: nota sobre a versão sprint-05_esp32_v05, que classifica o nível pelo índice de calor proposto na RN02 e ainda não foi testada na placa. |
 | 17/12/2026 | 0.42 | Vito Giuliano Martins Pinheiro | Fechamento da versão final: teste de bancada de 16/12 registrado no painel, no app e no protótipo (Figura 24, com os três estados do app); Seção 2.6 (case de MDF) com o sensor de presença; aviso para só ligar o ECHO ao GPIO 26 com o divisor de tensão conferido; alimentação alinhada ao esquema v4 (diodo 1N4007, fonte WHZ Led e duas baterias 18650 com step-down), receptáculo removido e itens da Tabela 1 renumerados. |
 | 17/12/2026 | 0.43 | Vito Giuliano Martins Pinheiro | Versão em PDF do manual, gerada a partir deste arquivo no padrão do template do Módulo 4 (capa, controle do documento, índice e Seções 1 a 7), em `document/ManualDeInstrucoes.pdf`. |
+| 17/12/2026 | 0.44 | William Junior dos Santos Maia | Especificação de que os limites de 26,7 °C e 32,2 °C da v05 se aplicam ao índice de calor, e não à temperatura do ar. |
 
 ---
 
@@ -980,7 +981,7 @@ O dispositivo tem três luzes (LEDs): **verde**, **amarela** e **vermelha**. O p
 
 *Fonte: Autoria própria (2026), com base no firmware sprint-04_esp32_v04 e nas orientações por nível usadas no aplicativo.*
 
-Os limites da Tabela 6 são os da v04, que é a versão deste manual, e são os mesmos do painel e do aplicativo. A pasta `sprint-05_esp32_v05` traz uma versão que classifica o nível pelo índice de calor, proposto pelo grupo na regra RN02 da documentação e ainda a validar com o SEMASA. Ela junta temperatura e umidade numa só medida, com atenção a partir de 26,7 °C e grave a partir de 32,2 °C. Essa versão ainda não foi testada na placa, e por isso este manual continua usando a v04.
+Os limites da Tabela 6 são os da v04, que é a versão deste manual, e são os mesmos do painel e do aplicativo. A pasta `sprint-05_esp32_v05` traz uma versão que classifica o nível pelo índice de calor, proposto pelo grupo na regra RN02 da documentação e ainda a validar com o SEMASA. Ela junta temperatura e umidade numa só medida. Os limites de atenção (índice a partir de 26,7 °C) e grave (índice a partir de 32,2 °C) são aplicados ao índice calculado, não diretamente à temperatura do ar. Essa versão ainda não foi testada na placa, e por isso este manual continua usando a v04.
 
 As orientações para os três níveis são as mesmas do aplicativo. Elas ainda precisam ser validadas com o SEMASA e com a Secretaria de Saúde antes do uso em ambiente real e **não são um alerta oficial**. Quem passar mal deve procurar ajuda, qualquer que seja a cor da luz.
 
