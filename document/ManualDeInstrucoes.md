@@ -66,7 +66,7 @@
 
 Configuração deste manual: placa ESP32 DevKit com o módulo ESP-32U (item 1), alimentada somente pelo cabo USB (item 10). A lista de materiais (Seção 3.1.7 da documentação) e o esquema elétrico v4 ainda descrevem outra configuração, com peças de alimentação por rede e bateria, como mostram a Tabela 1 e o texto "Diferenças entre a montagem, o esquema e a lista de materiais", no fim desta seção. A correção desses dois documentos está fora desta revisão do manual.
 
-Esta seção identifica os componentes visíveis no protótipo físico, os itens previstos no esquema elétrico e o sensor de presença previsto no firmware v04. A **Figura 1** mostra a montagem fotografada, com cada peça identificada por um número. A **Tabela 1** descreve os itens numerados, suas quantidades e funções; ela também indica quando um item aparece apenas no esquema ou não consta na lista de materiais. A presença no esquema não comprova que a função elétrica foi testada. A **Tabela 2** lista os recursos externos necessários, e a **Tabela 3** os programas, serviços e equipamentos usados para acompanhar as leituras.
+Esta seção identifica os componentes visíveis no protótipo físico, os itens previstos no esquema elétrico e o sensor de presença previsto no firmware v05. A **Figura 1** mostra a montagem fotografada, com cada peça identificada por um número. A **Tabela 1** descreve os itens numerados, suas quantidades e funções; ela também indica quando um item aparece apenas no esquema ou não consta na lista de materiais. A presença no esquema não comprova que a função elétrica foi testada. A **Tabela 2** lista os recursos externos necessários, e a **Tabela 3** os programas, serviços e equipamentos usados para acompanhar as leituras.
 
 O Solaris mede a temperatura e a umidade do ar em um refúgio climático, diz se o ambiente está confortável, em atenção ou grave, e mostra isso no próprio dispositivo (telas e luzes) e, pela internet, no painel da prefeitura e no aplicativo da população. Na versão v04 do programa, as telas e as luzes só ligam quando alguém chega perto, percebido pelo sensor de presença (item 20).
 
@@ -113,7 +113,7 @@ As linhas da Tabela 1 estão em dois grupos. O primeiro, "Montagem demonstrada p
 | **10** | Cabo USB (micro-USB) | 1 | **Instalado** | Alimenta a placa com 5 V e permite gravar o programa e ver as mensagens no computador. | **Tensão:** 5 V, vindos do computador. **Interface:** USB, com ponta micro-USB na placa; as mensagens do dispositivo chegam ao computador a 115200 baud. | PRT-106 |
 | **15** | Antena Wi-Fi de 2,4 GHz | 1 | **Instalado** | Melhora o sinal de Wi-Fi para o dispositivo enviar os dados. | Haste preta com conector SMA, ligada ao conector de antena da placa por um cabo fino. Funciona em 2,4 GHz, a mesma faixa do Wi-Fi da placa. Não tem tensão própria. | PRT-107 |
 | **19** | Botões momentâneos: envio e reinício | 2 | **Instalado** | O botão de **envio** pede o envio imediato da leitura por MQTT, sem esperar os 30 s do envio periódico, respeitando o intervalo mínimo de 3 s entre publicações. O botão de **reinício** reinicia a placa. | **Interface:** entradas digitais no GPIO 27 (envio) e no GPIO 14 (reinício), que aceitam até 3,3 V. No firmware v04, cada botão fica entre o seu GPIO e o 3,3 V (3V3), com o resistor interno de pull-down: apertado, ele leva 3,3 V ao pino. Toques de menos de 50 ms são ignorados (debounce por software). Programa sprint-04_esp32_v04. A Figura 4 mostra o botão de envio montado na protoboard. | PRT-108 |
-| **20** | Sensor de presença HC-SR04 | 1 | **Instalado** | Mede a distância até o primeiro obstáculo à frente do dispositivo. O programa v04 usa a medida só para saber se alguém está perto: com alguém a até 1 m, liga as telas e as luzes; sem ninguém por perto por cerca de 5 s, desliga. Não conta nem identifica pessoas, e a medida não é enviada ao painel. O sensor está ligado na montagem de bancada (confirmação da equipe em 16/12/2026) e aparece nas Figuras 3 e 18. Sua função de detecção de presença ainda não tem teste registrado. No case de MDF, o sensor já está encaixado na frente (Seção 2.6). | **Tensão:** 5 V (consome cerca de 15 mA). **Interface:** dois pinos digitais: disparo (TRIG) no GPIO 25 e eco (ECHO) no GPIO 26. **Faixa de medição:** de 2 cm a 4 m, com som de 40 kHz, que o ouvido não escuta, e ângulo de cerca de 15° (a v04 usa 1 m para detectar presença e 1,2 m como limite para mantê-la). O eco sai em 5 V, e o GPIO 26 aceita no máximo 3,3 V. O esquema v4 desenha uma ligação direta, que não serve, porque o ECHO envia 5 V. A proteção prevista é um divisor de tensão com resistores de 1 kΩ e 2 kΩ, ainda sem teste registrado. | PRT-109 |
+| **20** | Sensor de presença HC-SR04 | 1 | **Instalado** | Mede a distância até o primeiro obstáculo à frente do dispositivo. O programa v05 usa a medida só para saber se alguém está perto: com alguém a até 1 m, liga as telas e as luzes; sem ninguém por perto por cerca de 5 s, desliga. Não conta nem identifica pessoas, e a medida não é enviada ao painel. O sensor está ligado na montagem de bancada (confirmação da equipe em 16/12/2026) e aparece nas Figuras 3 e 18. Sua função de detecção de presença ainda não tem teste registrado. No case de MDF, o sensor já está encaixado na frente (Seção 2.6). | **Tensão:** 5 V (consome cerca de 15 mA). **Interface:** dois pinos digitais: disparo (TRIG) no GPIO 25 e eco (ECHO) no GPIO 26. **Faixa de medição:** de 2 cm a 4 m, com som de 40 kHz, que o ouvido não escuta, e ângulo de cerca de 15° (a v05 usa 1 m para detectar presença e 1,2 m como limite para mantê-la). O eco sai em 5 V, e o GPIO 26 aceita no máximo 3,3 V. O esquema v4 desenha uma ligação direta, que não serve, porque o ECHO envia 5 V. A proteção prevista é um divisor de tensão com resistores de 1 kΩ e 2 kΩ, ainda sem teste registrado. | PRT-109 |
 | | **Previstos, ainda não testados** | | | | | |
 | **11** | Conector DC fêmea (jack) | 1 | **Previsto; pendente** | É a entrada da energia que vem da fonte ligada na tomada. | Com borne de parafuso. **Tensão:** recebe a energia da fonte (item 16), conforme o esquema. O encaixe é de tamanho padrão. | PRT-110 |
 | **12** | Módulo comutador X801 | 1 | **Previsto; pendente** | Está representado no esquema elétrico para selecionar entre a fonte da rede e a bateria. A comutação automática não foi testada na montagem. | Módulo azul com relé e bornes de parafuso. **Tensão:** no esquema, recebe a energia da fonte (item 16) e 5 V do módulo step-down (item 14) ligado às baterias, e entrega 5 V à placa pela chave ON-OFF (item 18). Valores impressos na etiqueta: 10 A 250 VAC e 10 A 30 VDC; 10 A 125 VAC e 10 A 28 VDC. | Não consta; a BOM prevê uma chave seletora (SEM-206) |
@@ -123,7 +123,7 @@ As linhas da Tabela 1 estão em dois grupos. O primeiro, "Montagem demonstrada p
 | **17** | Baterias de lítio 18650 | 2 | **Previsto; pendente** | Fonte alternativa representada no esquema elétrico; o funcionamento do dispositivo alimentado por bateria ainda não foi testado. | Samsung ICR18650-22P. **Tensão:** cerca de 3,6 V cada (4,2 V quando carregada); as duas juntas dão de 7,2 V a 8,4 V, os "8 V" do esquema. **Capacidade:** cerca de 2150 mAh cada. As duas estão ligadas em série, como indica o esquema de 8 V. Elas não são recarregadas no dispositivo: quando acabam, uma pessoa as troca por células carregadas. Recarregá-las no próprio dispositivo, por exemplo com painéis solares, fica como melhoria futura. | SEM-209 (suporte de 2 células) e SEM-212 (células, a cotar) |
 | **18** | Chave ON-OFF de alavanca | 1 | **Previsto; pendente** | Liga e desliga o dispositivo. | Chave de alavanca de 2 posições. No esquema, fica entre a saída de 5 V do módulo X801 (item 12) e a placa. **Valores máximos:** 6 A e 125 V, impressos na chave. | SEM-207 (chave geral ON-OFF) |
 
-*Fonte: Autoria própria (2026), com base no protótipo físico, no esquema elétrico atualizado, no firmware v04 e na lista de materiais da Seção 3.1.7 da documentação. Tensões e faixas de medição conferidas nas folhas de dados (datasheets) dos fabricantes: ESP32-WROOM-32U (ESPRESSIF, disponível em https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32d_esp32-wroom-32u_datasheet_en.pdf), AHT10 (ASAIR, 2019), módulo GPS NEO6MV2 (disponível em https://microcontroller-course.web.cern.ch/Project_Material/resources/NEO6MV2_GPS_Module_Datasheet.pdf), HC-SR04 (ELECFREAKS, disponível em https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf), módulo LM2596 (TEXAS INSTRUMENTS, [s. d.]) e ICR18650-22P (SAMSUNG SDI, [s. d.]a); acesso em: 3 dez. 2026, exceto o LM2596, em 16 dez. 2026.*
+*Fonte: Autoria própria (2026), com base no protótipo físico, no esquema elétrico atualizado, no firmware v05 e na lista de materiais da Seção 3.1.7 da documentação. Tensões e faixas de medição conferidas nas folhas de dados (datasheets) dos fabricantes: ESP32-WROOM-32U (ESPRESSIF, disponível em https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32d_esp32-wroom-32u_datasheet_en.pdf), AHT10 (ASAIR, 2019), módulo GPS NEO6MV2 (disponível em https://microcontroller-course.web.cern.ch/Project_Material/resources/NEO6MV2_GPS_Module_Datasheet.pdf), HC-SR04 (ELECFREAKS, disponível em https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf), módulo LM2596 (TEXAS INSTRUMENTS, [s. d.]) e ICR18650-22P (SAMSUNG SDI, [s. d.]a); acesso em: 3 dez. 2026, exceto o LM2596, em 16 dez. 2026.*
 
 *Figura 2: Ilustração genérica dos itens 13, 14 e 16 a 18 previstos no esquema elétrico. O diodo e o módulo step-down da Figura 1 são os da montagem anterior, e os demais itens estão ausentes da foto. Os desenhos são ilustrativos: o aspecto e o tamanho das peças variam conforme o fabricante. O uso da fonte da rede e das baterias não foi testado na montagem.*
 ![Figura 2 - Ilustração genérica do diodo 1N4007, do módulo step-down LM2596, da fonte WHZ Led, das baterias 18650 com o suporte de 2 células e da chave ON-OFF](assets/prototipo-fisico/fotos/figura-2-componentes-fora-da-foto.png)
@@ -156,7 +156,7 @@ As linhas da Tabela 1 estão em dois grupos. O primeiro, "Montagem demonstrada p
 
 | Item | Para que serve | Observação |
 | :--- | :--- | :--- |
-| **Programa do dispositivo** (firmware) | Faz o dispositivo ler o sensor, mostrar o nível e enviar as leituras. É gravado na placa (item 1). | Versão sprint-04_esp32_v04. |
+| **Programa do dispositivo** (firmware) | Faz o dispositivo ler o sensor, mostrar o nível e enviar as leituras. É gravado na placa (item 1). | Versão sprint-05_esp32_v05. |
 | **Servidor do Solaris** | Recebe as mensagens do dispositivo e grava as leituras no banco de dados. Só aceita dispositivos cadastrados, com a chave própria de cada um. | Hoje roda **de forma local**, em um computador da mesma rede do dispositivo (Seção 1.2). |
 | **Banco de dados e login (Supabase)** | Guarda as leituras e os cadastros e controla quem entra no painel. | Serviço na internet; plano gratuito de teste. |
 | **Painel de acompanhamento** (dashboard) | Quem trabalha na prefeitura vê os refúgios, o histórico, os dispositivos e a manutenção. | Abre no navegador do computador, com e-mail e senha dados pela administração. |
@@ -247,7 +247,7 @@ O encaixe na protoboard não exige solda. Separe:
 
 ### 2.4. Passo a passo da montagem física
 
-> **Estado:** montagem do circuito alimentado pelo cabo USB, com os dois botões do programa sprint-04_esp32_v04. O HC-SR04 (item 20) é ligado nos passos 37 e 38. O teste inicial está na Seção 2.5. A montagem de bancada está documentada nesta seção. A montagem definitiva no case de MDF está em andamento (Seção 2.6). A montagem da alimentação por tomada e bateria não faz parte deste passo a passo.
+> **Estado:** montagem do circuito alimentado pelo cabo USB, com os dois botões do programa sprint-05_esp32_v05. O HC-SR04 (item 20) é ligado nos passos 37 e 38. O teste inicial está na Seção 2.5. A montagem de bancada está documentada nesta seção. A montagem definitiva no case de MDF está em andamento (Seção 2.6). A montagem da alimentação por tomada e bateria não faz parte deste passo a passo.
 
 Siga os passos na ordem. Cada passo tem uma única ação. Os pinos são os usados pelo programa do dispositivo e estão escritos na placa com o número do **GPIO** (os pinos de entrada e saída da placa). Em cada ligação, use o fio jumper com as pontas que se encaixam na peça: **macho-macho** entre furos da protoboard e **macho-fêmea** quando um dos lados é um pino solto. As peças são as da **Tabela 4**, com o número do item entre parênteses.
 
@@ -255,7 +255,7 @@ A **Figura 5** mostra as ligações de todos os GPIO usados. A **Tabela 5** list
 
 ![Figura 5 - Esquema de ligação da montagem de bancada, com os GPIO da placa ESP32 e os componentes pelo número do item da Tabela 1](assets/prototipo-fisico/esquemas/esquema-ligacao-bancada-v04.svg)
 
-*Figura 5: Esquema de ligação da montagem de bancada com o programa sprint-04_esp32_v04. A placa aparece com os pinos nos dois lados, como na placa física, e cada linha é um fio entre um GPIO e um componente. Os pontos com o mesmo nome (3V3, 5V e GND) estão ligados entre si. O HC-SR04 (item 20) não aparece no esquema, porque não é ligado nesta montagem. Fonte: elaborado pelo grupo a partir do firmware sprint-04_esp32_v04.*
+*Figura 5: Esquema de ligação da montagem de bancada com o programa sprint-05_esp32_v05, que usa as mesmas ligações da v04. A placa aparece com os pinos nos dois lados, como na placa física, e cada linha é um fio entre um GPIO e um componente. Os pontos com o mesmo nome (3V3, 5V e GND) estão ligados entre si. O HC-SR04 (item 20) não aparece no esquema, porque não é ligado nesta montagem. Fonte: elaborado pelo grupo a partir do firmware sprint-04_esp32_v04, com as mesmas ligações da sprint-05_esp32_v05.*
 
 **Tabela 5: Tabela de pinos da placa ESP32 na montagem de bancada**
 
@@ -275,7 +275,7 @@ A **Figura 5** mostra as ligações de todos os GPIO usados. A **Tabela 5** list
 | GPIO 19 | Módulo GPS (item 3) | TX | 34 |
 | GPIO 18 | Módulo GPS (item 3) | RX | 35 |
 
-Fonte: elaborado pelo grupo a partir do firmware sprint-04_esp32_v04 e da Tabela 1.
+Fonte: elaborado pelo grupo a partir do firmware sprint-05_esp32_v05 e da Tabela 1.
 
 O [esquema elétrico v4](assets/prototipo-fisico/esquemas/esquema_eletrico_completo_v4.png) mostra o circuito projetado, mas difere deste passo a passo em três pontos. **Siga o passo a passo:**
 
@@ -460,7 +460,7 @@ Faça a conferência com o **cabo USB desconectado**. Marque cada item depois de
 
 #### 2.5.2. Teste inicial
 
-O programa **v04** precisa estar gravado na placa antes do teste. Para gravar o programa, siga a Seção 3.2. Para este teste não é preciso ter Wi-Fi nem o servidor do Solaris.
+O programa **v05** precisa estar gravado na placa antes do teste. Para gravar o programa, siga a Seção 3.2. Para este teste não é preciso ter Wi-Fi nem o servidor do Solaris.
 
 **Como ligar**
 
@@ -615,7 +615,7 @@ A placa tem um pequeno chip que faz a ponte entre o USB e a ESP32. O chip fica n
 
 #### Passo 4: Instalar as bibliotecas
 
-**Bibliotecas** são partes de programa prontas que o firmware usa para falar com cada peça. A lista abaixo saiu das linhas `#include` do firmware (`src/firmware/versoes/sprint-04_esp32_v04/sprint-04_esp32_v04.ino`).
+**Bibliotecas** são partes de programa prontas que o firmware usa para falar com cada peça. A lista abaixo saiu das linhas `#include` do firmware (`src/firmware/versoes/sprint-05_esp32_v05/sprint-05_esp32_v05.ino`).
 
 1. No Arduino IDE, abra **Ferramentas > Gerenciar Bibliotecas**.
 2. Para cada biblioteca da lista, digite o nome na busca, confira o autor e clique em **Instalar**.
@@ -646,18 +646,18 @@ Esta parte grava o programa na placa ESP32 e confere, pelo computador, se ele co
 
 #### Passo 1: Baixar o firmware do repositório
 
-O firmware fica no repositório do projeto, no GitLab do Inteli: `https://git.inteli.edu.br/graduacao/2026-2b/t28/g03`. A SEMASA recebe o repositório completo, com todas as versões do firmware. Use a pasta `src/firmware/versoes/sprint-04_esp32_v04/`, que é a versão descrita neste manual.
+O firmware fica no repositório do projeto, no GitLab do Inteli: `https://git.inteli.edu.br/graduacao/2026-2b/t28/g03`. A SEMASA recebe o repositório completo, com todas as versões do firmware. Use a pasta `src/firmware/versoes/sprint-05_esp32_v05/`, que é a versão descrita neste manual.
 
 1. Abra o endereço do repositório no navegador. Se o GitLab pedir usuário e senha, peça o arquivo `.zip` do repositório à equipe e siga do item 3.
-2. Para usar a versão entregue, selecione **main** e clique em **Code > Download source code > zip**. Se a v04 ainda estiver em integração e a pasta do passo 4 não aparecer, use um ZIP da v04 fornecido pela equipe ou baixe o ZIP de **dev** para testar. Em qualquer ZIP, confira a pasta indicada no passo 4.
+2. Para usar a versão entregue, selecione **main** e clique em **Code > Download source code > zip**. Se a v05 ainda estiver em integração e a pasta do passo 4 não aparecer, use um ZIP da v05 fornecido pela equipe ou baixe o ZIP de **dev** para testar. Em qualquer ZIP, confira a pasta indicada no passo 4.
 3. Abra a pasta de downloads e extraia o arquivo `.zip` (botão direito > **Extrair tudo**).
-4. Dentro da pasta extraída, abra `src/firmware/versoes/sprint-04_esp32_v04/`. Ela tem dois arquivos:
-   * `sprint-04_esp32_v04.ino`: o programa;
+4. Dentro da pasta extraída, abra `src/firmware/versoes/sprint-05_esp32_v05/`. Ela tem dois arquivos:
+   * `sprint-05_esp32_v05.ino`: o programa;
    * `mqtt_config.example.h`: o modelo do arquivo de configuração da rede e do servidor.
 
 Não mude o nome da pasta nem o do arquivo `.ino`: o Arduino IDE só abre o programa se os dois tiverem o mesmo nome.
 
-A v04 foi testada na placa em 30/11/2026, nos testes de bancada registrados na Seção 3.4.3 da documentação. A pasta `sprint-03_esp32_v03` tem a versão anterior, sem o sensor de presença (item 20 da Tabela 1) e com o botão ligado ao GND. Não use essa pasta com este manual. A pasta `sprint-05_esp32_v05` tem a mesma montagem e muda só o cálculo do nível, como explica a Seção 5.2.
+A v05 tem a mesma montagem e as mesmas ligações da v04, que foi testada na placa em 30/11/2026, nos testes de bancada registrados na Seção 3.4.3 da documentação. A diferença está só no cálculo do nível, explicado na Seção 5.2. A pasta `sprint-04_esp32_v04` guarda essa versão anterior, com as faixas antigas de temperatura e umidade. A pasta `sprint-03_esp32_v03` tem uma versão mais antiga, sem o sensor de presença (item 20 da Tabela 1) e com o botão ligado ao GND. Não use essas duas pastas com este manual.
 
 <a id="passo-2--criar-o-arquivo-de-configuração"></a>
 
@@ -665,7 +665,7 @@ A v04 foi testada na placa em 30/11/2026, nos testes de bancada registrados na S
 
 O programa lê o nome e a senha do Wi-Fi, o endereço do servidor e a chave do dispositivo de um arquivo chamado `mqtt_config.h`. Esse arquivo **não vem no repositório**, de propósito: ele guarda senhas e não pode ser publicado.
 
-1. Na pasta `sprint-04_esp32_v04`, faça uma cópia do arquivo `mqtt_config.example.h`.
+1. Na pasta `sprint-05_esp32_v05`, faça uma cópia do arquivo `mqtt_config.example.h`.
 2. Renomeie a cópia para **`mqtt_config.h`**, exatamente assim. Se o Windows esconder o final `.h` dos nomes, ative em **Exibir > Extensões de nomes de arquivos** no Explorador de Arquivos.
 3. Deixe o `mqtt_config.h` **na mesma pasta** do arquivo `.ino`.
 4. Preencha os valores seguindo a **Seção 4.1**. Sem eles, o programa funciona no próprio dispositivo (telas e luzes), mas não envia as leituras.
@@ -677,7 +677,7 @@ O programa lê o nome e a senha do Wi-Fi, o endereço do servidor e a chave do d
 #### Passo 3: Abrir o projeto e escolher a placa e a porta
 
 1. Ligue a placa ao computador com o cabo USB.
-2. No Arduino IDE, abra **Arquivo > Abrir** e escolha o arquivo `sprint-04_esp32_v04.ino`. O Arduino IDE abre o programa, com uma aba para cada arquivo da pasta. Se a aba `mqtt_config.h` não aparecer, feche o projeto e abra de novo.
+2. No Arduino IDE, abra **Arquivo > Abrir** e escolha o arquivo `sprint-05_esp32_v05.ino`. O Arduino IDE abre o programa, com uma aba para cada arquivo da pasta. Se a aba `mqtt_config.h` não aparecer, feche o projeto e abra de novo.
 3. Em **Ferramentas > Placa > esp32**, escolha **ESP32 Dev Module**.
 4. Em **Ferramentas > Porta**, escolha a porta **COM** anotada na Seção 3.1 (Passo 3).
 5. Deixe as outras opções do menu **Ferramentas** como vieram.
@@ -932,7 +932,7 @@ Depois que o dispositivo se conectar (Passo 4 da Seção 4.1), confira no painel
 
 ## 5. Guia de Operação
 
-> *Estado:* as orientações sobre a operação local consideram o programa sprint-04_esp32_v04. Nos testes de 30/11/2026, foram observados os dois botões, o LED amarelo piscando e as duas telas durante a falha do sensor. A validação completa das cores dos níveis e do controle das telas por presença com essa versão ainda não está demonstrada; o teste de presença ainda não foi feito. A Figura 17 registra a falha na v04; a Figura 18 mostra o LED verde com uma versão anterior e não comprova o comportamento da v04. As Seções 5.6 e 5.7 descrevem o dashboard e os alertas a partir do código e do registro do alerta de manutenção. As imagens desta seção usam dados simulados. O registro do teste do alerta automático, vinculado na Seção 5.7, descreve a execução do alerta automático por e-mail e push com um dispositivo físico. A Seção 5.8 reúne orientações baseadas nos testes de 30/11/2026 e no programa v04.
+> *Estado:* as orientações sobre a operação local consideram o programa sprint-05_esp32_v05, que tem as mesmas saídas da v04. Nos testes de 30/11/2026, feitos com a v04, foram observados os dois botões, o LED amarelo piscando e as duas telas durante a falha do sensor. A validação completa das cores dos níveis e do controle das telas por presença com essa versão ainda não está demonstrada; o teste de presença ainda não foi feito. A Figura 17 registra a falha na v04; a Figura 18 mostra o LED verde com uma versão anterior e não comprova o comportamento da v04. As Seções 5.6 e 5.7 descrevem o dashboard e os alertas a partir do código e do registro do alerta de manutenção. As imagens desta seção usam dados simulados. O registro do teste do alerta automático, vinculado na Seção 5.7, descreve a execução do alerta automático por e-mail e push com um dispositivo físico. A Seção 5.8 reúne orientações baseadas nos testes de 30/11/2026 e nos programas v04 e v05.
 
 No dia a dia, o Solaris funciona sozinho: depois de ligado, ele mede o ar a cada 2 segundos e mostra o resultado quando alguém chega perto.
 
@@ -943,10 +943,10 @@ No dia a dia, o Solaris funciona sozinho: depois de ligado, ele mede o ar a cada
 **Antes de ligar**, confira se:
 
 * a montagem passou pela conferência da Seção 2.5.1;
-* o programa **v04** está gravado na placa (a gravação é assunto da Seção 3);
+* o programa **v05** está gravado na placa (a gravação é assunto da Seção 3);
 * o dispositivo está em um lugar seco, sem fios soltos e sem objetos de metal sobre o circuito.
 
-O programa v04 foi configurado para controlar as luzes de nível e as telas pelo *sensor de presença HC-SR04* (item 20). A ativação por presença ainda não tem teste registrado. Se o sensor não estiver ligado ou não responder, o programa liga as telas e as luzes depois de cerca de 30 segundos sem nenhum eco, e as mantém ligadas até o sensor registrar o primeiro eco.
+O programa v05 foi configurado para controlar as luzes de nível e as telas pelo *sensor de presença HC-SR04* (item 20). A ativação por presença ainda não tem teste registrado. Se o sensor não estiver ligado ou não responder, o programa liga as telas e as luzes depois de cerca de 30 segundos sem nenhum eco, e as mantém ligadas até o sensor registrar o primeiro eco.
 
 **Para ligar**
 
@@ -972,22 +972,22 @@ O dispositivo tem três luzes (LEDs): **verde**, **amarela** e **vermelha**. O p
 
 | Luz | O que significa | O que fazer |
 | :--- | :--- | :--- |
-| 🟢 **Verde acesa** (LCD: `CONFORTAVEL`) | Ambiente confortável: temperatura abaixo de 29 °C e umidade a partir de 40%. | Pode ficar aqui. |
-| 🟡 **Amarela acesa, sem piscar** (LCD: `ATENCAO`) | Atenção: temperatura a partir de 29 °C ou umidade abaixo de 40%, sem condição grave. | Beba água. Fique na sombra. |
-| 🔴 **Vermelha acesa** (LCD: `GRAVE`) | Condição grave: temperatura a partir de 32 °C ou umidade abaixo de 30%. | Fique em local fresco. Passou mal? Ligue 192. |
+| 🟢 **Verde acesa** (LCD: `CONFORTAVEL`) | Ambiente confortável: índice de calor abaixo de 80 °F (26,7 °C). | Pode ficar aqui. |
+| 🟡 **Amarela acesa, sem piscar** (LCD: `ATENCAO`) | Atenção: índice de calor a partir de 80 °F (26,7 °C) e abaixo de 90 °F (32,2 °C). | Beba água. Fique na sombra. |
+| 🔴 **Vermelha acesa** (LCD: `GRAVE`) | Condição grave: índice de calor a partir de 90 °F (32,2 °C). | Fique em local fresco. Passou mal? Ligue 192. |
 | 🟡 **Amarela piscando** (LCD: `FALHA SENSOR`) | **Erro:** o dispositivo não está conseguindo medir o ambiente. | Não use o dispositivo para saber a condição do local e siga a Seção 5.3. |
 | ⚪ **Todas apagadas** | Não há alguém perto o bastante, ou há um **erro** de energia ou no sensor de presença. | Fique a até 1 metro do sensor. Se nada acender, siga a Seção 5.3. |
 | **Duas ou mais acesas ao mesmo tempo** | **Erro:** o programa não faz isso, então o problema está no circuito. | Desligue o cabo USB e avise a equipe responsável. |
 
-*Fonte: Autoria própria (2026), com base no firmware sprint-04_esp32_v04 e nas orientações por nível usadas no aplicativo.*
+*Fonte: Autoria própria (2026), com base no firmware sprint-05_esp32_v05 e nas orientações por nível usadas no aplicativo.*
 
-Os limites da Tabela 6 são os da v04, que é a versão deste manual, e são os mesmos do painel e do aplicativo. A pasta `sprint-05_esp32_v05` traz uma versão que classifica o nível pelo índice de calor, proposto pelo grupo na regra RN02 da documentação e ainda a validar com o SEMASA. Ela junta temperatura e umidade numa só medida. Os limites de atenção (índice a partir de 26,7 °C) e grave (índice a partir de 32,2 °C) são aplicados ao índice calculado, não diretamente à temperatura do ar. Essa versão ainda não foi testada na placa, e por isso este manual continua usando a v04.
+Este manual descreve a classificação da v05 pelo índice de calor definido na RN02, proposta pelo grupo e ainda pendente de validação com o SEMASA. O índice do Serviço Nacional de Meteorologia dos Estados Unidos (NWS) combina a temperatura e a umidade do ar numa medida da sensação de calor. Os limites são aplicados ao índice calculado, não diretamente à temperatura do ar: atenção a partir de 26,7 °C e grave a partir de 32,2 °C. Como o painel e o aplicativo ainda usam as faixas da versão anterior, o nível exibido neles pode ser diferente do nível mostrado no dispositivo. A conferência das fronteiras do índice continua pendente.
 
 As orientações para os três níveis são as mesmas do aplicativo. Elas ainda precisam ser validadas com o SEMASA e com a Secretaria de Saúde antes do uso em ambiente real e **não são um alerta oficial**. Quem passar mal deve procurar ajuda, qualquer que seja a cor da luz.
 
 As Figuras 17 e 18 mostram, respectivamente, o LED amarelo durante a falha do sensor na v04 e o LED verde com uma versão anterior. Essas imagens não demonstram todas as cores dos níveis em funcionamento com a v04.
 
-**Nenhuma luz mostra a conexão.** O programa v04 não tem luz de "conectando" nem de erro de rede, e as telas também não mostram a conexão. As luzes indicam apenas o nível do ambiente e a falha do sensor, e continuam funcionando sem Wi-Fi ou sem servidor. Por isso, uma luz verde não garante que as leituras estão chegando ao painel. A equipe responsável pode conferir a conexão pelo painel ou pelo Monitor Serial (a Seção 1.2 traz os requisitos de rede). As leituras feitas enquanto não há conexão **não são enviadas depois**.
+**Nenhuma luz mostra a conexão.** O programa v05 não tem luz de "conectando" nem de erro de rede, e as telas também não mostram a conexão. As luzes indicam apenas o nível do ambiente e a falha do sensor, e continuam funcionando sem Wi-Fi ou sem servidor. Por isso, uma luz verde não garante que as leituras estão chegando ao painel. A equipe responsável pode conferir a conexão pelo painel ou pelo Monitor Serial (a Seção 1.2 traz os requisitos de rede). As leituras feitas enquanto não há conexão **não são enviadas depois**.
 
 ### 5.3. O que fazer em caso de erro
 
@@ -1032,7 +1032,7 @@ Se os botões não tiverem etiqueta, confirme com a equipe qual é o de **envio*
 | **Reinício** | Uma vez | O dispositivo reinicia: as telas e as luzes se apagam por um instante, ele volta a medir a cada 2 segundos e se conecta de novo ao Wi-Fi e ao servidor. | Quando a luz amarela continua piscando (Seção 5.3) ou quando o dispositivo parece travado. |
 | **Reinício** | Segurado | Há um único reinício, por mais tempo que o botão fique apertado. | Não é preciso segurar. |
 
-*Fonte: Autoria própria (2026), com base no firmware sprint-04_esp32_v04.*
+*Fonte: Autoria própria (2026), com base no firmware sprint-05_esp32_v05.*
 
 O envio imediato só sai se o dispositivo estiver conectado ao Wi-Fi e ao servidor e com o relógio acertado. Se não estiver, o pedido fica guardado e o envio sai assim que a conexão voltar. Com o servidor inacessível, o programa para por cerca de 1 segundo a cada tentativa de conexão, e um aperto curto dentro dessa pausa ainda pode se perder. O botão de envio também não liga as telas: elas dependem só da presença de alguém a até 1 metro (Seção 5.1).
 
@@ -1057,11 +1057,11 @@ O dispositivo tem duas telas, que mostram a mesma situação de maneiras diferen
 | Grave | Temperatura e umidade | `GRAVE` | Rosto triste |
 | Falha do sensor | `T:--.-C U:--%` | `FALHA SENSOR` | Rosto com os olhos em X |
 
-*Fonte: Autoria própria (2026), com base no firmware sprint-04_esp32_v04.*
+*Fonte: Autoria própria (2026), com base no firmware sprint-05_esp32_v05.*
 
 Na linha 1 do LCD, o `T` é a temperatura do ar em graus Celsius, com uma casa decimal, e o `U`, a umidade relativa do ar em porcentagem. O sensor pode variar em até 0,3 °C na temperatura e 2 pontos percentuais na umidade (Tabela 1, item 2). Os textos do LCD não têm acento. O símbolo `--` no lugar dos números quer dizer que **não há leitura válida**: nesse caso, não use a tela para saber a condição do local e siga a Seção 5.3.
 
-Na versão v04, a tela OLED mostra **somente o rosto**, e as telas não mostram a conexão, a hora, a posição do GPS nem o estado dos botões. A cor da luz e o rosto da tela OLED indicam o mesmo nível, e o nome está escrito na linha 2 do LCD.
+Na versão v05, a tela OLED mostra **somente o rosto**, e as telas não mostram a conexão, a hora, a posição do GPS nem o estado dos botões. A cor da luz e o rosto da tela OLED indicam o mesmo nível, e o nome está escrito na linha 2 do LCD.
 
 *Figura 17: Dispositivo com a versão v04 do programa na falha do sensor (teste de 30/11/2026). O LCD mostra `T:--.-C U:--%` e `FALHA SENSOR`, a tela OLED mostra o rosto com os olhos em X, e o LED amarelo aparece aceso no instante da foto, porque pisca na falha.*
 ![Figura 17 - Montagem com o LCD mostrando FALHA SENSOR, o OLED com o rosto de olhos em X e o LED amarelo aceso](assets/prototipo-fisico/fotos/ct22-v04-falha-do-sensor.jpg)
@@ -1144,7 +1144,7 @@ O sistema avisa de duas formas: **no próprio dashboard**, com selos, faixas ver
 | **Falha de sensor** | Selo **Falha de sensor** na Visão geral, em Refúgios e em Dispositivos; faixa vermelha no detalhe do refúgio; chamado de prioridade **Alta** em Manutenção; aviso por e-mail e push. | O dispositivo manda uma mensagem recente avisando que o sensor falhou. O nível **não é calculado** e a última leitura não é mostrada como atual. | Não use esse refúgio para saber a condição do local. Confira o dispositivo: a luz amarela piscando (Seção 5.2) confirma a falha. Aperte o botão de reinício (Seção 5.4) e, se a luz continuar piscando, siga a Seção 5.3 e acione a manutenção. |
 | **Sem comunicação** | Selo **Sem comunicação**; faixa vermelha no detalhe, com a data da última mensagem; chamado de prioridade **Alta** em Manutenção; aviso por e-mail e push. | Passou de **duas vezes o intervalo cadastrado**. Com 60 segundos no cadastro, como no teste do RC-90, o estado é sinalizado depois de mais de 120 segundos sem leitura nova. A v04 continua configurada para publicar a cada 30 segundos. | Confira se o dispositivo está ligado pelo cabo USB (Seção 5.1), se há Wi-Fi e se o servidor está no ar. Reinicie o dispositivo. Se não voltar, acione a manutenção. |
 | **Leitura desatualizada** | Marca **Desatualizada** ao lado da hora da última leitura. | A última coleta é mais antiga que duas vezes o intervalo cadastrado. | Não trate como a condição de agora. Espere a próxima leitura; se a marca continuar, trate como **sem comunicação**. |
-| **Bateria baixa** | Chamado de prioridade **Média** em Manutenção; coluna Bateria em Dispositivos. | A bateria do dispositivo está abaixo de **20%**. A versão v04 do programa não envia o nível de bateria, e o protótipo atual é alimentado pelo cabo USB, então esse alerta só aparece quando o dado existe no cadastro. | Troque ou recarregue a bateria na próxima visita de manutenção. |
+| **Bateria baixa** | Chamado de prioridade **Média** em Manutenção; coluna Bateria em Dispositivos. | A bateria do dispositivo está abaixo de **20%**. A versão v05 do programa não envia o nível de bateria, e o protótipo atual é alimentado pelo cabo USB, então esse alerta só aparece quando o dado existe no cadastro. | Troque ou recarregue a bateria na próxima visita de manutenção. |
 | **Nível Atenção ou Grave** | Selos **Atenção** e **Grave** nas telas de refúgios, no mapa e no histórico. | Os limites da Seção 5.6 foram atingidos. É a **leitura do refúgio**, não um alerta oficial. | **Atenção:** acompanhe o refúgio e a orientação do nível (beber água e ficar na sombra). **Grave:** a orientação é ficar em local fresco e, se alguém passar mal, ligar para o 192. Alerta oficial à população continua sendo da **Defesa Civil**. |
 | **Sessão expirada** | Tela de entrada, com o aviso "Sua sessão expirou". | Passaram 30 minutos sem uso. | Entre de novo com e-mail e senha. |
 
@@ -1180,7 +1180,7 @@ Antes de tudo, **desligue o cabo USB** se for mexer em algum fio. A **Tabela 11*
 | **A placa reinicia sozinha** | Fio solto ou encostando no GPIO 14, ou curto entre a linha de 3V3 e a de terra (Seção 2.5.3). | Desligue o USB e confira o botão de reinício e a linha de 3V3 (passos 6A, 30 e 31). |
 | **GPS sem posição (`aguardando posicao valida`)** | Em ambiente fechado, o GPS pode não achar satélites. | É esperado e não impede o resto do funcionamento. Uma posição válida ainda não foi demonstrada nos testes do protótipo. |
 
-*Fonte: Autoria própria (2026), com base nos testes do protótipo de 30/11/2026 e no programa sprint-04_esp32_v04.*
+*Fonte: Autoria própria (2026), com base nos testes do protótipo de 30/11/2026, feitos com o programa sprint-04_esp32_v04, que tem as mesmas saídas da sprint-05_esp32_v05.*
 
 **Quando chamar a equipe.** Peça ajuda à equipe responsável pelo Solaris quando o problema continuar depois de **reiniciar o dispositivo** e de conferir a linha da Tabela 11, ou quando houver aquecimento, cheiro de queimado ou fumaça (nesse caso, desligue o cabo USB antes). Informe o **código do dispositivo**, o **horário**, o que o dashboard mostra, a **mensagem do Monitor Serial** e o que já foi conferido. **Nunca envie a senha do Wi-Fi nem a chave do dispositivo** na mensagem. O responsável pelo Solaris é o Inteli (Instituto de Tecnologia e Liderança). Para contato, procure a instituição.
 
@@ -1290,7 +1290,7 @@ Use a **Tabela 14** para achar o problema pelo que você vê e ir direto à solu
 | **14** | Faltam leituras no histórico | Faltam leituras no histórico do painel. | As leituras do período em que o servidor ficou desligado se perdem e não são reenviadas. Não há como recuperá-las. | Seção 5.8 |
 | **15** | O GPS não dá posição | `Fix GPS: ainda sem posicao valida; aguarde visao aberta do ceu.` no Monitor Serial. | É esperado em ambiente fechado e não impede o resto do funcionamento. Uma posição válida ainda não foi demonstrada nos testes. | Seção 5.8 |
 
-*Fonte: Autoria própria (2026), com base nos testes do protótipo de 30/11/2026, nos ensaios com o servidor e no programa sprint-04_esp32_v04.*
+*Fonte: Autoria própria (2026), com base nos testes do protótipo de 30/11/2026, nos ensaios com o servidor, feitos com o programa sprint-04_esp32_v04, e no programa sprint-05_esp32_v05.*
 
 ---
 
