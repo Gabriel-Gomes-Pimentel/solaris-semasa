@@ -1,0 +1,71 @@
+# Verificacao automatica do Solaris.
+#
+# Escopo deliberado: este workflow NAO faz deploy, NAO publica pacotes e NAO
+# acessa nenhum ambiente. Ele so le o codigo e roda checagens locais.
+#
+# Ficam de fora os testes que dependem do Supabase real (src/banco testar,
+# servidor e2e e dashboard e2e): eles leem um .env com as chaves do banco,
+# que nunca vai para o Git. O firmware do ESP32 tambem fica de fora, porque
+# precisa das credenciais locais em mqtt_config.h.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  servidor:
+    name: Servidor MQTT (testes)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do codigo
+        uses: actions/checkout@v5
+
+      - name: Configura Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: src/servidor/package-lock.json
+
+      - name: Instala dependencias
+        working-directory: src/servidor
+        run: npm ci --no-audit --no-fund
+
+      - name: Testes (node --test)
+        working-directory: src/servidor
+        run: npm test
+
+  web:
+    name: Dashboard e app (tipos, testes e build)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do codigo
+        uses: actions/checkout@v5
+
+      - name: Configura Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: src/web/package-lock.json
+
+      - name: Instala dependencias
+        working-directory: src/web
+        run: npm ci --no-audit --no-fund
+
+      - name: Type-check (tsc)
+        working-directory: src/web
+        run: npm run tipos
+
+      - name: Testes (Vitest)
+        working-directory: src/web
+        run: npm test
+
+      - name: Build (Vite)
+        working-directory: src/web
+        run: npm run build
